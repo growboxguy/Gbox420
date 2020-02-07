@@ -5,7 +5,7 @@
 
 #include "Arduino.h"     //every inheriting class have Arduino commands available
 #include "TimeLib.h"     //keeping track of time
-#include "420Settings.h" //for loading defaults and storing/reading user settings
+#include "Gbox420Settings.h" //for loading defaults and storing/reading user settings
 #include "420Helpers.h"  //global functions
 
 

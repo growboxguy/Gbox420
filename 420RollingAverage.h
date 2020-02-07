@@ -2,10 +2,10 @@
 
 //RollingAverage class: For smoothing sensor readings
 //Keeps the last few readings and calculates an average
-//In 420Settings.h the RollingAverageQueueDepth defines how many previous readings to keep. (!Memory intense!)
+//In Gbox420Settings.h the RollingAverageQueueDepth defines how many previous readings to keep. (!Memory intense!)
 
 #include "Arduino.h"
-#include "420Settings.h"
+#include "Gbox420Settings.h"
 
 class RollingAverage
 {
