@@ -9,6 +9,7 @@ WaterTempSensor::WaterTempSensor(const __FlashStringHelper *Name, Module *Parent
   TempSensor = new DallasTemperature(TempSensorWire);     //Reservoir waterproof temperature sensor (DS18B20)
   TempSensor->begin();
   Parent->addToReportQueue(this);          //Subscribing to the report queue: Calls the report() method
+  Parent->addToRefreshQueue_Minute(this); 
   logToSerials(F("WaterTempSensor object created"), true, 1);
 }
 

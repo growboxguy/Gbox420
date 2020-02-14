@@ -23,6 +23,8 @@ void Module_Web::runReport()
 { //Reports component status to Serial output (Arduino and ESP)
   getFormattedTime(true);
   getFreeMemory();
+  logToSerials(reportQueueItemCount,false,0);
+  logToSerials(F(" web items refreshing:"),true,1);
   for (int i = 0; i < reportQueueItemCount; i++)
   {
     ReportQueue[i]->report();
