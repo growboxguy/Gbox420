@@ -10,7 +10,7 @@
 HempyModule::HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleSettings *DefaultSettings) : Common(Name), Module()
 { //Constructor
   this->Name = Name;
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); //Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (byte *)(((byte *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
+ // Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); //Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (byte *)(((byte *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   PHSensor1 = new PHSensor(F("PHSensor1"), this, &ModuleSettings->PHSensor1);
   WaterTemp1 = new WaterTempSensor(F("WaterTemp1"), this, &ModuleSettings->WaterTemp1);
@@ -47,8 +47,7 @@ void HempyModule::refresh_Minute()
 void HempyModule::refresh_QuarterHour()
 {
   if (*Debug)
-    Common::refresh_QuarterHour(); 
-  Sound1 -> playEE();
+    Common::refresh_QuarterHour();
 }
 
 //////////////////////////////////////////////////////////////////
