@@ -1,6 +1,6 @@
 /**@file*/
-///Supports monitoring a Hempy buckets
-///Runs autonomously on an Arduino Nano RF and [WILL] support wireless connection towards the main module
+///Supports monitoring two Hempy buckets
+///Runs autonomously on an Arduino Nano RF and communicates wirelessly with the main module
 
 #include "HempyModule.h"
 //#include "../Components/DHTSensor.h"

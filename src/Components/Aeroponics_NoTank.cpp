@@ -2,6 +2,7 @@
 
 Aeroponics_NoTank::Aeroponics_NoTank(const __FlashStringHelper *Name, Module *Parent, Settings::AeroponicsSettings *DefaultSettings, Settings::AeroponicsSettings_NoTankSpecific *NoTankSpecificSettings, PressureSensor *FeedbackPressureSensor) : Aeroponics(Name, Parent, DefaultSettings, FeedbackPressureSensor)
 {
+  this->Name = Name;
   BlowOffTime = &NoTankSpecificSettings->BlowOffTime; ///Aeroponics - Turn on pump below this pressure (bar)
   logToSerials(F("Aeroponics_NoTank object created"), true, 1);
   sprayNow(false); ///This is a safety feature,start with a spray after a reset

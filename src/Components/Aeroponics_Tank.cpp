@@ -2,6 +2,7 @@
 
 Aeroponics_Tank::Aeroponics_Tank(const __FlashStringHelper *Name, Module *Parent, Settings::AeroponicsSettings *DefaultSettings, Settings::AeroponicsSettings_TankSpecific *TankSpecificSettings, PressureSensor *FeedbackPressureSensor) : Aeroponics(&(*Name),&(*Parent), &(*DefaultSettings), &(*FeedbackPressureSensor))
 { ///constructor
+  this->Name = Name;
   SpraySolenoidPin = &TankSpecificSettings->SpraySolenoidPin;
   PressureLow = &TankSpecificSettings->PressureLow;   ///Aeroponics - Turn on pump below this pressure (bar)
   PressureHigh = &TankSpecificSettings->PressureHigh; ///Aeroponics - Turn off pump above this pressure (bar)

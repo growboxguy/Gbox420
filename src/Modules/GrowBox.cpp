@@ -7,7 +7,6 @@
 #include "../Components_Web/PowerSensorV3_Web.h"  ///Only for PZEM004T V3.0
 #include "../Components_Web/LightSensor_Web.h"
 #include "../Components_Web/PHSensor_Web.h"
-#include "../Components_Web/LightSensor_Web.h"
 #include "../Components_Web/PressureSensor_Web.h"
 #include "../Components_Web/Aeroponics_Tank_Web.h"
 #include "../Components_Web/Aeroponics_NoTank_Web.h"
@@ -23,6 +22,7 @@ GrowBox::GrowBox(const __FlashStringHelper *Name, Settings::GrowModuleSettings *
   SheetsReportingFrequency = &DefaultSettings-> SheetsReportingFrequency;
   ReportToGoogleSheets = &DefaultSettings-> ReportToGoogleSheets; 
   Sound1 = new Sound_Web(F("Sound1"), this, &ModuleSettings->Sound1); ///Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (uint8_t *)(((uint8_t *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
+  this -> SoundFeedback = Sound1;
   IFan = new Fan_Web(F("IFan"), this, &ModuleSettings->IFan);      ///passing: Component name, GrowBox object the component belongs to, Default settings)
   EFan = new Fan_Web(F("EFan"), this, &ModuleSettings->EFan);
   Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);

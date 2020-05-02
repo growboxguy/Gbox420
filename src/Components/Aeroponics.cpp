@@ -7,6 +7,7 @@
 Aeroponics::Aeroponics(const __FlashStringHelper *Name, Module *Parent, Settings::AeroponicsSettings *DefaultSettings, PressureSensor *FeedbackPressureSensor) : Common(Name)
 { ///constructor
   this->Parent = Parent;
+  this->Name = Name;
   BypassSolenoidPin = &DefaultSettings->BypassSolenoidPin;
   PumpPin = &DefaultSettings->PumpPin;
   SprayEnabled = &DefaultSettings->SprayEnabled; ///Enable/disable misting
