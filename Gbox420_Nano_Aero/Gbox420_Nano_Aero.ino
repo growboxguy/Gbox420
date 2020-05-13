@@ -46,6 +46,7 @@ StaticThreadController<4> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteTh
 void setup()
 {                                                      /// put your setup code here, to run once:
   ArduinoSerial.begin(115200);                         ///Nano console output
+  pinMode(13, OUTPUT);                        ///< onboard LED - Heartbeat every second to confirm code is running
   printf_begin();
   logToSerials(F(""), true, 0);                         ///New line
   logToSerials(F("Arduino Nano RF initializing..."), true, 0); ///logs to the Arduino serial, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https:///gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
@@ -98,12 +99,13 @@ void loop()
 void runSec()
 {
   wdt_reset();
+  HeartBeat();    ///< Blinks built-in led
   AeroMod1->runSec(); ///Calls the runSec() method in GrowBox.cpp  
 }
 
 void runFiveSec()
 {
-  wdt_reset();
+  wdt_reset();  
   AeroMod1->runFiveSec();
 }
 
@@ -118,6 +120,14 @@ void runQuarterHour()
 {
   wdt_reset();
   AeroMod1->runQuarterHour();
+}
+
+
+void HeartBeat()
+{  
+  static bool ledStatus;
+  ledStatus = !ledStatus;
+  digitalWrite(LED_BUILTIN, ledStatus);
 }
 
 ///////////////////////////////////////////////////////////////

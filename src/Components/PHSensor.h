@@ -28,7 +28,7 @@ protected:
 ///WEBSITE COMPONENT
 /*
 <div class="card" style="width:90%">
-  <h1>PHSensor1</h1>
+  <h1>PHSen1</h1>
   <table class="tg">
     <tr>
       <th class="headerRows"><span style="font-weight:bold">PH</span></th>			
