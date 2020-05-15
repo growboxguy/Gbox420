@@ -25,7 +25,7 @@
 #include "ELClientRest.h"           /// ESP-link - REST API
 #include "Thread.h"                 /// Splitting functions to threads for timing
 #include "StaticThreadController.h" /// Grouping threads
-#include "SerialLog.h"     /// Logging to the Serial console and to ESP-link's console
+#include "SerialLog_Mega.h"     /// Logging to the Serial console and to ESP-link's console
 #include "src/Components_Web/420Common_Web.h"              /// Base class where all web components inherits from
 #include "Settings.h"       ///EEPROM stored settings for every component
 #include "src/Modules/GrowBox.h"    ///Represents a complete box with all feautres
