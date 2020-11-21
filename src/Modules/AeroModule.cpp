@@ -9,6 +9,7 @@
 #include "../Components/WaterPump.h"
 #include "../Components/Aeroponics_NoTank.h"
 #include "../Components/Aeroponics_Tank.h"
+#include "../Components/WeightSensor.h"
 
 ///< Variables used during wireless communication
 uint8_t NextSequenceID = AeroMessages::AeroModuleResponse1;
@@ -23,10 +24,11 @@ AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroModuleSett
   this->SoundFeedback = Sound1;
   Pres1 = new PressureSensor(F("Pres1"), this, &ModuleSettings->Pres1);
   Pump1 = new WaterPump(F("Pump1"), this, &ModuleSettings->AeroPump1);
+  Weight1 = new WeightSensor(F("Weight1"), this, &ModuleSettings->Weight1);
   if (DefaultSettings->PressureTankPresent)
   {
-    AeroT1 = new Aeroponics_Tank(F("AeroT1"), this, &ModuleSettings->AeroT1_Common, &ModuleSettings->AeroT1_Specific, Pres1, Pump1); ///< Use this with a pressure tank
-    Aero1ResponseToSend.PressureTankPresent = true;
+    //AeroT1 = new Aeroponics_Tank(F("AeroT1"), this, &ModuleSettings->AeroT1_Common, &ModuleSettings->AeroT1_Specific, Pres1, Pump1); ///< Use this with a pressure tank
+    //Aero1ResponseToSend.PressureTankPresent = true;
   }
   else
   {

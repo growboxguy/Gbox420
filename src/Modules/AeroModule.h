@@ -16,6 +16,7 @@ class Aeroponics_NoTank;
 class Aeroponics_Tank;
 class PressureSensor;
 class WaterPump;
+class WeightSensor;
 extern RF24 Wireless;
 
 class AeroModule : virtual public Common, virtual public Module
@@ -30,6 +31,7 @@ public:
   WaterPump *Pump1 = NULL;
   Aeroponics_NoTank *AeroNT1 = NULL; 
   Aeroponics_Tank *AeroT1 = NULL;
+  WeightSensor *Weight1; 
   void refresh_Sec();
   void refresh_FiveSec();
   //void refresh_Minute();
