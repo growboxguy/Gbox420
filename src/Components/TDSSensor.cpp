@@ -42,12 +42,12 @@ void TDSSensor::updateTDS(bool ShowRaw)
     Parent->addToLog(LongMessage);
   }
 
-  float Voltage = ((float)TDSRaw) * 5 / 1024);
-  if (*WaterTempSensor1 != NULL) // if a Water Temperature is available
+  float Voltage = ((float)TDSRaw) * 5 / 1024;
+  if (WaterTempSensor1) // if a Water Temperature is available
   {
-    Voltage = (Voltage / (1.0 + 0.02 * (WaterTempSensor1 -> getTemp() - 25.0));  //Compensate TDS reading with temperature
+    Voltage = Voltage / (1.0 + 0.02 * (WaterTempSensor1 -> getTemp() - 25.0));  //Compensate TDS reading with temperature
   }
-  TDS->updateAverage((133.42 * pow(Voltage, 3) - 255.86 * pow(Voltage, 2) + 857.39 * Voltage) * 0.5);
+  TDS->updateAverage((float)((133.42 * pow(Voltage, 3) - 255.86 * pow(Voltage, 2) + 857.39 * Voltage) * 0.5));
 }
 
 float TDSSensor::getTDS(bool ReturnAverage)
@@ -57,5 +57,5 @@ float TDSSensor::getTDS(bool ReturnAverage)
 
 char *TDSSensor::getTDSText(bool ReturnAverage)
 {
-  return toText_TDS(TDS->getFloatText(ReturnAverage));
+  return toText_TDS(TDS->getFloat(ReturnAverage));
 }
