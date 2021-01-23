@@ -16,11 +16,11 @@ PressurePump::PressurePump(const __FlashStringHelper *Name, Module *Parent, Sett
   PumpEnabled = &DefaultSettings->PumpEnabled;
   if (*PumpEnabled)
   {
-    State = IDLE;
+    State = PressurePumpStates::IDLE;
   }
   else
   {
-    State = DISABLED;
+    State = PressurePumpStates::DISABLED;
   }
 
   if (DefaultSettings->PrimingTime != -1)
@@ -54,12 +54,12 @@ void PressurePump::refresh_Sec()
   {
     Common::refresh_Sec();
   }
-  updateState();
+  updateState(State);
 }
 
 void PressurePump::updateState(PressurePumpStates NewState) ///< Without a parameter actualize the current State. When NewState parameter is passed it overwrites State
 {
-  if (NewState >= 0) ///< if not the default value was passed
+  if (State != NewState) ///< if not the default value was passed
   {
     State = NewState;
     PumpTimer = millis(); ///< Start measuring the time spent in the new State
@@ -67,16 +67,16 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Without a param
 
   switch (State)
   {
-  case PRIMING:
+  case PressurePumpStates::PRIMING:
     PumpSwitch->turnOn();
     BypassSwitch->turnOn();
     if (millis() - PumpTimer > ((uint32_t)*PrimingTime * 1000)) ///< Is it time to disable the Bypass solenoid
     {
       logToSerials(F("Priming complete, running..."), true, 3);
-      updateState(RUNNING);
+      updateState(PressurePumpStates::RUNNING);
     }
     break;
-  case RUNNING:
+  case PressurePumpStates::RUNNING:
     PumpSwitch->turnOn();
     BypassSwitch->turnOff();
     *PumpEnabled = true;
@@ -86,20 +86,20 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Without a param
       logToSerials(F("Running complete, stopping..."), true, 3);
       if (BlowOffTime != NULL && *BlowOffTime > 0)
       {
-        updateState(BLOWOFF);
+        updateState(PressurePumpStates::BLOWOFF);
       }
       else
       {
-        updateState(IDLE);
+        updateState(PressurePumpStates::IDLE);
       }
     }
     if (millis() - PumpTimer > ((uint32_t)*PumpTimeOut * 1000)) ///< Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
     {
       Parent->addToLog(F("ALERT: Pump timeout reached"), 3); ///< \todo send email alert
-      updateState(DISABLED);
+      updateState(PressurePumpStates::DISABLED);
     }
     break;
-  case BLOWOFF:
+  case PressurePumpStates::BLOWOFF:
     PumpSwitch->turnOff();
     BypassSwitch->turnOn();
     if (millis() - PumpTimer > ((uint32_t)*BlowOffTime * 1000)) ///< Is it time to disable the Bypass solenoid
@@ -107,34 +107,34 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Without a param
       logToSerials(F("Pressure released"), true, 3);
       if (BypassSolenoidClosingDelay != NULL && *BypassSolenoidClosingDelay > 0)
       {
-        updateState(CLOSINGBYPASS);
+        updateState(PressurePumpStates::CLOSINGBYPASS);
       }
       else
       {
         if (*PumpEnabled)
-          updateState(IDLE);
+          updateState(PressurePumpStates::IDLE);
         else
-          updateState(DISABLED);
+          updateState(PressurePumpStates::DISABLED);
       }
     }
     break;
-  case IDLE:
+  case PressurePumpStates::IDLE:
     PumpSwitch->turnOff();
     BypassSwitch->turnOff();
     *PumpEnabled = true;
     break;
-  case CLOSINGBYPASS:
+  case PressurePumpStates::CLOSINGBYPASS:
     PumpSwitch->turnOff();
     BypassSwitch->turnOff();
     if (millis() - PumpTimer > ((uint32_t)*BypassSolenoidClosingDelay)) ///< Bypass is fully closed
     {
       if (*PumpEnabled)
-        updateState(IDLE);
+        updateState(PressurePumpStates::IDLE);
       else
-        updateState(DISABLED);
+        updateState(PressurePumpStates::DISABLED);
     }
     break;
-  case MIXING:
+  case PressurePumpStates::MIXING:
     PumpSwitch->turnOn();
     BypassSwitch->turnOn();
     *PumpEnabled = true;
@@ -144,15 +144,15 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Without a param
       logToSerials(F("Mixing finished"), true, 3);
       if (BypassSolenoidClosingDelay != NULL && *BypassSolenoidClosingDelay > 0)
       {
-        updateState(CLOSINGBYPASS);
+        updateState(PressurePumpStates::CLOSINGBYPASS);
       }
       else
       {
-        updateState(IDLE);
+        updateState(PressurePumpStates::IDLE);
       }
     }
     break;
-  case DISABLED:
+  case PressurePumpStates::DISABLED:
     PumpSwitch->turnOff();
     BypassSwitch->turnOff();
     *PumpEnabled = false;
@@ -173,11 +173,11 @@ void PressurePump::startPump(bool ResetStatus)
     Parent->getSoundObject()->playOnSound();
     if (PrimingTime != NULL && *PrimingTime > 0)
     {
-      updateState(PRIMING);
+      updateState(PressurePumpStates::PRIMING);
     }
     else
     {
-      updateState(RUNNING);
+      updateState(PressurePumpStates::RUNNING);
     }
   }
   else
@@ -191,11 +191,11 @@ void PressurePump::stopPump()
   Parent->getSoundObject()->playOffSound();
   if (BlowOffTime != NULL && *BlowOffTime > 0)
   {
-    updateState(BLOWOFF);
+    updateState(PressurePumpStates::BLOWOFF);
   }
   else
   {
-    updateState(IDLE);
+    updateState(PressurePumpStates::IDLE);
   }
 }
 
@@ -204,7 +204,7 @@ void PressurePump::disablePump()
   logToSerials(Name, false, 3);
   logToSerials(F("disabled"), true, 1);
   Parent->getSoundObject()->playOffSound();
-  updateState(DISABLED);
+  updateState(PressurePumpStates::DISABLED);
 }
 
 void PressurePump::startBlowOff()
@@ -231,14 +231,14 @@ void PressurePump::startMixing(int TimeOutSec) ///< Mix the nutrient reservoir b
   }
   Parent->addToLog(F("Mixing nutrients"));
   Parent->getSoundObject()->playOnSound();
-  updateState(MIXING);
+  updateState(PressurePumpStates::MIXING);
 }
 
 void PressurePump::turnBypassOn()
 {
   Parent->addToLog(F("Bypass ON"));
   Parent->getSoundObject()->playOnSound();
-  updateState(BLOWOFF);
+  updateState(PressurePumpStates::BLOWOFF);
 }
 
 void PressurePump::turnBypassOff()

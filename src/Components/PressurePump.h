@@ -48,7 +48,7 @@ public:
   uint32_t PumpTimer = millis(); ///< Spray cycle timer, used for State runtime tracking, - https://www.arduino.cc/reference/en/language/functions/time/millis/
 
 private:
-  PressurePumpStates State = IDLE;
+  PressurePumpStates State = PressurePumpStates::IDLE;
 
 protected:
   Module *Parent;
