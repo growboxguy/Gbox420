@@ -1,11 +1,14 @@
-#include "DevModule_Web.h"
+#include "Hempy_Standalone.h"
 #include "../Components/Sound.h"
 #include "../Components/DHTSensor.h"
+#include "../Components/WeightSensor.h"
+#include "../Components/WaterPump.h"
+#include "../Components/HempyBucket.h"
 
 /**
 * @brief Constructor: creates an instance of the class, loads the EEPROM stored persistent settings, creates components that the instance controls, and subscribes to events
 */
-DevModule_Web::DevModule_Web(const __FlashStringHelper *Name, Settings::DevModule_WebSettings *DefaultSettings, RF24 *Wireless) : Common_Web(Name), Common(Name), Module_Web(Wireless)
+Hempy_Standalone::Hempy_Standalone(const __FlashStringHelper *Name, Settings::Hempy_StandaloneSettings *DefaultSettings, RF24 *Wireless) : Common_Web(Name), Common(Name), Module_Web(Wireless)
 {
   SerialReportFrequency = &DefaultSettings->SerialReportFrequency;
   SerialReportDate = &DefaultSettings->SerialReportDate;
@@ -22,6 +25,14 @@ DevModule_Web::DevModule_Web(const __FlashStringHelper *Name, Settings::DevModul
   Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); ///< Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (uint8_t *)(((uint8_t *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
   this->SoundFeedback = Sound1;                                   ///< Pointer for child objects to use sound feedback
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
+  WeightB1 = new WeightSensor(F("WeightB1"), this, &ModuleSettings->WeightB1);
+  WeightB2 = new WeightSensor(F("WeightB2"), this, &ModuleSettings->WeightB2);
+  WeightWR1 = new WeightSensor(F("WeightWR1"), this, &ModuleSettings->WeightWR1);
+  WeightWR2 = new WeightSensor(F("WeightWR2"), this, &ModuleSettings->WeightWR2);
+  Pump1 = new WaterPump(F("Pump1"), this, &ModuleSettings->HempyPump1);
+  Pump2 = new WaterPump(F("Pump2"), this, &ModuleSettings->HempyPump2);
+  Bucket1 = new HempyBucket(F("Bucket1"), this, &ModuleSettings->Bucket1, WeightB1, WeightWR1, Pump1);
+  Bucket2 = new HempyBucket(F("Bucket2"), this, &ModuleSettings->Bucket2, WeightB2, WeightWR2, Pump2);
   addToReportQueue(this);          //< Attach to the report event: When triggered the module reports to the Serial Console or the MQTT
   addToRefreshQueue_FiveSec(this); //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToRefreshQueue_Minute(this);  //< Attach to a trigger that fires every second and calls refresh_Sec()
@@ -31,13 +42,13 @@ DevModule_Web::DevModule_Web(const __FlashStringHelper *Name, Settings::DevModul
   logToSerials(Name, false, 0);
   logToSerials(F("refreshing"), true, 1);
   runAll();
-  addToLog(F("DevModule_Web initialized"), 0);
+  addToLog(F("Hempy_Standalone initialized"), 0);
 }
 
 /**
 * @brief Report current state in a JSON format to the LongMessage buffer
 */
-void DevModule_Web::report(bool FriendlyFormat)
+void Hempy_Standalone::report(bool FriendlyFormat)
 {
   Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
   strcat_P(LongMessage, (PGM_P)F("\"M\":\""));
@@ -47,7 +58,7 @@ void DevModule_Web::report(bool FriendlyFormat)
   strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
 }
 
-void DevModule_Web::websiteEvent_Load(char *url)
+void Hempy_Standalone::websiteEvent_Load(char *url)
 {
   if (strncmp(url, "/G", 2) == 0) //GrowBox tab
   {
@@ -77,7 +88,7 @@ void DevModule_Web::websiteEvent_Load(char *url)
   }
 }
 
-void DevModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *url) ///< called when website is refreshed.
+void Hempy_Standalone::websiteEvent_Refresh(__attribute__((unused)) char *url) ///< called when website is refreshed.
 {
   //All tabs
   WebServer.setArgString(getComponentName(F("Time")), getFormattedTime(false));
@@ -94,7 +105,7 @@ void DevModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *url) ///<
 /**
 * @brief Process commands received from MQTT subscription or from the ESP-link website
 */
-void DevModule_Web::commandEvent(char *Command, char *Data)
+void Hempy_Standalone::commandEvent(char *Command, char *Data)
 {
   if (!isThisMyComponent(Command))
   {
@@ -203,7 +214,7 @@ void DevModule_Web::commandEvent(char *Command, char *Data)
   }
 }
 
-void DevModule_Web::refresh_FiveSec()
+void Hempy_Standalone::refresh_FiveSec()
 {
   Common::refresh_FiveSec();
   reportToSerialTrigger();
@@ -230,14 +241,14 @@ void DevModule_Web::refresh_FiveSec()
   }
 }
 
-void DevModule_Web::refresh_Minute()
+void Hempy_Standalone::refresh_Minute()
 {
   Common::refresh_Minute();
   reportToGoogleSheetsTrigger();
 }
 
 ///< Settings
-void DevModule_Web::setDebug(bool DebugEnabled)
+void Hempy_Standalone::setDebug(bool DebugEnabled)
 {
   *Debug = DebugEnabled;
   if (*Debug)
@@ -252,7 +263,7 @@ void DevModule_Web::setDebug(bool DebugEnabled)
   }
 }
 
-char *DevModule_Web::getDebugText(bool FriendlyFormat)
+char *Hempy_Standalone::getDebugText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -264,7 +275,7 @@ char *DevModule_Web::getDebugText(bool FriendlyFormat)
   }
 }
 
-void DevModule_Web::setMetric(bool MetricEnabled)
+void Hempy_Standalone::setMetric(bool MetricEnabled)
 {
   if (MetricEnabled != *Metric)
   { ///< if there was a change
@@ -278,7 +289,7 @@ void DevModule_Web::setMetric(bool MetricEnabled)
   getSoundObject()->playOnSound();
 }
 
-char *DevModule_Web::getMetricText(bool FriendlyFormat)
+char *Hempy_Standalone::getMetricText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -292,7 +303,7 @@ char *DevModule_Web::getMetricText(bool FriendlyFormat)
 
 ///< Google Sheets reporting
 
-void DevModule_Web::setSheetsReportingOnOff(bool State)
+void Hempy_Standalone::setSheetsReportingOnOff(bool State)
 {
   *ReportToGoogleSheets = State;
   if (State)
@@ -307,21 +318,21 @@ void DevModule_Web::setSheetsReportingOnOff(bool State)
   }
 }
 
-void DevModule_Web::setSheetsReportingFrequency(uint16_t Frequency)
+void Hempy_Standalone::setSheetsReportingFrequency(uint16_t Frequency)
 {
   *SheetsReportingFrequency = Frequency;
   addToLog(F("Sheets freqency updated"));
   getSoundObject()->playOnSound();
 }
 
-void DevModule_Web::setPushingBoxLogRelayID(const char *ID)
+void Hempy_Standalone::setPushingBoxLogRelayID(const char *ID)
 {
   strncpy(ModuleSettings->PushingBoxLogRelayID, ID, MaxWordLength);
   getSoundObject()->playOnSound();
   addToLog(F("Sheets log relay ID updated"));
 }
 
-void DevModule_Web::reportToGoogleSheetsTrigger(bool ForceRun)
+void Hempy_Standalone::reportToGoogleSheetsTrigger(bool ForceRun)
 { ///< Handles custom reporting frequency for Google Sheets
   if ((*ReportToGoogleSheets && SheetsTriggerCounter++ % (*SheetsReportingFrequency) == 0) || ForceRun)
   {
@@ -333,7 +344,7 @@ void DevModule_Web::reportToGoogleSheetsTrigger(bool ForceRun)
 ///< This is how a sent out message looks like:
 ///< {parameter={Log={"Report":{"InternalTemp":"20.84","ExternalTemp":"20.87","InternalHumidity":"38.54","ExternalHumidity":"41.87","InternalFan":"0","ExhaustFan":"0","Lt1_Status":"0","Lt1_Brightness":"15","LightReading":"454","Dark":"1","WaterLevel":"0","WaterTemp":"20.56","PH":"17.73","Pressure":"-0.18","Power":"-1.00","Energy":"-0.00","Voltage":"-1.00","Current":"-1.00","Lt1_Timer":"1","Lt1_OnTime":"04:20","Lt1_OffTime":"16:20","AeroInterval":"15","AeroDuration":"2"},"Settings":{"Metric":"1"}}}, contextPath=, contentLength=499, queryString=, parameters={Log=[Ljava.lang.Object;@60efa46b}, postData=FileUpload}
 
-void DevModule_Web::setMQTTReportingOnOff(bool State)
+void Hempy_Standalone::setMQTTReportingOnOff(bool State)
 {
   *ReportToMQTT = State;
   if (State)
@@ -348,42 +359,42 @@ void DevModule_Web::setMQTTReportingOnOff(bool State)
   }
 }
 
-void DevModule_Web::setMQTTReportingFrequency(uint16_t Frequency)
+void Hempy_Standalone::setMQTTReportingFrequency(uint16_t Frequency)
 {
   *SheetsReportingFrequency = Frequency;
   addToLog(F("MQTT freqency updated"));
   getSoundObject()->playOnSound();
 }
 
-void DevModule_Web::setMqttPublishTopic(const char *Topic)
+void Hempy_Standalone::setMqttPublishTopic(const char *Topic)
 {
   strncpy(ModuleSettings->MqttPubTopic, Topic, MaxShotTextLength);
   getSoundObject()->playOnSound();
   addToLog(F("MQTT publish updated"));
 }
 
-void DevModule_Web::setMqttSubscribeTopic(const char *Topic)
+void Hempy_Standalone::setMqttSubscribeTopic(const char *Topic)
 {
   strncpy(ModuleSettings->MqttSubTopic, Topic, MaxShotTextLength);
   getSoundObject()->playOnSound();
   addToLog(F("MQTT subscribe updated"));
 }
 
-void DevModule_Web::setMQTTLWTTopic(const char *LWTTopic)
+void Hempy_Standalone::setMQTTLWTTopic(const char *LWTTopic)
 {
   strncpy(ModuleSettings->MqttLwtTopic, LWTTopic, MaxShotTextLength);
   getSoundObject()->playOnSound();
   addToLog(F("LWT topic updated"));
 }
 
-void DevModule_Web::setMQTTLWTMessage(const char *LWTMessage)
+void Hempy_Standalone::setMQTTLWTMessage(const char *LWTMessage)
 {
   strncpy(ModuleSettings->MqttLwtMessage, LWTMessage, MaxWordLength);
   getSoundObject()->playOnSound();
   addToLog(F("LWT message updated"));
 }
 
-void DevModule_Web::reportToMQTTTrigger(bool ForceRun)
+void Hempy_Standalone::reportToMQTTTrigger(bool ForceRun)
 { ///< Handles custom reporting frequency for MQTT
   if ((*ReportToMQTT && MQTTTriggerCounter++ % (*MQTTReportFrequency / 5) == 0) || ForceRun)
   {

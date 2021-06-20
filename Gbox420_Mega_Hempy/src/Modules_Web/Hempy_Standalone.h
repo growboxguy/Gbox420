@@ -1,6 +1,6 @@
 #pragma once
 
-///< This class represents a complete DevModule_Web with all of its components
+///< This class represents a complete Hempy_Standalone with all of its components
 ///< Responsible for setting up each module, updating their statuses and reporting it
 
 #include "420Module_Web.h"
@@ -15,10 +15,10 @@ extern ELClientRest PushingBoxRestAPI;
 
 ///< Represents the complete box with lights,temp/humidity/ph/light sensors,power meter, etc..
 
-class DevModule_Web : virtual public Common_Web, public Module_Web
+class Hempy_Standalone : virtual public Common_Web, public Module_Web
 {
 public:
-  DevModule_Web(const __FlashStringHelper *Name, Settings::DevModule_WebSettings *DefaultSettings, RF24 *Wireless); ///< constructor
+  Hempy_Standalone(const __FlashStringHelper *Name, Settings::Hempy_StandaloneSettings *DefaultSettings, RF24 *Wireless); ///< constructor
   Sound *Sound1;                                                                                              ///< Pointer to a Piezo speaker - sound feedback
   DHTSensor *DHT1;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
   void websiteEvent_Load(char *url);
