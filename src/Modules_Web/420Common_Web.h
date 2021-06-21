@@ -10,9 +10,11 @@
 class Common_Web : virtual public Common
 {
 public:
-  virtual bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data){};
+  virtual void websiteEvent_Load(__attribute__((unused)) char *url) = 0;
+  virtual void websiteEvent_Refresh(__attribute__((unused)) char *url) = 0;
+  virtual bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data) = 0;
 
 private:
 protected:
-  Common_Web(const __FlashStringHelper *Name); ///< Constructor
+  Common_Web(const __FlashStringHelper *Name):Common(Name){} ///< Constructor
 };
