@@ -1,71 +1,47 @@
 #include "Sound_Web.h"
 
-Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings) : Common(Name), Sound(Name, Parent, DefaultSettings), Common_Web(Name)
+Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings) : Common(Name), Common_Web(Name), Sound(Name, Parent, DefaultSettings)
 {
   this->Parent = Parent;
-  this->Name = Name;
-  Parent->addToRefreshQueue_Sec(this);
   Parent->addToWebsiteQueue_Load(this);
   Parent->addToCommandQueue(this);
-  Parent->addToWebsiteQueue_Field(this);
-}
-
-void Sound_Web::reportToJSON()
-{
-  Common_Web::reportToJSON(); ///< Adds a curly bracket {  that needs to be closed at the end
-
-  strcat_P(LongMessage, (PGM_P)F("\"En\":\""));
-  strcat(LongMessage, toText(*Enabled));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket
 }
 
 void Sound_Web::refresh_Sec()
 {
-  if (*Debug)
-    Common::refresh_Sec();
   if (PlayEE)
   {
     PlayEE = false;
     EE();
   }
-  Sound::checkEvents();
+  Sound::refresh_Sec();
 }
 
 void Sound_Web::websiteEvent_Load(__attribute__((unused)) char *url)
 {
   if (strncmp(url, "/S", 2) == 0)
   {
-    WebServer.setArgBoolean(getName(F("Enabled")), *Enabled);
+    WebServer.setArgBoolean(getName(F("E")), *Enabled);
   }
 }
 
-void Sound_Web::websiteEvent_Button(char *Button)
-{ ///< When a button is pressed on the website
-  if (!isThisMine(Button))
-  {
-    return;
-  }
-  else
-  {
-    if (strcmp_P(ShortMessage, (PGM_P)F("Ee")) == 0)
-    {
-      playEE();
-    }
-  }
-}
-
-void Sound_Web::websiteEvent_Field(char *Field)
+bool Sound_Web::commandEvent(char *Command, char *Data)
 { ///< When the website field is submitted
-  if (!isThisMine(Field))
+  if (!isThisMine(Command))
   {
-    return;
+    return false;
   }
   else
   {
-    if (strcmp_P(ShortMessage, (PGM_P)F("Enabled")) == 0)
+    if (strcmp_P(ShortMessage, (PGM_P)F("E")) == 0)
     {
       setSoundOnOff(WebServer.getArgBoolean());
     }
+    else if (strcmp_P(ShortMessage, (PGM_P)F("Ee")) == 0)
+    {
+      playEE();
+    }
+    return true;
   }
 }
 
