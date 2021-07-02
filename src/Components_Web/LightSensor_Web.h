@@ -6,7 +6,7 @@
 
 ///< LM393 Light sensor - website component
 
-class LightSensor_Web : public LightSensor, public Common_Web
+class LightSensor_Web : public Common_Web, public LightSensor
 {
 public:
   LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource);

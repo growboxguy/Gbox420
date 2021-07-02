@@ -1,6 +1,6 @@
 #include "LightSensor_Web.h"
 
-LightSensor_Web::LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource) : Common(Name), LightSensor(Name, Parent, DefaultSettings, LightSource), Common_Web(Name)
+LightSensor_Web::LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource) : Common(Name), Common_Web(Name), LightSensor(Name, Parent, DefaultSettings, LightSource)
 { ///< constructor
   this->Parent = Parent;
   Parent->addToWebsiteQueue_Refresh(this);
@@ -9,15 +9,15 @@ LightSensor_Web::LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Pa
 
 void LightSensor_Web::websiteEvent_Refresh(__attribute__((unused)) char *url)
 {
-  WebServer.setArgString(getName(F("D")), getDarkText(true));
-  WebServer.setArgString(getName(F("R")), getReadingText(true));
+  WebServer.setArgString(getName(F("D"),true), getDarkText(true));
+  WebServer.setArgString(getName(F("R"),true), getReadingText(true));
 }
 
-void LightSensor_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
+bool LightSensor_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
   if (!isThisMine(Command))
   {
-    return;
+    return false;
   }
   else
   {
@@ -25,5 +25,6 @@ void LightSensor_Web::commandEvent(__attribute__((unused)) char *Command, __attr
     {
       triggerCalibration();
     }
+    return true;
   }
 }

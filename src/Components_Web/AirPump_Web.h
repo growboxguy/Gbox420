@@ -6,7 +6,7 @@
 
 ///< AirPump controller - website component
 
-class AirPump_Web : public AirPump, public Common_Web
+class AirPump_Web : public Common_Web, public AirPump
 {
 public:
   AirPump_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::AirPumpSettings *DefaultSettings);

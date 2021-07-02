@@ -8,12 +8,11 @@
 
 ///< PZEM004T v3.0 power sensor - website component
 
-class PowerSensorV3_Web : public PowerSensorV3, public Common_Web
+class PowerSensorV3_Web : public Common_Web, public PowerSensorV3
 {
 public:
   PowerSensorV3_Web(const __FlashStringHelper *Name, Module_Web *Parent, HardwareSerial *SerialPort); ///< constructor
   void websiteEvent_Refresh(__attribute__((unused)) char *url);
-  bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data);
 
 private:
 protected:

@@ -1,6 +1,6 @@
 #include "Lights_Web.h"
 
-Lights_Web::Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightsSettings *DefaultSettings) : Common(Name), Lights(Name, Parent, DefaultSettings), Common_Web(Name)
+Lights_Web::Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightsSettings *DefaultSettings) : Common(Name), Common_Web(Name), Lights(Name, Parent, DefaultSettings)
 {
   this->Parent = Parent;
   Parent->addToWebsiteQueue_Load(this);
@@ -10,29 +10,29 @@ Lights_Web::Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Sett
 
 void Lights_Web::websiteEvent_Load(__attribute__((unused)) char *url)
 {
-    WebServer.setArgInt(getName(F("OnH")), *OnHour);            ///< On hour
-    WebServer.setArgInt(getName(F("OnM")), *OnMinute);          ///< On minute
-    WebServer.setArgInt(getName(F("OfH")), *OffHour);           ///< Off hour
-    WebServer.setArgInt(getName(F("OfM")), *OffMinute);         ///< Off minute
-    WebServer.setArgInt(getName(F("B")), *Brightness);          ///< Brightness percentage
-    // WebServer.setArgBoolean(getName(F("F")), *FadingEnabled);   ///< Enable or disable Fade in/out
-    // WebServer.setArgInt(getName(F("FInc")), *FadingIncrements); ///< Fade change (%)
-    // WebServer.setArgInt(getName(F("FInt")), *FadingInterval);   ///< Fade step interval (sec)
-    WebServer.setArgInt(getName(F("DD")), *DimmingDuration);    ///< Fade step interval (sec)
+  WebServer.setArgInt(getName(F("OnH"), true), *OnHour);    ///< On hour
+  WebServer.setArgInt(getName(F("OnM"), true), *OnMinute);  ///< On minute
+  WebServer.setArgInt(getName(F("OfH"), true), *OffHour);   ///< Off hour
+  WebServer.setArgInt(getName(F("OfM"), true), *OffMinute); ///< Off minute
+  WebServer.setArgInt(getName(F("B"), true), *Brightness);  ///< Brightness percentage
+  // WebServer.setArgBoolean(getName(F("F")), *FadingEnabled);   ///< Enable or disable Fade in/out
+  // WebServer.setArgInt(getName(F("FInc")), *FadingIncrements); ///< Fade change (%)
+  // WebServer.setArgInt(getName(F("FInt")), *FadingInterval);   ///< Fade step interval (sec)
+  // WebServer.setArgInt(getName(F("DD"),true), *DimmingDuration); ///< Fade step interval (sec)
 }
 
 void Lights_Web::websiteEvent_Refresh(__attribute__((unused)) char *url)
 {
-    WebServer.setArgString(getName(F("S")), getStateText());                  ///< State
-    WebServer.setArgString(getName(F("Br")), getCurrentBrightnessText(true)); ///< Timer on or off
-    WebServer.setArgString(getName(F("T")), getTimerOnOffText(true));         ///< Timer on or off
+  WebServer.setArgString(getName(F("S"), true), getStateText());                  ///< State
+  WebServer.setArgString(getName(F("Br"), true), getCurrentBrightnessText(true)); ///< Timer on or off
+  WebServer.setArgString(getName(F("T"), true), getTimerOnOffText(true));         ///< Timer on or off
 }
 
-void Lights_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
+bool Lights_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
   if (!isThisMine(Command))
   {
-    return;
+    return false;
   }
   else
   {
@@ -56,7 +56,7 @@ void Lights_Web::commandEvent(__attribute__((unused)) char *Command, __attribute
     {
       dimLightsOnOff();
     }
-    else  if (strcmp_P(ShortMessage, (PGM_P)F("B")) == 0)
+    else if (strcmp_P(ShortMessage, (PGM_P)F("B")) == 0)
     {
       setBrightness(WebServer.getArgInt(), true, true);
     }
@@ -92,5 +92,6 @@ void Lights_Web::commandEvent(__attribute__((unused)) char *Command, __attribute
     {
       setDimDuration(WebServer.getArgInt());
     }
+    return true;
   }
 }

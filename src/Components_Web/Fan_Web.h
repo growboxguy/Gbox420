@@ -6,7 +6,7 @@
 
 ///< Fan controller (2 speed) - website component
 
-class Fan_Web : public Fan, public Common_Web
+class Fan_Web : public Common_Web, public Fan
 {
 public:
   Fan_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::FanSettings *DefaultSettings);
