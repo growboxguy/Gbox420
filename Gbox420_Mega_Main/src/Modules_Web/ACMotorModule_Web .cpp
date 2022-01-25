@@ -129,7 +129,7 @@ void ACMotorModule_Web::sendMessages()
 ACMotorMessages ACMotorModule_Web::sendCommand(void *CommandToSend)
 {
   ACMotorMessages SequenceIDToSend = ((ACMotorCommonTemplate *)CommandToSend)->SequenceID;
-  ACMotorMessages ReceivedSequenceID = NULL;
+  ACMotorMessages ReceivedSequenceID;
   if (*(Parent->SerialReportWireless))
   {
     logToSerials(F("Sending:"), false, 1);
