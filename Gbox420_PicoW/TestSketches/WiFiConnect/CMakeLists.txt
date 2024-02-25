@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.12)
 
 # Pull in SDK (must be before project)
-include(pico_sdk_import.cmake)
+include ($ENV{PICO_SDK_PATH}/pico_sdk_init.cmake)
 
 project(WiFiConnect C CXX ASM)
 set(CMAKE_C_STANDARD 11)
@@ -31,7 +31,7 @@ target_compile_definitions(WiFiConnect PRIVATE
         )
 target_include_directories(WiFiConnect PRIVATE 
         ${CMAKE_CURRENT_LIST_DIR}
-        "C:/VSARM/sdk/pico/pico-examples/pico_w" # for our common lwipopts
+        $ENV{PICO_SDK_PATH}/../pico-examples/pico_w/wifi  #include "lwipopts_examples_common.h"
 )
 target_link_libraries(WiFiConnect
         pico_cyw43_arch_lwip_threadsafe_background
