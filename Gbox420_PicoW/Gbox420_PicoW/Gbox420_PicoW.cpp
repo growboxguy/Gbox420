@@ -8,13 +8,14 @@
  *  \version   4.20
  */
 
-#include <stdio.h>
+
 #include "hardware/rtc.h"
 #include "hardware/watchdog.h"
 #include "pico/stdlib.h"
 #include "pico/cyw43_arch.h"
 #include "pico/util/datetime.h"
-#include "NTPClient.c"
+#include "NTPClient.cpp"
+#include "src/Components/Sound.h"
 
 // Global constants
 #define MaxShotTextLength 128 ///< Default char * buffer length for storing mutiple words. Memory intense!
@@ -22,7 +23,7 @@
 #define WIFI_PASSWORD "SuperSecretPassword"  //UPDATE THIS
 
 // Global variable initialization
-datetime_t CurrentTime;
+datetime_t CurrentDateTime;
 char ShortMessage[MaxShotTextLength]; ///< Temp storage for assembling short text messages (Log entries, Error messages,etc)
 
 // Initialize WiFi and Connect to local network
@@ -49,8 +50,8 @@ void initializeWiFi()
 // Query current time from local RTC
 void getRTC()
 {
-    rtc_get_datetime(&CurrentTime);
-    datetime_to_str(ShortMessage, MaxShotTextLength, &CurrentTime);
+    rtc_get_datetime(&CurrentDateTime);
+    datetime_to_str(ShortMessage, MaxShotTextLength, &CurrentDateTime);
     printf("%s", ShortMessage);
 }
 
