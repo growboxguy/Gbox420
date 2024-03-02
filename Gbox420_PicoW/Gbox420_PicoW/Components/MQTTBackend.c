@@ -1,26 +1,14 @@
-/*
- * mqtt.c
- *
- *  Created on: 23. 10. 2013
- *      Author: hp
- */
-
-
-#include "mqtt.h"
+#include "MQTTBackend.h"
 #include <stdint.h>
 #include <string.h>
 
-#include "utils/uartstdio.h"
-
 extern volatile uint32_t msTime;
 
-
-
 err_t recv_callback(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) {
-    //UARTprintf("TCP callback from %d.%d.%d.%d\r\n", ip4_addr1(&(pcb->remote_ip)),ip4_addr2(&(pcb->remote_ip)),ip4_addr3(&(pcb->remote_ip)),ip4_addr4(&(pcb->remote_ip)));
+    //printf("TCP callback from %d.%d.%d.%d\r\n", ip4_addr1(&(pcb->remote_ip)),ip4_addr2(&(pcb->remote_ip)),ip4_addr3(&(pcb->remote_ip)),ip4_addr4(&(pcb->remote_ip)));
     uint8_t *mqttData;
 
-    Mqtt *this = arg;
+    Mqtt *Storage = arg;
 
     //uint8_t strLen = p->tot_len - 4;
     //char out[strLen + 1];
@@ -43,21 +31,21 @@ err_t recv_callback(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) {
     	switch(mqttData[0] & 0xF0)
     	{
     	case MQTT_MSGT_PINGRESP:
-    		UARTprintf("PingResp\n");
+    		printf("PingResp\n");
     		break;
 
     	case MQTT_MSGT_PUBLISH:
 
-    		UARTprintf("Publish in\n");
-    		this->msgReceivedCallback(this, topic, topicLen, data, dataLen);
+    		printf("Publish in\n");
+    		Storage->msgReceivedCallback(Storage, topic, topicLen, data, dataLen);
     		break;
 
     	case MQTT_MSGT_CONACK:
-    		this->connected = 1;
+    		Storage->connected = 1;
     		break;
 
     	default:
-    		UARTprintf("default:\n");
+    		printf("default:\n");
     	}
 
         //
@@ -67,7 +55,7 @@ err_t recv_callback(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) {
         /* No data arrived */
         /* That means the client closes the connection and sent us a packet with FIN flag set to 1. */
         /* We have to cleanup and destroy out TCPConnection. */
-    	//UARTprintf("Connection closed by client.\r\n");
+    	//printf("Connection closed by client.\r\n");
         tcp_close(pcb);
     }
     pbuf_free(p);
@@ -80,14 +68,14 @@ err_t recv_callback(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) {
 err_t accept_callback(void *arg, struct tcp_pcb *npcb, err_t err) {
 
     //LWIP_UNUSED_ARG(arg);
-	Mqtt *this = arg;
+	Mqtt *Storage = arg;
 
     //flag++;
 
-    UARTprintf("Recieve from broker.\n");
-    //UARTprintf("\r\n");
+    printf("Recieve from broker.\n");
+    //printf("\r\n");
 
-	//this->connected = 1;
+	//Storage->connected = 1;
 
     /* Subscribe a receive callback function */
     tcp_recv(npcb, recv_callback);
@@ -96,28 +84,28 @@ err_t accept_callback(void *arg, struct tcp_pcb *npcb, err_t err) {
     return ERR_OK;
 }
 
-void mqttDisconnectForced(Mqtt *this)
+void mqttDisconnectForced(Mqtt *Storage)
 {
-	if(!this->connected)
+	if(!Storage->connected)
 		return;
 
-	UARTprintf("forceDisconnect()\n");
+	printf("forceDisconnect()\n");
 
-	//tcp_close(this->pcb);
-	tcp_abort(this->pcb);
+	//tcp_close(Storage->pcb);
+	tcp_abort(Storage->pcb);
 
-	this->connected = 0;
+	Storage->connected = 0;
 }
 
 
-void mqttInit(Mqtt *this, struct ip_addr serverIp, int port, msgReceived fn, char *devId){
-	this->msgReceivedCallback = fn;
-	//this->pcb = tcp_new();
-	this->server = serverIp;
-	this->port = port;
-	this->connected = 0;
-	this->deviceId = devId;
-	this->autoConnect = 0;
+void mqttInit(Mqtt *Storage, struct ip_addr_t serverIp, int port, msgReceived fn, char *devId){
+	Storage->msgReceivedCallback = fn;
+	//Storage->pcb = tcp_new();
+	Storage->server = serverIp;
+	Storage->port = port;
+	Storage->connected = 0;
+	Storage->deviceId = devId;
+	Storage->autoConnect = 0;
 
 }
 
@@ -129,7 +117,7 @@ conn_err(void *arg, err_t err)
 
   LWIP_UNUSED_ARG(err);
 
-  UARTprintf("conn_err\n");
+  printf("conn_err\n");
 
 }
 
@@ -163,58 +151,58 @@ http_poll(void *arg, struct tcp_pcb *pcb)
       send_data(pcb, hs);
     }
   }*/
-	Mqtt *this = arg;
+	Mqtt *Storage = arg;
 
-	if(!this->connected && this->pollAbortCounter == 4)
+	if(!Storage->connected && Storage->pollAbortCounter == 4)
 	{
-		UARTprintf("http_poll(ABORT!)\n");
+		printf("http_poll(ABORT!)\n");
 		tcp_abort(pcb);
 		return ERR_ABRT;
 	}
 
-	this->pollAbortCounter++;
+	Storage->pollAbortCounter++;
 
-	UARTprintf("http_poll()\n");
+	printf("http_poll()\n");
 
   return ERR_OK;
 }
 
-uint8_t mqttConnect(Mqtt *this) {
+uint8_t mqttConnect(Mqtt *Storage) {
 
-	if(this->connected)
+	if(Storage->connected)
 		return 1;
 
-	this->pollAbortCounter = 0;
+	Storage->pollAbortCounter = 0;
 
-	this->pcb = tcp_new();
-    err_t err= tcp_connect(this->pcb, &(this->server), 1883, accept_callback);
+	Storage->pcb = tcp_new();
+    err_t err= tcp_connect(Storage->pcb, &(Storage->server), 1883, accept_callback);
 
     if(err != ERR_OK){
-    	UARTprintf("Connection Error : %d\r\n",err);
-    	mqttDisconnectForced(this);
+    	printf("Connection Error : %d\r\n",err);
+    	mqttDisconnectForced(Storage);
         return 1;
     } else {
-    	UARTprintf("Connection sucessed..\r\n");
+    	printf("Connection sucessed..\r\n");
     }
 
     //Delay_ms(10);
 
-    tcp_arg(this->pcb, this);
+    tcp_arg(Storage->pcb, Storage);
 
-    tcp_err(this->pcb, conn_err);
-    tcp_poll(this->pcb, http_poll, 4);
-    tcp_accept(this->pcb, &accept_callback);
+    tcp_err(Storage->pcb, conn_err);
+    tcp_poll(Storage->pcb, http_poll, 4);
+    tcp_accept(Storage->pcb, &accept_callback);
 
 
     //device_poll();
 
     // variable header
-    uint8_t var_header[] = {0x00,0x06,0x4d,0x51,0x49,0x73,0x64,0x70,0x03,0x02,0x00,KEEPALIVE/1000,0x00,strlen(this->deviceId)};
+    uint8_t var_header[] = {0x00,0x06,0x4d,0x51,0x49,0x73,0x64,0x70,0x03,0x02,0x00,KEEPALIVE/1000,0x00,strlen(Storage->deviceId)};
 
     // fixed header: 2 bytes, big endian
-    uint8_t fixed_header[] = {MQTTCONNECT,12+strlen(this->deviceId)+2};
+    uint8_t fixed_header[] = {MQTTCONNECT,12+strlen(Storage->deviceId)+2};
 
-    char packet[sizeof(fixed_header)+sizeof(var_header)+strlen(this->deviceId)];
+    char packet[sizeof(fixed_header)+sizeof(var_header)+strlen(Storage->deviceId)];
 
     // Clear memory
     memset(packet,0,sizeof(packet));
@@ -224,21 +212,21 @@ uint8_t mqttConnect(Mqtt *this) {
     // Copy variable header
     memcpy(packet+sizeof(fixed_header),var_header,sizeof(var_header));
     // Copy device name
-    memcpy(packet+sizeof(fixed_header)+sizeof(var_header),this->deviceId,strlen(this->deviceId));
+    memcpy(packet+sizeof(fixed_header)+sizeof(var_header),Storage->deviceId,strlen(Storage->deviceId));
 
     //Send MQTT identification message to broker.
-    err = tcp_write(this->pcb, (void *)packet, sizeof(packet), 1);
+    err = tcp_write(Storage->pcb, (void *)packet, sizeof(packet), 1);
 
     if (err == ERR_OK) {
-        tcp_output(this->pcb);
-        this->lastActivity = msTime;
-        //this->connected = 1;
-        UARTprintf("Identificaiton message sended correctlly...\n");
+        tcp_output(Storage->pcb);
+        Storage->lastActivity = msTime;
+        //Storage->connected = 1;
+        printf("Identificaiton message sended correctlly...\n");
         return 0;
     } else {
-    	UARTprintf("Failed to send the identification message to broker...\n");
-    	UARTprintf("Error is: %d\n",err);
-    	mqttDisconnectForced(this);
+    	printf("Failed to send the identification message to broker...\n");
+    	printf("Error is: %d\n",err);
+    	mqttDisconnectForced(Storage);
         return 1;
     }
 
@@ -246,11 +234,11 @@ uint8_t mqttConnect(Mqtt *this) {
 }
 
 
-uint8_t mqttPublish(Mqtt *this,char* pub_topic, char* msg) {
+uint8_t mqttPublish(Mqtt *Storage,char* pub_topic, char* msg) {
 
-	if(!this->connected)
+	if(!Storage->connected)
 	{
-		UARTprintf("Publish err:no this->connected");
+		printf("Publish err:no Storage->connected");
 		return 1;
 	}
 
@@ -269,15 +257,15 @@ uint8_t mqttPublish(Mqtt *this,char* pub_topic, char* msg) {
     memcpy(packet_pub+sizeof(fixed_header_pub)+sizeof(var_header_pub),msg,strlen(msg));
 
     //Publish message
-    err_t err = tcp_write(this->pcb, (void *)packet_pub, sizeof(packet_pub), 1); //TCP_WRITE_FLAG_MORE
+    err_t err = tcp_write(Storage->pcb, (void *)packet_pub, sizeof(packet_pub), 1); //TCP_WRITE_FLAG_MORE
 
     if (err == ERR_OK) {
-        tcp_output(this->pcb);
-        UARTprintf("Publish: %s ...\r\n", msg);
+        tcp_output(Storage->pcb);
+        printf("Publish: %s ...\r\n", msg);
     } else {
-    	UARTprintf("Failed to publish...\r\n");
-    	UARTprintf("Error is: %d\r\n",err);
-    	mqttDisconnectForced(this);
+    	printf("Failed to publish...\r\n");
+    	printf("Error is: %d\r\n",err);
+    	mqttDisconnectForced(Storage);
         return 1;
     }
     //printf("\r\n");
@@ -304,26 +292,26 @@ close_conn(struct tcp_pcb *pcb)
 }
 
 
-uint8_t mqttDisconnect(Mqtt *this) {
+uint8_t mqttDisconnect(Mqtt *Storage) {
 
-	if(!this->connected)
+	if(!Storage->connected)
 		return 1;
 
     uint8_t packet_224[] = {2,2,4};
-    tcp_write(this->pcb, (void *)packet_224, sizeof(packet_224), 1);
-    tcp_write(this->pcb, (void *)(0), sizeof((0)), 1);
+    tcp_write(Storage->pcb, (void *)packet_224, sizeof(packet_224), 1);
+    tcp_write(Storage->pcb, (void *)(0), sizeof((0)), 1);
     //socket->send((char*)224,sizeof((char*)224));
     //socket->send((uint8_t)0,sizeof((uint8_t)0));
-    tcp_close(this->pcb);
-    //this->lastActivity = timer.read_ms();
-    this->connected = 0;
+    tcp_close(Storage->pcb);
+    //Storage->lastActivity = timer.read_ms();
+    Storage->connected = 0;
 
     return 0;
 }
 
-uint8_t mqttSubscribe(Mqtt *this, char* topic) {
+uint8_t mqttSubscribe(Mqtt *Storage, char* topic) {
 
-    if (!this->connected)
+    if (!Storage->connected)
     	return -1;
 
         uint8_t var_header_topic[] = {0,10};
@@ -344,17 +332,17 @@ uint8_t mqttSubscribe(Mqtt *this, char* topic) {
         memcpy(packet_topic+sizeof(fixed_header_topic)+sizeof(var_header_topic),utf_topic,sizeof(utf_topic));
 
         //Send message
-        err_t err = tcp_write(this->pcb, (void *)packet_topic, sizeof(packet_topic), 1); //TCP_WRITE_FLAG_MORE
+        err_t err = tcp_write(Storage->pcb, (void *)packet_topic, sizeof(packet_topic), 1); //TCP_WRITE_FLAG_MORE
         if (err == ERR_OK) {
-            tcp_output(this->pcb);
-            UARTprintf("Subscribe sucessfull to: %s...\r\n", topic);
+            tcp_output(Storage->pcb);
+            printf("Subscribe sucessfull to: %s...\r\n", topic);
         } else {
-            UARTprintf("Failed to subscribe to: %s...\r\n", topic);
-            UARTprintf("Error is: %d\r\n",err);
-            mqttDisconnectForced(this);
+            printf("Failed to subscribe to: %s...\r\n", topic);
+            printf("Error is: %d\r\n",err);
+            mqttDisconnectForced(Storage);
             return 1;
         }
-        UARTprintf("\r\n");
+        printf("\r\n");
         //device_poll();
 
         return 0;
@@ -363,26 +351,26 @@ uint8_t mqttSubscribe(Mqtt *this, char* topic) {
 
 
 
-int mqttPing(Mqtt *this)
+int mqttPing(Mqtt *Storage)
 {
 	MqttFixedHeader pingReq;
 
-	if(!this->connected)
+	if(!Storage->connected)
 		return -1;
 
 	pingReq.header = MQTT_PINGREQ_HEADER;
 	pingReq.remainingLength = 0x00;
 
     //Publish message
-    err_t err = tcp_write(this->pcb, (void *)&pingReq, sizeof(pingReq), 1); //TCP_WRITE_FLAG_MORE
+    err_t err = tcp_write(Storage->pcb, (void *)&pingReq, sizeof(pingReq), 1); //TCP_WRITE_FLAG_MORE
 
     if (err == ERR_OK) {
-        tcp_output(this->pcb);
-        UARTprintf("Pinreq...\r\n");
+        tcp_output(Storage->pcb);
+        printf("Pinreq...\r\n");
     } else {
-    	UARTprintf("Failed to send PingReq...\r\n");
-    	UARTprintf("Error is: %d\r\n",err);
-    	mqttDisconnectForced(this);
+    	printf("Failed to send PingReq...\r\n");
+    	printf("Error is: %d\r\n",err);
+    	mqttDisconnectForced(Storage);
         return -1;
     }
 
@@ -390,20 +378,20 @@ int mqttPing(Mqtt *this)
     return 1;
 }
 
-uint8_t mqttLive(Mqtt *this) {
+uint8_t mqttLive(Mqtt *Storage) {
 
 
 	uint32_t t = msTime;
-	if (t - this->lastActivity > (KEEPALIVE - 2000)) {
+	if (t - Storage->lastActivity > (KEEPALIVE - 2000)) {
 
-		if (this->connected) {
-			UARTprintf("Sending keep-alive\n");
-			mqttPing(this);
-		} else if(this->autoConnect){
-			mqttConnect(this);
+		if (Storage->connected) {
+			printf("Sending keep-alive\n");
+			mqttPing(Storage);
+		} else if(Storage->autoConnect){
+			mqttConnect(Storage);
 		}
 
-		this->lastActivity = t;
+		Storage->lastActivity = t;
 	}
 
     return 0;
