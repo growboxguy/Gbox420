@@ -24,13 +24,12 @@ add_compile_options(-Wall
         )       
 
 add_executable(Test-Buzzer
-        Test-Buzzer.c
+        Test-Buzzer.cpp
         )
 target_compile_definitions(Test-Buzzer PRIVATE
         )
 target_include_directories(Test-Buzzer PRIVATE 
         ${CMAKE_CURRENT_LIST_DIR}
-        $ENV{PICO_SDK_PATH}/../pico-examples/pico_w/wifi   #include "lwipopts_examples_common.h"
 )
 target_link_libraries(Test-Buzzer
         pico_stdlib
@@ -39,7 +38,6 @@ target_link_libraries(Test-Buzzer
 
 pico_add_extra_outputs(Test-Buzzer)
 
-# enable usb output, disable uart output
-pico_enable_stdio_usb(Test-Buzzer 1)
-pico_enable_stdio_uart(Test-Buzzer 0)
+pico_enable_stdio_usb(Test-Buzzer 1) # enable usb output
+pico_enable_stdio_uart(Test-Buzzer 1) # enable uart output
 
