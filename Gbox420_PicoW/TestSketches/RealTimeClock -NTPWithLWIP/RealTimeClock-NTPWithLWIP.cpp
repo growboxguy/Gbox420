@@ -73,7 +73,7 @@ void rtcTask(void *pvParameters)
     }
 }
 
-void updateRTC(u32_t sec, u32_t frac)
+extern "C" void updateRTC(u32_t sec, u32_t frac)
 {
     printf("NTP callback received\n");
     time_t timestamp = sec;
