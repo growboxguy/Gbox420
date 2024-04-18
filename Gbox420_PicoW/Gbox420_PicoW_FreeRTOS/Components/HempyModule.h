@@ -1,6 +1,6 @@
 #pragma once
 
-///< This class represents a two bucket Hempy setup with common nutrient and waste reservoirs
+///< A two bucket Hempy setup with common nutrient and waste reservoirs
 ///< Responsible for setting up each module, updating their statuses and reporting it
 
 #include "420Module.h"
