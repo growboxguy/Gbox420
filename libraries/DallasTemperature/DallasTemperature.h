@@ -1,7 +1,7 @@
 #ifndef DallasTemperature_h
 #define DallasTemperature_h
 
-#define DALLASTEMPLIBVERSION "4.0.5"
+#define DALLASTEMPLIBVERSION "4.1.0"
 
 // Configuration
 #ifndef REQUIRESNEW
@@ -46,6 +46,14 @@
 #define DEVICE_FAULT_SHORTVDD_F -421.599976
 #define DEVICE_FAULT_SHORTVDD_RAW -32256
 
+#define DEVICE_POWER_ON_RESET_C -251
+#define DEVICE_POWER_ON_RESET_F -419.799988
+#define DEVICE_POWER_ON_RESET_RAW -32128
+
+#define DEVICE_INSUFFICIENT_POWER_C -250
+#define DEVICE_INSUFFICIENT_POWER_F -418.0
+#define DEVICE_INSUFFICIENT_POWER_RAW -32000
+
 // Configuration Constants
 #define MAX_CONVERSION_TIMEOUT 750
 #define MAX_INITIALIZATION_RETRIES 3
@@ -69,7 +77,7 @@ public:
     // Setup & Configuration
     void setOneWire(OneWire*);
     void setPullupPin(uint8_t);
-    void begin(void);
+    void begin(uint8_t* addressBook = nullptr, uint8_t maxDeviceCount = 0);
     bool verifyDeviceCount(void);
 
     // Device Information
