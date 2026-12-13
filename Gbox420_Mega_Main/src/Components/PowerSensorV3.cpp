@@ -2,7 +2,7 @@
 
 PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort) : Common(Name), Parent(Parent)
 {
-  Sensor = new PZEM004Tv30(SerialPort);
+  Sensor = new PZEM004Tv30(*SerialPort);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
   logToSerials(F("PowerSensorV3 ready"), true, 3);
