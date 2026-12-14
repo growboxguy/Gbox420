@@ -7,14 +7,14 @@
  */
 
 #include "Arduino.h"
-#include <avr/wdt.h>                        // Watchdog timer for detecting a crash and automatically resetting the board
-#include <avr/boot.h>                       // Watchdog timer related bug fix
-#include <printf.h>                         // Printing the wireless status message from nRF24L01
-#include "ELClient.h"                       // ESP-link
-#include "ELClientWebServer.h"              // ESP-link - WebServer API
-#include "ELClientCmd.h"                    // ESP-link - Get current time from the internet using NTP
-#include "ELClientRest.h"                   // ESP-link - REST API
-#include "ELClientMqtt.h"                   // ESP-link MQTT protocol for IoT messaging
+#include <avr/wdt.h>  // Watchdog timer for detecting a crash and automatically resetting the board
+#include <avr/boot.h> // Watchdog timer related bug fix
+#include <printf.h>   // Printing the wireless status message from nRF24L01
+// #include "ELClient.h"                       // ESP-link
+// #include "ELClientWebServer.h"              // ESP-link - WebServer API
+// #include "ELClientCmd.h"                    // ESP-link - Get current time from the internet using NTP
+// #include "ELClientRest.h"                   // ESP-link - REST API
+// #include "ELClientMqtt.h"                   // ESP-link MQTT protocol for IoT messaging
 #include <Thread.h>                         // Logic threading for function timing
 #include <StaticThreadController.h>         // Grouping multiple threads
 #include "SerialLog.h"                      // Logging to Serial and ESP-link console
@@ -29,20 +29,20 @@ char ShortMessage[MaxShortTextLength] = ""; ///< Temp storage for assembling sho
 char CurrentTime[MaxWordLength] = "";       ///< Buffer for storing current time in text format
 
 // Component initialization
-HardwareSerial &ArduinoSerial = Serial;      ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-HardwareSerial &ESPSerial = Serial3;         ///< Reference to the ESP Link Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX), Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-ELClient ESPLink(&ESPSerial);                ///< ESP-link. Both SLIP and debug messages are sent to ESP over the ESP Serial link
-ELClientWebServer WebServer(&ESPLink);       ///< ESP-link - WebServer API
-ELClientCmd ESPCmd(&ESPLink);                ///< ESP-link - Helps getting the current time from the internet using NTP
-ELClientRest PushingBoxRestAPI(&ESPLink);    ///< ESP-link - REST API for PushingBox
-ELClientRest HomeAssistantRestAPI(&ESPLink); ///< ESP-link - REST API for HomeAssistant
-ELClientMqtt MqttAPI(&ESPLink);              ///< ESP-link - MQTT protocol for sending and receiving messages
-Settings *ModuleSettings;                    ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
-bool &Debug = *new bool;                     ///< True - Turns on extra debug messages on the Serial Output
-bool &Metric = *new bool;                    ///< True - Use metric units, False - Use imperial units
-bool MqttConnected = false;                  ///< Track the connection state to the MQTT broker configured on the ESP-link's REST/MQTT tab
-bool EspSynced = false;                      ///< Track the synchronization state with ESP-link
-MainModule *Main1;                           ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
+HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
+// HardwareSerial &ESPSerial = Serial3;         ///< Reference to the ESP Link Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX), Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
+// ELClient ESPLink(&ESPSerial);                ///< ESP-link. Both SLIP and debug messages are sent to ESP over the ESP Serial link
+// ELClientWebServer WebServer(&ESPLink);       ///< ESP-link - WebServer API
+// ELClientCmd ESPCmd(&ESPLink);                ///< ESP-link - Helps getting the current time from the internet using NTP
+// ELClientRest PushingBoxRestAPI(&ESPLink);    ///< ESP-link - REST API for PushingBox
+// ELClientRest HomeAssistantRestAPI(&ESPLink); ///< ESP-link - REST API for HomeAssistant
+// ELClientMqtt MqttAPI(&ESPLink);              ///< ESP-link - MQTT protocol for sending and receiving messages
+Settings *ModuleSettings; ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
+bool &Debug = *new bool;  ///< True - Turns on extra debug messages on the Serial Output
+bool &Metric = *new bool; ///< True - Use metric units, False - Use imperial units
+// bool MqttConnected = false;                  ///< Track the connection state to the MQTT broker configured on the ESP-link's REST/MQTT tab
+// bool EspSynced = false;                      ///< Track the synchronization state with ESP-link
+MainModule *Main1; ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
 
@@ -53,9 +53,9 @@ Thread MinuteThread = Thread();                                                 
 StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteThread); ///< Controller for managing the three threads above
 
 void setup()
-{                               ///< Setup code, runs once:
-  ArduinoSerial.begin(115200);  ///< 2560mega console output
-  ESPSerial.begin(115200);      ///< ESP WiFi console output
+{                              ///< Setup code, runs once:
+  ArduinoSerial.begin(115200); ///< 2560mega console output
+  // ESPSerial.begin(115200);      ///< ESP WiFi console output
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
   printf_begin();               ///< Needed to print wireless status to Serial
   delay(3000);
@@ -68,9 +68,9 @@ void setup()
   Debug = ModuleSettings->Debug;    ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 
-  logToSerials(F("Setting up ESP-link connection"), true, 0);
-  checkESPState();
-  // Threads - Setting up how often threads should be triggered and what functions to call when the trigger fires
+  // logToSerials(F("Setting up ESP-link connection"), true, 0);
+  // checkESPState();
+  //  Threads - Setting up how often threads should be triggered and what functions to call when the trigger fires
   logToSerials(F("Setting up refresh threads"), false, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
@@ -107,7 +107,7 @@ void setup()
 void loop()
 {
   ThreadControl.run(); ///< loop only checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
-  ESPLink.Process();   ///< Drain incoming SLIP frames from ESP-link
+  // ESPLink.Process();   ///< Drain incoming SLIP frames from ESP-link
 }
 
 // Threads
@@ -130,7 +130,7 @@ void run1min()
   wdt_reset();
   Main1->run1min();
   getWirelessStatus();
-  checkESPState();
+  // checkESPState();
 }
 
 /**
@@ -145,7 +145,7 @@ void heartBeat()
 
 // Website related functions
 
-void checkESPState()
+/* void checkESPState()
 {
   if (!EspSynced)
   {
@@ -166,12 +166,9 @@ void checkESPState()
       logToSerials(F("ESP-link failed"), true, 1);
     }
   }
-}
+} */
 
-/**
-  \brief (re-)Initialize the ESP-link connection
-*/
-void resetWebServer()
+/* void resetWebServer()
 {
   EspSynced = false; // triggers resync on next run1min()
 }
@@ -187,7 +184,6 @@ void setupLinkHandlers()
   {
     logToSerials(F("failed"), true, 1);
   }
-  /*
  if (HomeAssistantRestAPI.begin(HomeAssistantServerIP, HomeAssistantServerPort, true) == 0) ///< Pre-setup RestAPI with Home Assistant (Not actual connection)
  {
    HomeAssistantRestAPI.setContentType("application/json");
@@ -197,32 +193,33 @@ void setupLinkHandlers()
  }
  else
    logToSerials(F("HomeAssistant RestAPI failed"), true, 2); ///< If begin returns a negative number the initialization failed
- */
 
-  WebServer.setup();
-  URLHandler *GrowBoxHandler = WebServer.createURLHandler("/Main.html.json"); ///< setup handling request from GrowBox.html
+
+  //WebServer.setup();
+  URLHandler *GrowBoxHandler = //WebServer.createURLHandler("/Main.html.json"); ///< setup handling request from GrowBox.html
   GrowBoxHandler->loadCb.attach(&loadCallback);                               ///< GrowBox tab - Called then the website loads initially
   GrowBoxHandler->refreshCb.attach(&refreshCallback);                         ///< GrowBox tab - Called periodically to refresh website content
   GrowBoxHandler->buttonCb.attach(&buttonCallback);                           ///< GrowBox tab - Called when a button is pressed on the website
   GrowBoxHandler->setFieldCb.attach(&fieldCallback);                          ///< GrowBox tab - Called when a field is changed on the website
 
-  URLHandler *SettingsHandler = WebServer.createURLHandler("/Settings.html.json"); ///< setup handling request from Settings.html
+  URLHandler *SettingsHandler = //WebServer.createURLHandler("/Settings.html.json"); ///< setup handling request from Settings.html
   SettingsHandler->loadCb.attach(&settingsLoadCallback);                           ///< Settings tab - Called then the website loads initially
   SettingsHandler->refreshCb.attach(&settingsRefreshCallback);                     ///< Settings tab - Called periodically to refresh website content
   SettingsHandler->buttonCb.attach(&settingsButtonCallback);                       ///< Settings tab - Called when a button is pressed on the website
   SettingsHandler->setFieldCb.attach(&settingsFieldCallback);                      ///< Settings tab - Called when a field is changed on the website
 
-  URLHandler *HempyHandler = WebServer.createURLHandler("/Hempy.html.json"); ///< setup handling request from Hempy.html (embeds the Stand-alone Hempy module's web interface)
+  URLHandler *HempyHandler = //WebServer.createURLHandler("/Hempy.html.json"); ///< setup handling request from Hempy.html (embeds the Stand-alone Hempy module's web interface)
   HempyHandler->loadCb.attach(&ignoreCallback);                              ///< Ignore event, handled by the Stand-alone Hempy module
   HempyHandler->refreshCb.attach(&ignoreCallback);                           ///< Ignore event, handled by the Stand-alone Hempy module
 
   logToSerials(F("ESP-link ready"), true, 0);
 }
+*/
 
 /**
   \brief Sets up the MQTT relay
 */
-void setupMqtt()
+/* void setupMqtt()
 {
   MqttAPI.connectedCb.attach(mqttConnected);
   MqttAPI.disconnectedCb.attach(mqttDisconnected);
@@ -233,9 +230,9 @@ void setupMqtt()
   strcat(ShortMessage, MqttLwtTopic);
   MqttAPI.lwt(ShortMessage, MqttLwtMessage, 0, 1); //(topic,message,qos,retain) declares what message should be sent on it's behalf by the broker after Gbox420 has gone offline.
   MqttAPI.setup();
-}
+} */
 
-void mqttConnected(__attribute__((unused)) void *response)
+/* void mqttConnected(__attribute__((unused)) void *response)
 {
   MqttAPI.subscribe(MqttSubTopic);
   MqttConnected = true;
@@ -271,12 +268,12 @@ void mqttReceived(void *response)
 }
 
 static bool SyncInProgress = false; ///< True if an time sync is in progress
-
+ */
 /**
   \brief Non-blocking NTP time check over ESP-link for TimeLib setSyncProvider()
   \details Guards repeated now() calls during an unsynced outage; uses real NTP time when available and seeds ESP uptime only if unset
 */
-time_t getNtpTime()
+/* time_t getNtpTime()
 {
   static uint32_t LastAttemptMs = 0;           ///< Timestamp of last ESPCmd.GetTime() call (ms)
   const uint32_t MinRetryGapMs = 5000UL;       ///< Minimum gap between ESPCmd.GetTime() calls (ms)
@@ -314,31 +311,31 @@ time_t getNtpTime()
   }
 
   return 0; ///< Keep existing clock unchanged
-}
+} */
 
 /**
   \brief Called when a website is loading on the ESP-link webserver
   \param Url - HTML filename that is getting loaded
 */
-void loadCallback(__attribute__((unused)) char *Url)
+/* void loadCallback(__attribute__((unused)) char *Url)
 {
   Main1->websiteLoadEventTrigger(Url); // Runs through all components that are subscribed to this event
-}
+} */
 
 /**
   \brief Called when a website is refreshing on the ESP-link webserver
   \param Url - HTML filename that is refreshinging
 */
-void refreshCallback(__attribute__((unused)) char *Url)
+/* void refreshCallback(__attribute__((unused)) char *Url)
 {
   Main1->websiteRefreshEventTrigger(Url);
-}
+} */
 
 /**
   \brief Called when a button is pressed.
   \param Button - ID of the button HTML element
 */
-void buttonCallback(char *Button)
+/* void buttonCallback(char *Button)
 {
   logToSerials(F("ESP button:"), false, 0);
   if (strcmp_P(Button, (PGM_P)F("RestoreDef")) == 0)
@@ -356,17 +353,17 @@ void buttonCallback(char *Button)
   \brief Called when a field on the website is submitted
   \param Field - Name of the input HTML element
 */
-void fieldCallback(char *Field)
+/* void fieldCallback(char *Field)
 { ///< Called when any field on the website is updated.
   logToSerials(F("ESP field:"), false, 0);
-  Main1->commandEventTrigger(Field, WebServer.getArgString());
+  Main1->commandEventTrigger(Field, //WebServer.getArgString());
   saveSettings(ModuleSettings);
 }
 
 /**
   \brief Called when the /Settings.html website is loading on the ESP-link webserver
 */
-void settingsLoadCallback(__attribute__((unused)) char *Url)
+/* void settingsLoadCallback(__attribute__((unused)) char *Url)
 {
   Main1->settingsEvent_Load(Url); // Runs through all components that are subscribed to this event
 }
@@ -374,7 +371,7 @@ void settingsLoadCallback(__attribute__((unused)) char *Url)
 /**
   \brief Called when the /Settings.html website is refreshing on the ESP-link webserver
 */
-void settingsRefreshCallback(__attribute__((unused)) char *Url)
+/* void settingsRefreshCallback(__attribute__((unused)) char *Url)
 {
   Main1->settingsEvent_Refresh(Url);
 }
@@ -383,7 +380,7 @@ void settingsRefreshCallback(__attribute__((unused)) char *Url)
   \brief Called when a button is pressed on the /Settings.html web page.
   \param Button - ID of the button HTML element
 */
-void settingsButtonCallback(char *Button)
+/* void settingsButtonCallback(char *Button)
 {
   if (Debug)
   {
@@ -405,17 +402,17 @@ void settingsButtonCallback(char *Button)
   \brief Called when a field on the /Settings.html website is submitted
   \param Field - Name of the input HTML element
 */
-void settingsFieldCallback(char *Field)
+/* void settingsFieldCallback(char *Field)
 {
   if (Debug)
   {
     logToSerials(F("Settings field:"), false, 0);
     logToSerials(&Field, true, 1);
   }
-  Main1->settingsEvent_Command(Field, WebServer.getArgString());
+  Main1->settingsEvent_Command(Field, //WebServer.getArgString());
   saveSettings(ModuleSettings);
 }
-
+*/
 /**
   \brief Prints the nRF24L01+ wireless transceiver's status to the Serial log
 */
@@ -427,11 +424,4 @@ void getWirelessStatus()
     Wireless.printPrettyDetails();
     logToSerials(F(""), true, 0);
   }
-}
-
-/**
-  \brief Ignores the incoming load/refresh event. Used when embedding another module's web interface that already handles the event
-*/
-void ignoreCallback(__attribute__((unused)) char *Url)
-{
 }

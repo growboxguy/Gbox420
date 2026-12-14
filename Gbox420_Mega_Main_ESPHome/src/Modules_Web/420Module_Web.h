@@ -15,10 +15,10 @@
 
 ///< Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted by the Main module
 
-extern ELClientWebServer WebServer;
-extern ELClientRest PushingBoxRestAPI; //, HomeAssistantRestAPI;
-extern ELClientMqtt MqttAPI;
-extern bool MqttConnected;
+//extern ELClientWebServer WebServer;
+//extern ELClientRest PushingBoxRestAPI; //, HomeAssistantRestAPI;
+//extern ELClientMqtt MqttAPI;
+//extern bool MqttConnected;
 class Sound_Web;
 
 class Module_Web : virtual public Common_Web, virtual public Module

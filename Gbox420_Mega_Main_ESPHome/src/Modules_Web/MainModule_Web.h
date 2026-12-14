@@ -4,7 +4,7 @@
 ///< Responsible for setting up each module, updating their statuses and reporting it
 
 #include "420Module_Web.h"
-#include "ELClientRest.h" ///< ESP-link - REST API
+//#include "ELClientRest.h" ///< ESP-link - REST API
 #include "RF24.h"
 
 // forward declaration of classes
@@ -22,7 +22,7 @@ class AeroModule_Web;
 class ACMotorModule_Web;
 class ReservoirModule_Web;
 
-extern ELClientRest PushingBoxRestAPI; //,HomeAssistantRestAPI;
+//extern ELClientRest PushingBoxRestAPI; //,HomeAssistantRestAPI;
 
 class MainModule : virtual public Common_Web, virtual public Module_Web
 {

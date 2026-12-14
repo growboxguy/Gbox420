@@ -229,29 +229,29 @@ char *Module_Web::settingsToJSON()
 ///< ESP-link web interface functions
 void Module_Web::settingsEvent_Load(__attribute__((unused)) char *Url)
 {
-  WebServer.setArgInt(F("Debug"), Debug);
-  WebServer.setArgInt(F("Metric"), Metric);
-  WebServer.setArgInt(F("Date"), *SerialReportDate);
-  WebServer.setArgInt(F("Mem"), *SerialReportMemory);
-  WebServer.setArgInt(F("JSON"), *SerialReportJSON);
-  WebServer.setArgInt(F("JSONF"), *SerialReportJSONFriendly);
-  WebServer.setArgInt(F("Wire"), *SerialReportWireless);
-  WebServer.setArgBoolean(F("Sheets"), *ReportToGoogleSheets);
-  WebServer.setArgInt(F("SheetsF"), *SheetsReportingFrequency);
-  WebServer.setArgString(F("Relay"), PushingBoxLogRelayID);
-  WebServer.setArgBoolean(F("MQTT"), *ReportToMqtt);
-  WebServer.setArgInt(F("MQTTF"), *MQTTReportFrequency);
-  WebServer.setArgString(F("MPT"), MqttPubTopic);
-  WebServer.setArgString(F("MST"), MqttSubTopic);
-  WebServer.setArgString(F("MLT"), MqttLwtTopic);
-  WebServer.setArgString(F("MLM"), MqttLwtMessage);
-  WebServer.setArgInt(getSoundObject()->getName(F("E"), true), getSoundObject()->getEnabledState());
+  //WebServer.setArgInt(F("Debug"), Debug);
+  //WebServer.setArgInt(F("Metric"), Metric);
+  //WebServer.setArgInt(F("Date"), *SerialReportDate);
+  //WebServer.setArgInt(F("Mem"), *SerialReportMemory);
+  //WebServer.setArgInt(F("JSON"), *SerialReportJSON);
+  //WebServer.setArgInt(F("JSONF"), *SerialReportJSONFriendly);
+  //WebServer.setArgInt(F("Wire"), *SerialReportWireless);
+  //WebServer.setArgBoolean(F("Sheets"), *ReportToGoogleSheets);
+  //WebServer.setArgInt(F("SheetsF"), *SheetsReportingFrequency);
+  //WebServer.setArgString(F("Relay"), PushingBoxLogRelayID);
+  //WebServer.setArgBoolean(F("MQTT"), *ReportToMqtt);
+  //WebServer.setArgInt(F("MQTTF"), *MQTTReportFrequency);
+  //WebServer.setArgString(F("MPT"), MqttPubTopic);
+  //WebServer.setArgString(F("MST"), MqttSubTopic);
+  //WebServer.setArgString(F("MLT"), MqttLwtTopic);
+  //WebServer.setArgString(F("MLM"), MqttLwtMessage);
+  //WebServer.setArgInt(getSoundObject()->getName(F("E"), true), getSoundObject()->getEnabledState());
 }
 
 void Module_Web::settingsEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  WebServer.setArgString(F("Time"), getFormattedTime(false));  ///< Current time
-  WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
+  //WebServer.setArgString(F("Time"), getFormattedTime(false));  ///< Current time
+  //WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
 }
 
 /**
@@ -339,15 +339,15 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   }
   else if (strcmp_P(Command, (PGM_P)F("MPT")) == 0)
   {
-    setMqttPublishTopic(Data);
+   ; //setMqttPublishTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MST")) == 0)
   {
-    setMqttSubscribeTopic(Data);
+   ; //setMqttSubscribeTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MLT")) == 0)
   {
-    setMQTTLWTTopic(Data);
+   ; //setMQTTLWTTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MLM")) == 0)
   {
@@ -388,7 +388,7 @@ void Module_Web::relayToGoogleSheets(const char *JSONData)
     logToSerials(F("REST API reporting: api.pushingbox.com"), false, 2);
     logToSerials(&JSONData, true, 0);
   }
-  PushingBoxRestAPI.get(JSONData); ///< PushingBoxRestAPI will append http://api.pushingbox.com/ in front of the command
+  //PushingBoxRestAPI.get(JSONData); ///< PushingBoxRestAPI will append http://api.pushingbox.com/ in front of the command
 }
 
 /**
@@ -405,11 +405,11 @@ void Module_Web::mqttPublish(char (*JSONData)[MaxLongTextLength])
     logToSerials(&(MqttPubTopic), false, 1);
     logToSerials(JSONData, true, 0);
   }
-  if (MqttConnected)
+ // if (MqttConnected)
   {
-    MqttAPI.publish(MqttPubTopic, *JSONData, 0, 1); //(topic,message,qos (Only level 0 supported),retain )
+   // MqttAPI.publish(MqttPubTopic, *JSONData, 0, 1); //(topic,message,qos (Only level 0 supported),retain )
   }
-  else
+  //else
   {
     if (Debug)
     {
@@ -590,11 +590,11 @@ void Module_Web::reportToMqttTrigger(bool ForceRun)
   if ((*ReportToMqtt && MQTTTriggerCounter++ % (*MQTTReportFrequency / 5) == 0) || ForceRun)
   {
     runReport(false, true, true, true); //< Loads a JSON Log to LongMessage buffer
-    mqttPublish(&LongMessage);          //< Publish Log via ESP MQTT API
+   // mqttPublish(&LongMessage);          //< Publish Log via ESP MQTT API
     eventLogToJSON(true, true);         //< Loads the EventLog as a JSON
-    mqttPublish(&LongMessage);          //< Publish the EventLog via ESP MQTT API
+    //mqttPublish(&LongMessage);          //< Publish the EventLog via ESP MQTT API
     settingsToJSON();                   //< Loads the module settings as a JSON to the LongMessage buffer
-    mqttPublish(&LongMessage);          //< Publish the Settings via ESP MQTT API
+   // mqttPublish(&LongMessage);          //< Publish the Settings via ESP MQTT API
   }
 }
 
