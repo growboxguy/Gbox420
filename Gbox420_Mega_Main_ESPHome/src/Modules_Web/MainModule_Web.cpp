@@ -81,8 +81,8 @@ void MainModule::websiteEvent_Load(__attribute__((unused)) char *Url)
 
 void MainModule::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  WebServer.setArgString(F("Time"), getFormattedTime(false));
-  WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
+  //WebServer.setArgString(F("Time"), getFormattedTime(false));
+  //WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
 }
 
 /**

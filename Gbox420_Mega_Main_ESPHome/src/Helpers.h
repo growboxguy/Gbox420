@@ -8,8 +8,8 @@
 #pragma once
 
 #include "Arduino.h"
-#include "TimeLib.h"    // Keeping track of time
-#include "avr/wdt.h"    // Watchdog timer
+#include "TimeLib.h" // Keeping track of time
+#include "avr/wdt.h" // Watchdog timer
 #include "../SerialLog.h"
 #include "../Settings.h" // Storing/reading defaults
 
@@ -91,7 +91,7 @@ enum class LightStates
 };
 
 extern HardwareSerial &ArduinoSerial;
-extern HardwareSerial &ESPSerial;
+// extern HardwareSerial &ESPSerial;
 extern char CurrentTime[MaxWordLength];
 extern char ShortMessage[MaxShortTextLength];
 extern char LongMessage[MaxLongTextLength];

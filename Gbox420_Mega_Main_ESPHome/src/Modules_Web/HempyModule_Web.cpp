@@ -98,38 +98,38 @@ void HempyModule_Web::report(bool FriendlyFormat)
 void HempyModule_Web::websiteEvent_Load(__attribute__((unused)) char *Url)
 {
   // Bucket1
-  WebServer.setArgString(getName(F("B1SW"), true), toText(HempyBucket1Command2ToSend.StartWeight));
-  WebServer.setArgString(getName(F("B1WI"), true), toText(HempyBucket1Command2ToSend.WateringIncrement));
-  WebServer.setArgString(getName(F("B1ET"), true), toText(HempyBucket1Command2ToSend.EvaporationTarget));
-  WebServer.setArgString(getName(F("B1DT"), true), toText(HempyBucket1Command2ToSend.DrainTargetWeight));
-  WebServer.setArgString(getName(F("B1MW"), true), toText(HempyBucket1Command2ToSend.MaxWeight));
-  WebServer.setArgInt(getName(F("B1PS"), true), HempyBucket1Command1ToSend.PumpSpeed);
-  WebServer.setArgInt(getName(F("B1T"), true), HempyBucket1Command1ToSend.PumpTimeOut);
-  WebServer.setArgInt(getName(F("B1D"), true), HempyBucket1Command1ToSend.DrainWaitTime);
-  WebServer.setArgString(getName(F("B1DW"), true), toText(HempyBucket1Response1Received.DryWeight));
+  //WebServer.setArgString(getName(F("B1SW"), true), toText(HempyBucket1Command2ToSend.StartWeight));
+  //WebServer.setArgString(getName(F("B1WI"), true), toText(HempyBucket1Command2ToSend.WateringIncrement));
+  //WebServer.setArgString(getName(F("B1ET"), true), toText(HempyBucket1Command2ToSend.EvaporationTarget));
+  //WebServer.setArgString(getName(F("B1DT"), true), toText(HempyBucket1Command2ToSend.DrainTargetWeight));
+  //WebServer.setArgString(getName(F("B1MW"), true), toText(HempyBucket1Command2ToSend.MaxWeight));
+  //WebServer.setArgInt(getName(F("B1PS"), true), HempyBucket1Command1ToSend.PumpSpeed);
+  //WebServer.setArgInt(getName(F("B1T"), true), HempyBucket1Command1ToSend.PumpTimeOut);
+  //WebServer.setArgInt(getName(F("B1D"), true), HempyBucket1Command1ToSend.DrainWaitTime);
+  //WebServer.setArgString(getName(F("B1DW"), true), toText(HempyBucket1Response1Received.DryWeight));
   // Bucket2
-  WebServer.setArgString(getName(F("B2SW"), true), toText(HempyBucket2Command2ToSend.StartWeight));
-  WebServer.setArgString(getName(F("B2WI"), true), toText(HempyBucket2Command2ToSend.WateringIncrement));
-  WebServer.setArgString(getName(F("B2ET"), true), toText(HempyBucket2Command2ToSend.EvaporationTarget));
-  WebServer.setArgString(getName(F("B2DT"), true), toText(HempyBucket2Command2ToSend.DrainTargetWeight));
-  WebServer.setArgString(getName(F("B2MW"), true), toText(HempyBucket2Command2ToSend.MaxWeight));
-  WebServer.setArgInt(getName(F("B2PS"), true), HempyBucket2Command1ToSend.PumpSpeed);
-  WebServer.setArgInt(getName(F("B2T"), true), HempyBucket2Command1ToSend.PumpTimeOut);
-  WebServer.setArgInt(getName(F("B2D"), true), HempyBucket2Command1ToSend.DrainWaitTime);
-  WebServer.setArgString(getName(F("B2DW"), true), toText(HempyBucket2Response1Received.DryWeight));
+  //WebServer.setArgString(getName(F("B2SW"), true), toText(HempyBucket2Command2ToSend.StartWeight));
+  //WebServer.setArgString(getName(F("B2WI"), true), toText(HempyBucket2Command2ToSend.WateringIncrement));
+  //WebServer.setArgString(getName(F("B2ET"), true), toText(HempyBucket2Command2ToSend.EvaporationTarget));
+  //WebServer.setArgString(getName(F("B2DT"), true), toText(HempyBucket2Command2ToSend.DrainTargetWeight));
+  //WebServer.setArgString(getName(F("B2MW"), true), toText(HempyBucket2Command2ToSend.MaxWeight));
+  //WebServer.setArgInt(getName(F("B2PS"), true), HempyBucket2Command1ToSend.PumpSpeed);
+  //WebServer.setArgInt(getName(F("B2T"), true), HempyBucket2Command1ToSend.PumpTimeOut);
+  //WebServer.setArgInt(getName(F("B2D"), true), HempyBucket2Command1ToSend.DrainWaitTime);
+  //WebServer.setArgString(getName(F("B2DW"), true), toText(HempyBucket2Response1Received.DryWeight));
 }
 
 void HempyModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
-  WebServer.setArgString(getName(F("B1W"), true), toText_weight(HempyBucket1Response1Received.WeightB));
-  WebServer.setArgString(getName(F("B1DWW"), true), toText(HempyBucket1Response1Received.DryWeight, "/", HempyBucket1Response1Received.WetWeight));
-  WebServer.setArgString(getName(F("B1S"), true), toText_hempyState(HempyBucket1Response1Received.HempyState));
-  WebServer.setArgString(getName(F("B1P"), true), toText_waterPumpState(HempyBucket1Response1Received.PumpState));
-  WebServer.setArgString(getName(F("B2W"), true), toText_weight(HempyBucket2Response1Received.WeightB));
-  WebServer.setArgString(getName(F("B2DWW"), true), toText(HempyBucket2Response1Received.DryWeight, "/", HempyBucket2Response1Received.WetWeight));
-  WebServer.setArgString(getName(F("B2S"), true), toText_hempyState(HempyBucket2Response1Received.HempyState));
-  WebServer.setArgString(getName(F("B2P"), true), toText_waterPumpState(HempyBucket2Response1Received.PumpState));
+  //WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
+  //WebServer.setArgString(getName(F("B1W"), true), toText_weight(HempyBucket1Response1Received.WeightB));
+  //WebServer.setArgString(getName(F("B1DWW"), true), toText(HempyBucket1Response1Received.DryWeight, "/", HempyBucket1Response1Received.WetWeight));
+  //WebServer.setArgString(getName(F("B1S"), true), toText_hempyState(HempyBucket1Response1Received.HempyState));
+  //WebServer.setArgString(getName(F("B1P"), true), toText_waterPumpState(HempyBucket1Response1Received.PumpState));
+  //WebServer.setArgString(getName(F("B2W"), true), toText_weight(HempyBucket2Response1Received.WeightB));
+  //WebServer.setArgString(getName(F("B2DWW"), true), toText(HempyBucket2Response1Received.DryWeight, "/", HempyBucket2Response1Received.WetWeight));
+  //WebServer.setArgString(getName(F("B2S"), true), toText_hempyState(HempyBucket2Response1Received.HempyState));
+  //WebServer.setArgString(getName(F("B2P"), true), toText_waterPumpState(HempyBucket2Response1Received.PumpState));
 }
 
 bool HempyModule_Web::commandEvent(char *Command, char *Data)

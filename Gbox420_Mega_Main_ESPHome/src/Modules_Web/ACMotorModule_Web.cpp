@@ -43,14 +43,14 @@ void ACMotorModule_Web::report(bool FriendlyFormat)
 
 void ACMotorModule_Web::websiteEvent_Load(__attribute__((unused)) char *Url)
 {
-  WebServer.setArgInt(getName(F("Sp"), true), ACMotorCommand1ToSend.Speed);
+  //WebServer.setArgInt(getName(F("Sp"), true), ACMotorCommand1ToSend.Speed);
 }
 
 void ACMotorModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
-  WebServer.setArgString(getName(F("R"), true), toText_rpm(ACMotorResponse1Received.RPM));
-  WebServer.setArgString(getName(F("St"), true), toText_ACMotorState(ACMotorResponse1Received.ACMotorState));
+  //WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
+  //WebServer.setArgString(getName(F("R"), true), toText_rpm(ACMotorResponse1Received.RPM));
+  //WebServer.setArgString(getName(F("St"), true), toText_ACMotorState(ACMotorResponse1Received.ACMotorState));
 }
 
 bool ACMotorModule_Web::commandEvent(char *Command, char *Data)

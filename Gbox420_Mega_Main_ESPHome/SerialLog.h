@@ -9,7 +9,7 @@
 #include "Arduino.h"
 
 extern HardwareSerial &ArduinoSerial;
-extern HardwareSerial &ESPSerial;
+// extern HardwareSerial &ESPSerial;
 
 /**
  * @brief Logs a Flash-resident string to both serial consoles.
@@ -25,15 +25,15 @@ void logToSerials(logLine *ToPrint, bool BreakLine = true, uint8_t Indent = 3)
   while (Indent > 0)
   {
     ArduinoSerial.print(F(" "));
-    ESPSerial.print(F(" "));
+    // ESPSerial.print(F(" "));
     Indent--;
   }
   ArduinoSerial.print((*ToPrint));
-  ESPSerial.print((*ToPrint));
+  // ESPSerial.print((*ToPrint));
   if (BreakLine)
   {
     ArduinoSerial.println();
-    ESPSerial.println();
+    // ESPSerial.println();
   }
 }
 
@@ -50,14 +50,14 @@ void logToSerials(logLine &ToPrint, bool BreakLine = true, uint8_t Indent = 3)
   while (Indent > 0)
   {
     ArduinoSerial.print(F(" "));
-    ESPSerial.print(F(" "));
+    // ESPSerial.print(F(" "));
     Indent--;
   }
   ArduinoSerial.print(ToPrint);
-  ESPSerial.print(ToPrint);
+  // ESPSerial.print(ToPrint);
   if (BreakLine)
   {
     ArduinoSerial.println();
-    ESPSerial.println();
+    // ESPSerial.println();
   }
 }
