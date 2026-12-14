@@ -10,7 +10,6 @@
 #include <avr/wdt.h>                        // Watchdog timer for detecting a crash and automatically resetting the board
 #include <avr/boot.h>                       // Watchdog timer related bug fix
 #include <printf.h>                         // Printing the wireless status message from nRF24L01
-#include <TimerThree.h>                     // Interrupt handling for the web server
 #include "ELClient.h"                       // ESP-link
 #include "ELClientWebServer.h"              // ESP-link - WebServer API
 #include "ELClientCmd.h"                    // ESP-link - Get current time from the internet using NTP
@@ -42,6 +41,7 @@ Settings *ModuleSettings;                    ///< This object will store the set
 bool &Debug = *new bool;                     ///< True - Turns on extra debug messages on the Serial Output
 bool &Metric = *new bool;                    ///< True - Use metric units, False - Use imperial units
 bool MqttConnected = false;                  ///< Track the connection state to the MQTT broker configured on the ESP-link's REST/MQTT tab
+bool EspSynced = false;                      ///< Track the synchronization state with ESP-link
 MainModule *Main1;                           ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
@@ -53,15 +53,14 @@ Thread MinuteThread = Thread();                                                 
 StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteThread); ///< Controller for managing the three threads above
 
 void setup()
-{                                                       ///< Setup code, runs once:
-  ArduinoSerial.begin(115200);                          ///< 2560mega console output
-  ESPSerial.begin(115200);                              ///< ESP WiFi console output
-  pinMode(LED_BUILTIN, OUTPUT);                         ///< Onboard LED - Heartbeat every second to confirm code is running
-  printf_begin();                                       ///< Needed to print wireless status to Serial
+{                               ///< Setup code, runs once:
+  ArduinoSerial.begin(115200);  ///< 2560mega console output
+  ESPSerial.begin(115200);      ///< ESP WiFi console output
+  pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
+  printf_begin();               ///< Needed to print wireless status to Serial
+  delay(3000);
   logToSerials(F(""), true, 0);                         ///< New line
   logToSerials(F("Main module initializing"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
-  wdt_enable(WDTO_8S);                                  ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
-  boot_rww_enable();                                    ///< fix watchdog not loading sketch after a reset error on Mega2560
 
   // Loading settings from EEPROM
   logToSerials(F("Loading settings"), true, 0);
@@ -70,14 +69,7 @@ void setup()
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 
   logToSerials(F("Setting up ESP-link connection"), true, 0);
-  ESPLink.resetCb = &resetWebServer; ///< Callback subscription: What to do when WiFi reconnects
-  resetWebServer();                  ///< Reset the WebServer
-  setSyncProvider(getNtpTime);       ///< Set the function for updating time from NTP server
-  setSyncInterval(86400);            ///< Sync time every day
-  if ((ModuleSettings->Main1).ReportToMqtt)
-  {
-    setupMqtt(); // MQTT message relay setup. Logs "ConnectedCB is XXXX" to serial if successful
-  }
+  checkESPState();
   // Threads - Setting up how often threads should be triggered and what functions to call when the trigger fires
   logToSerials(F("Setting up refresh threads"), false, 0);
   OneSecThread.setInterval(1000);
@@ -86,13 +78,6 @@ void setup()
   FiveSecThread.onRun(run5sec);
   MinuteThread.setInterval(60000);
   MinuteThread.onRun(run1min);
-  logToSerials(F("done"), true, 3);
-
-  // Start interrupts to handle request from ESP-link firmware
-  logToSerials(F("Setting up interrupt handler"), false, 0);
-  Timer3.initialize(500); ///< check every 0.5sec, using a larger interval can cause web requests to time out
-  Timer3.attachInterrupt(processTimeCriticalStuff);
-  Timer3.start();
   logToSerials(F("done"), true, 3);
 
   // Initialize wireless communication with remote Modules
@@ -113,17 +98,16 @@ void setup()
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
 
   //   sendEmailAlert(F("Grow%20box%20(re)started"));
+
+  wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
+  boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
   logToSerials(F("Setup ready, starting loops:"), true, 0);
 }
 
 void loop()
 {
   ThreadControl.run(); ///< loop only checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
-}
-
-void processTimeCriticalStuff()
-{
-  ESPLink.Process(); ///< Interrupt calls this every 0.5 sec to process any request coming from the ESP-Link hosted webpage. Uses Serial Line Internet Protocol (SLIP)
+  ESPLink.Process();   ///< Drain incoming SLIP frames from ESP-link
 }
 
 // Threads
@@ -146,6 +130,7 @@ void run1min()
   wdt_reset();
   Main1->run1min();
   getWirelessStatus();
+  checkESPState();
 }
 
 /**
@@ -160,51 +145,78 @@ void heartBeat()
 
 // Website related functions
 
+void checkESPState()
+{
+  if (!EspSynced)
+  {
+    logToSerials(F("(re)Connecting ESP-link"), true, 0);
+    if (ESPLink.Sync())
+    {
+      ESPLink.resetCb = &resetWebServer; ///< Callback subscription: What to do when WiFi reconnects
+      setSyncProvider(getNtpTime);       ///< Set the function for updating time from NTP server
+      setupLinkHandlers();
+      if ((ModuleSettings->Main1).ReportToMqtt)
+      {
+        setupMqtt(); // MQTT message relay setup. Logs "ConnectedCB is XXXX" to serial if successful
+      }
+      EspSynced = true;
+    }
+    else
+    {
+      logToSerials(F("ESP-link failed"), true, 1);
+    }
+  }
+}
+
 /**
   \brief (re-)Initialize the ESP-link connection
 */
 void resetWebServer()
-{ ///<  Callback made from esp-link to notify that it has just come out of a reset
-  logToSerials(F("(re)Connecting ESP-link"), false, 1);
-  while (!ESPLink.Sync())
-  {
-    logToSerials(F("."), false, 0);
-    delay(1000);
-  };
-  logToSerials(F(""), true, 0);                           ///< line break
-  if (PushingBoxRestAPI.begin("api.pushingbox.com") == 0) ///< Pre-setup PushingBox relay to Google Sheets (Not actual connection)
-  {
-    logToSerials(F("PushingBox RestAPI ready"), true, 2);
-  }
-  else
-    logToSerials(F("PushingBox RestAPI failed"), true, 2); ///< If begin returns a negative number the initialization failed
-  /*
-  if (HomeAssistantRestAPI.begin(HomeAssistantServerIP, HomeAssistantServerPort, true) == 0) ///< Pre-setup RestAPI with Home Assistant (Not actual connection)
-  {
-    HomeAssistantRestAPI.setContentType("application/json");
-    HomeAssistantRestAPI.setHeader(HomeAssistantServerToken);
+{
+  EspSynced = false; // triggers resync on next run1min()
+}
 
-    logToSerials(F("HomeAssistant RestAPI ready"), true, 2);
+void setupLinkHandlers()
+{
+  logToSerials(F("PushingBox RestAPI"), false, 1);
+  if (PushingBoxRestAPI.begin("api.pushingbox.com") == 0)
+  {
+    logToSerials(F("ready"), true, 1);
   }
   else
-    logToSerials(F("HomeAssistant RestAPI failed"), true, 2); ///< If begin returns a negative number the initialization failed
-  */
+  {
+    logToSerials(F("failed"), true, 1);
+  }
+  /*
+ if (HomeAssistantRestAPI.begin(HomeAssistantServerIP, HomeAssistantServerPort, true) == 0) ///< Pre-setup RestAPI with Home Assistant (Not actual connection)
+ {
+   HomeAssistantRestAPI.setContentType("application/json");
+   HomeAssistantRestAPI.setHeader(HomeAssistantServerToken);
+
+   logToSerials(F("HomeAssistant RestAPI ready"), true, 2);
+ }
+ else
+   logToSerials(F("HomeAssistant RestAPI failed"), true, 2); ///< If begin returns a negative number the initialization failed
+ */
+
   WebServer.setup();
-  URLHandler *GrowBoxHandler = WebServer.createURLHandler("/Main.html.json");      ///< setup handling request from GrowBox.html
-  GrowBoxHandler->loadCb.attach(&loadCallback);                                    ///< GrowBox tab - Called then the website loads initially
-  GrowBoxHandler->refreshCb.attach(&refreshCallback);                              ///< GrowBox tab - Called periodically to refresh website content
-  GrowBoxHandler->buttonCb.attach(&buttonCallback);                                ///< GrowBox tab - Called when a button is pressed on the website
-  GrowBoxHandler->setFieldCb.attach(&fieldCallback);                               ///< GrowBox tab - Called when a field is changed on the website
+  URLHandler *GrowBoxHandler = WebServer.createURLHandler("/Main.html.json"); ///< setup handling request from GrowBox.html
+  GrowBoxHandler->loadCb.attach(&loadCallback);                               ///< GrowBox tab - Called then the website loads initially
+  GrowBoxHandler->refreshCb.attach(&refreshCallback);                         ///< GrowBox tab - Called periodically to refresh website content
+  GrowBoxHandler->buttonCb.attach(&buttonCallback);                           ///< GrowBox tab - Called when a button is pressed on the website
+  GrowBoxHandler->setFieldCb.attach(&fieldCallback);                          ///< GrowBox tab - Called when a field is changed on the website
+
   URLHandler *SettingsHandler = WebServer.createURLHandler("/Settings.html.json"); ///< setup handling request from Settings.html
   SettingsHandler->loadCb.attach(&settingsLoadCallback);                           ///< Settings tab - Called then the website loads initially
   SettingsHandler->refreshCb.attach(&settingsRefreshCallback);                     ///< Settings tab - Called periodically to refresh website content
   SettingsHandler->buttonCb.attach(&settingsButtonCallback);                       ///< Settings tab - Called when a button is pressed on the website
   SettingsHandler->setFieldCb.attach(&settingsFieldCallback);                      ///< Settings tab - Called when a field is changed on the website
-  URLHandler *HempyHandler = WebServer.createURLHandler("/Hempy.html.json");       ///< setup handling request from Hempy.html (embeds the Stand-alone Hempy module's web interface)
-  HempyHandler->loadCb.attach(&ignoreCallback);                                    ///< Ignore event, handled by the Stand-alone Hempy module
-  HempyHandler->refreshCb.attach(&ignoreCallback);                                 ///< Ignore event, handled by the Stand-alone Hempy module
 
-  logToSerials(F("ESP-link ready"), true, 1);
+  URLHandler *HempyHandler = WebServer.createURLHandler("/Hempy.html.json"); ///< setup handling request from Hempy.html (embeds the Stand-alone Hempy module's web interface)
+  HempyHandler->loadCb.attach(&ignoreCallback);                              ///< Ignore event, handled by the Stand-alone Hempy module
+  HempyHandler->refreshCb.attach(&ignoreCallback);                           ///< Ignore event, handled by the Stand-alone Hempy module
+
+  logToSerials(F("ESP-link ready"), true, 0);
 }
 
 /**
@@ -212,7 +224,6 @@ void resetWebServer()
 */
 void setupMqtt()
 {
-
   MqttAPI.connectedCb.attach(mqttConnected);
   MqttAPI.disconnectedCb.attach(mqttDisconnected);
   MqttAPI.publishedCb.attach(mqttPublished);
@@ -262,42 +273,47 @@ void mqttReceived(void *response)
 static bool SyncInProgress = false; ///< True if an time sync is in progress
 
 /**
-  \brief Update the time over ESP-link using NTP (Network Time Protocol)
+  \brief Non-blocking NTP time check over ESP-link for TimeLib setSyncProvider()
+  \details Guards repeated now() calls during an unsynced outage; uses real NTP time when available and seeds ESP uptime only if unset
 */
 time_t getNtpTime()
 {
-  if (SyncInProgress)
+  static uint32_t LastAttemptMs = 0;           ///< Timestamp of last ESPCmd.GetTime() call (ms)
+  const uint32_t MinRetryGapMs = 5000UL;       ///< Minimum gap between ESPCmd.GetTime() calls (ms)
+  const uint32_t MinValidEpoch = 1797180000UL; ///< Threshold separating real epoch time from ESP uptime seconds
+
+  if (SyncInProgress) ///< Prevent re-entry while a query is active
   {
-    return now(); // keep current time, do NOT reset to epoch
+    return 0; ///< Tell TimeLib no new timestamp is ready yet
   }
 
-  time_t NTPResponse = 0;
-  SyncInProgress = true;
-  uint32_t LastRefresh = millis();
-  logToSerials(F("Waiting for NTP time"), false, 0);
-  while (NTPResponse == 0 && (millis() - LastRefresh) < (uint32_t)NTPTimeout * 1000UL)
+  if (LastAttemptMs != 0 && (millis() - LastAttemptMs) < MinRetryGapMs) ///< Skip blocking WaitReturn() during cooldown
   {
-    NTPResponse = ESPCmd.GetTime();
-    if (NTPResponse == 0)
-    {
-      delay(1000);
-      logToSerials(F("."), false, 0);
-      wdt_reset(); /// reset watchdog timeout
-    }
+    return 0; ///< Return immediately so loop() and ESPLink.Process() stay fast
   }
-  SyncInProgress = false;
-  if (NTPResponse == 0)
+
+  SyncInProgress = true;    ///< Mark query as in progress
+  LastAttemptMs = millis(); ///< Record attempt time before calling ESPCmd.GetTime()
+
+  uint32_t NTPResponse = ESPCmd.GetTime(); ///< Query ESP-link for epoch time or ESP uptime seconds
+
+  SyncInProgress = false; ///< Clear in-progress flag
+
+  if (NTPResponse > MinValidEpoch) ///< Valid NTP epoch timestamp received
   {
-    logToSerials(F("sync failed"), true, 3); // FORCE the library to try again in 60 seconds instead of 1 day
-    setSyncInterval(60);
-    return now(); // keep current time, do NOT reset to epoch
+    setSyncInterval(86400);                       ///< Sync once per day once real NTP time is set
+    logToSerials(F("NTP synchronized"), true, 3); ///< Log successful NTP lock
+    return (time_t)NTPResponse;                   ///< Set system clock to real epoch time
   }
-  else
+
+  setSyncInterval(30); ///< Retry every 30sec until real NTP time is available
+
+  if (timeStatus() == timeNotSet && NTPResponse > 0) ///< Seed initial clock from ESP uptime if unset
   {
-    logToSerials(F("synchronized"), true, 3); // SUCCESS: Set the interval back to 1 day
-    setSyncInterval(86400);
-    return NTPResponse;
+    return (time_t)NTPResponse; ///< Temporary uptime clock; updates once real NTP arrives
   }
+
+  return 0; ///< Keep existing clock unchanged
 }
 
 /**
