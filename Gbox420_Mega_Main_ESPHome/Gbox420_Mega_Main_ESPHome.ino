@@ -46,7 +46,6 @@ void setup()
   logToSerials(F("Main module initializing"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
 
   // Loading settings from EEPROM
-  logToSerials(F("Loading settings"), true, 0);
   ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
   Debug = ModuleSettings->Debug;    ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch

@@ -24,9 +24,9 @@ AirPump::AirPump(const __FlashStringHelper *Name,
 void AirPump::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(getStateText());
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(getStateText());
+  ArduinoSerial.println(F("\"}"));
 }
 
 void AirPump::refresh_Minute()

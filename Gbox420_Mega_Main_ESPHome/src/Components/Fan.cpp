@@ -34,9 +34,9 @@ void Fan::refresh_Minute()
 void Fan::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(fanSpeed());
-  Serial.println(F("\"}")); // newline terminates this component's JSON line
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(fanSpeed());
+  ArduinoSerial.println(F("\"}")); // newline terminates this component's JSON line
 }
 
 void Fan::checkFanStatus()
