@@ -38,7 +38,7 @@ void LightSensor::report()
   ArduinoSerial.print(getReading());
   ArduinoSerial.print(F("\",\"D\":\""));
   ArduinoSerial.print(getDark());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 void LightSensor::triggerCalibration()

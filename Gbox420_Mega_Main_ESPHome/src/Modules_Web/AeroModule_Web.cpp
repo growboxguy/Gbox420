@@ -68,7 +68,7 @@ void AeroModule_Web::report()
   ArduinoSerial.print(toText(AeroCommand1ToSend.DayInterval));
   ArduinoSerial.print(F("\",\"NI\":\""));
   ArduinoSerial.print(toText(AeroCommand1ToSend.NightInterval));
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 /**

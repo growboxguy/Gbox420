@@ -22,7 +22,7 @@ void DHTSensor::report()
   ArduinoSerial.print(getTempText());
   ArduinoSerial.print(F("\",\"H\":\""));
   ArduinoSerial.print(getHumidityText());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 void DHTSensor::refresh_FiveSec()

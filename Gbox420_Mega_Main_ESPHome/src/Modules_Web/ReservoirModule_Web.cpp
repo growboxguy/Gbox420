@@ -40,7 +40,7 @@ void ReservoirModule_Web::report()
   ArduinoSerial.print(toText(ReservoirResponse1Received.AirTemperature));
   ArduinoSerial.print(F("\",\"H\":\""));
   ArduinoSerial.print(toText(ReservoirResponse1Received.Humidity));
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 /**

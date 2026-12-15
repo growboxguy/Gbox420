@@ -36,7 +36,7 @@ void Fan::report()
   Common::report();
   ArduinoSerial.print(F("\"S\":\""));
   ArduinoSerial.print(fanSpeed());
-  ArduinoSerial.println(F("\"}")); // newline terminates this component's JSON line
+  ArduinoSerial.println(F("\"}}")); // newline terminates this component's JSON line
 }
 
 void Fan::checkFanStatus()

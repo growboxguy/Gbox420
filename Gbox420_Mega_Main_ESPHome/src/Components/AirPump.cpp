@@ -26,7 +26,7 @@ void AirPump::report()
   Common::report();
   ArduinoSerial.print(F("\"S\":\""));
   ArduinoSerial.print(getStateText());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 void AirPump::refresh_Minute()
