@@ -12,12 +12,12 @@ public:
           Settings::AirPumpSettings *DefaultSettings); ///< Keep original constructor signature
 
   void refresh_Minute();
-  void report(bool FriendlyFormat = false);
+  void report();
   void TurnOn();
   void TurnOff();
   void setState(bool NewState);
   bool getState();
-  char *getStateText(bool FriendlyFormat = false);
+  char *getStateText();
 
 private:
 protected:

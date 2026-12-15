@@ -29,14 +29,14 @@ void Fan::refresh_Minute()
 }
 
 /**
- * @brief Report current state in a JSON format to the LongMessage buffer
+ * @brief Report current state in a JSON format to the serial output
  */
-void Fan::report(bool FriendlyFormat)
+void Fan::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, fanSpeedText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"S\":\""));
+  Serial.print(fanSpeed());
+  Serial.println(F("\"}")); // newline terminates this component's JSON line
 }
 
 void Fan::checkFanStatus()
@@ -56,7 +56,7 @@ void Fan::TurnOff()
   State = false;
   HighSpeed = false;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
+  Parent->addToLog(getName(fanSpeedText()));
   Parent->getSoundObject()->playOffSound();
 }
 
@@ -65,7 +65,7 @@ void Fan::SetLowSpeed()
   State = true;
   HighSpeed = false;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
+  Parent->addToLog(getName(fanSpeedText()));
   Parent->getSoundObject()->playOnSound();
 }
 
@@ -74,7 +74,7 @@ void Fan::SetHighSpeed()
   State = true;
   HighSpeed = true;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
+  Parent->addToLog(getName(fanSpeedText()));
   Parent->getSoundObject()->playOnSound();
 }
 
@@ -88,26 +88,14 @@ uint8_t Fan::fanSpeed()
     return 1;
 }
 
-char *Fan::fanSpeedText(bool FriendlyFormat)
+char *Fan::fanSpeedText()
 {
-  if (FriendlyFormat)
-  {
-    if (!State)
-      return (char *)"OFF";
-    else if (HighSpeed)
-      return (char *)"HIGH";
-    else
-      return (char *)"LOW";
-  }
+  if (!State)
+    return (char *)"0";
+  else if (HighSpeed)
+    return (char *)"2";
   else
-  {
-    if (!State)
-      return (char *)"0";
-    else if (HighSpeed)
-      return (char *)"2";
-    else
-      return (char *)"1";
-  }
+    return (char *)"1";
 }
 
 // //WebServer.setArgBoolean(F("AutoIFan"),GBox -> ModuleSettings -> AutomaticIFan);

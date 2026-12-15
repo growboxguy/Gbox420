@@ -36,6 +36,7 @@ static const uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless 
 static const uint16_t WirelessMessageTimeout = 500;   ///< (ms) Complete single package exchange cycle time limit window (including retries and delays).
 static const uint16_t WirelessReceiveTimeout = 65000; ///< (ms) Offline designation delay threshold. Should be set several seconds longer than the child module's respective timeout values.
 
+/*
 ///< PUSHINGBOX REST API
 #define PushingBoxLogRelayID "v755877CF53383E1" ///< UPDATE THIS: DeviceID assigned to the PushingBox logging scenario: https://sites.google.com/site/growboxguy/arduino/logging
 
@@ -44,6 +45,7 @@ static const uint16_t WirelessReceiveTimeout = 65000; ///< (ms) Offline designat
 #define MqttSubTopic "Gbox420CMD/#"      ///< Inbound subscription topic filtering messages for this topic and all its sub-topics.
 #define MqttLwtTopic "Gbox420LWT/"       ///< Destination topic where the MQTT broker will publish a Last Will and Testament message upon unexpected disconnects. Must end with a forward slash.
 #define MqttLwtMessage "Gbox420 Offline" ///< Status string payload published under the MqttLwtTopic when the MQTT client drops offline.
+*/
 
 /*
 ///< Home Assistant REST API - Since HA requires HTTPS this not works - ESPLink doest not support REST over HTTPS
@@ -106,33 +108,12 @@ typedef struct __attribute__((packed))
   struct FanSettings FanI = {.OnOffPin = 25, .SpeedPin = 26, .State = true, .HighSpeed = true};
   struct FanSettings FanE = {.OnOffPin = 27, .SpeedPin = 28, .State = true, .HighSpeed = true};
 
-  /*
-  // PWM adjusted AC signal - Need to move this to a dedicated module, Mega already uses interrupts to talk to ESP-link and it messes with counting the phase zero crossings
-  struct Fan_PWMSettings ///< Fan default settings
+   struct MainModuleSettings ///< MainModule default settings
   {
-    uint8_t ZeroCrossingPin; ///< On Arduino Mega2560 and Nano this has to be D2 pin
-    uint8_t PWMPin;          ///< PWM capable digital pin
-    bool State;              ///< ON or OFF
-    uint8_t MinSpeed;        ///< Limit the lowest output (%)
-    uint8_t Speed;           ///< Speed between 0-100 (%)  (Real output mapped between MinSpeed - 100)
-  };
-  struct Fan_PWMSettings FanI = {.Status = true, .ZeroCrossingPin = 2, .PWMPin = 9, .State = true, .MinSpeed = 35, .Speed = 80};
-  struct Fan_PWMSettings FanE = {.Status = true, .ZeroCrossingPin = 2, .PWMPin = 10, .State = true, .MinSpeed = 35, .Speed = 80};
-  */
-
-  struct MainModuleSettings ///< MainModule default settings
-  {
-    uint16_t SheetsReportingFrequency; ///< Time interval for reporting data to Google Sheets. Constrain strictly to 15-minute increments! Minimum 15min, Maximum 1440min (1 day).
-    uint16_t MQTTReportFrequency;      ///< Time interval for publishing to MQTT. Adjusted in 5-second steps. Minimum 5sec, Maximum 86400sec (1 day).
     bool SerialReportDate;             ///< Enable/disable printing timestamps to the Serial monitor output
     bool SerialReportMemory;           ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
-    bool SerialReportJSON;             ///< Enable/disable streaming raw JSON formatted data strings to the Serial monitor output
-    bool SerialReportJSONFriendly;     ///< Enable/disable appending human-readable standard units (Sec, %, Min, kg/lbs, etc.) to the Serial JSON output streams
-    bool SerialReportWireless;         ///< Enable/disable outputting RF transceiver package exchange statistics to the Serial monitor
-    bool ReportToGoogleSheets;         ///< Enable/disable automated dataset uploads to a designated Google Sheets log spreadsheet
-    bool ReportToMqtt;                 ///< Enable/disable broadcasting system logs and data points to an external MQTT broker
-  };
-  struct MainModuleSettings Main1 = {.SheetsReportingFrequency = 30, .MQTTReportFrequency = 5, .SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSON = true, .SerialReportJSONFriendly = true, .SerialReportWireless = true, .ReportToGoogleSheets = false, .ReportToMqtt = true};
+    };
+  struct MainModuleSettings Main1 = { .SerialReportDate = true, .SerialReportMemory = true};
 
   struct HempyModuleSettings ///< Hempy default settings
   {

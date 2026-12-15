@@ -52,24 +52,24 @@ void Lights::refresh_Minute()
 }
 
 /**
- * @brief Report current state in a JSON format to the LongMessage buffer
+ * @brief Report current state in a JSON format to the serial output
  */
-void Lights::report(bool FriendlyFormat)
+void Lights::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStatusText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"CB\":\""));
-  strcat(LongMessage, getCurrentBrightnessText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"B\":\""));
-  strcat(LongMessage, getBrightnessText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"T\":\""));
-  strcat(LongMessage, getTimerOnOffText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"On\":\""));
-  strcat(LongMessage, getOnTimeText());
-  strcat_P(LongMessage, (PGM_P)F("\",\"Of\":\""));
-  strcat(LongMessage, getOffTimeText());
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"S\":\""));
+  Serial.print(getStatus());
+  Serial.print(F("\",\"CB\":\""));
+  Serial.print(getCurrentBrightnessText());
+  Serial.print(F("\",\"B\":\""));
+  Serial.print(getBrightness());
+  Serial.print(F("\",\"T\":\""));
+  Serial.print(getTimerOnOffText());
+  Serial.print(F("\",\"On\":\""));
+  Serial.print(getOnTimeText());
+  Serial.print(F("\",\"Of\":\""));
+  Serial.print(getOffTimeText());
+  Serial.println(F("\"}"));
 }
 
 void Lights::dimLightsOnOff()
@@ -154,7 +154,7 @@ void Lights::checkTimer()
       else // False: Light should be off
       {
         if (Status)
-        {                             // If status is ON
+        {                              // If status is ON
           setLightOnOff(false, false); // Turn OFF the lights (First bool), and do not add it to the log (Second bool)
         }
       }
@@ -206,7 +206,7 @@ void Lights::setLightOnOff(bool Status, bool LogThis)
   {
     if (LogThis)
     {
-      Parent->addToLog(getName(getStatusText(true)));
+      Parent->addToLog(getName(getStatusText()));
     }
     Parent->getSoundObject()->playOnSound();
     if (FadingEnabled && CurrentStatus != LightStates::FADEIN && CurrentStatus != LightStates::TURNEDON)
@@ -226,7 +226,7 @@ void Lights::setLightOnOff(bool Status, bool LogThis)
   {
     if (LogThis)
     {
-      Parent->addToLog(getName(getStatusText(true)));
+      Parent->addToLog(getName(getStatusText()));
     }
     Parent->getSoundObject()->playOffSound();
 
@@ -245,12 +245,9 @@ void Lights::setLightOnOff(bool Status, bool LogThis)
   checkTimer(); // light ON or OFF with new timer settings
 }
 
-char *Lights::getTimerOnOffText(bool UseWords)
+char *Lights::getTimerOnOffText()
 {
-  if (UseWords)
-    return toText_enabledDisabled(TimerEnabled); // Returns ENABLED or DISABLED
-  else
-    return toText(TimerEnabled); // Returns '1' or '0'
+  return toText(TimerEnabled); // Returns '1' or '0'
 }
 
 bool Lights::getStatus()
@@ -263,17 +260,13 @@ int Lights::getBrightness()
   return Brightness;
 }
 
-char *Lights::getBrightnessText(bool FriendlyFormat)
+char *Lights::getBrightnessText()
 {
   itoa(Brightness, ShortMessage, 10);
-  if (FriendlyFormat)
-  {
-    strcat_P(ShortMessage, (PGM_P)F("%"));
-  }
   return ShortMessage;
 }
 
-char *Lights::getCurrentBrightnessText(bool FriendlyFormat)
+char *Lights::getCurrentBrightnessText()
 {
   if (CurrentStatus == LightStates::FADEIN || CurrentStatus == LightStates::FADEOUT)
   {
@@ -287,20 +280,12 @@ char *Lights::getCurrentBrightnessText(bool FriendlyFormat)
   {
     itoa(Brightness, ShortMessage, 10);
   }
-
-  if (FriendlyFormat)
-  {
-    strcat_P(ShortMessage, (PGM_P)F("%"));
-  }
   return ShortMessage;
 }
 
-char *Lights::getStatusText(bool FriendlyFormat)
+char *Lights::getStatusText()
 {
-  if (FriendlyFormat)
-    return toText_onOff(Status); // Returns ON or OFF
-  else
-    return toText(Status); // Returns '1' or '0'
+  return toText(Status); // Returns '1' or '0'
 }
 
 char *Lights::getStateText()

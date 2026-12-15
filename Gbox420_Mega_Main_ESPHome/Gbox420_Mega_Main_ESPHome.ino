@@ -10,11 +10,6 @@
 #include <avr/wdt.h>  // Watchdog timer for detecting a crash and automatically resetting the board
 #include <avr/boot.h> // Watchdog timer related bug fix
 #include <printf.h>   // Printing the wireless status message from nRF24L01
-// #include "ELClient.h"                       // ESP-link
-// #include "ELClientWebServer.h"              // ESP-link - WebServer API
-// #include "ELClientCmd.h"                    // ESP-link - Get current time from the internet using NTP
-// #include "ELClientRest.h"                   // ESP-link - REST API
-// #include "ELClientMqtt.h"                   // ESP-link MQTT protocol for IoT messaging
 #include <Thread.h>                         // Logic threading for function timing
 #include <StaticThreadController.h>         // Grouping multiple threads
 #include "SerialLog.h"                      // Logging to Serial and ESP-link console
@@ -30,13 +25,6 @@ char CurrentTime[MaxWordLength] = "";       ///< Buffer for storing current time
 
 // Component initialization
 HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-// HardwareSerial &ESPSerial = Serial3;         ///< Reference to the ESP Link Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX), Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-// ELClient ESPLink(&ESPSerial);                ///< ESP-link. Both SLIP and debug messages are sent to ESP over the ESP Serial link
-// ELClientWebServer WebServer(&ESPLink);       ///< ESP-link - WebServer API
-// ELClientCmd ESPCmd(&ESPLink);                ///< ESP-link - Helps getting the current time from the internet using NTP
-// ELClientRest PushingBoxRestAPI(&ESPLink);    ///< ESP-link - REST API for PushingBox
-// ELClientRest HomeAssistantRestAPI(&ESPLink); ///< ESP-link - REST API for HomeAssistant
-// ELClientMqtt MqttAPI(&ESPLink);              ///< ESP-link - MQTT protocol for sending and receiving messages
 Settings *ModuleSettings; ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
 bool &Debug = *new bool;  ///< True - Turns on extra debug messages on the Serial Output
 bool &Metric = *new bool; ///< True - Use metric units, False - Use imperial units
@@ -129,7 +117,7 @@ void run1min()
 {
   wdt_reset();
   Main1->run1min();
-  getWirelessStatus();
+  // getWirelessStatus();
   // checkESPState();
 }
 

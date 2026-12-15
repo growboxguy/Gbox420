@@ -9,7 +9,7 @@ class Sound : virtual public Common
 {
 public:
   Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSettings *DefaultSettings);
-  void report(bool FriendlyFormat = false);
+  void report();
   void checkEvents();
   void refresh_Sec();
   void playOnSound();
@@ -17,7 +17,7 @@ public:
   void playOnOffSound(bool State);
   void setSoundOnOff(bool State);
   bool getEnabledState();
-  char *getEnabledStateText(bool FriendlyFormat = false);
+  char *getEnabledStateText();
 
 private:
 protected:

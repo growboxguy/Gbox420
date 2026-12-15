@@ -11,8 +11,8 @@ class Sound;
 class Module : virtual public Common
 {
 public:
-  Module(const __FlashStringHelper *Name);                                                                        ///< constructor
-  void runReport(bool ForceRun = false, bool ClearBuffer = true, bool KeepBuffer = false, bool JSONOnly = false); ///< Generate a text log of all sensor readings to the Serial output and/or to the LongMessage buffer.
+  Module(const __FlashStringHelper *Name); ///< constructor
+  void runReport();                        ///< log all sensor readings to the Serial output
   void runAll();
   void run1sec();
   void run5sec();

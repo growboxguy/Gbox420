@@ -33,56 +33,20 @@ void Module::runAll()
  * @param KeepBuffer Stores the full JSON report in the LongMessage buffer - Only use this on the Mega2560 where LongMessage is large enough to store a complete report (Can be up to 1024kB)
  * @param JSONToBufferOnly Do not print anything on the serial output, only fill the LongMessage buffer with the JSON report
  */
-void Module::runReport(bool ForceRun, bool ClearBuffer, bool KeepBuffer, bool JSONToBufferOnly)
+void Module::runReport()
 {
-  if ((SerialReportDate || ForceRun) && !JSONToBufferOnly)
+  if (SerialReportDate)
   {
     getFormattedTime(true);
   }
-  if ((SerialReportMemory || ForceRun) && !JSONToBufferOnly)
+  if (SerialReportMemory)
   {
     getFreeMemory();
   }
-  /*
-    if ((*SerialReportJSONFriendly || ForceRun) && !JSONToBufferOnly)
-    {
-      memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-      logToSerials(ReportQueueItemCount, false, 0);  ///< Prints the number of items that will report
-      logToSerials(F("reporting:"), true, 1);
-      for (int i = 0; i < ReportQueueItemCount; i++)
-      {
-        ReportQueue[i]->report(false);
-      }
-      logToSerials(&LongMessage, true, 0);
-      memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-    }
-    */
-  if (SerialReportJSON || ForceRun || JSONToBufferOnly)
+  for (int i = 0; i < ReportQueueItemCount; i++)
   {
-    if (ClearBuffer)
-    {
-      memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-    }
-    strcat_P(LongMessage, (PGM_P)F("{\"Log\":{")); ///< Adds two curly brackets that needs to be closed at the end
-    if (!KeepBuffer)
-    {
-      logToSerials(&LongMessage, true, 0);
-      memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-    }
-    for (int i = 0; i < ReportQueueItemCount;)
-    {
-      ReportQueue[i++]->report(JSONToBufferOnly || KeepBuffer ? false : *SerialReportJSONFriendly);
-      if (i != ReportQueueItemCount)
-        strcat_P(LongMessage, (PGM_P)F(",")); ///< < Unless it was the last element add a , separator
-      if (!KeepBuffer)
-      {
-        logToSerials(&LongMessage, true, 0);
-        memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-      }
-    }
-    strcat_P(LongMessage, (PGM_P)F("}}")); ///< closing both curly bracket
-    if (!JSONToBufferOnly)
-      logToSerials(&LongMessage, true, 0);
+    ReportQueue[i]->report();
+    delay(100); 
   }
 }
 
@@ -97,10 +61,10 @@ void Module::run1sec()
   }
   else
   {
-    if (Debug)
+    /* if (Debug)
     {
       logToSerials(F("1sec"), true, 1);
-    }
+    } */
     for (int i = 0; i < RefreshQueueItemCount_Sec; i++)
     {
       RefreshQueue_Sec[i]->refresh_Sec();
@@ -110,8 +74,8 @@ void Module::run1sec()
 
 void Module::run5sec()
 {
-  if (Debug)
-    logToSerials(F("5sec"), true, 1);
+  /* if (Debug)
+    logToSerials(F("5sec"), true, 1); */
   for (int i = 0; i < RefreshQueueItemCount_FiveSec; i++)
   {
     RefreshQueue_FiveSec[i]->refresh_FiveSec();
@@ -120,8 +84,8 @@ void Module::run5sec()
 
 void Module::run1min()
 {
-  if (Debug)
-    logToSerials(F("1min"), true, 1);
+ /*  if (Debug)
+    logToSerials(F("1min"), true, 1); */
   for (int i = 0; i < RefreshQueueItemCount_Minute; i++)
   {
     RefreshQueue_Minute[i]->refresh_Minute();

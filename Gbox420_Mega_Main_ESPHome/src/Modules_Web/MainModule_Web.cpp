@@ -2,7 +2,6 @@
 #include "HempyModule_Web.h"
 #include "AeroModule_Web.h"
 #include "ReservoirModule_Web.h"
-#include "ACMotorModule_Web.h"
 #include "../Components_Web/Sound_Web.h"
 #include "../Components_Web/DHTSensor_Web.h"
 #include "../Components_Web/Lights_Web.h"
@@ -21,15 +20,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 {
   SerialReportDate = &DefaultSettings->SerialReportDate;
   SerialReportMemory = &DefaultSettings->SerialReportMemory;
-  SerialReportJSONFriendly = &DefaultSettings->SerialReportJSONFriendly;
-  SerialReportJSON = &DefaultSettings->SerialReportJSON;
-  SerialReportWireless = &DefaultSettings->SerialReportWireless;
-  ReportToGoogleSheets = &DefaultSettings->ReportToGoogleSheets;
-  // ReportToHomeAssistant = &DefaultSettings->ReportToHomeAssistant;
-  SheetsReportingFrequency = &DefaultSettings->SheetsReportingFrequency;
-  ReportToMqtt = &DefaultSettings->ReportToMqtt;
-  MQTTReportFrequency = &DefaultSettings->MQTTReportFrequency;
-
+ 
   logToSerials(F(""), true, 0); //<Line break
   this->Wireless = Wireless;
   Sound1 = new Sound_Web(F("Sound1"), this, &ModuleSettings->Sound1); ///< Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (uint8_t *)(((uint8_t *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
@@ -44,7 +35,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   Ls1 = new LightSensor_Web(F("Ls1"), this, &ModuleSettings->Ls1, Lt1); ///< Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
   DHT1 = new DHTSensor_Web(F("DHT1"), this, &ModuleSettings->DHT1);
   // Pow1 = new PowerSensor_Web(F("Pow1"), this, &Serial2); ///< For PZEM004T V1.0 or PZEM004T V2.0
-  Pow1 = new PowerSensorV3_Web(F("Pow1"), this, &Serial2);                                     ///< Only for PZEM004T V3.0
+  // Pow1 = new PowerSensorV3_Web(F("Pow1"), this, & Pow1 = new PowerSensorV3_Web(F("Pow1"), this, &Serial2);                                     ///< Only for PZEM004T V3.0);                                     ///< Only for PZEM004T V3.0
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         ///< Module used to relay Settings/MQTT/Website commands to the Hempy module and receive sensor readings
   AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            ///< Module used to relay Settings/MQTT/Website commands to the Aeroponics module and receive sensor readings
   ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); ///< Module used to relay Settings/MQTT/Website commands to the Reservoir module and receive sensor readings
@@ -64,14 +55,14 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void MainModule::report(bool FriendlyFormat)
+void MainModule::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"M\":\""));
-  strcat(LongMessage, getMetricText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"D\":\""));
-  strcat(LongMessage, getDebugText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"M\":\""));
+  Serial.print(getMetricText());
+  Serial.print(F("\",\"D\":\""));
+  Serial.print(getDebugText());
+  Serial.println(F("\"}"));
 }
 
 void MainModule::websiteEvent_Load(__attribute__((unused)) char *Url)
@@ -81,8 +72,8 @@ void MainModule::websiteEvent_Load(__attribute__((unused)) char *Url)
 
 void MainModule::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  //WebServer.setArgString(F("Time"), getFormattedTime(false));
-  //WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
+  // WebServer.setArgString(F("Time"), getFormattedTime(false));
+  // WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
 }
 
 /**
@@ -122,14 +113,7 @@ bool MainModule::getDayMode()
   }
 }
 
-char *MainModule::getDayModeText(bool FriendlyFormat)
+char *MainModule::getDayModeText()
 {
-  if (FriendlyFormat)
-  {
-    return toText_onOff(getDayMode());
-  }
-  else
-  {
-    return toText(getDayMode());
-  }
+  return toText(getDayMode());
 }

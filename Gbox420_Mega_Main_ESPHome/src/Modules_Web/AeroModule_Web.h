@@ -16,7 +16,7 @@ public:
   void websiteEvent_Refresh(__attribute__((unused)) char *Url);
   void websiteEvent_Load(__attribute__((unused)) char *Url);
   bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data);
-  void report(bool FriendlyFormat = false);
+  void report();
   void refresh_Sec();
   void refresh_FiveSec();
   void refresh_Minute();

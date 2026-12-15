@@ -9,7 +9,7 @@ public:
   Lights(const __FlashStringHelper *Name, Module *Parent, Settings::LightsSettings *DefaultSettings); ///< constructor
   void refresh_Sec();
   void refresh_Minute();
-  void report(bool FriendlyFormat = false);
+  void report();
   void setBrightness(uint8_t Brightness, bool AddToLog, bool StoreSetting);
   void setLightOnOff(bool State, bool AddToLog);
   void setTimerOnOff(bool State);
@@ -21,10 +21,10 @@ public:
   void setOffMinute(uint8_t OffMinute);
   bool getStatus();
   int getBrightness();
-  char *getBrightnessText(bool FriendlyFormat);
-  char *getCurrentBrightnessText(bool FriendlyFormat); // Takes into account the ON/OFF state of the light too
-  char *getTimerOnOffText(bool FriendlyFormat);
-  char *getStatusText(bool FriendlyFormat);
+  char *getBrightnessText();
+  char *getCurrentBrightnessText(); // Takes into account the ON/OFF state of the light too
+  char *getTimerOnOffText();
+  char *getStatusText();
   char *getStateText();
   char *getOnTimeText();
   char *getOffTimeText();

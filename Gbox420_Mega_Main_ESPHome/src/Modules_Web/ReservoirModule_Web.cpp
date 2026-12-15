@@ -22,29 +22,26 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
   logToSerials(F("ReservoirModule_Web ready"), true, 3);
 }
 
-/**
- * @brief Report the current state to the serial console
- */
-void ReservoirModule_Web::report(bool FriendlyFormat)
+void ReservoirModule_Web::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_onlineStatus(OnlineStatus) : toText(OnlineStatus));
-  strcat_P(LongMessage, (PGM_P)F("\",\"P\":\""));
-  strcat(LongMessage, toText(ReservoirResponse1Received.PH));
-  strcat_P(LongMessage, (PGM_P)F("\",\"T\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_TDS(ReservoirResponse1Received.TDS) : toText(ReservoirResponse1Received.TDS));
-  strcat_P(LongMessage, (PGM_P)F("\",\"W\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_weight(ReservoirResponse1Received.Weight) : toText(ReservoirResponse1Received.Weight));
-  strcat_P(LongMessage, (PGM_P)F("\",\"WR\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_weight(ReservoirResponse1Received.WeightWR) : toText(ReservoirResponse1Received.WeightWR));
-  strcat_P(LongMessage, (PGM_P)F("\",\"WT\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_temp(ReservoirResponse1Received.WaterTemperature) : toText(ReservoirResponse1Received.WaterTemperature));
-  strcat_P(LongMessage, (PGM_P)F("\",\"AT\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_temp(ReservoirResponse1Received.AirTemperature) : toText(ReservoirResponse1Received.AirTemperature));
-  strcat_P(LongMessage, (PGM_P)F("\",\"H\":\""));
-  strcat(LongMessage, FriendlyFormat ? toText_percentage(ReservoirResponse1Received.Humidity) : toText(ReservoirResponse1Received.Humidity));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"S\":\""));
+  Serial.print(toText(OnlineStatus));
+  Serial.print(F("\",\"P\":\""));
+  Serial.print(toText(ReservoirResponse1Received.PH));
+  Serial.print(F("\",\"T\":\""));
+  Serial.print(toText(ReservoirResponse1Received.TDS));
+  Serial.print(F("\",\"W\":\""));
+  Serial.print(toText(ReservoirResponse1Received.Weight));
+  Serial.print(F("\",\"WR\":\""));
+  Serial.print(toText(ReservoirResponse1Received.WeightWR));
+  Serial.print(F("\",\"WT\":\""));
+  Serial.print(toText(ReservoirResponse1Received.WaterTemperature));
+  Serial.print(F("\",\"AT\":\""));
+  Serial.print(toText(ReservoirResponse1Received.AirTemperature));
+  Serial.print(F("\",\"H\":\""));
+  Serial.print(toText(ReservoirResponse1Received.Humidity));
+  Serial.println(F("\"}"));
 }
 
 void ReservoirModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
