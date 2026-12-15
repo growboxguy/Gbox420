@@ -17,7 +17,6 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_FiveSec(this);
-  Parent->addToWebsiteQueue_Refresh(this);
   Parent->addToCommandQueue(this);
   logToSerials(F("ReservoirModule_Web ready"), true, 3);
 }
@@ -42,18 +41,6 @@ void ReservoirModule_Web::report()
   Serial.print(F("\",\"H\":\""));
   Serial.print(toText(ReservoirResponse1Received.Humidity));
   Serial.println(F("\"}"));
-}
-
-void ReservoirModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
-{
-  //WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
-  //WebServer.setArgString(getName(F("PH"), true), toText(ReservoirResponse1Received.PH));
-  //WebServer.setArgString(getName(F("TDS"), true), toText_TDS(ReservoirResponse1Received.TDS));
-  //WebServer.setArgString(getName(F("W"), true), toText_weight(ReservoirResponse1Received.Weight));
-  //WebServer.setArgString(getName(F("WR"), true), toText_weight(ReservoirResponse1Received.WeightWR));
-  //WebServer.setArgString(getName(F("WT"), true), toText_temp(ReservoirResponse1Received.WaterTemperature));
-  //WebServer.setArgString(getName(F("AT"), true), toText_temp(ReservoirResponse1Received.AirTemperature));
-  //WebServer.setArgString(getName(F("H"), true), toText_percentage(ReservoirResponse1Received.Humidity));
 }
 
 /**
