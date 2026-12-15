@@ -2,7 +2,7 @@
 
 PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort) : Common(Name), Parent(Parent)
 {
-  Sensor = new PZEM004Tv30(*SerialPort);
+  Sensor = new Bonezegei_PZEM004T(*SerialPort);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
   logToSerials(F("PowerSensorV3 ready"), true, 3);
@@ -11,12 +11,12 @@ PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, Ha
 void PowerSensorV3::refresh_FiveSec()
 {
   Common::refresh_FiveSec();
-  Voltage = Sensor->voltage();     ///< AC Voltage (V)
-  Current = Sensor->current();     ///< Current (A)
-  Power = Sensor->power();         ///< Actual power usage (W)
-  Energy = Sensor->energy();       ///< Total power consumption (kWh)
-  Frequency = Sensor->frequency(); ///< Frequency (hz)
-  PowerFactor = Sensor->pf();      ///< Power factor
+  Voltage = Sensor->getVoltage();     ///< AC Voltage (V)
+  Current = Sensor->getCurrent();     ///< Current (A)
+  Power = Sensor->getPower();         ///< Actual power usage (W)
+  Energy = Sensor->getEnergy();       ///< Total power consumption (kWh)
+  Frequency = Sensor->getFrequency(); ///< Frequency (hz)
+  PowerFactor = Sensor->getPowerFactor();      ///< Power factor
 }
 
 /**
