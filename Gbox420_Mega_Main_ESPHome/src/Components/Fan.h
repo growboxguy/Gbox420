@@ -13,9 +13,9 @@ public:
       Settings::FanSettings *DefaultSettings); ///< Keep original constructor signature
 
   void refresh_Minute();
-  void report(bool FriendlyFormat = false);
+  void report();
   uint8_t fanSpeed();
-  char *fanSpeedText(bool FriendlyFormat = false);
+  char *fanSpeedText();
   void TurnOff();
   void SetLowSpeed();
   void SetHighSpeed();

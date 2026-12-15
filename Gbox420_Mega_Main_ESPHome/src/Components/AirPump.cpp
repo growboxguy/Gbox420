@@ -19,14 +19,14 @@ AirPump::AirPump(const __FlashStringHelper *Name,
 }
 
 /**
- * @brief Report current state in a JSON format to the LongMessage buffer
+ * @brief Report current state in a JSON format
  */
-void AirPump::report(bool FriendlyFormat)
+void AirPump::report()
 {
-  Common::report(true); ///< Appends "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"S\":\""));
+  Serial.print(getStateText());
+  Serial.println(F("\"}"));
 }
 
 void AirPump::refresh_Minute()
@@ -60,7 +60,7 @@ void AirPump::setState(bool NewState)
   State = NewState;
   checkStatus();
   Parent->getSoundObject()->playOnOffSound(State);
-  Parent->addToLog(getName(getStateText(true)));
+  Parent->addToLog(getName(getStateText()));
 }
 
 bool AirPump::getState()
@@ -68,14 +68,7 @@ bool AirPump::getState()
   return State;
 }
 
-char *AirPump::getStateText(bool FriendlyFormat)
+char *AirPump::getStateText()
 {
-  if (FriendlyFormat)
-  {
-    return toText_onOff(State);
-  }
-  else
-  {
-    return toText(State);
-  }
+  return toText(State);
 }

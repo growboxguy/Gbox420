@@ -9,12 +9,12 @@ class DHTSensor : virtual public Common
 public:
   DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::DHTSensorSettings *DefaultSettings);
   void refresh_FiveSec();
-  void report(bool FriendlyFormat = false);
+  void report();
   void readSensor(); ///< Refresh Temp and Humidity readings
   float getTemp();
-  char *getTempText(bool FriendlyFormat = false);
+  char *getTempText();
   float getHumidity();
-  char *getHumidityText(bool FriendlyFormat = false);
+  char *getHumidityText();
   float Temp = 0.0;
   float Humidity = 0.0;
 

@@ -10,12 +10,12 @@ class PowerSensorV3 : virtual public Common
 public:
   PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort); ///< constructor
   void refresh_FiveSec();
-  void report(bool FriendlyFormat = false);
-  char *getPowerText(bool FriendlyFormat = false);
-  char *getEnergyText(bool FriendlyFormat = false);
-  char *getVoltageText(bool FriendlyFormat = false);
-  char *getCurrentText(bool FriendlyFormat = false);
-  char *getFrequencyText(bool FriendlyFormat = false);
+  void report();
+  char *getPowerText();
+  char *getEnergyText();
+  char *getVoltageText();
+  char *getCurrentText();
+  char *getFrequencyText();
   char *getPowerFactorText();
 
 private:

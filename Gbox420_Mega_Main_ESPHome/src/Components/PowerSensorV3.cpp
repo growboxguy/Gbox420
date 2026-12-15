@@ -22,96 +22,47 @@ void PowerSensorV3::refresh_FiveSec()
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void PowerSensorV3::report(bool FriendlyFormat)
+void PowerSensorV3::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"P\":\""));
-  strcat(LongMessage, getPowerText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"E\":\""));
-  strcat(LongMessage, getEnergyText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"V\":\""));
-  strcat(LongMessage, getVoltageText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"C\":\""));
-  strcat(LongMessage, getCurrentText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"F\":\""));
-  strcat(LongMessage, getFrequencyText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"PF\":\""));
-  strcat(LongMessage, getPowerFactorText());
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"P\":\""));
+  Serial.print(getPowerText());
+  Serial.print(F("\",\"E\":\""));
+  Serial.print(getEnergyText());
+  Serial.print(F("\",\"V\":\""));
+  Serial.print(getVoltageText());
+  Serial.print(F("\",\"C\":\""));
+  Serial.print(getCurrentText());
+  Serial.print(F("\",\"F\":\""));
+  Serial.print(getFrequencyText());
+  Serial.print(F("\",\"PF\":\""));
+  Serial.print(getPowerFactorText());
+  Serial.println(F("\"}"));
 }
 
-char *PowerSensorV3::getPowerText(bool FriendlyFormat)
+char *PowerSensorV3::getPowerText()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Power));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("W"));
-    return ReturnChar;
-  }
-  else
-    return toText(Power);
+  return toText(Power);
 }
 
-char *PowerSensorV3::getEnergyText(bool FriendlyFormat)
+char *PowerSensorV3::getEnergyText()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Energy));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("kWh"));
-    return ReturnChar;
-  }
-  else
-    return toText(Energy);
+  return toText(Energy);
 }
 
-char *PowerSensorV3::getVoltageText(bool FriendlyFormat)
+char *PowerSensorV3::getVoltageText()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Voltage));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("V"));
-    return ReturnChar;
-  }
-  else
-    return toText(Voltage);
+  return toText(Voltage);
 }
 
-char *PowerSensorV3::getCurrentText(bool FriendlyFormat)
+char *PowerSensorV3::getCurrentText()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Current));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("A"));
-    return ReturnChar;
-  }
-  else
-    return toText(Current);
+  return toText(Current);
 }
 
-char *PowerSensorV3::getFrequencyText(bool FriendlyFormat)
+char *PowerSensorV3::getFrequencyText()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Frequency));
-    strcat_P(ReturnChar, (PGM_P)F("Hz"));
-    return ReturnChar;
-  }
-  else
-    return toText(Frequency);
+  return toText(Frequency);
 }
 
 char *PowerSensorV3::getPowerFactorText()

@@ -88,34 +88,11 @@ void Module_Web::refresh_FiveSec()
 {
   Common::refresh_FiveSec();
   runReport();
-  reportToMqttTrigger();
-  if (RefreshAllRequested)
-  {
-    RefreshAllRequested = false;
-    runAll();
-  }
-  if (ReportToGoogleSheetsRequested)
-  {
-    ReportToGoogleSheetsRequested = false;
-    reportToGoogleSheetsTrigger(true);
-  }
-  if (ConsoleReportRequested)
-  {
-    ConsoleReportRequested = false;
-    runReport(true);
-  }
-  if (MQTTReportRequested)
-  {
-    MQTTReportRequested = false;
-    reportToMqttTrigger(true);
-  }
 }
 
 void Module_Web::refresh_Minute()
 {
   Common::refresh_Minute();
-  reportToGoogleSheetsTrigger();
-  // reportToHomeAssistantTrigger();
 }
 
 /**
@@ -209,19 +186,19 @@ char *Module_Web::settingsToJSON()
   strcat_P(LongMessage, (PGM_P)F("\",\"SheetsF\":\""));
   strcat(LongMessage, toText(*SheetsReportingFrequency));
   strcat_P(LongMessage, (PGM_P)F("\",\"Relay\":\""));
-  strcat(LongMessage, PushingBoxLogRelayID);
+  // strcat(LongMessage, PushingBoxLogRelayID);
   strcat_P(LongMessage, (PGM_P)F("\",\"MQTT\":\""));
   strcat(LongMessage, toText(*ReportToMqtt));
   strcat_P(LongMessage, (PGM_P)F("\",\"MQTTF\":\""));
-  strcat(LongMessage, toText(*MQTTReportFrequency));
+  // strcat(LongMessage, toText(*MQTTReportFrequency));
   strcat_P(LongMessage, (PGM_P)F("\",\"MPT\":\""));
-  strcat(LongMessage, MqttPubTopic);
+  // trcat(LongMessage, MqttPubTopic);
   strcat_P(LongMessage, (PGM_P)F("\",\"MST\":\""));
-  strcat(LongMessage, MqttSubTopic);
+  // strcat(LongMessage, MqttSubTopic);
   strcat_P(LongMessage, (PGM_P)F("\",\"MLT\":\""));
-  strcat(LongMessage, MqttLwtTopic);
+  // rcat(LongMessage, MqttLwtTopic);
   strcat_P(LongMessage, (PGM_P)F("\",\"MLM\":\""));
-  strcat(LongMessage, MqttLwtMessage);
+  // strcat(LongMessage, MqttLwtMessage);
   strcat_P(LongMessage, (PGM_P)F("\"}}")); ///< closing the curly brackets at the end of the JSON
   return LongMessage;
 }
@@ -229,29 +206,29 @@ char *Module_Web::settingsToJSON()
 ///< ESP-link web interface functions
 void Module_Web::settingsEvent_Load(__attribute__((unused)) char *Url)
 {
-  //WebServer.setArgInt(F("Debug"), Debug);
-  //WebServer.setArgInt(F("Metric"), Metric);
-  //WebServer.setArgInt(F("Date"), *SerialReportDate);
-  //WebServer.setArgInt(F("Mem"), *SerialReportMemory);
-  //WebServer.setArgInt(F("JSON"), *SerialReportJSON);
-  //WebServer.setArgInt(F("JSONF"), *SerialReportJSONFriendly);
-  //WebServer.setArgInt(F("Wire"), *SerialReportWireless);
-  //WebServer.setArgBoolean(F("Sheets"), *ReportToGoogleSheets);
-  //WebServer.setArgInt(F("SheetsF"), *SheetsReportingFrequency);
-  //WebServer.setArgString(F("Relay"), PushingBoxLogRelayID);
-  //WebServer.setArgBoolean(F("MQTT"), *ReportToMqtt);
-  //WebServer.setArgInt(F("MQTTF"), *MQTTReportFrequency);
-  //WebServer.setArgString(F("MPT"), MqttPubTopic);
-  //WebServer.setArgString(F("MST"), MqttSubTopic);
-  //WebServer.setArgString(F("MLT"), MqttLwtTopic);
-  //WebServer.setArgString(F("MLM"), MqttLwtMessage);
-  //WebServer.setArgInt(getSoundObject()->getName(F("E"), true), getSoundObject()->getEnabledState());
+  // WebServer.setArgInt(F("Debug"), Debug);
+  // WebServer.setArgInt(F("Metric"), Metric);
+  // WebServer.setArgInt(F("Date"), *SerialReportDate);
+  // WebServer.setArgInt(F("Mem"), *SerialReportMemory);
+  // WebServer.setArgInt(F("JSON"), *SerialReportJSON);
+  // WebServer.setArgInt(F("JSONF"), *SerialReportJSONFriendly);
+  // WebServer.setArgInt(F("Wire"), *SerialReportWireless);
+  // WebServer.setArgBoolean(F("Sheets"), *ReportToGoogleSheets);
+  // WebServer.setArgInt(F("SheetsF"), *SheetsReportingFrequency);
+  // WebServer.setArgString(F("Relay"), PushingBoxLogRelayID);
+  // WebServer.setArgBoolean(F("MQTT"), *ReportToMqtt);
+  // WebServer.setArgInt(F("MQTTF"), *MQTTReportFrequency);
+  // WebServer.setArgString(F("MPT"), MqttPubTopic);
+  // WebServer.setArgString(F("MST"), MqttSubTopic);
+  // WebServer.setArgString(F("MLT"), MqttLwtTopic);
+  // WebServer.setArgString(F("MLM"), MqttLwtMessage);
+  // WebServer.setArgInt(getSoundObject()->getName(F("E"), true), getSoundObject()->getEnabledState());
 }
 
 void Module_Web::settingsEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
 {
-  //WebServer.setArgString(F("Time"), getFormattedTime(false));  ///< Current time
-  //WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
+  // WebServer.setArgString(F("Time"), getFormattedTime(false));  ///< Current time
+  // WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
 }
 
 /**
@@ -326,7 +303,7 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   }
   else if (strcmp_P(Command, (PGM_P)F("Relay")) == 0)
   {
-    setPushingBoxLogRelayID(Data);
+    // setPushingBoxLogRelayID(Data);
   }
   // Settings - MQTT
   else if (strcmp_P(Command, (PGM_P)F("MQTT")) == 0)
@@ -339,19 +316,19 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   }
   else if (strcmp_P(Command, (PGM_P)F("MPT")) == 0)
   {
-   ; //setMqttPublishTopic(Data);
+    ; // setMqttPublishTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MST")) == 0)
   {
-   ; //setMqttSubscribeTopic(Data);
+    ; // setMqttSubscribeTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MLT")) == 0)
   {
-   ; //setMQTTLWTTopic(Data);
+    ; // setMQTTLWTTopic(Data);
   }
   else if (strcmp_P(Command, (PGM_P)F("MLM")) == 0)
   {
-    setMQTTLWTMessage(Data);
+    // setMQTTLWTMessage(Data);
   }
   else if (strcmp(Command, getSoundObject()->getName(F("E"), true)) == 0)
   {
@@ -360,61 +337,6 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   else if (strcmp(Command, getSoundObject()->getName(F("Ee"), true)) == 0)
   {
     getSoundObject()->playEE();
-  }
-}
-
-///< Google Sheets functions - https://sites.google.com/site/growboxguy/esp-link/logging
-
-/**
- * @brief Loads the PushingBox device ID to the LongMessage buffer. Pushingbox is a relay service that is used to send reports to Google Sheets: https://sites.google.com/site/growboxguy/esp-link/logging
- * Example
- * /pushingbox?devid=v755877CF53383E1&BoxData=
- */
-void Module_Web::addPushingBoxLogRelayID()
-{
-  memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-  snprintf(LongMessage, MaxLongTextLength, "/pushingbox?devid=%s&BoxData=", PushingBoxLogRelayID);
-}
-
-/**
- * @brief Send a JSON formatted report to Google Sheets
- * Example
- * REST API reporting: api.pushingbox.com/pushingbox?devid=v755877CF53383E1&BoxData={"Log":{"FanI":{"S":"1"},"FanE":{"S":"1"},"Ap1":{"S":"1"},"Lt1":{"S":"1","CB":"85","B":"85","T":"1","On":"14:20","Of":"02:20"},"Lt2":{"S":"1","CB":"95","B":"95","T":"1","On":"10:20","Of":"02:20"},"Ls1":{"R":"959","D":"0"},"DHT1":{"T":"26.70","H":"44.50"},"Pow1":{"P":"572.20","E":"665.26","V":"228.00","C":"2.62","F":"50.00","PF":"0.96"},"Hemp1":{"S":"1","H1":"1","P1":"1","PS1":"100","PT1":"120","DT1":"300","WB1":"21.44","WR1":"6.85","DW1":"19.00","WW1":"0.00","ET1":"2.00","OT1":"0.20","H2":"1","P2":"1","PS2":"100","PT2":"120","DT2":"300","WB2":"19.71","DW2":"19.30","WW2":"0.00","ET2":"2.00","OT2":"0.20"},"Aero1":{"S":"1","P":"5.68","W":"23.31","Mi":"5.00","Ma":"7.00","AS":"1","LS":"5.77","PSt":"1","PS":"100","PT":"420","PP":"10","SE":"1","D":"3.00","DI":"6","NI":"10"},"Res1":{"S":"1","P":"2.28","T":"1082.70","W":"14.63","WT":"19.13","AT":"27.20","H":"37.90"},"Main1":{"M":"1","D":"0","RD":"0","RM":"0","RT":"0","RJ":"0"}}}
- */
-void Module_Web::relayToGoogleSheets(const char *JSONData)
-{
-  if (Debug)
-  {
-    logToSerials(F("REST API reporting: api.pushingbox.com"), false, 2);
-    logToSerials(&JSONData, true, 0);
-  }
-  //PushingBoxRestAPI.get(JSONData); ///< PushingBoxRestAPI will append http://api.pushingbox.com/ in front of the command
-}
-
-/**
- * @brief Publish an MQTT message containing a JSON formatted report
- * Examples:
- * MQTT reporting: Gbox420/Hempy/{"Log":{"FanI":{"S":"1"},"FanE":{"S":"1"},"Ap1":{"S":"1"},"Lt1":{"S":"1","CB":"85","B":"85","T":"1","On":"14:20","Of":"02:20"},"Lt2":{"S":"1","CB":"95","B":"95","T":"1","On":"10:20","Of":"02:20"},"Ls1":{"R":"959","D":"0"},"DHT1":{"T":"26.70","H":"45.20"},"Pow1":{"P":"573.60","E":"665.47","V":"227.20","C":"2.64","F":"50.00","PF":"0.96"},"Hemp1":{"S":"1","H1":"1","P1":"1","PS1":"100","PT1":"120","DT1":"300","WB1":"21.45","WR1":"6.77","DW1":"19.00","WW1":"0.00","ET1":"2.00","OT1":"0.20","H2":"1","P2":"1","PS2":"100","PT2":"120","DT2":"300","WB2":"19.69","DW2":"19.30","WW2":"0.00","ET2":"2.00","OT2":"0.20"},"Aero1":{"S":"1","P":"5.41","W":"23.57","Mi":"5.00","Ma":"7.00","AS":"1","LS":"5.50","PSt":"1","PS":"100","PT":"420","PP":"10","SE":"1","D":"3.00","DI":"6","NI":"10"},"Res1":{"S":"1","P":"2.41","T":"1071.30","W":"14.64","WT":"19.13","AT":"27.30","H":"38.50"},"Main1":{"M":"1","D":"0","RD":"0","RM":"1","RT":"0","RJ":"1"}}}
- * MQTT reporting: char MqttPubTopic[MaxShortTextLength]Hempy/{"EventLog":["","","Module initialized","Lt2 brightness updated"]}
- */
-void Module_Web::mqttPublish(char (*JSONData)[MaxLongTextLength])
-{
-  if (Debug)
-  {
-    logToSerials(F("MQTT reporting:"), false, 2);
-    logToSerials(&(MqttPubTopic), false, 1);
-    logToSerials(JSONData, true, 0);
-  }
- // if (MqttConnected)
-  {
-   // MqttAPI.publish(MqttPubTopic, *JSONData, 0, 1); //(topic,message,qos (Only level 0 supported),retain )
-  }
-  //else
-  {
-    if (Debug)
-    {
-      logToSerials(F("MQTT broker not connected"), true, 2);
-    }
   }
 }
 
@@ -433,16 +355,9 @@ void Module_Web::setDebug(bool DebugEnabled)
   getSoundObject()->playOnOffSound(Debug);
 }
 
-char *Module_Web::getDebugText(bool FriendlyFormat)
+char *Module_Web::getDebugText()
 {
-  if (FriendlyFormat)
-  {
-    return toText_onOff(Debug);
-  }
-  else
-  {
-    return toText(Debug);
-  }
+  return toText(Debug);
 }
 
 void Module_Web::setMetric(bool MetricEnabled)
@@ -459,143 +374,9 @@ void Module_Web::setMetric(bool MetricEnabled)
   getSoundObject()->playOnSound();
 }
 
-char *Module_Web::getMetricText(bool FriendlyFormat)
+char *Module_Web::getMetricText()
 {
-  if (FriendlyFormat)
-  {
-    return toText_onOff(Metric);
-  }
-  else
-  {
-    return toText(Metric);
-  }
-}
-
-///< Google Sheets reporting
-
-void Module_Web::setSheetsReportingOnOff(bool State)
-{
-  *ReportToGoogleSheets = State;
-  if (*ReportToGoogleSheets)
-  {
-    addToLog(F("Sheets ON"));
-  }
-  else
-  {
-    addToLog(F("Sheets OFF"));
-  }
-  getSoundObject()->playOnOffSound(*ReportToGoogleSheets);
-}
-
-void Module_Web::setSheetsReportingFrequency(uint16_t Frequency)
-{
-  *SheetsReportingFrequency = Frequency;
-  addToLog(F("Sheets freqency updated"));
-  getSoundObject()->playOnSound();
-}
-
-void Module_Web::setPushingBoxLogRelayID(const char *ID)
-{
-  strncpy(PushingBoxLogRelayID, ID, MaxWordLength);
-  getSoundObject()->playOnSound();
-  addToLog(F("Sheets log relay ID updated"));
-}
-
-/*
-void Module_Web::reportToHomeAssistantTrigger(bool ForceRun)
-{ ///< Handles custom reporting frequency for Google Sheets
-  if (*ReportToHomeAssistant || ForceRun)
-  {
-    runReport(false, true, true, true); //Loads sensor readings to the LongMessage buffer in JSON format
-    if (Debug)
-    {
-      logToSerials(HomeAssistantServerIP, false, 2);
-      logToSerials(F("REST API:"), false, 1);
-      logToSerials(&LongMessage, true, 0);
-    }
-    HomeAssistantRestAPI.request(HomeAssistantServerURL,"POST",LongMessage);  // Send the JSON data to Home Assistant
-  }
-}
-*/
-
-void Module_Web::reportToGoogleSheetsTrigger(bool ForceRun)
-{ ///< Handles custom reporting frequency for Google Sheets
-  if ((*ReportToGoogleSheets && SheetsTriggerCounter++ % (*SheetsReportingFrequency) == 0) || ForceRun)
-  {
-    addPushingBoxLogRelayID();           // Loads Pushingbox relay ID into LongMessage
-    runReport(false, false, true, true); // Append the sensor readings in a JSON format to LongMessage buffer
-    relayToGoogleSheets(LongMessage);    // Sends it to Google Sheets
-  }
-}
-///< This is how a sent out message looks like:
-///< {parameter={Log={"Report":{"InternalTemp":"20.84","ExternalTemp":"20.87","InternalHumidity":"38.54","ExternalHumidity":"41.87","InternalFan":"0","ExhaustFan":"0","Lt1_Status":"0","Lt1_Brightness":"15","LightReading":"454","Dark":"1","WaterLevel":"0","WaterTemp":"20.56","PH":"17.73","Pressure":"-0.18","Power":"-1.00","Energy":"-0.00","Voltage":"-1.00","Current":"-1.00","Lt1_Timer":"1","Lt1_OnTime":"04:20","Lt1_OffTime":"16:20","AeroInterval":"15","AeroDuration":"2"},"Settings":{"Metric":"1"}}}, contextPath=, contentLength=499, queryString=, parameters={Log=[Ljava.lang.Object;@60efa46b}, postData=FileUpload}
-
-void Module_Web::setMQTTReportingOnOff(bool State)
-{
-  *ReportToMqtt = State;
-  if (*ReportToMqtt)
-  {
-    addToLog(F("MQTT ON"));
-  }
-  else
-  {
-    addToLog(F("MQTT OFF"));
-  }
-  getSoundObject()->playOnOffSound(*ReportToMqtt);
-}
-
-void Module_Web::setMQTTReportingFrequency(uint16_t Frequency)
-{
-  *SheetsReportingFrequency = Frequency;
-  addToLog(F("MQTT freqency updated"));
-}
-
-void Module_Web::setMqttPublishTopic(const char *Topic)
-{
-  strncpy(MqttPubTopic, Topic, MaxShortTextLength);
-  getSoundObject()->playOnSound();
-  addToLog(F("MQTT publish updated"));
-}
-
-void Module_Web::setMqttSubscribeTopic(const char *Topic)
-{
-  strncpy(MqttSubTopic, Topic, MaxShortTextLength);
-  getSoundObject()->playOnSound();
-  addToLog(F("MQTT subscribe updated"));
-}
-
-void Module_Web::setMQTTLWTTopic(const char *LWTTopic)
-{
-  strncpy(MqttLwtTopic, LWTTopic, MaxShortTextLength);
-  getSoundObject()->playOnSound();
-  addToLog(F("LWT topic updated"));
-}
-
-void Module_Web::setMQTTLWTMessage(const char *LWTMessage)
-{
-  strncpy(MqttLwtMessage, LWTMessage, MaxWordLength);
-  getSoundObject()->playOnSound();
-  addToLog(F("LWT message updated"));
-}
-
-/**
-  \brief Triggers sending out a sequence of MQTT messages to the MqttPubTopic specified in Settings.h.
-  Sample messages:
-  Gbox420/Hempy/{"Log":{"DHT1":{"T":"29.00","H":"52.00"},"B1W":{"W":"19.35"},"B2W":{"W":"19.75"},"NRW":{"W":"43.30"},"WRW":{"W":"1.87"},"WR1":{"S":"1","L":"13.00"},"B1P":{"S":"1","T":"120"},"B2P":{"S":"1","T":"120"},"B1":{"S":"1","DW":"18.00","WW":"19.70","ET":"2.00","OF":"0.30","DT":"180"},"B2":{"S":"1","DW":"18.00","WW":"19.70","ET":"2.00","OF":"0.30","DT":"180"},"Hemp1":{"M":"1","D":"1"}}}
-  Gbox420/Hempy/{"EventLog":["","","","Hempy_Standalone ready"]}
-  Gbox420/Hempy/{"Settings":{"Debug":"1","Metric":"1","Date":"1","Mem":"1","JSON":"1","JSONF":"1","Wire":"1","Sheets":"1","SheetsF":"30","Relay":"v755877CF53383E1","MQTT":"1","MQTTF":"5","MPT":"Gbox420/Hempy","MST":"Gbox420CMD/Hempy/#","MLT":"Gbox420LWT/Hempy/","MLM":"Hempy Offline"}}
-*/
-void Module_Web::reportToMqttTrigger(bool ForceRun)
-{ ///< Handles custom reporting frequency for MQTT
-  if ((*ReportToMqtt && MQTTTriggerCounter++ % (*MQTTReportFrequency / 5) == 0) || ForceRun)
-  {
-    runReport(false, true, true, true); //< Loads a JSON Log to LongMessage buffer
-   // mqttPublish(&LongMessage);          //< Publish Log via ESP MQTT API
-    eventLogToJSON(true, true);         //< Loads the EventLog as a JSON
-    //mqttPublish(&LongMessage);          //< Publish the EventLog via ESP MQTT API
-    settingsToJSON();                   //< Loads the module settings as a JSON to the LongMessage buffer
-   // mqttPublish(&LongMessage);          //< Publish the Settings via ESP MQTT API
-  }
+  return toText(Metric);
 }
 
 Sound_Web *Module_Web::getSoundObject()

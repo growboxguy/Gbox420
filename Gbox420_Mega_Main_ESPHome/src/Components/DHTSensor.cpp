@@ -15,14 +15,14 @@ DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void DHTSensor::report(bool FriendlyFormat)
+void DHTSensor::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"T\":\""));
-  strcat(LongMessage, getTempText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"H\":\""));
-  strcat(LongMessage, getHumidityText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"T\":\""));
+  Serial.print(getTempText());
+  Serial.print(F("\",\"H\":\""));
+  Serial.print(getHumidityText());
+  Serial.println(F("\"}"));
 }
 
 void DHTSensor::refresh_FiveSec()
@@ -49,12 +49,9 @@ float DHTSensor::getTemp()
   return Temp;
 }
 
-char *DHTSensor::getTempText(bool FriendlyFormat)
+char *DHTSensor::getTempText()
 {
-  if (FriendlyFormat)
-    return toText_temp(Temp);
-  else
-    return toText(Temp);
+  return toText(Temp);
 }
 
 float DHTSensor::getHumidity()
@@ -62,10 +59,7 @@ float DHTSensor::getHumidity()
   return Humidity;
 }
 
-char *DHTSensor::getHumidityText(bool FriendlyFormat)
+char *DHTSensor::getHumidityText()
 {
-  if (FriendlyFormat)
-    return toText_percentage(Humidity);
-  else
-    return toText(Humidity);
+  return toText(Humidity);
 }

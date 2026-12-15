@@ -53,9 +53,9 @@ public:
 private:
 protected:
   void setDebug(bool DebugEnabled);
-  char *getDebugText(bool FriendlyFormat = false);
+  char *getDebugText();
   void setMetric(bool MetricEnabled);
-  char *getMetricText(bool FriendlyFormat = false);
+  char *getMetricText();
   void setSheetsReportingOnOff(bool State);
   void setSheetsReportingFrequency(uint16_t Frequency);
   void setPushingBoxLogRelayID(const char *ID);

@@ -17,38 +17,38 @@ Common::Common()
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer - Append the start of the JSON
  */
-void Common::report(__attribute__((unused)) bool FriendlyFormat)
+void Common::report()
 {
-  strcat_P(LongMessage, (PGM_P)F("\""));
-  strcat_P(LongMessage, (PGM_P)Name);
-  strcat_P(LongMessage, (PGM_P)F("\":{"));
+  Serial.print(F("{\""));
+  Serial.print((const __FlashStringHelper*)Name); // use Serial.print(Name) if Name is in RAM
+  Serial.print(F("\":{"));
 }
 
 void Common::refresh_Sec()
 {
-  if (Debug)
+  /* if (Debug)
   {
     logToSerials(Name, false, 2);
     logToSerials(F("- 1sec"), true, 1); ///< Prints "COMPONENTNAME - 1sec" to the console
-  }
+  } */
 }
 
 void Common::refresh_FiveSec()
 {
-  if (Debug)
+  /* if (Debug)
   {
     logToSerials(Name, false, 2);
     logToSerials(F("- 5sec"), true, 1); ///< Prints "COMPONENTNAME - 5sec" to the console
-  }
+  } */
 }
 
 void Common::refresh_Minute()
 {
-  if (Debug)
+  /* if (Debug)
   {
     logToSerials(Name, false, 2);
     logToSerials(F("- 1min"), true, 1); ///< Prints "COMPONENTNAME - 1min" to the console
-  }
+  } */
 }
 
 bool Common::isThisMine(char const *lookupName) ///< Returns true when the lookupName starts with the Name of the instance followed by _

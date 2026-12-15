@@ -31,14 +31,14 @@ void LightSensor::refresh_FiveSec()
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void LightSensor::report(bool FriendlyFormat)
+void LightSensor::report()
 {
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"R\":\""));
-  strcat(LongMessage, getReadingText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"D\":\""));
-  strcat(LongMessage, getDarkText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"R\":\""));
+  Serial.print(getReading());
+  Serial.print(F("\",\"D\":\""));
+  Serial.print(getDark());
+  Serial.println(F("\"}"));
 }
 
 void LightSensor::triggerCalibration()
@@ -92,20 +92,9 @@ int LightSensor::getReading() ///< Gets the average light sensor reading, if pas
   return LightReading;
 }
 
-char *LightSensor::getReadingText(bool FriendlyFormat)
+char *LightSensor::getReadingText()
 {
   itoa(LightReading, ShortMessage, 10);
-  if (FriendlyFormat)
-  {
-    if (Dark)
-    {
-      strcat_P(ShortMessage, (PGM_P)F("-NIGHT"));
-    }
-    else
-    {
-      strcat_P(ShortMessage, (PGM_P)F("-DAY"));
-    }
-  }
   return ShortMessage;
 }
 

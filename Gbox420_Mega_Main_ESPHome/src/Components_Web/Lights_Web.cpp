@@ -24,7 +24,7 @@ void Lights_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url)
 {
   //WebServer.setArgString(getName(F("S"), true), getStateText());                  ///< State
   //WebServer.setArgString(getName(F("Br"), true), getCurrentBrightnessText(true)); ///< Timer on or off
-  //WebServer.setArgString(getName(F("T"), true), getTimerOnOffText(true));         ///< Timer on or off
+  //WebServer.setArgString(getName(F("T"), true), getTimerOnOffTextText(true));         ///< Timer on or off
 }
 
 bool Lights_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)

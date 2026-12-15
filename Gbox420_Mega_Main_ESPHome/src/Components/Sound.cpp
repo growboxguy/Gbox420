@@ -13,12 +13,12 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void Sound::report(bool FriendlyFormat)
+void Sound::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getEnabledStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  Common::report();
+  Serial.print(F("\"S\":\""));
+  Serial.print(getEnabledState());
+  Serial.println(F("\"}"));
 }
 
 void Sound::refresh_Sec()
@@ -62,7 +62,7 @@ void Sound::setSoundOnOff(bool State)
 {
   Enabled = State;
   playOnOffSound(Enabled);
-  Parent->addToLog(getName(getEnabledStateText(true)));
+  Parent->addToLog(getName(getEnabledStateText()));
 }
 
 void Sound::OnSound()
@@ -105,14 +105,7 @@ bool Sound::getEnabledState()
   return Enabled;
 }
 
-char *Sound::getEnabledStateText(bool FriendlyFormat)
+char *Sound::getEnabledStateText()
 {
-  if (FriendlyFormat)
-  {
-    return toText_enabledDisabled(Enabled);
-  }
-  else
-  {
-    return toText(Enabled);
-  }
+  return toText(Enabled);
 }
