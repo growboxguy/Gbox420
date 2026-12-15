@@ -24,23 +24,23 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
 void ReservoirModule_Web::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(toText(OnlineStatus));
-  Serial.print(F("\",\"P\":\""));
-  Serial.print(toText(ReservoirResponse1Received.PH));
-  Serial.print(F("\",\"T\":\""));
-  Serial.print(toText(ReservoirResponse1Received.TDS));
-  Serial.print(F("\",\"W\":\""));
-  Serial.print(toText(ReservoirResponse1Received.Weight));
-  Serial.print(F("\",\"WR\":\""));
-  Serial.print(toText(ReservoirResponse1Received.WeightWR));
-  Serial.print(F("\",\"WT\":\""));
-  Serial.print(toText(ReservoirResponse1Received.WaterTemperature));
-  Serial.print(F("\",\"AT\":\""));
-  Serial.print(toText(ReservoirResponse1Received.AirTemperature));
-  Serial.print(F("\",\"H\":\""));
-  Serial.print(toText(ReservoirResponse1Received.Humidity));
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(toText(OnlineStatus));
+  ArduinoSerial.print(F("\",\"P\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.PH));
+  ArduinoSerial.print(F("\",\"T\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.TDS));
+  ArduinoSerial.print(F("\",\"W\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.Weight));
+  ArduinoSerial.print(F("\",\"WR\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.WeightWR));
+  ArduinoSerial.print(F("\",\"WT\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.WaterTemperature));
+  ArduinoSerial.print(F("\",\"AT\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.AirTemperature));
+  ArduinoSerial.print(F("\",\"H\":\""));
+  ArduinoSerial.print(toText(ReservoirResponse1Received.Humidity));
+  ArduinoSerial.println(F("\"}"));
 }
 
 /**

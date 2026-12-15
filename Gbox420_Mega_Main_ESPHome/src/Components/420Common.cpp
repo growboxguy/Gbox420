@@ -19,9 +19,9 @@ Common::Common()
  */
 void Common::report()
 {
-  Serial.print(F("{\""));
-  Serial.print((const __FlashStringHelper*)Name); // use Serial.print(Name) if Name is in RAM
-  Serial.print(F("\":{"));
+  ArduinoSerial.print(F("{\""));
+  ArduinoSerial.print((const __FlashStringHelper*)Name); // use ArduinoSerial.print(Name) if Name is in RAM
+  ArduinoSerial.print(F("\":{"));
 }
 
 void Common::refresh_Sec()
@@ -53,10 +53,10 @@ void Common::refresh_Minute()
 
 bool Common::isThisMine(char const *lookupName) ///< Returns true when the lookupName starts with the Name of the instance followed by _
 {
-  ///< Serial.print("Component :");
-  ///< Serial.println(lookupName);
-  ///< Serial.print("Object :");
-  ///< Serial.println(Name);
+  ///< ArduinoSerial.print("Component :");
+  ///< ArduinoSerial.println(lookupName);
+  ///< ArduinoSerial.print("Object :");
+  ///< ArduinoSerial.println(Name);
 
   char *ReturnChar = ShortMessage; ///< return text will be loaded into a global temp buffer
   uint8_t CharacterCount = 0;      // Tracks which character is currently getting compared
@@ -68,24 +68,24 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
   {
     FlashCurrentChar = pgm_read_byte(FlashAddressPointer++); ///< read the current character from the flash and increment the pointer to the next char
     RAMCurrentChar = lookupName[CharacterCount++];           ///< read the character at the same position from the lookupName
-    ///< Serial.print(FlashCurrentChar);
-    ///< Serial.print(RAMCurrentChar);
+    ///< ArduinoSerial.print(FlashCurrentChar);
+    ///< ArduinoSerial.print(RAMCurrentChar);
     if (FlashCurrentChar == '\0')
       break; ///< reached the string termination sign
     if (FlashCurrentChar != RAMCurrentChar)
     {
-      ///< Serial.println("No match");
+      ///< ArduinoSerial.println("No match");
       return false; ///< stop the while loop
     }
   }
   if (FlashCurrentChar == '\0' && RAMCurrentChar == '_') ///< End of the Name, _ sign at the lookupName
   {                                                      ///< if instance name is confirmed: continue reading the remaining characters from the lookupName
     int SafetyCount = 0;
-    ///< Serial.print("Inside second check: ");
+    ///< ArduinoSerial.print("Inside second check: ");
     while (1)
     {
       RAMCurrentChar = lookupName[CharacterCount++]; ///< read the next lookName character from RAM
-      ///< Serial.print(RAMCurrentChar);
+      ///< ArduinoSerial.print(RAMCurrentChar);
       *ReturnChar++ = RAMCurrentChar;
       if (RAMCurrentChar == '\0')
         break; ///< reached the string termination sign

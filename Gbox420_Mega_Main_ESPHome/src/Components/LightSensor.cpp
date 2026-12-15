@@ -34,11 +34,11 @@ void LightSensor::refresh_FiveSec()
 void LightSensor::report()
 {
   Common::report();
-  Serial.print(F("\"R\":\""));
-  Serial.print(getReading());
-  Serial.print(F("\",\"D\":\""));
-  Serial.print(getDark());
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"R\":\""));
+  ArduinoSerial.print(getReading());
+  ArduinoSerial.print(F("\",\"D\":\""));
+  ArduinoSerial.print(getDark());
+  ArduinoSerial.println(F("\"}"));
 }
 
 void LightSensor::triggerCalibration()

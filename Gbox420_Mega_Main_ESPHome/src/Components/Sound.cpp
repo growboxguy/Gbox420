@@ -16,9 +16,9 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
 void Sound::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(getEnabledState());
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(getEnabledState());
+  ArduinoSerial.println(F("\"}"));
 }
 
 void Sound::refresh_Sec()

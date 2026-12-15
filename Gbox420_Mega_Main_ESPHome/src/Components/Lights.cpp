@@ -57,19 +57,19 @@ void Lights::refresh_Minute()
 void Lights::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(getStatus());
-  Serial.print(F("\",\"CB\":\""));
-  Serial.print(getCurrentBrightnessText());
-  Serial.print(F("\",\"B\":\""));
-  Serial.print(getBrightness());
-  Serial.print(F("\",\"T\":\""));
-  Serial.print(getTimerOnOffText());
-  Serial.print(F("\",\"On\":\""));
-  Serial.print(getOnTimeText());
-  Serial.print(F("\",\"Of\":\""));
-  Serial.print(getOffTimeText());
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(getStatus());
+  ArduinoSerial.print(F("\",\"CB\":\""));
+  ArduinoSerial.print(getCurrentBrightnessText());
+  ArduinoSerial.print(F("\",\"B\":\""));
+  ArduinoSerial.print(getBrightness());
+  ArduinoSerial.print(F("\",\"T\":\""));
+  ArduinoSerial.print(getTimerOnOffText());
+  ArduinoSerial.print(F("\",\"On\":\""));
+  ArduinoSerial.print(getOnTimeText());
+  ArduinoSerial.print(F("\",\"Of\":\""));
+  ArduinoSerial.print(getOffTimeText());
+  ArduinoSerial.println(F("\"}"));
 }
 
 void Lights::dimLightsOnOff()

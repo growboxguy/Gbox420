@@ -56,11 +56,11 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 void MainModule::report()
 {
   Common::report();
-  Serial.print(F("\"M\":\""));
-  Serial.print(getMetricText());
-  Serial.print(F("\",\"D\":\""));
-  Serial.print(getDebugText());
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\"M\":\""));
+  ArduinoSerial.print(getMetricText());
+  ArduinoSerial.print(F("\",\"D\":\""));
+  ArduinoSerial.print(getDebugText());
+  ArduinoSerial.println(F("\"}"));
 }
 
 /**

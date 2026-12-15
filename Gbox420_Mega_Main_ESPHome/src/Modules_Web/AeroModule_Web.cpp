@@ -30,45 +30,45 @@ AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Pare
 void AeroModule_Web::report()
 {
   Common::report();
-  Serial.print(F("\"S\":\""));
-  Serial.print(toText(OnlineStatus));
-  Serial.print(F("\",\"P\":\""));
-  Serial.print(toText(AeroResponse1Received.Pressure));
-  Serial.print(F("\",\"W\":\""));
-  Serial.print(toText(AeroResponse1Received.Weight));
-  Serial.print(F("\",\"Ma\":\""));
-  Serial.print(toText(AeroCommand1ToSend.MaxPressure));
+  ArduinoSerial.print(F("\"S\":\""));
+  ArduinoSerial.print(toText(OnlineStatus));
+  ArduinoSerial.print(F("\",\"P\":\""));
+  ArduinoSerial.print(toText(AeroResponse1Received.Pressure));
+  ArduinoSerial.print(F("\",\"W\":\""));
+  ArduinoSerial.print(toText(AeroResponse1Received.Weight));
+  ArduinoSerial.print(F("\",\"Ma\":\""));
+  ArduinoSerial.print(toText(AeroCommand1ToSend.MaxPressure));
   if (AeroResponse1Received.PressureTankPresent)
   {
-    Serial.print(F("\",\"Mi\":\""));
-    Serial.print(toText(AeroCommand1ToSend.MinPressure));
-    Serial.print(F("\",\"AS\":\""));
-    Serial.print(toText(AeroResponse1Received.AeroState));
+    ArduinoSerial.print(F("\",\"Mi\":\""));
+    ArduinoSerial.print(toText(AeroCommand1ToSend.MinPressure));
+    ArduinoSerial.print(F("\",\"AS\":\""));
+    ArduinoSerial.print(toText(AeroResponse1Received.AeroState));
   }
   else
   {
-    Serial.print(F("\",\"AS\":\""));
-    Serial.print(toText(AeroResponse1Received.AeroState));
+    ArduinoSerial.print(F("\",\"AS\":\""));
+    ArduinoSerial.print(toText(AeroResponse1Received.AeroState));
   }
-  Serial.print(F("\",\"LS\":\""));
-  Serial.print(toText(AeroResponse1Received.LastSprayPressure));
-  Serial.print(F("\",\"PSt\":\""));
-  Serial.print(toText((int)AeroResponse1Received.PumpState));
-  Serial.print(F("\",\"PS\":\""));
-  Serial.print(toText(AeroCommand2ToSend.PumpSpeed));
-  Serial.print(F("\",\"PT\":\""));
-  Serial.print(toText(AeroCommand2ToSend.PumpTimeOut));
-  Serial.print(F("\",\"PP\":\""));
-  Serial.print(toText(AeroCommand2ToSend.PumpPrimingTime));
-  Serial.print(F("\",\"SE\":\""));
-  Serial.print(toText(AeroResponse1Received.SprayEnabled));
-  Serial.print(F("\",\"D\":\""));
-  Serial.print(toText(AeroCommand1ToSend.Duration));
-  Serial.print(F("\",\"DI\":\""));
-  Serial.print(toText(AeroCommand1ToSend.DayInterval));
-  Serial.print(F("\",\"NI\":\""));
-  Serial.print(toText(AeroCommand1ToSend.NightInterval));
-  Serial.println(F("\"}"));
+  ArduinoSerial.print(F("\",\"LS\":\""));
+  ArduinoSerial.print(toText(AeroResponse1Received.LastSprayPressure));
+  ArduinoSerial.print(F("\",\"PSt\":\""));
+  ArduinoSerial.print(toText((int)AeroResponse1Received.PumpState));
+  ArduinoSerial.print(F("\",\"PS\":\""));
+  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpSpeed));
+  ArduinoSerial.print(F("\",\"PT\":\""));
+  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpTimeOut));
+  ArduinoSerial.print(F("\",\"PP\":\""));
+  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpPrimingTime));
+  ArduinoSerial.print(F("\",\"SE\":\""));
+  ArduinoSerial.print(toText(AeroResponse1Received.SprayEnabled));
+  ArduinoSerial.print(F("\",\"D\":\""));
+  ArduinoSerial.print(toText(AeroCommand1ToSend.Duration));
+  ArduinoSerial.print(F("\",\"DI\":\""));
+  ArduinoSerial.print(toText(AeroCommand1ToSend.DayInterval));
+  ArduinoSerial.print(F("\",\"NI\":\""));
+  ArduinoSerial.print(toText(AeroCommand1ToSend.NightInterval));
+  ArduinoSerial.println(F("\"}"));
 }
 
 /**
