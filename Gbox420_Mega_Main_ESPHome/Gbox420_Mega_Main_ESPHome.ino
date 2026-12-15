@@ -9,7 +9,6 @@
 #include "Arduino.h"
 #include <avr/wdt.h>  // Watchdog timer for detecting a crash and automatically resetting the board
 #include <avr/boot.h> // Watchdog timer related bug fix
-#include <printf.h>   // Printing the wireless status message from nRF24L01
 #include <Thread.h>                         // Logic threading for function timing
 #include <StaticThreadController.h>         // Grouping multiple threads
 #include "SerialLog.h"                      // Logging to Serial and ESP-link console
@@ -28,8 +27,6 @@ HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial out
 Settings *ModuleSettings; ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
 bool &Debug = *new bool;  ///< True - Turns on extra debug messages on the Serial Output
 bool &Metric = *new bool; ///< True - Use metric units, False - Use imperial units
-// bool MqttConnected = false;                  ///< Track the connection state to the MQTT broker configured on the ESP-link's REST/MQTT tab
-// bool EspSynced = false;                      ///< Track the synchronization state with ESP-link
 MainModule *Main1; ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
@@ -43,9 +40,7 @@ StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteTh
 void setup()
 {                              ///< Setup code, runs once:
   ArduinoSerial.begin(115200); ///< 2560mega console output
-  // ESPSerial.begin(115200);      ///< ESP WiFi console output
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
-  printf_begin();               ///< Needed to print wireless status to Serial
   delay(3000);
   logToSerials(F(""), true, 0);                         ///< New line
   logToSerials(F("Main module initializing"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
@@ -55,10 +50,7 @@ void setup()
   ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
   Debug = ModuleSettings->Debug;    ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-
-  // logToSerials(F("Setting up ESP-link connection"), true, 0);
-  // checkESPState();
-  //  Threads - Setting up how often threads should be triggered and what functions to call when the trigger fires
+  
   logToSerials(F("Setting up refresh threads"), false, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
@@ -85,8 +77,6 @@ void setup()
   logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
 
-  //   sendEmailAlert(F("Grow%20box%20(re)started"));
-
   wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
   boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
   logToSerials(F("Setup ready, starting loops:"), true, 0);
@@ -95,7 +85,6 @@ void setup()
 void loop()
 {
   ThreadControl.run(); ///< loop only checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
-  // ESPLink.Process();   ///< Drain incoming SLIP frames from ESP-link
 }
 
 // Threads
@@ -117,8 +106,6 @@ void run1min()
 {
   wdt_reset();
   Main1->run1min();
-  // getWirelessStatus();
-  // checkESPState();
 }
 
 /**
@@ -130,114 +117,7 @@ void heartBeat()
   ledStatus = !ledStatus;
   digitalWrite(LED_BUILTIN, ledStatus);
 }
-
-// Website related functions
-
-/* void checkESPState()
-{
-  if (!EspSynced)
-  {
-    logToSerials(F("(re)Connecting ESP-link"), true, 0);
-    if (ESPLink.Sync())
-    {
-      ESPLink.resetCb = &resetWebServer; ///< Callback subscription: What to do when WiFi reconnects
-      setSyncProvider(getNtpTime);       ///< Set the function for updating time from NTP server
-      setupLinkHandlers();
-      if ((ModuleSettings->Main1).ReportToMqtt)
-      {
-        setupMqtt(); // MQTT message relay setup. Logs "ConnectedCB is XXXX" to serial if successful
-      }
-      EspSynced = true;
-    }
-    else
-    {
-      logToSerials(F("ESP-link failed"), true, 1);
-    }
-  }
-} */
-
-/* void resetWebServer()
-{
-  EspSynced = false; // triggers resync on next run1min()
-}
-
-void setupLinkHandlers()
-{
-  logToSerials(F("PushingBox RestAPI"), false, 1);
-  if (PushingBoxRestAPI.begin("api.pushingbox.com") == 0)
-  {
-    logToSerials(F("ready"), true, 1);
-  }
-  else
-  {
-    logToSerials(F("failed"), true, 1);
-  }
- if (HomeAssistantRestAPI.begin(HomeAssistantServerIP, HomeAssistantServerPort, true) == 0) ///< Pre-setup RestAPI with Home Assistant (Not actual connection)
- {
-   HomeAssistantRestAPI.setContentType("application/json");
-   HomeAssistantRestAPI.setHeader(HomeAssistantServerToken);
-
-   logToSerials(F("HomeAssistant RestAPI ready"), true, 2);
- }
- else
-   logToSerials(F("HomeAssistant RestAPI failed"), true, 2); ///< If begin returns a negative number the initialization failed
-
-
-  //WebServer.setup();
-  URLHandler *GrowBoxHandler = //WebServer.createURLHandler("/Main.html.json"); ///< setup handling request from GrowBox.html
-  GrowBoxHandler->loadCb.attach(&loadCallback);                               ///< GrowBox tab - Called then the website loads initially
-  GrowBoxHandler->refreshCb.attach(&refreshCallback);                         ///< GrowBox tab - Called periodically to refresh website content
-  GrowBoxHandler->buttonCb.attach(&buttonCallback);                           ///< GrowBox tab - Called when a button is pressed on the website
-  GrowBoxHandler->setFieldCb.attach(&fieldCallback);                          ///< GrowBox tab - Called when a field is changed on the website
-
-  URLHandler *SettingsHandler = //WebServer.createURLHandler("/Settings.html.json"); ///< setup handling request from Settings.html
-  SettingsHandler->loadCb.attach(&settingsLoadCallback);                           ///< Settings tab - Called then the website loads initially
-  SettingsHandler->refreshCb.attach(&settingsRefreshCallback);                     ///< Settings tab - Called periodically to refresh website content
-  SettingsHandler->buttonCb.attach(&settingsButtonCallback);                       ///< Settings tab - Called when a button is pressed on the website
-  SettingsHandler->setFieldCb.attach(&settingsFieldCallback);                      ///< Settings tab - Called when a field is changed on the website
-
-  URLHandler *HempyHandler = //WebServer.createURLHandler("/Hempy.html.json"); ///< setup handling request from Hempy.html (embeds the Stand-alone Hempy module's web interface)
-  HempyHandler->loadCb.attach(&ignoreCallback);                              ///< Ignore event, handled by the Stand-alone Hempy module
-  HempyHandler->refreshCb.attach(&ignoreCallback);                           ///< Ignore event, handled by the Stand-alone Hempy module
-
-  logToSerials(F("ESP-link ready"), true, 0);
-}
-*/
-
-/**
-  \brief Sets up the MQTT relay
-*/
-/* void setupMqtt()
-{
-  MqttAPI.connectedCb.attach(mqttConnected);
-  MqttAPI.disconnectedCb.attach(mqttDisconnected);
-  MqttAPI.publishedCb.attach(mqttPublished);
-  MqttAPI.dataCb.attach(mqttReceived);
-
-  memset(&ShortMessage[0], 0, MaxShortTextLength); // reset variable to store the Publish to path
-  strcat(ShortMessage, MqttLwtTopic);
-  MqttAPI.lwt(ShortMessage, MqttLwtMessage, 0, 1); //(topic,message,qos,retain) declares what message should be sent on it's behalf by the broker after Gbox420 has gone offline.
-  MqttAPI.setup();
-} */
-
-/* void mqttConnected(__attribute__((unused)) void *response)
-{
-  MqttAPI.subscribe(MqttSubTopic);
-  MqttConnected = true;
-  // if(Debug) logToSerials(F("MQTT connected"), true);
-}
-
-void mqttDisconnected(__attribute__((unused)) void *response)
-{
-  // if(Debug) logToSerials(F("MQTT disconnected"), true);
-  MqttConnected = false;
-}
-
-void mqttPublished(__attribute__((unused)) void *response)
-{
-  // if(Debug) logToSerials(F("MQTT published"), true);
-}
-
+/*
 void mqttReceived(void *response)
 {
   static uint8_t MqttSubTopicLength = strlen(MqttSubTopic) - 1; // Get length of the command topic
@@ -301,23 +181,7 @@ static bool SyncInProgress = false; ///< True if an time sync is in progress
   return 0; ///< Keep existing clock unchanged
 } */
 
-/**
-  \brief Called when a website is loading on the ESP-link webserver
-  \param Url - HTML filename that is getting loaded
-*/
-/* void loadCallback(__attribute__((unused)) char *Url)
-{
-  Main1->websiteLoadEventTrigger(Url); // Runs through all components that are subscribed to this event
-} */
 
-/**
-  \brief Called when a website is refreshing on the ESP-link webserver
-  \param Url - HTML filename that is refreshinging
-*/
-/* void refreshCallback(__attribute__((unused)) char *Url)
-{
-  Main1->websiteRefreshEventTrigger(Url);
-} */
 
 /**
   \brief Called when a button is pressed.
@@ -401,15 +265,3 @@ static bool SyncInProgress = false; ///< True if an time sync is in progress
   saveSettings(ModuleSettings);
 }
 */
-/**
-  \brief Prints the nRF24L01+ wireless transceiver's status to the Serial log
-*/
-void getWirelessStatus()
-{
-  if (Debug)
-  {
-    logToSerials(F("Wireless report:"), true, 0);
-    Wireless.printPrettyDetails();
-    logToSerials(F(""), true, 0);
-  }
-}

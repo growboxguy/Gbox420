@@ -18,7 +18,7 @@ DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::
 void DHTSensor::report()
 {
   Common::report();
-  Serial.print(F("\"T\":\""));
+  ArduinoSerial.print(F("\"T\":\""));
   Serial.print(getTempText());
   Serial.print(F("\",\"H\":\""));
   Serial.print(getHumidityText());

@@ -20,8 +20,6 @@ AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Pare
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToRefreshQueue_Minute(this);
-  Parent->addToWebsiteQueue_Load(this);
-  Parent->addToWebsiteQueue_Refresh(this);
   Parent->addToCommandQueue(this);
   logToSerials(F("AeroModule_Web ready"), true, 3);
 }
@@ -71,43 +69,6 @@ void AeroModule_Web::report()
   Serial.print(F("\",\"NI\":\""));
   Serial.print(toText(AeroCommand1ToSend.NightInterval));
   Serial.println(F("\"}"));
-}
-
-/**
- * @brief Set values on the ESP-link website when it loads
- */
-void AeroModule_Web::websiteEvent_Load(__attribute__((unused)) char *Url)
-{
-  //WebServer.setArgBoolean(getName(F("Tank"), true), AeroResponse1Received.PressureTankPresent);
-  //WebServer.setArgString(getName(F("Dur"), true), toText(AeroCommand1ToSend.Duration));
-  //WebServer.setArgInt(getName(F("DInt"), true), AeroCommand1ToSend.DayInterval);
-  //WebServer.setArgInt(getName(F("NInt"), true), AeroCommand1ToSend.NightInterval);
-  //WebServer.setArgString(getName(F("PMx"), true), toText(AeroCommand1ToSend.MaxPressure));
-  //WebServer.setArgString(getName(F("PMn"), true), toText(AeroCommand1ToSend.MinPressure));
-  //WebServer.setArgInt(getName(F("PS"), true), AeroCommand2ToSend.PumpSpeed);
-  //WebServer.setArgInt(getName(F("PT"), true), AeroCommand2ToSend.PumpTimeOut);
-  //WebServer.setArgInt(getName(F("PPT"), true), AeroCommand2ToSend.PumpPrimingTime);
-}
-
-/**
- * @brief Set values on the ESP-link website when it refreshes
- */
-void AeroModule_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
-{
-  //WebServer.setArgString(getName(F("S"), true), toText_onlineStatus(OnlineStatus));
-  if (AeroResponse1Received.PressureTankPresent)
-  {
-    //WebServer.setArgString(getName(F("AS"), true), toText_aeroTankState((AeroTankStates)AeroResponse1Received.AeroState));
-  }
-  else
-  {
-    //WebServer.setArgString(getName(F("AS"), true), toText_aeroNoTankState((AeroNoTankStates)AeroResponse1Received.AeroState));
-  }
-
-  //WebServer.setArgString(getName(F("P"), true), toText_pressurePumpState(AeroResponse1Received.PumpState));
-  //WebServer.setArgString(getName(F("Pr"), true), toText_pressure(AeroResponse1Received.Pressure));
-  //WebServer.setArgString(getName(F("LSP"), true), toText_pressure(AeroResponse1Received.LastSprayPressure));
-  //WebServer.setArgString(getName(F("W"), true), toText_weight(AeroResponse1Received.Weight));
 }
 
 /**

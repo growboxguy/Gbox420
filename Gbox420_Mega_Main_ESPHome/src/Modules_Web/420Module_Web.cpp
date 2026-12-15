@@ -12,28 +12,6 @@ Module_Web::Module_Web(const __FlashStringHelper *Name) : Common(Name), Module(N
 }
 
 /**
- * @brief Subscribe to the ESP-link website load event
- */
-void Module_Web::addToWebsiteQueue_Load(Common_Web *Subscriber)
-{
-  if (QueueDepth > WebsiteQueue_Load_Count)
-    WebsiteQueue_Load[WebsiteQueue_Load_Count++] = Subscriber;
-  else
-    logToSerials(F("WebsiteQueue_Load overflow!"), true, 0);
-}
-
-/**
- * @brief Subscribe to the ESP-link website refresh event
- */
-void Module_Web::addToWebsiteQueue_Refresh(Common_Web *Subscriber)
-{
-  if (QueueDepth > WebsiteQueue_Refresh_Count)
-    WebsiteQueue_Refresh[WebsiteQueue_Refresh_Count++] = Subscriber;
-  else
-    logToSerials(F("WebsiteQueue_Refresh overflow!"), true, 0);
-}
-
-/**
  * @brief Subscribe to MQTT or ESP-link website commands  (Pressing a button, setting a value)
  */
 void Module_Web::addToCommandQueue(Common_Web *Subscriber)
@@ -42,28 +20,6 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
     CommandQueue[CommandQueue_Count++] = Subscriber;
   else
     logToSerials(F("CommandQueue overflow!"), true, 0);
-}
-
-/**
- * @brief Notify subscribed components of a website load event
- */
-void Module_Web::websiteLoadEventTrigger(char *Url)
-{ ///< called when website is loaded. Runs through all components that subscribed for this event
-  for (int i = 0; i < WebsiteQueue_Load_Count; i++)
-  {
-    WebsiteQueue_Load[i]->websiteEvent_Load(Url);
-  }
-}
-
-/**
- * @brief Notify subscribed components of a website refresh event
- */
-void Module_Web::websiteRefreshEventTrigger(char *Url)
-{ ///< called when website is refreshed.
-  for (int i = 0; i < WebsiteQueue_Refresh_Count; i++)
-  {
-    WebsiteQueue_Refresh[i]->websiteEvent_Refresh(Url);
-  }
 }
 
 /**
@@ -173,97 +129,14 @@ char *Module_Web::settingsToJSON()
   strcat(LongMessage, toText(*SerialReportDate));
   strcat_P(LongMessage, (PGM_P)F("\",\"Mem\":\""));
   strcat(LongMessage, toText(*SerialReportMemory));
-  strcat_P(LongMessage, (PGM_P)F("\",\"JSON\":\""));
-  strcat(LongMessage, toText(*SerialReportJSON));
-  strcat_P(LongMessage, (PGM_P)F("\",\"JSONF\":\""));
-  strcat(LongMessage, toText(*SerialReportJSONFriendly));
-  strcat_P(LongMessage, (PGM_P)F("\",\"Wire\":\""));
-  strcat(LongMessage, toText(*SerialReportWireless));
-  strcat_P(LongMessage, (PGM_P)F("\",\"Sheets\":\""));
-  strcat(LongMessage, toText(*ReportToGoogleSheets));
-  // strcat_P(LongMessage, (PGM_P)F("\",\"HA\":\""));
-  // strcat(LongMessage, toText(*ReportToHomeAssistant));
-  strcat_P(LongMessage, (PGM_P)F("\",\"SheetsF\":\""));
-  strcat(LongMessage, toText(*SheetsReportingFrequency));
-  strcat_P(LongMessage, (PGM_P)F("\",\"Relay\":\""));
-  // strcat(LongMessage, PushingBoxLogRelayID);
-  strcat_P(LongMessage, (PGM_P)F("\",\"MQTT\":\""));
-  strcat(LongMessage, toText(*ReportToMqtt));
-  strcat_P(LongMessage, (PGM_P)F("\",\"MQTTF\":\""));
-  // strcat(LongMessage, toText(*MQTTReportFrequency));
-  strcat_P(LongMessage, (PGM_P)F("\",\"MPT\":\""));
-  // trcat(LongMessage, MqttPubTopic);
-  strcat_P(LongMessage, (PGM_P)F("\",\"MST\":\""));
-  // strcat(LongMessage, MqttSubTopic);
-  strcat_P(LongMessage, (PGM_P)F("\",\"MLT\":\""));
-  // rcat(LongMessage, MqttLwtTopic);
-  strcat_P(LongMessage, (PGM_P)F("\",\"MLM\":\""));
-  // strcat(LongMessage, MqttLwtMessage);
   strcat_P(LongMessage, (PGM_P)F("\"}}")); ///< closing the curly brackets at the end of the JSON
   return LongMessage;
 }
 
-///< ESP-link web interface functions
-void Module_Web::settingsEvent_Load(__attribute__((unused)) char *Url)
-{
-  // WebServer.setArgInt(F("Debug"), Debug);
-  // WebServer.setArgInt(F("Metric"), Metric);
-  // WebServer.setArgInt(F("Date"), *SerialReportDate);
-  // WebServer.setArgInt(F("Mem"), *SerialReportMemory);
-  // WebServer.setArgInt(F("JSON"), *SerialReportJSON);
-  // WebServer.setArgInt(F("JSONF"), *SerialReportJSONFriendly);
-  // WebServer.setArgInt(F("Wire"), *SerialReportWireless);
-  // WebServer.setArgBoolean(F("Sheets"), *ReportToGoogleSheets);
-  // WebServer.setArgInt(F("SheetsF"), *SheetsReportingFrequency);
-  // WebServer.setArgString(F("Relay"), PushingBoxLogRelayID);
-  // WebServer.setArgBoolean(F("MQTT"), *ReportToMqtt);
-  // WebServer.setArgInt(F("MQTTF"), *MQTTReportFrequency);
-  // WebServer.setArgString(F("MPT"), MqttPubTopic);
-  // WebServer.setArgString(F("MST"), MqttSubTopic);
-  // WebServer.setArgString(F("MLT"), MqttLwtTopic);
-  // WebServer.setArgString(F("MLM"), MqttLwtMessage);
-  // WebServer.setArgInt(getSoundObject()->getName(F("E"), true), getSoundObject()->getEnabledState());
-}
-
-void Module_Web::settingsEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
-{
-  // WebServer.setArgString(F("Time"), getFormattedTime(false));  ///< Current time
-  // WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
-}
-
-/**
- * @brief Process commands received from the ESP-link /Settings.html website
- */
-
 void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
-  // Report triggers
-  if (strcmp_P(Command, (PGM_P)F("SheetsRep")) == 0)
-  {
-    ReportToGoogleSheetsRequested = true; ///< just signal that a report should be sent, do not actually run it: Takes too long from an interrupt
-    addToLog(F("Reporting to Sheets"), false);
-    getSoundObject()->playOnSound();
-  }
-  else if (strcmp_P(Command, (PGM_P)F("SerialRep")) == 0)
-  {
-    ConsoleReportRequested = true;
-    addToLog(F("Reporting to Serial"), false);
-    getSoundObject()->playOnSound();
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MQTTRep")) == 0)
-  {
-    MQTTReportRequested = true;
-    addToLog(F("Reporting to MQTT"), false);
-    getSoundObject()->playOnSound();
-  }
-  else if (strcmp_P(Command, (PGM_P)F("Refresh")) == 0) ///< Website signals to refresh all sensor readings
-  {
-    RefreshAllRequested = true;
-    addToLog(F("Refreshing"), false);
-    getSoundObject()->playOnSound();
-  }
   // Settings
-  else if (strcmp_P(Command, (PGM_P)F("Debug")) == 0)
+  if (strcmp_P(Command, (PGM_P)F("Debug")) == 0)
   {
     setDebug(toBool(Data));
   }
@@ -279,57 +152,7 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   else if (strcmp_P(Command, (PGM_P)F("Mem")) == 0)
   {
     setSerialReportMemory(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("JSON")) == 0)
-  {
-    setSerialReportJSON(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("JSONF")) == 0)
-  {
-    setSerialReportJSONFriendly(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("Wire")) == 0)
-  {
-    setSerialReportWireless(toBool(Data));
-  }
-  // Settings - Google Sheets
-  else if (strcmp_P(Command, (PGM_P)F("Sheets")) == 0)
-  {
-    setSheetsReportingOnOff(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("SheetsF")) == 0)
-  {
-    setSheetsReportingFrequency(toInt(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("Relay")) == 0)
-  {
-    // setPushingBoxLogRelayID(Data);
-  }
-  // Settings - MQTT
-  else if (strcmp_P(Command, (PGM_P)F("MQTT")) == 0)
-  {
-    setMQTTReportingOnOff(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MQTTF")) == 0)
-  {
-    setMQTTReportingFrequency(toInt(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MPT")) == 0)
-  {
-    ; // setMqttPublishTopic(Data);
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MST")) == 0)
-  {
-    ; // setMqttSubscribeTopic(Data);
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MLT")) == 0)
-  {
-    ; // setMQTTLWTTopic(Data);
-  }
-  else if (strcmp_P(Command, (PGM_P)F("MLM")) == 0)
-  {
-    // setMQTTLWTMessage(Data);
-  }
+  }  
   else if (strcmp(Command, getSoundObject()->getName(F("E"), true)) == 0)
   {
     getSoundObject()->setSoundOnOff(toBool(Data));

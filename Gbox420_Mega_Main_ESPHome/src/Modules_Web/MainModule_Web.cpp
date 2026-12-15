@@ -3,14 +3,14 @@
 #include "AeroModule_Web.h"
 #include "ReservoirModule_Web.h"
 #include "../Components_Web/Sound_Web.h"
-#include "../Components_Web/DHTSensor_Web.h"
+#include "../Components/DHTSensor.h"
 #include "../Components_Web/Lights_Web.h"
 #include "../Components_Web/LightSensor_Web.h"
 #include "../Components_Web/Fan_Web.h"
 // #include "../Components_Web/Fan_PWM_Web.h"
 #include "../Components_Web/AirPump_Web.h"
-// #include "../Components_Web/PowerSensor_Web.h"  ///< For PZEM004T V1.0 or PZEM004T V2.0
-#include "../Components_Web/PowerSensorV3_Web.h" ///< Only for PZEM004T V3.0
+// #include "../Components/PowerSensor.h"  ///< For PZEM004T V1.0 or PZEM004T V2.0
+#include "../Components/PowerSensorV3.h" ///< Only for PZEM004T V3.0
 
 /**
  * @brief Constructor: creates an instance of the class, loads the EEPROM stored persistent settings, creates components that the instance controls, and subscribes to events
@@ -33,9 +33,9 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);           ///< Light1
   Lt2 = new Lights_Web(F("Lt2"), this, &ModuleSettings->Lt2);           ///< Light2 (optional)
   Ls1 = new LightSensor_Web(F("Ls1"), this, &ModuleSettings->Ls1, Lt1); ///< Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
-  DHT1 = new DHTSensor_Web(F("DHT1"), this, &ModuleSettings->DHT1);
-  // Pow1 = new PowerSensor_Web(F("Pow1"), this, &Serial2); ///< For PZEM004T V1.0 or PZEM004T V2.0
-  // Pow1 = new PowerSensorV3_Web(F("Pow1"), this, & Pow1 = new PowerSensorV3_Web(F("Pow1"), this, &Serial2);                                     ///< Only for PZEM004T V3.0);                                     ///< Only for PZEM004T V3.0
+  DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
+  // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); ///< For PZEM004T V1.0 or PZEM004T V2.0
+  Pow1 = new PowerSensorV3(F("Pow1"), this,  &Serial2);                                     ///< Only for PZEM004T V3.0);                                     ///< Only for PZEM004T V3.0
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         ///< Module used to relay Settings/MQTT/Website commands to the Hempy module and receive sensor readings
   AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            ///< Module used to relay Settings/MQTT/Website commands to the Aeroponics module and receive sensor readings
   ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); ///< Module used to relay Settings/MQTT/Website commands to the Reservoir module and receive sensor readings
@@ -43,8 +43,6 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   addToReportQueue(this);          //< Attach to the report event: When triggered the module reports to the Serial Console or to MQTT
   addToRefreshQueue_FiveSec(this); //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToRefreshQueue_Minute(this);  //< Attach to a trigger that fires every second and calls refresh_Sec()
-  addToWebsiteQueue_Load(this);    //< Attach to the ESP-link website load event: Calls websiteEvent_Load() when an ESP-link webpage is opened
-  addToWebsiteQueue_Refresh(this); //< Attach to the ESP-link website refresh event: Calls websiteEvent_Refresh() when an ESP-link webpage is refreshing
   addToCommandQueue(this);
   addToLog(F("MainModule initialized"), 0);
   logToSerials(Name, false, 0);
@@ -63,17 +61,6 @@ void MainModule::report()
   Serial.print(F("\",\"D\":\""));
   Serial.print(getDebugText());
   Serial.println(F("\"}"));
-}
-
-void MainModule::websiteEvent_Load(__attribute__((unused)) char *Url)
-{
-  ;
-}
-
-void MainModule::websiteEvent_Refresh(__attribute__((unused)) char *Url) ///< called when website is refreshed.
-{
-  // WebServer.setArgString(F("Time"), getFormattedTime(false));
-  // WebServer.setArgJson(F("Log"), eventLogToJSON(false, true)); ///< Last events that happened in JSON format
 }
 
 /**
