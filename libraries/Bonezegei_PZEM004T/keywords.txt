@@ -1,0 +1,11 @@
+Bonezegei_PZEM004T	KEYWORD1
+begin	KEYWORD2
+read	KEYWORD2
+getVoltage	KEYWORD2
+getCurrent	KEYWORD2
+getPower	KEYWORD2
+getEnergy	KEYWORD2
+getFrequency	KEYWORD2
+getPowerFactor	KEYWORD2
+resetEnergy	KEYWORD2
+setAddress	KEYWORD2

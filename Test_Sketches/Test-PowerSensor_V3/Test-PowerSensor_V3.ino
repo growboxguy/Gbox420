@@ -4,10 +4,10 @@
 
 //Libraries
 #include "SoftwareSerial.h" // Arduino IDE >1.6.6
-#include "PZEM004Tv30.h"
+#include <Bonezegei_PZEM004T.h>
 
 // Component initialization
-PZEM004Tv30 PowerSensor(&Serial2);
+Bonezegei_PZEM004T PowerSensor(Serial2);
 
 //For testing: Turn on the lights
 const byte LightRelayPin = 29; //Pin that controls the relay turning the lights ON/OFF
@@ -26,27 +26,27 @@ void setup()
 void loop()
 {
   Serial.print(F("Voltage: "));
-  Serial.print(PowerSensor.voltage());
+  Serial.print(PowerSensor.getVoltage());
   Serial.println(F("V"));
 
   Serial.print(F("Current: "));
-  Serial.print(PowerSensor.current());
+  Serial.print(PowerSensor.getCurrent());
   Serial.println(F("A"));
 
   Serial.print(F("Current power usage: "));
-  Serial.print(PowerSensor.power());
+  Serial.print(PowerSensor.getPower());
   Serial.println(F("W"));
 
   Serial.print(F("Total energy usage: "));
-  Serial.print(PowerSensor.energy());
+  Serial.print(PowerSensor.getEnergy());
   Serial.println(F("kWh"));
 
   Serial.print(F("Frequency: "));
-  Serial.print(PowerSensor.frequency());
+  Serial.print(PowerSensor.getFrequency());
   Serial.println(F("hz"));
 
   Serial.print(F("Power factor: "));
-  Serial.println(PowerSensor.pf());
+  Serial.println(PowerSensor.getPowerFactor());
 
   Serial.println(F(""));
   delay(2000);
