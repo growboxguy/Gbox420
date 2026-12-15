@@ -69,7 +69,7 @@ void Lights::report()
   ArduinoSerial.print(getOnTimeText());
   ArduinoSerial.print(F("\",\"Of\":\""));
   ArduinoSerial.print(getOffTimeText());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 void Lights::dimLightsOnOff()

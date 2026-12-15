@@ -64,7 +64,7 @@ void HempyModule_Web::report()
   ArduinoSerial.print(toText(HempyBucket1Command2ToSend.EvaporationTarget));
   ArduinoSerial.print(F("\",\"OT1\":\""));
   ArduinoSerial.print(toText(HempyBucket1Command2ToSend.DrainTargetWeight));
-  ArduinoSerial.print(F("\"}\n"));
+  ArduinoSerial.println(F("\"}}"));
 
   ArduinoSerial.print(F("{\""));
   ArduinoSerial.print((const __FlashStringHelper*)Name); // use ArduinoSerial.print(Name) if Name is in RAM
@@ -94,7 +94,7 @@ void HempyModule_Web::report()
   ArduinoSerial.print(toText(HempyBucket2Command2ToSend.EvaporationTarget));
   ArduinoSerial.print(F("\",\"OT2\":\""));
   ArduinoSerial.print(toText(HempyBucket2Command2ToSend.DrainTargetWeight));
-  ArduinoSerial.print(F("\"}\n"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 bool HempyModule_Web::commandEvent(char *Command, char *Data)

@@ -18,7 +18,7 @@ void Sound::report()
   Common::report();
   ArduinoSerial.print(F("\"S\":\""));
   ArduinoSerial.print(getEnabledState());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 void Sound::refresh_Sec()

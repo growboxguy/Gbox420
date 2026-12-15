@@ -37,7 +37,7 @@ void PowerSensorV3::report()
   ArduinoSerial.print(getFrequencyText());
   ArduinoSerial.print(F("\",\"PF\":\""));
   ArduinoSerial.print(getPowerFactorText());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 char *PowerSensorV3::getPowerText()

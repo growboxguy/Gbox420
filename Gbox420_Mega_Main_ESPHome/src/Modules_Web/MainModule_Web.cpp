@@ -60,7 +60,7 @@ void MainModule::report()
   ArduinoSerial.print(getMetricText());
   ArduinoSerial.print(F("\",\"D\":\""));
   ArduinoSerial.print(getDebugText());
-  ArduinoSerial.println(F("\"}"));
+  ArduinoSerial.println(F("\"}}"));
 }
 
 /**
