@@ -3,27 +3,6 @@
 
 Module::Module(const __FlashStringHelper *Name) : Common(Name)
 {
-  // logToSerials(F("Module object created"), true, 3);
-}
-
-/* Module::Module(const __FlashStringHelper *Name, Sound * SoundFeedback) : Common(Name)
-{ ///< Constructor
-  this -> SoundFeedback = SoundFeedback;
-  logToSerials(F("Module ready"), true, 3);
-} */
-
-/**
- * @brief Run every thread
- */
-void Module::runAll()
-{
-  wdt_reset();
-  run1min();
-  wdt_reset();
-  run1sec();
-  wdt_reset();
-  run5sec();
-  wdt_reset();
 }
 
 /**
@@ -35,18 +14,10 @@ void Module::runAll()
  */
 void Module::runReport()
 {
-  if (SerialReportDate)
-  {
-    getFormattedTime(true);
-  }
-  if (SerialReportMemory)
-  {
-    getFreeMemory();
-  }
   for (int i = 0; i < ReportQueueItemCount; i++)
   {
     ReportQueue[i]->report();
-    delay(100); 
+    delay(100);
   }
 }
 
@@ -54,21 +25,13 @@ void Module::runReport()
 
 void Module::run1sec()
 {
-  if (RunAllRequested)
+  /* if (Debug)
+   {
+     logToSerials(F("1sec"), true, 1);
+   } */
+  for (int i = 0; i < RefreshQueueItemCount_Sec; i++)
   {
-    RunAllRequested = false;
-    runAll();
-  }
-  else
-  {
-    /* if (Debug)
-    {
-      logToSerials(F("1sec"), true, 1);
-    } */
-    for (int i = 0; i < RefreshQueueItemCount_Sec; i++)
-    {
-      RefreshQueue_Sec[i]->refresh_Sec();
-    }
+    RefreshQueue_Sec[i]->refresh_Sec();
   }
 }
 
@@ -84,8 +47,8 @@ void Module::run5sec()
 
 void Module::run1min()
 {
- /*  if (Debug)
-    logToSerials(F("1min"), true, 1); */
+  /*  if (Debug)
+     logToSerials(F("1min"), true, 1); */
   for (int i = 0; i < RefreshQueueItemCount_Minute; i++)
   {
     RefreshQueue_Minute[i]->refresh_Minute();
@@ -131,28 +94,6 @@ void Module::addToRefreshQueue_Minute(Common *Component)
     logToSerials(F("Refresh 1m OF"), true, 0);
 }
 
-///< Even logs to the Serial output
-void Module::addToLog(const char *LongMessage, uint8_t Indent)
-{
-  logToSerials(&LongMessage, true, Indent);
-}
-
-void Module::addToLog(const __FlashStringHelper *LongMessage, uint8_t Indent)
-{ ///< function overloading: same function name, different parameter type
-  logToSerials(&LongMessage, true, Indent);
-}
-
-///< Time
-
-char *Module::getFormattedTime(bool PrintToSerials)
-{
-  time_t Now = now();                                                                                                                          // Get the current time and date from the TimeLib library
-  snprintf(CurrentTime, MaxWordLength, "%04d/%02d/%02d-%02d:%02d:%02d", year(Now), month(Now), day(Now), hour(Now), minute(Now), second(Now)); // YYYY/MM/DD-HH:mm:SS formatted time will be stored in CurrentTime global variable
-  if (PrintToSerials)
-    logToSerials(&CurrentTime, true, 0);
-  return CurrentTime;
-}
-
 ///< Settings
 void Module::setDebug(bool DebugEnabled)
 {
@@ -168,52 +109,6 @@ void Module::setMetric(bool MetricEnabled)
   if (MetricEnabled != Metric)
   { // if there was a change
     Metric = MetricEnabled;
-    RunAllRequested = true; ///< Force a full sensor reading refresh
     getSoundObject()->playOnOffSound(Metric);
-  }
-}
-
-void Module::setSerialReportDate(bool State)
-{
-  if (State != *SerialReportDate)
-  { // if there was a change
-    *SerialReportDate = State;
-    getSoundObject()->playOnOffSound(*SerialReportDate);
-  }
-}
-
-void Module::setSerialReportMemory(bool State)
-{
-  if (State != *SerialReportMemory)
-  { // if there was a change
-    *SerialReportMemory = State;
-    getSoundObject()->playOnOffSound(*SerialReportMemory);
-  }
-}
-
-void Module::setSerialReportJSONFriendly(bool State)
-{
-  if (State != *SerialReportJSONFriendly)
-  { // if there was a change
-    *SerialReportJSONFriendly = State;
-    getSoundObject()->playOnOffSound(*SerialReportJSONFriendly);
-  }
-}
-
-void Module::setSerialReportJSON(bool State)
-{
-  if (State != *SerialReportJSON) // if there was a change
-  {
-    *SerialReportJSON = State;
-    getSoundObject()->playOnOffSound(*SerialReportJSON);
-  }
-}
-
-void Module::setSerialReportWireless(bool State)
-{
-  if (State != *SerialReportWireless) // if there was a change
-  {
-    *SerialReportWireless = State;
-    getSoundObject()->playOnOffSound(*SerialReportWireless);
   }
 }

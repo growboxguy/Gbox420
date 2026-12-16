@@ -33,10 +33,11 @@ void Fan::refresh_Minute()
  */
 void Fan::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"S\":\""));
-  ArduinoSerial.print(fanSpeed());
-  ArduinoSerial.println(F("\"}}")); // newline terminates this component's JSON line
+  snprintf_P(ShortMessage, MaxShortTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\"}}"),
+             (PGM_P)Name,
+             fanSpeed());
+  logToSerials(ShortMessage, true, 0); // newline terminates this component's JSON line
 }
 
 void Fan::checkFanStatus()
@@ -56,7 +57,7 @@ void Fan::TurnOff()
   State = false;
   HighSpeed = false;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText()));
+  logToSerials(getName(fanSpeedText()), true, 1);
   Parent->getSoundObject()->playOffSound();
 }
 
@@ -65,7 +66,7 @@ void Fan::SetLowSpeed()
   State = true;
   HighSpeed = false;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText()));
+  logToSerials(getName(fanSpeedText()), true, 1);
   Parent->getSoundObject()->playOnSound();
 }
 
@@ -74,7 +75,7 @@ void Fan::SetHighSpeed()
   State = true;
   HighSpeed = true;
   checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText()));
+  logToSerials(getName(fanSpeedText()), true, 1);
   Parent->getSoundObject()->playOnSound();
 }
 

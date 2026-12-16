@@ -7,56 +7,46 @@ Common::Common(const __FlashStringHelper *Name)
   logToSerials(this->Name, false, 1);
 }
 
-/*
-Common::Common()
-{
-  //logToSerials(F("Initializing without name"), false, 2);
-}
-*/
-
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer - Append the start of the JSON
  */
 void Common::report()
 {
-  ArduinoSerial.print(F("{\""));
-  ArduinoSerial.print((const __FlashStringHelper*)Name); // use ArduinoSerial.print(Name) if Name is in RAM
-  ArduinoSerial.print(F("\":{"));
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("{\"%S\":{"), (PGM_P)Name);
+  logToSerials(ShortMessage, false, 0);
 }
 
 void Common::refresh_Sec()
 {
-  /* if (Debug)
+  if (Debug)
   {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 1sec"), true, 1); ///< Prints "COMPONENTNAME - 1sec" to the console
-  } */
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 1sec"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 1sec" to the console
+  }
 }
 
 void Common::refresh_FiveSec()
 {
-  /* if (Debug)
+  if (Debug)
   {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 5sec"), true, 1); ///< Prints "COMPONENTNAME - 5sec" to the console
-  } */
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 5sec"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 5sec" to the console
+  }
 }
 
 void Common::refresh_Minute()
 {
-  /* if (Debug)
+  if (Debug)
   {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 1min"), true, 1); ///< Prints "COMPONENTNAME - 1min" to the console
-  } */
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 1min"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 1min" to the console
+  }
 }
 
 bool Common::isThisMine(char const *lookupName) ///< Returns true when the lookupName starts with the Name of the instance followed by _
 {
-  ///< ArduinoSerial.print("Component :");
-  ///< ArduinoSerial.println(lookupName);
-  ///< ArduinoSerial.print("Object :");
-  ///< ArduinoSerial.println(Name);
+  ///< snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Component :%s Object :%S"), lookupName, (PGM_P)Name);
+  ///< logToSerials(ShortMessage, true, 0);
 
   char *ReturnChar = ShortMessage; ///< return text will be loaded into a global temp buffer
   uint8_t CharacterCount = 0;      // Tracks which character is currently getting compared
@@ -68,32 +58,32 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
   {
     FlashCurrentChar = pgm_read_byte(FlashAddressPointer++); ///< read the current character from the flash and increment the pointer to the next char
     RAMCurrentChar = lookupName[CharacterCount++];           ///< read the character at the same position from the lookupName
-    ///< ArduinoSerial.print(FlashCurrentChar);
-    ///< ArduinoSerial.print(RAMCurrentChar);
+    ///< snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%c%c"), FlashCurrentChar, RAMCurrentChar);
+    ///< logToSerials(ShortMessage, false, 0);
     if (FlashCurrentChar == '\0')
       break; ///< reached the string termination sign
     if (FlashCurrentChar != RAMCurrentChar)
     {
-      ///< ArduinoSerial.println("No match");
+      ///< logToSerials(F("No match"), true, 0);
       return false; ///< stop the while loop
     }
   }
   if (FlashCurrentChar == '\0' && RAMCurrentChar == '_') ///< End of the Name, _ sign at the lookupName
   {                                                      ///< if instance name is confirmed: continue reading the remaining characters from the lookupName
     int SafetyCount = 0;
-    ///< ArduinoSerial.print("Inside second check: ");
+    ///< logToSerials(F("Inside second check:"), false, 0);
     while (1)
     {
       RAMCurrentChar = lookupName[CharacterCount++]; ///< read the next lookName character from RAM
-      ///< ArduinoSerial.print(RAMCurrentChar);
+      ///< logToSerials(RAMCurrentChar, false, 1);
       *ReturnChar++ = RAMCurrentChar;
       if (RAMCurrentChar == '\0')
         break; ///< reached the string termination sign
       if (SafetyCount++ > MaxWordLength)
       {
         *ReturnChar = '\0';
-        logToSerials(F("Too long:"), false, 3);
-        logToSerials(lookupName, true, 1);
+        snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Too long:%s"), lookupName);
+        logToSerials(ShortMessage, true, 1);
         return false;
       }
     }
@@ -104,6 +94,7 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
     return false;
   }
 }
+
 
 void Common::appendName(bool ClearBuffer)
 {

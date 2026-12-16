@@ -56,20 +56,16 @@ void Lights::refresh_Minute()
  */
 void Lights::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"S\":\""));
-  ArduinoSerial.print(getStatus());
-  ArduinoSerial.print(F("\",\"CB\":\""));
-  ArduinoSerial.print(getCurrentBrightnessText());
-  ArduinoSerial.print(F("\",\"B\":\""));
-  ArduinoSerial.print(getBrightness());
-  ArduinoSerial.print(F("\",\"T\":\""));
-  ArduinoSerial.print(getTimerOnOffText());
-  ArduinoSerial.print(F("\",\"On\":\""));
-  ArduinoSerial.print(getOnTimeText());
-  ArduinoSerial.print(F("\",\"Of\":\""));
-  ArduinoSerial.print(getOffTimeText());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\",\"CB\":\"%s\",\"B\":\"%s\",\"T\":\"%s\",\"On\":\"%s\",\"Of\":\"%s\"}}"),
+             (PGM_P)Name,
+             getStatus(),
+             getCurrentBrightnessText(),
+             getBrightness(),
+             getTimerOnOffText(),
+             getOnTimeText(),
+             getOffTimeText());
+  logToSerials(LongMessage, true, 0);
 }
 
 void Lights::dimLightsOnOff()
@@ -78,7 +74,7 @@ void Lights::dimLightsOnOff()
   { ///< If temporary dimming is already ON -> Turn it OFF
     CurrentStatus = BeforeDimmingState;
     setBrightness(BeforeDimmingBrightness, false, false);
-    Parent->addToLog(getName(F("dimming OFF")));
+    logToSerials(getName(F("dimming OFF")), true, 1);
     Parent->getSoundObject()->playOffSound();
   }
   else ///< If temporary dimming is OFF -> Turn it ON
@@ -88,7 +84,7 @@ void Lights::dimLightsOnOff()
     CurrentStatus = LightStates::DIMMED;
     setBrightness(1, false, false);
     DimmingTimer = millis();
-    Parent->addToLog(getName(F("dimming ON")));
+    logToSerials(getName(F("dimming ON")), true, 1);
     Parent->getSoundObject()->playOnSound();
   }
   checkDimming();
@@ -190,14 +186,14 @@ void Lights::setBrightness(uint8_t Brightness, bool LogThis, bool StoreSetting)
   analogWrite(DimmingPin, map(CurrentBrightness, 0, 100, int(255 * (100 - DimmingLimit) / 100.0f), 0)); // mapping brightness to duty cycle. Example 1: Mapping Brightness 100 -> PWM duty cycle will be 0% on Arduino side, 100% on LED driver side. Example2: Mapping Brightness 0 with Dimming limit 8% ->  int(255*((100-8)/100)) ~= 234 AnalogWrite (92% duty cycle on Arduino Side, 8% in Driver dimming side) https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/
   if (LogThis)
   {
-    Parent->addToLog(getName(F("brightness updated")));
+    logToSerials(getName(F("brightness updated")), true, 1);
   }
 }
 
 void Lights::setDimDuration(int DimmingDuration)
 {
   this->DimmingDuration = DimmingDuration;
-  Parent->addToLog(getName(F("dimming updated")));
+  logToSerials(getName(F("dimming updated")), true, 1);
 }
 
 void Lights::setLightOnOff(bool Status, bool LogThis)
@@ -206,7 +202,7 @@ void Lights::setLightOnOff(bool Status, bool LogThis)
   {
     if (LogThis)
     {
-      Parent->addToLog(getName(getStatusText()));
+      logToSerials(getName(getStatusText()), true, 1);
     }
     Parent->getSoundObject()->playOnSound();
     if (FadingEnabled && CurrentStatus != LightStates::FADEIN && CurrentStatus != LightStates::TURNEDON)
@@ -226,10 +222,9 @@ void Lights::setLightOnOff(bool Status, bool LogThis)
   {
     if (LogThis)
     {
-      Parent->addToLog(getName(getStatusText()));
+      logToSerials(getName(getStatusText()), true, 1);
     }
     Parent->getSoundObject()->playOffSound();
-
     if (FadingEnabled && CurrentStatus != LightStates::TURNEDOFF && CurrentStatus != LightStates::FADEOUT)
     {
       CurrentStatus = LightStates::FADEOUT;
@@ -307,12 +302,12 @@ void Lights::setTimerOnOff(bool TimerState)
   this->TimerEnabled = TimerState;
   if (TimerEnabled)
   {
-    Parent->addToLog(getName(F("timer ON")));
+    logToSerials(getName(F("timer ON")), true, 1);
     checkTimer();
   }
   else
   {
-    Parent->addToLog(getName(F("timer OFF")));
+    logToSerials(getName(F("timer OFF")), true, 1);
   }
   Parent->getSoundObject()->playOnOffSound(TimerEnabled);
 }
@@ -341,7 +336,7 @@ void Lights::setOnHour(uint8_t OnHour)
 void Lights::setOnMinute(uint8_t OnMinute)
 {
   this->OnMinute = OnMinute;
-  Parent->addToLog(getName(F("ON time updated")));
+  logToSerials(getName(F("ON time updated")), true, 1);
   Parent->getSoundObject()->playOnSound();
 }
 
@@ -369,7 +364,7 @@ void Lights::setOffHour(uint8_t OffHour)
 void Lights::setOffMinute(uint8_t OffMinute)
 {
   this->OffMinute = OffMinute;
-  Parent->addToLog(getName(F("OFF time updated")));
+  logToSerials(getName(F("OFF time updated")), true, 1);
   Parent->getSoundObject()->playOnSound();
 }
 
@@ -378,15 +373,14 @@ void Lights::setFadeOnOff(bool State)
   FadingEnabled = State;
   if (FadingEnabled)
   {
-    Parent->addToLog(getName(F("fading ON")));
+    logToSerials(getName(F("fading ON")), true, 1);
     Parent->getSoundObject()->playOnSound();
   }
   else
   {
-    Parent->addToLog(getName(F("fading OFF")));
+    logToSerials(getName(F("fading OFF")), true, 1);
     Parent->getSoundObject()->playOffSound();
   }
-  Parent->addToLog(ShortMessage);
 }
 
 void Lights::setFadeInterval(uint16_t Interval)
@@ -397,6 +391,6 @@ void Lights::setFadeInterval(uint16_t Interval)
 void Lights::setFadeIncrements(uint8_t Increment)
 {
   FadingIncrements = Increment;
-  Parent->addToLog(getName(F("fading updated")));
+  logToSerials(getName(F("fading updated")), true, 1);
   Parent->getSoundObject()->playOnSound();
 }

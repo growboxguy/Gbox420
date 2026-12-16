@@ -7,8 +7,9 @@
  */
 
 #include "Arduino.h"
-#include <avr/wdt.h>  // Watchdog timer for detecting a crash and automatically resetting the board
-#include <avr/boot.h> // Watchdog timer related bug fix
+#include <TimeLib.h>
+#include <avr/wdt.h>                        // Watchdog timer for detecting a crash and automatically resetting the board
+#include <avr/boot.h>                       // Watchdog timer related bug fix
 #include <Thread.h>                         // Logic threading for function timing
 #include <StaticThreadController.h>         // Grouping multiple threads
 #include "SerialLog.h"                      // Logging to Serial and ESP-link console
@@ -24,10 +25,10 @@ char CurrentTime[MaxWordLength] = "";       ///< Buffer for storing current time
 
 // Component initialization
 HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-Settings *ModuleSettings; ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
-bool &Debug = *new bool;  ///< True - Turns on extra debug messages on the Serial Output
-bool &Metric = *new bool; ///< True - Use metric units, False - Use imperial units
-MainModule *Main1; ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
+Settings *ModuleSettings;               ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
+bool &Debug = *new bool;                ///< True - Turns on extra debug messages on the Serial Output
+bool &Metric = *new bool;               ///< True - Use metric units, False - Use imperial units
+MainModule *Main1;                      ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
 
@@ -38,29 +39,27 @@ Thread MinuteThread = Thread();                                                 
 StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteThread); ///< Controller for managing the three threads above
 
 void setup()
-{                              ///< Setup code, runs once:
-  ArduinoSerial.begin(115200); ///< 2560mega console output
+{                               ///< Setup code, runs once:
+  ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (57600 or 115200 on both sides)
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
-  delay(3000);
-  logToSerials(F(""), true, 0);                         ///< New line
+  logToSerials(F(""), true, 0);
   logToSerials(F("Main module initializing"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
 
   // Loading settings from EEPROM
   ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
-  Debug = ModuleSettings->Debug;    ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+  Debug = &ModuleSettings->Debug;   ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-  
-  logToSerials(F("Setting up refresh threads"), false, 0);
+
+  logToSerials(F("Setting up refresh threads"), true, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
   FiveSecThread.setInterval(5000);
   FiveSecThread.onRun(run5sec);
   MinuteThread.setInterval(60000);
   MinuteThread.onRun(run1min);
-  logToSerials(F("done"), true, 3);
 
   // Initialize wireless communication with remote Modules
-  logToSerials(F("Setting up wireless transceiver"), false, 0);
+  logToSerials(F("Setting up wireless transceiver"), true, 0);
   Wireless.begin();                                  ///< Initialize the nRF24L01+ wireless chip for talking to Modules
   Wireless.setDataRate(RF24_250KBPS);                ///< Set the speed to slow - has longer range + No need for faster transmission, Other options: RF24_2MBPS, RF24_1MBPS
   Wireless.setCRCLength(RF24_CRC_16);                ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
@@ -70,23 +69,34 @@ void setup()
   Wireless.enableAckPayload();                       ///< When sending a wireless package, expect a response confirming the package was received in a custom Acknowledgement package
   Wireless.setRetries(WirelessDelay, WirelessRetry); ///< Defined in Settings.h. How many retries before giving up sending a single package and How long to wait between each retry
   Wireless.stopListening();
-  logToSerials(F("done"), true, 3);
 
   // Create the Module objects
   logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
-
-  wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
-  boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
-  logToSerials(F("Setup ready, starting loops:"), true, 0);
+  readEspSerial();                                                       ///< Check for incoming serial data from ESPHome and process it
+  wdt_enable(WDTO_8S);                                                   ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
+  boot_rww_enable();                                                     ///< fix watchdog not loading sketch after a reset error on Mega2560
+  logToSerials(F("Starting loops:"), true, 0);
+  runAll(); ///< Run all the loops once to initialize the components and get the first readings
 }
 
 void loop()
 {
   ThreadControl.run(); ///< loop only checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
+  readEspSerial();     ///< Check for incoming serial data from ESPHome and process it
 }
 
 // Threads
+
+void runAll()
+{
+  run1min();
+  wdt_reset();
+  run1sec();
+  wdt_reset();
+  run5sec();
+  wdt_reset();
+}
 
 void run1sec()
 {
@@ -99,6 +109,14 @@ void run5sec()
 {
   wdt_reset();
   Main1->run5sec();
+  if (Debug)
+  {
+    getFormattedTime(true);
+  }
+  if (Debug)
+  {
+    getFreeMemory();
+  }
 }
 
 void run1min()
@@ -116,6 +134,125 @@ void heartBeat()
   ledStatus = !ledStatus;
   digitalWrite(LED_BUILTIN, ledStatus);
 }
+
+void readEspSerial()
+{
+  static size_t idx = 0;        ///< Current write index inside `ShortMessage`
+  static bool overflow = false; ///< True while discarding an overlong line until `\n`
+
+  size_t processed = 0; ///< Bytes handled in this `loop()` pass
+  const size_t maxBytesPerCall = 64;
+
+  while (ArduinoSerial.available() > 0 && processed < maxBytesPerCall)
+  {
+    processed++;
+    uint8_t raw = static_cast<uint8_t>(ArduinoSerial.read()); ///< Raw byte from `ArduinoSerial`
+    char c = static_cast<char>(raw);                          ///< Character view of incoming byte
+
+    if (c == '\r')
+    {
+      continue; ///< Ignore carriage return; wait for `\n`
+    }
+
+    if (c == '\n')
+    {
+      if (overflow)
+      {
+        overflow = false;
+        idx = 0;
+        ShortMessage[0] = '\0';
+        continue; ///< Finish discarding overlong line
+      }
+
+      ShortMessage[idx] = '\0'; ///< Terminate complete line
+      idx = 0;                  ///< Reset buffer index for next line
+
+      while (ShortMessage[0] != '\0') ///< Trim trailing spaces
+      {
+        size_t len = 0;
+        while (ShortMessage[len] != '\0')
+          len++;
+        if (len > 0 && ShortMessage[len - 1] == ' ')
+        {
+          ShortMessage[len - 1] = '\0';
+        }
+        else
+        {
+          break;
+        }
+      }
+
+      if (ShortMessage[0] == '\0' || ShortMessage[0] == '{' || ShortMessage[0] == '[' ||
+          ShortMessage[0] == '/' || (ShortMessage[0] >= '0' && ShortMessage[0] <= '9'))
+        continue; ///< Ignore empty lines, JSON, log text, and date/path fragments
+
+      int yr, mo, dy, hr, mn, sc;
+      if (sscanf(ShortMessage, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
+      {
+        if (yr >= 2020 && mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 &&
+            hr >= 0 && hr < 24 && mn >= 0 && mn < 60 && sc >= 0 && sc < 60)
+        {
+          setTime(hr, mn, sc, dy, mo, yr); ///< Sync `TimeLib` clock
+        }
+        continue;
+      }
+
+      char *colon = ShortMessage;
+      while (*colon != '\0' && *colon != ':')
+        colon++;
+
+      if (Main1 != nullptr)
+      {
+        if (*colon == ':')
+        {
+          *colon = '\0';
+          Main1->commandEventTrigger(ShortMessage, colon + 1);
+        }
+        else
+        {
+          char emptyVal[1] = "";
+          Main1->commandEventTrigger(ShortMessage, emptyVal);
+        }
+      }
+    }
+    else if (overflow)
+    {
+      continue; ///< Keep dropping bytes until `\n`
+    }
+    else if (raw >= 32 && raw <= 126)
+    {
+      if (idx < MaxShortTextLength - 1)
+      {
+        ShortMessage[idx++] = c; ///< Append printable ASCII character
+      }
+      else
+      {
+        overflow = true; ///< Line exceeded buffer; drop remainder until `\n`
+        idx = 0;
+      }
+    }
+    else
+    {
+      idx = 0; ///< Reset partial buffer on control/noise byte
+    }
+  }
+}
+
+///< Time
+
+char getFormattedTime(bool PrintToSerials)
+{
+  time_t Now = now(); // Get the current time and date from the TimeLib library
+  snprintf_P(CurrentTime, MaxWordLength, PSTR("%04d/%02d/%02d-%02d:%02d:%02d"),
+             year(Now), month(Now), day(Now), hour(Now), minute(Now), second(Now));
+
+  if (PrintToSerials)
+  {
+    logToSerials(CurrentTime, true, 0);
+  }
+  return CurrentTime;
+}
+
 /*
 void mqttReceived(void *response)
 {
@@ -179,8 +316,6 @@ static bool SyncInProgress = false; ///< True if an time sync is in progress
 
   return 0; ///< Keep existing clock unchanged
 } */
-
-
 
 /**
   \brief Called when a button is pressed.

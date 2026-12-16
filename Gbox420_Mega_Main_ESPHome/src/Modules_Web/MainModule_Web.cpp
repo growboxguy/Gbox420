@@ -20,8 +20,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 {
   SerialReportDate = &DefaultSettings->SerialReportDate;
   SerialReportMemory = &DefaultSettings->SerialReportMemory;
- 
-  logToSerials(F(""), true, 0); //<Line break
+
   this->Wireless = Wireless;
   Sound1 = new Sound_Web(F("Sound1"), this, &ModuleSettings->Sound1); ///< Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. (uint8_t *)(((uint8_t *)&ModuleSettings) + offsetof(Settings, VARIABLENAME))
   this->SoundFeedback = Sound1;                                       ///< Pointer for child objects to use sound feedback
@@ -35,7 +34,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   Ls1 = new LightSensor_Web(F("Ls1"), this, &ModuleSettings->Ls1, Lt1); ///< Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); ///< For PZEM004T V1.0 or PZEM004T V2.0
-  Pow1 = new PowerSensorV3(F("Pow1"), this,  &Serial2);                                     ///< Only for PZEM004T V3.0);                                     ///< Only for PZEM004T V3.0
+  Pow1 = new PowerSensorV3(F("Pow1"), this, &Serial2);                                         ///< Only for PZEM004T V3.0);                                     ///< Only for PZEM004T V3.0
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         ///< Module used to relay Settings/MQTT/Website commands to the Hempy module and receive sensor readings
   AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            ///< Module used to relay Settings/MQTT/Website commands to the Aeroponics module and receive sensor readings
   ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); ///< Module used to relay Settings/MQTT/Website commands to the Reservoir module and receive sensor readings
@@ -44,10 +43,6 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   addToRefreshQueue_FiveSec(this); //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToRefreshQueue_Minute(this);  //< Attach to a trigger that fires every second and calls refresh_Sec()
   addToCommandQueue(this);
-  addToLog(F("MainModule initialized"), 0);
-  logToSerials(Name, false, 0);
-  logToSerials(F("refreshing"), true, 1);
-  runAll();
 }
 
 /**
@@ -55,12 +50,13 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
  */
 void MainModule::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"M\":\""));
-  ArduinoSerial.print(getMetricText());
-  ArduinoSerial.print(F("\",\"D\":\""));
-  ArduinoSerial.print(getDebugText());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"M\":\"%s\",\"D\":\"%s\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\"}}"),
+             (PGM_P)Name,
+             getMetricText(),
+             getDebugText(),
+             year(), month(), day(), hour(), minute(), second());
+  logToSerials(LongMessage, true, 0);
 }
 
 /**

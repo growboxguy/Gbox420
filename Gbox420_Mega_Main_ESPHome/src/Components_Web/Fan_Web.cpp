@@ -2,7 +2,7 @@
 
 Fan_Web::Fan_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::FanSettings *DefaultSettings) : Common(Name), Common_Web(Name), Fan(Name, Parent, DefaultSettings), Parent(Parent)
 {
-   Parent->addToCommandQueue(this);
+  Parent->addToCommandQueue(this);
 }
 
 bool Fan_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)

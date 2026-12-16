@@ -2,7 +2,7 @@
 
 LightSensor_Web::LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource) : Common(Name), Common_Web(Name), LightSensor(Name, Parent, DefaultSettings, LightSource), Parent(Parent)
 {
-   Parent->addToCommandQueue(this);
+  Parent->addToCommandQueue(this);
 }
 
 bool LightSensor_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)

@@ -15,10 +15,11 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
  */
 void Sound::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"S\":\""));
-  ArduinoSerial.print(getEnabledState());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(ShortMessage, MaxShortTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\"}}"),
+             (PGM_P)Name,
+             getEnabledState());
+  logToSerials(ShortMessage, true, 0);
 }
 
 void Sound::refresh_Sec()
@@ -62,7 +63,7 @@ void Sound::setSoundOnOff(bool State)
 {
   Enabled = State;
   playOnOffSound(Enabled);
-  Parent->addToLog(getName(getEnabledStateText()));
+  logToSerials(getName(getEnabledStateText()), true, 1);
 }
 
 void Sound::OnSound()

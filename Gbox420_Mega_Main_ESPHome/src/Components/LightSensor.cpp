@@ -33,22 +33,22 @@ void LightSensor::refresh_FiveSec()
  */
 void LightSensor::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"R\":\""));
-  ArduinoSerial.print(getReading());
-  ArduinoSerial.print(F("\",\"D\":\""));
-  ArduinoSerial.print(getDark());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(ShortMessage, MaxShortTextLength,
+             PSTR("{\"%S\":{\"R\":\"%s\",\"D\":\"%s\"}}"),
+             (PGM_P)Name,
+             getReading(),
+             getDark());
+  logToSerials(ShortMessage, true, 0);
 }
 
 void LightSensor::triggerCalibration()
 { ///< website signals to calibrate light sensor MAX and MIN readings the next time a refresh runs
   CalibrateRequested = true;
-  Parent->addToLog(getName(F("calibrating")));
+  logToSerials(getName(F("calibrating")), true, 1);
   Parent->getSoundObject()->playOnSound();
 }
 
-void LightSensor::calibrate(bool AddToLog)
+void LightSensor::calibrate(bool LogToSerial)
 { ///< Takes ~2sec total, could trigger a watchdog reset!
   CalibrateRequested = false;
   bool LastStatus = LightSource->getStatus();
@@ -67,10 +67,9 @@ void LightSensor::calibrate(bool AddToLog)
   LightSource->setBrightness(LastBrightness, false, false); ///< restore original brightness, without adding a log entry
   LightSource->setLightOnOff(LastStatus, false);            ///< restore original state, without adding a log entry
   getCalibrationReadings();
-  if (AddToLog)
+  if (LogToSerial)
   {
-    Parent->addToLog(getName(F("calibrated")));
-    logToSerials(&LongMessage, true, 4);
+    logToSerials(getName(F("calibrated")), true, 1);
   }
 }
 

@@ -10,8 +10,8 @@ public:
   void refresh_Sec();
   void refresh_Minute();
   void report();
-  void setBrightness(uint8_t Brightness, bool AddToLog, bool StoreSetting);
-  void setLightOnOff(bool State, bool AddToLog);
+  void setBrightness(uint8_t Brightness, bool LogToSerial, bool StoreSetting);
+  void setLightOnOff(bool State, bool LogToSerial);
   void setTimerOnOff(bool State);
   void setOnTime(char *OnTime); // Format: hhmm (24h). Example: 0420 (4:20AM), 1620 (4:20PM)
   void setOnHour(uint8_t OnHour);
