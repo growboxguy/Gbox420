@@ -11,8 +11,8 @@ Common::Common(const __FlashStringHelper *Name)
  */
 void Common::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("{\"%S\":{"), (PGM_P)Name);
-  logToSerials(ShortMessage, true, 0);
+  snprintf_P(LongMessage, MaxLongTextLength, PSTR("{\"%S\":{"), (PGM_P)Name);
+  logToSerials(LongMessage, true, 0);
 }
 
 void Common::refresh_Sec()

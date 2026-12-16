@@ -17,12 +17,12 @@ DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::
  */
 void DHTSensor::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength,
+  snprintf_P(LongMessage, MaxLongTextLength,
              PSTR("{\"%S\":{\"T\":\"%s\",\"H\":\"%s\"}}"),
              (PGM_P)Name,
              getTempText(),
              getHumidityText());
-  logToSerials(ShortMessage, true, 0);
+  logToSerials(LongMessage, true, 0);
 }
 
 void DHTSensor::refresh_FiveSec()

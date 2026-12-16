@@ -59,7 +59,7 @@ void AeroModule_Web::report()
              toText(AeroCommand1ToSend.DayInterval),
              toText(AeroCommand1ToSend.NightInterval));
 
-  logToSerials(LongMessage, true, 1);
+  logToSerials(LongMessage, true, 0);
 }
 
 /**
@@ -230,10 +230,6 @@ void AeroModule_Web::sendMessages()
   sendCommand(&AeroModuleCommand1ToSend); ///< Command - Response exchange
   sendCommand(&AeroCommand1ToSend);
   sendCommand(&AeroCommand2ToSend); ///< Command - Response exchange
-  if (Debug)
-  {
-    logToSerials(F("Message exchange finished"), true, 1);
-  }
 }
 
 /**
@@ -243,11 +239,14 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
 {
   AeroMessages SequenceIDToSend = ((AeroCommonTemplate *)CommandToSend)->SequenceID;
   AeroMessages ReceivedSequenceID = NULL;
+  size_t len = 0;
+  LongMessage[0] = '\0';
+
   if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"),
-               toText_aeroSequenceID(SequenceIDToSend));
-    logToSerials(ShortMessage, true, 1);
+    strlcpy_P(ShortMessage, (PGM_P)toText_aeroSequenceID(SequenceIDToSend), MaxShortTextLength);
+    len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                      PSTR("Sending: %s"), ShortMessage);
   }
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
@@ -259,39 +258,42 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
       OnlineStatus = true;
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((AeroCommonTemplate *)ReceivedResponse)->SequenceID;
+
       if (Debug)
       {
-        snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Response: %s ; Data:"),
-                   toText_aeroSequenceID(ReceivedSequenceID));
-        logToSerials(ShortMessage, true, 1);
+        strlcpy_P(ShortMessage, (PGM_P)toText_aeroSequenceID(ReceivedSequenceID), MaxShortTextLength);
       }
+
       switch (ReceivedSequenceID)
       {
       case AeroMessages::AeroModuleResponse1:
         memcpy(&AeroModuleResponse1Received, ReceivedResponse, sizeof(struct AeroModuleResponse));
         if (Debug)
         {
-          logToSerials(AeroModuleResponse1Received.Status, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d"),
+                            ShortMessage,
+                            AeroModuleResponse1Received.Status);
         }
         break;
       case AeroMessages::AeroResponse1:
         memcpy(&AeroResponse1Received, ReceivedResponse, sizeof(struct AeroResponse_P1));
         if (Debug)
         {
-          snprintf_P(LongMessage, MaxLongTextLength,
-                     PSTR(" %d %d %d %d %s %d %d %d %s %d %d"),
-                     AeroResponse1Received.ConfirmSprayEnabled,
-                     AeroResponse1Received.ConfirmSprayDisabled,
-                     AeroResponse1Received.ConfirmSprayNow,
-                     AeroResponse1Received.ConfirmSprayOff,
-                     toText((int)AeroResponse1Received.AeroState),
-                     AeroResponse1Received.PressureTankPresent,
-                     AeroResponse1Received.SprayEnabled,
-                     AeroResponse1Received.Pressure,
-                     toText((int)AeroResponse1Received.PumpState),
-                     AeroResponse1Received.LastSprayPressure,
-                     AeroResponse1Received.Weight);
-          logToSerials(LongMessage, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d %d"),
+                            ShortMessage,
+                            AeroResponse1Received.ConfirmSprayEnabled,
+                            AeroResponse1Received.ConfirmSprayDisabled,
+                            AeroResponse1Received.ConfirmSprayNow,
+                            AeroResponse1Received.ConfirmSprayOff,
+                            (int)AeroResponse1Received.AeroState,
+                            AeroResponse1Received.PressureTankPresent,
+                            AeroResponse1Received.SprayEnabled,
+                            AeroResponse1Received.Pressure,
+                            (int)AeroResponse1Received.PumpState,
+                            AeroResponse1Received.LastSprayPressure,
+                            AeroResponse1Received.Weight);
         }
         if (AeroCommand1ToSend.SprayEnabled || AeroCommand1ToSend.SprayDisabled || AeroCommand1ToSend.SprayNow || AeroCommand1ToSend.SprayOff)
         {
@@ -310,16 +312,16 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
         memcpy(&AeroResponse2Received, ReceivedResponse, sizeof(struct AeroResponse_P2));
         if (Debug)
         {
-          snprintf_P(ShortMessage, MaxShortTextLength,
-                     PSTR(" %d %d %d %d %d %d %d"),
-                     AeroResponse2Received.ConfirmPumpOn,
-                     AeroResponse2Received.ConfirmPumpOff,
-                     AeroResponse2Received.ConfirmPumpDisable,
-                     AeroResponse2Received.ConfirmMixReservoir,
-                     AeroResponse2Received.ConfirmRefillPressureTank,
-                     AeroResponse2Received.ConfirmDrainPressureTank,
-                     AeroResponse2Received.ConfirmTareWeight);
-          logToSerials(ShortMessage, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d"),
+                            ShortMessage,
+                            AeroResponse2Received.ConfirmPumpOn,
+                            AeroResponse2Received.ConfirmPumpOff,
+                            AeroResponse2Received.ConfirmPumpDisable,
+                            AeroResponse2Received.ConfirmMixReservoir,
+                            AeroResponse2Received.ConfirmRefillPressureTank,
+                            AeroResponse2Received.ConfirmDrainPressureTank,
+                            AeroResponse2Received.ConfirmTareWeight);
         }
         if (AeroCommand2ToSend.PumpOn || AeroCommand2ToSend.PumpOff || AeroCommand2ToSend.PumpDisable || AeroCommand2ToSend.MixReservoir || AeroCommand2ToSend.RefillPressureTank || AeroCommand2ToSend.DrainPressureTank || AeroCommand2ToSend.TareWeight)
         {
@@ -343,13 +345,15 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
       case AeroMessages::AeroReset:
         if (Debug)
         {
-          logToSerials(F("-"), true, 1); ///< Reset messages does not have any data
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< Reset messages does not have any data
         }
         break;
       default:
         if (Debug)
         {
-          logToSerials(F("SequenceID unknown"), true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
         break;
       }
@@ -358,18 +362,26 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
     else
     {
       if (Debug)
-        logToSerials(F("Ack received without data"), true, 1);
+        len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                          PSTR(" ; Ack received without data"));
     }
   }
   else
   {
     if (Debug)
-      logToSerials(F("No response"), true, 1);
+      len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                        PSTR(" ; No response"));
     if (millis() - LastResponseReceived > WirelessReceiveTimeout)
     {
       OnlineStatus = false;
     }
   }
+
+  if (Debug && len > 0)
+  {
+    logToSerials(LongMessage, true, 1);
+  }
+
   return ReceivedSequenceID;
 }
 

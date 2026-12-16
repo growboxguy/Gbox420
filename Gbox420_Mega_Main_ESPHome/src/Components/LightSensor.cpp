@@ -33,12 +33,12 @@ void LightSensor::refresh_FiveSec()
  */
 void LightSensor::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength,
-             PSTR("{\"%S\":{\"R\":\"%s\",\"D\":\"%s\"}}"),
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"R\":\"%d\",\"D\":\"%d\"}}"),
              (PGM_P)Name,
              getReading(),
-             getDark());
-  logToSerials(ShortMessage, true, 0);
+             getDark() ? 1 : 0);
+  logToSerials(LongMessage, true, 0);
 }
 
 void LightSensor::triggerCalibration()
@@ -74,16 +74,15 @@ void LightSensor::calibrate(bool LogToSerial)
 }
 
 void LightSensor::getCalibrationReadings()
-{                                                ///< Returns a pointer to a char array
-  memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
-  strcat_P(LongMessage, (PGM_P)F("{\"Readings\":["));
-  for (uint8_t ReadingCounter = 0; ReadingCounter < ReadingArrayDepth; ReadingCounter++)
+{
+  int pos = snprintf_P(LongMessage, MaxLongTextLength, PSTR("{\"Readings\":["));
+  for (uint8_t ReadingCounter = 0; ReadingCounter < ReadingArrayDepth && pos < (int)MaxLongTextLength - 2; ReadingCounter++)
   {
-    strcat(LongMessage, toText(Readings[ReadingCounter]));
-    strcat_P(LongMessage, (PGM_P)F(","));
+    pos += snprintf_P(LongMessage + pos, MaxLongTextLength - pos,
+                      PSTR("%d%s"),
+                      Readings[ReadingCounter],
+                      (ReadingCounter < ReadingArrayDepth - 1) ? "," : "}");
   }
-  LongMessage[strlen(LongMessage) - 1] = ']'; ///< replace the last , to the closing of the array
-  strcat_P(LongMessage, (PGM_P)F("}"));       ///< close JSON object
 }
 
 int LightSensor::getReading() ///< Gets the average light sensor reading, if passed false as a parameter it returns the latest reading, not the average

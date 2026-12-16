@@ -15,11 +15,11 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
  */
 void Sound::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength,
+  snprintf_P(LongMessage, MaxLongTextLength,
              PSTR("{\"%S\":{\"S\":\"%s\"}}"),
              (PGM_P)Name,
              getEnabledState());
-  logToSerials(ShortMessage, true, 0);
+  logToSerials(LongMessage, true, 0);
 }
 
 void Sound::refresh_Sec()

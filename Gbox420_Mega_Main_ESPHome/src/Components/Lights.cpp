@@ -57,14 +57,14 @@ void Lights::refresh_Minute()
 void Lights::report()
 {
   snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"S\":\"%s\",\"CB\":\"%s\",\"B\":\"%s\",\"T\":\"%s\",\"On\":\"%s\",\"Of\":\"%s\"}}"),
+             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02u:%02u\",\"Of\":\"%02u:%02u\"}}"),
              (PGM_P)Name,
-             getStatus(),
-             getCurrentBrightnessText(),
-             getBrightness(),
-             getTimerOnOffText(),
-             getOnTimeText(),
-             getOffTimeText());
+             Status ? 1 : 0,
+             Status ? Brightness : 0,
+             Brightness,
+             TimerEnabled ? 1 : 0,
+             OnHour, OnMinute,
+             OffHour, OffMinute);
   logToSerials(LongMessage, true, 0);
 }
 
@@ -365,32 +365,5 @@ void Lights::setOffMinute(uint8_t OffMinute)
 {
   this->OffMinute = OffMinute;
   logToSerials(getName(F("OFF time updated")), true, 1);
-  Parent->getSoundObject()->playOnSound();
-}
-
-void Lights::setFadeOnOff(bool State)
-{
-  FadingEnabled = State;
-  if (FadingEnabled)
-  {
-    logToSerials(getName(F("fading ON")), true, 1);
-    Parent->getSoundObject()->playOnSound();
-  }
-  else
-  {
-    logToSerials(getName(F("fading OFF")), true, 1);
-    Parent->getSoundObject()->playOffSound();
-  }
-}
-
-void Lights::setFadeInterval(uint16_t Interval)
-{
-  FadingInterval = Interval;
-}
-
-void Lights::setFadeIncrements(uint8_t Increment)
-{
-  FadingIncrements = Increment;
-  logToSerials(getName(F("fading updated")), true, 1);
   Parent->getSoundObject()->playOnSound();
 }

@@ -92,11 +92,6 @@ void ReservoirModule_Web::sendMessages()
   sendCommand(&ReservoirResetToSend);          ///< special Command, resets communication to first message
   sendCommand(&ReservoirModuleCommand1ToSend); ///< Module specific Command - Response exchange
   sendCommand(&ReservoirCommand1ToSend);       ///< Command - Response exchange
-
-  if (Debug)
-  {
-    logToSerials(F("Message exchange finished"), true, 1);
-  }
 }
 
 /**
@@ -106,12 +101,16 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 {
   ReservoirMessages SequenceIDToSend = ((ReservoirCommonTemplate *)CommandToSend)->SequenceID;
   ReservoirMessages ReceivedSequenceID = NULL;
+  size_t len = 0;
+  LongMessage[0] = '\0';
 
   if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"), toText_reservoirSequenceID(SequenceIDToSend));
-    logToSerials(ShortMessage, true, 1);
+    strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(SequenceIDToSend), MaxShortTextLength);
+    len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                      PSTR("Sending: %s"), ShortMessage);
   }
+
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
@@ -125,9 +124,7 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 
       if (Debug)
       {
-        snprintf_P(ShortMessage, MaxShortTextLength, PSTR(" ; Response: %s ; Data:"),
-                   toText_reservoirSequenceID(ReceivedSequenceID));
-        logToSerials(ShortMessage, true, 0);
+        strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(ReceivedSequenceID), MaxShortTextLength);
       }
 
       switch (ReceivedSequenceID)
@@ -137,7 +134,10 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 
         if (Debug)
         {
-          logToSerials(ReservoirModuleResponse1Received.Status, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d"),
+                            ShortMessage,
+                            ReservoirModuleResponse1Received.Status);
         }
         break;
       case ReservoirMessages::ReservoirResponse1:
@@ -145,17 +145,31 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 
         if (Debug)
         {
-          snprintf_P(LongMessage, MaxLongTextLength,
-                     PSTR(" %d %s %s %s %d %s %s %s"),
-                     ReservoirResponse1Received.ConfirmTareWeight,
-                     toText(ReservoirResponse1Received.PH),
-                     toText(ReservoirResponse1Received.TDS),
-                     toText(ReservoirResponse1Received.Weight),
-                     ReservoirResponse1Received.ConfirmTareWeightWR,
-                     toText(ReservoirResponse1Received.WaterTemperature),
-                     toText(ReservoirResponse1Received.AirTemperature),
-                     toText(ReservoirResponse1Received.Humidity));
-          logToSerials(LongMessage, true, 0);
+          char phBuf[12];
+          char tdsBuf[12];
+          char weightBuf[12];
+          char waterTempBuf[12];
+          char airTempBuf[12];
+          char humidityBuf[12];
+
+          strlcpy(phBuf, toText(ReservoirResponse1Received.PH), sizeof(phBuf));
+          strlcpy(tdsBuf, toText(ReservoirResponse1Received.TDS), sizeof(tdsBuf));
+          strlcpy(weightBuf, toText(ReservoirResponse1Received.Weight), sizeof(weightBuf));
+          strlcpy(waterTempBuf, toText(ReservoirResponse1Received.WaterTemperature), sizeof(waterTempBuf));
+          strlcpy(airTempBuf, toText(ReservoirResponse1Received.AirTemperature), sizeof(airTempBuf));
+          strlcpy(humidityBuf, toText(ReservoirResponse1Received.Humidity), sizeof(humidityBuf));
+
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d %s %s %s %d %s %s %s"),
+                            ShortMessage,
+                            ReservoirResponse1Received.ConfirmTareWeight,
+                            phBuf,
+                            tdsBuf,
+                            weightBuf,
+                            ReservoirResponse1Received.ConfirmTareWeightWR,
+                            waterTempBuf,
+                            airTempBuf,
+                            humidityBuf);
         }
         if (ReservoirCommand1ToSend.TareWeight || ReservoirCommand1ToSend.TareWeightWR)
         {
@@ -169,13 +183,15 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
       case ReservoirMessages::ReservoirReset:
         if (Debug)
         {
-          logToSerials(F("-"), true, 1); ///< Reset messages does not have any data
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< Reset messages does not have any data
         }
         break;
       default:
         if (Debug)
         {
-          logToSerials(F("SequenceID unknown"), true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
         break;
       }
@@ -183,20 +199,31 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
     }
     else
     {
-
       if (Debug)
-        logToSerials(F("Ack received without data"), true, 1);
+      {
+        len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                          PSTR(" ; Ack received without data"));
+      }
     }
   }
   else
   {
     if (Debug)
-      logToSerials(F("No response"), true, 1);
+    {
+      len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                        PSTR(" ; No response"));
+    }
     if (millis() - LastResponseReceived > WirelessReceiveTimeout)
     {
       OnlineStatus = false; ///< Comment this out if you have modules that do not return any data
     }
   }
+
+  if (Debug && len > 0)
+  {
+    logToSerials(LongMessage, true, 1);
+  }
+
   return ReceivedSequenceID;
 }
 
