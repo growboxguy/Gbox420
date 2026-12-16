@@ -347,7 +347,10 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
         }
         break;
       default:
-        logToSerials(F("SequenceID unknown"), true, 1);
+        if (Debug)
+        {
+          logToSerials(F("SequenceID unknown"), true, 1);
+        }
         break;
       }
       LastResponseReceived = millis();

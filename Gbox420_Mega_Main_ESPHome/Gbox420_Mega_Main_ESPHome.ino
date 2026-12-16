@@ -112,9 +112,6 @@ void run5sec()
   if (Debug)
   {
     getFormattedTime(true);
-  }
-  if (Debug)
-  {
     getFreeMemory();
   }
 }
@@ -240,7 +237,7 @@ void readEspSerial()
 
 ///< Time
 
-char getFormattedTime(bool PrintToSerials)
+char *getFormattedTime(bool PrintToSerials)
 {
   time_t Now = now(); // Get the current time and date from the TimeLib library
   snprintf_P(CurrentTime, MaxWordLength, PSTR("%04d/%02d/%02d-%02d:%02d:%02d"),

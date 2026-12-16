@@ -52,12 +52,10 @@ bool ReservoirModule_Web::commandEvent(__attribute__((unused)) char *Command, __
     {
       ReservoirCommand1ToSend.TareWeight = true;
       logToSerials(F("Taring reservoir scale"), true, 1);
-      logToSerials(F("Taring reservoir scale"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("TW")) == 0)
     {
       ReservoirCommand1ToSend.TareWeightWR = true;
-      logToSerials(F("Taring waste scale"), true, 1);
       logToSerials(F("Taring waste scale"), true, 1);
     }
     else
@@ -113,8 +111,6 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
   {
     snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"), toText_reservoirSequenceID(SequenceIDToSend));
     logToSerials(ShortMessage, true, 1);
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"), toText_reservoirSequenceID(SequenceIDToSend));
-    logToSerials(ShortMessage, true, 1);
   }
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
@@ -149,7 +145,7 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 
         if (Debug)
         {
-          snprintf_P(ShortMessage, MaxShortTextLength,
+          snprintf_P(LongMessage, MaxLongTextLength,
                      PSTR(" %d %s %s %s %d %s %s %s"),
                      ReservoirResponse1Received.ConfirmTareWeight,
                      toText(ReservoirResponse1Received.PH),
@@ -159,7 +155,7 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
                      toText(ReservoirResponse1Received.WaterTemperature),
                      toText(ReservoirResponse1Received.AirTemperature),
                      toText(ReservoirResponse1Received.Humidity));
-          logToSerials(ShortMessage, true, 0);
+          logToSerials(LongMessage, true, 0);
         }
         if (ReservoirCommand1ToSend.TareWeight || ReservoirCommand1ToSend.TareWeightWR)
         {
