@@ -35,6 +35,18 @@ void ReservoirModule_Web::report()
              toText(ReservoirResponse1Received.AirTemperature),
              toText(ReservoirResponse1Received.Humidity));
   logToSerials(LongMessage, true, 0);
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\",\"P\":\"%s\",\"T\":\"%s\",\"W\":\"%s\",\"WR\":\"%s\",\"WT\":\"%s\",\"AT\":\"%s\",\"H\":\"%s\"}}"),
+             (PGM_P)Name,
+             toText(OnlineStatus),
+             toText(ReservoirResponse1Received.PH),
+             toText(ReservoirResponse1Received.TDS),
+             toText(ReservoirResponse1Received.Weight),
+             toText(ReservoirResponse1Received.WeightWR),
+             toText(ReservoirResponse1Received.WaterTemperature),
+             toText(ReservoirResponse1Received.AirTemperature),
+             toText(ReservoirResponse1Received.Humidity));
+  logToSerials(LongMessage, true, 0);
 }
 
 /**
@@ -52,10 +64,12 @@ bool ReservoirModule_Web::commandEvent(__attribute__((unused)) char *Command, __
     {
       ReservoirCommand1ToSend.TareWeight = true;
       logToSerials(F("Taring reservoir scale"), true, 1);
+      logToSerials(F("Taring reservoir scale"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("TW")) == 0)
     {
       ReservoirCommand1ToSend.TareWeightWR = true;
+      logToSerials(F("Taring waste scale"), true, 1);
       logToSerials(F("Taring waste scale"), true, 1);
     }
     else
@@ -93,6 +107,7 @@ void ReservoirModule_Web::sendMessages()
   sendCommand(&ReservoirModuleCommand1ToSend); ///< Module specific Command - Response exchange
   sendCommand(&ReservoirCommand1ToSend);       ///< Command - Response exchange
   if (Debug)
+  if (Debug)
   {
     logToSerials(F("Message exchange finished"), true, 1);
   }
@@ -106,7 +121,10 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
   ReservoirMessages SequenceIDToSend = ((ReservoirCommonTemplate *)CommandToSend)->SequenceID;
   ReservoirMessages ReceivedSequenceID = NULL;
   if (Debug)
+  if (Debug)
   {
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"), toText_reservoirSequenceID(SequenceIDToSend));
+    logToSerials(ShortMessage, true, 1);
     snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"), toText_reservoirSequenceID(SequenceIDToSend));
     logToSerials(ShortMessage, true, 1);
   }
@@ -121,10 +139,11 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((ReservoirCommonTemplate *)ReceivedResponse)->SequenceID;
       if (Debug)
+      if (Debug)
       {
         snprintf_P(ShortMessage, MaxShortTextLength, PSTR(" ; Response: %s ; Data:"),
                    toText_reservoirSequenceID(ReceivedSequenceID));
-        logToSerials(ShortMessage, false, 0);
+        logToSerials(ShortMessage, true, 0);
       }
 
       switch (ReceivedSequenceID)
@@ -132,12 +151,26 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
       case ReservoirMessages::ReservoirModuleResponse1:
         memcpy(&ReservoirModuleResponse1Received, ReceivedResponse, sizeof(struct ReservoirModuleResponse));
         if (Debug)
+        if (Debug)
         {
           logToSerials(ReservoirModuleResponse1Received.Status, true, 1);
         }
         break;
       case ReservoirMessages::ReservoirResponse1:
         memcpy(&ReservoirResponse1Received, ReceivedResponse, sizeof(struct ReservoirResponse));
+        if (Debug)
+        {
+          snprintf_P(ShortMessage, MaxShortTextLength,
+                     PSTR(" %d %s %s %s %d %s %s %s"),
+                     ReservoirResponse1Received.ConfirmTareWeight,
+                     toText(ReservoirResponse1Received.PH),
+                     toText(ReservoirResponse1Received.TDS),
+                     toText(ReservoirResponse1Received.Weight),
+                     ReservoirResponse1Received.ConfirmTareWeightWR,
+                     toText(ReservoirResponse1Received.WaterTemperature),
+                     toText(ReservoirResponse1Received.AirTemperature),
+                     toText(ReservoirResponse1Received.Humidity));
+          logToSerials(ShortMessage, true, 0);
         if (Debug)
         {
           snprintf_P(ShortMessage, MaxShortTextLength,
@@ -178,6 +211,8 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
     }
     else
     {
+      if (Debug)
+        logToSerials(F("Ack received without data"), true, 1);
       if (Debug)
         logToSerials(F("Ack received without data"), true, 1);
     }
