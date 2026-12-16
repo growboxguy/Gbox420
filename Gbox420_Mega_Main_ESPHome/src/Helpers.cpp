@@ -12,7 +12,7 @@ int freeMemory()
 void getFreeMemory()
 {
   snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Free bytes: %d"), freeMemory());
-  logToSerials(&ShortMessage, true, 0);
+  logToSerials(ShortMessage, true, 0);
 }
 
 ///< Conversions
