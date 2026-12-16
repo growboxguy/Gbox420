@@ -29,10 +29,7 @@ public:
   char *getOnTimeText();
   char *getOffTimeText();
   void dimLightsOnOff();                     ///< Temporary dim the lights while working on the plants
-  void setDimDuration(int DimDuration);      ///< Set the duration of the temporary dimming in Seconds
-  void setFadeOnOff(bool State);             ///< Enable/disable slowly fadeing in and out the lights when the Status changes
-  void setFadeInterval(uint16_t Interval);   ///< Set how often to increase/decrease the Brightness
-  void setFadeIncrements(uint8_t Increment); ///< Set the Percentage of change at one increment/decrement
+  void setDimDuration(int DimDuration);      ///< Set the duration of the temporary dimming in Seconds 
   uint8_t &OnHour;                           ///< Light ON time - hour
   uint8_t &OnMinute;                         ///< Light ON time - minute
   uint8_t &OffHour;                          ///< Light OFF time - hour

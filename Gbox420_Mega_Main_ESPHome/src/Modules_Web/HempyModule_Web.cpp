@@ -52,7 +52,7 @@ void HempyModule_Web::report()
              toText(HempyBucket1Command2ToSend.MaxWeight),
              toText(HempyBucket1Command2ToSend.EvaporationTarget),
              toText(HempyBucket1Command2ToSend.DrainTargetWeight));
-  logToSerials(LongMessage, true, 1);
+  logToSerials(LongMessage, true, 0);
 
   snprintf_P(LongMessage, MaxLongTextLength,
              PSTR("{\"%S_B2\":{\"H2\":\"%s\",\"P2\":\"%s\",\"PS2\":\"%s\",\"PT2\":\"%s\",\"D2\":\"%s\",\"WB2\":\"%s\",\"DW2\":\"%s\",\"WW2\":\"%s\",\"WI2\":\"%s\",\"SW2\":\"%s\",\"MW2\":\"%s\",\"ET2\":\"%s\",\"OT2\":\"%s\"}}"),
@@ -70,7 +70,7 @@ void HempyModule_Web::report()
              toText(HempyBucket2Command2ToSend.MaxWeight),
              toText(HempyBucket2Command2ToSend.EvaporationTarget),
              toText(HempyBucket2Command2ToSend.DrainTargetWeight));
-  logToSerials(LongMessage, true, 1);
+  logToSerials(LongMessage, true, 0);
 }
 
 bool HempyModule_Web::commandEvent(char *Command, char *Data)
@@ -254,22 +254,22 @@ void HempyModule_Web::sendMessages()
   sendCommand(&HempyBucket1Command2ToSend); ///< Command - Response exchange
   sendCommand(&HempyBucket2Command1ToSend); ///< Command - Response exchange
   sendCommand(&HempyBucket2Command2ToSend); ///< Command - Response exchange
-  if (Debug)
-  {
-    logToSerials(F("Message exchange finished"), true, 1);
-  }
 }
 
 HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
 {
   HempyMessages SequenceIDToSend = ((HempyCommonTemplate *)CommandToSend)->SequenceID;
   HempyMessages ReceivedSequenceID = NULL;
-  if (Parent->SerialReportWireless)
+  size_t len = 0;
+  LongMessage[0] = '\0';
+
+  if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"),
-               toText_hempySequenceID(SequenceIDToSend));
-    logToSerials(ShortMessage, true, 1);
+    strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(SequenceIDToSend), MaxShortTextLength);
+    len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                      PSTR("Sending: %s"), ShortMessage);
   }
+
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
@@ -280,11 +280,10 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
       OnlineStatus = true; ///< Mark that the module responded
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((HempyCommonTemplate *)ReceivedResponse)->SequenceID;
+
       if (Debug)
       {
-        snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Response: %s ; Data:"),
-                   toText_hempySequenceID(ReceivedSequenceID));
-        logToSerials(ShortMessage, true, 1);
+        strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(ReceivedSequenceID), MaxShortTextLength);
       }
 
       switch (ReceivedSequenceID)
@@ -293,26 +292,29 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
         memcpy(&HempyModuleResponse1Received, ReceivedResponse, sizeof(struct HempyModuleResponse));
         if (Debug)
         {
-          logToSerials(HempyModuleResponse1Received.Status, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d"),
+                            ShortMessage,
+                            HempyModuleResponse1Received.Status);
         }
         break;
       case HempyMessages::HempyBucket1Response1:
         memcpy(&HempyBucket1Response1Received, ReceivedResponse, sizeof(struct HempyBucketResponse1));
         if (Debug)
         {
-          snprintf_P(LongMessage, MaxLongTextLength,
-                     PSTR("%d %d %d %d %d %s %s %d %d %d"),
-                     HempyBucket1Response1Received.ConfirmDisable,
-                     HempyBucket1Response1Received.ConfirmStartWatering,
-                     HempyBucket1Response1Received.ConfirmStopWatering,
-                     HempyBucket1Response1Received.ConfirmTareWeightB,
-                     HempyBucket1Response1Received.ConfirmTareWeightDW,
-                     toText((int)HempyBucket1Response1Received.HempyState),
-                     toText((int)HempyBucket1Response1Received.PumpState),
-                     HempyBucket1Response1Received.WeightB,
-                     HempyBucket1Response1Received.DryWeight,
-                     HempyBucket1Response1Received.WetWeight);
-          logToSerials(LongMessage, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d"),
+                            ShortMessage,
+                            HempyBucket1Response1Received.ConfirmDisable,
+                            HempyBucket1Response1Received.ConfirmStartWatering,
+                            HempyBucket1Response1Received.ConfirmStopWatering,
+                            HempyBucket1Response1Received.ConfirmTareWeightB,
+                            HempyBucket1Response1Received.ConfirmTareWeightDW,
+                            (int)HempyBucket1Response1Received.HempyState,
+                            (int)HempyBucket1Response1Received.PumpState,
+                            HempyBucket1Response1Received.WeightB,
+                            HempyBucket1Response1Received.DryWeight,
+                            HempyBucket1Response1Received.WetWeight);
         }
         if (HempyBucket1Command1ToSend.Disable || HempyBucket1Command1ToSend.StartWatering || HempyBucket1Command1ToSend.StopWatering || HempyBucket1Command1ToSend.TareWeightB || HempyBucket1Command1ToSend.TareWeightDW) ///< Turn off command flags
         {
@@ -333,26 +335,27 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
         memcpy(&HempyBucket1Response2Received, ReceivedResponse, sizeof(struct HempyBucketResponse2));
         if (Debug)
         {
-          logToSerials(F("-"), true, 1); ///< HempyBucket1Response2 messages does not have any data
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< HempyBucket1Response2 messages does not have any data
         }
         break;
       case HempyMessages::HempyBucket2Response1:
         memcpy(&HempyBucket2Response1Received, ReceivedResponse, sizeof(struct HempyBucketResponse1));
         if (Debug)
         {
-          snprintf_P(LongMessage, MaxLongTextLength,
-                     PSTR("%d %d %d %d %d %s %s %d %d %d"),
-                     HempyBucket2Response1Received.ConfirmDisable,
-                     HempyBucket2Response1Received.ConfirmStartWatering,
-                     HempyBucket2Response1Received.ConfirmStopWatering,
-                     HempyBucket2Response1Received.ConfirmTareWeightB,
-                     HempyBucket2Response1Received.ConfirmTareWeightDW,
-                     toText((int)HempyBucket2Response1Received.HempyState),
-                     toText((int)HempyBucket2Response1Received.PumpState),
-                     HempyBucket2Response1Received.WeightB,
-                     HempyBucket2Response1Received.DryWeight,
-                     HempyBucket2Response1Received.WetWeight);
-          logToSerials(LongMessage, true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d"),
+                            ShortMessage,
+                            HempyBucket2Response1Received.ConfirmDisable,
+                            HempyBucket2Response1Received.ConfirmStartWatering,
+                            HempyBucket2Response1Received.ConfirmStopWatering,
+                            HempyBucket2Response1Received.ConfirmTareWeightB,
+                            HempyBucket2Response1Received.ConfirmTareWeightDW,
+                            (int)HempyBucket2Response1Received.HempyState,
+                            (int)HempyBucket2Response1Received.PumpState,
+                            HempyBucket2Response1Received.WeightB,
+                            HempyBucket2Response1Received.DryWeight,
+                            HempyBucket2Response1Received.WetWeight);
         }
         if (HempyBucket2Command1ToSend.Disable || HempyBucket2Command1ToSend.StartWatering || HempyBucket2Command1ToSend.StopWatering || HempyBucket2Command1ToSend.TareWeightB || HempyBucket2Command1ToSend.TareWeightDW) ///< Turn off command flags
         {
@@ -373,19 +376,22 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
         memcpy(&HempyBucket2Response2Received, ReceivedResponse, sizeof(struct HempyBucketResponse2));
         if (Debug)
         {
-          logToSerials(F("-"), true, 1); ///< HempyBucket2Response2 messages does not have any data
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< HempyBucket2Response2 messages does not have any data
         }
         break;
       case HempyMessages::HempyReset:
         if (Debug)
         {
-          logToSerials(F("-"), true, 1); ///< Reset messages does not have any data
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< Reset messages does not have any data
         }
         break;
       default:
         if (Debug)
         {
-          logToSerials(F("SequenceID unknown"), true, 1);
+          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                            PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
         break;
       }
@@ -395,19 +401,29 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
     {
       if (Debug)
       {
-        logToSerials(F("Ack received without data"), true, 1); ///< Indicates a communication problem - Make sure to have bypass capacitors across the 3.3V power line and ground powering the nRF24L01+
+        len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                          PSTR(" ; Ack received without data")); ///< Indicates a communication problem - Make sure to have bypass capacitors across the 3.3V power line and ground powering the nRF24L01+
       }
     }
   }
   else
   {
     if (Debug)
-      logToSerials(F("No response"), true, 1);
+    {
+      len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+                        PSTR(" ; No response"));
+    }
     if (millis() - LastResponseReceived > WirelessReceiveTimeout)
     {
       OnlineStatus = false; ///< Comment this out if you have modules that do not return any data
     }
   }
+
+  if (Debug && len > 0)
+  {
+    logToSerials(LongMessage, true, 1);
+  }
+
   return ReceivedSequenceID;
 }
 

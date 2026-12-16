@@ -33,11 +33,11 @@ void Fan::refresh_Minute()
  */
 void Fan::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength,
-             PSTR("{\"%S\":{\"S\":\"%s\"}}"),
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"S\":\"%u\"}}"),
              (PGM_P)Name,
              fanSpeed());
-  logToSerials(ShortMessage, true, 0); // newline terminates this component's JSON line
+  logToSerials(LongMessage, true, 0); // newline terminates this component's JSON line
 }
 
 void Fan::checkFanStatus()

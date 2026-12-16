@@ -23,11 +23,11 @@ AirPump::AirPump(const __FlashStringHelper *Name,
  */
 void AirPump::report()
 {
-  snprintf_P(ShortMessage, MaxShortTextLength,
+  snprintf_P(LongMessage, MaxLongTextLength,
              PSTR("{\"%S\":{\"S\":\"%s\"}}"),
              (PGM_P)Name,
              getStateText());
-  logToSerials(ShortMessage, true, 0);
+  logToSerials(LongMessage, true, 0);
 }
 
 void AirPump::refresh_Minute()
