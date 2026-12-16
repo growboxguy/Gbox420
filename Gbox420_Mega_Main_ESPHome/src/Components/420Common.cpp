@@ -3,17 +3,16 @@
 Common::Common(const __FlashStringHelper *Name)
 {
   this->Name = Name;
-  logToSerials(F("Initializing"), false, 2);
-  logToSerials(this->Name, false, 1);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Initializing%S"), (PGM_P)this->Name);
+  logToSerials(ShortMessage, true, 2);
 }
-
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer - Append the start of the JSON
  */
 void Common::report()
 {
   snprintf_P(ShortMessage, MaxShortTextLength, PSTR("{\"%S\":{"), (PGM_P)Name);
-  logToSerials(ShortMessage, false, 0);
+  logToSerials(ShortMessage, true, 0);
 }
 
 void Common::refresh_Sec()
@@ -59,7 +58,7 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
     FlashCurrentChar = pgm_read_byte(FlashAddressPointer++); ///< read the current character from the flash and increment the pointer to the next char
     RAMCurrentChar = lookupName[CharacterCount++];           ///< read the character at the same position from the lookupName
     ///< snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%c%c"), FlashCurrentChar, RAMCurrentChar);
-    ///< logToSerials(ShortMessage, false, 0);
+    ///< logToSerials(ShortMessage, true, 0);
     if (FlashCurrentChar == '\0')
       break; ///< reached the string termination sign
     if (FlashCurrentChar != RAMCurrentChar)
@@ -71,11 +70,11 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
   if (FlashCurrentChar == '\0' && RAMCurrentChar == '_') ///< End of the Name, _ sign at the lookupName
   {                                                      ///< if instance name is confirmed: continue reading the remaining characters from the lookupName
     int SafetyCount = 0;
-    ///< logToSerials(F("Inside second check:"), false, 0);
+    ///< logToSerials(F("Inside second check:"), true, 0);
     while (1)
     {
       RAMCurrentChar = lookupName[CharacterCount++]; ///< read the next lookName character from RAM
-      ///< logToSerials(RAMCurrentChar, false, 1);
+      ///< logToSerials(RAMCurrentChar, true, 1);
       *ReturnChar++ = RAMCurrentChar;
       if (RAMCurrentChar == '\0')
         break; ///< reached the string termination sign
