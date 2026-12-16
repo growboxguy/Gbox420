@@ -6,7 +6,6 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
   Parent->SoundFeedback = this; ///< Pointer for child objects to use sound feedback
   pinMode(Pin, OUTPUT);
   Parent->addToRefreshQueue_Sec(this);
-  logToSerials(F("Sound ready"), true, 3);
   checkEvents();
 }
 

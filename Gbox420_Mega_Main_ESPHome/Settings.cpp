@@ -34,7 +34,7 @@ Settings *loadSettings(bool ResetEEPROM) ///< if the function contains arguments
     // DefaultSettings = EEPROMSettings; // overwrite sketch defaults with loaded settings
     memcpy(DefaultSettings, &EEPROMSettings, sizeof(Settings));
   }
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%s Version%d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%s Version %d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
   logToSerials(ShortMessage, true, 0);
   return DefaultSettings;
 }

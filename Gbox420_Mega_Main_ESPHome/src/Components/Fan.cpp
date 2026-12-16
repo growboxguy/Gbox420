@@ -19,7 +19,6 @@ Fan::Fan(const __FlashStringHelper *Name,
   digitalWrite(SpeedPin, HIGH); ///< Turn relay off initially
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
-  logToSerials(F("Fan ready"), true, 3);
 }
 
 void Fan::refresh_Minute()

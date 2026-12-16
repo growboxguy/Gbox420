@@ -14,7 +14,6 @@ LightSensor::LightSensor(const __FlashStringHelper *Name, Module *Parent, Settin
   // calibrate(false);  // Uncomment to calibrate when needed
   Parent->addToReportQueue(this);          // Using pointer notation here for consistency
   Parent->addToRefreshQueue_FiveSec(this); // Using pointer notation here for consistency
-  logToSerials(F("LightSensor ready"), true, 3);
 }
 
 void LightSensor::refresh_FiveSec()

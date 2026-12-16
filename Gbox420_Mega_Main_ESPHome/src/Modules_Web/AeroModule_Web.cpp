@@ -21,7 +21,6 @@ AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Pare
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToRefreshQueue_Minute(this);
   Parent->addToCommandQueue(this);
-  logToSerials(F("AeroModule_Web ready"), true, 3);
 }
 
 /**

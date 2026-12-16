@@ -36,7 +36,6 @@ Lights::Lights(const __FlashStringHelper *Name, Module *Parent, Settings::Lights
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_Minute(this);
-  logToSerials(F("Lights ready"), true, 3);
 }
 
 void Lights::refresh_Sec()
