@@ -142,24 +142,25 @@ void heartBeat()
 
 void readEspSerial()
 {
-  static char lineBuf[MaxShortTextLength]; ///< Accumulates one incoming line from ESPHome
-  static size_t idx = 0;                   ///< Current write index inside `lineBuf`
-  static bool overflow = false;            ///< True while discarding an overlong line until `\n`
+  static char lineBuf[MaxShortTextLength];
+  static size_t idx = 0;
+  static bool overflow = false;
 
-  size_t processed = 0; ///< Bytes handled in this call
+  size_t processed = 0;
   const size_t maxBytesPerCall = 64;
 
   while (ArduinoSerial.available() > 0 && processed < maxBytesPerCall)
   {
     processed++;
-    uint8_t raw = static_cast<uint8_t>(ArduinoSerial.read()); ///< Raw byte from `ArduinoSerial`
-    char c = static_cast<char>(raw);                          ///< Character view of incoming byte
 
+    uint8_t raw = static_cast<uint8_t>(ArduinoSerial.read());
+    char c = static_cast<char>(raw);
+
+    // Ignore carriage returns.
     if (c == '\r')
-    {
-      continue; ///< Ignore carriage return; wait for `\n`
-    }
+      continue;
 
+    // End of message.
     if (c == '\n')
     {
       if (overflow)
@@ -167,106 +168,114 @@ void readEspSerial()
         overflow = false;
         idx = 0;
         lineBuf[0] = '\0';
-        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: <overlong line> -> Dropped"));
-        logToSerials(LongMessage, true, 0);
-        continue; ///< Finish discarding overlong line
-      }
-
-      lineBuf[idx] = '\0'; ///< Terminate complete line
-      idx = 0;             ///< Reset buffer index for next line
-
-      while (lineBuf[0] != '\0') ///< Trim trailing spaces
-      {
-        size_t len = 0;
-        while (lineBuf[len] != '\0')
-          len++;
-        if (len > 0 && lineBuf[len - 1] == ' ')
-        {
-          lineBuf[len - 1] = '\0';
-        }
-        else
-        {
-          break;
-        }
-      }
-
-      if (lineBuf[0] == '\0' || lineBuf[0] == '{' || lineBuf[0] == '[' ||
-          lineBuf[0] == '/' || (lineBuf[0] >= '0' && lineBuf[0] <= '9'))
-      {
-        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
-        logToSerials(LongMessage, true, 0);
-        continue; ///< Ignore empty lines, JSON, log text, and date/path fragments
-      }
-
-      int yr, mo, dy, hr, mn, sc;
-      if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
-      {
-        if (yr >= 2020 && mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 &&
-            hr >= 0 && hr < 24 && mn >= 0 && mn < 60 && sc >= 0 && sc < 60)
-        {
-          setTime(hr, mn, sc, dy, mo, yr); ///< Sync `TimeLib` clock
-          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Time"), lineBuf);
-          logToSerials(LongMessage, true, 0);
-        }
-        else
-        {
-          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
-          logToSerials(LongMessage, true, 0);
-        }
         continue;
       }
 
-      char *colon = lineBuf;
-      while (*colon != '\0' && *colon != ':')
-        colon++;
+      lineBuf[idx] = '\0';
+      idx = 0;
 
-      if (Main1 != nullptr)
+      // Trim trailing spaces.
+      size_t len = strlen(lineBuf);
+      while (len > 0 && lineBuf[len - 1] == ' ')
       {
-        if (*colon == ':')
+        lineBuf[--len] = '\0';
+      }
+
+      if (len == 0)
+        continue;
+
+      // TIME synchronization.
+      if (strncmp(lineBuf, "TIME:", 5) == 0)
+      {
+        int yr, mo, dy, hr, mn, sc;
+
+        if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d",
+                   &yr, &mo, &dy, &hr, &mn, &sc) == 6)
         {
-          *colon = '\0';
-          char *cmdName = lineBuf;
-          char *cmdVal = colon + 1;
-          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s:%s\" -> Command"), cmdName, cmdVal);
-          logToSerials(LongMessage, true, 0);
-          Main1->commandEventTrigger(cmdName, cmdVal);
+          if (yr >= 2020 &&
+              mo >= 1 && mo <= 12 &&
+              dy >= 1 && dy <= 31 &&
+              hr >= 0 && hr < 24 &&
+              mn >= 0 && mn < 60 &&
+              sc >= 0 && sc < 60)
+          {
+            setTime(hr, mn, sc, dy, mo, yr);
+          }
         }
-        else
-        {
-          char emptyVal[1] = "";
-          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Command"), lineBuf);
-          logToSerials(LongMessage, true, 0);
-          Main1->commandEventTrigger(lineBuf, emptyVal);
-        }
+
+        continue;
+      }
+
+      // ONLY accept CMD: messages from ESPHome.
+      if (strncmp(lineBuf, "CMD:", 4) != 0)
+      {
+        // Never interpret arbitrary UART text as a command.
+        continue;
+      }
+
+      char *cmdName = lineBuf + 4;
+
+      // Empty command protection.
+      if (*cmdName == '\0')
+        continue;
+
+      // Find command/value separator.
+      char *colon = strchr(cmdName, ':');
+
+      if (Main1 == nullptr)
+        continue;
+
+      if (colon != nullptr)
+      {
+        *colon = '\0';
+
+        char *cmdVal = colon + 1;
+
+        if (*cmdName == '\0')
+          continue;
+
+        // IMPORTANT:
+        // Do not use logToSerials() here.
+        // It may transmit the received message back to ESPHome.
+
+        Main1->commandEventTrigger(cmdName, cmdVal);
       }
       else
       {
-        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
-        logToSerials(LongMessage, true, 0);
+        char emptyVal[1] = "";
+
+        Main1->commandEventTrigger(cmdName, emptyVal);
       }
+
+      continue;
     }
-    else if (overflow)
+
+    // Discard the remainder of an oversized message.
+    if (overflow)
+      continue;
+
+    // Accept printable ASCII only.
+    if (raw >= 32 && raw <= 126)
     {
-      continue; ///< Keep dropping bytes until `\n`
-    }
-    else if (raw >= 32 && raw <= 126)
-    {
-      if (idx < MaxShortTextLength - 1)
+      if (idx < sizeof(lineBuf) - 1)
       {
-        lineBuf[idx++] = c; ///< Append printable ASCII character
+        lineBuf[idx++] = c;
       }
       else
       {
-        overflow = true; ///< Line exceeded buffer; drop remainder until `\n`
+        overflow = true;
         idx = 0;
       }
     }
     else
     {
-      idx = 0; ///< Reset partial buffer on control/noise byte
+      // Invalid control character: discard partial message.
+      idx = 0;
+      lineBuf[0] = '\0';
     }
   }
 }
+
 
 ///< Time
 

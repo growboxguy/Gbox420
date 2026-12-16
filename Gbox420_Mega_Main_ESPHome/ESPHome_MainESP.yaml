@@ -1,0 +1,264 @@
+esphome:
+  name: mainesp
+  friendly_name: MainESP
+
+esp8266:
+  board: esp12e
+
+logger:
+  baud_rate: 0
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret mainesp_encryption_key
+  actions:
+    - action: send_command
+      variables:
+        command: string
+        data: string
+      then:
+        - lambda: |-
+            // Reject empty commands.
+            if (command.empty()) {
+              ESP_LOGW("ESPHome", "Empty command ignored");
+              return;
+            }
+
+            // Convert StringRef to std::string.
+            std::string cmd(command.c_str(), command.size());
+            std::string val(data.c_str(), data.size());
+
+            // Check protocol prefixes.
+            if ((cmd.size() >= 4 && cmd.compare(0, 4, "CMD:") == 0) ||
+                (cmd.size() >= 5 && cmd.compare(0, 5, "TIME:") == 0) ||
+                (cmd.size() >= 5 && cmd.compare(0, 5, "JSON:") == 0)) {
+              ESP_LOGW("ESPHome", "Protocol echo blocked");
+              return;
+            }
+
+            // Reject embedded newlines.
+            if (cmd.find('\n') != std::string::npos ||
+                cmd.find('\r') != std::string::npos ||
+                val.find('\n') != std::string::npos ||
+                val.find('\r') != std::string::npos) {
+              ESP_LOGW("ESPHome", "Invalid newline in command");
+              return;
+            }
+
+            // Build UART payload.
+            std::string payload = "CMD:";
+            payload += cmd;
+
+            if (!val.empty()) {
+              payload += ":";
+              payload += val;
+            }
+
+            payload += "\n";
+
+            id(mega_uart).write_array(
+              reinterpret_cast<const uint8_t*>(payload.data()),
+              payload.size()
+            );
+
+            ESP_LOGD("ESPHome", "TX CMD: %s", cmd.c_str());
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret mainesp_wifi_ssid
+  password: !secret mainesp_wifi_password
+  power_save_mode: none
+  fast_connect: true
+  reboot_timeout: 30min
+  min_auth_mode: WPA2
+  manual_ip:
+    static_ip: 192.168.9.40
+    gateway: 192.168.9.1
+    subnet: 255.255.255.0
+
+globals:
+  # All messages received from Arduino.
+  - id: message_queue
+    type: std::vector<std::string>
+    restore_value: false
+
+  # JSON messages only, for backward compatibility.
+  - id: json_queue
+    type: std::vector<std::string>
+    restore_value: false
+
+  - id: rx_line_buf
+    type: std::string
+    restore_value: false
+
+  - id: rx_overflow
+    type: bool
+    restore_value: false
+
+script:
+  - id: send_time_to_mega
+    mode: single
+    then:
+      - lambda: |-
+          auto now = id(ha_time).now();
+
+          if (!now.is_valid())
+            return;
+
+          char buf[32];
+
+          snprintf(
+            buf,
+            sizeof(buf),
+            "TIME:%04d:%02d:%02d:%02d:%02d:%02d\n",
+            now.year,
+            now.month,
+            now.day_of_month,
+            now.hour,
+            now.minute,
+            now.second
+          );
+
+          id(mega_uart).write_array(
+            reinterpret_cast<const uint8_t*>(buf),
+            strlen(buf)
+          );
+
+          ESP_LOGD("ESPHome", "TX TIME");
+
+time:
+  - platform: homeassistant
+    id: ha_time
+    on_time_sync:
+      then:
+        - script.execute: send_time_to_mega
+
+uart:
+  id: mega_uart
+  tx_pin: GPIO1
+  rx_pin: GPIO3
+  baud_rate: 115200
+  rx_buffer_size: 1024
+
+interval:
+  - interval: 10ms
+    then:
+      # RECEIVE AND DISPLAY ARDUINO SERIAL OUTPUT.
+      - lambda: |-
+          size_t processed = 0;
+          const size_t max_bytes_per_tick = 128;
+
+          while (id(mega_uart).available() &&
+                 processed < max_bytes_per_tick) {
+
+            uint8_t byte;
+
+            if (!id(mega_uart).read_byte(&byte))
+              break;
+
+            processed++;
+
+            if (byte == '\r')
+              continue;
+
+            // Complete line received.
+            if (byte == '\n') {
+
+              if (id(rx_overflow)) {
+                id(rx_overflow) = false;
+                id(rx_line_buf).clear();
+
+                ESP_LOGW("Arduino", "UART: Overlong line dropped");
+                continue;
+              }
+
+              std::string line = id(rx_line_buf);
+              id(rx_line_buf).clear();
+
+              // Trim trailing spaces.
+              while (!line.empty() && line.back() == ' ') {
+                line.pop_back();
+              }
+
+              if (line.empty())
+                continue;
+
+              // DISPLAY EVERY ARDUINO SERIAL MESSAGE.
+              // This only logs locally; it does NOT transmit over UART.
+              ESP_LOGD("Arduino", "%s", line.c_str());
+
+              // Queue every Arduino message for Home Assistant.
+              id(message_queue).push_back(line);
+
+              // Preserve JSON event.
+              if (line.front() == '{' &&
+                  line.back() == '}') {
+                id(json_queue).push_back(line);
+              }
+
+              continue;
+            }
+
+            if (id(rx_overflow))
+              continue;
+
+            // Accept printable ASCII.
+            if (byte >= 32 && byte <= 126) {
+
+              if (id(rx_line_buf).size() < 2048) {
+                id(rx_line_buf).push_back(
+                  static_cast<char>(byte)
+                );
+              } else {
+                id(rx_overflow) = true;
+                id(rx_line_buf).clear();
+              }
+
+            } else {
+              id(rx_line_buf).clear();
+              id(rx_overflow) = false;
+            }
+          }
+
+      # FORWARD ALL MESSAGES TO HOME ASSISTANT.
+      - while:
+          condition:
+            lambda: 'return !id(message_queue).empty();'
+          then:
+            - homeassistant.event:
+                event: esphome.gbox_main_message
+                data_template:
+                  message: "{{ message }}"
+                variables:
+                  message: !lambda |-
+                    std::string next = id(message_queue).front();
+                    id(message_queue).erase(
+                      id(message_queue).begin()
+                    );
+                    return next;
+
+      # FORWARD JSON MESSAGES TO HOME ASSISTANT.
+      - while:
+          condition:
+            lambda: 'return !id(json_queue).empty();'
+          then:
+            - homeassistant.event:
+                event: esphome.gbox_main_json
+                data_template:
+                  raw_json: "{{ raw_json }}"
+                variables:
+                  raw_json: !lambda |-
+                    std::string next = id(json_queue).front();
+                    id(json_queue).erase(
+                      id(json_queue).begin()
+                    );
+                    return next;
+
+  # TIME SYNCHRONIZATION EVERY 24 HOURS.
+  - interval: 24h
+    then:
+      - script.execute: send_time_to_mega
