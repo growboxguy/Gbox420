@@ -18,7 +18,6 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToCommandQueue(this);
-  logToSerials(F("ReservoirModule_Web ready"), true, 3);
 }
 
 void ReservoirModule_Web::report()

@@ -5,7 +5,6 @@ PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, Ha
   Sensor = new Bonezegei_PZEM004T(*SerialPort);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
-  logToSerials(F("PowerSensorV3 ready"), true, 3);
 }
 
 void PowerSensorV3::refresh_FiveSec()

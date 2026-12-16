@@ -15,7 +15,6 @@ AirPump::AirPump(const __FlashStringHelper *Name,
   digitalWrite(Pin, HIGH);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
-  logToSerials(F("AirPump ready"), true, 3);
 }
 
 /**

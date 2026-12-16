@@ -27,7 +27,6 @@ HempyModule_Web::HempyModule_Web(const __FlashStringHelper *Name, MainModule *Pa
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToRefreshQueue_Minute(this);
   Parent->addToCommandQueue(this);
-  logToSerials(F("HempyModule_Web ready"), true, 3);
 }
 
 /**

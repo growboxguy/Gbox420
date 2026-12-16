@@ -43,7 +43,8 @@ void setup()
   ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (57600 or 115200 on both sides)
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
   logToSerials(F(""), true, 0);
-  logToSerials(F("Main module initializing"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
+  logToSerials(F("Main module starting"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
+
 
   // Loading settings from EEPROM
   ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
@@ -73,7 +74,14 @@ void setup()
   // Create the Module objects
   logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
-  readEspSerial();                                                       ///< Check for incoming serial data from ESPHome and process it
+  logToSerials(F("Syncing time"), true, 0);
+  unsigned long syncStart = millis();
+  while (timeStatus() != timeSet && (millis() - syncStart) < 10000)
+  {
+    readEspSerial();
+    delay(10);
+  }
+  
   wdt_enable(WDTO_8S);                                                   ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
   boot_rww_enable();                                                     ///< fix watchdog not loading sketch after a reset error on Mega2560
   logToSerials(F("Starting loops:"), true, 0);
@@ -134,10 +142,11 @@ void heartBeat()
 
 void readEspSerial()
 {
-  static size_t idx = 0;        ///< Current write index inside `ShortMessage`
-  static bool overflow = false; ///< True while discarding an overlong line until `\n`
+  static char lineBuf[MaxShortTextLength]; ///< Accumulates one incoming line from ESPHome
+  static size_t idx = 0;                   ///< Current write index inside `lineBuf`
+  static bool overflow = false;            ///< True while discarding an overlong line until `\n`
 
-  size_t processed = 0; ///< Bytes handled in this `loop()` pass
+  size_t processed = 0; ///< Bytes handled in this call
   const size_t maxBytesPerCall = 64;
 
   while (ArduinoSerial.available() > 0 && processed < maxBytesPerCall)
@@ -157,21 +166,23 @@ void readEspSerial()
       {
         overflow = false;
         idx = 0;
-        ShortMessage[0] = '\0';
+        lineBuf[0] = '\0';
+        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: <overlong line> -> Dropped"));
+        logToSerials(LongMessage, true, 0);
         continue; ///< Finish discarding overlong line
       }
 
-      ShortMessage[idx] = '\0'; ///< Terminate complete line
-      idx = 0;                  ///< Reset buffer index for next line
+      lineBuf[idx] = '\0'; ///< Terminate complete line
+      idx = 0;             ///< Reset buffer index for next line
 
-      while (ShortMessage[0] != '\0') ///< Trim trailing spaces
+      while (lineBuf[0] != '\0') ///< Trim trailing spaces
       {
         size_t len = 0;
-        while (ShortMessage[len] != '\0')
+        while (lineBuf[len] != '\0')
           len++;
-        if (len > 0 && ShortMessage[len - 1] == ' ')
+        if (len > 0 && lineBuf[len - 1] == ' ')
         {
-          ShortMessage[len - 1] = '\0';
+          lineBuf[len - 1] = '\0';
         }
         else
         {
@@ -179,22 +190,33 @@ void readEspSerial()
         }
       }
 
-      if (ShortMessage[0] == '\0' || ShortMessage[0] == '{' || ShortMessage[0] == '[' ||
-          ShortMessage[0] == '/' || (ShortMessage[0] >= '0' && ShortMessage[0] <= '9'))
+      if (lineBuf[0] == '\0' || lineBuf[0] == '{' || lineBuf[0] == '[' ||
+          lineBuf[0] == '/' || (lineBuf[0] >= '0' && lineBuf[0] <= '9'))
+      {
+        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
+        logToSerials(LongMessage, true, 0);
         continue; ///< Ignore empty lines, JSON, log text, and date/path fragments
+      }
 
       int yr, mo, dy, hr, mn, sc;
-      if (sscanf(ShortMessage, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
+      if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
       {
         if (yr >= 2020 && mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 &&
             hr >= 0 && hr < 24 && mn >= 0 && mn < 60 && sc >= 0 && sc < 60)
         {
           setTime(hr, mn, sc, dy, mo, yr); ///< Sync `TimeLib` clock
+          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Time"), lineBuf);
+          logToSerials(LongMessage, true, 0);
+        }
+        else
+        {
+          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
+          logToSerials(LongMessage, true, 0);
         }
         continue;
       }
 
-      char *colon = ShortMessage;
+      char *colon = lineBuf;
       while (*colon != '\0' && *colon != ':')
         colon++;
 
@@ -203,13 +225,24 @@ void readEspSerial()
         if (*colon == ':')
         {
           *colon = '\0';
-          Main1->commandEventTrigger(ShortMessage, colon + 1);
+          char *cmdName = lineBuf;
+          char *cmdVal = colon + 1;
+          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s:%s\" -> Command"), cmdName, cmdVal);
+          logToSerials(LongMessage, true, 0);
+          Main1->commandEventTrigger(cmdName, cmdVal);
         }
         else
         {
           char emptyVal[1] = "";
-          Main1->commandEventTrigger(ShortMessage, emptyVal);
+          snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Command"), lineBuf);
+          logToSerials(LongMessage, true, 0);
+          Main1->commandEventTrigger(lineBuf, emptyVal);
         }
+      }
+      else
+      {
+        snprintf_P(LongMessage, MaxLongTextLength, PSTR("ESPHome: \"%s\" -> Dropped"), lineBuf);
+        logToSerials(LongMessage, true, 0);
       }
     }
     else if (overflow)
@@ -220,7 +253,7 @@ void readEspSerial()
     {
       if (idx < MaxShortTextLength - 1)
       {
-        ShortMessage[idx++] = c; ///< Append printable ASCII character
+        lineBuf[idx++] = c; ///< Append printable ASCII character
       }
       else
       {

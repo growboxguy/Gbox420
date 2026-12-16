@@ -3,7 +3,7 @@
 Common::Common(const __FlashStringHelper *Name)
 {
   this->Name = Name;
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Initializing%S"), (PGM_P)this->Name);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Initializing %S"), (PGM_P)this->Name);
   logToSerials(ShortMessage, true, 2);
 }
 /**
@@ -19,8 +19,8 @@ void Common::refresh_Sec()
 {
   if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 1sec"), (PGM_P)Name);
-    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 1sec" to the console
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("1sec - %S"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 1sec" to the console
   }
 }
 
@@ -28,8 +28,8 @@ void Common::refresh_FiveSec()
 {
   if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 5sec"), (PGM_P)Name);
-    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 5sec" to the console
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("5sec - %S"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 5sec" to the console
   }
 }
 
@@ -37,8 +37,8 @@ void Common::refresh_Minute()
 {
   if (Debug)
   {
-    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%S - 1min"), (PGM_P)Name);
-    logToSerials(ShortMessage, true, 1); ///< Prints "COMPONENTNAME - 1min" to the console
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("1min - %S"), (PGM_P)Name);
+    logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 1min" to the console
   }
 }
 
