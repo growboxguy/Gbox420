@@ -2,9 +2,8 @@
 
 AirPump_Web::AirPump_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::AirPumpSettings *DefaultSettings) : Common(Name), Common_Web(Name), AirPump(Name, Parent, DefaultSettings), Parent(Parent)
 {
-   Parent->addToCommandQueue(this);
+  Parent->addToCommandQueue(this);
 }
-
 
 bool AirPump_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {

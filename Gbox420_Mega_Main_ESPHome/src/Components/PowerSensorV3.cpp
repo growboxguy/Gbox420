@@ -11,12 +11,12 @@ PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, Ha
 void PowerSensorV3::refresh_FiveSec()
 {
   Common::refresh_FiveSec();
-  Voltage = Sensor->getVoltage();     ///< AC Voltage (V)
-  Current = Sensor->getCurrent();     ///< Current (A)
-  Power = Sensor->getPower();         ///< Actual power usage (W)
-  Energy = Sensor->getEnergy();       ///< Total power consumption (kWh)
-  Frequency = Sensor->getFrequency(); ///< Frequency (hz)
-  PowerFactor = Sensor->getPowerFactor();      ///< Power factor
+  Voltage = Sensor->getVoltage();         ///< AC Voltage (V)
+  Current = Sensor->getCurrent();         ///< Current (A)
+  Power = Sensor->getPower();             ///< Actual power usage (W)
+  Energy = Sensor->getEnergy();           ///< Total power consumption (kWh)
+  Frequency = Sensor->getFrequency();     ///< Frequency (hz)
+  PowerFactor = Sensor->getPowerFactor(); ///< Power factor
 }
 
 /**
@@ -24,20 +24,16 @@ void PowerSensorV3::refresh_FiveSec()
  */
 void PowerSensorV3::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"P\":\""));
-  ArduinoSerial.print(getPowerText());
-  ArduinoSerial.print(F("\",\"E\":\""));
-  ArduinoSerial.print(getEnergyText());
-  ArduinoSerial.print(F("\",\"V\":\""));
-  ArduinoSerial.print(getVoltageText());
-  ArduinoSerial.print(F("\",\"C\":\""));
-  ArduinoSerial.print(getCurrentText());
-  ArduinoSerial.print(F("\",\"F\":\""));
-  ArduinoSerial.print(getFrequencyText());
-  ArduinoSerial.print(F("\",\"PF\":\""));
-  ArduinoSerial.print(getPowerFactorText());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"P\":\"%s\",\"E\":\"%s\",\"V\":\"%s\",\"C\":\"%s\",\"F\":\"%s\",\"PF\":\"%s\"}}"),
+             (PGM_P)Name,
+             getPowerText(),
+             getEnergyText(),
+             getVoltageText(),
+             getCurrentText(),
+             getFrequencyText(),
+             getPowerFactorText());
+  logToSerials(LongMessage, true, 0);
 }
 
 char *PowerSensorV3::getPowerText()

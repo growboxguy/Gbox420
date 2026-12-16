@@ -17,12 +17,12 @@ DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::
  */
 void DHTSensor::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"T\":\""));
-  ArduinoSerial.print(getTempText());
-  ArduinoSerial.print(F("\",\"H\":\""));
-  ArduinoSerial.print(getHumidityText());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(ShortMessage, MaxShortTextLength,
+             PSTR("{\"%S\":{\"T\":\"%s\",\"H\":\"%s\"}}"),
+             (PGM_P)Name,
+             getTempText(),
+             getHumidityText());
+  logToSerials(ShortMessage, true, 0);
 }
 
 void DHTSensor::refresh_FiveSec()

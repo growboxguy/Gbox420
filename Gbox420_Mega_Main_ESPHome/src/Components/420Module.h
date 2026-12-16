@@ -13,17 +13,13 @@ class Module : virtual public Common
 public:
   Module(const __FlashStringHelper *Name); ///< constructor
   void runReport();                        ///< log all sensor readings to the Serial output
-  void runAll();
   void run1sec();
   void run5sec();
   void run1min();
-  virtual void addToLog(const __FlashStringHelper *Text, uint8_t indent = 3);
-  virtual void addToLog(const char *Text, uint8_t indent = 3);
   void addToReportQueue(Common *Component);          ///< Subscribing to the report queue: Calls the report() method
   void addToRefreshQueue_Sec(Common *Component);     ///< Subscribing to the 1 sec refresh queue: Calls the refresh_Sec() method
   void addToRefreshQueue_FiveSec(Common *Component); ///< Subscribing to the 5 sec refresh queue: Calls the refresh_FiveSec() method
   void addToRefreshQueue_Minute(Common *Component);  ///< Subscribing to the 1 minute refresh queue: Calls the refresh_Minute() method
-  char *getFormattedTime(bool PrintToSerials);
   Sound *SoundFeedback = NULL;
   Sound *getSoundObject();
   bool *SerialReportDate;         ///< Enable/disable reporting the current time to the Serial output
@@ -31,20 +27,12 @@ public:
   bool *SerialReportJSONFriendly; ///< Enable/disable sending Text formatted reports to the Serial output
   bool *SerialReportJSON;         ///< Enable/disable sending JSON formatted reports to the Serial output
   bool *SerialReportWireless;     ///< Enable/disable sending wireless package exchange reports to the Serial output
-
+ 
 private:
 protected:
   void setDebug(bool State);
   void setMetric(bool MetricEnabled);
-  void setSerialReportingFrequency(uint16_t Frequency); ///< Set the of Frequency of Serial reports in seconds (5 sec increments, 5 sec minimum)
-  void setSerialReportDate(bool State);                 ///< Enable/disable reporting the current time to the Serial output
-  void setSerialReportMemory(bool State);               ///< Enable/disable reporting the remaining free memory to the Serial output
-  void setSerialReportJSON(bool State);                 ///< Enable/disable sending JSON formatted reports to the Serial output
-  void setSerialReportJSONFriendly(bool State);         ///< Enable/disable sending JSON report with friendly values (Sec,%,Min,kg/lbs..etc appended) to Serial
-  void setSerialReportWireless(bool State);             ///< Enable/disable sending wireless package exchange reports to the Serial output
 
-  bool RunAllRequested = false;
-  bool ConsoleReportRequested = false;
   Common *ReportQueue[QueueDepth] = {}; ///< aggregate initializer: Same as initializing to null pointers
   Common *RefreshQueue_Sec[QueueDepth] = {};
   Common *RefreshQueue_FiveSec[QueueDepth] = {};

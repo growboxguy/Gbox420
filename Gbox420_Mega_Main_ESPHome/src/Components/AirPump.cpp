@@ -23,10 +23,11 @@ AirPump::AirPump(const __FlashStringHelper *Name,
  */
 void AirPump::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"S\":\""));
-  ArduinoSerial.print(getStateText());
-  ArduinoSerial.println(F("\"}}"));
+  snprintf_P(ShortMessage, MaxShortTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\"}}"),
+             (PGM_P)Name,
+             getStateText());
+  logToSerials(ShortMessage, true, 0);
 }
 
 void AirPump::refresh_Minute()
@@ -60,7 +61,7 @@ void AirPump::setState(bool NewState)
   State = NewState;
   checkStatus();
   Parent->getSoundObject()->playOnOffSound(State);
-  Parent->addToLog(getName(getStateText()));
+  logToSerials(getName(getStateText()), true, 1);
 }
 
 bool AirPump::getState()

@@ -2,7 +2,8 @@
 
 ///< Debug
 
-int freeMemory() {
+int freeMemory()
+{
   char top;
   extern int __heap_start, *__brkval;
   return (int)&top - (__brkval == 0 ? (int)&__heap_start : (int)__brkval);
@@ -10,9 +11,8 @@ int freeMemory() {
 
 void getFreeMemory()
 {
-  logToSerials(F("Free bytes:"), false, 0);
-  itoa(freeMemory(), ShortMessage, 10);
-  logToSerials(&ShortMessage, true, 1);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Free bytes: %d"), freeMemory());
+  logToSerials(&ShortMessage, true, 0);
 }
 
 ///< Conversions

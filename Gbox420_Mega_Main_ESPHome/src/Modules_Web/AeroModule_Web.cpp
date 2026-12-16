@@ -29,46 +29,37 @@ AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Pare
  */
 void AeroModule_Web::report()
 {
-  Common::report();
-  ArduinoSerial.print(F("\"S\":\""));
-  ArduinoSerial.print(toText(OnlineStatus));
-  ArduinoSerial.print(F("\",\"P\":\""));
-  ArduinoSerial.print(toText(AeroResponse1Received.Pressure));
-  ArduinoSerial.print(F("\",\"W\":\""));
-  ArduinoSerial.print(toText(AeroResponse1Received.Weight));
-  ArduinoSerial.print(F("\",\"Ma\":\""));
-  ArduinoSerial.print(toText(AeroCommand1ToSend.MaxPressure));
+  snprintf_P(LongMessage, MaxLongTextLength,
+             PSTR("{\"%S\":{\"S\":\"%s\",\"P\":\"%s\",\"W\":\"%s\",\"Ma\":\"%s\""),
+             (PGM_P)Name,
+             toText(OnlineStatus),
+             toText(AeroResponse1Received.Pressure),
+             toText(AeroResponse1Received.Weight),
+             toText(AeroCommand1ToSend.MaxPressure));
+
   if (AeroResponse1Received.PressureTankPresent)
   {
-    ArduinoSerial.print(F("\",\"Mi\":\""));
-    ArduinoSerial.print(toText(AeroCommand1ToSend.MinPressure));
-    ArduinoSerial.print(F("\",\"AS\":\""));
-    ArduinoSerial.print(toText(AeroResponse1Received.AeroState));
+    snprintf_P(LongMessage + strlen(LongMessage),
+               MaxLongTextLength - strlen(LongMessage),
+               PSTR(",\"Mi\":\"%s\""),
+               toText(AeroCommand1ToSend.MinPressure));
   }
-  else
-  {
-    ArduinoSerial.print(F("\",\"AS\":\""));
-    ArduinoSerial.print(toText(AeroResponse1Received.AeroState));
-  }
-  ArduinoSerial.print(F("\",\"LS\":\""));
-  ArduinoSerial.print(toText(AeroResponse1Received.LastSprayPressure));
-  ArduinoSerial.print(F("\",\"PSt\":\""));
-  ArduinoSerial.print(toText((int)AeroResponse1Received.PumpState));
-  ArduinoSerial.print(F("\",\"PS\":\""));
-  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpSpeed));
-  ArduinoSerial.print(F("\",\"PT\":\""));
-  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpTimeOut));
-  ArduinoSerial.print(F("\",\"PP\":\""));
-  ArduinoSerial.print(toText(AeroCommand2ToSend.PumpPrimingTime));
-  ArduinoSerial.print(F("\",\"SE\":\""));
-  ArduinoSerial.print(toText(AeroResponse1Received.SprayEnabled));
-  ArduinoSerial.print(F("\",\"D\":\""));
-  ArduinoSerial.print(toText(AeroCommand1ToSend.Duration));
-  ArduinoSerial.print(F("\",\"DI\":\""));
-  ArduinoSerial.print(toText(AeroCommand1ToSend.DayInterval));
-  ArduinoSerial.print(F("\",\"NI\":\""));
-  ArduinoSerial.print(toText(AeroCommand1ToSend.NightInterval));
-  ArduinoSerial.println(F("\"}}"));
+
+  snprintf_P(LongMessage + strlen(LongMessage),
+             MaxLongTextLength - strlen(LongMessage),
+             PSTR(",\"AS\":\"%s\",\"LS\":\"%s\",\"PSt\":\"%s\",\"PS\":\"%s\",\"PT\":\"%s\",\"PP\":\"%s\",\"SE\":\"%s\",\"D\":\"%s\",\"DI\":\"%s\",\"NI\":\"%s\"}}"),
+             toText(AeroResponse1Received.AeroState),
+             toText(AeroResponse1Received.LastSprayPressure),
+             toText((int)AeroResponse1Received.PumpState),
+             toText(AeroCommand2ToSend.PumpSpeed),
+             toText(AeroCommand2ToSend.PumpTimeOut),
+             toText(AeroCommand2ToSend.PumpPrimingTime),
+             toText(AeroResponse1Received.SprayEnabled),
+             toText(AeroCommand1ToSend.Duration),
+             toText(AeroCommand1ToSend.DayInterval),
+             toText(AeroCommand1ToSend.NightInterval));
+
+  logToSerials(LongMessage, true, 1);
 }
 
 /**
@@ -85,58 +76,58 @@ bool AeroModule_Web::commandEvent(__attribute__((unused)) char *Command, __attri
     if (strcmp_P(ShortMessage, (PGM_P)F("SprayEn")) == 0)
     {
       AeroCommand1ToSend.SprayEnabled = true;
-      Parent->addToLog(F("Spray enabled"), false);
+      logToSerials(F("Spray enabled"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("SprayDis")) == 0)
     {
       AeroCommand1ToSend.SprayDisabled = true;
-      Parent->addToLog(F("Spray disabled"), false);
+      logToSerials(F("Spray disabled"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("SprayNow")) == 0)
     {
       AeroCommand1ToSend.SprayNow = true;
-      Parent->addToLog(F("Starting spray"));
+      logToSerials(F("Starting spray"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("SprayOff")) == 0)
     {
       AeroCommand1ToSend.SprayOff = true;
-      Parent->addToLog(F("Stop spray"), false);
+      logToSerials(F("Stop spray"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PumpOn")) == 0)
     {
       AeroCommand2ToSend.PumpOn = true;
-      Parent->addToLog(F("Aero pump ON"), false);
+      logToSerials(F("Aero pump ON"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PumpOff")) == 0) // Sending a turn OFF command re-enables the pump and resets its status to IDLE
     {
       AeroCommand2ToSend.PumpOff = true;
-      Parent->addToLog(F("Aero pump IDLE"), false);
+      logToSerials(F("Aero pump IDLE"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PumpDis")) == 0)
     {
       AeroCommand2ToSend.PumpDisable = true;
-      Parent->addToLog(F("Aero pump disabled"), false);
+      logToSerials(F("Aero pump disabled"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("Mix")) == 0)
     {
       AeroCommand2ToSend.MixReservoir = true;
-      Parent->addToLog(F("Mixing reservoir"), false);
+      logToSerials(F("Mixing reservoir"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("T")) == 0)
     {
       AeroCommand2ToSend.TareWeight = true;
-      Parent->addToLog(F("Taring aero scale"), false);
+      logToSerials(F("Taring aero scale"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("Refill")) == 0)
     {
       if (AeroResponse1Received.PressureTankPresent)
       {
         AeroCommand2ToSend.RefillPressureTank = true;
-        Parent->addToLog(F("Refilling tank"), false);
+        logToSerials(F("Refilling tank"), true, 1);
       }
       else
       {
-        Parent->addToLog(F("Pressure tank not available"), false);
+        logToSerials(F("Pressure tank not available"), true, 1);
       }
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("Drain")) == 0)
@@ -144,41 +135,42 @@ bool AeroModule_Web::commandEvent(__attribute__((unused)) char *Command, __attri
       if (AeroResponse1Received.PressureTankPresent)
       {
         AeroCommand2ToSend.DrainPressureTank = true;
-        Parent->addToLog(F("Draining tank"), false);
+        logToSerials(F("Draining tank"), true, 1);
       }
       else
       {
-        Parent->addToLog(F("Pressure tank not available"), false);
+        logToSerials(F("Pressure tank not available"), true, 1);
       }
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("Dur")) == 0)
     {
       DefaultSettings->Duration = toFloat(Data);
-      Parent->addToLog(F("Spray duration updated"), false);
+      logToSerials(F("Spray duration updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("DInt")) == 0)
     {
       DefaultSettings->DayInterval = toInt(Data);
+      logToSerials(F("Day interval updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("NInt")) == 0)
     {
       DefaultSettings->NightInterval = toInt(Data);
-      Parent->addToLog(F("Spray interval updated"), false);
+      logToSerials(F("Night interval updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PS")) == 0)
     {
       DefaultSettings->PumpSpeed = toInt(Data);
-      Parent->addToLog(F("Pump speed updated"), false);
+      logToSerials(F("Pump speed updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PT")) == 0)
     {
       DefaultSettings->PumpTimeOut = toInt(Data);
-      Parent->addToLog(F("Pump timeout updated"), false);
+      logToSerials(F("Pump timeout updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PPT")) == 0)
     {
       DefaultSettings->PrimingTime = toInt(Data);
-      Parent->addToLog(F("Priming time updated"), false);
+      logToSerials(F("Priming time updated"), true, 1);
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("PMn")) == 0)
     {
@@ -187,7 +179,7 @@ bool AeroModule_Web::commandEvent(__attribute__((unused)) char *Command, __attri
     else if (strcmp_P(ShortMessage, (PGM_P)F("PMx")) == 0)
     {
       DefaultSettings->MaxPressure = toFloat(Data);
-      Parent->addToLog(F("Pressure limits updated"), false);
+      logToSerials(F("Pressure limits updated"), true, 1);
     }
     else
     {
@@ -238,7 +230,7 @@ void AeroModule_Web::sendMessages()
   sendCommand(&AeroModuleCommand1ToSend); ///< Command - Response exchange
   sendCommand(&AeroCommand1ToSend);
   sendCommand(&AeroCommand2ToSend); ///< Command - Response exchange
-  if (Parent->SerialReportWireless && Debug)
+  if (Debug)
   {
     logToSerials(F("Message exchange finished"), true, 1);
   }
@@ -251,10 +243,11 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
 {
   AeroMessages SequenceIDToSend = ((AeroCommonTemplate *)CommandToSend)->SequenceID;
   AeroMessages ReceivedSequenceID = NULL;
-  if (Parent->SerialReportWireless)
+  if (Debug)
   {
-    logToSerials(F("Sending:"), false, 1);
-    logToSerials(toText_aeroSequenceID(SequenceIDToSend), false, 1);
+    snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Sending: %s"),
+               toText_aeroSequenceID(SequenceIDToSend));
+    logToSerials(ShortMessage, true, 1);
   }
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
@@ -266,37 +259,39 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
       OnlineStatus = true;
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((AeroCommonTemplate *)ReceivedResponse)->SequenceID;
-      if (Parent->SerialReportWireless)
+      if (Debug)
       {
-        logToSerials(F("; Response:"), false, 1);
-        logToSerials(toText_aeroSequenceID(ReceivedSequenceID), false, 1);
-        logToSerials(F("; Data:"), false, 1);
+        snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Response: %s ; Data:"),
+                   toText_aeroSequenceID(ReceivedSequenceID));
+        logToSerials(ShortMessage, true, 1);
       }
-
       switch (ReceivedSequenceID)
       {
       case AeroMessages::AeroModuleResponse1:
         memcpy(&AeroModuleResponse1Received, ReceivedResponse, sizeof(struct AeroModuleResponse));
-        if (Parent->SerialReportWireless)
+        if (Debug)
         {
           logToSerials(AeroModuleResponse1Received.Status, true, 1);
         }
         break;
       case AeroMessages::AeroResponse1:
         memcpy(&AeroResponse1Received, ReceivedResponse, sizeof(struct AeroResponse_P1));
-        if (Parent->SerialReportWireless)
+        if (Debug)
         {
-          logToSerials(AeroResponse1Received.ConfirmSprayEnabled, false, 1);
-          logToSerials(AeroResponse1Received.ConfirmSprayDisabled, false, 1);
-          logToSerials(AeroResponse1Received.ConfirmSprayNow, false, 1);
-          logToSerials(AeroResponse1Received.ConfirmSprayOff, false, 1);
-          logToSerials(toText((int)AeroResponse1Received.AeroState), false, 1);
-          logToSerials(AeroResponse1Received.PressureTankPresent, false, 1);
-          logToSerials(AeroResponse1Received.SprayEnabled, false, 1);
-          logToSerials(AeroResponse1Received.Pressure, false, 1);
-          logToSerials(toText((int)AeroResponse1Received.PumpState), false, 1);
-          logToSerials(AeroResponse1Received.LastSprayPressure, false, 1);
-          logToSerials(AeroResponse1Received.Weight, true, 1);
+          snprintf_P(LongMessage, MaxLongTextLength,
+                     PSTR(" %d %d %d %d %s %d %d %d %s %d %d"),
+                     AeroResponse1Received.ConfirmSprayEnabled,
+                     AeroResponse1Received.ConfirmSprayDisabled,
+                     AeroResponse1Received.ConfirmSprayNow,
+                     AeroResponse1Received.ConfirmSprayOff,
+                     toText((int)AeroResponse1Received.AeroState),
+                     AeroResponse1Received.PressureTankPresent,
+                     AeroResponse1Received.SprayEnabled,
+                     AeroResponse1Received.Pressure,
+                     toText((int)AeroResponse1Received.PumpState),
+                     AeroResponse1Received.LastSprayPressure,
+                     AeroResponse1Received.Weight);
+          logToSerials(LongMessage, true, 1);
         }
         if (AeroCommand1ToSend.SprayEnabled || AeroCommand1ToSend.SprayDisabled || AeroCommand1ToSend.SprayNow || AeroCommand1ToSend.SprayOff)
         {
@@ -313,15 +308,18 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
         break;
       case AeroMessages::AeroResponse2:
         memcpy(&AeroResponse2Received, ReceivedResponse, sizeof(struct AeroResponse_P2));
-        if (Parent->SerialReportWireless)
+        if (Debug)
         {
-          logToSerials(AeroResponse2Received.ConfirmPumpOn, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmPumpOff, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmPumpDisable, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmMixReservoir, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmRefillPressureTank, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmDrainPressureTank, false, 1);
-          logToSerials(AeroResponse2Received.ConfirmTareWeight, true, 1);
+          snprintf_P(ShortMessage, MaxShortTextLength,
+                     PSTR(" %d %d %d %d %d %d %d"),
+                     AeroResponse2Received.ConfirmPumpOn,
+                     AeroResponse2Received.ConfirmPumpOff,
+                     AeroResponse2Received.ConfirmPumpDisable,
+                     AeroResponse2Received.ConfirmMixReservoir,
+                     AeroResponse2Received.ConfirmRefillPressureTank,
+                     AeroResponse2Received.ConfirmDrainPressureTank,
+                     AeroResponse2Received.ConfirmTareWeight);
+          logToSerials(ShortMessage, true, 1);
         }
         if (AeroCommand2ToSend.PumpOn || AeroCommand2ToSend.PumpOff || AeroCommand2ToSend.PumpDisable || AeroCommand2ToSend.MixReservoir || AeroCommand2ToSend.RefillPressureTank || AeroCommand2ToSend.DrainPressureTank || AeroCommand2ToSend.TareWeight)
         {
@@ -343,7 +341,7 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
           AeroCommand2ToSend.TareWeight = false;
         break;
       case AeroMessages::AeroReset:
-        if (Parent->SerialReportWireless)
+        if (Debug)
         {
           logToSerials(F("-"), true, 1); ///< Reset messages does not have any data
         }
@@ -356,14 +354,14 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
     }
     else
     {
-      if (Parent->SerialReportWireless)
-        logToSerials(F("; Ack received without data"), true, 1);
+      if (Debug)
+        logToSerials(F("Ack received without data"), true, 1);
     }
   }
   else
   {
-    if (Parent->SerialReportWireless)
-      logToSerials(F("; No response"), true, 1);
+    if (Debug)
+      logToSerials(F("No response"), true, 1);
     if (millis() - LastResponseReceived > WirelessReceiveTimeout)
     {
       OnlineStatus = false;

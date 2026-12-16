@@ -27,8 +27,8 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
  */
 void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
-  logToSerials(&Command, false, 1);
-  logToSerials(&Data, true, 2);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR(" %s  %s"), Command ? Command : "", Data ? Data : "");
+  logToSerials(ShortMessage, true, 0);
   bool NameMatchFound = false;
   for (int i = 0; i < CommandQueue_Count; i++)
   {
@@ -49,69 +49,6 @@ void Module_Web::refresh_FiveSec()
 void Module_Web::refresh_Minute()
 {
   Common::refresh_Minute();
-}
-
-/**
- * @brief Adds a log entry to the top of the log and removes the oldest log entry
- */
-void Module_Web::addToLog(const char *LongMessage, __attribute__((unused)) uint8_t Indent)
-{ ///< adds a log entry that is displayed on the web interface
-  logToSerials(&LongMessage, true, Indent);
-  for (uint8_t i = LogDepth - 1; i > 0; i--)
-  {                                       ///< Shift every log entry one up, dropping the oldest
-    memset(&Logs[i], 0, sizeof(Logs[i])); ///< clear variable
-    strncpy(Logs[i], Logs[i - 1], MaxWordLength);
-  }
-  memset(&Logs[0], 0, sizeof(Logs[0]));         ///< clear variable
-  strncpy(Logs[0], LongMessage, MaxWordLength); ///< instert new log to [0]
-}
-
-/**
- * @brief Adds a log entry to the top of the log and removes the oldest log entry
- */
-void Module_Web::addToLog(const __FlashStringHelper *LongMessage, __attribute__((unused)) uint8_t Indent)
-{ ///< function overloading: same function name, different parameter type
-  logToSerials(&LongMessage, true, Indent);
-  for (uint8_t i = LogDepth - 1; i > 0; i--)
-  {                                       ///< Shift every log entry one up, dropping the oldest
-    memset(&Logs[i], 0, sizeof(Logs[i])); ///< clear variable
-    strncpy(Logs[i], Logs[i - 1], MaxWordLength);
-  }
-  memset(&Logs[0], 0, sizeof(Logs[0]));                  ///< clear variable
-  strncpy_P(Logs[0], (PGM_P)LongMessage, MaxWordLength); ///< instert new log to [0]
-}
-
-/**
- * @brief Converts the log entries to a JSON object
- * IncludeKey false: ["Log1","Log2","Log3",...,"LogN"],
- * IncludeKey true:  {"EventLog"\["Log1","Log2","Log3",...,"LogN"]}
- * Append false: Clear the LongMessage buffer before
- */
-char *Module_Web::eventLogToJSON(bool IncludeKey, bool ClearBuffer)
-{
-  if (ClearBuffer)
-  {
-    memset(&LongMessage[0], 0, MaxLongTextLength);
-  }
-  if (IncludeKey)
-  {
-    strcat_P(LongMessage, (PGM_P)F("{\"EventLog\":")); ///< Adds a curly bracket that needs to be closed at the end
-  }
-  strcat_P(LongMessage, (PGM_P)F("["));
-  for (int i = LogDepth - 1; i >= 0; i--)
-  {
-    strcat_P(LongMessage, (PGM_P)F("\""));
-    strcat(LongMessage, Logs[i]);
-    strcat_P(LongMessage, (PGM_P)F("\""));
-    if (i > 0)
-      strcat_P(LongMessage, (PGM_P)F(","));
-  }
-  LongMessage[strlen(LongMessage)] = ']';
-  if (IncludeKey)
-  {
-    strcat_P(LongMessage, (PGM_P)F("}")); ///< closing curly bracket
-  }
-  return LongMessage;
 }
 
 /**
@@ -145,14 +82,6 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
     setMetric(toBool(Data));
   }
   // Settings - Serial reporting
-  else if (strcmp_P(Command, (PGM_P)F("Date")) == 0)
-  {
-    setSerialReportDate(toBool(Data));
-  }
-  else if (strcmp_P(Command, (PGM_P)F("Mem")) == 0)
-  {
-    setSerialReportMemory(toBool(Data));
-  }  
   else if (strcmp(Command, getSoundObject()->getName(F("E"), true)) == 0)
   {
     getSoundObject()->setSoundOnOff(toBool(Data));
@@ -169,11 +98,11 @@ void Module_Web::setDebug(bool DebugEnabled)
   Debug = DebugEnabled;
   if (Debug)
   {
-    addToLog(F("Debug ON"));
+    logToSerials(F("Debug ON"), true, 1);
   }
   else
   {
-    addToLog(F("Debug OFF"));
+    logToSerials(F("Debug OFF"), true, 1);
   }
   getSoundObject()->playOnOffSound(Debug);
 }
@@ -191,9 +120,9 @@ void Module_Web::setMetric(bool MetricEnabled)
     RefreshAllRequested = true;
   }
   if (Metric)
-    addToLog(F("Using Metric units"));
+    logToSerials(F("Metric"), true, 1);
   else
-    addToLog(F("Using Imperial units"));
+    logToSerials(F("Imperial"), true, 1);
   getSoundObject()->playOnSound();
 }
 

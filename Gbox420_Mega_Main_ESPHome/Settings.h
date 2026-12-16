@@ -9,13 +9,13 @@
  *  \version   4.20
  */
 
-static const uint8_t Version = 1; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
+static const uint8_t Version = 2; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
 
 ///< NOT SAVED TO EEPROM
 
 ///< Global constants
 static const uint8_t MaxWordLength = 32;        ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
-static const uint8_t MaxShortTextLength = 128;   ///< Default char* buffer length for storing multiple words. Memory intense!
+static const uint8_t MaxShortTextLength = 128;  ///< Default char* buffer length for storing multiple words. Memory intense!
 static const uint16_t MaxLongTextLength = 1280; ///< Default char* buffer length for storing long text strings. Memory intense!
 static const uint8_t LogDepth = 4;              ///< Total number of log entries displayed on the website. Note: A maximum of 1024 bits can be transferred during a Website Refresh/Load event.
 static const uint8_t QueueDepth = 32;           ///< Limits the maximum number of components allowed within a module. Memory intense!
@@ -23,9 +23,9 @@ static const uint8_t MovingAverageDepth = 10;   ///< Number of historical readin
 static const uint8_t NTPTimeout = 15;           ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
 
 ///< Global variables
-extern char LongMessage[MaxLongTextLength];  // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
+extern char LongMessage[MaxLongTextLength];   // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
 extern char ShortMessage[MaxShortTextLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[MaxWordLength];      // Buffer for storing the current time string in text format
+extern char CurrentTime[MaxWordLength];       // Buffer for storing the current time string in text format
 
 ///< nRF24L01+ wireless receiver
 static const uint8_t WirelessCSNPin = 49;             ///< nRF24l01+ wireless transmitter CSN pin connection
@@ -108,12 +108,12 @@ typedef struct __attribute__((packed))
   struct FanSettings FanI = {.OnOffPin = 25, .SpeedPin = 26, .State = true, .HighSpeed = true};
   struct FanSettings FanE = {.OnOffPin = 27, .SpeedPin = 28, .State = true, .HighSpeed = true};
 
-   struct MainModuleSettings ///< MainModule default settings
+  struct MainModuleSettings ///< MainModule default settings
   {
-    bool SerialReportDate;             ///< Enable/disable printing timestamps to the Serial monitor output
-    bool SerialReportMemory;           ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
-    };
-  struct MainModuleSettings Main1 = { .SerialReportDate = true, .SerialReportMemory = true};
+    bool SerialReportDate;   ///< Enable/disable printing timestamps to the Serial monitor output
+    bool SerialReportMemory; ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
+  };
+  struct MainModuleSettings Main1 = {.SerialReportDate = true, .SerialReportMemory = true};
 
   struct HempyModuleSettings ///< Hempy default settings
   {
@@ -127,12 +127,12 @@ typedef struct __attribute__((packed))
     float EvaporationTarget_B2; ///< (kg/lbs) Mass volume of water allowed to evaporate from Bucket 2 substrate before initiating automated watering loops
     float DrainTargetWeight_B2; ///< (kg/lbs) Targeted runoff volume weight tracking parameter required to settle in the runoff tray to validate a completed watering run for Bucket 2
     float MaxWeight_B2;         ///< Safe maximum weight limit configuration threshold for the run-off tray for Bucket 2. Shuts down delivery loops if exceeded.
-    uint16_t PumpTimeOut_B1;     ///< Safe continuous runtime window constraints allotted to the Bucket 1 delivery pump line before emergency trip routines engage
-    uint16_t DrainWaitTime_B1;   ///< (sec) Post-feed liquid settlement monitoring period maintained for Bucket 1 to finalize drainage flow patterns
-    uint16_t PumpTimeOut_B2;     ///< Safe continuous runtime window constraints allotted to the Bucket 2 delivery pump line before emergency trip routines engage
-    uint16_t DrainWaitTime_B2;   ///< (sec) Post-feed liquid settlement monitoring period maintained for Bucket 2 to finalize drainage flow patterns
-    uint8_t PumpSpeed_B1;        ///< Operational speed scaling constraint mapped to the Bucket 1 motor driver via tracking PWM duty configuration targets
-    uint8_t PumpSpeed_B2;        ///< Operational speed scaling constraint mapped to the Bucket 2 motor driver via tracking PWM duty configuration targets
+    uint16_t PumpTimeOut_B1;    ///< Safe continuous runtime window constraints allotted to the Bucket 1 delivery pump line before emergency trip routines engage
+    uint16_t DrainWaitTime_B1;  ///< (sec) Post-feed liquid settlement monitoring period maintained for Bucket 1 to finalize drainage flow patterns
+    uint16_t PumpTimeOut_B2;    ///< Safe continuous runtime window constraints allotted to the Bucket 2 delivery pump line before emergency trip routines engage
+    uint16_t DrainWaitTime_B2;  ///< (sec) Post-feed liquid settlement monitoring period maintained for Bucket 2 to finalize drainage flow patterns
+    uint8_t PumpSpeed_B1;       ///< Operational speed scaling constraint mapped to the Bucket 1 motor driver via tracking PWM duty configuration targets
+    uint8_t PumpSpeed_B2;       ///< Operational speed scaling constraint mapped to the Bucket 2 motor driver via tracking PWM duty configuration targets
   };
   struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 2.0, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 2.0, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35};
 
@@ -154,7 +154,7 @@ typedef struct __attribute__((packed))
     uint8_t OnHour;           ///< Hour marker specification component defining when the automated scheduler initiates the lighting period
     uint8_t OnMinute;         ///< Minute marker specification component defining when the automated scheduler initiates the lighting period
     uint8_t OffHour;          ///< Hour marker specification component defining when the automated scheduler terminates the lighting period
-    uint8_t OffMinute;         ///< Minute marker specification component defining when the automated scheduler terminates the lighting period
+    uint8_t OffMinute;        ///< Minute marker specification component defining when the automated scheduler terminates the lighting period
     uint8_t FadingIncrements; ///< Percentage adjustments calculated for brightness modifications inside singular step transformations <Not exposed to Web interface>
     bool Status;              ///< Luminous profile state initialization parameter tracker: true corresponds to active ON, false corresponds to idle OFF
     bool TimerEnabled;        ///< Activation switch logic driving structural clock control scripts over raw localized system timing calculations

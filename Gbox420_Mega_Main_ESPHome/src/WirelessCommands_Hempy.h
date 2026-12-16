@@ -115,7 +115,7 @@ struct HempyBucketCommand1 : HempyCommonTemplate ///< Hempy bucket wireless comm
    bool TareWeightDW = false; ///< Flag to signal a request to Tare dry/wet weight
 };
 
-struct __attribute__((packed))HempyBucketResponse1 : HempyCommonTemplate ///< Hempy bucket wireless response
+struct __attribute__((packed)) HempyBucketResponse1 : HempyCommonTemplate ///< Hempy bucket wireless response
 {
    HempyBucketResponse1(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    HempyStates HempyState = HempyStates::DISABLED;
