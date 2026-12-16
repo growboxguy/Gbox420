@@ -94,7 +94,6 @@ bool Common::isThisMine(char const *lookupName) ///< Returns true when the looku
   }
 }
 
-
 void Common::appendName(bool ClearBuffer)
 {
   if (ClearBuffer)

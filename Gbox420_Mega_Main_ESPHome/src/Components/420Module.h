@@ -27,7 +27,7 @@ public:
   bool *SerialReportJSONFriendly; ///< Enable/disable sending Text formatted reports to the Serial output
   bool *SerialReportJSON;         ///< Enable/disable sending JSON formatted reports to the Serial output
   bool *SerialReportWireless;     ///< Enable/disable sending wireless package exchange reports to the Serial output
- 
+
 private:
 protected:
   void setDebug(bool State);
