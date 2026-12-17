@@ -60,14 +60,11 @@ void MainModule::runAll()
  */
 void MainModule::report()
 {
-  snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"M\":\"%s\",\"D\":\"%s\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\",\"R\":\"%d\"}}"),
-             (PGM_P)Name,
-             getMetricText(),
-             getDebugText(),
-             year(), month(), day(), hour(), minute(), second(),
-             getFreeMemory());
-  logToSerials(LongMessage, true, 0);
+snprintf_P(LongMessage, LongMessageLength,
+           PSTR("{\"%S\":{\"M\":\"%d\",\"D\":\"%d\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\",\"R\":\"%d\"}}"),
+           (PGM_P)Name, Metric, Debug,
+           year(), month(), day(), hour(), minute(), second(), getFreeMemory());
+logToSerials(LongMessage, true, 0);
 }
 
 /**
@@ -87,10 +84,7 @@ bool MainModule::commandEvent(__attribute__((unused)) char *Command, __attribute
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("U")) == 0)
     {
-      setMetric(!Metric);
-      snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S Metric %s"),
-           (PGM_P)Name, toText_enabledDisabled(Metric));
-      logToSerials(ShortMessage, true, 1);
+      setMetric(!Metric);      
       runAll(); ///< Refresh all components and send their status to the Serial output
     }
     else if (strcmp_P(ShortMessage, (PGM_P)F("R")) == 0)

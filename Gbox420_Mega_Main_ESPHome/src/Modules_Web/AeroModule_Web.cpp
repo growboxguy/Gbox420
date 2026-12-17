@@ -28,36 +28,24 @@ AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Pare
  */
 void AeroModule_Web::report()
 {
-  snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"S\":\"%s\",\"P\":\"%s\",\"W\":\"%s\",\"Ma\":\"%s\""),
-             (PGM_P)Name,
-             toText(OnlineStatus),
-             toText(AeroResponse1Received.Pressure),
-             toText(AeroResponse1Received.Weight),
-             toText(AeroCommand1ToSend.MaxPressure));
-
-  if (AeroResponse1Received.PressureTankPresent)
-  {
-    snprintf_P(LongMessage + strlen(LongMessage),
-               LongMessageLength - strlen(LongMessage),
-               PSTR(",\"Mi\":\"%s\""),
-               toText(AeroCommand1ToSend.MinPressure));
-  }
-
-  snprintf_P(LongMessage + strlen(LongMessage),
-             LongMessageLength - strlen(LongMessage),
-             PSTR(",\"AS\":\"%s\",\"LS\":\"%s\",\"PSt\":\"%s\",\"PS\":\"%s\",\"PT\":\"%s\",\"PP\":\"%s\",\"SE\":\"%s\",\"D\":\"%s\",\"DI\":\"%s\",\"NI\":\"%s\"}}"),
-             toText(AeroResponse1Received.AeroState),
-             toText(AeroResponse1Received.LastSprayPressure),
-             toText((int)AeroResponse1Received.PumpState),
-             toText(AeroCommand2ToSend.PumpSpeed),
-             toText(AeroCommand2ToSend.PumpTimeOut),
-             toText(AeroCommand2ToSend.PumpPrimingTime),
-             toText(AeroResponse1Received.SprayEnabled),
-             toText(AeroCommand1ToSend.Duration),
-             toText(AeroCommand1ToSend.DayInterval),
-             toText(AeroCommand1ToSend.NightInterval));
-
+  const AeroResponse_P1 &R = AeroResponse1Received;
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, toText(OnlineStatus));
+  appendField(F("P"), toText(R.Pressure));
+  appendField(F("W"), toText(R.Weight));
+  appendField(F("Ma"), toText(AeroCommand1ToSend.MaxPressure));
+  if (R.PressureTankPresent)
+    appendField(F("Mi"), toText(AeroCommand1ToSend.MinPressure));
+  appendField(F("AS"), toText(R.AeroState));
+  appendField(F("LS"), toText(R.LastSprayPressure));
+  appendField(F("PSt"), toText((int)R.PumpState));
+  appendField(F("PS"), toText(AeroCommand2ToSend.PumpSpeed));
+  appendField(F("PT"), toText(AeroCommand2ToSend.PumpTimeOut));
+  appendField(F("PP"), toText(AeroCommand2ToSend.PumpPrimingTime));
+  appendField(F("SE"), toText(R.SprayEnabled));
+  appendField(F("D"), toText(AeroCommand1ToSend.Duration));
+  appendField(F("DI"), toText(AeroCommand1ToSend.DayInterval));
+  appendField(F("NI"), toText(AeroCommand1ToSend.NightInterval));
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
 
@@ -246,7 +234,7 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
     len += snprintf_P(LongMessage + len, LongMessageLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
-  AeroMessages ReceivedSequenceID;
+  AeroMessages ReceivedSequenceID = AeroMessages::AeroReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
@@ -278,20 +266,15 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
         memcpy(&AeroResponse1Received, ReceivedResponse, sizeof(struct AeroResponse_P1));
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, LongMessageLength - len,
-                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d %d"),
-                            ShortMessage,
-                            AeroResponse1Received.ConfirmSprayEnabled,
-                            AeroResponse1Received.ConfirmSprayDisabled,
-                            AeroResponse1Received.ConfirmSprayNow,
-                            AeroResponse1Received.ConfirmSprayOff,
-                            (int)AeroResponse1Received.AeroState,
-                            AeroResponse1Received.PressureTankPresent,
-                            AeroResponse1Received.SprayEnabled,
-                            AeroResponse1Received.Pressure,
-                            (int)AeroResponse1Received.PumpState,
-                            AeroResponse1Received.LastSprayPressure,
-                            AeroResponse1Received.Weight);
+          const AeroResponse_P1 &R = AeroResponse1Received;
+          snprintf_P(LongMessage + len, LongMessageLength - len, PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d"),
+                     ShortMessage, R.ConfirmSprayEnabled, R.ConfirmSprayDisabled, R.ConfirmSprayNow,
+                     R.ConfirmSprayOff, R.AeroState, R.PressureTankPresent, R.SprayEnabled);
+          appendText(toText(R.Pressure));
+          appendText(toText((int)R.PumpState));
+          appendText(toText(R.LastSprayPressure));
+          appendText(toText(R.Weight));
+          len = strlen(LongMessage);
         }
         if (AeroCommand1ToSend.SprayEnabled || AeroCommand1ToSend.SprayDisabled || AeroCommand1ToSend.SprayNow || AeroCommand1ToSend.SprayOff)
         {
@@ -385,11 +368,8 @@ void AeroModule_Web::updateCommands()
   AeroModuleCommand1ToSend.Time = now();
   AeroModuleCommand1ToSend.Debug = Debug;
   AeroModuleCommand1ToSend.Metric = Metric;
-  AeroModuleCommand1ToSend.SerialReportDate = Parent->SerialReportDate;
-  AeroModuleCommand1ToSend.SerialReportMemory = Parent->SerialReportMemory;
-  AeroModuleCommand1ToSend.SerialReportJSONFriendly = Parent->SerialReportJSONFriendly;
-  AeroModuleCommand1ToSend.SerialReportJSON = Parent->SerialReportJSON;
-  AeroModuleCommand1ToSend.SerialReportWireless = Parent->SerialReportWireless;
+  AeroModuleCommand1ToSend.SerialReportDate = *Parent->SerialReportDate;
+  AeroModuleCommand1ToSend.SerialReportMemory = *Parent->SerialReportMemory;
   AeroCommand1ToSend.DayMode = ((MainModule *)Parent)->getDayMode();
   AeroCommand1ToSend.Duration = DefaultSettings->Duration;
   AeroCommand1ToSend.DayInterval = DefaultSettings->DayInterval;

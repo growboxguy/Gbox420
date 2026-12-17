@@ -22,17 +22,16 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
 
 void ReservoirModule_Web::report()
 {
-  snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"S\":\"%s\",\"P\":\"%s\",\"T\":\"%s\",\"W\":\"%s\",\"WR\":\"%s\",\"WT\":\"%s\",\"AT\":\"%s\",\"H\":\"%s\"}}"),
-             (PGM_P)Name,
-             toText(OnlineStatus),
-             toText(ReservoirResponse1Received.PH),
-             toText(ReservoirResponse1Received.TDS),
-             toText(ReservoirResponse1Received.Weight),
-             toText(ReservoirResponse1Received.WeightWR),
-             toText(ReservoirResponse1Received.WaterTemperature),
-             toText(ReservoirResponse1Received.AirTemperature),
-             toText(ReservoirResponse1Received.Humidity));
+  const ReservoirResponse &R = ReservoirResponse1Received;
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, toText(OnlineStatus));
+  appendField(F("P"), toText(R.PH));
+  appendField(F("T"), toText(R.TDS));
+  appendField(F("W"), toText(R.Weight));
+  appendField(F("WR"), toText(R.WeightWR));
+  appendField(F("WT"), toText(R.WaterTemperature));
+  appendField(F("AT"), toText(R.AirTemperature));
+  appendField(F("H"), toText(R.Humidity));
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
 
@@ -110,7 +109,7 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
                       PSTR("Sending: %s"), ShortMessage);
   }
 
-  ReservoirMessages ReceivedSequenceID;
+  ReservoirMessages ReceivedSequenceID = ReservoirMessages::ReservoirReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
 
@@ -216,9 +215,6 @@ void ReservoirModule_Web::updateCommands()
   ReservoirModuleCommand1ToSend.Time = now();
   ReservoirModuleCommand1ToSend.Debug = Debug;
   ReservoirModuleCommand1ToSend.Metric = Metric;
-  ReservoirModuleCommand1ToSend.SerialReportDate = Parent->SerialReportDate;
-  ReservoirModuleCommand1ToSend.SerialReportMemory = Parent->SerialReportMemory;
-  ReservoirModuleCommand1ToSend.SerialReportJSONFriendly = Parent->SerialReportJSONFriendly;
-  ReservoirModuleCommand1ToSend.SerialReportJSON = Parent->SerialReportJSON;
-  ReservoirModuleCommand1ToSend.SerialReportWireless = Parent->SerialReportWireless;
+  ReservoirModuleCommand1ToSend.SerialReportDate = *Parent->SerialReportDate;
+  ReservoirModuleCommand1ToSend.SerialReportMemory = *Parent->SerialReportMemory;
 }

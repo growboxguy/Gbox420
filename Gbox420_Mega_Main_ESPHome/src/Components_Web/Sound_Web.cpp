@@ -23,9 +23,14 @@ bool Sound_Web::commandEvent(char *Command, char *Data)
     return false;
 
   if (isCmd(PSTR("E")))
-    setSoundOnOff(toBool(Data));
+  {
+    bool HasValue = Data != nullptr && Data[0] != '\0';
+    setSoundOnOff(HasValue ? toBool(Data) : !ModuleSettings->Sound1.Enabled); // No value: toggle
+  }
   else if (isCmd(PSTR("EE")))
     playEE();
+  else
+    return false;
 
   return true;
 }

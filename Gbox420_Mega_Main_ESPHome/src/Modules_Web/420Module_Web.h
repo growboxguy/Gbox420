@@ -10,8 +10,6 @@
 
 ///< Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted by the Main module
 
-class Sound_Web;
-
 class Module_Web : virtual public Common_Web, virtual public Module
 {
 public:
@@ -20,9 +18,7 @@ public:
   void commandEventTrigger(char *Command, char *Data); ///< Notifies the subscribed components of an incoming command. Command: combination of the Name of the component and a command (like Pump1_On, Light1_Brightness). Data: Optional value, passed as a character array (can be parsed to int/float/boolean)
   void refresh_FiveSec();
   void refresh_Minute(){};
-  char *settingsToJSON();
-  Sound_Web *SoundFeedback = NULL;
-  Sound_Web *getSoundObject();
+  //char *settingsToJSON();
 
 private:
 protected:

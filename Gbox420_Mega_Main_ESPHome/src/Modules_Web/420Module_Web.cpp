@@ -107,24 +107,17 @@ char *Module_Web::getDebugText()
 
 void Module_Web::setMetric(bool MetricEnabled)
 {
-  if (MetricEnabled != Metric)
-  { ///< if there was a change
-    Metric = MetricEnabled;
-    RefreshAllRequested = true;
-  }
-  if (Metric)
-    logToSerials(F("Metric"), true, 1);
-  else
-    logToSerials(F("Imperial"), true, 1);
-  getSoundObject()->playOnSound();
+  if (MetricEnabled == Metric)
+    return;
+
+  Module::setMetric(MetricEnabled); // Sets Metric and plays the sound
+  RefreshAllRequested = true;
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S Metric %s"),
+             (PGM_P)Name, toText_enabledDisabled(Metric));
+  logToSerials(ShortMessage, true, 1);
 }
 
 char *Module_Web::getMetricText()
 {
   return toText(Metric);
-}
-
-Sound_Web *Module_Web::getSoundObject()
-{
-  return SoundFeedback;
 }
