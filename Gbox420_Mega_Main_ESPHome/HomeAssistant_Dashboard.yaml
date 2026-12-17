@@ -372,6 +372,13 @@ views:
                       data:
                         command: Sound1_EE
                         data: ''
+                  - icon: mdi:delete-sweep
+                    name: Clear
+                    tap_action:
+                      action: perform-action
+                      perform_action: button.press
+                      data:
+                        entity_id: button.gbox_clear_log
                     styles:
                       padding-right: 15px
             card_mod:
