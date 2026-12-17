@@ -3,8 +3,7 @@
 Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings)
     : Common(Name), Common_Web(Name), Sound(Name, Parent, DefaultSettings)
 {
-  Parent->SoundFeedback = this;
-  Parent->addToCommandQueue(this);
+  Parent->addToCommandQueue(this); // Parent->SoundFeedback is already set by the Sound constructor
 }
 
 void Sound_Web::refresh_Sec()
@@ -25,7 +24,7 @@ bool Sound_Web::commandEvent(char *Command, char *Data)
   if (isCmd(PSTR("E")))
   {
     bool HasValue = Data != nullptr && Data[0] != '\0';
-    setSoundOnOff(HasValue ? toBool(Data) : !ModuleSettings->Sound1.Enabled); // No value: toggle
+    setSoundOnOff(HasValue ? toBool(Data) : !Enabled); // No value: toggle
   }
   else if (isCmd(PSTR("EE")))
     playEE();
@@ -143,9 +142,8 @@ void Sound_Web::EE()
   for (uint8_t thisNote = 0; thisNote < sizeof(tempo); thisNote++)
   {
     int noteDuration = 1000 / pgm_read_byte(&tempo[thisNote]); ///< tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) ///< https://forum.arduino.cc/index.php?topic=106603.0
-    buzz((int)pgm_read_word(&melody[thisNote]), noteDuration);
-    delay(noteDuration);
-    buzz(0, noteDuration);
-    wdt_reset(); ///< Reset Watchdog timeout to avoid Arduino reseting while playing the song
+    buzz(pgm_read_word(&melody[thisNote]), noteDuration);      ///< A 0 Hz note is a rest: buzz() returns immediately
+    delay(noteDuration);                                       ///< Pause after the note, or the length of a rest
+    wdt_reset();                                               ///< Reset Watchdog timeout to avoid Arduino reseting while playing the song
   }
 }

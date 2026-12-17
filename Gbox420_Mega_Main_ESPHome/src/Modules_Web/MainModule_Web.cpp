@@ -100,16 +100,6 @@ bool MainModule::commandEvent(__attribute__((unused)) char *Command, __attribute
   }
 }
 
-void MainModule::refresh_FiveSec()
-{
-  Module_Web::refresh_FiveSec();
-}
-
-void MainModule::refresh_Minute()
-{
-  Module_Web::refresh_Minute();
-}
-
 bool MainModule::getDayMode()
 {
   if (Lt1->getStatus() || Lt2->getStatus() || !(Ls1->getDark()))

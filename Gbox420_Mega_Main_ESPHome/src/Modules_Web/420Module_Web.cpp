@@ -15,7 +15,7 @@ Module_Web::Module_Web(const __FlashStringHelper *Name) : Common(Name), Module(N
  */
 void Module_Web::addToCommandQueue(Common_Web *Subscriber)
 {
-  if (QueueDepth > CommandQueue_Count)
+  if (CommandQueue_Count < QueueDepth)
     CommandQueue[CommandQueue_Count++] = Subscriber;
   else
     logToSerials(F("CommandQueue overflow!"), true, 0);
@@ -26,21 +26,22 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
  */
 void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
-  bool NameMatchFound = false;
-  for (int i = 0; i < CommandQueue_Count; i++)
+  if (Command != nullptr)
   {
-    NameMatchFound = CommandQueue[i]->commandEvent(Command, Data);
-    if (NameMatchFound)
+    for (uint8_t i = 0; i < CommandQueue_Count; i++)
     {
-      CommandQueue[i]->report();
-      break;
+      if (CommandQueue[i]->commandEvent(Command, Data)) // True: the component recognized the command
+      {
+        CommandQueue[i]->report(); // Report the new state
+        return;
+      }
     }
   }
-  if (!NameMatchFound)
-  {
-    snprintf_P(ShortMessage, ShortMessageLength, PSTR("Not found: %s  %s"), Command ? Command : "", Data ? Data : "");
-    logToSerials(ShortMessage, true, 0);
-  }
+  // Printed in pieces: Command and Data may live in ShortMessage, which the components overwrite while checking names
+  logToSerials(F("Not found: "), false, 0);
+  logToSerials(Command ? Command : "", false, 0);
+  logToSerials(F("  "), false, 0);
+  logToSerials(Data ? Data : "", true, 0);
 }
 
 void Module_Web::refresh_FiveSec()
@@ -50,10 +51,8 @@ void Module_Web::refresh_FiveSec()
 
 // TODO - Make UI for it
 /*
- * @brief Converts the module settings into a JSON object and loads it into the LongMessage buffer
-
-/* char *Module_Web::settingsToJSON()
-{
+char *Module_Web::settingsToJSON()
+{ ///< Converts the module settings into a JSON object and loads it into the LongMessage buffer
   memset(&LongMessage[0], 0, LongMessageLength);
   strcat_P(LongMessage, (PGM_P)F("{\"Settings\":{")); ///< Adds a curly bracket that needs to be closed at the end
   strcat_P(LongMessage, (PGM_P)F("\"Debug\":\""));
@@ -67,8 +66,8 @@ void Module_Web::refresh_FiveSec()
   strcat_P(LongMessage, (PGM_P)F("\"}}")); ///< closing the curly brackets at the end of the JSON
   return LongMessage;
 }
- */
-/* void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
+
+void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
   // Settings
   if (strcmp_P(Command, (PGM_P)F("Debug")) == 0)
@@ -84,20 +83,23 @@ void Module_Web::refresh_FiveSec()
   {
     getSoundObject()->setSoundOnOff(toBool(Data));
   }
-  else if (strcmp(Command, getSoundObject()->getName(F("Ee"), true)) == 0)
+  else if (strcmp(Command, getSoundObject()->getName(F("EE"), true)) == 0)
   {
     getSoundObject()->playEE();
   }
-} */
+}
+*/
 
 ///< Settings
 void Module_Web::setDebug(bool DebugEnabled)
 {
-  Debug = DebugEnabled;
+  if (DebugEnabled == Debug)
+    return;
+
+  Module::setDebug(DebugEnabled); // Sets Debug and plays the sound (if there is a Sound component)
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S debug %s"),
              (PGM_P)Name, toText_enabledDisabled(Debug));
   logToSerials(ShortMessage, true, 1);
-  getSoundObject()->playOnOffSound(Debug);
 }
 
 char *Module_Web::getDebugText()
