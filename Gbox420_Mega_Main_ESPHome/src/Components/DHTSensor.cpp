@@ -1,46 +1,29 @@
 #include "DHTSensor.h"
 
-/*!
- *  @brief  Class for the Digital Humidity and Temperature sensor
- */
-DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::DHTSensorSettings *DefaultSettings) : Common(Name), Parent(Parent)
+DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::DHTSensorSettings *DefaultSettings)
+    : Common(Name),
+      Sensor(DefaultSettings->Pin, DefaultSettings->Type)
 {
-  Sensor = new DHT(DefaultSettings->Pin, DefaultSettings->Type);
-  Sensor->begin(); ///< dereference the pointer to the object and then call begin() on it. Same as (*Sensor).begin();
+  Sensor.begin();
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
 void DHTSensor::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"T\":\"%s\",\"H\":\"%s\"}}"),
-             (PGM_P)Name,
-             getTempText(),
-             getHumidityText());
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"T\":\"%s\",\"H\":\"%s\"}}"), (PGM_P)Name, toText(Temp), toText(Humidity));
   logToSerials(LongMessage, true, 0);
 }
 
 void DHTSensor::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   readSensor();
 }
 
 void DHTSensor::readSensor()
 {
-  if (Metric)
-  {
-    Temp = Sensor->readTemperature();
-  }
-  else
-  {
-    Temp = Sensor->readTemperature() * 1.8f + 32;
-  }
-  Humidity = Sensor->readHumidity();
+  Temp = Sensor.readTemperature(!Metric); // true returns Fahrenheit
+  Humidity = Sensor.readHumidity();
 }
 
 float DHTSensor::getTemp()

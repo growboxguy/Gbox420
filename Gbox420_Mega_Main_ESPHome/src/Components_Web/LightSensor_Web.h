@@ -4,15 +4,12 @@
 #include "../Modules_Web/420Module_Web.h"
 #include "../Components/LightSensor.h"
 
-///< LM393 Light sensor - website component
+///< LM393 Light sensor - remote commands from ESPHome
+///< Commands: C (calibrate)
 
 class LightSensor_Web : public Common_Web, public LightSensor
 {
 public:
   LightSensor_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource);
-  bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data);
-
-private:
-protected:
-  Module_Web *Parent;
+  bool commandEvent(char *Command, char *Data) override;
 };

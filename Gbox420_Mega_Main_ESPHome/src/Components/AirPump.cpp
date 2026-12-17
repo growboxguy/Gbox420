@@ -1,66 +1,51 @@
 #include "AirPump.h"
 #include "Sound.h"
 
-///< AirPump controller (2 speed)
-
-AirPump::AirPump(const __FlashStringHelper *Name,
-                 Module *Parent,
-                 Settings::AirPumpSettings *DefaultSettings) ///< Original constructor
+AirPump::AirPump(const __FlashStringHelper *Name, Module *Parent, Settings::AirPumpSettings *DefaultSettings)
     : Common(Name),
-      Parent(Parent),                ///< Initialize Parent in the constructor
-      State(DefaultSettings->State), ///< Initialize reference to DefaultSettings->State
-      Pin(DefaultSettings->Pin)      ///< Initialize reference to DefaultSettings->Pin
+      Parent(Parent),
+      State(DefaultSettings->State),
+      Pin(DefaultSettings->Pin)
 {
+  checkStatus(); // Set the level before enabling the output, avoids a relay glitch
   pinMode(Pin, OUTPUT);
-  digitalWrite(Pin, HIGH);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
 }
 
-/**
- * @brief Report current state in a JSON format
- */
 void AirPump::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"S\":\"%s\"}}"),
-             (PGM_P)Name,
-             getStateText());
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\"}}"), (PGM_P)Name, getStateText());
   logToSerials(LongMessage, true, 0);
 }
 
 void AirPump::refresh_Minute()
 {
-  Common::refresh_Minute();
   checkStatus();
 }
 
 void AirPump::checkStatus()
 {
-  if (State) ///< True turns relay ON (LOW signal activates the Relay)
-    digitalWrite(Pin, LOW);
-  else
-    digitalWrite(Pin, HIGH);
-}
-
-void AirPump::TurnOff()
-{
-  setState(false);
-  checkStatus();
+  digitalWrite(Pin, State ? LOW : HIGH); // LOW activates the relay
 }
 
 void AirPump::TurnOn()
 {
   setState(true);
-  checkStatus();
+}
+
+void AirPump::TurnOff()
+{
+  setState(false);
 }
 
 void AirPump::setState(bool NewState)
 {
   State = NewState;
   checkStatus();
-  Parent->getSoundObject()->playOnOffSound(State);
-  logToSerials(getName(getStateText()), true, 1);
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(State);
+  logToSerials(getName(toText_onOff(State)), true, 1);
 }
 
 bool AirPump::getState()

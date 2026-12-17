@@ -4,15 +4,11 @@
 #include "../Modules_Web/420Module_Web.h"
 #include "../Components/Lights.h"
 
-///< Light controller with PWM dimming - website component
+///< Light controller with PWM dimming - remote commands from ESPHome
 
 class Lights_Web : public Common_Web, public Lights
 {
 public:
-  Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightsSettings *DefaultSettings); ///< constructor
-  bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data);
-
-private:
-protected:
-  Module_Web *Parent;
+  Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightsSettings *DefaultSettings);
+  bool commandEvent(char *Command, char *Data) override;
 };

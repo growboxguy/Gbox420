@@ -4,36 +4,39 @@
 #include "420Module.h"
 #include "Lights.h"
 
-///< LM393 Light sensor
-
+/**
+  \brief LM393 light sensor with analog and digital output
+  \details Read every five seconds. Calibration measures the light source in darkness and at 0,10..100%.
+*/
 class LightSensor : virtual public Common
 {
 public:
   LightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource);
-  void refresh_FiveSec();
-  void report();
-  void triggerCalibration();     ///< Website signals to calibrate the Dark/Min/Max readings at the next refresh trigger
-  void getCalibrationReadings(); ///< Light reading at dark,0,10,20...100%
-  int getReading();              ///< Light sensor analog feedback: 0(darkest) to 1023 (brightest)
-  char *getReadingText();        ///< returns the current light sensor reading
-  bool getDark();                ///< Light sensor digital feedback: True(Dark) or False(Bright)
-  char *getDarkText(bool UseWords);
 
-private:
-  Lights *LightSource;                     ///< The light used during calibration
-  uint8_t &DigitalPin;                     ///< D0 - LM393 light sensor digital in
-  uint8_t &AnalogPin;                      ///< A0 - LM393 light sensor analog in
-  int LightReading = 0;                    ///< keeps an average of previous readings: Smoothens sensor readings
-  static const int DelaySec = 250;         ///< how many milliseconds to wait after changing brightness for the driver to adjust
-  static const int ReadingArrayDepth = 12; ///< How many readings to take during a calibration (Do not change)
-  void calibrate(bool LogToSerial = true);
-  bool Dark;
-  bool CalibrateRequested = false;
-  int MaxReading = 0;              ///< Analog reading with maximum brightness
-  int MinReading = 0;              ///< Analog reading with minimum brightness
-  int DarkReading = 0;             ///< Analog reading with lights off
-  int Readings[ReadingArrayDepth]; ///< Stores the calibration readings for every 10% increment. [0] is darkness
+  void report() override;
+  void refresh_FiveSec() override;
+  void triggerCalibration();     ///< Calibrate at the next refresh
+  void getCalibrationReadings(); ///< Writes the calibration readings to LongMessage as JSON
+  int getReading();              ///< Latest analog reading: 0 (darkest) to 1023 (brightest)
+  char *getReadingText();
+  bool getDark(); ///< Digital output: true = dark
+  char *getDarkText(bool UseWords);
 
 protected:
   Module *Parent;
+
+private:
+  static const uint16_t CalibrationDelayMs = 250; ///< Time for the LED driver to adjust
+  static const uint8_t ReadingCount = 12;         ///< Darkness + 11 brightness steps
+
+  Lights *LightSource; ///< The light used during calibration
+  uint8_t &DigitalPin; ///< D0 - LM393 digital output
+  uint8_t &AnalogPin;  ///< A0 - LM393 analog output
+  int LightReading = 0;
+  bool Dark = false;
+  bool CalibrateRequested = false;
+  int Readings[ReadingCount] = {}; ///< Calibration readings, [0] is darkness
+
+  void calibrate(); ///< Blocks for about 3 seconds
+  int readLight();  ///< Analog reading, inverted so that higher = brighter
 };

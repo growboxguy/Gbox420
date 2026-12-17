@@ -34,7 +34,7 @@ HempyModule_Web::HempyModule_Web(const __FlashStringHelper *Name, MainModule *Pa
  */
 void HempyModule_Web::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
+  snprintf_P(LongMessage, LongMessageLength,
              PSTR("{\"%S_B1\":{\"S\":\"%s\",\"H1\":\"%s\",\"P1\":\"%s\",\"PS1\":\"%s\",\"PT1\":\"%s\",\"D1\":\"%s\",\"WB1\":\"%s\",\"DW1\":\"%s\",\"WW1\":\"%s\",\"WI1\":\"%s\",\"SW1\":\"%s\",\"MW1\":\"%s\",\"ET1\":\"%s\",\"OT1\":\"%s\"}}"),
              (PGM_P)Name,
              toText(OnlineStatus),
@@ -53,7 +53,7 @@ void HempyModule_Web::report()
              toText(HempyBucket1Command2ToSend.DrainTargetWeight));
   logToSerials(LongMessage, true, 0);
 
-  snprintf_P(LongMessage, MaxLongTextLength,
+  snprintf_P(LongMessage, LongMessageLength,
              PSTR("{\"%S_B2\":{\"S\":\"%s\",\"H2\":\"%s\",\"P2\":\"%s\",\"PS2\":\"%s\",\"PT2\":\"%s\",\"D2\":\"%s\",\"WB2\":\"%s\",\"DW2\":\"%s\",\"WW2\":\"%s\",\"WI2\":\"%s\",\"SW2\":\"%s\",\"MW2\":\"%s\",\"ET2\":\"%s\",\"OT2\":\"%s\"}}"),
              (PGM_P)Name,
              toText(OnlineStatus),
@@ -258,80 +258,68 @@ void HempyModule_Web::sendMessages()
 
 HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
 {
-  // Debug logging - kept for future use
-  /*
   HempyMessages SequenceIDToSend = ((HempyCommonTemplate *)CommandToSend)->SequenceID;
   size_t len = 0;
-  LongMessage[0] = '\0';
-
   if (Debug)
   {
-    strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(SequenceIDToSend), MaxShortTextLength);
-    len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+    LongMessage[0] = '\0';
+    strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(SequenceIDToSend), ShortMessageLength);
+    len += snprintf_P(LongMessage + len, LongMessageLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
-  */
-
-  HempyMessages ReceivedSequenceID = NULL;
-
+  HempyMessages ReceivedSequenceID;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
-
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
   {
     delay(50); ///< Give the nRF24L01+ chip time to update the isAckPayloadAvailable flag
-
     if (Parent->Wireless->isAckPayloadAvailable())
     {
-      OnlineStatus = true; ///< Mark that the module responded
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((HempyCommonTemplate *)ReceivedResponse)->SequenceID;
-
-      // Debug response logging - kept for future use
-      /*
       if (Debug)
       {
-        strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(ReceivedSequenceID), MaxShortTextLength);
+        strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(ReceivedSequenceID), ShortMessageLength);
       }
-      */
-
       switch (ReceivedSequenceID)
       {
       case HempyMessages::HempyModuleResponse1:
         memcpy(&HempyModuleResponse1Received, ReceivedResponse, sizeof(struct HempyModuleResponse));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: %d"),
                             ShortMessage,
                             HempyModuleResponse1Received.Status);
         }
-        */
         break;
-
       case HempyMessages::HempyBucket1Response1:
+        OnlineStatus = true;
+        LastResponseReceived = millis();
         memcpy(&HempyBucket1Response1Received, ReceivedResponse, sizeof(struct HempyBucketResponse1));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d"),
-                            ShortMessage,
-                            HempyBucket1Response1Received.ConfirmDisable,
-                            HempyBucket1Response1Received.ConfirmStartWatering,
-                            HempyBucket1Response1Received.ConfirmStopWatering,
-                            HempyBucket1Response1Received.ConfirmTareWeightB,
-                            HempyBucket1Response1Received.ConfirmTareWeightDW,
-                            (int)HempyBucket1Response1Received.HempyState,
-                            (int)HempyBucket1Response1Received.PumpState,
-                            HempyBucket1Response1Received.WeightB,
-                            HempyBucket1Response1Received.DryWeight,
-                            HempyBucket1Response1Received.WetWeight);
+          snprintf_P(LongMessage + len, LongMessageLength - len,
+                     PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d"),
+                     ShortMessage,
+                     HempyBucket1Response1Received.ConfirmDisable,
+                     HempyBucket1Response1Received.ConfirmStartWatering,
+                     HempyBucket1Response1Received.ConfirmStopWatering,
+                     HempyBucket1Response1Received.ConfirmTareWeightB,
+                     HempyBucket1Response1Received.ConfirmTareWeightDW,
+                     (int)HempyBucket1Response1Received.HempyState,
+                     (int)HempyBucket1Response1Received.PumpState);
+          len = strlen(LongMessage);
+          const float weights[] = {HempyBucket1Response1Received.WeightB,
+                                   HempyBucket1Response1Received.DryWeight,
+                                   HempyBucket1Response1Received.WetWeight};
+          for (float weight : weights)
+          {
+            strlcpy(ShortMessage, toText(weight), ShortMessageLength);
+            len += snprintf_P(LongMessage + len, LongMessageLength - len, PSTR(" %s"), ShortMessage);
+            len = strlen(LongMessage);
+          }
         }
-        */
 
         if (HempyBucket1Command1ToSend.Disable || HempyBucket1Command1ToSend.StartWatering || HempyBucket1Command1ToSend.StopWatering || HempyBucket1Command1ToSend.TareWeightB || HempyBucket1Command1ToSend.TareWeightDW)
         {
@@ -357,120 +345,97 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
 
       case HempyMessages::HempyBucket1Response2:
         memcpy(&HempyBucket1Response2Received, ReceivedResponse, sizeof(struct HempyBucketResponse2));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
-        */
         break;
 
       case HempyMessages::HempyBucket2Response1:
+        OnlineStatus = true;
+        LastResponseReceived = millis();
         memcpy(&HempyBucket2Response1Received, ReceivedResponse, sizeof(struct HempyBucketResponse1));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                            PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d %d %d %d"),
-                            ShortMessage,
-                            HempyBucket2Response1Received.ConfirmDisable,
-                            HempyBucket2Response1Received.ConfirmStartWatering,
-                            HempyBucket2Response1Received.ConfirmStopWatering,
-                            HempyBucket2Response1Received.ConfirmTareWeightB,
-                            HempyBucket2Response1Received.ConfirmTareWeightDW,
-                            (int)HempyBucket2Response1Received.HempyState,
-                            (int)HempyBucket2Response1Received.PumpState,
-                            HempyBucket2Response1Received.WeightB,
-                            HempyBucket2Response1Received.DryWeight,
-                            HempyBucket2Response1Received.WetWeight);
+          snprintf_P(LongMessage + len, LongMessageLength - len,
+                     PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d"),
+                     ShortMessage,
+                     HempyBucket2Response1Received.ConfirmDisable,
+                     HempyBucket2Response1Received.ConfirmStartWatering,
+                     HempyBucket2Response1Received.ConfirmStopWatering,
+                     HempyBucket2Response1Received.ConfirmTareWeightB,
+                     HempyBucket2Response1Received.ConfirmTareWeightDW,
+                     (int)HempyBucket2Response1Received.HempyState,
+                     (int)HempyBucket2Response1Received.PumpState);
+          len = strlen(LongMessage);
+          const float weights[] = {HempyBucket2Response1Received.WeightB,
+                                   HempyBucket2Response1Received.DryWeight,
+                                   HempyBucket2Response1Received.WetWeight};
+          for (float weight : weights)
+          {
+            strlcpy(ShortMessage, toText(weight), ShortMessageLength);
+            len += snprintf_P(LongMessage + len, LongMessageLength - len, PSTR(" %s"), ShortMessage);
+            len = strlen(LongMessage);
+          }
         }
-        */
-
         if (HempyBucket2Command1ToSend.Disable || HempyBucket2Command1ToSend.StartWatering || HempyBucket2Command1ToSend.StopWatering || HempyBucket2Command1ToSend.TareWeightB || HempyBucket2Command1ToSend.TareWeightDW)
         {
           SyncRequested = true; ///< Force another message exchange when a command is active
         }
-
         if (HempyBucket2Response1Received.ConfirmDisable)
           HempyBucket2Command1ToSend.Disable = false;
-
         if (HempyBucket2Response1Received.ConfirmStartWatering)
           HempyBucket2Command1ToSend.StartWatering = false;
-
         if (HempyBucket2Response1Received.ConfirmStopWatering)
           HempyBucket2Command1ToSend.StopWatering = false;
-
         if (HempyBucket2Response1Received.ConfirmTareWeightB)
           HempyBucket2Command1ToSend.TareWeightB = false;
-
         if (HempyBucket2Response1Received.ConfirmTareWeightDW)
           HempyBucket2Command1ToSend.TareWeightDW = false;
-
         break;
-
       case HempyMessages::HempyBucket2Response2:
         memcpy(&HempyBucket2Response2Received, ReceivedResponse, sizeof(struct HempyBucketResponse2));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
-        */
         break;
-
       case HempyMessages::HempyReset:
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
-        */
         break;
-
       default:
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
-        */
         break;
       }
-
-      LastResponseReceived = millis();
     }
   }
   else
   {
-    /*
     if (Debug)
     {
-      len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+      len += snprintf_P(LongMessage + len, LongMessageLength - len,
                         PSTR(" ; No response"));
     }
-    */
   }
-
   // Check module connection timeout after every wireless exchange
   if (millis() - LastResponseReceived > WirelessReceiveTimeout)
   {
     OnlineStatus = false;
   }
-
-  /*
   if (Debug && len > 0)
   {
     logToSerials(LongMessage, true, 1);
   }
-  */
-
   return ReceivedSequenceID;
 }
 

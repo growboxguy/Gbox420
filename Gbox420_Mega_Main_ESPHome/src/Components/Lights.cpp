@@ -3,255 +3,184 @@
 
 Lights::Lights(const __FlashStringHelper *Name, Module *Parent, Settings::LightsSettings *DefaultSettings)
     : Common(Name),
+      OnHour(DefaultSettings->OnHour),
+      OnMinute(DefaultSettings->OnMinute),
+      OffHour(DefaultSettings->OffHour),
+      OffMinute(DefaultSettings->OffMinute),
+      Brightness(DefaultSettings->Brightness),
       Parent(Parent),
       RelayPin(DefaultSettings->RelayPin),
       DimmingPin(DefaultSettings->DimmingPin),
       DimmingLimit(DefaultSettings->DimmingLimit),
       DimmingDuration(DefaultSettings->DimmingDuration),
       Status(DefaultSettings->Status),
-      Brightness(DefaultSettings->Brightness),
-      FadingEnabled(DefaultSettings->FadingEnabled),
-      FadingInterval(DefaultSettings->FadingInterval),
-      FadingIncrements(DefaultSettings->FadingIncrements),
-      TimerEnabled(DefaultSettings->TimerEnabled),
-      OnHour(DefaultSettings->OnHour),
-      OnMinute(DefaultSettings->OnMinute),
-      OffHour(DefaultSettings->OffHour),
-      OffMinute(DefaultSettings->OffMinute)
+      TimerEnabled(DefaultSettings->TimerEnabled)
 {
+  digitalWrite(RelayPin, HIGH); // Relay off before enabling the output
   pinMode(RelayPin, OUTPUT);
-  digitalWrite(RelayPin, HIGH); ///< Turn relay off initially
   pinMode(DimmingPin, OUTPUT);
-  if (FadingEnabled)
-  {
-    CurrentBrightness = 0; ///< start with low light intensity and slowly fade in to target Brightness
-  }
-  else
-  {
-    CurrentBrightness = Brightness; ///< instantly jump to target Brightness
-  }
-  setBrightness(CurrentBrightness, false, false); ///< Set initial brightness
-  setLightOnOff(Status, false);
+  setBrightness(Brightness, false, false);
   checkTimer();
+  updateRelay();
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
-  Parent->addToRefreshQueue_Minute(this);
 }
 
 void Lights::refresh_Sec()
 {
-  Common::refresh_Sec();
-  checkDimming();
-}
-
-void Lights::refresh_Minute()
-{ ///< makes the class non-virtual, by implementing the refresh function from Common (Else you get an error while trying to create a new Lights object: invalid new-expression of abstract class type 'Lights')
-  Common::refresh_Minute();
+  if (Dimmed && millis() - DimmingTimer >= DimmingDuration * 60000UL)
+    dimLightsOnOff();
   checkTimer();
+  updateRelay();
 }
 
 /**
  * @brief Report current state in a JSON format to the serial output
  */
 void Lights::report()
+  
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
+  snprintf_P(LongMessage, LongMessageLength,
              PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02u:%02u\",\"Of\":\"%02u:%02u\"}}"),
-             (PGM_P)Name,
-             Status ? 1 : 0,
-             Status ? Brightness : 0,
-             Brightness,
-             TimerEnabled ? 1 : 0,
-             OnHour, OnMinute,
-             OffHour, OffMinute);
+             (PGM_P)Name, Status, Status ? Brightness : 0, Brightness, TimerEnabled,
+             OnHour, OnMinute, OffHour, OffMinute);
   logToSerials(LongMessage, true, 0);
 }
 
-void Lights::dimLightsOnOff()
+///< Switching and dimming
+
+void Lights::setLightOnOff(bool NewStatus, bool LogThis)
 {
-  if (CurrentStatus == LightStates::DIMMED)
-  { ///< If temporary dimming is already ON -> Turn it OFF
-    CurrentStatus = BeforeDimmingState;
-    setBrightness(BeforeDimmingBrightness, false, false);
-    logToSerials(getName(F("dimming OFF")), true, 1);
-    Parent->getSoundObject()->playOffSound();
-  }
-  else ///< If temporary dimming is OFF -> Turn it ON
-  {
-    BeforeDimmingState = CurrentStatus;
-    BeforeDimmingBrightness = CurrentBrightness;
-    CurrentStatus = LightStates::DIMMED;
-    setBrightness(1, false, false);
-    DimmingTimer = millis();
-    logToSerials(getName(F("dimming ON")), true, 1);
-    Parent->getSoundObject()->playOnSound();
-  }
-  checkDimming();
+  Status = NewStatus;
+  Dimmed = false; // Switching ends the temporary dimming
+  setBrightness(Brightness, false, false);
+  updateRelay();
+  if (LogThis)
+    logToSerials(getName(toText_onOff(Status)), true, 1);
+  playSound(Status);
 }
 
-void Lights::checkDimming()
+void Lights::setBrightness(uint8_t NewBrightness, bool LogThis, bool StoreSetting)
 {
-  if (CurrentStatus == LightStates::FADEIN)
-  {
-    if (millis() - FadingTimer >= FadingInterval * 1000)
-    {
-      CurrentBrightness = CurrentBrightness + FadingIncrements; // Increase current brightness
-      if (CurrentBrightness >= Brightness)                      ///< Check if the target brightness is reached
-      {
-        CurrentBrightness = Brightness;
-        CurrentStatus = LightStates::TURNEDON;
-      }
-      setBrightness(CurrentBrightness, false, false); ///< Set new brightness
-      FadingTimer = millis();                         ///< Store the timestamp of the last change
-    }
-  }
-  else if (CurrentStatus == LightStates::FADEOUT)
-  {
-    if (millis() - FadingTimer >= FadingInterval * 1000)
-    {
-      CurrentBrightness = CurrentBrightness - FadingIncrements; // Decrease current brightness
-      if (CurrentBrightness <= 0)                               ///< Check if zero brightness is reached
-      {
-        CurrentBrightness = 0;
-        CurrentStatus = LightStates::TURNEDOFF;
-      }
-      setBrightness(CurrentBrightness, false, false); ///< Set new brightness
-      FadingTimer = millis();                         ///< Store the timestamp of the last change
-    }
-  }
-  else if (CurrentStatus == LightStates::DIMMED)
-  {
-    if (millis() - DimmingTimer >= DimmingDuration * 60000)
-    {
-      dimLightsOnOff();
-    }
-  }
-  checkTimer();
-}
-
-void Lights::checkTimer()
-{
-  if (TimerEnabled)
-  {
-    time_t Now = now();                           // Get the current time from TimeLib
-    int CombinedOnTime = OnHour * 100 + OnMinute; // convert time to number, Example: 8:10=810, 20:10=2010
-    int CombinedOffTime = OffHour * 100 + OffMinute;
-    int CombinedCurrentTime = hour(Now) * 100 + minute(Now);
-    if (CombinedOnTime <= CombinedOffTime) // no midnight turnover, Example: On 8:10, Off: 20:10
-    {
-      if (CombinedOnTime <= CombinedCurrentTime && CombinedCurrentTime < CombinedOffTime)
-      { // True: Light should be on
-        if (!Status)
-        {
-          setLightOnOff(true, false); // If status is OFF: Turn ON the lights (First bool), and do not add it to the log (Second bool)
-        }
-      }
-      else // False: Light should be off
-      {
-        if (Status)
-        {                              // If status is ON
-          setLightOnOff(false, false); // Turn OFF the lights (First bool), and do not add it to the log (Second bool)
-        }
-      }
-    }
-    else // midnight turnover, Example: On 21:20, Off: 9:20
-    {
-      if (CombinedOnTime <= CombinedCurrentTime || CombinedCurrentTime < CombinedOffTime)
-      {
-        if (!Status)
-        {
-          setLightOnOff(true, false);
-        }
-      }
-      else if (Status)
-      {
-        setLightOnOff(false, false);
-      }
-    }
-  }
-  if (CurrentStatus == LightStates::TURNEDOFF)
-    digitalWrite(RelayPin, HIGH); ///< True turns relay OFF (HIGH signal de-activates Relay)
-  else
-    digitalWrite(RelayPin, LOW); ///< LOW turns relay ON
-}
-
-void Lights::setBrightness(uint8_t Brightness, bool LogThis, bool StoreSetting)
-{
-  CurrentBrightness = Brightness; // Sets the dimming duty cycle (0-100%)
+  NewBrightness = min(NewBrightness, (uint8_t)100);
   if (StoreSetting)
-  {
-    this->Brightness = Brightness; // Store to EEPROM as a startup value
-  }
-  analogWrite(DimmingPin, map(CurrentBrightness, 0, 100, int(255 * (100 - DimmingLimit) / 100.0f), 0)); // mapping brightness to duty cycle. Example 1: Mapping Brightness 100 -> PWM duty cycle will be 0% on Arduino side, 100% on LED driver side. Example2: Mapping Brightness 0 with Dimming limit 8% ->  int(255*((100-8)/100)) ~= 234 AnalogWrite (92% duty cycle on Arduino Side, 8% in Driver dimming side) https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/
+    Brightness = NewBrightness;
+
+  // The optocoupler inverts the signal: 0% brightness = highest duty cycle, limited by DimmingLimit
+  int MaxDuty = 255 * (100 - DimmingLimit) / 100;
+  analogWrite(DimmingPin, map(NewBrightness, 0, 100, MaxDuty, 0));
+
   if (LogThis)
   {
     logToSerials(getName(F("brightness updated")), true, 1);
   }
 }
 
-void Lights::setDimDuration(int DimmingDuration)
+void Lights::dimLightsOnOff()
 {
-  this->DimmingDuration = DimmingDuration;
+  Dimmed = !Dimmed;
+  if (Dimmed)
+    DimmingTimer = millis();
+  setBrightness(Dimmed ? 1 : Brightness, false, false);
+  updateRelay();
+  logToSerials(getName(Dimmed ? F("dimming ON") : F("dimming OFF")), true, 1);
+  playSound(Dimmed);
+}
+
+void Lights::setDimDuration(int NewDuration)
+{
+  DimmingDuration = NewDuration;
   logToSerials(getName(F("dimming updated")), true, 1);
 }
 
-void Lights::setLightOnOff(bool Status, bool LogThis)
+void Lights::updateRelay()
 {
-  if (Status)
-  {
-    if (LogThis)
-    {
-      logToSerials(getName(getStatusText()), true, 1);
-    }
-    Parent->getSoundObject()->playOnSound();
-    if (FadingEnabled && CurrentStatus != LightStates::FADEIN && CurrentStatus != LightStates::TURNEDON)
-    {
-      CurrentStatus = LightStates::FADEIN;
-      CurrentBrightness = 0; // Start fading in from 0%
-      setBrightness(CurrentBrightness, false, false);
-    }
-    else
-    {
-      CurrentStatus = LightStates::TURNEDON;
-      CurrentBrightness = Brightness; // Instantly set the target Brightness
-      setBrightness(CurrentBrightness, false, false);
-    }
-  }
-  else
-  {
-    if (LogThis)
-    {
-      logToSerials(getName(getStatusText()), true, 1);
-    }
-    Parent->getSoundObject()->playOffSound();
-    if (FadingEnabled && CurrentStatus != LightStates::TURNEDOFF && CurrentStatus != LightStates::FADEOUT)
-    {
-      CurrentStatus = LightStates::FADEOUT;
-      // CurrentBrightness = Brightness; // Start fading out from the target brightness
-      // setBrightness(CurrentBrightness, false, false);
-    }
-    else
-    {
-      CurrentStatus = LightStates::TURNEDOFF;
-    }
-  }
-  this->Status = Status;
-  checkTimer(); // light ON or OFF with new timer settings
+  digitalWrite(RelayPin, (Status || Dimmed) ? LOW : HIGH);
 }
 
-char *Lights::getTimerOnOffText()
+///< Timer
+
+void Lights::checkTimer()
 {
-  return toText(TimerEnabled); // Returns '1' or '0'
+  if (!TimerEnabled)
+    return;
+
+  time_t Now = now();
+  int On = OnHour * 100 + OnMinute; // Example: 8:10 = 810
+  int Off = OffHour * 100 + OffMinute;
+  int Current = hour(Now) * 100 + minute(Now);
+  bool ShouldBeOn = (On <= Off) ? (On <= Current && Current < Off)  // Same day
+                                : (On <= Current || Current < Off); // Over midnight
+  if (ShouldBeOn != Status)
+    setLightOnOff(ShouldBeOn, false);
 }
 
-bool Lights::getStatus()
+void Lights::setTimerOnOff(bool TimerState)
 {
-  return Status;
+  TimerEnabled = TimerState;
+  snprintf(LongMessage, sizeof(LongMessage),
+         "{\"%s %s\"}",
+         getName(F("timer"), true),
+         toText_enabledDisabled(TimerEnabled));
+  logToSerials(LongMessage, true, 1);
+  playSound(TimerEnabled);
+  checkTimer();
 }
 
-int Lights::getBrightness()
+void Lights::setOnTime(char *OnTime)
 {
-  return Brightness;
+  if (strlen(OnTime) != 4)
+    return;
+  int Value = atoi(OnTime); // hhmm
+  setOnHour(Value / 100);
+  setOnMinute(Value % 100);
+}
+
+void Lights::setOffTime(char *OffTime)
+{
+  if (strlen(OffTime) != 4)
+    return;
+  int Value = atoi(OffTime);
+  setOffHour(Value / 100);
+  setOffMinute(Value % 100);
+}
+
+void Lights::setOnHour(uint8_t NewHour)
+{
+  OnHour = NewHour;
+}
+
+void Lights::setOnMinute(uint8_t NewMinute)
+{
+  OnMinute = NewMinute;
+  logToSerials(getName(F("ON time updated")), true, 1);
+  playSound(true);
+}
+
+void Lights::setOffHour(uint8_t NewHour)
+{
+  OffHour = NewHour;
+}
+
+void Lights::setOffMinute(uint8_t NewMinute)
+{
+  OffMinute = NewMinute;
+  logToSerials(getName(F("OFF time updated")), true, 1);
+  playSound(true);
+}
+
+///< Getters
+
+bool Lights::getStatus() { return Status; }
+int Lights::getBrightness() { return Brightness; }
+char *Lights::getTimerOnOffText() { return toText(TimerEnabled); }
+char *Lights::getOnTimeText() { return toText_time(OnHour, OnMinute); }
+char *Lights::getOffTimeText() { return toText_time(OffHour, OffMinute); }
+
+char *Lights::getStateText()
+{
+  return toText_lightState(Dimmed ? LightStates::DIMMED : Status ? LightStates::TURNEDON
+                                                                 : LightStates::TURNEDOFF);
 }
 
 char *Lights::getBrightnessText()
@@ -262,107 +191,14 @@ char *Lights::getBrightnessText()
 
 char *Lights::getCurrentBrightnessText()
 {
-  if (CurrentStatus == LightStates::FADEIN || CurrentStatus == LightStates::FADEOUT)
-  {
-    itoa(CurrentBrightness, ShortMessage, 10);
-  }
-  else if (!Status) // When the light is off
-  {
-    itoa(0, ShortMessage, 10);
-  }
-  else
-  {
-    itoa(Brightness, ShortMessage, 10);
-  }
+  itoa(Status ? Brightness : 0, ShortMessage, 10);
   return ShortMessage;
 }
 
-char *Lights::getStatusText()
-{
-  return toText(Status); // Returns '1' or '0'
-}
+///< Helpers
 
-char *Lights::getStateText()
+void Lights::playSound(bool On)
 {
-  return toText_lightState(CurrentStatus);
-}
-
-char *Lights::getOnTimeText()
-{
-  return toText_time(OnHour, OnMinute);
-}
-char *Lights::getOffTimeText()
-{
-  return toText_time(OffHour, OffMinute);
-}
-
-void Lights::setTimerOnOff(bool TimerState)
-{
-  this->TimerEnabled = TimerState;
-  if (TimerEnabled)
-  {
-    logToSerials(getName(F("timer ON")), true, 1);
-    checkTimer();
-  }
-  else
-  {
-    logToSerials(getName(F("timer OFF")), true, 1);
-  }
-  Parent->getSoundObject()->playOnOffSound(TimerEnabled);
-}
-
-void Lights::setOnTime(char *OnTime)
-{
-  if (strlen(OnTime) == 4) // strlen does not include the null terminator in the size like sizeof() does
-  {
-    char Hour[3]; // null terminator included
-    memcpy(Hour, &OnTime[0], 2);
-    Hour[2] = '\0';
-    setOnHour(toInt(Hour));
-
-    char Minute[3];
-    memcpy(Minute, &OnTime[2], 2);
-    Minute[2] = '\0';
-    setOnMinute(toInt(Minute));
-  }
-}
-
-void Lights::setOnHour(uint8_t OnHour)
-{
-  this->OnHour = OnHour;
-}
-
-void Lights::setOnMinute(uint8_t OnMinute)
-{
-  this->OnMinute = OnMinute;
-  logToSerials(getName(F("ON time updated")), true, 1);
-  Parent->getSoundObject()->playOnSound();
-}
-
-void Lights::setOffTime(char *OffTime)
-{
-  if (strlen(OffTime) == 4) // strlen does not include the null terminator in the size like sizeof() does
-  {
-    char Hour[3]; // null terminator included
-    memcpy(Hour, &OffTime[0], 2);
-    Hour[2] = '\0';
-    setOffHour(toInt(Hour));
-
-    char Minute[3];
-    memcpy(Minute, &OffTime[2], 2);
-    Minute[2] = '\0';
-    setOffMinute(toInt(Minute));
-  }
-}
-
-void Lights::setOffHour(uint8_t OffHour)
-{
-  this->OffHour = OffHour;
-}
-
-void Lights::setOffMinute(uint8_t OffMinute)
-{
-  this->OffMinute = OffMinute;
-  logToSerials(getName(F("OFF time updated")), true, 1);
-  Parent->getSoundObject()->playOnSound();
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }

@@ -4,7 +4,6 @@
 ///< Responsible for setting up each module, updating their statuses and reporting it
 
 #include "420Module_Web.h"
-// #include "ELClientRest.h" ///< ESP-link - REST API
 #include "RF24.h"
 
 // forward declaration of classes
@@ -20,8 +19,6 @@ class DHTSensor;
 class HempyModule_Web;
 class AeroModule_Web;
 class ReservoirModule_Web;
-
-// extern ELClientRest PushingBoxRestAPI; //,HomeAssistantRestAPI;
 
 class MainModule : virtual public Common_Web, virtual public Module_Web
 {
@@ -50,6 +47,7 @@ public:
   void refresh_Minute();
   bool getDayMode(); ///< Returns true if the lights are on or daylight is detected
   char *getDayModeText();
+  void runAll(); ///< Refreshes all components and sends their status to the Serial output
 
 private:
 protected:

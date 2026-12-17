@@ -1,13 +1,19 @@
 /*! \file
- *  \brief     Main module for Mega2560 - Grow tent monitoring and controlling sketch.
+ *  \brief     Grow tent monitoring and controlling sketch.
+    \brief     Main module for Mega2560 + ESP8266 running ESPHome, communicating over Serial0 (RX/TX)
  *  \details   To change the default pin layout / startup settings navigate to: Settings.h
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
- *
  */
+//TODO: 
+//fix online status for modules CHECK
+//Alerts
+//Sketch.yaml point to guide for documentation
+//SerialReport parameters for RF24
 
-#include "Arduino.h"
-#include <TimeLib.h>
+
+#include "Arduino.h"                        // Arduino core library
+#include <TimeLib.h>                        // Keeping track of time
 #include <avr/wdt.h>                        // Watchdog timer for detecting a crash and automatically resetting the board
 #include <avr/boot.h>                       // Watchdog timer related bug fix
 #include <Thread.h>                         // Logic threading for function timing
@@ -19,9 +25,9 @@
 #include <RF24.h>                           // nRF24L01 wireless radio driver - https://github.com/maniacbug/RF24
 
 // Global variable initialization
-char LongMessage[MaxLongTextLength] = "";   ///< Temp storage for assembling long messages (REST API, MQTT reporting, Serial reporting,..etc)
-char ShortMessage[MaxShortTextLength] = ""; ///< Temp storage for assembling short text messages (Log entries, Error messages,..etc)
-char CurrentTime[MaxWordLength] = "";       ///< Buffer for storing current time in text format
+char LongMessage[LongMessageLength] = "";   ///< Temp storage for assembling long messages for Serial reporting
+char ShortMessage[ShortMessageLength] = ""; ///< Temp storage for assembling short text messages (Log entries, Error messages,..etc)
+char CurrentTime[WordLength] = "";       ///< Buffer for storing current time in text format
 
 // Component initialization
 HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
@@ -42,7 +48,7 @@ void setup()
 {                               ///< Setup code, runs once:
   ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (115200 on both sides)
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
-  // logToSerials(F(""), true, 0);
+  logToSerials(F(""), true, 0);
   logToSerials(F("Main module starting"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
 
   // Loading settings from EEPROM
@@ -50,7 +56,7 @@ void setup()
   Debug = &ModuleSettings->Debug;   ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 
-  // logToSerials(F("Setting up refresh threads"), true, 0);
+  if(Debug) logToSerials(F("Setting up refresh threads"), true, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
   FiveSecThread.setInterval(5000);
@@ -59,7 +65,7 @@ void setup()
   MinuteThread.onRun(run1min);
 
   // Initialize wireless communication with remote Modules
-  // logToSerials(F("Setting up wireless transceiver"), true, 0);
+  if(Debug) logToSerials(F("Setting up wireless transceiver"), true, 0);
   Wireless.begin();                                  ///< Initialize the nRF24L01+ wireless chip for talking to Modules
   Wireless.setDataRate(RF24_250KBPS);                ///< Set the speed to slow - has longer range + No need for faster transmission, Other options: RF24_2MBPS, RF24_1MBPS
   Wireless.setCRCLength(RF24_CRC_16);                ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
@@ -70,11 +76,10 @@ void setup()
   Wireless.setRetries(WirelessDelay, WirelessRetry); ///< Defined in Settings.h. How many retries before giving up sending a single package and How long to wait between each retry
   Wireless.stopListening();
 
-  // Create the Module objects
-  // logToSerials(F("Creating Main module"), true, 0);
+  if(Debug)  logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
 
-  //logToSerials(F("Syncing time"), true, 0);
+  if(Debug) logToSerials(F("Syncing time"), true, 0);
   unsigned long syncStart = millis();
   const unsigned long TimeSyncTimeout = 120000UL; // 2 minutes
   while (timeStatus() != timeSet && millis() - syncStart < TimeSyncTimeout)
@@ -85,27 +90,16 @@ void setup()
   wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
   boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
   logToSerials(F("Main module running"), true, 0);
-  runAll(); ///< Run all the loops once to initialize the components and get the first readings
+  Main1->runAll(); ///< Run all the loops once to initialize the components and get the first readings
 }
 
 void loop()
 {
-  ThreadControl.run(); ///< loop only checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
-  readEspSerial();     ///< Check for incoming serial data from ESPHome and process it
+  ThreadControl.run(); ///< Checks if it's time to trigger one of the threads (run1sec(), run5sec(),run1min()..etc)
+  readEspSerial();     ///< Checks for incoming serial data from ESPHome and process it
 }
 
 // Threads
-
-void runAll()
-{
-  run1min();
-  wdt_reset();
-  run1sec();
-  wdt_reset();
-  run5sec();
-  wdt_reset();
-}
-
 void run1sec()
 {
   wdt_reset(); ///< reset watchdog timeout
@@ -135,28 +129,29 @@ void heartBeat()
   digitalWrite(LED_BUILTIN, ledStatus);
 }
 
+/**
+ * \brief Reads the serial input from ESPHome and processes it
+ * \details The ESPHome sends commands to the Arduino over the serial connection in the format:
+ *          CMD:<command>:<value>     Value is optional, can be empty. Example: CMD:Lt1_B:75  (Lt1_B is the command, 75 is the value)
+ *          CMD:<command>             Example: CMD:Lt1_On  (Lt1_On is the command, no value is passed)
+ *          TIME:<year>:<month>:<day>:<hour>:<minute>:<second>   Response "Time synced" passed back to ESPHome
+ */
 void readEspSerial()
 {
-  static char lineBuf[MaxShortTextLength];
+  static char lineBuf[ShortMessageLength];
   static size_t idx = 0;
   static bool overflow = false;
-
   size_t processed = 0;
   const size_t maxBytesPerCall = 64;
 
   while (ArduinoSerial.available() > 0 && processed < maxBytesPerCall)
   {
     processed++;
-
     uint8_t raw = static_cast<uint8_t>(ArduinoSerial.read());
     char c = static_cast<char>(raw);
-
-    // Ignore carriage returns.
-    if (c == '\r')
+    if (c == '\r') // Ignore carriage returns.
       continue;
-
-    // End of message.
-    if (c == '\n')
+    if (c == '\n') // End of message.
     {
       if (overflow)
       {
@@ -165,7 +160,6 @@ void readEspSerial()
         lineBuf[0] = '\0';
         continue;
       }
-
       lineBuf[idx] = '\0';
       idx = 0;
 
@@ -175,17 +169,12 @@ void readEspSerial()
       {
         lineBuf[--len] = '\0';
       }
-
-      if (len == 0)
+      if (len == 0) // Ignore empty lines.
         continue;
-
-      // TIME synchronization.
-      if (strncmp(lineBuf, "TIME:", 5) == 0)
+      if (strncmp(lineBuf, "TIME:", 5) == 0) // TIME synchronization.
       {
         int yr, mo, dy, hr, mn, sc;
-
-        if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d",
-                   &yr, &mo, &dy, &hr, &mn, &sc) == 6)
+        if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
         {
           if (yr >= 2020 &&
               mo >= 1 && mo <= 12 &&
@@ -201,60 +190,34 @@ void readEspSerial()
             setTime(hr, mn, sc, dy, mo, yr);
           }
         }
-
         continue;
       }
-
-      // ONLY accept CMD: messages from ESPHome.
-      if (strncmp(lineBuf, "CMD:", 4) != 0)
+      if (strncmp(lineBuf, "CMD:", 4) != 0) // ONLY accept CMD: messages from ESPHome.
       {
-        // Never interpret arbitrary UART text as a command.
-        continue;
+        continue; // DROP any non-CMD messages
       }
-
       char *cmdName = lineBuf + 4;
-
-      // Empty command protection.
-      if (*cmdName == '\0')
+      if (*cmdName == '\0') // Empty command protection.
         continue;
-
-      // Find command/value separator.
-      char *colon = strchr(cmdName, ':');
-
-      if (Main1 == nullptr)
-        continue;
-
+      char *colon = strchr(cmdName, ':'); // Find command/value separator.
       if (colon != nullptr)
       {
         *colon = '\0';
-
         char *cmdVal = colon + 1;
-
         if (*cmdName == '\0')
           continue;
-
-        // IMPORTANT:
-        // Do not use logToSerials() here.
-        // It may transmit the received message back to ESPHome.
-
-        Main1->commandEventTrigger(cmdName, cmdVal);
+        Main1->commandEventTrigger(cmdName, cmdVal); // If data was passed along command, like Lt1_B:75
       }
       else
       {
         char emptyVal[1] = "";
-
-        Main1->commandEventTrigger(cmdName, emptyVal);
+        Main1->commandEventTrigger(cmdName, emptyVal); // No data passed, just a command like Lt1_On
       }
-
       continue;
     }
-
-    // Discard the remainder of an oversized message.
-    if (overflow)
+    if (overflow) // Discard the remainder of an oversized message.
       continue;
-
-    // Accept printable ASCII only.
-    if (raw >= 32 && raw <= 126)
+    if (raw >= 32 && raw <= 126) // Accept printable ASCII only.
     {
       if (idx < sizeof(lineBuf) - 1)
       {
@@ -266,23 +229,23 @@ void readEspSerial()
         idx = 0;
       }
     }
-    else
+    else // Invalid control character: discard partial message.
     {
-      // Invalid control character: discard partial message.
       idx = 0;
       lineBuf[0] = '\0';
     }
   }
 }
 
-///< Time
-
+/**
+ * \brief Returns the current time in a formatted string
+ * \param PrintToSerials If true, the formatted time will be printed to the serial
+ */
 char *getFormattedTime(bool PrintToSerials)
 {
   time_t Now = now(); // Get the current time and date from the TimeLib library
-  snprintf_P(CurrentTime, MaxWordLength, PSTR("%04d/%02d/%02d-%02d:%02d:%02d"),
+  snprintf_P(CurrentTime, WordLength, PSTR("%04d/%02d/%02d-%02d:%02d:%02d"),
              year(Now), month(Now), day(Now), hour(Now), minute(Now), second(Now));
-
   if (PrintToSerials)
   {
     logToSerials(CurrentTime, true, 0);
@@ -290,75 +253,12 @@ char *getFormattedTime(bool PrintToSerials)
   return CurrentTime;
 }
 
-/*
-void mqttReceived(void *response)
-{
-  static uint8_t MqttSubTopicLength = strlen(MqttSubTopic) - 1; // Get length of the command topic
-  static char command[MaxShortTextLength];
-  static char data[MaxShortTextLength];
-  ELClientResponse *res = (ELClientResponse *)response;
-  String mqttTopic = (*res).popString();
-  String mqttData = (*res).popString();
-  logToSerials(F("MQTT"), false, 0);
-  logToSerials(&mqttTopic, false, 1);
-  mqttTopic.remove(0, MqttSubTopicLength); // Cut the known command topic from the arrived topic
-  mqttTopic.toCharArray(command, MaxShortTextLength);
-  mqttData.toCharArray(data, MaxShortTextLength);
-  Main1->commandEventTrigger(command, data);
-  Main1->reportToMqttTrigger(true); // send out a fresh report
-}
-
-static bool SyncInProgress = false; ///< True if an time sync is in progress
- */
 /**
-  \brief Non-blocking NTP time check over ESP-link for TimeLib setSyncProvider()
-  \details Guards repeated now() calls during an unsynced outage; uses real NTP time when available and seeds ESP uptime only if unset
-*/
-/* time_t getNtpTime()
-{
-  static uint32_t LastAttemptMs = 0;           ///< Timestamp of last ESPCmd.GetTime() call (ms)
-  const uint32_t MinRetryGapMs = 5000UL;       ///< Minimum gap between ESPCmd.GetTime() calls (ms)
-  const uint32_t MinValidEpoch = 1797180000UL; ///< Threshold separating real epoch time from ESP uptime seconds
-
-  if (SyncInProgress) ///< Prevent re-entry while a query is active
-  {
-    return 0; ///< Tell TimeLib no new timestamp is ready yet
-  }
-
-  if (LastAttemptMs != 0 && (millis() - LastAttemptMs) < MinRetryGapMs) ///< Skip blocking WaitReturn() during cooldown
-  {
-    return 0; ///< Return immediately so loop() and ESPLink.Process() stay fast
-  }
-
-  SyncInProgress = true;    ///< Mark query as in progress
-  LastAttemptMs = millis(); ///< Record attempt time before calling ESPCmd.GetTime()
-
-  uint32_t NTPResponse = ESPCmd.GetTime(); ///< Query ESP-link for epoch time or ESP uptime seconds
-
-  SyncInProgress = false; ///< Clear in-progress flag
-
-  if (NTPResponse > MinValidEpoch) ///< Valid NTP epoch timestamp received
-  {
-    setSyncInterval(86400);                       ///< Sync once per day once real NTP time is set
-    logToSerials(F("NTP synchronized"), true, 3); ///< Log successful NTP lock
-    return (time_t)NTPResponse;                   ///< Set system clock to real epoch time
-  }
-
-  setSyncInterval(30); ///< Retry every 30sec until real NTP time is available
-
-  if (timeStatus() == timeNotSet && NTPResponse > 0) ///< Seed initial clock from ESP uptime if unset
-  {
-    return (time_t)NTPResponse; ///< Temporary uptime clock; updates once real NTP arrives
-  }
-
-  return 0; ///< Keep existing clock unchanged
-} */
-
 /**
   \brief Called when a button is pressed.
   \param Button - ID of the button HTML element
-*/
-/* void buttonCallback(char *Button)
+
+ void buttonCallback(char *Button)
 {
   logToSerials(F("ESP button:"), false, 0);
   if (strcmp_P(Button, (PGM_P)F("RestoreDef")) == 0)
@@ -371,68 +271,4 @@ static bool SyncInProgress = false; ///< True if an time sync is in progress
   }
   saveSettings(ModuleSettings);
 }
-
-/**
-  \brief Called when a field on the website is submitted
-  \param Field - Name of the input HTML element
-*/
-/* void fieldCallback(char *Field)
-{ ///< Called when any field on the website is updated.
-  logToSerials(F("ESP field:"), false, 0);
-  Main1->commandEventTrigger(Field, //WebServer.getArgString());
-  saveSettings(ModuleSettings);
-}
-
-/**
-  \brief Called when the /Settings.html website is loading on the ESP-link webserver
-*/
-/* void settingsLoadCallback(__attribute__((unused)) char *Url)
-{
-  Main1->settingsEvent_Load(Url); // Runs through all components that are subscribed to this event
-}
-
-/**
-  \brief Called when the /Settings.html website is refreshing on the ESP-link webserver
-*/
-/* void settingsRefreshCallback(__attribute__((unused)) char *Url)
-{
-  Main1->settingsEvent_Refresh(Url);
-}
-
-/**
-  \brief Called when a button is pressed on the /Settings.html web page.
-  \param Button - ID of the button HTML element
-*/
-/* void settingsButtonCallback(char *Button)
-{
-  if (Debug)
-  {
-    logToSerials(F("Settings button:"), false, 0);
-    logToSerials(&Button, true, 1);
-  }
-  if (strcmp_P(Button, (PGM_P)F("RestoreDef")) == 0)
-  {
-    restoreDefaults();
-  }
-  else
-  {
-    Main1->settingsEvent_Command(Button, NULL);
-  }
-  saveSettings(ModuleSettings);
-}
-
-/**
-  \brief Called when a field on the /Settings.html website is submitted
-  \param Field - Name of the input HTML element
-*/
-/* void settingsFieldCallback(char *Field)
-{
-  if (Debug)
-  {
-    logToSerials(F("Settings field:"), false, 0);
-    logToSerials(&Field, true, 1);
-  }
-  Main1->settingsEvent_Command(Field, //WebServer.getArgString());
-  saveSettings(ModuleSettings);
-}
-*/
+  */
