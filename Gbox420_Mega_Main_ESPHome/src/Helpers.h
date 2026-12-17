@@ -1,105 +1,46 @@
 /*! \file
  *  \brief     Set of common functions any class can use
- *  \details   During conversion the result is always copied into the ShortMessage global char array
+ *  \details   Number conversions are written into the ShortMessage global char array.
+ *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
-
+ 
 #pragma once
-
+ 
 #include "Arduino.h"
 #include "TimeLib.h" // Keeping track of time
 #include "avr/wdt.h" // Watchdog timer
 #include "../SerialLog.h"
 #include "../Settings.h" // Storing/reading defaults
-
+ 
 ///< State machine - Defining possible states
-
-enum class WasteReservoirStates
-{
-  FULL,
-  IDLE,
-  RESERVED
-};
-
-enum class WaterPumpStates
-{
-  DISABLED,
-  IDLE,
-  RUNNING
-};
-
-enum class HempyStates
-{
-  DISABLED,
-  IDLE,
-  WATERING,
-  DRAINING,
-  DRY
-};
-
-enum class PressurePumpStates
-{
-  DISABLED,
-  IDLE,
-  PRIMING,
-  RUNNING,
-  BLOWOFF,
-  MIX,
-  BYPASSCLOSE,
-  BYPASSOPEN
-};
-
-enum class AeroTankStates
-{
-  DISABLED,
-  IDLE,
-  SPRAY,
-  STOPSPRAY,
-  RELEASE,
-  REFILL,
-  DRAIN,
-  MIX
-};
-
-enum class AeroNoTankStates
-{
-  DISABLED,
-  IDLE,
-  PRIMING,
-  SPRAY,
-  RELEASE,
-  MIX
-};
-
-///< Light controller with PWM dimming
-enum class LightStates
-{
-  TURNEDOFF,
-  TURNEDON,
-  FADEIN,
-  FADEOUT,
-  DIMMED
-};
-
-extern HardwareSerial &ArduinoSerial;
-extern char CurrentTime[WordLength];
-extern char ShortMessage[ShortMessageLength];
-extern char LongMessage[LongMessageLength];
+ 
+enum class WasteReservoirStates { FULL, IDLE, RESERVED };
+enum class WaterPumpStates { DISABLED, IDLE, RUNNING };
+enum class HempyStates { DISABLED, IDLE, WATERING, DRAINING, DRY };
+enum class PressurePumpStates { DISABLED, IDLE, PRIMING, RUNNING, BLOWOFF, MIX, BYPASSCLOSE, BYPASSOPEN };
+enum class AeroTankStates { DISABLED, IDLE, SPRAY, STOPSPRAY, RELEASE, REFILL, DRAIN, MIX };
+enum class AeroNoTankStates { DISABLED, IDLE, PRIMING, SPRAY, RELEASE, MIX };
+enum class LightStates { TURNEDOFF, TURNEDON, FADEIN, FADEOUT, DIMMED }; ///< Light controller with PWM dimming
+ 
 extern Settings *ModuleSettings;
 extern bool &Debug;
 extern bool &Metric;
-
-// Class specific variables
+ 
 int getFreeMemory();
-float convertBetweenTempUnits(float);
-float convertBetweenPressureUnits(float);
-char *toText(const __FlashStringHelper *);
-char *toText(int);
-char *toText(long);
-char *toText(unsigned int);
-char *toText(float); ///< function overloading: Same named function, different parameter type
-char *toText(double);
+float convertBetweenTempUnits(float Value);
+float convertBetweenPressureUnits(float Value);
+void appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix = "");
+void appendText(const char *Text);
+ 
+///< Numbers to text - result is in ShortMessage
+char *toText(const __FlashStringHelper *FlashText);
+char *toText(int Number);
+char *toText(long Number);
+char *toText(unsigned int Number);
+char *toText(float Number);
+char *toText(double Number);
 char *toText(int Number1, const char *Separator, int Number2);
 char *toText(float Number1, const char *Separator, float Number2);
 char *toText_floatDecimals(float Number);
@@ -107,8 +48,17 @@ char *toText_time(uint8_t Hour, uint8_t Minute);
 char *toText_temp(float Temp);
 char *toText_pressure(float Pressure);
 char *toText_weight(float Weight);
-char *toText_percentage(float Humidity);
+char *toText_percentage(float Number);
+char *toText_percentage(int Number);
+char *toText_minute(int Minute);
+char *toText_second(int Second);
+char *toText_milisecond(int MiliSecond);
+char *toText_distance(float Distance);
+char *toText_TDS(float TDS);
+ 
+///< Status and state names - result is in the label buffer
 char *toText_onOff(bool Status);
+char *toText_onOffDisabled(bool Enabled, bool OnStatus);
 char *toText_yesNo(bool Status);
 char *toText_enabledDisabled(bool Status);
 char *toText_onlineStatus(bool Status);
@@ -119,12 +69,10 @@ char *toText_waterPumpState(WaterPumpStates State);
 char *toText_pressurePumpState(PressurePumpStates State);
 char *toText_hempyState(HempyStates State);
 char *toText_lightState(LightStates State);
-char *toText_minute(int Minute);
-char *toText_second(int Second);
-char *toText_milisecond(int MiliSecond);
-char *toText_distance(float Distance);
-char *toText_TDS(float TDS);
+ 
+///< Text to values
 bool toBool(char *Boolean);
 int toInt(char *Integer);
 float toFloat(char *Float);
 int roundToTenth(int Number);
+ 

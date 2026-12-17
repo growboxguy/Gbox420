@@ -1,76 +1,47 @@
 /**@file*/
 ///< GrowBoxGuy - https://sites.google.com/site/growboxguy/
-///< Structs for wireless communication using an nRF24L01+ transceiver
-
-///< Defines the stucture of each message exchanged between the Main and the Aero module
-///< Both the Transmitter (Main module) and the Receiver (Aero module) needs to include this
-///< Max 32 bytes can be sent in one message
-
-///< The Main module is always the Transmitter, sending a Command defined in AeroMessages
-///< The Aero module is always the Receiver that instantly replies to an incoming message with a pre-cached Acknowledgement(ACK) package
-///< AeroReset is a special message:
-///<   -  Transmitter (Main module) always starts the multi-message exchange with this message
-///<   -  When the Receiver gets this message it pre-loads the ACK message for the first "real" message it will receive from the Main module
-
+///< Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceiver
+///< Both modules need to include this. Max 32 bytes can be sent in one message.
+///< The Main module is always the Transmitter, the Aero module replies with a pre-cached Acknowledgement (ACK) package.
+///< AeroReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message.
+ 
 #pragma once
-
+ 
 #include "TimeLib.h" // Keeping track of time
-
-///< Structs for wireless communication
+ 
 enum AeroMessages
 {
-   AeroModuleCommand1, /// First "real" message where the module-level variables are synced, send by the Main module: Time, Debug, Serial logging settings
+   AeroModuleCommand1, ///< Syncs module-level variables: Time, Debug, Serial logging settings
    AeroModuleResponse1,
    AeroCommand1,
    AeroResponse1,
    AeroCommand2,
    AeroResponse2,
-   AeroReset /// Special command sent at the start and end of a multi-message exchange.
-}; ///< An enum has an underlying integer type (the type used to store the value of the enum), and the enum value can be implicitly converted to that integer type's value. https://stackoverflow.com/questions/10644754/is-passing-an-enum-value-to-an-int-parameter-non-standard/10644824
-
+   AeroReset ///< Special command sent at the start and end of a multi-message exchange
+};
+ 
 __attribute__((unused)) static const __FlashStringHelper *toText_aeroSequenceID(uint8_t SequenceID)
 {
    switch (SequenceID)
    {
-   case AeroMessages::AeroModuleCommand1:
-      return F("AMC1");
-      break;
-   case AeroMessages::AeroModuleResponse1:
-      return F("AMR1");
-      break;
-   case AeroMessages::AeroCommand1:
-      return F("AC1");
-      break;
-   case AeroMessages::AeroResponse1:
-      return F("AR1");
-      break;
-   case AeroMessages::AeroCommand2:
-      return F("AC2");
-      break;
-   case AeroMessages::AeroResponse2:
-      return F("AR2");
-      break;
-   case AeroMessages::AeroReset:
-      return F("AR");
-      break;
-   default:
-      return F("?");
-      break;
+   case AeroMessages::AeroModuleCommand1: return F("AMC1");
+   case AeroMessages::AeroModuleResponse1: return F("AMR1");
+   case AeroMessages::AeroCommand1: return F("AC1");
+   case AeroMessages::AeroResponse1: return F("AR1");
+   case AeroMessages::AeroCommand2: return F("AC2");
+   case AeroMessages::AeroResponse2: return F("AR2");
+   case AeroMessages::AeroReset: return F("AR");
+   default: return F("?");
    }
 }
-
-///< Both the Transmitter and the Receiver needs to know these structures
-
-struct AeroCommonTemplate ///< Aeroponics wireless template - Shared between Command and Respone packages
+ 
+struct __attribute__((packed)) AeroCommonTemplate ///< Shared between Command and Response packages
 {
-   AeroCommonTemplate(AeroMessages SequenceID)
-   {
-      this->SequenceID = SequenceID;
-   }
-   AeroMessages SequenceID; ///< Commands and Responses can span across multiple 32byte packages. Packages with 0 SequenceID represent the initial attempt to exchange data
+   AeroCommonTemplate(AeroMessages SequenceID) : SequenceID(SequenceID) {}
+   AeroMessages SequenceID;
 };
-
-struct AeroModuleCommand : AeroCommonTemplate ///< Aeroponics wireless module commands
+ 
+struct __attribute__((packed)) AeroModuleCommand : AeroCommonTemplate
 {
    AeroModuleCommand(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    time_t Time = 0;
@@ -82,14 +53,14 @@ struct AeroModuleCommand : AeroCommonTemplate ///< Aeroponics wireless module co
    bool SerialReportJSON = true;
    bool SerialReportWireless = true;
 };
-
-struct AeroModuleResponse : AeroCommonTemplate ///< Aeroponics wireless module response
+ 
+struct __attribute__((packed)) AeroModuleResponse : AeroCommonTemplate
 {
    AeroModuleResponse(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool Status = false;
 };
-
-struct AeroCommand_P1 : AeroCommonTemplate ///< Aeroponics wireless commands - Part1
+ 
+struct __attribute__((packed)) AeroCommand_P1 : AeroCommonTemplate
 {
    AeroCommand_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool DayMode = true;
@@ -103,8 +74,8 @@ struct AeroCommand_P1 : AeroCommonTemplate ///< Aeroponics wireless commands - P
    float MinPressure = 0.0;
    float MaxPressure = 0.0;
 };
-
-struct AeroResponse_P1 : AeroCommonTemplate ///< Aeroponics wireless response - Part1
+ 
+struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
 {
    AeroResponse_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool ConfirmSprayEnabled = false;
@@ -116,11 +87,11 @@ struct AeroResponse_P1 : AeroCommonTemplate ///< Aeroponics wireless response - 
    bool SprayEnabled = false;
    float Pressure = 0.0;
    PressurePumpStates PumpState = PressurePumpStates::DISABLED;
-   float LastSprayPressure = 0.0; // Used only without pressure tank. last spray pressure
+   float LastSprayPressure = 0.0; ///< Used only without a pressure tank
    float Weight = 0.0;
 };
-
-struct AeroCommand_P2 : AeroCommonTemplate ///< Aeroponics wireless commands - Part2
+ 
+struct __attribute__((packed)) AeroCommand_P2 : AeroCommonTemplate
 {
    AeroCommand_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool PumpOn = false;
@@ -134,8 +105,8 @@ struct AeroCommand_P2 : AeroCommonTemplate ///< Aeroponics wireless commands - P
    int PumpPrimingTime = 0;
    uint16_t PumpTimeOut = 0;
 };
-
-struct AeroResponse_P2 : AeroCommonTemplate ///< Aeroponics wireless response - Part2
+ 
+struct __attribute__((packed)) AeroResponse_P2 : AeroCommonTemplate
 {
    AeroResponse_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool ConfirmPumpOn = false;
@@ -146,3 +117,8 @@ struct AeroResponse_P2 : AeroCommonTemplate ///< Aeroponics wireless response - 
    bool ConfirmDrainPressureTank = false;
    bool ConfirmTareWeight = false;
 };
+ 
+static_assert(sizeof(AeroModuleCommand) <= 32 && sizeof(AeroCommand_P1) <= 32 && sizeof(AeroResponse_P1) <= 32 &&
+                  sizeof(AeroCommand_P2) <= 32 && sizeof(AeroResponse_P2) <= 32,
+              "Aero message exceeds 32 bytes");
+ 

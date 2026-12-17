@@ -29,48 +29,31 @@ HempyModule_Web::HempyModule_Web(const __FlashStringHelper *Name, MainModule *Pa
   Parent->addToCommandQueue(this);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
+static void reportBucket(const __FlashStringHelper *Name, const char *No, bool Online,
+                         const HempyBucketResponse1 &R, const HempyBucketCommand1 &C1, const HempyBucketCommand2 &C2)
+{
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S_B%s\":{\"S\":\"%s\""), (PGM_P)Name, No, toText(Online));
+  appendField(F("H"), toText((int)R.HempyState), No);
+  appendField(F("P"), toText((int)R.PumpState), No);
+  appendField(F("PS"), toText(C1.PumpSpeed), No);
+  appendField(F("PT"), toText(C1.PumpTimeOut), No);
+  appendField(F("D"), toText(C1.DrainWaitTime), No);
+  appendField(F("WB"), toText(R.WeightB), No);
+  appendField(F("DW"), toText(R.DryWeight), No);
+  appendField(F("WW"), toText(R.WetWeight), No);
+  appendField(F("WI"), toText(C2.WateringIncrement), No);
+  appendField(F("SW"), toText(C2.StartWeight), No);
+  appendField(F("MW"), toText(C2.MaxWeight), No);
+  appendField(F("ET"), toText(C2.EvaporationTarget), No);
+  appendField(F("OT"), toText(C2.DrainTargetWeight), No);
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
+}
+
 void HempyModule_Web::report()
 {
-  snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S_B1\":{\"S\":\"%s\",\"H1\":\"%s\",\"P1\":\"%s\",\"PS1\":\"%s\",\"PT1\":\"%s\",\"D1\":\"%s\",\"WB1\":\"%s\",\"DW1\":\"%s\",\"WW1\":\"%s\",\"WI1\":\"%s\",\"SW1\":\"%s\",\"MW1\":\"%s\",\"ET1\":\"%s\",\"OT1\":\"%s\"}}"),
-             (PGM_P)Name,
-             toText(OnlineStatus),
-             toText((int)HempyBucket1Response1Received.HempyState),
-             toText((int)HempyBucket1Response1Received.PumpState),
-             toText(HempyBucket1Command1ToSend.PumpSpeed),
-             toText(HempyBucket1Command1ToSend.PumpTimeOut),
-             toText(HempyBucket1Command1ToSend.DrainWaitTime),
-             toText(HempyBucket1Response1Received.WeightB),
-             toText(HempyBucket1Response1Received.DryWeight),
-             toText(HempyBucket1Response1Received.WetWeight),
-             toText(HempyBucket1Command2ToSend.WateringIncrement),
-             toText(HempyBucket1Command2ToSend.StartWeight),
-             toText(HempyBucket1Command2ToSend.MaxWeight),
-             toText(HempyBucket1Command2ToSend.EvaporationTarget),
-             toText(HempyBucket1Command2ToSend.DrainTargetWeight));
-  logToSerials(LongMessage, true, 0);
-
-  snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S_B2\":{\"S\":\"%s\",\"H2\":\"%s\",\"P2\":\"%s\",\"PS2\":\"%s\",\"PT2\":\"%s\",\"D2\":\"%s\",\"WB2\":\"%s\",\"DW2\":\"%s\",\"WW2\":\"%s\",\"WI2\":\"%s\",\"SW2\":\"%s\",\"MW2\":\"%s\",\"ET2\":\"%s\",\"OT2\":\"%s\"}}"),
-             (PGM_P)Name,
-             toText(OnlineStatus),
-             toText((int)HempyBucket2Response1Received.HempyState),
-             toText((int)HempyBucket2Response1Received.PumpState),
-             toText(HempyBucket2Command1ToSend.PumpSpeed),
-             toText(HempyBucket2Command1ToSend.PumpTimeOut),
-             toText(HempyBucket2Command1ToSend.DrainWaitTime),
-             toText(HempyBucket2Response1Received.WeightB),
-             toText(HempyBucket2Response1Received.DryWeight),
-             toText(HempyBucket2Response1Received.WetWeight),
-             toText(HempyBucket2Command2ToSend.WateringIncrement),
-             toText(HempyBucket2Command2ToSend.StartWeight),
-             toText(HempyBucket2Command2ToSend.MaxWeight),
-             toText(HempyBucket2Command2ToSend.EvaporationTarget),
-             toText(HempyBucket2Command2ToSend.DrainTargetWeight));
-  logToSerials(LongMessage, true, 0);
+  reportBucket(Name, "1", OnlineStatus, HempyBucket1Response1Received, HempyBucket1Command1ToSend, HempyBucket1Command2ToSend);
+  reportBucket(Name, "2", OnlineStatus, HempyBucket2Response1Received, HempyBucket2Command1ToSend, HempyBucket2Command2ToSend);
 }
 
 bool HempyModule_Web::commandEvent(char *Command, char *Data)
@@ -267,7 +250,7 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
     len += snprintf_P(LongMessage + len, LongMessageLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
-  HempyMessages ReceivedSequenceID;
+  HempyMessages ReceivedSequenceID = HempyMessages::HempyReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
@@ -444,11 +427,9 @@ void HempyModule_Web::updateCommands()
   HempyModuleCommand1ToSend.Time = now();
   HempyModuleCommand1ToSend.Debug = Debug;
   HempyModuleCommand1ToSend.Metric = Metric;
-  HempyModuleCommand1ToSend.SerialReportDate = Parent->SerialReportDate;
-  HempyModuleCommand1ToSend.SerialReportMemory = Parent->SerialReportMemory;
-  HempyModuleCommand1ToSend.SerialReportJSONFriendly = Parent->SerialReportJSONFriendly;
-  HempyModuleCommand1ToSend.SerialReportJSON = Parent->SerialReportJSON;
-  HempyModuleCommand1ToSend.SerialReportWireless = Parent->SerialReportWireless;
+  HempyModuleCommand1ToSend.SerialReportDate = *Parent->SerialReportDate;
+  HempyModuleCommand1ToSend.SerialReportMemory = *Parent->SerialReportMemory;
+
   // Bucket1
   HempyBucket1Command1ToSend.DrainWaitTime = DefaultSettings->DrainWaitTime_B1;
   HempyBucket1Command1ToSend.PumpSpeed = DefaultSettings->PumpSpeed_B1;
