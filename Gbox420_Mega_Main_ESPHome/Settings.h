@@ -9,7 +9,7 @@
  *  \version   4.20
  */
 
-static const uint8_t Version = 2; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
+static const uint8_t Version = 1; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
 
 ///< NOT SAVED TO EEPROM
 
@@ -60,7 +60,7 @@ static const uint16_t WirelessReceiveTimeout = 65000; ///< (ms) Offline designat
 
 typedef struct __attribute__((packed))
 {
-  bool Debug = true;  ///< Logs debug messages to serial and web outputs
+  bool Debug = false;  ///< Logs debug messages to serial and web outputs
   bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default temperature and pressure values below.
 
   // initialized via Designated initializer https://riptutorial.com/c/example/18609/using-designated-initializers
