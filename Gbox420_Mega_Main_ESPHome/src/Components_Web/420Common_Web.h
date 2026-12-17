@@ -1,23 +1,18 @@
 #pragma once ///< header guard, same as the ifndef/define guard  https://en.wikipedia.org/wiki/Pragma_once
 
-/**
-  \brief Extends the Component class with fuctions required to communicate with the ESP-link website
-  \attention Each Command needs to be unique
-  \details This class contains pure virtual functions forces implementing functions required to interact with the ESP-link website
-*/
-
-#include "../../libraries/ELClient/ELClientWebServer.h" ///< ESP-link - WebServer API
 #include "../Components/420Common.h"
 
-///< forward declaration
-extern ELClientWebServer WebServer;
-
+/**
+  \brief Interface for components that respond to commands from ESPHome
+  \attention Each component name needs to be unique
+  \details Abstract class: children must implement commandEvent()
+*/
 class Common_Web : virtual public Common
 {
 public:
-  virtual bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data) { return false; }; ///< Called when an ESP-link Button is clicked (Command: Name of the button, Data: empty), or a Field is submitted (Command: Name of the field, Data: The submitted value as text) Return true if the Command matches the Name of the component followed by _
+  virtual bool commandEvent(char *Command, char *Data) = 0; ///< Called when an external command arrives from ESPHome
 
-private:
 protected:
-  inline Common_Web(const __FlashStringHelper *Name) : Common(Name) {} ///< Constructor, implemented in the header file https://stackoverflow.com/questions/4761834/defining-constructor-in-header-file-vs-implementation-cpp-file
+  Common_Web(const __FlashStringHelper *Name) : Common(Name) {}
+  bool isCmd(PGM_P cmd) const { return strcmp_P(ShortMessage, cmd) == 0; }
 };

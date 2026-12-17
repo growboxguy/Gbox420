@@ -1,106 +1,73 @@
 #include "Fan.h"
 #include "Sound.h"
 
-///< Fan controller (2 speed)
-
-Fan::Fan(const __FlashStringHelper *Name,
-         Module *Parent,
-         Settings::FanSettings *DefaultSettings) ///< Original constructor
+Fan::Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings *DefaultSettings)
     : Common(Name),
-      Parent(Parent),                        ///< Initialize Parent in the constructor
-      State(DefaultSettings->State),         ///< Initialize reference to DefaultSettings->State
-      HighSpeed(DefaultSettings->HighSpeed), ///< Initialize reference to DefaultSettings->HighSpeed
-      OnOffPin(DefaultSettings->OnOffPin),   ///< Initialize reference to DefaultSettings->OnOffPin
-      SpeedPin(DefaultSettings->SpeedPin)    ///< Initialize reference to DefaultSettings->SpeedPin
+      Parent(Parent),
+      State(DefaultSettings->State),
+      HighSpeed(DefaultSettings->HighSpeed),
+      OnOffPin(DefaultSettings->OnOffPin),
+      SpeedPin(DefaultSettings->SpeedPin)
 {
+  checkFanStatus(); // Set the levels before enabling the outputs, avoids a relay glitch
   pinMode(OnOffPin, OUTPUT);
-  digitalWrite(OnOffPin, HIGH); ///< Turn relay off initially
   pinMode(SpeedPin, OUTPUT);
-  digitalWrite(SpeedPin, HIGH); ///< Turn relay off initially
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
 }
 
-void Fan::refresh_Minute()
-{
-  Common::refresh_Minute();
-  checkFanStatus();
-}
-
-/**
- * @brief Report current state in a JSON format to the serial output
- */
 void Fan::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"S\":\"%u\"}}"),
-             (PGM_P)Name,
-             fanSpeed());
-  logToSerials(LongMessage, true, 0); // newline terminates this component's JSON line
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%u\"}}"), (PGM_P)Name, fanSpeed());
+  logToSerials(LongMessage, true, 0);
+}
+
+void Fan::refresh_Minute()
+{
+  checkFanStatus();
 }
 
 void Fan::checkFanStatus()
 {
-  if (State) ///< True turns relay ON (LOW signal activates the Relay)
-    digitalWrite(OnOffPin, LOW);
-  else
-    digitalWrite(OnOffPin, HIGH);
-  if (HighSpeed)
-    digitalWrite(SpeedPin, LOW);
-  else
-    digitalWrite(SpeedPin, HIGH);
+  digitalWrite(OnOffPin, State ? LOW : HIGH); // LOW activates the relay
+  digitalWrite(SpeedPin, HighSpeed ? LOW : HIGH);
+}
+
+void Fan::setSpeed(bool NewState, bool NewHighSpeed)
+{
+  State = NewState;
+  HighSpeed = NewHighSpeed;
+  checkFanStatus();
+  logToSerials(getName(F("speed updated")), true, 1);
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(State);
 }
 
 void Fan::TurnOff()
 {
-  State = false;
-  HighSpeed = false;
-  checkFanStatus();
-  logToSerials(getName(fanSpeedText()), true, 1);
-  Parent->getSoundObject()->playOffSound();
+  setSpeed(false, false);
 }
 
 void Fan::SetLowSpeed()
 {
-  State = true;
-  HighSpeed = false;
-  checkFanStatus();
-  logToSerials(getName(fanSpeedText()), true, 1);
-  Parent->getSoundObject()->playOnSound();
+  setSpeed(true, false);
 }
 
 void Fan::SetHighSpeed()
 {
-  State = true;
-  HighSpeed = true;
-  checkFanStatus();
-  logToSerials(getName(fanSpeedText()), true, 1);
-  Parent->getSoundObject()->playOnSound();
+  setSpeed(true, true);
 }
 
 uint8_t Fan::fanSpeed()
 {
   if (!State)
     return 0;
-  else if (HighSpeed)
-    return 2;
-  else
-    return 1;
+  return HighSpeed ? 2 : 1;
 }
 
 char *Fan::fanSpeedText()
 {
-  if (!State)
-    return (char *)"0";
-  else if (HighSpeed)
-    return (char *)"2";
-  else
-    return (char *)"1";
+  static char Text[2];
+  Text[0] = '0' + fanSpeed();
+  return Text;
 }
-
-// //WebServer.setArgBoolean(F("AutoIFan"),GBox -> ModuleSettings -> AutomaticIFan);
-// //WebServer.setArgString(F("IFanSwitchTemp"), toText(GBox -> ModuleSettings -> IFanSwitchTemp));
-// //WebServer.setArgBoolean(F("AutoEFan"), GBox -> ModuleSettings -> AutomaticEFan);
-// //WebServer.setArgString(F("EFanHighHumid"), toText(GBox -> ModuleSettings -> EFanHighHumid));
-// //WebServer.setArgString(F("EFanLowHumid"), toText(GBox -> ModuleSettings -> EFanLowHumid));
-// //WebServer.setArgString(F("EFanOffHumid"), toText(GBox -> ModuleSettings -> EFanOffHumid));

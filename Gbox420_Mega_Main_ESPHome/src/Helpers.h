@@ -83,10 +83,9 @@ enum class LightStates
 };
 
 extern HardwareSerial &ArduinoSerial;
-// extern HardwareSerial &ESPSerial;
-extern char CurrentTime[MaxWordLength];
-extern char ShortMessage[MaxShortTextLength];
-extern char LongMessage[MaxLongTextLength];
+extern char CurrentTime[WordLength];
+extern char ShortMessage[ShortMessageLength];
+extern char LongMessage[LongMessageLength];
 extern Settings *ModuleSettings;
 extern bool &Debug;
 extern bool &Metric;

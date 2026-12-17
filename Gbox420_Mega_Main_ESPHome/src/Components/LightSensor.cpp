@@ -1,109 +1,88 @@
 #include "LightSensor.h"
-#include "Lights.h"
 #include "Sound.h"
 
 LightSensor::LightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource)
     : Common(Name),
-      Parent(Parent),                          // Dereferencing Parent to use reference
-      LightSource(LightSource),                // Dereferencing LightSource to use reference
-      DigitalPin(DefaultSettings->DigitalPin), // Using DefaultSettings pointer but passing values as references
+      Parent(Parent),
+      LightSource(LightSource),
+      DigitalPin(DefaultSettings->DigitalPin),
       AnalogPin(DefaultSettings->AnalogPin)
 {
   pinMode(DigitalPin, INPUT);
   pinMode(AnalogPin, INPUT);
-  // calibrate(false);  // Uncomment to calibrate when needed
-  Parent->addToReportQueue(this);          // Using pointer notation here for consistency
-  Parent->addToRefreshQueue_FiveSec(this); // Using pointer notation here for consistency
+  Parent->addToReportQueue(this);
+  Parent->addToRefreshQueue_FiveSec(this);
 }
 
 void LightSensor::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   if (CalibrateRequested)
-  {
     calibrate();
-  } ///< If calibration was requested
-  Dark = digitalRead(DigitalPin); ///< True: No light detected
-  LightReading = (1023 - analogRead(AnalogPin));
+  Dark = digitalRead(DigitalPin);
+  LightReading = readLight();
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
 void LightSensor::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"R\":\"%d\",\"D\":\"%d\"}}"),
-             (PGM_P)Name,
-             getReading(),
-             getDark() ? 1 : 0);
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"R\":\"%d\",\"D\":\"%d\"}}"), (PGM_P)Name, LightReading, Dark);
   logToSerials(LongMessage, true, 0);
 }
 
+///< Calibration
+
 void LightSensor::triggerCalibration()
-{ ///< website signals to calibrate light sensor MAX and MIN readings the next time a refresh runs
+{
   CalibrateRequested = true;
   logToSerials(getName(F("calibrating")), true, 1);
-  Parent->getSoundObject()->playOnSound();
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnSound();
 }
 
-void LightSensor::calibrate(bool LogToSerial)
-{ ///< Takes ~2sec total, could trigger a watchdog reset!
+void LightSensor::calibrate()
+{
   CalibrateRequested = false;
   bool LastStatus = LightSource->getStatus();
   uint8_t LastBrightness = LightSource->getBrightness();
-  LightSource->setLightOnOff(false, false);   ///< turn off light, without adding a log entry
-  delay(DelaySec);                            ///< wait for light output change
-  Readings[0] = 1023 - analogRead(AnalogPin); ///< store the reading in darkness to the first element of the Readings[10] array
-  LightSource->setLightOnOff(true, false);    ///< turn on light, without adding a log entry
-  for (uint8_t ReadingCounter = 0; ReadingCounter < (ReadingArrayDepth - 1);)
-  {                                                                  ///< This probably looks dodgy as the 3rd parameter of the for cycle is empty. ReadingCounter is incremented in the code
-    LightSource->setBrightness(ReadingCounter++ * 10, false, false); ///< Increment ReadingCounter AFTER reading its value
-    wdt_reset();                                                     ///< Reset watchdog timer before waiting
-    delay(DelaySec);                                                 ///< wait for light output change
-    Readings[ReadingCounter] = 1023 - analogRead(AnalogPin);
-  }
-  LightSource->setBrightness(LastBrightness, false, false); ///< restore original brightness, without adding a log entry
-  LightSource->setLightOnOff(LastStatus, false);            ///< restore original state, without adding a log entry
-  getCalibrationReadings();
-  if (LogToSerial)
+
+  LightSource->setLightOnOff(false, false); // Reading in darkness
+  delay(CalibrationDelayMs);
+  Readings[0] = readLight();
+
+  LightSource->setLightOnOff(true, false);
+  for (uint8_t i = 1; i < ReadingCount; i++) // 0%, 10% .. 100%
   {
-    logToSerials(getName(F("calibrated")), true, 1);
+    LightSource->setBrightness((i - 1) * 10, false, false);
+    wdt_reset();
+    delay(CalibrationDelayMs);
+    Readings[i] = readLight();
   }
+
+  LightSource->setBrightness(LastBrightness, false, false);
+  LightSource->setLightOnOff(LastStatus, false);
+
+  logToSerials(getName(F("calibrated")), true, 1);
+  getCalibrationReadings();
+  logToSerials(LongMessage, true, 0);
 }
 
 void LightSensor::getCalibrationReadings()
 {
-  int pos = snprintf_P(LongMessage, MaxLongTextLength, PSTR("{\"Readings\":["));
-  for (uint8_t ReadingCounter = 0; ReadingCounter < ReadingArrayDepth && pos < (int)MaxLongTextLength - 2; ReadingCounter++)
+  int Position = snprintf_P(LongMessage, LongMessageLength, PSTR("{\"Readings\":["));
+  for (uint8_t i = 0; i < ReadingCount && Position < (int)LongMessageLength; i++)
   {
-    pos += snprintf_P(LongMessage + pos, MaxLongTextLength - pos,
-                      PSTR("%d%s"),
-                      Readings[ReadingCounter],
-                      (ReadingCounter < ReadingArrayDepth - 1) ? "," : "}");
+    Position += snprintf_P(LongMessage + Position, LongMessageLength - Position,
+                           PSTR("%d%s"), Readings[i], (i < ReadingCount - 1) ? "," : "]}");
   }
 }
 
-int LightSensor::getReading() ///< Gets the average light sensor reading, if passed false as a parameter it returns the latest reading, not the average
-{
-  return LightReading;
-}
+///< Readings
+
+int LightSensor::readLight() { return 1023 - analogRead(AnalogPin); }
+int LightSensor::getReading() { return LightReading; }
+bool LightSensor::getDark() { return Dark; }
+char *LightSensor::getDarkText(bool UseWords) { return UseWords ? toText_yesNo(Dark) : toText(Dark); }
 
 char *LightSensor::getReadingText()
 {
-  itoa(LightReading, ShortMessage, 10);
-  return ShortMessage;
-}
-
-bool LightSensor::getDark()
-{
-  return Dark;
-}
-
-char *LightSensor::getDarkText(bool UseWords)
-{
-  if (UseWords)
-    return toText_yesNo(Dark);
-  else
-    return toText(Dark);
+    return toText(LightReading);
 }

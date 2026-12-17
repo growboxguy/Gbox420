@@ -14,18 +14,18 @@ static const uint8_t Version = 2; ///< Increment this after changing the structu
 ///< NOT SAVED TO EEPROM
 
 ///< Global constants
-static const uint8_t MaxWordLength = 32;        ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
-static const uint8_t MaxShortTextLength = 128;  ///< Default char* buffer length for storing multiple words. Memory intense!
-static const uint16_t MaxLongTextLength = 1280; ///< Default char* buffer length for storing long text strings. Memory intense!
+static const uint8_t WordLength = 32;        ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
+static const uint8_t ShortMessageLength = 128;  ///< Default char* buffer length for storing multiple words. Memory intense!
+static const uint16_t LongMessageLength = 1280; ///< Default char* buffer length for storing long text strings. Memory intense!
 static const uint8_t LogDepth = 4;              ///< Total number of log entries displayed on the website. Note: A maximum of 1024 bits can be transferred during a Website Refresh/Load event.
 static const uint8_t QueueDepth = 32;           ///< Limits the maximum number of components allowed within a module. Memory intense!
 static const uint8_t MovingAverageDepth = 10;   ///< Number of historical readings retained for calculating moving averages. Memory intense!
 static const uint8_t NTPTimeout = 15;           ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
 
 ///< Global variables
-extern char LongMessage[MaxLongTextLength];   // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
-extern char ShortMessage[MaxShortTextLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[MaxWordLength];       // Buffer for storing the current time string in text format
+extern char LongMessage[LongMessageLength];   // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
+extern char ShortMessage[ShortMessageLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
+extern char CurrentTime[WordLength];       // Buffer for storing the current time string in text format
 
 ///< nRF24L01+ wireless receiver
 static const uint8_t WirelessCSNPin = 49;             ///< nRF24l01+ wireless transmitter CSN pin connection

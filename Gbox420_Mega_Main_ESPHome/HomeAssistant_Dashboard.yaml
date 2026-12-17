@@ -1,5 +1,88 @@
 title: Gbox420
 decluttering_templates:
+  light_control:
+    card:
+      type: entities
+      show_header_toggle: false
+      state_color: true
+      entities:
+        - type: custom:multiple-entity-row
+          entity: switch.gbox420_light[[light]]_state
+          name: Light [[light]] State
+          secondary_info: last-updated
+          toggle: true
+          entities:
+            - icon: mdi:brightness-4
+              name: Dimm
+              hide_if: 'False'
+              tap_action:
+                action: perform-action
+                perform_action: esphome.mainesp_send_command
+                data:
+                  command: Lt[[light]]_D
+                  data: ''
+            - entity: sensor.gbox420_light[[light]]_currentbrightness
+              name: Current brightness
+        - type: custom:multiple-entity-row
+          entity: switch.gbox420_light[[light]]_timer
+          name: Timer schedule
+          toggle: true
+          entities:
+            - entity: sensor.gbox420_light[[light]]_ontime
+              name: 'On'
+            - entity: sensor.gbox420_light[[light]]_offtime
+              name: 'Off'
+        - type: custom:fold-entity-row
+          open: false
+          head:
+            type: section
+            label: Settings
+          entities:
+            - type: custom:numberbox-card
+              entity: number.gbox420_light[[light]]_brightness
+              name: Brightness
+              delay: 5000
+              speed: 250
+            - type: custom:stack-in-card
+              mode: horizontal
+              card_mod:
+                style: |
+                  ha-card {
+                    box-shadow: none;
+                    border: none;
+                  }
+              cards:
+                - type: custom:numberbox-card
+                  entity: number.gbox420_light[[light]]_ontimehour
+                  name: 'On'
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_light[[light]]_ontimeminute
+                  name: ':'
+                  icon: false
+                  delay: 5000
+                  speed: 250
+            - type: custom:stack-in-card
+              mode: horizontal
+              card_mod:
+                style: |
+                  ha-card {
+                    box-shadow: none;
+                    border: none;
+                  }
+              cards:
+                - type: custom:numberbox-card
+                  entity: number.gbox420_light[[light]]_offtimehour
+                  name: 'Off'
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_light[[light]]_offtimeminute
+                  name: ':'
+                  icon: false
+                  delay: 5000
+                  speed: 250
   hempy_bucket:
     default:
       - bucket: '1'
@@ -176,40 +259,65 @@ views:
     cards:
       - type: custom:stack-in-card
         cards:
-          - type: markdown
-            content: >
-              {% set last = states.sensor.gbox420_hempy_modulestate.last_updated
-              %} {% set age = (as_timestamp(now()) - as_timestamp(last)) | int
-              %} {% if age < 60 %}
-                {% set time_ago = age ~ ' sec ago' %}
-              {% elif age < 3600 %}
-                {% set time_ago = (age / 60) | int ~ ' min ago' %}
-              {% else %}
-                {% set time_ago = (age / 3600) | int ~ ' h ago' %}
-              {% endif %} {% set events = states('text.gbox420_eventlog') %} {%
-              if age > 600 %}
-                <font color="#ff4d4d"><b>❌ OFFLINE ({{ time_ago }})</b><br> {{ events }}</font>
-              {% else %}
-                <font color="#2ecc71"><b>✅ ONLINE ({{ time_ago }})</b></font>
-                {{ events }}
-              {% endif %}
-          - type: custom:multiple-entity-row
-            entity: sensor.gbox420_hempy_modulestate
-            name: Modules
-            secondary_info: last-updated
-            icon: mdi:widgets
-            show_state: false
-            entities:
-              - entity: sensor.gbox420_hempy_modulestate
-                name: Hempy
-              - entity: sensor.gbox420_reservoir_modulestate
-                name: Reservoir
-              - entity: sensor.gbox420_aero1_modulestate
-                name: Aeroponics
-                styles:
-                  padding-right: 15px
           - type: entities
             entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_main_ram
+                name: Modules
+                secondary_info: last-updated
+                icon: mdi:widgets
+                show_state: false
+                entities:
+                  - entity: sensor.gbox420_main_ram
+                    name: Main
+                  - entity: sensor.gbox420_hempy_modulestate
+                    name: Hempy
+                  - entity: sensor.gbox420_reservoir_modulestate
+                    name: Reservoir
+                  - entity: sensor.gbox420_aero1_modulestate
+                    name: Aeroponics
+                    styles:
+                      padding-right: 15px
+                card_mod:
+                  style: >
+                    {% set relayed = [
+                      states.sensor.gbox420_main_json,
+                      states.sensor.gbox420_hempy_modulestate,
+                      states.sensor.gbox420_reservoir_modulestate,
+                      states.sensor.gbox420_aero1_modulestate,
+                      states.sensor.gbox420_bucket1_weight,
+                      states.sensor.gbox420_bucket2_weight
+                    ] %}
+
+                    {% set times = relayed
+                      | reject('none')
+                      | rejectattr('state', 'in', ['unknown', 'unavailable'])
+                      | map(attribute='last_reported')
+                      | list %}
+                    {% set main = times | length > 0 and (now() - times |
+                    max).total_seconds() < 60 %}
+
+                    {% set modules = [
+                      main,
+                      main and is_state('sensor.gbox420_hempy_modulestate', 'ONLINE'),
+                      main and is_state('sensor.gbox420_reservoir_modulestate', 'ONLINE'),
+                      main and is_state('sensor.gbox420_aero1_modulestate', 'ONLINE')
+                    ] %}
+
+                    {% for online in modules %}
+
+                    div.entity:nth-child({{ loop.index }}) div {
+                      font-size: 0 !important;
+                    }
+
+                    div.entity:nth-child({{ loop.index }}) div::after {
+                      content: '{{ 'ONLINE' if online else 'OFFLINE' }}';
+                      color: {{ '#2ecc71' if online else '#ff4d4d' }};
+                      font-size: 14px;
+                      font-weight: bold;
+                    }
+
+                    {% endfor %}
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_main_message
                 name: " "
@@ -220,26 +328,50 @@ views:
                     name: Acknowledge
                     hide_if: 'False'
                     tap_action:
-                      action: call-service
-                      service: button.press
-                      service_data:
+                      action: perform-action
+                      perform_action: button.press
+                      data:
                         entity_id: button.gbox_acknowledge
-                  - icon: mdi:google-spreadsheet
-                    name: Sheets report
+                  - icon: mdi:bug
+                    name: Debug
                     tap_action:
-                      action: call-service
-                      service: mqtt.publish
-                      service_data:
-                        topic: Gbox420CMD/SheetsRep
-                        payload: ''
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_D
+                        data: ''
                   - icon: mdi:refresh
                     name: Refresh
                     tap_action:
-                      action: call-service
-                      service: mqtt.publish
-                      service_data:
-                        topic: Gbox420CMD/Refresh
-                        payload: ''
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_R
+                        data: ''
+                  - icon: mdi:ruler
+                    name: Units
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_U
+                        data: ''
+                  - icon: mdi:volume-high
+                    name: Sound
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Sound1_E
+                        data: ''
+                  - icon: mdi:cannabis
+                    name: Gbox
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Sound1_EE
+                        data: ''
                     styles:
                       padding-right: 15px
             card_mod:
@@ -257,8 +389,19 @@ views:
 
               {% for msg in history %}
 
-              <div style="font-size: 12px; line-height: 1.4; padding: 1px 0;">{{
-              msg }}</div>
+              {% set parts = msg.split(' - ', 1) %}
+
+              {% if parts | count == 2 %}
+
+              <div style="font-size: 12px; line-height: 1.4; padding: 1px
+              0;"><i>{{ parts[0] }}</i> - <b>{{ parts[1] }}</b></div>
+
+              {% else %}
+
+              <div style="font-size: 12px; line-height: 1.4; padding: 1px
+              0;"><b>{{ msg }}</b></div>
+
+              {% endif %}
 
               {% endfor %}
             card_mod:
@@ -502,172 +645,14 @@ views:
             ha-card {
               white-space: nowrap;
             }
-      - type: entities
-        entities:
-          - type: custom:multiple-entity-row
-            entity: switch.gbox420_light1_state
-            name: Light 1 State
-            secondary_info: last-updated
-            toggle: true
-            entities:
-              - entity: sensor.gbox420_light1_currentbrightness
-                name: Current brightness
-          - type: custom:multiple-entity-row
-            entity: switch.gbox420_light1_timer
-            name: Timer schedule
-            toggle: true
-            entities:
-              - entity: sensor.gbox420_light1_ontime
-                name: 'On'
-              - entity: sensor.gbox420_light1_offtime
-                name: 'Off'
-          - type: custom:fold-entity-row
-            open: false
-            head:
-              type: section
-              label: Settings
-            entities:
-              - type: custom:numberbox-card
-                entity: number.gbox420_light1_brightness
-                name: Brightness
-                delay: 5000
-                speed: 250
-              - type: custom:stack-in-card
-                mode: horizontal
-                cards:
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light1_ontimehour
-                    name: 'On'
-                    delay: 5000
-                    speed: 250
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light1_ontimeminute
-                    name: ':'
-                    icon: false
-                    delay: 5000
-                    speed: 250
-                card_mod:
-                  style: |
-
-                    ha-card {
-
-                      box-shadow: none;
-
-                      border: none;
-
-                    }
-              - type: custom:stack-in-card
-                mode: horizontal
-                border: false
-                cards:
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light1_offtimehour
-                    name: 'Off'
-                    delay: 5000
-                    speed: 250
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light1_offtimeminute
-                    name: ':'
-                    icon: false
-                    delay: 5000
-                    speed: 250
-                card_mod:
-                  style: |
-
-                    ha-card {
-
-                      box-shadow: none;
-
-                      border: none;
-
-                    }
-        show_header_toggle: false
-        state_color: true
-      - type: entities
-        entities:
-          - type: custom:multiple-entity-row
-            entity: switch.gbox420_light2_state
-            name: Light 2 State
-            secondary_info: last-updated
-            toggle: true
-            entities:
-              - entity: sensor.gbox420_light2_currentbrightness
-                name: Current brightness
-          - type: custom:multiple-entity-row
-            entity: switch.gbox420_light2_timer
-            name: Timer schedule
-            toggle: true
-            entities:
-              - entity: sensor.gbox420_light2_ontime
-                name: 'On'
-              - entity: sensor.gbox420_light2_offtime
-                name: 'Off'
-          - type: custom:fold-entity-row
-            open: false
-            head:
-              type: section
-              label: Settings
-            entities:
-              - type: custom:numberbox-card
-                entity: number.gbox420_light2_brightness
-                name: Brightness
-                delay: 5000
-                speed: 250
-              - type: custom:stack-in-card
-                mode: horizontal
-                cards:
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light2_ontimehour
-                    name: 'On'
-                    delay: 5000
-                    speed: 250
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light2_ontimeminute
-                    name: ':'
-                    icon: false
-                    delay: 5000
-                    speed: 250
-                card_mod:
-                  style: |
-                    ha-card {
-                      box-shadow: none;
-                      border: none;
-                    }
-              - type: custom:stack-in-card
-                mode: horizontal
-                border: false
-                cards:
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light2_offtimehour
-                    name: 'Off'
-                    delay: 5000
-                    speed: 250
-                  - type: custom:numberbox-card
-                    entity: number.gbox420_light2_offtimeminute
-                    name: ':'
-                    icon: false
-                    delay: 5000
-                    speed: 250
-                card_mod:
-                  style: |
-                    ha-card {
-                      box-shadow: none;
-                      border: none;
-                    }
-        show_header_toggle: false
-        state_color: true
-      - type: vertical-stack
-        cards:
-          - type: custom:decluttering-card
-            template: hempy_bucket
-            variables:
-              - bucket: '1'
-              - title: Hempy 1
-          - type: custom:decluttering-card
-            template: hempy_bucket
-            variables:
-              - bucket: '2'
-              - title: Hempy 2
+      - type: custom:decluttering-card
+        template: light_control
+        variables:
+          - light: '1'
+      - type: custom:decluttering-card
+        template: light_control
+        variables:
+          - light: '2'
       - type: vertical-stack
         cards:
           - type: entities
@@ -865,6 +850,16 @@ views:
                   margin-top: -10px;
                   padding-bottom: 8px;
                 }  
+      - type: custom:decluttering-card
+        template: hempy_bucket
+        variables:
+          - bucket: '1'
+          - title: Hempy 1
+      - type: custom:decluttering-card
+        template: hempy_bucket
+        variables:
+          - bucket: '2'
+          - title: Hempy 2
   - title: Node-RED
     path: NodeRED
     panel: true

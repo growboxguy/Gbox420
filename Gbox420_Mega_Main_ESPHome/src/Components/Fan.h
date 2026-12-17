@@ -3,29 +3,32 @@
 #include "420Common.h"
 #include "420Module.h"
 
-///< Fan controller (2 speed)
-
+/**
+  \brief Two speed fan controlled by two relays
+  \details One relay switches the fan on/off, the other selects the speed. Both are active LOW.
+  Speed: 0 = off, 1 = low, 2 = high
+*/
 class Fan : virtual public Common
 {
 public:
-  Fan(const __FlashStringHelper *Name,
-      Module *Parent,
-      Settings::FanSettings *DefaultSettings); ///< Keep original constructor signature
+  Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings *DefaultSettings);
 
-  void refresh_Minute();
-  void report();
-  uint8_t fanSpeed();
-  char *fanSpeedText();
+  void report() override;         ///< Log the current speed in JSON format
+  void refresh_Minute() override; ///< Re-applies the state to the relays
+  uint8_t fanSpeed();             ///< Returns 0, 1 or 2
+  char *fanSpeedText();           ///< Returns "0", "1" or "2"
   void TurnOff();
   void SetLowSpeed();
   void SetHighSpeed();
 
-private:
 protected:
   Module *Parent;
-  bool &State;
-  bool &HighSpeed;
-  uint8_t &OnOffPin;
-  uint8_t &SpeedPin;
-  void checkFanStatus();
+  bool &State;           ///< Reference to the stored setting: true = On
+  bool &HighSpeed;       ///< Reference to the stored setting: true = High speed
+  uint8_t &OnOffPin;     ///< Relay pin: power
+  uint8_t &SpeedPin;     ///< Relay pin: speed
+  void checkFanStatus(); ///< Sets the relays according to State and HighSpeed
+
+private:
+  void setSpeed(bool NewState, bool NewHighSpeed);
 };

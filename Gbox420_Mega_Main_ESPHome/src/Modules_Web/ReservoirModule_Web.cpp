@@ -22,7 +22,7 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
 
 void ReservoirModule_Web::report()
 {
-  snprintf_P(LongMessage, MaxLongTextLength,
+  snprintf_P(LongMessage, LongMessageLength,
              PSTR("{\"%S\":{\"S\":\"%s\",\"P\":\"%s\",\"T\":\"%s\",\"W\":\"%s\",\"WR\":\"%s\",\"WT\":\"%s\",\"AT\":\"%s\",\"H\":\"%s\"}}"),
              (PGM_P)Name,
              toText(OnlineStatus),
@@ -99,21 +99,18 @@ void ReservoirModule_Web::sendMessages()
 
 ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 {
-  // Debug logging - kept for future use
-  /*
   ReservoirMessages SequenceIDToSend = ((ReservoirCommonTemplate *)CommandToSend)->SequenceID;
   size_t len = 0;
-  LongMessage[0] = '\0';
-
   if (Debug)
   {
-    strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(SequenceIDToSend), MaxShortTextLength);
-    len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+
+    LongMessage[0] = '\0';
+    strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(SequenceIDToSend), ShortMessageLength);
+    len += snprintf_P(LongMessage + len, LongMessageLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
-  */
 
-  ReservoirMessages ReceivedSequenceID = NULL;
+  ReservoirMessages ReceivedSequenceID;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
 
@@ -123,129 +120,91 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 
     if (Parent->Wireless->isAckPayloadAvailable())
     {
-      OnlineStatus = true;
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((ReservoirCommonTemplate *)ReceivedResponse)->SequenceID;
-
-      // Debug response logging - kept for future use
-      /*
       if (Debug)
       {
-        strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(ReceivedSequenceID), MaxShortTextLength);
+        strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(ReceivedSequenceID), ShortMessageLength);
       }
-      */
-
       switch (ReceivedSequenceID)
       {
       case ReservoirMessages::ReservoirModuleResponse1:
         memcpy(&ReservoirModuleResponse1Received, ReceivedResponse, sizeof(struct ReservoirModuleResponse));
-
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: %d"),
                             ShortMessage,
                             ReservoirModuleResponse1Received.Status);
         }
-        */
         break;
-
       case ReservoirMessages::ReservoirResponse1:
+        OnlineStatus = true;
+        LastResponseReceived = millis();
         memcpy(&ReservoirResponse1Received, ReceivedResponse, sizeof(struct ReservoirResponse));
-
-        /*
         if (Debug)
         {
-          char phBuf[12];
-          char tdsBuf[12];
-          char weightBuf[12];
-          char waterTempBuf[12];
-          char airTempBuf[12];
-          char humidityBuf[12];
-
-          strlcpy(phBuf, toText(ReservoirResponse1Received.PH), sizeof(phBuf));
-          strlcpy(tdsBuf, toText(ReservoirResponse1Received.TDS), sizeof(tdsBuf));
-          strlcpy(weightBuf, toText(ReservoirResponse1Received.Weight), sizeof(weightBuf));
-          strlcpy(waterTempBuf, toText(ReservoirResponse1Received.WaterTemperature), sizeof(waterTempBuf));
-          strlcpy(airTempBuf, toText(ReservoirResponse1Received.AirTemperature), sizeof(airTempBuf));
-          strlcpy(humidityBuf, toText(ReservoirResponse1Received.Humidity), sizeof(humidityBuf));
-
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                            PSTR(" ; Response: %s ; Data: %d %s %s %s %d %s %s %s"),
-                            ShortMessage,
-                            ReservoirResponse1Received.ConfirmTareWeight,
-                            phBuf,
-                            tdsBuf,
-                            weightBuf,
-                            ReservoirResponse1Received.ConfirmTareWeightWR,
-                            waterTempBuf,
-                            airTempBuf,
-                            humidityBuf);
+          auto append = [](const char *text) // Appends a space and the text to LongMessage, truncating if it's full
+          {
+            strlcat_P(LongMessage, PSTR(" "), LongMessageLength);
+            strlcat(LongMessage, text, LongMessageLength);
+          };
+          snprintf_P(LongMessage + len, LongMessageLength - len,
+                     PSTR(" ; Response: %s ; Data: %d"),
+                     ShortMessage,
+                     ReservoirResponse1Received.ConfirmTareWeight);
+          append(toText(ReservoirResponse1Received.PH));
+          append(toText(ReservoirResponse1Received.TDS));
+          append(toText(ReservoirResponse1Received.Weight));
+          append(toText(ReservoirResponse1Received.ConfirmTareWeightWR));
+          append(toText(ReservoirResponse1Received.WaterTemperature));
+          append(toText(ReservoirResponse1Received.AirTemperature));
+          append(toText(ReservoirResponse1Received.Humidity));
+          len = strlen(LongMessage);
         }
-        */
-
         if (ReservoirCommand1ToSend.TareWeight || ReservoirCommand1ToSend.TareWeightWR)
         {
           SyncRequested = true; ///< Force another message exchange when a command is active
         }
-
         if (ReservoirResponse1Received.ConfirmTareWeight)
           ReservoirCommand1ToSend.TareWeight = false; // Turn off the Flag once the Receiver confirms processing it
-
         if (ReservoirResponse1Received.ConfirmTareWeightWR)
           ReservoirCommand1ToSend.TareWeightWR = false;
-
         break;
-
       case ReservoirMessages::ReservoirReset:
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
-        */
         break;
-
       default:
-        /*
         if (Debug)
         {
-          len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+          len += snprintf_P(LongMessage + len, LongMessageLength - len,
                             PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
-        */
         break;
       }
-
-      LastResponseReceived = millis();
     }
   }
   else
   {
-    /*
     if (Debug)
     {
-      len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
+      len += snprintf_P(LongMessage + len, LongMessageLength - len,
                         PSTR(" ; No response"));
     }
-    */
   }
-
   // Check module connection timeout after every wireless exchange
   if (millis() - LastResponseReceived > WirelessReceiveTimeout)
   {
     OnlineStatus = false;
   }
-
-  /*
   if (Debug && len > 0)
   {
     logToSerials(LongMessage, true, 1);
   }
-  */
-
   return ReceivedSequenceID;
 }
 

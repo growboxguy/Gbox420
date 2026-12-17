@@ -22,19 +22,19 @@ Settings *loadSettings(bool ResetEEPROM) ///< if the function contains arguments
   Settings *DefaultSettings = new Settings();                              // This is where settings are stored, first it takes the sketch default settings defined in Settings.h
   Settings EEPROMSettings;                                                 // temporary storage with "Settings" type
   eeprom_read_block((void *)&EEPROMSettings, (void *)0, sizeof(Settings)); // Load EEPROM stored settings into EEPROMSettings
-  char StatusBuffer[MaxShortTextLength];
+  char StatusBuffer[ShortMessageLength];
   if (DefaultSettings->CompatibilityVersion != EEPROMSettings.CompatibilityVersion || ResetEEPROM)
   { // Making sure the EEPROM loaded settings are compatible with the sketch
-    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Updating"));
+    snprintf_P(StatusBuffer, ShortMessageLength, PSTR("Updating"));
     saveSettings(DefaultSettings); // overwrites EEPROM stored settings with defaults from this sketch
   }
   else
   {
-    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Applying"));
+    snprintf_P(StatusBuffer, ShortMessageLength, PSTR("Applying"));
     // DefaultSettings = EEPROMSettings; // overwrite sketch defaults with loaded settings
     memcpy(DefaultSettings, &EEPROMSettings, sizeof(Settings));
   }
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%s EEPROM Version %d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%s EEPROM Version %d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
   logToSerials(ShortMessage, true, 0);
   return DefaultSettings;
 }

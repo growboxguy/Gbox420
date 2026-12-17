@@ -1,38 +1,45 @@
-#pragma once ///< header guard, same as the ifndef/define guard  https://en.wikipedia.org/wiki/Pragma_once
+#pragma once
 
-///< This is a virtual class from which all other classes inherit from (GrowBox, PH reader, Lights, DHTSensor..)
-///< Enforces a set of Common functions shared by the components
+#include <Arduino.h>
+#include <TimeLib.h>         // Keeping track of time
+#include "../../Settings.h"  ///< Loading defaults and storing/reading user settings
+#include "../../SerialLog.h" ///< Global logging functions
+#include "../Helpers.h"      ///< Global helper functions
 
-#include "Arduino.h"
-#include "TimeLib.h"         // Keeping track of time
-#include "../../Settings.h"  ///< for loading defaults and storing/reading user settings
-#include "../../SerialLog.h" ///< global functions
-#include "../Helpers.h"      ///< global functions
-
-///< forward declaration
-extern char LongMessage[MaxLongTextLength];
-extern char ShortMessage[MaxShortTextLength];
-extern char CurrentTime[MaxWordLength];
+///< Global variables, defined elsewhere
+extern char LongMessage[LongMessageLength];
+extern char ShortMessage[ShortMessageLength];
+extern char CurrentTime[WordLength];
 extern Settings *ModuleSettings;
 extern bool &Debug;
 extern bool &Metric;
 
+/**
+  \brief Abstract base class of all components and modules (Lights, Fan, DHT sensor..)
+  \details Gives every object a name, a report and periodic refresh functions.
+  A child class overrides only the refresh functions it needs.
+*/
 class Common
 {
 public:
-  const __FlashStringHelper *Name;         ///< Name of the instance
-  bool isThisMine(char const *lookupName); ///< Checks if lookupName starts with the Name of the instance followed by _
-  char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
-  char *getName(char *AppendToEnd, bool UnderscoreSeparator = false);
-  void appendName(bool ClearBuffer = true);                                                                               //< Adds the component name to the ShortMessage Buffor. If Clear=true flush the cache before adding the name
-  virtual void report() = 0;                                                                                              // Pure virtual function with body, must be implemented in child classes  https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/
-  virtual void refresh_Sec();                                                                                             ///< Called every second
-  virtual void refresh_FiveSec();                                                                                         ///< Called every five seconds
-  virtual void refresh_Minute();                                                                                          ///< Called every minute
-  virtual bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data) { return false; }; // Called then an external command arrives (From MQTT or User Interface)
+  const __FlashStringHelper *Name; ///< Name of the instance, stored in flash
 
-private:
+  /** \brief Checks if lookupName has the form Name_Command
+      \return True on a match. The Command part is copied to ShortMessage */
+  bool isThisMine(const char *lookupName);
+
+  /** \brief Returns "Name text", or "Name_text" with UnderscoreSeparator
+      \attention The result is overwritten by the next call */
+  char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
+  char *getName(const char *AppendToEnd, bool UnderscoreSeparator = false);
+
+  void appendName(); ///< Replaces the content of ShortMessage with "Name "
+
+  virtual void report() = 0;      ///< Report the current state, every child must implement it
+  virtual void refresh_Sec(){};     ///< Called every second
+  virtual void refresh_FiveSec(){}; ///< Called every five seconds
+  virtual void refresh_Minute(){};  ///< Called every minute
+
 protected:
-  Common(const __FlashStringHelper *Name); ///< Constructor
-  // Common();
+  Common(const __FlashStringHelper *Name); ///< Only child classes can construct it
 };

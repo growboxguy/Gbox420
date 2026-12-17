@@ -1,7 +1,7 @@
 #include "420Module_Web.h"
 #include "../Components_Web/Sound_Web.h"
 
-static char Logs[LogDepth][MaxWordLength]; ///< two dimensional array for storing log history displayed on the website (array of char arrays)
+static char Logs[LogDepth][WordLength]; ///< two dimensional array for storing log history displayed on the website (array of char arrays)
 
 /**
  * @brief Constructor: creates an instance of the class
@@ -26,36 +26,35 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
  */
 void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR(" %s  %s"), Command ? Command : "", Data ? Data : "");
-  logToSerials(ShortMessage, true, 0);
   bool NameMatchFound = false;
   for (int i = 0; i < CommandQueue_Count; i++)
   {
     NameMatchFound = CommandQueue[i]->commandEvent(Command, Data);
     if (NameMatchFound)
+    {
+      CommandQueue[i]->report();
       break;
+    }
   }
-  if (!NameMatchFound) ///< None of the subscribed component Names matched the command. Try processing it as a Module settings command.
-    settingsEvent_Command(Command, Data);
+  if (!NameMatchFound)
+  {
+    snprintf_P(ShortMessage, ShortMessageLength, PSTR("Not found: %s  %s"), Command ? Command : "", Data ? Data : "");
+    logToSerials(ShortMessage, true, 0);
+  }
 }
 
 void Module_Web::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   runReport();
 }
 
-void Module_Web::refresh_Minute()
-{
-  Common::refresh_Minute();
-}
-
-/**
+// TODO - Make UI for it
+/*
  * @brief Converts the module settings into a JSON object and loads it into the LongMessage buffer
- */
-char *Module_Web::settingsToJSON()
+
+/* char *Module_Web::settingsToJSON()
 {
-  memset(&LongMessage[0], 0, MaxLongTextLength);
+  memset(&LongMessage[0], 0, LongMessageLength);
   strcat_P(LongMessage, (PGM_P)F("{\"Settings\":{")); ///< Adds a curly bracket that needs to be closed at the end
   strcat_P(LongMessage, (PGM_P)F("\"Debug\":\""));
   strcat(LongMessage, toText(Debug));
@@ -68,8 +67,8 @@ char *Module_Web::settingsToJSON()
   strcat_P(LongMessage, (PGM_P)F("\"}}")); ///< closing the curly brackets at the end of the JSON
   return LongMessage;
 }
-
-void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
+ */
+/* void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
   // Settings
   if (strcmp_P(Command, (PGM_P)F("Debug")) == 0)
@@ -89,20 +88,15 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   {
     getSoundObject()->playEE();
   }
-}
+} */
 
 ///< Settings
 void Module_Web::setDebug(bool DebugEnabled)
 {
   Debug = DebugEnabled;
-  if (Debug)
-  {
-    logToSerials(F("Debug ON"), true, 1);
-  }
-  else
-  {
-    logToSerials(F("Debug OFF"), true, 1);
-  }
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S debug %s"),
+             (PGM_P)Name, toText_enabledDisabled(Debug));
+  logToSerials(ShortMessage, true, 1);
   getSoundObject()->playOnOffSound(Debug);
 }
 
