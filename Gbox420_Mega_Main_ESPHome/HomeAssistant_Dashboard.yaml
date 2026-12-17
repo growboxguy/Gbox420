@@ -1,0 +1,893 @@
+title: Gbox420
+decluttering_templates:
+  hempy_bucket:
+    default:
+      - bucket: '1'
+      - title: Hempy 1
+    card:
+      type: vertical-stack
+      cards:
+        - type: entities
+          title: '[[title]]'
+          show_header_toggle: false
+          state_color: true
+          entities:
+            - type: custom:multiple-entity-row
+              entity: sensor.gbox420_bucket[[bucket]]_weight
+              name: '[[title]]'
+              secondary_info: last-updated
+              icon: mdi:bucket
+              state_header: Weight
+              entities:
+                - entity: sensor.gbox420_bucket[[bucket]]_lastwatered
+                  name: Last Watered
+                - entity: sensor.gbox420_bucket[[bucket]]_state
+                  name: State
+                - entity: sensor.gbox420_bucket[[bucket]]_pumpstate
+                  name: Pump
+            - type: custom:multiple-entity-row
+              entity: sensor.gbox420_bucket[[bucket]]_dryweight
+              name: false
+              icon: none
+              show_state: false
+              card_mod:
+                style:
+                  hui-generic-entity-row $: |
+                    .info { display: none; }
+                  .: |
+                    div.entities-row {
+                      justify-content: flex-start !important;
+                      width: 100%;
+                    }
+                    div.entities-row div.entity:nth-child(4) {
+                      margin-left: auto;
+                    }
+                    div.entities-row div.entity {
+                      margin-right: 15px;
+                    }
+              entities:
+                - type: button
+                  icon: mdi:watering-can
+                  name: Start
+                  tap_action:
+                    action: perform-action
+                    perform_action: esphome.mainesp_send_command
+                    data:
+                      command: Hemp1_B[[bucket]]On
+                      data: ''
+                - type: button
+                  icon: mdi:watering-can-outline
+                  name: Stop
+                  tap_action:
+                    action: perform-action
+                    perform_action: esphome.mainesp_send_command
+                    data:
+                      command: Hemp1_B[[bucket]]Off
+                      data: ''
+                - type: button
+                  icon: mdi:water-off
+                  name: Disable
+                  tap_action:
+                    action: perform-action
+                    perform_action: esphome.mainesp_send_command
+                    data:
+                      command: Hemp1_B[[bucket]]Dis
+                      data: ''
+                - entity: sensor.gbox420_bucket[[bucket]]_dryweight
+                  name: Dry
+                - entity: sensor.gbox420_bucket[[bucket]]_wetweight
+                  name: Wet
+                - entity: sensor.gbox420_bucket[[bucket]]_nextwatering
+                  name: Next
+            - type: custom:fold-entity-row
+              open: false
+              head:
+                type: section
+                label: Settings
+              entities:
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_startweight
+                  name: Start watering
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_wateringincrement
+                  name: Watering increment
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_maxweight
+                  name: Max weight
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_evaporationtarget
+                  name: Evaporation target
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_draintime
+                  name: Drain wait
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_draintarget
+                  name: Drain target
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_pumpspeed
+                  name: Pump speed
+                  delay: 5000
+                  speed: 250
+                - type: custom:numberbox-card
+                  entity: number.gbox420_bucket[[bucket]]_pumptimeout
+                  name: Pump timeout
+                  delay: 5000
+                  speed: 250
+          card_mod:
+            style: |
+              ha-card {
+                white-space: nowrap;
+                border-bottom-left-radius: 0px;
+                border-bottom-right-radius: 0px;
+              }
+        - type: custom:mini-graph-card
+          entities:
+            - entity: sensor.gbox420_bucket[[bucket]]_weight
+              name: Weight
+              color: '#ff9800'
+            - entity: sensor.gbox420_bucket[[bucket]]_dryweight
+              name: Dry Limit
+              color: '#ff5252'
+            - entity: sensor.gbox420_bucket[[bucket]]_wetweight
+              name: Wet Limit
+              color: '#072deb'
+          line_width: 2
+          hours_to_show: 48
+          smoothing: false
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: true
+            fill: false
+            labels: true
+          card_mod:
+            style: |
+              ha-card {
+                border-top-left-radius: 0px;
+                border-top-right-radius: 0px;
+                margin-top: -16px;
+              }
+              .header {
+                display: none;
+              }
+              .graph__legend {
+                font-size: 10px;
+                margin-top: -10px;
+                padding-bottom: 8px;
+              }
+views:
+  - path: HomeAssistant
+    title: Home Assistant
+    icon: mdi:home-assistant
+    badges: []
+    cards:
+      - type: custom:stack-in-card
+        cards:
+          - type: markdown
+            content: >
+              {% set last = states.sensor.gbox420_hempy_modulestate.last_updated
+              %} {% set age = (as_timestamp(now()) - as_timestamp(last)) | int
+              %} {% if age < 60 %}
+                {% set time_ago = age ~ ' sec ago' %}
+              {% elif age < 3600 %}
+                {% set time_ago = (age / 60) | int ~ ' min ago' %}
+              {% else %}
+                {% set time_ago = (age / 3600) | int ~ ' h ago' %}
+              {% endif %} {% set events = states('text.gbox420_eventlog') %} {%
+              if age > 600 %}
+                <font color="#ff4d4d"><b>❌ OFFLINE ({{ time_ago }})</b><br> {{ events }}</font>
+              {% else %}
+                <font color="#2ecc71"><b>✅ ONLINE ({{ time_ago }})</b></font>
+                {{ events }}
+              {% endif %}
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_hempy_modulestate
+            name: Modules
+            secondary_info: last-updated
+            icon: mdi:widgets
+            show_state: false
+            entities:
+              - entity: sensor.gbox420_hempy_modulestate
+                name: Hempy
+              - entity: sensor.gbox420_reservoir_modulestate
+                name: Reservoir
+              - entity: sensor.gbox420_aero1_modulestate
+                name: Aeroponics
+                styles:
+                  padding-right: 15px
+          - type: entities
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_main_message
+                name: " "
+                icon: none
+                show_state: false
+                entities:
+                  - icon: mdi:check-all
+                    name: Acknowledge
+                    hide_if: 'False'
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      service_data:
+                        entity_id: button.gbox_acknowledge
+                  - icon: mdi:google-spreadsheet
+                    name: Sheets report
+                    tap_action:
+                      action: call-service
+                      service: mqtt.publish
+                      service_data:
+                        topic: Gbox420CMD/SheetsRep
+                        payload: ''
+                  - icon: mdi:refresh
+                    name: Refresh
+                    tap_action:
+                      action: call-service
+                      service: mqtt.publish
+                      service_data:
+                        topic: Gbox420CMD/Refresh
+                        payload: ''
+                    styles:
+                      padding-right: 15px
+            card_mod:
+              style: |
+                ha-card {
+                  border-top: none;
+                }
+                .card-content {
+                  padding: 0px;
+                }
+          - type: markdown
+            content: >
+              {% set history = state_attr('sensor.gbox420_main_message',
+              'history') or [] %}
+
+              {% for msg in history %}
+
+              <div style="font-size: 12px; line-height: 1.4; padding: 1px 0;">{{
+              msg }}</div>
+
+              {% endfor %}
+            card_mod:
+              style: |
+                ha-card {
+                  background: transparent;
+                  border-top: none;
+                  padding: 0 12px 4px;
+                }
+                .card-content {
+                  padding: 4px 0 !important;
+                }
+      - type: vertical-stack
+        cards:
+          - type: entities
+            state_color: true
+            show_header_toggle: false
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_external_humidity
+                name: Temp & Humidity
+                secondary_info: last-updated
+                state_header: External
+                entities:
+                  - entity: sensor.gbox420_internal_temp
+                    name: Internal
+                  - entity: sensor.gbox420_external_temp
+                    name: External
+                  - entity: sensor.gbox420_internal_humidity
+                    name: Internal
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_internal_fan
+                name: Internal Fan
+                state_header: State
+                entities:
+                  - icon: mdi:fan-off
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanI_O
+                        data: 'OFF'
+                  - icon: mdi:fan-speed-1
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanI_L
+                        data: LOW
+                  - icon: mdi:fan-speed-2
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanI_H
+                        data: HIGH
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_exhaust_fan
+                name: Exhaust Fan
+                state_header: State
+                entities:
+                  - icon: mdi:fan-off
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanE_O
+                        data: 'OFF'
+                  - icon: mdi:fan-speed-1
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanE_L
+                        data: LOW
+                  - icon: mdi:fan-speed-2
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: FanE_H
+                        data: HIGH
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                  border-bottom-left-radius: 0px;
+                  border-bottom-right-radius: 0px;
+                }
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.gbox420_internal_temp
+                name: Internal Temp
+                color: '#ff9800'
+              - entity: sensor.gbox420_external_temp
+                name: External Temp
+                color: '#d4d433'
+              - entity: sensor.gbox420_internal_humidity
+                name: Internal Humidity
+                color: '#072deb'
+                y_axis: secondary
+              - entity: sensor.gbox420_external_humidity
+                name: External Humidity
+                color: '#03a9f4'
+                y_axis: secondary
+            line_width: 3
+            hours_to_show: 48
+            smoothing: false
+            show:
+              name: false
+              icon: false
+              state: false
+              legend: true
+              fill: false
+            card_mod:
+              style: |
+                ha-card {
+                  border-top-left-radius: 0px;
+                  border-top-right-radius: 0px;
+                  margin-top: -16px;
+                }
+                .graph__legend {
+                  font-size: 10px;
+                  line-height: 10px;
+                  margin-top: -10px;
+                }
+                .header {
+                  display: none;
+                }
+      - type: entities
+        entities:
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_power1_current
+            secondary_info: last-updated
+            name: AC Power
+            state_header: Current
+            icon: mdi:lightning-bolt
+            entities:
+              - entity: sensor.gbox420_power1_power
+                name: Power
+              - entity: sensor.gbox420_power1_energy
+                name: Energy
+              - entity: sensor.gbox420_power1_voltage
+                name: Voltage
+      - type: vertical-stack
+        cards:
+          - type: entities
+            show_header_toggle: false
+            state_color: true
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_waste_weight
+                name: Reservoir
+                secondary_info: last-updated
+                icon: mdi:cup-water
+                show_state: false
+                entities:
+                  - entity: sensor.gbox420_reservoir_weight
+                    name: Weight
+                  - entity: sensor.gbox420_reservoir_watertemp
+                    name: Temp
+                  - entity: sensor.gbox420_waste_weight
+                    name: Waste
+              - type: custom:multiple-entity-row
+                entity: switch.gbox420_airpump
+                name: false
+                icon: none
+                toggle: true
+                entities:
+                  - entity: sensor.gbox420_reservoir_tds
+                    name: TDS
+                  - entity: sensor.gbox420_reservoir_ph
+                    name: pH
+                  - entity: switch.gbox420_airpump
+                    name: AirPump
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                  border-bottom-left-radius: 0px;
+                  border-bottom-right-radius: 0px;
+                }
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.gbox420_reservoir_weight
+                name: Res Weight
+                color: '#0d47a1'
+              - entity: sensor.gbox420_waste_weight
+                name: Waste Weight
+                color: '#ff9800'
+            line_width: 2
+            hours_to_show: 48
+            points_per_hour: 12
+            smoothing: false
+            show:
+              name: false
+              icon: false
+              state: false
+              legend: true
+              fill: true
+            card_mod:
+              style: |
+                ha-card {
+                  border-top-left-radius: 0px;
+                  border-top-right-radius: 0px;
+                  margin-top: -16px;
+                }
+                .header {
+                  display: none;
+                }
+                .graph__legend {
+                  font-size: 10px;
+                  margin-top: -10px;
+                  padding-bottom: 8px;
+                }
+      - type: entities
+        state_color: true
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_main_lightsensor1_reading
+            name: Light Sensor
+            icon: mdi:theme-light-dark
+            state_header: Analog
+            entities:
+              - entity: sensor.gbox420_main_lightsensor1_darkbright
+                name: Digital
+        footer:
+          type: graph
+          entity: sensor.gbox420_main_lightsensor1_reading
+          detail: 2
+          hours_to_show: 48
+        card_mod:
+          style: |
+            ha-card {
+              white-space: nowrap;
+            }
+      - type: entities
+        entities:
+          - type: custom:multiple-entity-row
+            entity: switch.gbox420_light1_state
+            name: Light 1 State
+            secondary_info: last-updated
+            toggle: true
+            entities:
+              - entity: sensor.gbox420_light1_currentbrightness
+                name: Current brightness
+          - type: custom:multiple-entity-row
+            entity: switch.gbox420_light1_timer
+            name: Timer schedule
+            toggle: true
+            entities:
+              - entity: sensor.gbox420_light1_ontime
+                name: 'On'
+              - entity: sensor.gbox420_light1_offtime
+                name: 'Off'
+          - type: custom:fold-entity-row
+            open: false
+            head:
+              type: section
+              label: Settings
+            entities:
+              - type: custom:numberbox-card
+                entity: number.gbox420_light1_brightness
+                name: Brightness
+                delay: 5000
+                speed: 250
+              - type: custom:stack-in-card
+                mode: horizontal
+                cards:
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light1_ontimehour
+                    name: 'On'
+                    delay: 5000
+                    speed: 250
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light1_ontimeminute
+                    name: ':'
+                    icon: false
+                    delay: 5000
+                    speed: 250
+                card_mod:
+                  style: |
+
+                    ha-card {
+
+                      box-shadow: none;
+
+                      border: none;
+
+                    }
+              - type: custom:stack-in-card
+                mode: horizontal
+                border: false
+                cards:
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light1_offtimehour
+                    name: 'Off'
+                    delay: 5000
+                    speed: 250
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light1_offtimeminute
+                    name: ':'
+                    icon: false
+                    delay: 5000
+                    speed: 250
+                card_mod:
+                  style: |
+
+                    ha-card {
+
+                      box-shadow: none;
+
+                      border: none;
+
+                    }
+        show_header_toggle: false
+        state_color: true
+      - type: entities
+        entities:
+          - type: custom:multiple-entity-row
+            entity: switch.gbox420_light2_state
+            name: Light 2 State
+            secondary_info: last-updated
+            toggle: true
+            entities:
+              - entity: sensor.gbox420_light2_currentbrightness
+                name: Current brightness
+          - type: custom:multiple-entity-row
+            entity: switch.gbox420_light2_timer
+            name: Timer schedule
+            toggle: true
+            entities:
+              - entity: sensor.gbox420_light2_ontime
+                name: 'On'
+              - entity: sensor.gbox420_light2_offtime
+                name: 'Off'
+          - type: custom:fold-entity-row
+            open: false
+            head:
+              type: section
+              label: Settings
+            entities:
+              - type: custom:numberbox-card
+                entity: number.gbox420_light2_brightness
+                name: Brightness
+                delay: 5000
+                speed: 250
+              - type: custom:stack-in-card
+                mode: horizontal
+                cards:
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light2_ontimehour
+                    name: 'On'
+                    delay: 5000
+                    speed: 250
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light2_ontimeminute
+                    name: ':'
+                    icon: false
+                    delay: 5000
+                    speed: 250
+                card_mod:
+                  style: |
+                    ha-card {
+                      box-shadow: none;
+                      border: none;
+                    }
+              - type: custom:stack-in-card
+                mode: horizontal
+                border: false
+                cards:
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light2_offtimehour
+                    name: 'Off'
+                    delay: 5000
+                    speed: 250
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_light2_offtimeminute
+                    name: ':'
+                    icon: false
+                    delay: 5000
+                    speed: 250
+                card_mod:
+                  style: |
+                    ha-card {
+                      box-shadow: none;
+                      border: none;
+                    }
+        show_header_toggle: false
+        state_color: true
+      - type: vertical-stack
+        cards:
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '1'
+              - title: Hempy 1
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '2'
+              - title: Hempy 2
+      - type: vertical-stack
+        cards:
+          - type: entities
+            show_header_toggle: false
+            state_color: true
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_aero1_weight
+                name: Aeroponics
+                secondary_info: last-updated
+                icon: mdi:sprinkler-variant
+                state_header: Weight
+                entities:
+                  - entity: sensor.gbox420_aero1_state
+                    name: State
+                  - entity: sensor.gbox420_aero1_pumpstate
+                    name: Pump
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_aero1_pressure
+                name: false
+                show_state: false
+                icon: none
+                card_mod:
+                  style:
+                    hui-generic-entity-row $: |
+                      .info { display: none; }
+                    .: |
+                      div.entities-row { 
+                        justify-content: flex-start !important;
+                        width: 100%;
+                      } div.entities-row div.entity:nth-child(4) {
+                        margin-left: auto;
+                      } div.entities-row div.entity {
+                        margin-right: 15px;
+                      }
+                entities:
+                  - type: button
+                    icon: mdi:water
+                    name: Spray
+                    tap_action:
+                      action: call-service
+                      service: mqtt.publish
+                      service_data:
+                        topic: Gbox420CMD/Aero1_SprayNow
+                  - type: button
+                    icon: mdi:water-outline
+                    name: Stop
+                    tap_action:
+                      action: call-service
+                      service: mqtt.publish
+                      service_data:
+                        topic: Gbox420CMD/Aero1_SprayOff
+                  - type: button
+                    icon: mdi:water-off
+                    name: Disable
+                    tap_action:
+                      action: call-service
+                      service: mqtt.publish
+                      service_data:
+                        topic: Gbox420CMD/Aero1_SprayDis
+                  - entity: sensor.gbox420_aero1_pressure
+                    name: Pressure
+                  - entity: sensor.gbox420_aero1_lastspray
+                    name: Last spray
+                  - entity: sensor.gbox420_aero1_lastsraytime
+                    name: Spray time
+              - type: custom:fold-entity-row
+                open: false
+                head:
+                  type: section
+                  label: Settings
+                entities:
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_minpressure
+                    name: Minimum pressure
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_maxpressure
+                    name: Maximum pressure
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_dayinterval
+                    name: Spray interval day
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_nightinterval
+                    name: Spray interval night
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_sprayduration
+                    name: Spray duration
+                  - type: custom:multiple-entity-row
+                    entity: sensor.gbox420_aero1_pressure
+                    name: Pump
+                    show_state: false
+                    icon: mdi:water-pump
+                    entities:
+                      - type: button
+                        icon: mdi:water-plus
+                        name: Refill
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_Refill
+                      - type: button
+                        icon: mdi:water-minus
+                        name: Drain
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_Drain
+                      - type: button
+                        icon: mdi:water-sync
+                        name: Mix
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_PumpDis
+                      - type: button
+                        icon: mdi:power
+                        name: 'On'
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_PumpOn
+                      - type: button
+                        icon: mdi:power-off
+                        name: 'Off'
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_PumpOff
+                      - type: button
+                        icon: mdi:cancel
+                        name: Disable
+                        tap_action:
+                          action: call-service
+                          service: mqtt.publish
+                          service_data:
+                            topic: Gbox420CMD/Aero1_PumpDis
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_pumpspeed
+                    name: Speed
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_pumpprimingtime
+                    name: Priming time
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_aero1_pumptimeout
+                    name: Timeout
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                  border-bottom-left-radius: 0px;
+                  border-bottom-right-radius: 0px;
+                }
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.gbox420_aero1_pressure
+                name: Pressure
+                color: '#ff9800'
+              - entity: number.gbox420_aero1_minpressure
+                name: Min
+                color: '#ff5252'
+              - entity: number.gbox420_aero1_maxpressure
+                name: Max
+                color: '#448aff'
+              - entity: sensor.gbox420_aero1_weight
+                name: Weight
+                color: '#4caf50'
+                y_axis: secondary
+            line_width: 2
+            hours_to_show: 48
+            points_per_hour: 20
+            smoothing: false
+            show:
+              name: false
+              icon: false
+              state: false
+              legend: true
+              fill: false
+            card_mod:
+              style: |
+                ha-card {
+                  border-top-left-radius: 0px;
+                  border-top-right-radius: 0px;
+                  margin-top: -16px;
+                }
+                .header {
+                  display: none;
+                }
+                .graph__legend {
+                  font-size: 10px;
+                  margin-top: -10px;
+                  padding-bottom: 8px;
+                }  
+  - title: Node-RED
+    path: NodeRED
+    panel: true
+    icon: mdi:sitemap
+    badges: []
+    cards:
+      - type: iframe
+        url: https://growboxguy.duckdns.org:15100/endpoint/ui
+        aspect_ratio: 100%
+  - panel: true
+    title: Grafana
+    path: Grafana
+    icon: mdi:chart-histogram
+    cards:
+      - type: iframe
+        url: https://growboxguy.duckdns.org:13100/api/hassio_ingress/MzjXsP-Fk5mGMhAWsCLQbECztrdRfR9ngq-LA-2sl74/public-dashboards/653aae89cb8f4a9da29e44f7fa4396b4?orgId=1&refresh=5s&from=now-7d&to=now&theme=dark
+    type: panel
+  - title: Google Sheets
+    path: GoogleSheets
+    panel: true
+    icon: mdi:google-spreadsheet
+    badges: []
+    cards:
+      - type: iframe
+        url: https://docs.google.com/spreadsheets/d/162557mj4XdpdER_PC6Kbq_GGUgc5nV-MYzr7J0Ims4Q/edit#gid=247713073
+        aspect_ratio: 100%

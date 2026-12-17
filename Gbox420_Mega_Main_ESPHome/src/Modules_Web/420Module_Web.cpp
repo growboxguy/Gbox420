@@ -8,7 +8,6 @@ static char Logs[LogDepth][MaxWordLength]; ///< two dimensional array for storin
  */
 Module_Web::Module_Web(const __FlashStringHelper *Name) : Common(Name), Module(Name)
 {
-  
 }
 
 /**

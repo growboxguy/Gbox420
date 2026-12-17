@@ -1,18 +1,10 @@
 #include "Helpers.h"
 
-///< Debug
-
-int freeMemory()
+int getFreeMemory()
 {
   char top;
   extern int __heap_start, *__brkval;
   return (int)&top - (__brkval == 0 ? (int)&__heap_start : (int)__brkval);
-}
-
-void getFreeMemory()
-{
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Free bytes: %d"), freeMemory());
-  logToSerials(ShortMessage, true, 0);
 }
 
 ///< Conversions
