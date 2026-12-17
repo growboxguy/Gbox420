@@ -15,18 +15,18 @@ public:
   void report() override;
   void refresh_Sec() override; ///< Handles the dimming timeout, the timer and the relay
 
-  void setBrightness(uint8_t NewBrightness, bool LogThis, bool StoreSetting); ///< 0-100%
+  void setBrightness(int NewBrightness, bool LogThis, bool StoreSetting); ///< 0-100%, other values are limited
   void setLightOnOff(bool NewStatus, bool LogThis);
   void dimLightsOnOff();                ///< Temporarily dim the lights while working on the plants
-  void setDimDuration(int NewDuration); ///< Length of the temporary dimming in minutes
+  void setDimDuration(int NewDuration); ///< Length of the temporary dimming in minutes, limited to 1-255
 
   void setTimerOnOff(bool TimerState);
-  void setOnTime(char *OnTime); ///< Format: hhmm (24h), example: 0420
-  void setOnHour(uint8_t NewHour);
-  void setOnMinute(uint8_t NewMinute);
-  void setOffTime(char *OffTime); ///< Format: hhmm (24h), example: 1620
-  void setOffHour(uint8_t NewHour);
-  void setOffMinute(uint8_t NewMinute);
+  void setOnTime(const char *OnTime);   ///< Format: hhmm (24h), example: 0420. Invalid input is ignored
+  void setOnHour(int NewHour);          ///< Limited to 0-23
+  void setOnMinute(int NewMinute);      ///< Limited to 0-59
+  void setOffTime(const char *OffTime); ///< Format: hhmm (24h), example: 1620. Invalid input is ignored
+  void setOffHour(int NewHour);         ///< Limited to 0-23
+  void setOffMinute(int NewMinute);     ///< Limited to 0-59
 
   bool getStatus();
   int getBrightness();

@@ -2,15 +2,17 @@
  *  \brief     Set of common functions any class can use
  *  \details   Number conversions are written into the ShortMessage global char array.
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
+ *  \attention Every function returns a pointer to a shared buffer: the result is overwritten by the next call
+ *             of the same kind. Do not use two results of the same kind in one snprintf() call.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
  
 #pragma once
  
-#include "Arduino.h"
-#include "TimeLib.h" // Keeping track of time
-#include "avr/wdt.h" // Watchdog timer
+#include <Arduino.h>
+#include <TimeLib.h>   // Keeping track of time
+#include <avr/wdt.h>   // Watchdog timer
 #include "../SerialLog.h"
 #include "../Settings.h" // Storing/reading defaults
  
@@ -33,6 +35,7 @@ float convertBetweenTempUnits(float Value);
 float convertBetweenPressureUnits(float Value);
 void appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix = "");
 void appendText(const char *Text);
+bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
  
 ///< Numbers to text - result is in ShortMessage
 char *toText(const __FlashStringHelper *FlashText);
@@ -71,8 +74,8 @@ char *toText_hempyState(HempyStates State);
 char *toText_lightState(LightStates State);
  
 ///< Text to values
-bool toBool(char *Boolean);
-int toInt(char *Integer);
-float toFloat(char *Float);
+bool toBool(const char *Boolean);
+int toInt(const char *Integer);
+float toFloat(const char *Float);
 int roundToTenth(int Number);
  

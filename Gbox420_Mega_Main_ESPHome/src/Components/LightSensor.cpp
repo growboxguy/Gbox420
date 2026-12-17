@@ -41,24 +41,26 @@ void LightSensor::triggerCalibration()
 void LightSensor::calibrate()
 {
   CalibrateRequested = false;
+  if (LightSource == nullptr) // No light source to measure
+    return;
+
   bool LastStatus = LightSource->getStatus();
-  uint8_t LastBrightness = LightSource->getBrightness();
 
   LightSource->setLightOnOff(false, false); // Reading in darkness
+  wdt_reset();
   delay(CalibrationDelayMs);
   Readings[0] = readLight();
 
   LightSource->setLightOnOff(true, false);
   for (uint8_t i = 1; i < ReadingCount; i++) // 0%, 10% .. 100%
   {
-    LightSource->setBrightness((i - 1) * 10, false, false);
+    LightSource->setBrightness((i - 1) * 10, false, false); // Not stored, the saved brightness is untouched
     wdt_reset();
     delay(CalibrationDelayMs);
     Readings[i] = readLight();
   }
 
-  LightSource->setBrightness(LastBrightness, false, false);
-  LightSource->setLightOnOff(LastStatus, false);
+  LightSource->setLightOnOff(LastStatus, false); // Also re-applies the saved brightness
 
   logToSerials(getName(F("calibrated")), true, 1);
   getCalibrationReadings();
@@ -81,8 +83,4 @@ int LightSensor::readLight() { return 1023 - analogRead(AnalogPin); }
 int LightSensor::getReading() { return LightReading; }
 bool LightSensor::getDark() { return Dark; }
 char *LightSensor::getDarkText(bool UseWords) { return UseWords ? toText_yesNo(Dark) : toText(Dark); }
-
-char *LightSensor::getReadingText()
-{
-    return toText(LightReading);
-}
+char *LightSensor::getReadingText() { return toText(LightReading); }

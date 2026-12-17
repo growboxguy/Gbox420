@@ -9,6 +9,7 @@ Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSet
   pinMode(Pin, OUTPUT);
   pinMode(LED_BUILTIN, OUTPUT);
   Parent->addToRefreshQueue_Sec(this);
+  Parent->addToReportQueue(this);
   checkEvents();
 }
 

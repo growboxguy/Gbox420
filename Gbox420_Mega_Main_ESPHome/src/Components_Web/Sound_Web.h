@@ -5,7 +5,7 @@
 #include "../Components/Sound.h"
 
 ///< Sound feedback buzzer - remote commands from ESPHome
-///< Commands: E <0/1> (sound on/off), Ee (easter egg)
+///< Commands: E <0/1> (sound on/off, no value toggles), EE (easter egg)
 
 class Sound_Web : public Common_Web, public Sound
 {

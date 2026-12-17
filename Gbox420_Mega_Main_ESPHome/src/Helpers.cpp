@@ -1,4 +1,5 @@
 #include "Helpers.h"
+#include <stdarg.h>
  
 int getFreeMemory()
 {
@@ -6,17 +7,31 @@ int getFreeMemory()
   extern int __heap_start, *__brkval;
   return (int)&top - (__brkval == 0 ? (int)&__heap_start : (int)__brkval);
 }
-
+ 
 void appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix)
 {
   size_t len = strlen(LongMessage);
+  if (len + 1 >= LongMessageLength) ///< Buffer already full, (LongMessageLength - len) would be 0 or underflow
+    return;
   snprintf_P(LongMessage + len, LongMessageLength - len, PSTR(",\"%S%s\":\"%s\""), (PGM_P)Key, Suffix, Value);
 }
-
+ 
 void appendText(const char *Text)
 {
   strlcat_P(LongMessage, PSTR(" "), LongMessageLength);
   strlcat(LongMessage, Text, LongMessageLength);
+}
+ 
+/** printf style append to LongMessage. Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
+void appendFormat_P(PGM_P Format, ...)
+{
+  size_t len = strlen(LongMessage);
+  if (len + 1 >= LongMessageLength) ///< Buffer already full
+    return;
+  va_list Arguments;
+  va_start(Arguments, Format);
+  vsnprintf_P(LongMessage + len, LongMessageLength - len, Format, Arguments);
+  va_end(Arguments);
 }
  
 ///< Conversions
@@ -24,15 +39,15 @@ void appendText(const char *Text)
 float convertBetweenTempUnits(float Value)
 {
   if (Metric)
-    return round((Value - 32) * 55.555555) / 100.0;
-  return round(Value * 180 + 3200.0) / 100.0;
+    return round((Value - 32.0f) * 55.555555f) / 100.0f; ///< °F to °C, 2 decimals
+  return round(Value * 180.0f + 3200.0f) / 100.0f;        ///< °C to °F, 2 decimals
 }
  
 float convertBetweenPressureUnits(float Value)
 {
   if (Metric)
-    return round(Value / 0.145038) / 100.0;
-  return round(Value * 1450.38) / 100.0;
+    return round(Value / 0.145038f) / 100.0f; ///< psi to bar, 2 decimals
+  return round(Value * 1450.38f) / 100.0f;    ///< bar to psi, 2 decimals
 }
  
 ///< Text formatting
@@ -40,7 +55,7 @@ float convertBetweenPressureUnits(float Value)
 /** Copies a state name from Flash into its own buffer, leaving ShortMessage untouched */
 static char *toLabel(const __FlashStringHelper *FlashText)
 {
-  static char Label[16];
+  static char Label[16]; ///< Longest label: BYPASSCLOSE (11 characters)
   strlcpy_P(Label, (PGM_P)FlashText, sizeof(Label));
   return Label;
 }
@@ -49,7 +64,7 @@ static char *toLabel(const __FlashStringHelper *FlashText)
 static char *withUnit(float Number, const __FlashStringHelper *Unit)
 {
   dtostrf(Number, 4, 2, ShortMessage);
-  strcat_P(ShortMessage, (PGM_P)Unit);
+  strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;
 }
  
@@ -57,7 +72,7 @@ static char *withUnit(float Number, const __FlashStringHelper *Unit)
 static char *withUnit(int Number, const __FlashStringHelper *Unit)
 {
   itoa(Number, ShortMessage, 10);
-  strcat_P(ShortMessage, (PGM_P)Unit);
+  strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;
 }
  
@@ -88,7 +103,7 @@ char *toText(unsigned int Number)
 char *toText(float Number)
 {
   if (isnan(Number))
-    Number = -1.0;
+    Number = -1.0f;
   dtostrf(Number, 4, 2, ShortMessage); ///< Minimum 4 characters, 2 decimals
   return ShortMessage;
 }
@@ -101,7 +116,7 @@ char *toText(double Number)
 char *toText_floatDecimals(float Number)
 {
   if (isnan(Number))
-    Number = -1.0;
+    Number = -1.0f;
   dtostrf(Number, 8, 6, ShortMessage); ///< Minimum 8 characters, 6 decimals
   return ShortMessage;
 }
@@ -115,16 +130,35 @@ char *toText(int Number1, const char *Separator, int Number2)
 char *toText(float Number1, const char *Separator, float Number2)
 {
   char Number2Char[WordLength];
-  dtostrf(isnan(Number2) ? -1.0 : Number2, 4, 2, Number2Char);
+  dtostrf(isnan(Number2) ? -1.0f : Number2, 4, 2, Number2Char);
   toText(Number1);
   strlcat(ShortMessage, Separator, ShortMessageLength);
   strlcat(ShortMessage, Number2Char, ShortMessageLength);
   return ShortMessage;
 }
+
+/** Parses "hhmm" (example: 0420). Returns false and leaves Hour and Minute untouched on invalid input */
+bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
+{
+  if (Text == nullptr || strlen(Text) != 4)
+    return false;
+  for (uint8_t i = 0; i < 4; i++)
+  {
+    if (Text[i] < '0' || Text[i] > '9')
+      return false;
+  }
+  uint8_t ParsedHour = (Text[0] - '0') * 10 + (Text[1] - '0');
+  uint8_t ParsedMinute = (Text[2] - '0') * 10 + (Text[3] - '0');
+  if (ParsedHour > 23 || ParsedMinute > 59)
+    return false;
+  Hour = ParsedHour;
+  Minute = ParsedMinute;
+  return true;
+}
  
 char *toText_time(uint8_t Hour, uint8_t Minute)
 {
-  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%02u:%02u"), Hour, Minute);
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%02u:%02u"), (unsigned int)Hour, (unsigned int)Minute);
   return ShortMessage;
 }
  
@@ -247,22 +281,25 @@ char *toText_lightState(LightStates State)
  
 ///< Converting text to value
  
-bool toBool(char *Boolean)
+bool toBool(const char *Boolean)
 {
+  if (Boolean == nullptr)
+    return false;
   return strcmp_P(Boolean, PSTR("on")) == 0 || strcmp_P(Boolean, PSTR("1")) == 0 ||
          strcmp_P(Boolean, PSTR("true")) == 0 || strcmp_P(Boolean, PSTR("yes")) == 0;
 }
  
-int toInt(char *Integer) { return atoi(Integer); }
+int toInt(const char *Integer) { return Integer == nullptr ? 0 : atoi(Integer); }
  
-float toFloat(char *Float) { return atof(Float); }
+float toFloat(const char *Float) { return Float == nullptr ? 0.0f : atof(Float); }
  
 ///< Rounding numbers
  
+/** Rounds to the nearest multiple of 10, a tie (5) rounds towards zero: 5 -> 0, 6 -> 10, -5 -> 0, -6 -> -10 */
 int roundToTenth(int Number)
 {
-  int SmallerMultiple = (Number / 10) * 10;
-  int LargerMultiple = SmallerMultiple + 10;
-  return (Number - SmallerMultiple > LargerMultiple - Number) ? LargerMultiple : SmallerMultiple;
+  if (Number < 0)
+    return -roundToTenth(-Number);
+  return ((Number + 4) / 10) * 10;
 }
  

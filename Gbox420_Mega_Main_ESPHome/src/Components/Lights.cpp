@@ -38,10 +38,9 @@ void Lights::refresh_Sec()
  * @brief Report current state in a JSON format to the serial output
  */
 void Lights::report()
-  
 {
   snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02u:%02u\",\"Of\":\"%02u:%02u\"}}"),
+             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02d:%02d\",\"Of\":\"%02d:%02d\"}}"),
              (PGM_P)Name, Status, Status ? Brightness : 0, Brightness, TimerEnabled,
              OnHour, OnMinute, OffHour, OffMinute);
   logToSerials(LongMessage, true, 0);
@@ -60,9 +59,9 @@ void Lights::setLightOnOff(bool NewStatus, bool LogThis)
   playSound(Status);
 }
 
-void Lights::setBrightness(uint8_t NewBrightness, bool LogThis, bool StoreSetting)
+void Lights::setBrightness(int NewBrightness, bool LogThis, bool StoreSetting)
 {
-  NewBrightness = min(NewBrightness, (uint8_t)100);
+  NewBrightness = constrain(NewBrightness, 0, 100); // int: a uint8_t would wrap 256 to 0 before the limit
   if (StoreSetting)
     Brightness = NewBrightness;
 
@@ -71,9 +70,7 @@ void Lights::setBrightness(uint8_t NewBrightness, bool LogThis, bool StoreSettin
   analogWrite(DimmingPin, map(NewBrightness, 0, 100, MaxDuty, 0));
 
   if (LogThis)
-  {
     logToSerials(getName(F("brightness updated")), true, 1);
-  }
 }
 
 void Lights::dimLightsOnOff()
@@ -89,7 +86,7 @@ void Lights::dimLightsOnOff()
 
 void Lights::setDimDuration(int NewDuration)
 {
-  DimmingDuration = NewDuration;
+  DimmingDuration = constrain(NewDuration, 1, 255); // 0 would end the dimming immediately, the setting is a uint8_t
   logToSerials(getName(F("dimming updated")), true, 1);
 }
 
@@ -118,53 +115,55 @@ void Lights::checkTimer()
 void Lights::setTimerOnOff(bool TimerState)
 {
   TimerEnabled = TimerState;
-  snprintf(LongMessage, sizeof(LongMessage),
-         "{\"%s %s\"}",
-         getName(F("timer"), true),
-         toText_enabledDisabled(TimerEnabled));
+  snprintf_P(LongMessage, LongMessageLength,
+             PSTR("{\"%s %s\"}"),
+             getName(F("timer"), true),
+             toText_enabledDisabled(TimerEnabled));
   logToSerials(LongMessage, true, 1);
   playSound(TimerEnabled);
   checkTimer();
 }
 
-void Lights::setOnTime(char *OnTime)
+void Lights::setOnTime(const char *OnTime)
 {
-  if (strlen(OnTime) != 4)
-    return;
-  int Value = atoi(OnTime); // hhmm
-  setOnHour(Value / 100);
-  setOnMinute(Value % 100);
+  uint8_t Hour, Minute;
+  if (parseTime(OnTime, Hour, Minute))
+  {
+    setOnHour(Hour);
+    setOnMinute(Minute);
+  }
 }
 
-void Lights::setOffTime(char *OffTime)
+void Lights::setOffTime(const char *OffTime)
 {
-  if (strlen(OffTime) != 4)
-    return;
-  int Value = atoi(OffTime);
-  setOffHour(Value / 100);
-  setOffMinute(Value % 100);
+  uint8_t Hour, Minute;
+  if (parseTime(OffTime, Hour, Minute))
+  {
+    setOffHour(Hour);
+    setOffMinute(Minute);
+  }
 }
 
-void Lights::setOnHour(uint8_t NewHour)
+void Lights::setOnHour(int NewHour)
 {
-  OnHour = NewHour;
+  OnHour = constrain(NewHour, 0, 23);
 }
 
-void Lights::setOnMinute(uint8_t NewMinute)
+void Lights::setOnMinute(int NewMinute)
 {
-  OnMinute = NewMinute;
+  OnMinute = constrain(NewMinute, 0, 59);
   logToSerials(getName(F("ON time updated")), true, 1);
   playSound(true);
 }
 
-void Lights::setOffHour(uint8_t NewHour)
+void Lights::setOffHour(int NewHour)
 {
-  OffHour = NewHour;
+  OffHour = constrain(NewHour, 0, 23);
 }
 
-void Lights::setOffMinute(uint8_t NewMinute)
+void Lights::setOffMinute(int NewMinute)
 {
-  OffMinute = NewMinute;
+  OffMinute = constrain(NewMinute, 0, 59);
   logToSerials(getName(F("OFF time updated")), true, 1);
   playSound(true);
 }
@@ -173,26 +172,17 @@ void Lights::setOffMinute(uint8_t NewMinute)
 
 bool Lights::getStatus() { return Status; }
 int Lights::getBrightness() { return Brightness; }
+char *Lights::getStatusText() { return toText(Status); }
 char *Lights::getTimerOnOffText() { return toText(TimerEnabled); }
 char *Lights::getOnTimeText() { return toText_time(OnHour, OnMinute); }
 char *Lights::getOffTimeText() { return toText_time(OffHour, OffMinute); }
+char *Lights::getBrightnessText() { return toText(Brightness); }
+char *Lights::getCurrentBrightnessText() { return toText(Status ? Brightness : 0); }
 
 char *Lights::getStateText()
 {
   return toText_lightState(Dimmed ? LightStates::DIMMED : Status ? LightStates::TURNEDON
                                                                  : LightStates::TURNEDOFF);
-}
-
-char *Lights::getBrightnessText()
-{
-  itoa(Brightness, ShortMessage, 10);
-  return ShortMessage;
-}
-
-char *Lights::getCurrentBrightnessText()
-{
-  itoa(Status ? Brightness : 0, ShortMessage, 10);
-  return ShortMessage;
 }
 
 ///< Helpers
