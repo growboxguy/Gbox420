@@ -96,10 +96,12 @@ void ReservoirModule_Web::sendMessages()
 /**
  * @brief Send a single command and process the Response received in the Acknowledgement package
  */
+
 ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
 {
+  // Debug logging - kept for future use
+  /*
   ReservoirMessages SequenceIDToSend = ((ReservoirCommonTemplate *)CommandToSend)->SequenceID;
-  ReservoirMessages ReceivedSequenceID = NULL;
   size_t len = 0;
   LongMessage[0] = '\0';
 
@@ -109,28 +111,36 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
     len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
+  */
 
+  ReservoirMessages ReceivedSequenceID = NULL;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
+
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
   {
-    delay(50); ///< give a little time to the nRF024L01+ chip to update the isAckPayloadAvailable flag
+    delay(50); ///< Give the nRF24L01+ chip time to update the isAckPayloadAvailable flag
+
     if (Parent->Wireless->isAckPayloadAvailable())
     {
       OnlineStatus = true;
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((ReservoirCommonTemplate *)ReceivedResponse)->SequenceID;
 
+      // Debug response logging - kept for future use
+      /*
       if (Debug)
       {
         strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(ReceivedSequenceID), MaxShortTextLength);
       }
+      */
 
       switch (ReceivedSequenceID)
       {
       case ReservoirMessages::ReservoirModuleResponse1:
         memcpy(&ReservoirModuleResponse1Received, ReceivedResponse, sizeof(struct ReservoirModuleResponse));
 
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
@@ -138,10 +148,13 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
                             ShortMessage,
                             ReservoirModuleResponse1Received.Status);
         }
+        */
         break;
+
       case ReservoirMessages::ReservoirResponse1:
         memcpy(&ReservoirResponse1Received, ReceivedResponse, sizeof(struct ReservoirResponse));
 
+        /*
         if (Debug)
         {
           char phBuf[12];
@@ -170,58 +183,68 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
                             airTempBuf,
                             humidityBuf);
         }
+        */
+
         if (ReservoirCommand1ToSend.TareWeight || ReservoirCommand1ToSend.TareWeightWR)
         {
           SyncRequested = true; ///< Force another message exchange when a command is active
         }
+
         if (ReservoirResponse1Received.ConfirmTareWeight)
           ReservoirCommand1ToSend.TareWeight = false; // Turn off the Flag once the Receiver confirms processing it
+
         if (ReservoirResponse1Received.ConfirmTareWeightWR)
           ReservoirCommand1ToSend.TareWeightWR = false;
+
         break;
+
       case ReservoirMessages::ReservoirReset:
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< Reset messages does not have any data
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
+        */
         break;
+
       default:
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                             PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
+        */
         break;
       }
+
       LastResponseReceived = millis();
-    }
-    else
-    {
-      if (Debug)
-      {
-        len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                          PSTR(" ; Ack received without data"));
-      }
     }
   }
   else
   {
+    /*
     if (Debug)
     {
       len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                         PSTR(" ; No response"));
     }
-    if (millis() - LastResponseReceived > WirelessReceiveTimeout)
-    {
-      OnlineStatus = false; ///< Comment this out if you have modules that do not return any data
-    }
+    */
   }
 
+  // Check module connection timeout after every wireless exchange
+  if (millis() - LastResponseReceived > WirelessReceiveTimeout)
+  {
+    OnlineStatus = false;
+  }
+
+  /*
   if (Debug && len > 0)
   {
     logToSerials(LongMessage, true, 1);
   }
+  */
 
   return ReceivedSequenceID;
 }

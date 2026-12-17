@@ -51,11 +51,12 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 void MainModule::report()
 {
   snprintf_P(LongMessage, MaxLongTextLength,
-             PSTR("{\"%S\":{\"M\":\"%s\",\"D\":\"%s\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\"}}"),
+             PSTR("{\"%S\":{\"M\":\"%s\",\"D\":\"%s\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\",\"R\":\"%d\"}}"),
              (PGM_P)Name,
              getMetricText(),
              getDebugText(),
-             year(), month(), day(), hour(), minute(), second());
+             year(), month(), day(), hour(), minute(), second(),
+             getFreeMemory());
   logToSerials(LongMessage, true, 0);
 }
 

@@ -1,0 +1,1542 @@
+- trigger:
+    - trigger: event
+      event_type: esphome.gbox_main_message
+
+  sensor:
+        - name: "Gbox420 Main Message"
+          unique_id: gbox420_main_message
+          default_entity_id: sensor.gbox420_main_message
+          icon: mdi:message-text
+          state: >
+            {% set msg = trigger.event.data.get('message') %}
+            {{ msg if msg is string and msg | trim != '' else this.state }}
+          attributes:
+            history: >
+              {% set msg = trigger.event.data.get('message', '') %}
+              {% set old = this.attributes.get('history', []) %}
+              {% if old is string %}
+                {% set old = old | from_json([]) %}
+              {% endif %}
+              {% if msg is string and msg | trim != '' %}
+                {{ ([msg] + old)[:10] | to_json }}
+              {% else %}
+                {{ old | to_json }}
+              {% endif %}
+- trigger:
+    - trigger: event
+      event_type: esphome.gbox_main_json
+
+  sensor:
+    # INTERNAL FAN
+    - name: "Gbox420 Internal Fan"
+      default_entity_id: sensor.gbox420_internal_fan
+      unique_id: gbox420_internal_fan
+      icon: mdi:fan
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {% if 'FanI' in j %}
+          {% set speed = j['FanI'].get('S', 0) | int(0) %}
+          {{ {0: 'OFF', 1: 'LOW', 2: 'HIGH'}.get(speed, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json %}
+          {{ j['FanI'].get('S', 0) | int(0) if 'FanI' in j else this.attributes.get('value') }}
+        timestamp: >
+          {{ now().isoformat() if 'FanI' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # EXTERNAL FAN
+    - name: "Gbox420 Exhaust Fan"
+      default_entity_id: sensor.gbox420_exhaust_fan
+      unique_id: gbox420_exhaust_fan
+      icon: mdi:fan
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {% if 'FanE' in j %}
+          {% set speed = j['FanE'].get('S', 0) | int(0) %}
+          {{ {0: 'OFF', 1: 'LOW', 2: 'HIGH'}.get(speed, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json %}
+          {{ j['FanE'].get('S', 0) | int(0) if 'FanE' in j else this.attributes.get('value') }}
+        timestamp: >
+          {{ now().isoformat() if 'FanE' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # LIGHT SENSOR ANALOG READING
+    - name: "Gbox420 Main LightSensor1 Reading"
+      default_entity_id: sensor.gbox420_main_lightsensor1_reading
+      unique_id: gbox420_main_lightsensor1_reading
+      icon: mdi:brightness-7
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {{ j['Ls1'].get('R', 0) | int(0) if 'Ls1' in j else this.state }}
+      attributes:
+        timestamp: >
+          {{ now().isoformat() if 'Ls1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # LIGHT SENSOR DIGITAL READING
+    - name: "Gbox420 Main LightSensor1 DarkBright"
+      default_entity_id: sensor.gbox420_main_lightsensor1_darkbright
+      unique_id: gbox420_main_lightsensor1_darkbright
+      icon: mdi:theme-light-dark
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {% if 'Ls1' in j %}
+          {{ 'DARK' if j['Ls1'].get('D', 0) | int(0) == 1 else 'BRIGHT' }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json %}
+          {{ j['Ls1'].get('D', 0) | int(0) == 1 if 'Ls1' in j else this.attributes.get('value') }}
+        timestamp: >
+          {{ now().isoformat() if 'Ls1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # INTERNAL TEMPERATURE (DHT1)
+    - name: "Gbox420 Internal Temp"
+      default_entity_id: sensor.gbox420_internal_temp
+      unique_id: gbox420_internal_temp
+      icon: mdi:thermometer
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {{ j['DHT1'].get('T', 0) | float(0) if 'DHT1' in j else this.state }}
+      attributes:
+        timestamp: >
+          {{ now().isoformat() if 'DHT1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # INTERNAL HUMIDITY (DHT1)
+    - name: "Gbox420 Internal Humidity"
+      default_entity_id: sensor.gbox420_internal_humidity
+      unique_id: gbox420_internal_humidity
+      icon: mdi:water-percent
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {{ j['DHT1'].get('H', 0) | float(0) if 'DHT1' in j else this.state }}
+      attributes:
+        timestamp: >
+          {{ now().isoformat() if 'DHT1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # EXTERNAL TEMPERATURE (Res1)
+    - name: "Gbox420 External Temp"
+      default_entity_id: sensor.gbox420_external_temp
+      unique_id: gbox420_external_temp
+      icon: mdi:thermometer
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {{ j['Res1'].get('AT', 0) | float(0) if 'Res1' in j else this.state }}
+      attributes:
+        timestamp: >
+          {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # EXTERNAL HUMIDITY (Res1)
+    - name: "Gbox420 External Humidity"
+      default_entity_id: sensor.gbox420_external_humidity
+      unique_id: gbox420_external_humidity
+      icon: mdi:water-percent
+      device_class: humidity
+      state_class: measurement
+      unit_of_measurement: "%"
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {{ j['Res1'].get('H', 0) | float(0) if 'Res1' in j else this.state }}
+      attributes:
+        timestamp: >
+          {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+    # BUCKET 1 WEIGHT
+    - name: "Gbox420 Bucket1 Weight"
+      default_entity_id: sensor.gbox420_bucket1_weight
+      unique_id: gbox420_bucket1_weight
+      icon: mdi:weight-kilogram
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('WB1', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ now().isoformat() if 'WB1' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 1 WET WEIGHT
+    - name: "Gbox420 Bucket1 WetWeight"
+      default_entity_id: sensor.gbox420_bucket1_wetweight
+      unique_id: gbox420_bucket1_wetweight
+      icon: mdi:water
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('WW1', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ now().isoformat() if 'WW1' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 1 DRY WEIGHT
+    - name: "Gbox420 Bucket1 DryWeight"
+      default_entity_id: sensor.gbox420_bucket1_dryweight
+      unique_id: gbox420_bucket1_dryweight
+      icon: mdi:weight
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('DW1', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ now().isoformat() if 'DW1' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 1 NEXT WATERING
+    - name: "Gbox420 Bucket1 NextWatering"
+      default_entity_id: sensor.gbox420_bucket1_nextwatering
+      unique_id: gbox420_bucket1_nextwatering
+      icon: mdi:water-alert
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set wet = b.get('WB1', this.attributes.get('weight')) | float(none) %}
+        {% set dry = b.get('DW1', this.attributes.get('dry_weight')) | float(none) %}
+        {% if wet is not none and dry is not none %}
+          {{ (wet - dry) | round(2) }}
+        {% else %}
+          {{ this.state | float(none) }}
+        {% endif %}
+      attributes:
+        weight: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ b.get('WB1', this.attributes.get('weight')) | float(none) }}
+        dry_weight: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ b.get('DW1', this.attributes.get('dry_weight')) | float(none) }}
+
+    # BUCKET 1 STATE
+    - name: "Gbox420 Bucket1 State"
+      default_entity_id: sensor.gbox420_bucket1_state
+      unique_id: gbox420_bucket1_state
+      icon: mdi:sprout
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% if 'H1' in b %}
+          {% set s = b['H1'] | int(-1) %}
+          {{ {0: 'DISABLED', 1: 'IDLE', 2: 'WATERING', 3: 'DRAINING', 4: 'DRY'}.get(s, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ b['H1'] | int(-1) if 'H1' in b else this.attributes.get('value') }}
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ now().isoformat() if 'H1' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 1 PUMP STATE
+    - name: "Gbox420 Bucket1 PumpState"
+      default_entity_id: sensor.gbox420_bucket1_pumpstate
+      unique_id: gbox420_bucket1_pumpstate
+      icon: mdi:pump
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% if 'P1' in b %}
+          {% set s = b['P1'] | int(-1) %}
+          {{ {0: 'DISABLED', 1: 'IDLE', 2: 'RUNNING'}.get(s, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ b['P1'] | int(-1) if 'P1' in b else this.attributes.get('value') }}
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ now().isoformat() if 'P1' in b else this.attributes.get('timestamp') }}
+
+    # HEMPY MODULE STATE
+    - name: "Gbox420 Hempy ModuleState"
+      unique_id: gbox420_hempy_modulestate
+      default_entity_id: sensor.gbox420_hempy_modulestate
+      icon: mdi:access-point
+      state: >
+        {% set j = trigger.event.data.raw_json %}
+        {% set b1 = j.get('Hemp1_B1', {}) %}
+        {% set b2 = j.get('Hemp1_B2', {}) %}
+        {% set s = b1.get('S', b2.get('S')) %}
+        {% if s is not none %}
+          {{ 'ONLINE' if s | int(0) == 1 else 'OFFLINE' }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json %}
+          {% set b1 = j.get('Hemp1_B1', {}) %}
+          {% set b2 = j.get('Hemp1_B2', {}) %}
+          {{ b1.get('S', b2.get('S', this.attributes.get('value'))) }}
+        timestamp: >
+          {% set j = trigger.event.data.raw_json %}
+          {% set b1 = j.get('Hemp1_B1', {}) %}
+          {% set b2 = j.get('Hemp1_B2', {}) %}
+          {% if 'S' in b1 or 'S' in b2 %}
+            {{ now().isoformat() }}
+          {% else %}
+            {{ this.attributes.get('timestamp') }}
+          {% endif %}
+
+    # BUCKET 1 LAST WATERED
+    - name: "Gbox420 Bucket1 LastWatered"
+      unique_id: gbox420_bucket1_lastwatered
+      default_entity_id: sensor.gbox420_bucket1_lastwatered
+      device_class: timestamp
+      icon: mdi:calendar-clock
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set h = j.get('H1') %}
+        {% set previous = this.attributes.get('last_h1') %}
+        {% if h is not none and h | int(-1) in [2, 3]
+              and previous | int(-1) not in [2, 3] %}
+          {{ now().isoformat() }}
+        {% elif this.state not in ['unknown', 'unavailable', ''] %}
+          {{ this.state }}
+        {% else %}
+          {{ none }}
+        {% endif %}
+      attributes:
+        last_h1: >
+          {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {{ j['H1'] | int(-1) if 'H1' in j else this.attributes.get('last_h1') }}
+
+    # BUCKET 2 WEIGHT
+    - name: "Gbox420 Bucket2 Weight"
+      default_entity_id: sensor.gbox420_bucket2_weight
+      unique_id: gbox420_bucket2_weight
+      icon: mdi:weight-kilogram
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('WB2', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ now().isoformat() if 'WB2' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 2 WET WEIGHT
+    - name: "Gbox420 Bucket2 WetWeight"
+      default_entity_id: sensor.gbox420_bucket2_wetweight
+      unique_id: gbox420_bucket2_wetweight
+      icon: mdi:water
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('WW2', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ now().isoformat() if 'WW2' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 2 DRY WEIGHT
+    - name: "Gbox420 Bucket2 DryWeight"
+      default_entity_id: sensor.gbox420_bucket2_dryweight
+      unique_id: gbox420_bucket2_dryweight
+      icon: mdi:weight
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('DW2', this.state) | float(none) }}
+      attributes:
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ now().isoformat() if 'DW2' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 2 NEXT WATERING
+    - name: "Gbox420 Bucket2 NextWatering"
+      default_entity_id: sensor.gbox420_bucket2_nextwatering
+      unique_id: gbox420_bucket2_nextwatering
+      icon: mdi:water-alert
+      unit_of_measurement: "kg"
+      state_class: measurement
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set wet = b.get('WB2', this.attributes.get('weight')) | float(none) %}
+        {% set dry = b.get('DW2', this.attributes.get('dry_weight')) | float(none) %}
+        {% if wet is not none and dry is not none %}
+          {{ (wet - dry) | round(2) }}
+        {% else %}
+          {{ this.state | float(none) }}
+        {% endif %}
+      attributes:
+        weight: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ b.get('WB2', this.attributes.get('weight')) | float(none) }}
+        dry_weight: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ b.get('DW2', this.attributes.get('dry_weight')) | float(none) }}
+
+    # BUCKET 2 STATE
+    - name: "Gbox420 Bucket2 State"
+      default_entity_id: sensor.gbox420_bucket2_state
+      unique_id: gbox420_bucket2_state
+      icon: mdi:sprout
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% if 'H2' in b %}
+          {% set s = b['H2'] | int(-1) %}
+          {{ {0: 'DISABLED', 1: 'IDLE', 2: 'WATERING', 3: 'DRAINING', 4: 'DRY'}.get(s, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ b['H2'] | int(-1) if 'H2' in b else this.attributes.get('value') }}
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ now().isoformat() if 'H2' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 2 PUMP STATE
+    - name: "Gbox420 Bucket2 PumpState"
+      default_entity_id: sensor.gbox420_bucket2_pumpstate
+      unique_id: gbox420_bucket2_pumpstate
+      icon: mdi:pump
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% if 'P2' in b %}
+          {% set s = b['P2'] | int(-1) %}
+          {{ {0: 'DISABLED', 1: 'IDLE', 2: 'RUNNING'}.get(s, 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ b['P2'] | int(-1) if 'P2' in b else this.attributes.get('value') }}
+        timestamp: >
+          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ now().isoformat() if 'P2' in b else this.attributes.get('timestamp') }}
+
+    # BUCKET 2 LAST WATERED
+    - name: "Gbox420 Bucket2 LastWatered"
+      unique_id: gbox420_bucket2_lastwatered
+      default_entity_id: sensor.gbox420_bucket2_lastwatered
+      device_class: timestamp
+      icon: mdi:calendar-clock
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set h = j.get('H2') %}
+        {% set previous = this.attributes.get('last_h2') %}
+        {% if h is not none and h | int(-1) in [2, 3]
+              and previous | int(-1) not in [2, 3] %}
+          {{ now().isoformat() }}
+        {% elif this.state not in ['unknown', 'unavailable', ''] %}
+          {{ this.state }}
+        {% else %}
+          {{ none }}
+        {% endif %}
+      attributes:
+        last_h2: >
+          {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {{ j['H2'] | int(-1) if 'H2' in j else this.attributes.get('last_h2') }}
+
+    # LIGHT 1 CURRENT BRIGHTNESS
+    - name: "Gbox420 Light1 CurrentBrightness"
+      unique_id: gbox420_light1_currentbrightness
+      default_entity_id: sensor.gbox420_light1_currentbrightness
+      icon: mdi:brightness-7
+      unit_of_measurement: "%"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {{ j.get('CB', this.state) | float(none) }}
+
+    # LIGHT 1 ON TIME
+    - name: "Gbox420 Light1 OnTime"
+      unique_id: gbox420_light1_ontime
+      default_entity_id: sensor.gbox420_light1_ontime
+      icon: mdi:clock-time-three-outline
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('On') %}
+        {{ t if t is not none else this.state }}
+
+    # LIGHT 1 OFF TIME
+    - name: "Gbox420 Light1 OffTime"
+      unique_id: gbox420_light1_offtime
+      default_entity_id: sensor.gbox420_light1_offtime
+      icon: mdi:clock-time-nine
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('Of') %}
+        {{ t if t is not none else this.state }}
+
+    # LIGHT 2 CURRENT BRIGHTNESS
+    - name: "Gbox420 Light2 CurrentBrightness"
+      unique_id: gbox420_light2_currentbrightness
+      default_entity_id: sensor.gbox420_light2_currentbrightness
+      icon: mdi:brightness-7
+      unit_of_measurement: "%"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {{ j.get('CB', this.state) | float(none) }}
+
+    # LIGHT 2 ON TIME
+    - name: "Gbox420 Light2 OnTime"
+      unique_id: gbox420_light2_ontime
+      default_entity_id: sensor.gbox420_light2_ontime
+      icon: mdi:clock-time-three-outline
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('On') %}
+        {{ t if t is not none else this.state }}
+
+    # LIGHT 2 OFF TIME
+    - name: "Gbox420 Light2 OffTime"
+      unique_id: gbox420_light2_offtime
+      default_entity_id: sensor.gbox420_light2_offtime
+      icon: mdi:clock-time-nine
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('Of') %}
+        {{ t if t is not none else this.state }}
+
+    # POWER 1 CURRENT
+    - name: "Gbox420 Power1 Current"
+      unique_id: gbox420_power1_current
+      default_entity_id: sensor.gbox420_power1_current
+      icon: mdi:current-ac
+      unit_of_measurement: "A"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {{ j.get('C', this.state) | float(none) }}
+
+    # POWER 1 POWER
+    - name: "Gbox420 Power1 Power"
+      unique_id: gbox420_power1_power
+      default_entity_id: sensor.gbox420_power1_power
+      icon: mdi:lightning-bolt
+      unit_of_measurement: "W"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {{ j.get('P', this.state) | float(none) }}
+
+    # POWER 1 ENERGY
+    - name: "Gbox420 Power1 Energy"
+      unique_id: gbox420_power1_energy
+      default_entity_id: sensor.gbox420_power1_energy
+      icon: mdi:lightning-bolt
+      unit_of_measurement: "kWh"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {{ j.get('E', this.state) | float(none) }}
+
+    # POWER 1 VOLTAGE
+    - name: "Gbox420 Power1 Voltage"
+      unique_id: gbox420_power1_voltage
+      default_entity_id: sensor.gbox420_power1_voltage
+      icon: mdi:sine-wave
+      unit_of_measurement: "V"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {{ j.get('V', this.state) | float(none) }}
+
+    # RESERVOIR WEIGHT
+    - name: "Gbox420 Reservoir Weight"
+      unique_id: gbox420_reservoir_weight
+      default_entity_id: sensor.gbox420_reservoir_weight
+      icon: mdi:scale
+      unit_of_measurement: "kg"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {{ j.get('W', this.state) | float(none) }}
+
+    # RESERVOIR WATER TEMP
+    - name: "Gbox420 Reservoir WaterTemp"
+      unique_id: gbox420_reservoir_watertemp
+      default_entity_id: sensor.gbox420_reservoir_watertemp
+      icon: mdi:coolant-temperature
+      unit_of_measurement: "°C"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {{ j.get('WT', this.state) | float(none) }}
+
+    # RESERVOIR TDS
+    - name: "Gbox420 Reservoir TDS"
+      unique_id: gbox420_reservoir_tds
+      default_entity_id: sensor.gbox420_reservoir_tds
+      icon: mdi:bottle-tonic-plus
+      unit_of_measurement: "ppm"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {{ j.get('T', this.state) | float(none) }}
+
+    # RESERVOIR PH
+    - name: "Gbox420 Reservoir pH"
+      unique_id: gbox420_reservoir_ph
+      default_entity_id: sensor.gbox420_reservoir_ph
+      icon: mdi:cup-water
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {{ j.get('P', this.state) | float(none) }}
+
+    # WASTE WEIGHT
+    - name: "Gbox420 Waste Weight"
+      unique_id: gbox420_waste_weight
+      default_entity_id: sensor.gbox420_waste_weight
+      icon: mdi:scale
+      unit_of_measurement: "kg"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {{ j.get('WR', this.state) | float(none) }}
+
+    # RESERVOIR MODULE STATE
+    - name: "Gbox420 Reservoir ModuleState"
+      unique_id: gbox420_reservoir_modulestate
+      default_entity_id: sensor.gbox420_reservoir_modulestate
+      icon: mdi:access-point
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set s = j.get('S') %}
+        {% if s is not none %}
+          {{ 'ONLINE' if s | int(0) == 1 else 'OFFLINE' }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+          {{ j.get('S', this.attributes.get('value')) }}
+        timestamp: >
+          {% if 'Res1' in trigger.event.data.raw_json %}
+            {{ now().isoformat() }}
+          {% else %}
+            {{ this.attributes.get('timestamp') }}
+          {% endif %}
+
+    # AEROPONICS WEIGHT
+    - name: "Gbox420 Aero1 Weight"
+      unique_id: gbox420_aero1_weight
+      default_entity_id: sensor.gbox420_aero1_weight
+      icon: mdi:scale
+      unit_of_measurement: "kg"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('W', this.state) | float(none) }}
+
+    # AEROPONICS PRESSURE
+    - name: "Gbox420 Aero1 Pressure"
+      unique_id: gbox420_aero1_pressure
+      default_entity_id: sensor.gbox420_aero1_pressure
+      icon: mdi:gauge
+      unit_of_measurement: "bar"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('P', this.state) | float(none) }}
+
+    # AEROPONICS LAST SPRAY
+    - name: "Gbox420 Aero1 LastSpray"
+      unique_id: gbox420_aero1_lastspray
+      default_entity_id: sensor.gbox420_aero1_lastspray
+      icon: mdi:water
+      unit_of_measurement: "bar"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('LS', this.state) | float(none) }}
+
+    # AEROPONICS STATE
+    - name: "Gbox420 Aero1 State"
+      unique_id: gbox420_aero1_state
+      default_entity_id: sensor.gbox420_aero1_state
+      icon: mdi:state-machine
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set s = j.get('AS') %}
+        {% if s is not none %}
+          {{ {
+            0: 'DISABLED',
+            1: 'IDLE',
+            2: 'SPRAY',
+            3: 'STOPSPRAY',
+            4: 'RELEASE',
+            5: 'REFILL',
+            6: 'DRAIN',
+            7: 'MIX'
+          }.get(s | int(-1), 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+
+    # AEROPONICS PUMP STATE
+    - name: "Gbox420 Aero1 PumpState"
+      unique_id: gbox420_aero1_pumpstate
+      default_entity_id: sensor.gbox420_aero1_pumpstate
+      icon: mdi:water-pump
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set s = j.get('PSt') %}
+        {% if s is not none %}
+          {{ {
+            0: 'DISABLED',
+            1: 'IDLE',
+            2: 'PRIMING',
+            3: 'RUNNING',
+            4: 'BLOWOFF',
+            5: 'MIX',
+            6: 'BYPASSCLOSING',
+            7: 'BYPASSOPEN'
+          }.get(s | int(-1), 'UNKNOWN') }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+
+    # AEROPONICS MODULE STATE
+    - name: "Gbox420 Aero1 ModuleState"
+      unique_id: gbox420_aero1_modulestate
+      default_entity_id: sensor.gbox420_aero1_modulestate
+      icon: mdi:access-point
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set s = j.get('S') %}
+        {% if s is not none %}
+          {{ 'ONLINE' if s | int(0) == 1 else 'OFFLINE' }}
+        {% else %}
+          {{ this.state }}
+        {% endif %}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+          {{ j.get('S', this.attributes.get('value')) }}
+        timestamp: >
+          {% if 'Aero1' in trigger.event.data.raw_json %}
+            {{ now().isoformat() }}
+          {% else %}
+            {{ this.attributes.get('timestamp') }}
+          {% endif %}
+
+    # AEROPONICS LAST SPRAY TIME
+    - name: "Gbox420 Aero1 LastSprayTime"
+      unique_id: gbox420_aero1_lastsraytime
+      default_entity_id: sensor.gbox420_aero1_lastsraytime
+      icon: mdi:clock-outline
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set s = j.get('AS') %}
+        {% set previous = this.attributes.get('last_spray_timestamp') %}
+        {% if s is not none and s | int(-1) in [2, 3, 4] %}
+          {{ 'Just now' }}
+        {% elif previous %}
+          {{ relative_time(as_datetime(previous)) }} ago
+        {% else %}
+          {{ this.state if this.state not in ['unknown', 'unavailable'] else 'N/A' }}
+        {% endif %}
+      attributes:
+        last_spray_timestamp: >
+          {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+          {% set s = j.get('AS') %}
+          {% if s is not none and s | int(-1) in [2, 3, 4] %}
+            {{ now().isoformat() }}
+          {% else %}
+            {{ this.attributes.get('last_spray_timestamp') }}
+          {% endif %}
+
+    # MAIN MODULE FREE RAM
+    - name: "Gbox420 Main RAM"
+      unique_id: gbox420_main_ram
+      default_entity_id: sensor.gbox420_main_ram
+      icon: mdi:memory
+      unit_of_measurement: "B"
+      state_class: measurement
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Main1', {}) %}
+        {{ j.get('R', this.state) | int(none) }}
+      attributes:
+        timestamp: >
+          {% if 'Main1' in trigger.event.data.raw_json
+                and 'R' in trigger.event.data.raw_json['Main1'] %}
+            {{ now().isoformat() }}
+          {% else %}
+            {{ this.attributes.get('timestamp') }}
+          {% endif %}
+
+  number:
+    # BUCKET 1 WATERING INCREMENT
+    - name: "Gbox420 Bucket1 WateringIncrement"
+      default_entity_id: number.gbox420_bucket1_wateringincrement
+      unique_id: gbox420_bucket1_wateringincrement
+      icon: mdi:water-plus
+      min: 0
+      max: 5
+      step: 0.05
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('WI1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1WI
+            data: "{{ value }}"
+
+    # BUCKET 1 START WEIGHT
+    - name: "Gbox420 Bucket1 StartWeight"
+      default_entity_id: number.gbox420_bucket1_startweight
+      unique_id: gbox420_bucket1_startweight
+      icon: mdi:weight-kilogram
+      min: 0
+      max: 25
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('SW1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1SW
+            data: "{{ value }}"
+
+    # BUCKET 1 MAX WEIGHT
+    - name: "Gbox420 Bucket1 MaxWeight"
+      default_entity_id: number.gbox420_bucket1_maxweight
+      unique_id: gbox420_bucket1_maxweight
+      icon: mdi:beaker-alert
+      min: 0
+      max: 25
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('MW1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1MW
+            data: "{{ value }}"
+
+    # BUCKET 1 DRAIN TARGET
+    - name: "Gbox420 Bucket1 DrainTarget"
+      default_entity_id: number.gbox420_bucket1_draintarget
+      unique_id: gbox420_bucket1_draintarget
+      icon: mdi:water-minus
+      min: 0
+      step: 0.05
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('OT1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1DT
+            data: "{{ value }}"
+
+    # BUCKET 1 EVAPORATION TARGET
+    - name: "Gbox420 Bucket1 EvaporationTarget"
+      default_entity_id: number.gbox420_bucket1_evaporationtarget
+      unique_id: gbox420_bucket1_evaporationtarget
+      icon: mdi:waves-arrow-up
+      min: 0
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('ET1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1ET
+            data: "{{ value }}"
+
+    # BUCKET 1 PUMP SPEED
+    - name: "Gbox420 Bucket1 PumpSpeed"
+      default_entity_id: number.gbox420_bucket1_pumpspeed
+      unique_id: gbox420_bucket1_pumpspeed
+      icon: mdi:speedometer
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('PS1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1PS
+            data: "{{ value }}"
+
+    # BUCKET 1 PUMP TIMEOUT
+    - name: "Gbox420 Bucket1 PumpTimeout"
+      default_entity_id: number.gbox420_bucket1_pumptimeout
+      unique_id: gbox420_bucket1_pumptimeout
+      icon: mdi:timer-alert-outline
+      min: 0
+      max: 300
+      step: 5
+      unit_of_measurement: "sec"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('PT1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1T
+            data: "{{ value }}"
+
+    # BUCKET 1 DRAIN TIME
+    - name: "Gbox420 Bucket1 DrainTime"
+      default_entity_id: number.gbox420_bucket1_draintime
+      unique_id: gbox420_bucket1_draintime
+      icon: mdi:timer-pause
+      min: 0
+      max: 600
+      step: 5
+      unit_of_measurement: "sec"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {{ b.get('D1', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B1D
+            data: "{{ value }}"
+
+    # BUCKET 2 WATERING INCREMENT
+    - name: "Gbox420 Bucket2 WateringIncrement"
+      default_entity_id: number.gbox420_bucket2_wateringincrement
+      unique_id: gbox420_bucket2_wateringincrement
+      icon: mdi:water-plus
+      min: 0
+      max: 5
+      step: 0.05
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('WI2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2WI
+            data: "{{ value }}"
+
+    # BUCKET 2 START WEIGHT
+    - name: "Gbox420 Bucket2 StartWeight"
+      default_entity_id: number.gbox420_bucket2_startweight
+      unique_id: gbox420_bucket2_startweight
+      icon: mdi:weight-kilogram
+      min: 0
+      max: 25
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('SW2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2SW
+            data: "{{ value }}"
+
+    # BUCKET 2 MAX WEIGHT
+    - name: "Gbox420 Bucket2 MaxWeight"
+      default_entity_id: number.gbox420_bucket2_maxweight
+      unique_id: gbox420_bucket2_maxweight
+      icon: mdi:beaker-alert
+      min: 0
+      max: 25
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('MW2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2MW
+            data: "{{ value }}"
+
+    # BUCKET 2 DRAIN TARGET
+    - name: "Gbox420 Bucket2 DrainTarget"
+      default_entity_id: number.gbox420_bucket2_draintarget
+      unique_id: gbox420_bucket2_draintarget
+      icon: mdi:water-minus
+      min: 0
+      step: 0.05
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('OT2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2DT
+            data: "{{ value }}"
+
+    # BUCKET 2 EVAPORATION TARGET
+    - name: "Gbox420 Bucket2 EvaporationTarget"
+      default_entity_id: number.gbox420_bucket2_evaporationtarget
+      unique_id: gbox420_bucket2_evaporationtarget
+      icon: mdi:waves-arrow-up
+      min: 0
+      step: 0.1
+      unit_of_measurement: "kg"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('ET2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2ET
+            data: "{{ value }}"
+
+    # BUCKET 2 PUMP SPEED
+    - name: "Gbox420 Bucket2 PumpSpeed"
+      default_entity_id: number.gbox420_bucket2_pumpspeed
+      unique_id: gbox420_bucket2_pumpspeed
+      icon: mdi:speedometer
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('PS2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2PS
+            data: "{{ value }}"
+
+    # BUCKET 2 PUMP TIMEOUT
+    - name: "Gbox420 Bucket2 PumpTimeout"
+      default_entity_id: number.gbox420_bucket2_pumptimeout
+      unique_id: gbox420_bucket2_pumptimeout
+      icon: mdi:timer-alert-outline
+      min: 0
+      max: 300
+      step: 5
+      unit_of_measurement: "sec"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('PT2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2T
+            data: "{{ value }}"
+
+    # BUCKET 2 DRAIN TIME
+    - name: "Gbox420 Bucket2 DrainTime"
+      default_entity_id: number.gbox420_bucket2_draintime
+      unique_id: gbox420_bucket2_draintime
+      icon: mdi:timer-pause
+      min: 0
+      max: 600
+      step: 5
+      unit_of_measurement: "sec"
+      optimistic: false
+      state: >
+        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {{ b.get('D2', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Hemp1_B2D
+            data: "{{ value }}"
+
+    # LIGHT 1 BRIGHTNESS
+    - name: "Gbox420 Light1 Brightness"
+      unique_id: gbox420_light1_brightness
+      default_entity_id: number.gbox420_light1_brightness
+      icon: mdi:brightness-7
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {{ j.get('B', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_B
+            data: "{{ value }}"
+
+    # LIGHT 1 ON TIME HOUR
+    - name: "Gbox420 Light1 OnTimeHour"
+      unique_id: gbox420_light1_ontimehour
+      default_entity_id: number.gbox420_light1_ontimehour
+      icon: mdi:clock-time-four
+      min: 0
+      max: 23
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('On', '') | string %}
+        {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_OnT
+            data: >
+              {{ '%02d%02d' | format(value | int,
+                 states('number.gbox420_light1_ontimeminute') | int(0)) }}
+
+    # LIGHT 1 ON TIME MINUTE
+    - name: "Gbox420 Light1 OnTimeMinute"
+      unique_id: gbox420_light1_ontimeminute
+      default_entity_id: number.gbox420_light1_ontimeminute
+      icon: mdi:clock-time-four
+      min: 0
+      max: 59
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('On', '') | string %}
+        {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_OnT
+            data: >
+              {{ '%02d%02d' | format(
+                 states('number.gbox420_light1_ontimehour') | int(0),
+                 value | int) }}
+
+    # LIGHT 1 OFF TIME HOUR
+    - name: "Gbox420 Light1 OffTimeHour"
+      unique_id: gbox420_light1_offtimehour
+      default_entity_id: number.gbox420_light1_offtimehour
+      icon: mdi:clock-time-two-outline
+      min: 0
+      max: 23
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('Of', '') | string %}
+        {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_OfT
+            data: >
+              {{ '%02d%02d' | format(value | int,
+                 states('number.gbox420_light1_offtimeminute') | int(0)) }}
+
+    # LIGHT 1 OFF TIME MINUTE
+    - name: "Gbox420 Light1 OffTimeMinute"
+      unique_id: gbox420_light1_offtimeminute
+      default_entity_id: number.gbox420_light1_offtimeminute
+      icon: mdi:clock-time-two-outline
+      min: 0
+      max: 59
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('Of', '') | string %}
+        {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_OfT
+            data: >
+              {{ '%02d%02d' | format(states('number.gbox420_light1_offtimehour') | int(0),value | int) }}
+
+    # LIGHT 2 BRIGHTNESS
+    - name: "Gbox420 Light2 Brightness"
+      unique_id: gbox420_light2_brightness
+      default_entity_id: number.gbox420_light2_brightness
+      icon: mdi:brightness-7
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {{ j.get('B', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_B
+            data: "{{ value }}"
+
+    # LIGHT 2 ON TIME HOUR
+    - name: "Gbox420 Light2 OnTimeHour"
+      unique_id: gbox420_light2_ontimehour
+      default_entity_id: number.gbox420_light2_ontimehour
+      icon: mdi:clock-time-two-outline
+      min: 0
+      max: 23
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('On', '') | string %}
+        {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_OnT
+            data: >
+              {{ '%02d%02d' | format(
+                 value | int,
+                 states('number.gbox420_light2_ontimeminute') | int(0)) }}
+
+    # LIGHT 2 ON TIME MINUTE
+    - name: "Gbox420 Light2 OnTimeMinute"
+      unique_id: gbox420_light2_ontimeminute
+      default_entity_id: number.gbox420_light2_ontimeminute
+      icon: mdi:clock-time-four
+      min: 0
+      max: 59
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('On', '') | string %}
+        {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_OnT
+            data: >
+              {{ '%02d%02d' | format(
+                 states('number.gbox420_light2_ontimehour') | int(0),
+                 value | int) }}
+
+    # LIGHT 2 OFF TIME HOUR
+    - name: "Gbox420 Light2 OffTimeHour"
+      unique_id: gbox420_light2_offtimehour
+      default_entity_id: number.gbox420_light2_offtimehour
+      icon: mdi:clock-time-two-outline
+      min: 0
+      max: 23
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('Of', '') | string %}
+        {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_OfT
+            data: >
+              {{ '%02d%02d' | format(
+                 value | int,
+                 states('number.gbox420_light2_offtimeminute') | int(0)) }}
+
+    # LIGHT 2 OFF TIME MINUTE
+    - name: "Gbox420 Light2 OffTimeMinute"
+      unique_id: gbox420_light2_offtimeminute
+      default_entity_id: number.gbox420_light2_offtimeminute
+      icon: mdi:clock-time-two-outline
+      min: 0
+      max: 59
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('Of', '') | string %}
+        {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_OfT
+            data: >
+              {{ '%02d%02d' | format(
+                 states('number.gbox420_light2_offtimehour') | int(0),
+                 value | int) }}
+
+    # AEROPONICS MIN PRESSURE
+    - name: "Gbox420 Aero1 MinPressure"
+      unique_id: gbox420_aero1_minpressure
+      default_entity_id: number.gbox420_aero1_minpressure
+      icon: mdi:gauge-empty
+      min: 0
+      max: 8
+      step: 0.1
+      unit_of_measurement: "bar"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('Mi', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_PMn
+            data: "{{ value }}"
+
+    # AEROPONICS MAX PRESSURE
+    - name: "Gbox420 Aero1 MaxPressure"
+      unique_id: gbox420_aero1_maxpressure
+      default_entity_id: number.gbox420_aero1_maxpressure
+      icon: mdi:gauge-full
+      min: 0
+      max: 8
+      step: 0.1
+      unit_of_measurement: "bar"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('Ma', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_PMx
+            data: "{{ value }}"
+
+    # AEROPONICS SPRAY DURATION
+    - name: "Gbox420 Aero1 SprayDuration"
+      unique_id: gbox420_aero1_sprayduration
+      default_entity_id: number.gbox420_aero1_sprayduration
+      icon: mdi:timer-star-outline
+      min: 0
+      max: 30
+      step: 0.1
+      unit_of_measurement: "s"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('D', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_Dur
+            data: "{{ value }}"
+
+    # AEROPONICS DAY INTERVAL
+    - name: "Gbox420 Aero1 DayInterval"
+      unique_id: gbox420_aero1_dayinterval
+      default_entity_id: number.gbox420_aero1_dayinterval
+      icon: mdi:clock-alert
+      min: 0
+      max: 30
+      step: 1
+      unit_of_measurement: "min"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('DI', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_DInt
+            data: "{{ value }}"
+
+    # AEROPONICS NIGHT INTERVAL
+    - name: "Gbox420 Aero1 NightInterval"
+      unique_id: gbox420_aero1_nightinterval
+      default_entity_id: number.gbox420_aero1_nightinterval
+      icon: mdi:clock-alert-outline
+      min: 0
+      max: 30
+      step: 1
+      unit_of_measurement: "min"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('NI', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_NInt
+            data: "{{ value }}"
+
+    # AEROPONICS PUMP SPEED
+    - name: "Gbox420 Aero1 PumpSpeed"
+      unique_id: gbox420_aero1_pumpspeed
+      default_entity_id: number.gbox420_aero1_pumpspeed
+      icon: mdi:speedometer
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('PS', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_PS
+            data: "{{ value }}"
+
+    # AEROPONICS PUMP TIMEOUT
+    - name: "Gbox420 Aero1 PumpTimeout"
+      unique_id: gbox420_aero1_pumptimeout
+      default_entity_id: number.gbox420_aero1_pumptimeout
+      icon: mdi:timer-alert
+      min: 0
+      max: 300
+      step: 1
+      unit_of_measurement: "s"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('PT', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_PT
+            data: "{{ value }}"
+
+    # AEROPONICS PUMP PRIMING TIME
+    - name: "Gbox420 Aero1 PumpPrimingTime"
+      unique_id: gbox420_aero1_pumpprimingtime
+      default_entity_id: number.gbox420_aero1_pumpprimingtime
+      icon: mdi:timer-sync-outline
+      min: 0
+      max: 60
+      step: 1
+      unit_of_measurement: "s"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {{ j.get('PP', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Aero1_PPT
+            data: "{{ value }}"
+
+  switch:
+    # LIGHT 1 STATE
+    - name: "Gbox420 Light1 State"
+      unique_id: gbox420_light1_state
+      default_entity_id: switch.gbox420_light1_state
+      icon: mdi:lightbulb
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {{ j.get('S', this.state == 'on' and '1' or '0') | int(0) == 1 }}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_S
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_S
+            data: "false"
+    # LIGHT 1 TIMER
+    - name: "Gbox420 Light1 Timer"
+      unique_id: gbox420_light1_timer
+      default_entity_id: switch.gbox420_light1_timer
+      icon: mdi:timer
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set t = j.get('T') %}
+        {% if t is not none %}
+          {{ t | int(0) == 1 }}
+        {% else %}
+          {{ this.state == 'on' }}
+        {% endif %}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_T
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_T
+            data: "false"
+
+    # LIGHT 2 STATE
+    - name: "Gbox420 Light2 State"
+      unique_id: gbox420_light2_state
+      default_entity_id: switch.gbox420_light2_state
+      icon: mdi:lightbulb
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set s = j.get('S') %}
+        {{ s | int(0) == 1 if s is not none else this.state == 'on' }}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_S
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_S
+            data: "false"
+
+    # LIGHT 2 TIMER
+    - name: "Gbox420 Light2 Timer"
+      unique_id: gbox420_light2_timer
+      default_entity_id: switch.gbox420_light2_timer
+      icon: mdi:timer
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set t = j.get('T') %}
+        {{ t | int(0) == 1 if t is not none else this.state == 'on' }}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_T
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_T
+            data: "false"
+
+    # RESERVOIR AIRPUMP
+    - name: "Gbox420 AirPump"
+      unique_id: gbox420_airpump
+      default_entity_id: switch.gbox420_airpump
+      icon: mdi:chart-bubble
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Ap1', {}) %}
+        {% set s = j.get('S') %}
+        {{ s | int(0) == 1 if s is not none else this.state == 'on' }}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Ap1_S
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Ap1_S
+            data: "false"

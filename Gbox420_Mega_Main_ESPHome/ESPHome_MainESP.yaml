@@ -1,6 +1,13 @@
 esphome:
   name: mainesp
   friendly_name: MainESP
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          id(mega_time_synced) = false;
+      - delay: 10s
+      - script.execute: send_time_to_mega
 
 esp8266:
   board: esp12e
@@ -99,6 +106,12 @@ globals:
     type: bool
     restore_value: false
 
+  # Was time sync successful with Arduino?
+  - id: mega_time_synced
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+
 script:
   - id: send_time_to_mega
     mode: single
@@ -187,19 +200,20 @@ interval:
               if (line.empty())
                 continue;
 
-              // DISPLAY EVERY ARDUINO SERIAL MESSAGE.
-              // This only logs locally; it does NOT transmit over UART.
-              ESP_LOGD("Arduino", "%s", line.c_str());
-
-              // Queue every Arduino message for Home Assistant.
-              id(message_queue).push_back(line);
-
-              // Preserve JSON event.
-              if (line.front() == '{' &&
-                  line.back() == '}') {
-                id(json_queue).push_back(line);
+              if (line == "Time synced") {
+                id(mega_time_synced) = true;
+                continue;
               }
 
+              // Separate JSON reports from plain-text messages.
+              if (line.front() == '{' && line.back() == '}') {              
+                // JSON goes only to the JSON event.
+                id(json_queue).push_back(line);              
+              } else {              
+                // Plain-text messages go to the message event.
+                ESP_LOGD("Arduino", "%s", line.c_str());
+                id(message_queue).push_back(line);
+                }
               continue;
             }
 
@@ -257,8 +271,21 @@ interval:
                       id(json_queue).begin()
                     );
                     return next;
+                    
+  # TIME SYNCHRONIZATION AT START
+  - interval: 30s
+    then:
+      - if:
+          condition:
+            lambda: 'return !id(mega_time_synced);'
+          then:
+            - script.execute: send_time_to_mega
 
-  # TIME SYNCHRONIZATION EVERY 24 HOURS.
+  # DAILY TIME RESYNCHRONIZATION
   - interval: 24h
     then:
-      - script.execute: send_time_to_mega
+      - if:
+          condition:
+            lambda: 'return id(mega_time_synced);'
+          then:
+            - script.execute: send_time_to_mega

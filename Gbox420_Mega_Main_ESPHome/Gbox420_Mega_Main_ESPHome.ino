@@ -40,18 +40,17 @@ StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteTh
 
 void setup()
 {                               ///< Setup code, runs once:
-  ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (57600 or 115200 on both sides)
+  ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (115200 on both sides)
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
-  logToSerials(F(""), true, 0);
+  // logToSerials(F(""), true, 0);
   logToSerials(F("Main module starting"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
-
 
   // Loading settings from EEPROM
   ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
   Debug = &ModuleSettings->Debug;   ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
   Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 
-  logToSerials(F("Setting up refresh threads"), true, 0);
+  // logToSerials(F("Setting up refresh threads"), true, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
   FiveSecThread.setInterval(5000);
@@ -60,7 +59,7 @@ void setup()
   MinuteThread.onRun(run1min);
 
   // Initialize wireless communication with remote Modules
-  logToSerials(F("Setting up wireless transceiver"), true, 0);
+  // logToSerials(F("Setting up wireless transceiver"), true, 0);
   Wireless.begin();                                  ///< Initialize the nRF24L01+ wireless chip for talking to Modules
   Wireless.setDataRate(RF24_250KBPS);                ///< Set the speed to slow - has longer range + No need for faster transmission, Other options: RF24_2MBPS, RF24_1MBPS
   Wireless.setCRCLength(RF24_CRC_16);                ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
@@ -72,19 +71,20 @@ void setup()
   Wireless.stopListening();
 
   // Create the Module objects
-  logToSerials(F("Creating Main module"), true, 0);
+  // logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
-  logToSerials(F("Syncing time"), true, 0);
+
+  //logToSerials(F("Syncing time"), true, 0);
   unsigned long syncStart = millis();
-  while (timeStatus() != timeSet && (millis() - syncStart) < 10000)
+  const unsigned long TimeSyncTimeout = 120000UL; // 2 minutes
+  while (timeStatus() != timeSet && millis() - syncStart < TimeSyncTimeout)
   {
     readEspSerial();
     delay(10);
   }
-  
-  wdt_enable(WDTO_8S);                                                   ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
-  boot_rww_enable();                                                     ///< fix watchdog not loading sketch after a reset error on Mega2560
-  logToSerials(F("Starting loops:"), true, 0);
+  wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
+  boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
+  logToSerials(F("Main module running"), true, 0);
   runAll(); ///< Run all the loops once to initialize the components and get the first readings
 }
 
@@ -117,11 +117,6 @@ void run5sec()
 {
   wdt_reset();
   Main1->run5sec();
-  if (Debug)
-  {
-    getFormattedTime(true);
-    getFreeMemory();
-  }
 }
 
 void run1min()
@@ -199,6 +194,10 @@ void readEspSerial()
               mn >= 0 && mn < 60 &&
               sc >= 0 && sc < 60)
           {
+            if (timeStatus() == timeNotSet)
+            {
+              logToSerials(F("Time synced"), true, 0); /// Let ESPHome know that the time has been synced
+            }
             setTime(hr, mn, sc, dy, mo, yr);
           }
         }
@@ -275,7 +274,6 @@ void readEspSerial()
     }
   }
 }
-
 
 ///< Time
 

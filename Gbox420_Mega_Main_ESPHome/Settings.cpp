@@ -25,16 +25,16 @@ Settings *loadSettings(bool ResetEEPROM) ///< if the function contains arguments
   char StatusBuffer[MaxShortTextLength];
   if (DefaultSettings->CompatibilityVersion != EEPROMSettings.CompatibilityVersion || ResetEEPROM)
   { // Making sure the EEPROM loaded settings are compatible with the sketch
-    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Updating EEPROM"));
+    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Updating"));
     saveSettings(DefaultSettings); // overwrites EEPROM stored settings with defaults from this sketch
   }
   else
   {
-    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Applying EEPROM settings"));
+    snprintf_P(StatusBuffer, MaxShortTextLength, PSTR("Applying"));
     // DefaultSettings = EEPROMSettings; // overwrite sketch defaults with loaded settings
     memcpy(DefaultSettings, &EEPROMSettings, sizeof(Settings));
   }
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%s Version %d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
+  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("%s EEPROM Version %d"), StatusBuffer, DefaultSettings->CompatibilityVersion);
   logToSerials(ShortMessage, true, 0);
   return DefaultSettings;
 }

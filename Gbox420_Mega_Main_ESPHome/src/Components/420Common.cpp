@@ -1,10 +1,10 @@
 #include "420Common.h"
 
 Common::Common(const __FlashStringHelper *Name)
-{
+{  
   this->Name = Name;
-  snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Initializing %S"), (PGM_P)this->Name);
-  logToSerials(ShortMessage, true, 2);
+  /* snprintf_P(ShortMessage, MaxShortTextLength, PSTR("Initializing %S"), (PGM_P)this->Name);
+  logToSerials(ShortMessage, true, 2);  */ 
 }
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer - Append the start of the JSON
@@ -17,29 +17,29 @@ void Common::report()
 
 void Common::refresh_Sec()
 {
-  if (Debug)
+  /* if (Debug)
   {
     snprintf_P(ShortMessage, MaxShortTextLength, PSTR("1sec - %S"), (PGM_P)Name);
     logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 1sec" to the console
-  }
+  } */
 }
 
 void Common::refresh_FiveSec()
 {
-  if (Debug)
+/*   if (Debug)
   {
     snprintf_P(ShortMessage, MaxShortTextLength, PSTR("5sec - %S"), (PGM_P)Name);
     logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 5sec" to the console
-  }
+  } */
 }
 
 void Common::refresh_Minute()
 {
-  if (Debug)
+ /*  if (Debug)
   {
     snprintf_P(ShortMessage, MaxShortTextLength, PSTR("1min - %S"), (PGM_P)Name);
     logToSerials(ShortMessage, true, 0); ///< Prints "COMPONENTNAME - 1min" to the console
-  }
+  } */
 }
 
 bool Common::isThisMine(char const *lookupName) ///< Returns true when the lookupName starts with the Name of the instance followed by _

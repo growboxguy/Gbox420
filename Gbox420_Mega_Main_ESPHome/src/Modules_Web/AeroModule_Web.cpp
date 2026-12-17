@@ -234,10 +234,12 @@ void AeroModule_Web::sendMessages()
 /**
  * @brief Send a command message and process the response message
  */
+
 AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
 {
+  // Debug logging - kept for future use
+  /*
   AeroMessages SequenceIDToSend = ((AeroCommonTemplate *)CommandToSend)->SequenceID;
-  AeroMessages ReceivedSequenceID = NULL;
   size_t len = 0;
   LongMessage[0] = '\0';
 
@@ -247,26 +249,37 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
     len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                       PSTR("Sending: %s"), ShortMessage);
   }
+  */
+
+  AeroMessages ReceivedSequenceID = NULL;
+
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
+
   if (Parent->Wireless->write(CommandToSend, WirelessPayloadSize))
   {
-    delay(50); ///< give a little time to the nRF024L01+ chip to update the isAckPayloadAvailable flag
+    delay(50); ///< Give the nRF24L01+ chip time to update the isAckPayloadAvailable flag
+
     if (Parent->Wireless->isAckPayloadAvailable())
     {
       OnlineStatus = true;
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((AeroCommonTemplate *)ReceivedResponse)->SequenceID;
 
+      // Debug response logging - kept for future use
+      /*
       if (Debug)
       {
         strlcpy_P(ShortMessage, (PGM_P)toText_aeroSequenceID(ReceivedSequenceID), MaxShortTextLength);
       }
+      */
 
       switch (ReceivedSequenceID)
       {
       case AeroMessages::AeroModuleResponse1:
         memcpy(&AeroModuleResponse1Received, ReceivedResponse, sizeof(struct AeroModuleResponse));
+
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
@@ -274,9 +287,13 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
                             ShortMessage,
                             AeroModuleResponse1Received.Status);
         }
+        */
         break;
+
       case AeroMessages::AeroResponse1:
         memcpy(&AeroResponse1Received, ReceivedResponse, sizeof(struct AeroResponse_P1));
+
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
@@ -294,21 +311,30 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
                             AeroResponse1Received.LastSprayPressure,
                             AeroResponse1Received.Weight);
         }
+        */
         if (AeroCommand1ToSend.SprayEnabled || AeroCommand1ToSend.SprayDisabled || AeroCommand1ToSend.SprayNow || AeroCommand1ToSend.SprayOff)
         {
           SyncRequested = true; ///< Force another message exchange when a command is active
         }
+
         if (AeroResponse1Received.ConfirmSprayEnabled)
-          AeroCommand1ToSend.SprayEnabled = false; // Turn off the Flag once the Receiver confirms processing it
+          AeroCommand1ToSend.SprayEnabled = false;
+
         if (AeroResponse1Received.ConfirmSprayDisabled)
           AeroCommand1ToSend.SprayDisabled = false;
+
         if (AeroResponse1Received.ConfirmSprayNow)
           AeroCommand1ToSend.SprayNow = false;
+
         if (AeroResponse1Received.ConfirmSprayOff)
           AeroCommand1ToSend.SprayOff = false;
+
         break;
+
       case AeroMessages::AeroResponse2:
         memcpy(&AeroResponse2Received, ReceivedResponse, sizeof(struct AeroResponse_P2));
+
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
@@ -322,64 +348,83 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend)
                             AeroResponse2Received.ConfirmDrainPressureTank,
                             AeroResponse2Received.ConfirmTareWeight);
         }
+        */
+
         if (AeroCommand2ToSend.PumpOn || AeroCommand2ToSend.PumpOff || AeroCommand2ToSend.PumpDisable || AeroCommand2ToSend.MixReservoir || AeroCommand2ToSend.RefillPressureTank || AeroCommand2ToSend.DrainPressureTank || AeroCommand2ToSend.TareWeight)
         {
           SyncRequested = true; ///< Force another message exchange when a command is active
         }
+
         if (AeroResponse2Received.ConfirmPumpOn)
-          AeroCommand2ToSend.PumpOn = false; // Turn off the Flag once the Receiver confirms processing it
+          AeroCommand2ToSend.PumpOn = false;
+
         if (AeroResponse2Received.ConfirmPumpOff)
           AeroCommand2ToSend.PumpOff = false;
+
         if (AeroResponse2Received.ConfirmPumpDisable)
           AeroCommand2ToSend.PumpDisable = false;
+
         if (AeroResponse2Received.ConfirmMixReservoir)
           AeroCommand2ToSend.MixReservoir = false;
+
         if (AeroResponse2Received.ConfirmRefillPressureTank)
           AeroCommand2ToSend.RefillPressureTank = false;
+
         if (AeroResponse2Received.ConfirmDrainPressureTank)
           AeroCommand2ToSend.DrainPressureTank = false;
+
         if (AeroResponse2Received.ConfirmTareWeight)
           AeroCommand2ToSend.TareWeight = false;
+
         break;
+
       case AeroMessages::AeroReset:
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                            PSTR(" ; Response: %s ; Data: -"), ShortMessage); ///< Reset messages does not have any data
+                            PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
+        */
         break;
+
       default:
+        /*
         if (Debug)
         {
           len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                             PSTR(" ; Response: %s ; Data: SequenceID unknown"), ShortMessage);
         }
+        */
         break;
       }
+
       LastResponseReceived = millis();
-    }
-    else
-    {
-      if (Debug)
-        len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
-                          PSTR(" ; Ack received without data"));
     }
   }
   else
   {
+    /*
     if (Debug)
+    {
       len += snprintf_P(LongMessage + len, MaxLongTextLength - len,
                         PSTR(" ; No response"));
-    if (millis() - LastResponseReceived > WirelessReceiveTimeout)
-    {
-      OnlineStatus = false;
     }
+    */
   }
 
+  // Check module connection timeout after every wireless exchange
+  if (millis() - LastResponseReceived > WirelessReceiveTimeout)
+  {
+    OnlineStatus = false;
+  }
+
+  /*
   if (Debug && len > 0)
   {
     logToSerials(LongMessage, true, 1);
   }
+  */
 
   return ReceivedSequenceID;
 }

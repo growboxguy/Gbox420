@@ -92,7 +92,7 @@ extern bool &Debug;
 extern bool &Metric;
 
 // Class specific variables
-void getFreeMemory();
+int getFreeMemory();
 float convertBetweenTempUnits(float);
 float convertBetweenPressureUnits(float);
 char *toText(const __FlashStringHelper *);
