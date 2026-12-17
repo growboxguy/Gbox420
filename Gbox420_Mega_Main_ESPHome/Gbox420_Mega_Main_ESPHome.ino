@@ -6,11 +6,9 @@
  *  \version   4.20
  */
 //TODO: 
-//fix online status for modules CHECK
 //Alerts
 //Sketch.yaml point to guide for documentation
 //SerialReport parameters for RF24
-
 
 #include "Arduino.h"                        // Arduino core library
 #include <TimeLib.h>                        // Keeping track of time
