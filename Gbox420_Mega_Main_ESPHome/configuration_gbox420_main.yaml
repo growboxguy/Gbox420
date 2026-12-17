@@ -1,35 +1,51 @@
 # COPY THIS FILE NEXT TO configuration.yaml on Home Assistant
 # Add the followind row to the templates section (use only on template: tag!)
 # template: !include configuration_gbox420_main.yaml 
-
+- button:
+    - name: "Gbox Clear Log"
+      unique_id: gbox_clear_log
+      press:
+        - event: gbox_clear_log
 - trigger:
     - trigger: event
       event_type: esphome.gbox_main_message
+      id: message
+    - trigger: event
+      event_type: gbox_clear_log
+      id: clear
   sensor:
     - name: "Gbox420 Main Message"
       unique_id: gbox420_main_message
       default_entity_id: sensor.gbox420_main_message
       icon: mdi:message-text
       state: >
-        {% set msg = trigger.event.data.get('message', '') | string %}
-        {{ msg if msg | trim != '' else this.state }}
+        {% if trigger.id == 'clear' %}
+          Logs cleared
+        {% else %}
+          {% set msg = trigger.event.data.get('message', '') | string %}
+          {{ msg if msg | trim != '' else this.state }}
+        {% endif %}
       attributes:
         history: >
-          {% set msg = trigger.event.data.get('message', '') | string %}
-          {% set entry = now().strftime('%m/%d %H:%M') ~ ' - ' ~ msg %}
-          {% set old = this.attributes.get('history', []) %}
-          {% if old is string %}
-            {% set old = old | from_json([]) %}
-          {% endif %}
-          {% set old = old | list %}
-          {% if msg | trim == '' %}
-            {{ old | to_json }}
-          {% elif 'main module running' in msg | lower %}
-            {{ [entry] | to_json }}
-          {% elif old and 'main module running' in old[0] | string | lower %}
-            {{ ([old[0]] + (old[1:] + [entry])[-9:]) | to_json }}
+          {% if trigger.id == 'clear' %}
+            {{ [now().strftime('%m/%d %H:%M') ~ ' - Logs cleared'] | to_json }}
           {% else %}
-            {{ (old + [entry])[-10:] | to_json }}
+            {% set msg = trigger.event.data.get('message', '') | string %}
+            {% set entry = now().strftime('%m/%d %H:%M') ~ ' - ' ~ msg %}
+            {% set old = this.attributes.get('history', []) %}
+            {% if old is string %}
+              {% set old = old | from_json([]) %}
+            {% endif %}
+            {% set old = old | list %}
+            {% if msg | trim == '' %}
+              {{ old | to_json }}
+            {% elif 'main module running' in msg | lower %}
+              {{ [entry] | to_json }}
+            {% elif old and 'main module running' in old[0] | string | lower %}
+              {{ ([old[0]] + (old[1:] + [entry])[-9:]) | to_json }}
+            {% else %}
+              {{ (old + [entry])[-10:] | to_json }}
+            {% endif %}
           {% endif %}
 - trigger:
     - trigger: event
