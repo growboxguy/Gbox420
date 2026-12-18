@@ -50,6 +50,17 @@ float convertBetweenPressureUnits(float Value)
   return round(Value * 1450.38f) / 100.0f;    ///< bar to psi, 2 decimals
 }
 
+float convertBetweenWeightUnits(float Value)
+{
+  if (Metric)
+    return round(Value * 45.3592f) / 100.0f; ///< lbs to kg, 2 decimals
+  return round(Value * 220.462f) / 100.0f;   ///< kg to lbs, 2 decimals
+}
+
+float weightLimit() { return Metric ? MaxWeightMetric : MaxWeightImperial; }
+float smallWeightLimit() { return Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial; }
+float pressureLimit() { return Metric ? MaxPressureMetric : MaxPressureImperial; }
+
 ///< Text formatting
 
 /** Copies a state name from Flash into its own buffer, leaving ShortMessage untouched */
@@ -63,6 +74,8 @@ static char *toLabel(const __FlashStringHelper *FlashText)
 /** Writes a float with two decimals and a unit into ShortMessage */
 static char *withUnit(float Number, const __FlashStringHelper *Unit)
 {
+  if (isnan(Number))
+    Number = -1.0f; ///< Same as toText(float): an invalid reading is reported as -1 instead of "nan"
   dtostrf(Number, 4, 2, ShortMessage);
   strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;
@@ -164,6 +177,8 @@ bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
 
 bool parseTimeCommand(const char *Text, int Values[6])
 {
+  if (Text == nullptr || strncmp_P(Text, PSTR("TIME:"), 5) != 0) // Checks the prefix and the length (stops at the null terminator)
+    return false;
   const char *p = Text + 5; // Skip "TIME:"
   for (uint8_t i = 0; i < 6; i++)
   {
@@ -362,8 +377,8 @@ bool toBool(const char *Boolean)
 {
   if (Boolean == nullptr)
     return false;
-  return strcmp_P(Boolean, PSTR("on")) == 0 || strcmp_P(Boolean, PSTR("1")) == 0 ||
-         strcmp_P(Boolean, PSTR("true")) == 0 || strcmp_P(Boolean, PSTR("yes")) == 0;
+  return strcasecmp_P(Boolean, PSTR("on")) == 0 || strcasecmp_P(Boolean, PSTR("1")) == 0 ||
+         strcasecmp_P(Boolean, PSTR("true")) == 0 || strcasecmp_P(Boolean, PSTR("yes")) == 0;
 }
 
 int toInt(const char *Integer) { return Integer == nullptr ? 0 : atoi(Integer); }

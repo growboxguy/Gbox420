@@ -27,10 +27,10 @@ public:
   Sound_Web *Sound1 = nullptr;                                                                                ///< Pointer to a Piezo speaker - sound feedback
   Fan_Web *FanI = nullptr;                                                                                    ///< Internal fan
   Fan_Web *FanE = nullptr;                                                                                    ///< Exhaust fan
-  AirPump_Web *Ap1 = nullptr;     ///< Air pump
-  Lights_Web *Lt1 = nullptr;      ///< Pointer to a Light assembly No1
-  Lights_Web *Lt2 = nullptr;      ///< Pointer to a Light assembly No2
-  LightSensor_Web *Ls1 = nullptr; ///< Pointer to a Light Sensor object measuring light intensity in the grow box
+  AirPump_Web *Ap1 = nullptr;                                                                                 ///< Air pump
+  Lights_Web *Lt1 = nullptr;                                                                                  ///< Pointer to a Light assembly No1
+  Lights_Web *Lt2 = nullptr;                                                                                  ///< Pointer to a Light assembly No2
+  LightSensor_Web *Ls1 = nullptr;                                                                             ///< Pointer to a Light Sensor object measuring light intensity in the grow box
   // PowerSensor_Web *Pow1 = nullptr;   ///< For PZEM004T V1.0 or PZEM004T V2.0
   PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
   DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
@@ -41,6 +41,6 @@ public:
   void report() override;
   bool getDayMode(); ///< Returns true if the lights are on or daylight is detected
   char *getDayModeText();
-  void runAll(); ///< Refreshes all components and sends their status to the Serial outputrefresh_Minute
+  void runAll();                                  ///< Refreshes all components and sends their status to the Serial outputrefresh_Minute
   bool waitForAckPayload(uint8_t TimeoutMs = 50); ///< After a wireless write(): waits until the ack payload can be read, returns false on timeout
 };

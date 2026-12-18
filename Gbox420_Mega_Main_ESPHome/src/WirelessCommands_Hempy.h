@@ -4,11 +4,11 @@
 ///< Both modules need to include this. Max 32 bytes can be sent in one message.
 ///< The Main module is always the Transmitter, the Hempy module replies with a pre-cached Acknowledgement (ACK) package.
 ///< HempyReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message.
- 
+
 #pragma once
- 
+
 #include "TimeLib.h" // Keeping track of time
- 
+
 enum HempyMessages : uint8_t
 {
    HempyModuleCommand1, ///< Syncs module-level variables: Time, Debug, Serial logging settings
@@ -23,32 +23,44 @@ enum HempyMessages : uint8_t
    HempyBucket2Response2,
    HempyReset ///< Special command sent at the start and end of a multi-message exchange. Should always be the last
 };
- 
+
 __attribute__((unused)) static const __FlashStringHelper *toText_hempySequenceID(uint8_t SequenceID)
 {
    switch (SequenceID)
    {
-   case HempyMessages::HempyModuleCommand1: return F("HMC1");
-   case HempyMessages::HempyModuleResponse1: return F("HMR1");
-   case HempyMessages::HempyBucket1Command1: return F("H1C1");
-   case HempyMessages::HempyBucket1Response1: return F("H1R1");
-   case HempyMessages::HempyBucket1Command2: return F("H1C2");
-   case HempyMessages::HempyBucket1Response2: return F("H1R2");
-   case HempyMessages::HempyBucket2Command1: return F("H2C1");
-   case HempyMessages::HempyBucket2Response1: return F("H2R1");
-   case HempyMessages::HempyBucket2Command2: return F("H2C2");
-   case HempyMessages::HempyBucket2Response2: return F("H2R2");
-   case HempyMessages::HempyReset: return F("HR");
-   default: return F("?");
+   case HempyMessages::HempyModuleCommand1:
+      return F("HMC1");
+   case HempyMessages::HempyModuleResponse1:
+      return F("HMR1");
+   case HempyMessages::HempyBucket1Command1:
+      return F("H1C1");
+   case HempyMessages::HempyBucket1Response1:
+      return F("H1R1");
+   case HempyMessages::HempyBucket1Command2:
+      return F("H1C2");
+   case HempyMessages::HempyBucket1Response2:
+      return F("H1R2");
+   case HempyMessages::HempyBucket2Command1:
+      return F("H2C1");
+   case HempyMessages::HempyBucket2Response1:
+      return F("H2R1");
+   case HempyMessages::HempyBucket2Command2:
+      return F("H2C2");
+   case HempyMessages::HempyBucket2Response2:
+      return F("H2R2");
+   case HempyMessages::HempyReset:
+      return F("HR");
+   default:
+      return F("?");
    }
 }
- 
+
 struct __attribute__((packed)) HempyCommonTemplate ///< Shared between Command and Response packages
 {
    HempyMessages SequenceID;
    HempyCommonTemplate(HempyMessages SequenceID) : SequenceID(SequenceID) {}
 };
- 
+
 struct __attribute__((packed)) HempyModuleCommand : HempyCommonTemplate
 {
    HempyModuleCommand(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
@@ -61,13 +73,13 @@ struct __attribute__((packed)) HempyModuleCommand : HempyCommonTemplate
    bool SerialReportJSON = true;
    bool SerialReportWireless = true;
 };
- 
+
 struct __attribute__((packed)) HempyModuleResponse : HempyCommonTemplate
 {
    HempyModuleResponse(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    bool Status = false;
 };
- 
+
 struct __attribute__((packed)) HempyBucketCommand1 : HempyCommonTemplate
 {
    HempyBucketCommand1(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
@@ -80,7 +92,7 @@ struct __attribute__((packed)) HempyBucketCommand1 : HempyCommonTemplate
    bool TareWeightB = false;  ///< Tare the bucket weight scale
    bool TareWeightDW = false; ///< Tare the dry/wet weight
 };
- 
+
 struct __attribute__((packed)) HempyBucketResponse1 : HempyCommonTemplate
 {
    HempyBucketResponse1(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
@@ -95,7 +107,7 @@ struct __attribute__((packed)) HempyBucketResponse1 : HempyCommonTemplate
    float DryWeight = 0.0;
    float WetWeight = 0.0;
 };
- 
+
 struct __attribute__((packed)) HempyBucketCommand2 : HempyCommonTemplate ///< Did not fit into HempyBucketCommand1
 {
    HempyBucketCommand2(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
@@ -105,14 +117,13 @@ struct __attribute__((packed)) HempyBucketCommand2 : HempyCommonTemplate ///< Di
    float DrainTargetWeight = 0.0;
    float MaxWeight = 0.0;
 };
- 
+
 struct __attribute__((packed)) HempyBucketResponse2 : HempyCommonTemplate ///< Nothing extra to report
 {
    HempyBucketResponse2(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
 };
- 
+
 static_assert(sizeof(HempyModuleCommand) <= 32 && sizeof(HempyBucketCommand1) <= 32 &&
                   sizeof(HempyBucketResponse1) <= 32 && sizeof(HempyBucketCommand2) <= 32,
               "Hempy message exceeds 32 bytes");
 static_assert(sizeof(HempyMessages) == 1 && sizeof(HempyStates) == 1 && sizeof(WaterPumpStates) == 1, "Hempy wire enums must be 1 byte");
- 

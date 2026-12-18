@@ -1,5 +1,5 @@
 #include "DHTSensor.h"
- 
+
 DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::DHTSensorSettings *DefaultSettings)
     : Common(Name),
       Sensor(DefaultSettings->Pin, DefaultSettings->Type)
@@ -8,7 +8,7 @@ DHTSensor::DHTSensor(const __FlashStringHelper *Name, Module *Parent, Settings::
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
 }
- 
+
 void DHTSensor::report()
 {
   // toText() always returns ShortMessage: calling it twice inside one snprintf() would print the last value twice.
@@ -18,35 +18,34 @@ void DHTSensor::report()
   strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
- 
+
 void DHTSensor::refresh_FiveSec()
 {
   readSensor();
 }
- 
+
 void DHTSensor::readSensor()
 {
   Temp = Sensor.readTemperature(!Metric); // true returns Fahrenheit
   Humidity = Sensor.readHumidity();
 }
- 
+
 float DHTSensor::getTemp()
 {
   return Temp;
 }
- 
+
 char *DHTSensor::getTempText()
 {
   return toText(Temp);
 }
- 
+
 float DHTSensor::getHumidity()
 {
   return Humidity;
 }
- 
+
 char *DHTSensor::getHumidityText()
 {
   return toText(Humidity);
 }
- 

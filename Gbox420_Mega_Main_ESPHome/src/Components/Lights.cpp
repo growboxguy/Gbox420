@@ -64,8 +64,14 @@ void Lights::setBrightness(int NewBrightness, bool LogThis, bool StoreSetting)
 {
   NewBrightness = constrain(NewBrightness, 0, 100); // int: a uint8_t would wrap 256 to 0 before the limit
   if (StoreSetting)
+  {
     Brightness = NewBrightness;
-
+    if (Dimmed) // A new brightness ends the temporary dimming
+    {
+      Dimmed = false;
+      updateRelay(); // Dimming kept the relay on even if Status is OFF
+    }
+  }
   // The optocoupler inverts the signal: 0% brightness = highest duty cycle, limited by DimmingLimit
   int MaxDuty = 255 * (100 - DimmingLimit) / 100;
   analogWrite(DimmingPin, map(NewBrightness, 0, 100, MaxDuty, 0));

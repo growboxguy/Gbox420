@@ -1,5 +1,5 @@
 #include "HempyModule_Web.h"
- 
+
 struct HempyCommonTemplate HempyResetToSend = {HempyMessages::HempyReset};                       ///< Special command to fetch the next Response from the Receiver
 struct HempyModuleCommand HempyModuleCommand1ToSend = {HempyMessages::HempyModuleCommand1};      ///< Command to send will be stored here
 struct HempyModuleResponse HempyModuleResponse1Received = {HempyMessages::HempyModuleResponse1}; ///< Response will be stored here
@@ -13,7 +13,7 @@ struct HempyBucketCommand1 HempyBucket2Command1ToSend = {HempyMessages::HempyBuc
 struct HempyBucketResponse1 HempyBucket2Response1Received = {HempyMessages::HempyBucket2Response1}; ///< Response will be stored here
 struct HempyBucketCommand2 HempyBucket2Command2ToSend = {HempyMessages::HempyBucket2Command2};      ///< Command to send will be stored here
 struct HempyBucketResponse2 HempyBucket2Response2Received = {HempyMessages::HempyBucket2Response2}; ///< Response will be stored here
- 
+
 /**
  * @brief Constructor: creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events
  */
@@ -27,7 +27,7 @@ HempyModule_Web::HempyModule_Web(const __FlashStringHelper *Name, MainModule *Pa
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToCommandQueue(this);
 }
- 
+
 static void reportBucket(const __FlashStringHelper *Name, const char *No, bool Online,
                          const HempyBucketResponse1 &R, const HempyBucketCommand1 &C1, const HempyBucketCommand2 &C2)
 {
@@ -48,18 +48,18 @@ static void reportBucket(const __FlashStringHelper *Name, const char *No, bool O
   strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
- 
+
 void HempyModule_Web::report()
 {
   reportBucket(Name, "1", OnlineStatus, HempyBucket1Response1Received, HempyBucket1Command1ToSend, HempyBucket1Command2ToSend);
   reportBucket(Name, "2", OnlineStatus, HempyBucket2Response1Received, HempyBucket2Command1ToSend, HempyBucket2Command2ToSend);
 }
- 
+
 bool HempyModule_Web::commandEvent(char *Command, char *Data)
 {
   if (!isThisMine(Command))
     return false;
- 
+
   // Bucket1
   if (isCmd(PSTR("B1On")))
   {
@@ -88,27 +88,27 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B1WI")))
   {
-    DefaultSettings->WateringIncrement_B1 = toFloat(Data, 0.0f);
+    DefaultSettings->WateringIncrement_B1 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B1 watering increment set"), true, 1);
   }
   else if (isCmd(PSTR("B1SW")))
   {
-    DefaultSettings->StartWeight_B1 = toFloat(Data, 0.0f);
+    DefaultSettings->StartWeight_B1 = toFloat(Data, 0.0f, weightLimit());
     logToSerials(F("B1 start weight set"), true, 1);
   }
   else if (isCmd(PSTR("B1MW")))
   {
-    DefaultSettings->MaxWeight_B1 = toFloat(Data, 0.0f);
+    DefaultSettings->MaxWeight_B1 = toFloat(Data, 0.0f, weightLimit());
     logToSerials(F("B1 weight limits set"), true, 1);
   }
   else if (isCmd(PSTR("B1DT")))
   {
-    DefaultSettings->DrainTargetWeight_B1 = toFloat(Data, 0.0f);
+    DefaultSettings->DrainTargetWeight_B1 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B1 drain target weight set"), true, 1);
   }
   else if (isCmd(PSTR("B1ET")))
   {
-    DefaultSettings->EvaporationTarget_B1 = toFloat(Data, 0.0f);
+    DefaultSettings->EvaporationTarget_B1 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B1 targets updated"), true, 1);
   }
   else if (isCmd(PSTR("B1PS")))
@@ -118,12 +118,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B1T")))
   {
-    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, 32767);
+    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, 600); ///< Timeout between 0-10min
     logToSerials(F("B1 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B1D")))
   {
-    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, 32767);
+    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, 600); ///< Timeout between 0-10min
     logToSerials(F("B1 drain wait time set"), true, 1);
   }
   // Bucket2
@@ -154,27 +154,27 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B2WI")))
   {
-    DefaultSettings->WateringIncrement_B2 = toFloat(Data, 0.0f);
+    DefaultSettings->WateringIncrement_B2 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B2 watering increment set"), true, 1);
   }
   else if (isCmd(PSTR("B2SW")))
   {
-    DefaultSettings->StartWeight_B2 = toFloat(Data, 0.0f);
+    DefaultSettings->StartWeight_B2 = toFloat(Data, 0.0f, weightLimit());
     logToSerials(F("B2 start weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2MW")))
   {
-    DefaultSettings->MaxWeight_B2 = toFloat(Data, 0.0f);
+    DefaultSettings->MaxWeight_B2 = toFloat(Data, 0.0f, weightLimit());
     logToSerials(F("B2 max weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2DT")))
   {
-    DefaultSettings->DrainTargetWeight_B2 = toFloat(Data, 0.0f);
+    DefaultSettings->DrainTargetWeight_B2 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B2 drain target weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2ET")))
   {
-    DefaultSettings->EvaporationTarget_B2 = toFloat(Data, 0.0f);
+    DefaultSettings->EvaporationTarget_B2 = toFloat(Data, 0.0f, smallWeightLimit());
     logToSerials(F("B2 evaporation target set"), true, 1);
   }
   else if (isCmd(PSTR("B2PS")))
@@ -184,12 +184,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B2T")))
   {
-    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, 32767);
+    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, 600); ///< Timeout between 0-10min
     logToSerials(F("B2 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B2D")))
   {
-    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, 32767);
+    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, 600); ///< Timeout between 0-10min
     logToSerials(F("B2 drain wait time set"), true, 1);
   }
   else
@@ -199,7 +199,7 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   SyncRequested = true;
   return true;
 }
- 
+
 void HempyModule_Web::refresh_Sec()
 {
   if (SyncRequested)
@@ -208,26 +208,43 @@ void HempyModule_Web::refresh_Sec()
     sendMessages();
   }
 }
- 
+
 void HempyModule_Web::refresh_FiveSec()
 {
   sendMessages();
 }
- 
+
 void HempyModule_Web::sendMessages()
 {
   updateCommands();
-  sendCommand(&HempyResetToSend); ///< special Command, resets communication to first message
-  if (!LinkUp)                    ///< The module did not acknowledge the first message: skip the rest, try again at the next refresh
+  sendCommand(&HempyResetToSend, sizeof(HempyResetToSend)); ///< special Command, resets communication to first message
+  if (!LinkUp)                                              ///< No acknowledgement: skip the rest, try again at the next refresh
     return;
-  sendCommand(&HempyModuleCommand1ToSend);  ///< Command - Response exchange
-  sendCommand(&HempyBucket1Command1ToSend); ///< Command - Response exchange
-  sendCommand(&HempyBucket1Command2ToSend); ///< Command - Response exchange
-  sendCommand(&HempyBucket2Command1ToSend); ///< Command - Response exchange
-  sendCommand(&HempyBucket2Command2ToSend); ///< Command - Response exchange
+  sendCommand(&HempyModuleCommand1ToSend, sizeof(HempyModuleCommand1ToSend));
+  if (!LinkUp)
+    return;
+  sendCommand(&HempyBucket1Command1ToSend, sizeof(HempyBucket1Command1ToSend));
+  if (!LinkUp)
+    return;
+  sendCommand(&HempyBucket1Command2ToSend, sizeof(HempyBucket1Command2ToSend));
+  if (!LinkUp)
+    return;
+  sendCommand(&HempyBucket2Command1ToSend, sizeof(HempyBucket2Command1ToSend));
+  if (!LinkUp)
+    return;
+  sendCommand(&HempyBucket2Command2ToSend, sizeof(HempyBucket2Command2ToSend));
 }
- 
-HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
+
+void HempyModule_Web::dropPendingCommands(HempyBucketCommand1 &C)
+{
+  C.Disable = false;
+  C.StartWatering = false;
+  C.StopWatering = false;
+  C.TareWeightB = false;
+  C.TareWeightDW = false;
+}
+
+HempyMessages HempyModule_Web::sendCommand(void *CommandToSend, size_t CommandSize)
 {
   HempyMessages SequenceIDToSend = ((HempyCommonTemplate *)CommandToSend)->SequenceID;
   if (Debug)
@@ -235,10 +252,14 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
     strlcpy_P(ShortMessage, (PGM_P)toText_hempySequenceID(SequenceIDToSend), ShortMessageLength);
     snprintf_P(LongMessage, LongMessageLength, PSTR("Sending: %s"), ShortMessage);
   }
+  if (CommandSize > WirelessPayloadSize)
+    CommandSize = WirelessPayloadSize;
+  uint8_t Packet[WirelessPayloadSize] = {}; ///< Zero padded copy: the radio sends 32 bytes, the structs are shorter
+  memcpy(Packet, CommandToSend, CommandSize);
   HempyMessages ReceivedSequenceID = HempyMessages::HempyReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
-  LinkUp = Parent->Wireless->write(CommandToSend, WirelessPayloadSize);
+  LinkUp = Parent->Wireless->write(Packet, WirelessPayloadSize);
   if (LinkUp)
   {
     if (Parent->waitForAckPayload()) ///< Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
@@ -280,29 +301,29 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
           appendText(toText(R.DryWeight));
           appendText(toText(R.WetWeight));
         }
- 
+
         if (HempyBucket1Command1ToSend.Disable || HempyBucket1Command1ToSend.StartWatering || HempyBucket1Command1ToSend.StopWatering || HempyBucket1Command1ToSend.TareWeightB || HempyBucket1Command1ToSend.TareWeightDW)
         {
           SyncRequested = true; ///< Force a second packet to actualize the response
         }
- 
+
         if (HempyBucket1Response1Received.ConfirmDisable)
           HempyBucket1Command1ToSend.Disable = false;
- 
+
         if (HempyBucket1Response1Received.ConfirmStartWatering)
           HempyBucket1Command1ToSend.StartWatering = false;
- 
+
         if (HempyBucket1Response1Received.ConfirmStopWatering)
           HempyBucket1Command1ToSend.StopWatering = false;
- 
+
         if (HempyBucket1Response1Received.ConfirmTareWeightB)
           HempyBucket1Command1ToSend.TareWeightB = false;
- 
+
         if (HempyBucket1Response1Received.ConfirmTareWeightDW)
           HempyBucket1Command1ToSend.TareWeightDW = false;
- 
+
         break;
- 
+
       case HempyMessages::HempyBucket1Response2:
         memcpy(&HempyBucket1Response2Received, ReceivedResponse, sizeof(struct HempyBucketResponse2));
         if (Debug)
@@ -310,7 +331,7 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
           appendFormat_P(PSTR(" ; Response: %s ; Data: -"), ShortMessage);
         }
         break;
- 
+
       case HempyMessages::HempyBucket2Response1:
         OnlineStatus = true;
         LastResponseReceived = millis();
@@ -379,6 +400,8 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
   if (millis() - LastResponseReceived > WirelessReceiveTimeout)
   {
     OnlineStatus = false;
+    dropPendingCommands(HempyBucket1Command1ToSend); // Commands are not queued for an offline module
+    dropPendingCommands(HempyBucket2Command1ToSend);
   }
   if (Debug)
   {
@@ -386,7 +409,7 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend)
   }
   return ReceivedSequenceID;
 }
- 
+
 void HempyModule_Web::updateCommands()
 {
   HempyModuleCommand1ToSend.Time = now();
@@ -394,7 +417,7 @@ void HempyModule_Web::updateCommands()
   HempyModuleCommand1ToSend.Metric = Metric;
   HempyModuleCommand1ToSend.SerialReportDate = *Parent->SerialReportDate;
   HempyModuleCommand1ToSend.SerialReportMemory = *Parent->SerialReportMemory;
- 
+
   // Bucket1
   HempyBucket1Command1ToSend.DrainWaitTime = DefaultSettings->DrainWaitTime_B1;
   HempyBucket1Command1ToSend.PumpSpeed = DefaultSettings->PumpSpeed_B1;
@@ -414,4 +437,3 @@ void HempyModule_Web::updateCommands()
   HempyBucket2Command2ToSend.DrainTargetWeight = DefaultSettings->DrainTargetWeight_B2;
   HempyBucket2Command2ToSend.MaxWeight = DefaultSettings->MaxWeight_B2;
 }
- 
