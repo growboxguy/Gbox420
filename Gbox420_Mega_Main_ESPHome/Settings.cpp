@@ -17,12 +17,7 @@ Settings *loadSettings(bool ResetEEPROM)
   if (UseDefaults)
     saveSettings(LoadedSettings); // Overwrite EEPROM with the defaults
   else
-    eeprom_read_block(LoadedSettings, (const void *)0, sizeof(Settings)); // Apply the stored settings
- 
-  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S EEPROM Version %d"),
-             UseDefaults ? PSTR("Updating") : PSTR("Applying"),
-             LoadedSettings->CompatibilityVersion);
-  logToSerials(ShortMessage, true, 0);
+    eeprom_read_block(LoadedSettings, (const void *)0, sizeof(Settings)); // Apply the stored settings  
   return LoadedSettings;
 }
  

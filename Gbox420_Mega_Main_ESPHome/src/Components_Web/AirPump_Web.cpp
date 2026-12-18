@@ -17,6 +17,8 @@ bool AirPump_Web::commandEvent(char *Command, char *Data)
     TurnOff();
   else if (isCmd(PSTR("S")))
     setState(toBool(Data));
+  else
+    return false;
 
   return true;
 }

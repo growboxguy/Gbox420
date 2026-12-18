@@ -9,7 +9,7 @@
  
 #include "TimeLib.h" // Keeping track of time
  
-enum ReservoirMessages
+enum ReservoirMessages : uint8_t
 {
    ReservoirModuleCommand1, ///< Syncs module-level variables: Time, Debug, Serial logging settings
    ReservoirModuleResponse1,
@@ -78,4 +78,5 @@ struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate ///< 
 };
  
 static_assert(sizeof(ReservoirModuleCommand) <= 32 && sizeof(ReservoirResponse) <= 32, "Reservoir message exceeds 32 bytes");
+static_assert(sizeof(ReservoirMessages) == 1, "Reservoir wire enum must be 1 byte");
  

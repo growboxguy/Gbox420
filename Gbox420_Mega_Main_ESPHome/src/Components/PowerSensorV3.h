@@ -23,8 +23,6 @@ public:
   char *getPowerFactorText();
 
 private:
-  static const uint8_t OfflineSkipCycles = 5; ///< Refresh cycles skipped between probes while offline
-
   Bonezegei_PZEM004T PowerSensor;
   float Power = 0;        ///< W
   float Energy = 0;       ///< Total consumption, kWh

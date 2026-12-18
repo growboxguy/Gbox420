@@ -28,12 +28,12 @@ char ShortMessage[ShortMessageLength] = ""; ///< Temp storage for assembling sho
 char CurrentTime[WordLength] = "";          ///< Buffer for storing current time in text format
 
 // Component initialization
-HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-MainModule *Main1;                      ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
+HardwareSerial &ArduinoSerial = Serial;    ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
+MainModule *Main1;                         ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
 Settings *ModuleSettings = loadSettings(); ///< Loads the settings from the EEPROM before setup() runs. If the EEPROM is empty it is initialized with the defaults from Settings.h
-bool &Debug = ModuleSettings->Debug;      ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
-bool &Metric = ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-static bool SettingsChanged = false;    ///< Set after a command, saved to EEPROM within a minute
+bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
+static bool SettingsChanged = false;       ///< Set after a command, saved to EEPROM within a minute
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
 
@@ -45,12 +45,15 @@ StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteTh
 
 void setup()
 {                               ///< Setup code, runs once:
+  MCUSR = 0;                    ///< Clear MCU Status Register
+  wdt_disable();                ///< Disable watchdog
   ArduinoSerial.begin(115200);  ///< Match ESPHome UART baud rate (115200 on both sides)
   pinMode(LED_BUILTIN, OUTPUT); ///< Onboard LED - Heartbeat every second to confirm code is running
   logToSerials(F(""), true, 0);
   logToSerials(F("Main module starting"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("EEPROM Version %d"), ModuleSettings->CompatibilityVersion);
+  logToSerials(ShortMessage, true, 0);
 
-  
   if (Debug)
     logToSerials(F("Setting up refresh threads"), true, 0);
   OneSecThread.setInterval(1000);
@@ -63,15 +66,8 @@ void setup()
   // Initialize wireless communication with remote Modules
   if (Debug)
     logToSerials(F("Setting up wireless transceiver"), true, 0);
-  Wireless.begin();                                  ///< Initialize the nRF24L01+ wireless chip for talking to Modules
-  Wireless.setDataRate(RF24_250KBPS);                ///< Set the speed to slow - has longer range + No need for faster transmission, Other options: RF24_2MBPS, RF24_1MBPS
-  Wireless.setCRCLength(RF24_CRC_16);                ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
-  Wireless.setPALevel(RF24_PA_MAX);                  ///< RF24_PA_MIN=-18dBm, RF24_PA_LOW=-12dBm, RF24_PA_HIGH=-6dBm, and RF24_PA_MAX=0dBm.
-  Wireless.setPayloadSize(WirelessPayloadSize);      ///< The number of bytes in the payload. This implementation uses a fixed payload size for all transmissions
-  Wireless.enableDynamicPayloads();                  ///< Required for ACK messages
-  Wireless.enableAckPayload();                       ///< When sending a wireless package, expect a response confirming the package was received in a custom Acknowledgement package
-  Wireless.setRetries(WirelessDelay, WirelessRetry); ///< Defined in Settings.h. How many retries before giving up sending a single package and How long to wait between each retry
-  Wireless.stopListening();
+  if (!setupWireless())
+    logToSerials(F("Wireless transceiver not detected"), true, 0);
 
   if (Debug)
     logToSerials(F("Creating Main module"), true, 0);
@@ -116,6 +112,7 @@ void run1min()
 {
   wdt_reset();
   Main1->run1min();
+  checkWireless();
   if (SettingsChanged)
   {
     SettingsChanged = false;
@@ -131,6 +128,44 @@ void heartBeat()
   static bool ledStatus;
   ledStatus = !ledStatus;
   digitalWrite(LED_BUILTIN, ledStatus);
+}
+
+/**
+ \brief Initialize RF24 wireless transciever
+ */
+bool setupWireless()
+{
+  Wireless.begin();
+  Wireless.setDataRate(RF24_250KBPS);
+  Wireless.setCRCLength(RF24_CRC_16);
+  Wireless.setPALevel(RF24_PA_MAX);
+  Wireless.setPayloadSize(WirelessPayloadSize);
+  Wireless.enableDynamicPayloads();
+  Wireless.enableAckPayload();
+  Wireless.setRetries(WirelessDelay, WirelessRetry);
+  Wireless.stopListening();
+  return Wireless.isChipConnected();
+}
+
+bool radioHealthy()
+{
+  return Wireless.isChipConnected() && Wireless.getDataRate() == RF24_250KBPS; // Default after a reset is 2 Mbps
+}
+
+void checkWireless() // Called from run1min()
+{
+  static bool WasOk = true;
+  bool Ok = radioHealthy();
+  if (!Ok)
+  {
+    if (WasOk)
+      logToSerials(F("Wireless transceiver lost, re-initializing"), true, 0);
+    setupWireless();
+    Ok = radioHealthy();
+    if (Ok)
+      logToSerials(F("Wireless transceiver recovered"), true, 0);
+  }
+  WasOk = Ok;
 }
 
 /**
@@ -236,8 +271,9 @@ void readEspSerial()
         idx = 0;
       }
     }
-    else // Invalid control character: discard partial message.
+    else // Invalid control character: discard the rest of this line, not just the partial text
     {
+      overflow = true; // The '\n' handler above clears this flag and resets the buffer
       idx = 0;
       lineBuf[0] = '\0';
     }

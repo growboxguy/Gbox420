@@ -16,7 +16,7 @@ public:
   void refresh_Sec() override; ///< Handles the dimming timeout, the timer and the relay
 
   void setBrightness(int NewBrightness, bool LogThis, bool StoreSetting); ///< 0-100%, other values are limited
-  void setLightOnOff(bool NewStatus, bool LogThis);
+  void setLightOnOff(bool NewStatus, bool LogThis, bool Silent = false);
   void dimLightsOnOff();                ///< Temporarily dim the lights while working on the plants
   void setDimDuration(int NewDuration); ///< Length of the temporary dimming in minutes, limited to 1-255
 
@@ -29,6 +29,7 @@ public:
   void setOffMinute(int NewMinute);     ///< Limited to 0-59
 
   bool getStatus();
+  bool getDimmed();
   int getBrightness();
   char *getBrightnessText();
   char *getCurrentBrightnessText(); ///< 0 when the light is off

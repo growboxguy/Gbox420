@@ -43,15 +43,17 @@ void LightSensor::calibrate()
   CalibrateRequested = false;
   if (LightSource == nullptr) // No light source to measure
     return;
-
+  if (LightSource->getDimmed()) // Calibrating would end the temporary dimming
+  {
+    logToSerials(getName(F("calibration skipped, lights are dimmed")), true, 1);
+    return;
+  }
   bool LastStatus = LightSource->getStatus();
-
-  LightSource->setLightOnOff(false, false); // Reading in darkness
+  LightSource->setLightOnOff(false, false, true); // Reading in darkness (true = silent, no beeps)
   wdt_reset();
   delay(CalibrationDelayMs);
   Readings[0] = readLight();
-
-  LightSource->setLightOnOff(true, false);
+  LightSource->setLightOnOff(true, false, true);
   for (uint8_t i = 1; i < ReadingCount; i++) // 0%, 10% .. 100%
   {
     LightSource->setBrightness((i - 1) * 10, false, false); // Not stored, the saved brightness is untouched
@@ -59,9 +61,7 @@ void LightSensor::calibrate()
     delay(CalibrationDelayMs);
     Readings[i] = readLight();
   }
-
-  LightSource->setLightOnOff(LastStatus, false); // Also re-applies the saved brightness
-
+  LightSource->setLightOnOff(LastStatus, false, true); // Also re-applies the saved brightness
   logToSerials(getName(F("calibrated")), true, 1);
   getCalibrationReadings();
   logToSerials(LongMessage, true, 0);

@@ -20,14 +20,7 @@ void Common::report()
 }
  
 bool Common::isThisMine(const char *lookupName)
-{
-  if (Debug) // Printed in pieces: lookupName may live in ShortMessage, writing to it would corrupt the text
-  {
-    logToSerials(F("Component :"), false, 0);
-    logToSerials(lookupName, false, 0);
-    logToSerials(F(" Object :"), false, 0);
-    logToSerials(Name, true, 0);
-  }
+{  
   // The text has to start with the component name, followed by _
   size_t NameLength = strlen_P((PGM_P)Name);
   if (strncmp_P(lookupName, (PGM_P)Name, NameLength) != 0 || lookupName[NameLength] != '_')
