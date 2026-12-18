@@ -60,13 +60,7 @@ struct __attribute__((packed)) Settings
     bool PressureTankPresent; ///< Is a pressure tank part of the piping?
   };
   struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100, .PressureTankPresent = true};
- 
-  struct ACMotorModuleSettings ///< ACMotorModule default settings
-  {
-    uint8_t Speed; ///< PWM duty cycle of the motor
-  };
-  struct ACMotorModuleSettings ACMotor1 = {.Speed = 50};
- 
+  
   struct AirPumpSettings ///< AirPump default settings
   {
     uint8_t Pin; ///< Relay control pin of the AC air pump

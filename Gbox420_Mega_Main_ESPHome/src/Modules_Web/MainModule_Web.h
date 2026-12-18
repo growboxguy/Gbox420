@@ -10,7 +10,6 @@
 class Sound_Web;
 class Lights_Web;
 class Fan_Web;
-// class Fan_PWM_Web;
 class AirPump_Web;
 // class PowerSensor;  ///< For PZEM004T V1.0 or PZEM004T V2.0
 class PowerSensorV3; ///< Only for PZEM004T V3.0
@@ -28,8 +27,6 @@ public:
   Sound_Web *Sound1 = nullptr;                                                                                ///< Pointer to a Piezo speaker - sound feedback
   Fan_Web *FanI = nullptr;                                                                                    ///< Internal fan
   Fan_Web *FanE = nullptr;                                                                                    ///< Exhaust fan
-  // Fan_PWM_Web *FanI = nullptr;       ///< Internal fan
-  // Fan_PWM_Web *FanE = nullptr;       ///< Exhaust fan
   AirPump_Web *Ap1 = nullptr;     ///< Air pump
   Lights_Web *Lt1 = nullptr;      ///< Pointer to a Light assembly No1
   Lights_Web *Lt2 = nullptr;      ///< Pointer to a Light assembly No2
@@ -40,7 +37,6 @@ public:
   AeroModule_Web *AeroModule1 = nullptr;           ///< Represents the website controls and feedback for a AeroModule
   ReservoirModule_Web *ReservoirModule1 = nullptr; ///< Represents the website controls and feedback for a ReservoirModule
   HempyModule_Web *HempyModule1 = nullptr;         ///< Represents the website controls and feedback for a HempyModule
-  // ACMotorModule_Web *ACMotorModule1 = nullptr;  ///< Represents the website controls and feedback for a AC Motor module
   bool commandEvent(char *Command, char *Data) override;
   void report() override;
   bool getDayMode(); ///< Returns true if the lights are on or daylight is detected
