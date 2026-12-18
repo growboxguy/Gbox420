@@ -155,7 +155,33 @@ bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
   Minute = ParsedMinute;
   return true;
 }
- 
+
+bool parseTimeCommand(const char *Text, int Values[6])
+{
+  const char *p = Text + 5; // Skip "TIME:"
+  for (uint8_t i = 0; i < 6; i++)
+  {
+    if (*p < '0' || *p > '9')
+      return false;
+    int Value = 0;
+    while (*p >= '0' && *p <= '9')
+    {
+      if (Value > 999) // Would overflow an int
+        return false;
+      Value = Value * 10 + (*p - '0');
+      p++;
+    }
+    Values[i] = Value;
+    if (i < 5)
+    {
+      if (*p != ':')
+        return false;
+      p++;
+    }
+  }
+  return true;
+}
+
 char *toText_time(uint8_t Hour, uint8_t Minute)
 {
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%02u:%02u"), (unsigned int)Hour, (unsigned int)Minute);
@@ -292,6 +318,26 @@ bool toBool(const char *Boolean)
 int toInt(const char *Integer) { return Integer == nullptr ? 0 : atoi(Integer); }
  
 float toFloat(const char *Float) { return Float == nullptr ? 0.0f : atof(Float); }
+ 
+int toInt(const char *Integer, int Min, int Max)
+{
+  long Value = (Integer == nullptr) ? 0 : atol(Integer); // long: atoi() would wrap values above 32767
+  if (Value < Min)
+    return Min;
+  if (Value > Max)
+    return Max;
+  return (int)Value;
+}
+ 
+float toFloat(const char *Float, float Min, float Max)
+{
+  float Value = toFloat(Float);
+  if (isnan(Value) || Value < Min)
+    return Min;
+  if (Value > Max)
+    return Max;
+  return Value;
+}
  
 ///< Rounding numbers
  

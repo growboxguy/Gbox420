@@ -46,4 +46,5 @@ public:
   bool getDayMode(); ///< Returns true if the lights are on or daylight is detected
   char *getDayModeText();
   void runAll(); ///< Refreshes all components and sends their status to the Serial outputrefresh_Minute
+  bool waitForAckPayload(uint8_t TimeoutMs = 50); ///< After a wireless write(): waits until the ack payload can be read, returns false on timeout
 };

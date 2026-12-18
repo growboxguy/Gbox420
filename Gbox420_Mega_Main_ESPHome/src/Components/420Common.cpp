@@ -21,10 +21,12 @@ void Common::report()
  
 bool Common::isThisMine(const char *lookupName)
 {
-  if (Debug)
+  if (Debug) // Printed in pieces: lookupName may live in ShortMessage, writing to it would corrupt the text
   {
-    snprintf_P(ShortMessage, ShortMessageLength, PSTR("Component :%s Object :%S"), lookupName, (PGM_P)Name);
-    logToSerials(ShortMessage, true, 0);
+    logToSerials(F("Component :"), false, 0);
+    logToSerials(lookupName, false, 0);
+    logToSerials(F(" Object :"), false, 0);
+    logToSerials(Name, true, 0);
   }
   // The text has to start with the component name, followed by _
   size_t NameLength = strlen_P((PGM_P)Name);
@@ -36,8 +38,8 @@ bool Common::isThisMine(const char *lookupName)
   size_t CommandLength = strlen(Command);
   if (CommandLength > WordLength) // ShortMessageLength has to be larger than WordLength
   {
-    snprintf_P(ShortMessage, ShortMessageLength, PSTR("Too long:%s"), lookupName);
-    logToSerials(ShortMessage, true, 1);
+    logToSerials(F("Too long:"), false, 1);
+    logToSerials(lookupName, true, 0);
     return false;
   }
   memmove(ShortMessage, Command, CommandLength + 1); // memmove: safe even if lookupName points into ShortMessage

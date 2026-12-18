@@ -5,10 +5,10 @@
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
-//TODO: 
-//Alerts
-//Sketch.yaml point to guide for documentation
-//SerialReport parameters for RF24
+// TODO:
+// Alerts
+// Sketch.yaml point to guide for documentation
+// SerialReport parameters for RF24
 
 #include "Arduino.h"                        // Arduino core library
 #include <TimeLib.h>                        // Keeping track of time
@@ -25,14 +25,15 @@
 // Global variable initialization
 char LongMessage[LongMessageLength] = "";   ///< Temp storage for assembling long messages for Serial reporting
 char ShortMessage[ShortMessageLength] = ""; ///< Temp storage for assembling short text messages (Log entries, Error messages,..etc)
-char CurrentTime[WordLength] = "";       ///< Buffer for storing current time in text format
+char CurrentTime[WordLength] = "";          ///< Buffer for storing current time in text format
 
 // Component initialization
 HardwareSerial &ArduinoSerial = Serial; ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
-Settings *ModuleSettings;               ///< This object will store the settings loaded from the EEPROM. Persistent between reboots.
-bool &Debug = *new bool;                ///< True - Turns on extra debug messages on the Serial Output
-bool &Metric = *new bool;               ///< True - Use metric units, False - Use imperial units
 MainModule *Main1;                      ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc)
+Settings *ModuleSettings = loadSettings(); ///< Loads the settings from the EEPROM before setup() runs. If the EEPROM is empty it is initialized with the defaults from Settings.h
+bool &Debug = ModuleSettings->Debug;      ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
+static bool SettingsChanged = false;    ///< Set after a command, saved to EEPROM within a minute
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
 
@@ -49,12 +50,9 @@ void setup()
   logToSerials(F(""), true, 0);
   logToSerials(F("Main module starting"), true, 0); ///< Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""):  https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3
 
-  // Loading settings from EEPROM
-  ModuleSettings = loadSettings();  ///< Load settings from EEPROM. If the EEPROM is empty it will be initialized with default settings defined in Settings.h and then loaded to the ModuleSettings object. The settings are stored in a struct format and include all the default values for the different modules (MainModule, AeroModule, HempyModule,..etc) as well as the pin layout for the different components (DHT sensors, Relays,..etc)
-  Debug = &ModuleSettings->Debug;   ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
-  Metric = &ModuleSettings->Metric; ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-
-  if(Debug) logToSerials(F("Setting up refresh threads"), true, 0);
+  
+  if (Debug)
+    logToSerials(F("Setting up refresh threads"), true, 0);
   OneSecThread.setInterval(1000);
   OneSecThread.onRun(run1sec);
   FiveSecThread.setInterval(5000);
@@ -63,7 +61,8 @@ void setup()
   MinuteThread.onRun(run1min);
 
   // Initialize wireless communication with remote Modules
-  if(Debug) logToSerials(F("Setting up wireless transceiver"), true, 0);
+  if (Debug)
+    logToSerials(F("Setting up wireless transceiver"), true, 0);
   Wireless.begin();                                  ///< Initialize the nRF24L01+ wireless chip for talking to Modules
   Wireless.setDataRate(RF24_250KBPS);                ///< Set the speed to slow - has longer range + No need for faster transmission, Other options: RF24_2MBPS, RF24_1MBPS
   Wireless.setCRCLength(RF24_CRC_16);                ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
@@ -74,10 +73,12 @@ void setup()
   Wireless.setRetries(WirelessDelay, WirelessRetry); ///< Defined in Settings.h. How many retries before giving up sending a single package and How long to wait between each retry
   Wireless.stopListening();
 
-  if(Debug)  logToSerials(F("Creating Main module"), true, 0);
+  if (Debug)
+    logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
 
-  if(Debug) logToSerials(F("Syncing time"), true, 0);
+  if (Debug)
+    logToSerials(F("Syncing time"), true, 0);
   unsigned long syncStart = millis();
   const unsigned long TimeSyncTimeout = 120000UL; // 2 minutes
   while (timeStatus() != timeSet && millis() - syncStart < TimeSyncTimeout)
@@ -115,6 +116,11 @@ void run1min()
 {
   wdt_reset();
   Main1->run1min();
+  if (SettingsChanged)
+  {
+    SettingsChanged = false;
+    saveSettings(ModuleSettings); ///< Only writes the bytes that changed
+  }
 }
 
 /**
@@ -171,9 +177,10 @@ void readEspSerial()
         continue;
       if (strncmp(lineBuf, "TIME:", 5) == 0) // TIME synchronization.
       {
-        int yr, mo, dy, hr, mn, sc;
-        if (sscanf(lineBuf, "TIME:%d:%d:%d:%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6)
+        int T[6]; // year, month, day, hour, minute, second
+        if (parseTimeCommand(lineBuf, T))
         {
+          int yr = T[0], mo = T[1], dy = T[2], hr = T[3], mn = T[4], sc = T[5];
           if (yr >= 2020 &&
               mo >= 1 && mo <= 12 &&
               dy >= 1 && dy <= 31 &&
@@ -205,11 +212,13 @@ void readEspSerial()
         if (*cmdName == '\0')
           continue;
         Main1->commandEventTrigger(cmdName, cmdVal); // If data was passed along command, like Lt1_B:75
+        SettingsChanged = true;
       }
       else
       {
         char emptyVal[1] = "";
         Main1->commandEventTrigger(cmdName, emptyVal); // No data passed, just a command like Lt1_On
+        SettingsChanged = true;
       }
       continue;
     }
