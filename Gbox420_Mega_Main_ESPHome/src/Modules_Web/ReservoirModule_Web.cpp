@@ -1,11 +1,11 @@
 #include "ReservoirModule_Web.h"
- 
+
 struct ReservoirModuleCommand ReservoirModuleCommand1ToSend = {ReservoirMessages::ReservoirModuleCommand1};      ///< Command to send will be stored here
 struct ReservoirModuleResponse ReservoirModuleResponse1Received = {ReservoirMessages::ReservoirModuleResponse1}; ///< Response will be stored here
 struct ReservoirCommand ReservoirCommand1ToSend = {ReservoirMessages::ReservoirCommand1};                        ///< Command to send will be stored here
 struct ReservoirResponse ReservoirResponse1Received = {ReservoirMessages::ReservoirResponse1};                   ///< Response will be stored here
 struct ReservoirCommonTemplate ReservoirResetToSend = {ReservoirMessages::ReservoirReset};                       ///< Special command to fetch the next Response from the Receiver
- 
+
 /**
  * @brief Constructor, creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events
  */
@@ -19,7 +19,7 @@ ReservoirModule_Web::ReservoirModule_Web(const __FlashStringHelper *Name, MainMo
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToCommandQueue(this);
 }
- 
+
 void ReservoirModule_Web::report()
 {
   const ReservoirResponse &R = ReservoirResponse1Received;
@@ -34,7 +34,7 @@ void ReservoirModule_Web::report()
   strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
- 
+
 /**
  * @brief Process commands received from MQTT subscription or from the ESP-link website
  */
@@ -42,7 +42,7 @@ bool ReservoirModule_Web::commandEvent(char *Command, char * /*Data*/)
 { ///< When a button is pressed on the website
   if (!isThisMine(Command))
     return false;
- 
+
   if (isCmd(PSTR("T")))
   {
     ReservoirCommand1ToSend.TareWeight = true;
@@ -60,7 +60,7 @@ bool ReservoirModule_Web::commandEvent(char *Command, char * /*Data*/)
   SyncRequested = true;
   return true;
 }
- 
+
 void ReservoirModule_Web::refresh_Sec()
 {
   if (SyncRequested)
@@ -69,29 +69,31 @@ void ReservoirModule_Web::refresh_Sec()
     sendMessages();
   }
 }
- 
+
 void ReservoirModule_Web::refresh_FiveSec()
 {
   sendMessages();
 }
- 
+
 /**
  * @brief Exchange messages with the Reservoir module
  */
 void ReservoirModule_Web::sendMessages()
 {
   updateCommands();
-  sendCommand(&ReservoirResetToSend); ///< special Command, resets communication to first message
-  if (!LinkUp)                        ///< The module did not acknowledge the first message: skip the rest, try again at the next refresh
+  sendCommand(&ReservoirResetToSend, sizeof(ReservoirResetToSend)); ///< special Command, resets communication to first message
+  if (!LinkUp)                                                      ///< No acknowledgement: skip the rest, try again at the next refresh
     return;
-  sendCommand(&ReservoirModuleCommand1ToSend); ///< Module specific Command - Response exchange
-  sendCommand(&ReservoirCommand1ToSend);       ///< Command - Response exchange
+  sendCommand(&ReservoirModuleCommand1ToSend, sizeof(ReservoirModuleCommand1ToSend));
+  if (!LinkUp)
+    return;
+  sendCommand(&ReservoirCommand1ToSend, sizeof(ReservoirCommand1ToSend));
 }
- 
+
 /**
  * @brief Send a single command and process the Response received in the Acknowledgement package
  */
-ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
+ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend, size_t CommandSize)
 {
   ReservoirMessages SequenceIDToSend = ((ReservoirCommonTemplate *)CommandToSend)->SequenceID;
   if (Debug)
@@ -99,12 +101,14 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
     strlcpy_P(ShortMessage, (PGM_P)toText_reservoirSequenceID(SequenceIDToSend), ShortMessageLength);
     snprintf_P(LongMessage, LongMessageLength, PSTR("Sending: %s"), ShortMessage);
   }
- 
+  if (CommandSize > WirelessPayloadSize)
+    CommandSize = WirelessPayloadSize;
+  uint8_t Packet[WirelessPayloadSize] = {}; ///< Zero padded copy: the radio sends 32 bytes, the structs are shorter
+  memcpy(Packet, CommandToSend, CommandSize);
   ReservoirMessages ReceivedSequenceID = ReservoirMessages::ReservoirReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
   Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
- 
-  LinkUp = Parent->Wireless->write(CommandToSend, WirelessPayloadSize);
+  LinkUp = Parent->Wireless->write(Packet, WirelessPayloadSize);
   if (LinkUp)
   {
     if (Parent->waitForAckPayload()) ///< Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
@@ -178,6 +182,8 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
   if (millis() - LastResponseReceived > WirelessReceiveTimeout)
   {
     OnlineStatus = false;
+    ReservoirCommand1ToSend.TareWeight = false; // Commands are not queued for an offline module
+    ReservoirCommand1ToSend.TareWeightWR = false;
   }
   if (Debug)
   {
@@ -185,7 +191,7 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend)
   }
   return ReceivedSequenceID;
 }
- 
+
 /**
  * @brief Updates the command sent to the remote Reservoir Module wirelessly
  */
@@ -197,4 +203,3 @@ void ReservoirModule_Web::updateCommands()
   ReservoirModuleCommand1ToSend.SerialReportDate = *Parent->SerialReportDate;
   ReservoirModuleCommand1ToSend.SerialReportMemory = *Parent->SerialReportMemory;
 }
- 

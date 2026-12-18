@@ -1,8 +1,8 @@
-name: Gbox420_Main
+name: Gbox420_Main_ESPHome
 version: 1.0.0
 profiles:
   Gbox420_Main:
-    name: Gbox420_Main
+    name: Gbox420_Main_ESPHome
     notes: >
       Gbox420 Main ESPHome Module for Arduino Mega 2560.  Documentation:
       https://sites.google.com/site/growboxguy/arduino/main-module
@@ -16,6 +16,6 @@ profiles:
       - Time (1.6.1)
       - DHT sensor library (1.4.6)
       - Adafruit Unified Sensor (1.1.15)
-      - PZEM004Tv30 (1.2.1)
+      - Bonezegei_PZEM004T (1.0.0)
     protocol: serial
-default_profile: Gbox420_Mainm_ESPHome
+default_profile: Gbox420_Main_ESPHome

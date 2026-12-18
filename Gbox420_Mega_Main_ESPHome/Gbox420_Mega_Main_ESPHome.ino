@@ -25,7 +25,6 @@
 // Global variable initialization
 char LongMessage[LongMessageLength] = "";   ///< Temp storage for assembling long messages for Serial reporting
 char ShortMessage[ShortMessageLength] = ""; ///< Temp storage for assembling short text messages (Log entries, Error messages,..etc)
-char CurrentTime[WordLength] = "";          ///< Buffer for storing current time in text format
 
 // Component initialization
 HardwareSerial &ArduinoSerial = Serial;    ///< Reference to the Arduino Serial output : Mega 2560 Rev3	Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3)
@@ -280,23 +279,6 @@ void readEspSerial()
   }
 }
 
-/**
- * \brief Returns the current time in a formatted string
- * \param PrintToSerials If true, the formatted time will be printed to the serial
- */
-char *getFormattedTime(bool PrintToSerials)
-{
-  time_t Now = now(); // Get the current time and date from the TimeLib library
-  snprintf_P(CurrentTime, WordLength, PSTR("%04d/%02d/%02d-%02d:%02d:%02d"),
-             year(Now), month(Now), day(Now), hour(Now), minute(Now), second(Now));
-  if (PrintToSerials)
-  {
-    logToSerials(CurrentTime, true, 0);
-  }
-  return CurrentTime;
-}
-
-/**
 /**
   \brief Called when a button is pressed.
   \param Button - ID of the button HTML element
