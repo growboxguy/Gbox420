@@ -20,7 +20,7 @@ static const uint8_t WordLength = 32;           ///< Default char* buffer length
 static const uint8_t ShortMessageLength = 128;  ///< Default char* buffer length for storing multiple words. Memory intense!
 static const uint16_t LongMessageLength = 1280; ///< Default char* buffer length for storing long text strings. Memory intense!
 static const uint8_t LogDepth = 4;              ///< Total number of log entries displayed on the website. Note: A maximum of 1024 bits can be transferred during a Website Refresh/Load event.
-static const uint8_t QueueDepth = 32;           ///< Limits the maximum number of components allowed within a module. Memory intense!
+static const uint8_t QueueDepth = 16;           ///< Limits the maximum number of components allowed within a module. Memory intense!
 static const uint8_t MovingAverageDepth = 10;   ///< Number of historical readings retained for calculating moving averages. Memory intense!
 static const uint8_t NTPTimeout = 15;           ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
  

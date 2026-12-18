@@ -35,7 +35,9 @@ float convertBetweenTempUnits(float Value);
 float convertBetweenPressureUnits(float Value);
 void appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix = "");
 void appendText(const char *Text);
+void appendFormat_P(PGM_P Format, ...); ///< printf style append to LongMessage, the format string has to be stored in flash: PSTR("..")
 bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
+bool parseTimeCommand(const char *Text, int Values[6]);
  
 ///< Numbers to text - result is in ShortMessage
 char *toText(const __FlashStringHelper *FlashText);
@@ -77,5 +79,7 @@ char *toText_lightState(LightStates State);
 bool toBool(const char *Boolean);
 int toInt(const char *Integer);
 float toFloat(const char *Float);
+int toInt(const char *Integer, int Min, int Max);                ///< Text to int, limited to Min..Max (safe to store in a smaller integer type)
+float toFloat(const char *Float, float Min, float Max = 1.0e9f); ///< Text to float, limited to Min..Max
 int roundToTenth(int Number);
  

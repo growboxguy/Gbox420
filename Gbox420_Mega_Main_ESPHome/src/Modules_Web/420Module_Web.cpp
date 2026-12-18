@@ -1,15 +1,13 @@
 #include "420Module_Web.h"
 #include "../Components_Web/Sound_Web.h"
-
-static char Logs[LogDepth][WordLength]; ///< two dimensional array for storing log history displayed on the website (array of char arrays)
-
+ 
 /**
  * @brief Constructor: creates an instance of the class
  */
 Module_Web::Module_Web(const __FlashStringHelper *Name) : Common(Name), Module(Name)
 {
 }
-
+ 
 /**
  * @brief Subscribe to MQTT or ESP-link website commands  (Pressing a button, setting a value)
  */
@@ -20,7 +18,7 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
   else
     logToSerials(F("CommandQueue overflow!"), true, 0);
 }
-
+ 
 /**
  * @brief Notify subscribed components of a received MQTT/Website command
  */
@@ -43,12 +41,12 @@ void Module_Web::commandEventTrigger(char *Command, char *Data)
   logToSerials(F("  "), false, 0);
   logToSerials(Data ? Data : "", true, 0);
 }
-
+ 
 void Module_Web::refresh_FiveSec()
 {
   runReport();
 }
-
+ 
 // TODO - Make UI for it
 /*
 char *Module_Web::settingsToJSON()
@@ -66,7 +64,7 @@ char *Module_Web::settingsToJSON()
   strcat_P(LongMessage, (PGM_P)F("\"}}")); ///< closing the curly brackets at the end of the JSON
   return LongMessage;
 }
-
+ 
 void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
   // Settings
@@ -89,37 +87,38 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
   }
 }
 */
-
+ 
 ///< Settings
 void Module_Web::setDebug(bool DebugEnabled)
 {
   if (DebugEnabled == Debug)
     return;
-
+ 
   Module::setDebug(DebugEnabled); // Sets Debug and plays the sound (if there is a Sound component)
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S debug %s"),
              (PGM_P)Name, toText_enabledDisabled(Debug));
   logToSerials(ShortMessage, true, 1);
 }
-
+ 
 char *Module_Web::getDebugText()
 {
   return toText(Debug);
 }
-
+ 
 void Module_Web::setMetric(bool MetricEnabled)
 {
   if (MetricEnabled == Metric)
     return;
-
+ 
   Module::setMetric(MetricEnabled); // Sets Metric and plays the sound
   RefreshAllRequested = true;
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S Metric %s"),
              (PGM_P)Name, toText_enabledDisabled(Metric));
   logToSerials(ShortMessage, true, 1);
 }
-
+ 
 char *Module_Web::getMetricText()
 {
   return toText(Metric);
 }
+ 
