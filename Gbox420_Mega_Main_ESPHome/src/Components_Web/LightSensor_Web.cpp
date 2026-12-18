@@ -13,6 +13,8 @@ bool LightSensor_Web::commandEvent(char *Command, char * /*Data*/)
 
   if (isCmd(PSTR("C")))
     triggerCalibration();
+  else
+    return false;
 
   return true;
 }

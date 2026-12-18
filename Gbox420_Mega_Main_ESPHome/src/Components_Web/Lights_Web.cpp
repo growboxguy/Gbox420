@@ -44,6 +44,8 @@ bool Lights_Web::commandEvent(char *Command, char *Data)
     setBrightness(toInt(Data), true, true);
   else if (isCmd(PSTR("DD")))
     setDimDuration(toInt(Data));
+  else
+    return false;
 
   return true;
 }

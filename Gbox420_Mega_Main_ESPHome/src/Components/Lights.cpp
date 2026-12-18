@@ -48,15 +48,16 @@ void Lights::report()
 
 ///< Switching and dimming
 
-void Lights::setLightOnOff(bool NewStatus, bool LogThis)
+void Lights::setLightOnOff(bool NewStatus, bool LogThis, bool Silent)
 {
   Status = NewStatus;
-  Dimmed = false; // Switching ends the temporary dimming
+  Dimmed = false;
   setBrightness(Brightness, false, false);
   updateRelay();
   if (LogThis)
     logToSerials(getName(toText_onOff(Status)), true, 1);
-  playSound(Status);
+  if (!Silent)
+    playSound(Status);
 }
 
 void Lights::setBrightness(int NewBrightness, bool LogThis, bool StoreSetting)
@@ -117,7 +118,7 @@ void Lights::setTimerOnOff(bool TimerState)
   TimerEnabled = TimerState;
   snprintf_P(LongMessage, LongMessageLength,
              PSTR("{\"%s %s\"}"),
-             getName(F("timer"), true),
+             getName(F("timer"), false),
              toText_enabledDisabled(TimerEnabled));
   logToSerials(LongMessage, true, 1);
   playSound(TimerEnabled);
@@ -178,6 +179,7 @@ char *Lights::getOnTimeText() { return toText_time(OnHour, OnMinute); }
 char *Lights::getOffTimeText() { return toText_time(OffHour, OffMinute); }
 char *Lights::getBrightnessText() { return toText(Brightness); }
 char *Lights::getCurrentBrightnessText() { return toText(Status ? Brightness : 0); }
+bool Lights::getDimmed() { return Dimmed; }
 
 char *Lights::getStateText()
 {

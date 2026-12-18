@@ -9,7 +9,7 @@
  
 #include "TimeLib.h" // Keeping track of time
  
-enum AeroMessages
+enum AeroMessages : uint8_t
 {
    AeroModuleCommand1, ///< Syncs module-level variables: Time, Debug, Serial logging settings
    AeroModuleResponse1,
@@ -82,7 +82,7 @@ struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
    bool ConfirmSprayDisabled = false;
    bool ConfirmSprayNow = false;
    bool ConfirmSprayOff = false;
-   int AeroState = 0;
+   uint8_t AeroState = 0;
    bool PressureTankPresent = false;
    bool SprayEnabled = false;
    float Pressure = 0.0;
@@ -121,4 +121,5 @@ struct __attribute__((packed)) AeroResponse_P2 : AeroCommonTemplate
 static_assert(sizeof(AeroModuleCommand) <= 32 && sizeof(AeroCommand_P1) <= 32 && sizeof(AeroResponse_P1) <= 32 &&
                   sizeof(AeroCommand_P2) <= 32 && sizeof(AeroResponse_P2) <= 32,
               "Aero message exceeds 32 bytes");
+static_assert(sizeof(AeroMessages) == 1 && sizeof(PressurePumpStates) == 1, "Aero wire enums must be 1 byte");
  

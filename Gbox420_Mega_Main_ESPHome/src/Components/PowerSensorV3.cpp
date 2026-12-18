@@ -4,8 +4,10 @@ PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, Ha
     : Common(Name),
       PowerSensor(*SerialPort)
 {
+  SerialPort->begin(9600);
+  SerialPort->setTimeout(150);
   Parent->addToReportQueue(this);
-  Parent->addToRefreshQueue_FiveSec(this);
+  Parent->addToRefreshQueue_FiveSec(this);  
 }
  
 void PowerSensorV3::refresh_FiveSec()

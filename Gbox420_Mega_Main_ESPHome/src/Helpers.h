@@ -18,13 +18,13 @@
  
 ///< State machine - Defining possible states
  
-enum class WasteReservoirStates { FULL, IDLE, RESERVED };
-enum class WaterPumpStates { DISABLED, IDLE, RUNNING };
-enum class HempyStates { DISABLED, IDLE, WATERING, DRAINING, DRY };
-enum class PressurePumpStates { DISABLED, IDLE, PRIMING, RUNNING, BLOWOFF, MIX, BYPASSCLOSE, BYPASSOPEN };
-enum class AeroTankStates { DISABLED, IDLE, SPRAY, STOPSPRAY, RELEASE, REFILL, DRAIN, MIX };
-enum class AeroNoTankStates { DISABLED, IDLE, PRIMING, SPRAY, RELEASE, MIX };
-enum class LightStates { TURNEDOFF, TURNEDON, FADEIN, FADEOUT, DIMMED }; ///< Light controller with PWM dimming
+enum class WasteReservoirStates : uint8_t { FULL, IDLE, RESERVED };
+enum class WaterPumpStates : uint8_t { DISABLED, IDLE, RUNNING };
+enum class HempyStates : uint8_t { DISABLED, IDLE, WATERING, DRAINING, DRY };
+enum class PressurePumpStates : uint8_t { DISABLED, IDLE, PRIMING, RUNNING, BLOWOFF, MIX, BYPASSCLOSE, BYPASSOPEN };
+enum class AeroTankStates : uint8_t { DISABLED, IDLE, SPRAY, STOPSPRAY, RELEASE, REFILL, DRAIN, MIX };
+enum class AeroNoTankStates : uint8_t { DISABLED, IDLE, PRIMING, SPRAY, RELEASE, MIX };
+enum class LightStates : uint8_t { TURNEDOFF, TURNEDON, FADEIN, FADEOUT, DIMMED }; ///< Light controller with PWM dimming
  
 extern Settings *ModuleSettings;
 extern bool &Debug;
@@ -43,6 +43,7 @@ bool parseTimeCommand(const char *Text, int Values[6]);
 char *toText(const __FlashStringHelper *FlashText);
 char *toText(int Number);
 char *toText(long Number);
+char *toText(unsigned long Number);
 char *toText(unsigned int Number);
 char *toText(float Number);
 char *toText(double Number);

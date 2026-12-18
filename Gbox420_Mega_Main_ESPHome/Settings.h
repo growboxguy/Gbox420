@@ -122,23 +122,20 @@ struct __attribute__((packed)) Settings
  
   struct LightsSettings ///< Lights default settings
   {
-    uint16_t FadingInterval;  ///< (Sec) Delay between fading steps <Not exposed to Web interface>
     uint8_t RelayPin;         ///< Relay pin switching the LED driver power
     uint8_t DimmingPin;       ///< PWM pin driving the dimming optocoupler
     uint8_t DimmingLimit;     ///< Minimum dimming level, prevents drop-out or flickering
-    uint8_t DimmingDuration;  ///< Duration of dimming transitions in seconds
+    uint8_t DimmingDuration;  ///< Duration of dimming transitions in minutes
     uint8_t Brightness;       ///< Brightness, 0 - 100%
     uint8_t OnHour;           ///< Timer: Turn on hour
     uint8_t OnMinute;         ///< Timer: Turn on minute
     uint8_t OffHour;          ///< Timer: Turn off hour
     uint8_t OffMinute;        ///< Timer: Turn off minute
-    uint8_t FadingIncrements; ///< Brightness change per fading step in percent <Not exposed to Web interface>
     bool Status;              ///< true: ON, false: OFF
     bool TimerEnabled;        ///< Follow the On/Off schedule
-    bool FadingEnabled;       ///< Change brightness gradually instead of instantly <Not exposed to Web interface>
   };
-  struct LightsSettings Lt1 = {.FadingInterval = 1, .RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .FadingIncrements = 1, .Status = false, .TimerEnabled = true, .FadingEnabled = false};
-  struct LightsSettings Lt2 = {.FadingInterval = 1, .RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .FadingIncrements = 1, .Status = false, .TimerEnabled = false, .FadingEnabled = false};
+  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true};
+  struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false};
  
   struct ReservoirModuleSettings ///< ReservoirModule default settings
   {

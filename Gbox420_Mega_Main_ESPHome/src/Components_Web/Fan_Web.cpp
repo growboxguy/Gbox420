@@ -17,6 +17,8 @@ bool Fan_Web::commandEvent(char *Command, char * /*Data*/)
     SetLowSpeed();
   else if (isCmd(PSTR("H")))
     SetHighSpeed();
+  else
+    return false;
 
   return true;
 }

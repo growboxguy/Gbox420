@@ -9,7 +9,7 @@
  
 #include "TimeLib.h" // Keeping track of time
  
-enum HempyMessages
+enum HempyMessages : uint8_t
 {
    HempyModuleCommand1, ///< Syncs module-level variables: Time, Debug, Serial logging settings
    HempyModuleResponse1,
@@ -114,4 +114,5 @@ struct __attribute__((packed)) HempyBucketResponse2 : HempyCommonTemplate ///< N
 static_assert(sizeof(HempyModuleCommand) <= 32 && sizeof(HempyBucketCommand1) <= 32 &&
                   sizeof(HempyBucketResponse1) <= 32 && sizeof(HempyBucketCommand2) <= 32,
               "Hempy message exceeds 32 bytes");
+static_assert(sizeof(HempyMessages) == 1 && sizeof(HempyStates) == 1 && sizeof(WaterPumpStates) == 1, "Hempy wire enums must be 1 byte");
  

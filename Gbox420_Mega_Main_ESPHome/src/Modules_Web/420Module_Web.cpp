@@ -24,22 +24,24 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
  */
 void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
-  if (Command != nullptr)
+  if (Command == nullptr || Command[0] == '\0')
+    return;
+  if (Debug)
   {
-    for (uint8_t i = 0; i < CommandQueue_Count; i++)
+    snprintf_P(LongMessage, LongMessageLength, PSTR("Command: %s = %s"), Command, Data ? Data : "");
+    logToSerials(LongMessage, true, 0);
+  }
+  for (uint8_t i = 0; i < CommandQueue_Count; i++)
+  {
+    if (CommandQueue[i]->commandEvent(Command, Data)) // True: the component recognized the command
     {
-      if (CommandQueue[i]->commandEvent(Command, Data)) // True: the component recognized the command
-      {
-        CommandQueue[i]->report(); // Report the new state
-        return;
-      }
+      CommandQueue[i]->report(); // Report the new state
+      return;
     }
   }
-  // Printed in pieces: Command and Data may live in ShortMessage, which the components overwrite while checking names
-  logToSerials(F("Not found: "), false, 0);
-  logToSerials(Command ? Command : "", false, 0);
-  logToSerials(F("  "), false, 0);
-  logToSerials(Data ? Data : "", true, 0);
+  // Command not processed: Always logged, even without Debug: the full original text, including the component prefix
+  snprintf_P(LongMessage, LongMessageLength, PSTR("Unknown command: %s = %s"), Command, Data ? Data : "");
+  logToSerials(LongMessage, true, 0);
 }
  
 void Module_Web::refresh_FiveSec()
