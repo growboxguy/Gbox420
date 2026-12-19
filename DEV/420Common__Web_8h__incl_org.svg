@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="#999999" stroke="#666666" points="300.04,-260.5 75.54,-260.5 75.54,-227 300.04,-227 300.04,-260.5"/>
 <text xml:space="preserve" text-anchor="start" x="83.54" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components_Web/420Common_Web.h</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="268.16,-191 107.41,-191 107.41,-170.25 268.16,-170.25 268.16,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Common.h</text>
 </a>

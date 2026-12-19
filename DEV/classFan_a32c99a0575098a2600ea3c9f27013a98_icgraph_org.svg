@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classFan.html#a2bf10abddbcad94045ad7e3d567f17b8" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classFan.html#a2bf10abddbcad94045ad7e3d567f17b8" target="_top" xlink:title="Constructor: sets the relay pins and subscribes to the report and one minute refresh queues.">
 <polygon fill="white" stroke="#666666" points="404.25,-137.75 349.25,-137.75 349.25,-117 404.25,-117 404.25,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="376.75" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::Fan</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" target="_top" xlink:title="Stores the new state, applies it to the relays, logs it and plays a sound.">
 <polygon fill="white" stroke="#666666" points="418.5,-59.75 335,-59.75 335,-39 418.5,-39 418.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="376.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::setSpeed</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" target="_top" xlink:title="Constructor: creates the Fan and subscribes to the command queue of the module.">
 <polygon fill="white" stroke="#666666" points="284.75,-137.75 177.25,-137.75 177.25,-117 284.75,-117 284.75,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="231" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan_Web::Fan_Web</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classFan.html#ad462f4c80b5024a1266e0a070527425e" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classFan.html#ad462f4c80b5024a1266e0a070527425e" target="_top" xlink:title="Turns the fan on at high speed.">
 <polygon fill="white" stroke="#666666" points="284.38,-98.75 177.62,-98.75 177.62,-78 284.38,-78 284.38,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="231" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::SetHighSpeed</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classFan.html#a817f97adfe3990ef302f49359b3237f7" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="classFan.html#a817f97adfe3990ef302f49359b3237f7" target="_top" xlink:title="Turns the fan on at low speed.">
 <polygon fill="white" stroke="#666666" points="282.88,-59.75 179.12,-59.75 179.12,-39 282.88,-39 282.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="231" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::SetLowSpeed</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classFan.html#af5a22c8800d5a4f3295f44a313af71d2" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="classFan.html#af5a22c8800d5a4f3295f44a313af71d2" target="_top" xlink:title="Turns the fan off.">
 <polygon fill="white" stroke="#666666" points="267.5,-20.75 194.5,-20.75 194.5,0 267.5,0 267.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="231" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::TurnOff</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classFan__Web.html#a29b87aa7c230f243462e368419fdde36" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000007"><a xlink:href="classFan__Web.html#a29b87aa7c230f243462e368419fdde36" target="_top" xlink:title="Handles the commands of the fan.">
 <polygon fill="white" stroke="#666666" points="141.25,-59.75 0,-59.75 0,-39 141.25,-39 141.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="70.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan_Web::commandEvent</text>
 </a>

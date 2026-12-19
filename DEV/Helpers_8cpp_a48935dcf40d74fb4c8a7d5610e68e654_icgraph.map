@@ -1,18 +1,15 @@
 <map id="toText_enabledDisabled" name="toText_enabledDisabled">
-<area shape="rect" id="Node000001" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="487,84,664,112"/>
-<area shape="rect" id="Node000002" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="&lt; Settings" alt="" coords="265,5,439,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,78,438,48,401,36,402,31,440,43,527,78"/>
-<area shape="rect" id="Node000004" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title=" " alt="" coords="265,57,438,85"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="469,86,439,84,439,79,475,85"/>
-<area shape="rect" id="Node000005" href="$classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" title=" " alt="" coords="269,109,435,137"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="469,110,436,116,435,111,474,109"/>
-<area shape="rect" id="Node000007" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="270,161,434,189"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="526,117,440,151,402,163,401,158,438,146,521,118"/>
-<area shape="rect" id="Node000003" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="5,32,217,60"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,32,218,37,216,32,252,29"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="247,61,218,60,217,54,252,60"/>
-<area shape="rect" id="Node000006" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="EE Section, can delete everything below if you need to save space." alt="" coords="8,109,214,137"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="250,124,215,126,215,121,256,123"/>
-<area shape="rect" id="Node000008" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="8,161,214,189"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="252,175,214,178,214,173,258,175"/>
+<area shape="rect" id="Node000001" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="482,84,659,112"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="260,5,434,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,78,433,48,396,36,397,31,435,43,522,78"/>
+<area shape="rect" id="Node000003" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="260,57,434,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="464,86,434,84,434,79,470,85"/>
+<area shape="rect" id="Node000004" href="$classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" title="Enables or disables the sounds, plays the matching sound and logs the change." alt="" coords="264,109,430,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="464,110,431,116,430,111,469,109"/>
+<area shape="rect" id="Node000006" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="265,161,428,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="521,117,435,151,397,163,396,158,433,146,516,118"/>
+<area shape="rect" id="Node000005" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="5,109,212,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="245,124,212,126,212,121,250,123"/>
+<area shape="rect" id="Node000007" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="6,161,211,189"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="247,175,212,178,212,173,253,175"/>
 </map>

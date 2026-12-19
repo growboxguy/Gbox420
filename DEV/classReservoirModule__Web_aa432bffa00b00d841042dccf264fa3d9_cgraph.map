@@ -1,10 +1,10 @@
 <map id="ReservoirModule_Web::refresh_FiveSec" name="ReservoirModule_Web::refresh_FiveSec">
-<area shape="rect" id="Node000001" title="Called every five seconds." alt="" coords="5,136,172,180"/>
-<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchange messages with the Reservoir module." alt="" coords="220,136,386,180"/>
+<area shape="rect" id="Node000001" title="Starts a message exchange with the module." alt="" coords="5,136,172,180"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="220,136,386,180"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,155,207,157,202,159,173,160"/>
-<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Send a single command and process the Response received in the Acknowledgement package." alt="" coords="434,101,600,146"/>
+<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="434,101,600,146"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,142,421,139,416,140,387,147"/>
-<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the command sent to the remote Reservoir Module wirelessly." alt="" coords="434,170,600,215"/>
+<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the content of the module command sent to the module: time and logging settings." alt="" coords="434,170,600,215"/>
 <area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="387,169,421,177,416,177,387,174"/>
 <area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="685,5,815,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="550,98,595,70,647,43,668,39,673,37,649,48,597,75,552,103"/>

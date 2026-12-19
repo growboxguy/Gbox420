@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Turns the light on or off.">
 <polygon fill="#999999" stroke="#666666" points="118,-116.75 0,-116.75 0,-96 118,-96 118,-116.75"/>
 <text xml:space="preserve" text-anchor="middle" x="59" y="-103.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title="Plays the on or off sound, if a Sound component is present.">
 <polygon fill="white" stroke="#666666" points="264.12,-59.75 161.88,-59.75 161.88,-39 264.12,-39 264.12,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="213" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::playSound</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000006"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="272,-173.75 154,-173.75 154,-153 272,-153 272,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="213" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>

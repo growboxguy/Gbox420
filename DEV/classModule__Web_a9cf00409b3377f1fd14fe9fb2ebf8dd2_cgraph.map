@@ -1,5 +1,5 @@
 <map id="Module_Web::Module_Web" name="Module_Web::Module_Web">
-<area shape="rect" id="Node000001" title="constructor" alt="" coords="5,5,201,33"/>
+<area shape="rect" id="Node000001" title="Constructor." alt="" coords="5,5,201,33"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="422,5,569,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,17,408,17,405,21,201,22"/>
 <area shape="rect" id="Node000005" href="$classModule.html#adf4a084034c267a6c916dbc6cb36adbf" title=" " alt="" coords="249,31,374,58"/>

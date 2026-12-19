@@ -1,6 +1,6 @@
 <map id="Fan::SetHighSpeed" name="Fan::SetHighSpeed">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,148,85"/>
-<area shape="rect" id="Node000002" href="$classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" title=" " alt="" coords="196,57,307,85"/>
+<area shape="rect" id="Node000001" title="Turns the fan on at high speed." alt="" coords="5,57,148,85"/>
+<area shape="rect" id="Node000002" href="$classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" title="Stores the new state, applies it to the relays, logs it and plays a sound." alt="" coords="196,57,307,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,69,183,70,178,72,148,74"/>
 <area shape="rect" id="Node000003" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="355,5,507,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,54,364,38,369,37,303,59"/>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-3';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000001"><a xlink:title="Handles the commands of the air pump.">
 <polygon fill="#999999" stroke="#666666" points="166,-117.75 0,-117.75 0,-97 166,-97 166,-117.75"/>
 <text xml:space="preserve" text-anchor="middle" x="83" y="-104.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web::commandEvent</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-3';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title="Checks if the command part found by isThisMine() matches a command name.">
 <polygon fill="white" stroke="#666666" points="325.25,-212.75 202,-212.75 202,-192 325.25,-192 325.25,-212.75"/>
 <text xml:space="preserve" text-anchor="middle" x="263.62" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::isCmd</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-3';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title="Turns the pump on or off, plays a sound and logs the change.">
 <polygon fill="white" stroke="#666666" points="472.5,-68.75 368.75,-68.75 368.75,-48 472.5,-48 472.5,-68.75"/>
 <text xml:space="preserve" text-anchor="middle" x="420.62" y="-55.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::setState</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-3';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" target="_top" xlink:title="Turns the pump off.">
 <polygon fill="white" stroke="#666666" points="312.5,-59.75 214.75,-59.75 214.75,-39 312.5,-39 312.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="263.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::TurnOff</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-3';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classAirPump.html#a2545e4f11f9004488deec68ab74afea7" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="classAirPump.html#a2545e4f11f9004488deec68ab74afea7" target="_top" xlink:title="Turns the pump on.">
 <polygon fill="white" stroke="#666666" points="312.12,-20.75 215.12,-20.75 215.12,0 312.12,0 312.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="263.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::TurnOn</text>
 </a>

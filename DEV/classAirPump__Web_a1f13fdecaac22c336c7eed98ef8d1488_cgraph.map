@@ -1,10 +1,10 @@
 <map id="AirPump_Web::AirPump_Web" name="AirPump_Web::AirPump_Web">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,215,51"/>
-<area shape="rect" id="Node000002" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title=" " alt="" coords="302,76,441,103"/>
+<area shape="rect" id="Node000001" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="5,24,215,51"/>
+<area shape="rect" id="Node000002" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="302,76,441,103"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,49,289,72,284,73,183,55"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="536,24,683,51"/>
 <area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="182,20,262,9,371,3,480,9,536,20,530,20,480,15,371,8,263,15,184,25"/>
-<area shape="rect" id="Node000007" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title=" " alt="" coords="263,24,480,51"/>
+<area shape="rect" id="Node000007" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title="Constructor, only child classes can construct it." alt="" coords="263,24,480,51"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="215,35,250,37,244,38,215,40"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,72,525,55,530,55,439,78"/>
 <area shape="rect" id="Node000006" href="$classAirPump.html#a1ddf4b37cff43430563de75c2c50b9cf" title="Sets the relay according to State." alt="" coords="528,76,691,103"/>

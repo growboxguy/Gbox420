@@ -1,11 +1,11 @@
 <map id="ReservoirModule_Web::updateCommands" name="ReservoirModule_Web::updateCommands">
-<area shape="rect" id="Node000001" title="Updates the command sent to the remote Reservoir Module wirelessly." alt="" coords="442,40,608,85"/>
-<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="constructor" alt="" coords="220,5,394,50"/>
+<area shape="rect" id="Node000001" title="Updates the content of the module command sent to the module: time and logging settings." alt="" coords="442,40,608,85"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="220,5,394,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,47,394,44,394,39,429,46"/>
-<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchange messages with the Reservoir module." alt="" coords="224,75,390,119"/>
+<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="224,75,390,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="424,78,391,86,390,81,429,78"/>
-<area shape="rect" id="Node000004" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Called every five seconds." alt="" coords="5,40,172,85"/>
+<area shape="rect" id="Node000004" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Starts a message exchange with the module." alt="" coords="5,40,172,85"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="206,82,172,78,172,73,211,81"/>
-<area shape="rect" id="Node000005" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Called every second." alt="" coords="5,109,172,154"/>
+<area shape="rect" id="Node000005" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Starts a message exchange if one was requested." alt="" coords="5,109,172,154"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="206,113,173,121,172,116,211,112"/>
 </map>

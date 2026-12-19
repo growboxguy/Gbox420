@@ -118,25 +118,32 @@ Collaboration diagram for Sound:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9432356bb1ba946460c33f286d2b325b" id="r_a9432356bb1ba946460c33f286d2b325b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9432356bb1ba946460c33f286d2b325b">Sound</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *Parent, <a class="el" href="structSettings_1_1SoundSettings.html">Settings::SoundSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a9432356bb1ba946460c33f286d2b325b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: registers itself as the sound feedback of the module and subscribes to the report and one second refresh queues.  <br /></td></tr>
 <tr class="memitem:a16d2b9d00dc15b0062a3cb923d29f13a" id="r_a16d2b9d00dc15b0062a3cb923d29f13a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16d2b9d00dc15b0062a3cb923d29f13a">report</a> () override</td></tr>
-<tr class="memdesc:a16d2b9d00dc15b0062a3cb923d29f13a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the current state, every child must implement it.  <br /></td></tr>
+<tr class="memdesc:a16d2b9d00dc15b0062a3cb923d29f13a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the enabled state in JSON format.  <br /></td></tr>
 <tr class="memitem:a3d1801fbd39c8b7dca1d87e6ae396f64" id="r_a3d1801fbd39c8b7dca1d87e6ae396f64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d1801fbd39c8b7dca1d87e6ae396f64">refresh_Sec</a> () override</td></tr>
-<tr class="memdesc:a3d1801fbd39c8b7dca1d87e6ae396f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every second.  <br /></td></tr>
+<tr class="memdesc:a3d1801fbd39c8b7dca1d87e6ae396f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the queued sounds.  <br /></td></tr>
 <tr class="memitem:a93a63a862c3aa1dd50acb0d8eaa61d6c" id="r_a93a63a862c3aa1dd50acb0d8eaa61d6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93a63a862c3aa1dd50acb0d8eaa61d6c">checkEvents</a> ()</td></tr>
 <tr class="memdesc:a93a63a862c3aa1dd50acb0d8eaa61d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the queued sounds.  <br /></td></tr>
 <tr class="memitem:a038f9173934d27db8004ded6db667df6" id="r_a038f9173934d27db8004ded6db667df6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a038f9173934d27db8004ded6db667df6">playOnSound</a> ()</td></tr>
+<tr class="memdesc:a038f9173934d27db8004ded6db667df6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the rising two tone beep.  <br /></td></tr>
 <tr class="memitem:a53aa4bec2fd464c5149ca30b29b35ac1" id="r_a53aa4bec2fd464c5149ca30b29b35ac1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53aa4bec2fd464c5149ca30b29b35ac1">playOffSound</a> ()</td></tr>
+<tr class="memdesc:a53aa4bec2fd464c5149ca30b29b35ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the falling two tone beep.  <br /></td></tr>
 <tr class="memitem:a57ec4abf6dddac078b9d2d4f58567ae8" id="r_a57ec4abf6dddac078b9d2d4f58567ae8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57ec4abf6dddac078b9d2d4f58567ae8">playOnOffSound</a> (bool State)</td></tr>
+<tr class="memdesc:a57ec4abf6dddac078b9d2d4f58567ae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the on or off sound.  <br /></td></tr>
 <tr class="memitem:a6917e650a721b0e7fc6d998edf6a3cf7" id="r_a6917e650a721b0e7fc6d998edf6a3cf7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6917e650a721b0e7fc6d998edf6a3cf7">setSoundOnOff</a> (bool State)</td></tr>
+<tr class="memdesc:a6917e650a721b0e7fc6d998edf6a3cf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the sounds, plays the matching sound and logs the change.  <br /></td></tr>
 <tr class="memitem:ab25a4b0693a77fc374579ca7e2b39a91" id="r_ab25a4b0693a77fc374579ca7e2b39a91"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab25a4b0693a77fc374579ca7e2b39a91">getEnabledState</a> ()</td></tr>
+<tr class="memdesc:ab25a4b0693a77fc374579ca7e2b39a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the sounds are enabled.  <br /></td></tr>
 <tr class="memitem:abbb729ee477b111bf20b3e9f752afaac" id="r_abbb729ee477b111bf20b3e9f752afaac"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbb729ee477b111bf20b3e9f752afaac">getEnabledStateText</a> ()</td></tr>
+<tr class="memdesc:abbb729ee477b111bf20b3e9f752afaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enabled state as text (uses ShortMessage).  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:adeb42683b28c16201527f5e2f4083922 inherit pub_methods_classCommon" id="r_adeb42683b28c16201527f5e2f4083922"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">refresh_FiveSec</a> ()</td></tr>
@@ -151,7 +158,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:ab1fb7a2e72d848ca335b4721cd8540b7" id="r_ab1fb7a2e72d848ca335b4721cd8540b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1fb7a2e72d848ca335b4721cd8540b7">OffSound</a> ()</td></tr>
 <tr class="memdesc:ab1fb7a2e72d848ca335b4721cd8540b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Falling two tone beep.  <br /></td></tr>
 <tr class="memitem:a327488cc4f30a7c182cfd1b3fdc42283" id="r_a327488cc4f30a7c182cfd1b3fdc42283"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a327488cc4f30a7c182cfd1b3fdc42283">buzz</a> (uint32_t Frequency, uint32_t Length)</td></tr>
-<tr class="memdesc:a327488cc4f30a7c182cfd1b3fdc42283"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hz, milliseconds. Blocking.  <br /></td></tr>
+<tr class="memdesc:a327488cc4f30a7c182cfd1b3fdc42283"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays a tone with the piezo buzzer.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
@@ -163,8 +170,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a6f8eaea6f87eed02318f88c927266ac4" id="r_a6f8eaea6f87eed02318f88c927266ac4"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f8eaea6f87eed02318f88c927266ac4">Enabled</a></td></tr>
 <tr class="memdesc:a6f8eaea6f87eed02318f88c927266ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> ON or OFF.  <br /></td></tr>
 <tr class="memitem:a2e4c00d9fc63a08a193a741fffe896ca" id="r_a2e4c00d9fc63a08a193a741fffe896ca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e4c00d9fc63a08a193a741fffe896ca">PlayOnSound</a> = true</td></tr>
-<tr class="memdesc:a2e4c00d9fc63a08a193a741fffe896ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued sounds, true at startup to play both.  <br /></td></tr>
+<tr class="memdesc:a2e4c00d9fc63a08a193a741fffe896ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued on sound, true at startup to play both.  <br /></td></tr>
 <tr class="memitem:a02a8c493337336014ba0395bdae5c4a8" id="r_a02a8c493337336014ba0395bdae5c4a8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02a8c493337336014ba0395bdae5c4a8">PlayOffSound</a> = true</td></tr>
+<tr class="memdesc:a02a8c493337336014ba0395bdae5c4a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued off sound, true at startup to play both.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -176,7 +184,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> feedback using a piezo buzzer. </p>
 <p>Sounds are queued with a flag and played at the next one second refresh. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00010">10</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00015">15</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9432356bb1ba946460c33f286d2b325b" name="a9432356bb1ba946460c33f286d2b325b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9432356bb1ba946460c33f286d2b325b">&#9670;&#160;</a></span>Sound()</h2>
@@ -202,11 +210,21 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00003">3</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Constructor: registers itself as the sound feedback of the module and subscribes to the report and one second refresh queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The module this component belongs to, its SoundFeedback pointer is set to this object </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the buzzer (pin and enabled state) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Module_8cpp_source.html#l00047">Module::addToRefreshQueue_Sec()</a>, <a class="el" href="420Module_8cpp_source.html#l00042">Module::addToReportQueue()</a>, <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>, <a class="el" href="Sound_8h_source.html#l00027">Enabled</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="Sound_8h_source.html#l00026">Pin</a>, and <a class="el" href="420Module_8h_source.html#l00028">Module::SoundFeedback</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00008">8</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00003">Sound_Web::Sound_Web()</a>.</p>
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Module_8cpp_source.html#l00052">Module::addToRefreshQueue_Sec()</a>, <a class="el" href="420Module_8cpp_source.html#l00047">Module::addToReportQueue()</a>, <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>, <a class="el" href="Sound_8h_source.html#l00043">Enabled</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="Sound_8h_source.html#l00042">Pin</a>, and <a class="el" href="420Module_8h_source.html#l00041">Module::SoundFeedback</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00008">Sound_Web::Sound_Web()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -244,15 +262,13 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Report the current state, every child must implement it. </p>
-<p>Logs the start of the JSON report: {"Name":{.</p>
-<dl class="section attention"><dt>Attention</dt><dd>Child classes usually replace this with their complete report </dd></dl>
+<p>Log the enabled state in JSON format. </p>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00016">16</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00021">21</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00090">getEnabledState()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00095">getEnabledState()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -284,17 +300,17 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every second. </p>
+<p>Plays the queued sounds. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">Common</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classSound__Web.html#a7c54dca6cbaadfe2158690598c917a79">Sound_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00022">22</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00027">27</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00009">Sound_Web::refresh_Sec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00014">Sound_Web::refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -325,11 +341,11 @@ Here is the caller graph for this function:</div>
 
 <p>Plays the queued sounds. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00027">27</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00032">32</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00027">Enabled</a>, <a class="el" href="Sound_8cpp_source.html#l00065">OffSound()</a>, <a class="el" href="Sound_8cpp_source.html#l00058">OnSound()</a>, <a class="el" href="Sound_8h_source.html#l00029">PlayOffSound</a>, and <a class="el" href="Sound_8h_source.html#l00028">PlayOnSound</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00043">Enabled</a>, <a class="el" href="Sound_8cpp_source.html#l00070">OffSound()</a>, <a class="el" href="Sound_8cpp_source.html#l00063">OnSound()</a>, <a class="el" href="Sound_8h_source.html#l00045">PlayOffSound</a>, and <a class="el" href="Sound_8h_source.html#l00044">PlayOnSound</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00003">Sound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00022">refresh_Sec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00008">Sound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00027">refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -358,11 +374,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00040">40</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Queues the rising two tone beep. </p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00028">PlayOnSound</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00045">45</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00043">playOnOffSound()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00044">PlayOnSound</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00048">playOnOffSound()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -386,11 +404,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00041">41</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Queues the falling two tone beep. </p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00029">PlayOffSound</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00046">46</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00043">playOnOffSound()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00045">PlayOffSound</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00048">playOnOffSound()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -414,11 +434,19 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00043">43</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Queues the on or off sound. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">State</td><td>true - rising (on) sound, false - falling (off) sound </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00041">playOffSound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00040">playOnSound()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00048">48</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00051">setSoundOnOff()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00046">playOffSound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00045">playOnSound()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00056">setSoundOnOff()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -447,11 +475,19 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00051">51</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Enables or disables the sounds, plays the matching sound and logs the change. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">State</td><td>true - Enabled, false - Disabled </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00027">Enabled</a>, <a class="el" href="420Common_8cpp_source.html#l00053">Common::getName()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Sound_8cpp_source.html#l00043">playOnOffSound()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00253">toText_enabledDisabled()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00056">56</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00019">Sound_Web::commandEvent()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00043">Enabled</a>, <a class="el" href="420Common_8cpp_source.html#l00049">Common::getName()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Sound_8cpp_source.html#l00048">playOnOffSound()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00253">toText_enabledDisabled()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00024">Sound_Web::commandEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -480,11 +516,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00090">90</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Returns true if the sounds are enabled. </p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00027">Enabled</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00095">95</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00016">report()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00043">Enabled</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00021">report()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -508,9 +546,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00091">91</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p>Enabled state as text (uses ShortMessage). </p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00027">Enabled</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00096">96</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00043">Enabled</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -544,11 +584,11 @@ Here is the call graph for this function:</div>
 
 <p>Rising two tone beep. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00058">58</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00063">63</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00072">buzz()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00077">buzz()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -587,11 +627,11 @@ Here is the caller graph for this function:</div>
 
 <p>Falling two tone beep. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00065">65</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00070">70</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00072">buzz()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00077">buzz()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -632,13 +672,20 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Hz, milliseconds. Blocking. </p>
+<p>Plays a tone with the piezo buzzer. </p>
+<p>Blocking: the program waits until the tone ends </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Frequency</td><td>Tone frequency in Hz, 0 plays nothing </td></tr>
+    <tr><td class="paramname">Length</td><td>Tone length in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00072">72</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8cpp_source.html#l00077">77</a> of file <a class="el" href="Sound_8cpp_source.html">Sound.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00026">Pin</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00042">Pin</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00139">Sound_Web::EE()</a>, <a class="el" href="Sound_8cpp_source.html#l00065">OffSound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00058">OnSound()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00144">Sound_Web::EE()</a>, <a class="el" href="Sound_8cpp_source.html#l00070">OffSound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00063">OnSound()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -670,9 +717,9 @@ Here is the caller graph for this function:</div>
 
 <p>Piezo positive (+) pin, through a 330Ω resistor. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00026">26</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00042">42</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00003">Sound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00072">buzz()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00008">Sound()</a>, and <a class="el" href="Sound_8cpp_source.html#l00077">buzz()</a>.</p>
 
 </div>
 </div>
@@ -698,9 +745,9 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> ON or OFF. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00027">27</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00043">43</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00003">Sound()</a>, <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00019">Sound_Web::commandEvent()</a>, <a class="el" href="Sound_8cpp_source.html#l00090">getEnabledState()</a>, <a class="el" href="Sound_8cpp_source.html#l00091">getEnabledStateText()</a>, and <a class="el" href="Sound_8cpp_source.html#l00051">setSoundOnOff()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00008">Sound()</a>, <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00024">Sound_Web::commandEvent()</a>, <a class="el" href="Sound_8cpp_source.html#l00095">getEnabledState()</a>, <a class="el" href="Sound_8cpp_source.html#l00096">getEnabledStateText()</a>, and <a class="el" href="Sound_8cpp_source.html#l00056">setSoundOnOff()</a>.</p>
 
 </div>
 </div>
@@ -724,11 +771,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Queued sounds, true at startup to play both. </p>
+<p>Queued on sound, true at startup to play both. </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00028">28</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00044">44</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>, and <a class="el" href="Sound_8cpp_source.html#l00040">playOnSound()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>, and <a class="el" href="Sound_8cpp_source.html#l00045">playOnSound()</a>.</p>
 
 </div>
 </div>
@@ -752,9 +799,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00029">29</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+<p>Queued off sound, true at startup to play both. </p>
 
-<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00027">checkEvents()</a>, and <a class="el" href="Sound_8cpp_source.html#l00041">playOffSound()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound_8h_source.html#l00045">45</a> of file <a class="el" href="Sound_8h_source.html">Sound.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound_8cpp_source.html#l00032">checkEvents()</a>, and <a class="el" href="Sound_8cpp_source.html#l00046">playOffSound()</a>.</p>
 
 </div>
 </div>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-5';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called every second.">
+<g id="a_Node000001"><a xlink:title="Plays the queued sounds.">
 <polygon fill="#999999" stroke="#666666" points="109,-39.75 0,-39.75 0,-19 109,-19 109,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="54.5" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::refresh_Sec</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-5';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Hz, milliseconds. Blocking.">
+<g id="a_Node000004"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Plays a tone with the piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="501.25,-39.75 426.75,-39.75 426.75,-19 501.25,-19 501.25,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="464" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::buzz</text>
 </a>

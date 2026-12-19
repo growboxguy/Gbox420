@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Updates the content of the commands sent to the module: time, logging settings, stored settings of bo...">
 <polygon fill="#999999" stroke="#666666" points="674.25,-61.75 465.5,-61.75 465.5,-41 674.25,-41 674.25,-61.75"/>
 <text xml:space="preserve" text-anchor="middle" x="569.88" y="-48.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::updateCommands</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" target="_top" xlink:title="constructor">
+<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" target="_top" xlink:title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,...">
 <polygon fill="white" stroke="#666666" points="429.5,-81.75 212.5,-81.75 212.5,-61 429.5,-61 429.5,-81.75"/>
 <text xml:space="preserve" text-anchor="middle" x="321" y="-68.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::HempyModule_Web</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess...">
 <polygon fill="white" stroke="#666666" points="416.75,-42.75 225.25,-42.75 225.25,-22 416.75,-22 416.75,-42.75"/>
 <text xml:space="preserve" text-anchor="middle" x="321" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::sendMessages</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" target="_top" xlink:title="Called every five seconds.">
+<g id="a_Node000004"><a xlink:href="classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" target="_top" xlink:title="Starts a message exchange with the module.">
 <polygon fill="white" stroke="#666666" points="165.25,-72.12 11.25,-72.12 11.25,-38.62 165.25,-38.62 165.25,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="19.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -75,7 +75,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" target="_top" xlink:title="Called every second.">
+<g id="a_Node000005"><a xlink:href="classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" target="_top" xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="white" stroke="#666666" points="176.5,-20.75 0,-20.75 0,0 176.5,0 176.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::refresh_Sec</text>
 </a>

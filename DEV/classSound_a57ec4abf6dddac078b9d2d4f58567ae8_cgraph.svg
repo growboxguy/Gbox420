@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Queues the on or off sound.">
 <polygon fill="#999999" stroke="#666666" points="130.75,-39.75 0,-39.75 0,-19 130.75,-19 130.75,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="65.38" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnOffSound</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" target="_top" xlink:title="Queues the falling two tone beep.">
 <polygon fill="white" stroke="#666666" points="284,-59.75 166.75,-59.75 166.75,-39 284,-39 284,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="225.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOffSound</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classSound.html#a038f9173934d27db8004ded6db667df6" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classSound.html#a038f9173934d27db8004ded6db667df6" target="_top" xlink:title="Queues the rising two tone beep.">
 <polygon fill="white" stroke="#666666" points="283.62,-20.75 167.12,-20.75 167.12,0 283.62,0 283.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="225.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnSound</text>
 </a>

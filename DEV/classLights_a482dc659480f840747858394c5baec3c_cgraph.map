@@ -4,9 +4,9 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,97,169,79,222,62,320,41,416,28,411,30,321,46,223,67,171,84,126,102"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="454,63,553,90"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,97,222,86,337,77,441,76,435,77,337,82,223,91,157,102"/>
-<area shape="rect" id="Node000005" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="233,201,370,229"/>
+<area shape="rect" id="Node000005" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="233,201,370,229"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="117,126,224,181,252,195,247,195,222,186,116,131"/>
-<area shape="rect" id="Node000006" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="223,100,380,128"/>
+<area shape="rect" id="Node000006" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="223,100,380,128"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="174,111,209,113,204,115,176,116"/>
 <area shape="rect" id="Node000007" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="428,127,578,154"/>
 <area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="153,126,223,137,321,142,415,144,410,145,321,147,222,142,153,131"/>

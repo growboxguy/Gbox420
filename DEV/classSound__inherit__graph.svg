@@ -105,7 +105,7 @@ var sectionId = 'dynsection-0';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classSound__Web.html" target="_top" xlink:title="&lt; Sound feedback buzzer &#45; remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off,...">
+<g id="a_Node000003"><a xlink:href="classSound__Web.html" target="_top" xlink:title="Sound feedback buzzer &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="none" points="116.25,-154.75 12,-154.75 12,0 116.25,0 116.25,-154.75"/>
 <text xml:space="preserve" text-anchor="start" x="36" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web</text>
 <text xml:space="preserve" text-anchor="start" x="18.25" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>

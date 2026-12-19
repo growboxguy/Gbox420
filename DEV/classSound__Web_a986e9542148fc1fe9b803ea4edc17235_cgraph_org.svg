@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: creates the Sound and subscribes to the command queue of the module.">
 <polygon fill="#999999" stroke="#666666" points="134.5,-91.12 0,-91.12 0,-70.38 134.5,-70.38 134.5,-91.12"/>
 <text xml:space="preserve" text-anchor="middle" x="67.25" y="-77.62" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::Sound_Web</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title="Constructor, only child classes can construct it.">
 <polygon fill="white" stroke="#666666" points="540,-72.12 377,-72.12 377,-51.38 540,-51.38 540,-72.12"/>
 <text xml:space="preserve" text-anchor="middle" x="458.5" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::Common_Web</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classSound.html#a9432356bb1ba946460c33f286d2b325b" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classSound.html#a9432356bb1ba946460c33f286d2b325b" target="_top" xlink:title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on...">
 <polygon fill="white" stroke="#666666" points="293,-186.12 211,-186.12 211,-165.38 293,-165.38 293,-186.12"/>
 <text xml:space="preserve" text-anchor="middle" x="252" y="-172.62" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::Sound</text>
 </a>
@@ -147,7 +147,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" target="_top" xlink:title="Subscribe to refresh_Sec() calls.">
 <polygon fill="white" stroke="#666666" points="547.5,-225.12 369.5,-225.12 369.5,-204.38 547.5,-204.38 547.5,-225.12"/>
 <text xml:space="preserve" text-anchor="middle" x="458.5" y="-211.62" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToRefreshQueue_Sec</text>
 </a>
@@ -165,7 +165,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title="Subscribe to report() calls.">
 <polygon fill="white" stroke="#666666" points="533.62,-186.12 383.38,-186.12 383.38,-165.38 533.62,-165.38 533.62,-186.12"/>
 <text xml:space="preserve" text-anchor="middle" x="458.5" y="-172.62" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToReportQueue</text>
 </a>
@@ -210,7 +210,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title="Adds a component to a queue.">
 <polygon fill="white" stroke="#666666" points="701.5,-224.12 583.5,-224.12 583.5,-203.38 701.5,-203.38 701.5,-224.12"/>
 <text xml:space="preserve" text-anchor="middle" x="642.5" y="-210.62" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToQueue</text>
 </a>
@@ -300,7 +300,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Hz, milliseconds. Blocking.">
+<g id="a_Node000012"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Plays a tone with the piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="830,-319.12 755.5,-319.12 755.5,-298.38 830,-298.38 830,-319.12"/>
 <text xml:space="preserve" text-anchor="middle" x="792.75" y="-305.62" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::buzz</text>
 </a>

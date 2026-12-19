@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Subscribe to refresh_Sec() calls.">
 <polygon fill="#999999" stroke="#666666" points="466.5,-20.75 288.5,-20.75 288.5,0 466.5,0 466.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="377.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToRefreshQueue_Sec</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound.html#a9432356bb1ba946460c33f286d2b325b" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classSound.html#a9432356bb1ba946460c33f286d2b325b" target="_top" xlink:title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on...">
 <polygon fill="white" stroke="#666666" points="252.5,-20.75 170.5,-20.75 170.5,0 252.5,0 252.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="211.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::Sound</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" target="_top" xlink:title="Constructor: creates the Sound and subscribes to the command queue of the module.">
 <polygon fill="white" stroke="#666666" points="134.5,-20.75 0,-20.75 0,0 134.5,0 134.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="67.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::Sound_Web</text>
 </a>

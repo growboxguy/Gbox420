@@ -16,7 +16,7 @@
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="736,48,790,71,841,104,862,125,879,148,890,174,894,203,894,375,887,397,866,418,835,437,798,455,713,487,632,510,631,505,711,482,796,450,833,432,863,413,882,394,889,374,889,203,885,175,875,151,858,128,837,108,787,76,736,53"/>
 <area shape="rect" id="Node000009" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="641,510,727,538"/>
 <area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="794,38,857,59,887,75,912,96,933,121,942,144,945,171,945,203,945,374,944,402,941,424,931,444,912,464,873,491,829,509,784,519,743,524,742,519,783,514,827,504,871,486,909,460,926,441,935,422,939,401,940,374,940,203,940,171,937,146,928,123,909,100,884,80,855,64,794,43"/>
-<area shape="rect" id="Node000010" href="$MainModule__Web_8h.html" title=" " alt="" coords="119,98,337,143"/>
+<area shape="rect" id="Node000010" href="$MainModule__Web_8h.html" title="Complete Main module with all of its components." alt="" coords="119,98,337,143"/>
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="557,52,348,97,346,92,561,49"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="801,275,854,302"/>
 <area shape="poly" id="edge33_Node000001_Node000012" title=" " alt="" coords="726,48,761,68,790,96,812,137,824,181,830,224,831,260,827,258,825,224,819,182,807,139,786,100,758,73,726,53"/>
@@ -24,7 +24,7 @@
 <area shape="poly" id="edge34_Node000001_Node000017" title=" " alt="" coords="714,48,745,69,768,97,776,121,767,144,744,168,716,184,685,195,656,201,654,196,684,190,714,179,741,164,763,141,770,121,763,99,741,73,714,53"/>
 <area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="582,536,610,575,605,573,579,541"/>
 <area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="676,537,647,576,645,571,671,540"/>
-<area shape="rect" id="Node000011" href="$420Module__Web_8h.html" title=" " alt="" coords="326,191,466,218"/>
+<area shape="rect" id="Node000011" href="$420Module__Web_8h.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="326,191,466,218"/>
 <area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="272,141,358,182,353,184,273,146"/>
 <area shape="poly" id="edge32_Node000010_Node000017" title=" " alt="" coords="328,141,560,191,556,194,329,146"/>
 <area shape="poly" id="edge13_Node000011_Node000002" title=" " alt="" coords="466,209,609,228,674,244,700,253,719,264,743,287,758,311,765,338,766,371,766,450,763,498,756,518,741,540,714,564,682,582,681,577,711,560,736,536,751,515,758,497,761,450,761,372,760,338,753,313,739,291,716,268,698,258,673,249,608,233,467,214"/>
@@ -33,16 +33,16 @@
 <area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="466,208,614,226,699,242,783,264,792,268,786,269,782,269,698,248,613,232,467,214"/>
 <area shape="rect" id="Node000013" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="354,435,449,462"/>
 <area shape="poly" id="edge17_Node000011_Node000013" title=" " alt="" coords="323,209,292,216,258,227,227,244,202,268,191,292,194,316,207,339,229,360,289,398,352,428,347,429,286,403,226,364,203,342,189,318,186,292,198,265,224,239,256,222,291,211,328,206"/>
-<area shape="rect" id="Node000014" href="$420Common__Web_8h.html" title=" " alt="" coords="438,266,676,311"/>
+<area shape="rect" id="Node000014" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="438,266,676,311"/>
 <area shape="poly" id="edge23_Node000011_Node000014" title=" " alt="" coords="422,216,503,258,498,259,422,222"/>
-<area shape="rect" id="Node000016" href="$420Module_8h.html" title=" " alt="" coords="212,275,415,302"/>
+<area shape="rect" id="Node000016" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="212,275,415,302"/>
 <area shape="poly" id="edge30_Node000011_Node000016" title=" " alt="" coords="381,221,339,266,335,262,384,217"/>
 <area shape="poly" id="edge18_Node000013_Node000002" title=" " alt="" coords="409,460,433,498,450,518,469,536,519,564,572,585,567,585,517,569,466,540,446,522,429,501,407,465"/>
 <area shape="poly" id="edge19_Node000013_Node000003" title=" " alt="" coords="376,462,289,506,287,501,371,464"/>
 <area shape="poly" id="edge20_Node000013_Node000004" title=" " alt="" coords="353,462,104,514,102,509,353,457"/>
 <area shape="poly" id="edge21_Node000013_Node000008" title=" " alt="" coords="432,460,529,504,524,504,431,466"/>
 <area shape="poly" id="edge22_Node000013_Node000009" title=" " alt="" coords="449,460,628,507,623,508,449,465"/>
-<area shape="rect" id="Node000015" href="$420Common_8h.html" title=" " alt="" coords="379,359,594,387"/>
+<area shape="rect" id="Node000015" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="379,359,594,387"/>
 <area shape="poly" id="edge24_Node000014_Node000015" title=" " alt="" coords="541,310,509,349,506,345,536,313"/>
 <area shape="poly" id="edge25_Node000015_Node000002" title=" " alt="" coords="486,385,486,417,487,456,496,498,514,536,540,561,573,582,568,581,537,566,510,540,490,500,482,456,480,417,483,389"/>
 <area shape="poly" id="edge26_Node000015_Node000003" title=" " alt="" coords="442,388,395,409,343,437,302,468,269,501,266,497,299,464,340,432,393,405,447,386"/>

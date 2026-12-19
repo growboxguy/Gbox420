@@ -1,10 +1,10 @@
 <map id="AeroModule_Web::refresh_Sec" name="AeroModule_Web::refresh_Sec">
-<area shape="rect" id="Node000001" title="Refresh state, Called every second." alt="" coords="5,136,224,164"/>
-<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchange messages with the wireless Aeroponics module." alt="" coords="272,136,510,164"/>
+<area shape="rect" id="Node000001" title="Starts a message exchange if one was requested." alt="" coords="5,136,224,164"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="272,136,510,164"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,147,259,149,254,150,224,152"/>
-<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Send a command message and process the response message." alt="" coords="568,109,809,137"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="568,109,809,137"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="510,136,555,135,550,136,511,142"/>
-<area shape="rect" id="Node000010" href="$classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" title="Update the wireless command content." alt="" coords="558,161,819,189"/>
+<area shape="rect" id="Node000010" href="$classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" title="Updates the content of the commands sent to the module: time, logging settings, day mode,..." alt="" coords="558,161,819,189"/>
 <area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="510,157,545,163,540,163,511,163"/>
 <area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="889,5,1020,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="719,106,786,76,866,43,887,39,892,37,868,48,788,81,721,111"/>

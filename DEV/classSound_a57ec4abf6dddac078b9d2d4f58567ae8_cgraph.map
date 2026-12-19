@@ -1,7 +1,7 @@
 <map id="Sound::playOnOffSound" name="Sound::playOnOffSound">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,180,60"/>
-<area shape="rect" id="Node000002" href="$classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" title=" " alt="" coords="228,5,384,33"/>
+<area shape="rect" id="Node000001" title="Queues the on or off sound." alt="" coords="5,32,180,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" title="Queues the falling two tone beep." alt="" coords="228,5,384,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,32,215,30,210,31,181,38"/>
-<area shape="rect" id="Node000003" href="$classSound.html#a038f9173934d27db8004ded6db667df6" title=" " alt="" coords="228,57,384,85"/>
+<area shape="rect" id="Node000003" href="$classSound.html#a038f9173934d27db8004ded6db667df6" title="Queues the rising two tone beep." alt="" coords="228,57,384,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,54,215,60,210,60,180,59"/>
 </map>

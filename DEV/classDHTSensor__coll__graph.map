@@ -1,5 +1,5 @@
 <map id="DHTSensor" name="DHTSensor">
-<area shape="rect" id="Node000001" title="&lt; DHT11 or DHT22 digital humidity and temperature sensor" alt="" coords="142,497,286,726"/>
+<area shape="rect" id="Node000001" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="142,497,286,726"/>
 <area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,402"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,413,178,497,173,497,147,418"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>

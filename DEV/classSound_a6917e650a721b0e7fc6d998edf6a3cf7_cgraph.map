@@ -1,18 +1,18 @@
 <map id="Sound::setSoundOnOff" name="Sound::setSoundOnOff">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,84,172,112"/>
+<area shape="rect" id="Node000001" title="Enables or disables the sounds, plays the matching sound and logs the change." alt="" coords="5,84,172,112"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="234,5,382,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,81,219,43,246,37,241,39,221,48,125,86"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="259,57,358,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,85,246,78,241,80,173,90"/>
-<area shape="rect" id="Node000005" href="$classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" title=" " alt="" coords="221,109,396,137"/>
+<area shape="rect" id="Node000005" href="$classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" title="Queues the on or off sound." alt="" coords="221,109,396,137"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="172,105,208,111,203,112,172,110"/>
 <area shape="rect" id="Node000008" href="$Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="220,161,397,189"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="125,110,221,146,246,156,241,156,219,151,124,115"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="477,31,569,58"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="358,62,464,51,459,53,359,68"/>
-<area shape="rect" id="Node000006" href="$classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" title=" " alt="" coords="445,83,601,110"/>
+<area shape="rect" id="Node000006" href="$classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" title="Queues the falling two tone beep." alt="" coords="445,83,601,110"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="395,110,432,108,427,109,396,115"/>
-<area shape="rect" id="Node000007" href="$classSound.html#a038f9173934d27db8004ded6db667df6" title=" " alt="" coords="446,135,601,162"/>
+<area shape="rect" id="Node000007" href="$classSound.html#a038f9173934d27db8004ded6db667df6" title="Queues the rising two tone beep." alt="" coords="446,135,601,162"/>
 <area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="396,131,433,137,427,138,396,136"/>
 <area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="488,187,558,214"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="397,183,476,195,471,195,397,188"/>

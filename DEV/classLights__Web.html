@@ -100,7 +100,7 @@ $(function(){initNavTree('classLights__Web.html','','classLights__Web-members');
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; Light controller with PWM dimming - remote commands from ESPHome  
+<p>Light controller with PWM dimming - remote commands from ESPHome.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Lights__Web_8h_source.html">Lights_Web.h</a>&gt;</code></p>
@@ -118,15 +118,16 @@ Collaboration diagram for Lights_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:acaf75aed6b86ca10828c967049c59383" id="r_acaf75aed6b86ca10828c967049c59383"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acaf75aed6b86ca10828c967049c59383">Lights_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule__Web.html">Module_Web</a> *<a class="el" href="classLights.html#ab9b9daa5dd13b45c88587f4fd27f495d">Parent</a>, <a class="el" href="structSettings_1_1LightsSettings.html">Settings::LightsSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:acaf75aed6b86ca10828c967049c59383"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: creates the <a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a> and subscribes to the command queue of the module.  <br /></td></tr>
 <tr class="memitem:a1e6c0d5a1eb491e644b198cd158ff09b" id="r_a1e6c0d5a1eb491e644b198cd158ff09b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e6c0d5a1eb491e644b198cd158ff09b">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:a1e6c0d5a1eb491e644b198cd158ff09b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when an external command arrives from ESPHome.  <br /></td></tr>
+<tr class="memdesc:a1e6c0d5a1eb491e644b198cd158ff09b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles the commands of the lights.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:adeb42683b28c16201527f5e2f4083922 inherit pub_methods_classCommon" id="r_adeb42683b28c16201527f5e2f4083922"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">refresh_FiveSec</a> ()</td></tr>
@@ -135,18 +136,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a780db297fec9aca2c60ee5d61b56d9e1 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every minute.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classLights"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classLights')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classLights.html">Lights</a></td></tr>
 <tr class="memitem:a48acde7f45e4b9b22969e52fea689040 inherit pub_methods_classLights" id="r_a48acde7f45e4b9b22969e52fea689040"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a48acde7f45e4b9b22969e52fea689040">Lights</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *<a class="el" href="classLights.html#ab9b9daa5dd13b45c88587f4fd27f495d">Parent</a>, <a class="el" href="structSettings_1_1LightsSettings.html">Settings::LightsSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a48acde7f45e4b9b22969e52fea689040 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and one second refresh queues.  <br /></td></tr>
 <tr class="memitem:a3bd5a0be983ab76d6c7d26916d0a2e95 inherit pub_methods_classLights" id="r_a3bd5a0be983ab76d6c7d26916d0a2e95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a3bd5a0be983ab76d6c7d26916d0a2e95">report</a> () override</td></tr>
-<tr class="memdesc:a3bd5a0be983ab76d6c7d26916d0a2e95 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report current state in a JSON format to the serial output.  <br /></td></tr>
+<tr class="memdesc:a3bd5a0be983ab76d6c7d26916d0a2e95 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs the current state in JSON format to the serial output.  <br /></td></tr>
 <tr class="memitem:ad441f76728f9b7ef940e3d98cca9ef97 inherit pub_methods_classLights" id="r_ad441f76728f9b7ef940e3d98cca9ef97"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ad441f76728f9b7ef940e3d98cca9ef97">refresh_Sec</a> () override</td></tr>
 <tr class="memdesc:ad441f76728f9b7ef940e3d98cca9ef97 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles the dimming timeout, the timer and the relay.  <br /></td></tr>
 <tr class="memitem:aae67cdeebb89dee4145a37b8a6595c2e inherit pub_methods_classLights" id="r_aae67cdeebb89dee4145a37b8a6595c2e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e">setBrightness</a> (int NewBrightness, bool LogThis, bool StoreSetting)</td></tr>
-<tr class="memdesc:aae67cdeebb89dee4145a37b8a6595c2e inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">0-100%, other values are limited  <br /></td></tr>
+<tr class="memdesc:aae67cdeebb89dee4145a37b8a6595c2e inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the brightness of the light.  <br /></td></tr>
 <tr class="memitem:af201eb2df43766522272c1bac6950aed inherit pub_methods_classLights" id="r_af201eb2df43766522272c1bac6950aed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#af201eb2df43766522272c1bac6950aed">setLightOnOff</a> (bool NewStatus, bool LogThis, bool Silent=false)</td></tr>
+<tr class="memdesc:af201eb2df43766522272c1bac6950aed inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the light on or off.  <br /></td></tr>
 <tr class="memitem:a482dc659480f840747858394c5baec3c inherit pub_methods_classLights" id="r_a482dc659480f840747858394c5baec3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a482dc659480f840747858394c5baec3c">dimLightsOnOff</a> ()</td></tr>
 <tr class="memdesc:a482dc659480f840747858394c5baec3c inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temporarily dim the lights while working on the plants.  <br /></td></tr>
 <tr class="memitem:abdd463ddd1589dee48e037f8a4fe8a12 inherit pub_methods_classLights" id="r_abdd463ddd1589dee48e037f8a4fe8a12"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#abdd463ddd1589dee48e037f8a4fe8a12">setDimDuration</a> (int NewDuration)</td></tr>
 <tr class="memdesc:abdd463ddd1589dee48e037f8a4fe8a12 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length of the temporary dimming in minutes, limited to 1-255.  <br /></td></tr>
 <tr class="memitem:aa066b06704a557d91d8549283914820b inherit pub_methods_classLights" id="r_aa066b06704a557d91d8549283914820b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#aa066b06704a557d91d8549283914820b">setTimerOnOff</a> (bool TimerState)</td></tr>
+<tr class="memdesc:aa066b06704a557d91d8549283914820b inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the timer.  <br /></td></tr>
 <tr class="memitem:ad6825b1fea24de32e1858a54954ed225 inherit pub_methods_classLights" id="r_ad6825b1fea24de32e1858a54954ed225"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ad6825b1fea24de32e1858a54954ed225">setOnTime</a> (const char *OnTime)</td></tr>
 <tr class="memdesc:ad6825b1fea24de32e1858a54954ed225 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format: hhmm (24h), example: 0420. Invalid input is ignored.  <br /></td></tr>
 <tr class="memitem:ac3cc19bc54acf29461be9d31a79b70f4 inherit pub_methods_classLights" id="r_ac3cc19bc54acf29461be9d31a79b70f4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ac3cc19bc54acf29461be9d31a79b70f4">setOnHour</a> (int NewHour)</td></tr>
@@ -160,17 +164,25 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad36b50a778eb37fa382581ac67c0f807 inherit pub_methods_classLights" id="r_ad36b50a778eb37fa382581ac67c0f807"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ad36b50a778eb37fa382581ac67c0f807">setOffMinute</a> (int NewMinute)</td></tr>
 <tr class="memdesc:ad36b50a778eb37fa382581ac67c0f807 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limited to 0-59.  <br /></td></tr>
 <tr class="memitem:a240cc60cfb0f2b94b1cd9e8a9202b7ee inherit pub_methods_classLights" id="r_a240cc60cfb0f2b94b1cd9e8a9202b7ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a240cc60cfb0f2b94b1cd9e8a9202b7ee">getStatus</a> ()</td></tr>
+<tr class="memdesc:a240cc60cfb0f2b94b1cd9e8a9202b7ee inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the light is on.  <br /></td></tr>
 <tr class="memitem:acd5cb95ef1429564377309f99dd903e0 inherit pub_methods_classLights" id="r_acd5cb95ef1429564377309f99dd903e0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#acd5cb95ef1429564377309f99dd903e0">getDimmed</a> ()</td></tr>
+<tr class="memdesc:acd5cb95ef1429564377309f99dd903e0 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the temporary dimming is active.  <br /></td></tr>
 <tr class="memitem:aea8e88f2668fbcc2d3e36dcfe51fbfa5 inherit pub_methods_classLights" id="r_aea8e88f2668fbcc2d3e36dcfe51fbfa5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#aea8e88f2668fbcc2d3e36dcfe51fbfa5">getBrightness</a> ()</td></tr>
+<tr class="memdesc:aea8e88f2668fbcc2d3e36dcfe51fbfa5 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target brightness, 0-100%.  <br /></td></tr>
 <tr class="memitem:a9b3e722f1a168d74686e7ee94bf1634b inherit pub_methods_classLights" id="r_a9b3e722f1a168d74686e7ee94bf1634b"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a9b3e722f1a168d74686e7ee94bf1634b">getBrightnessText</a> ()</td></tr>
+<tr class="memdesc:a9b3e722f1a168d74686e7ee94bf1634b inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target brightness as text (uses ShortMessage).  <br /></td></tr>
 <tr class="memitem:ac3b19d7f4e7b2faf2c3cb802fda8028c inherit pub_methods_classLights" id="r_ac3b19d7f4e7b2faf2c3cb802fda8028c"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ac3b19d7f4e7b2faf2c3cb802fda8028c">getCurrentBrightnessText</a> ()</td></tr>
-<tr class="memdesc:ac3b19d7f4e7b2faf2c3cb802fda8028c inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">0 when the light is off  <br /></td></tr>
+<tr class="memdesc:ac3b19d7f4e7b2faf2c3cb802fda8028c inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current brightness as text, 0 when the light is off.  <br /></td></tr>
 <tr class="memitem:a01127c09f4309967e7323e301ea1bf5b inherit pub_methods_classLights" id="r_a01127c09f4309967e7323e301ea1bf5b"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a01127c09f4309967e7323e301ea1bf5b">getTimerOnOffText</a> ()</td></tr>
+<tr class="memdesc:a01127c09f4309967e7323e301ea1bf5b inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer state as text (uses ShortMessage).  <br /></td></tr>
 <tr class="memitem:a83c1fec96df3b40433def8dd17834b83 inherit pub_methods_classLights" id="r_a83c1fec96df3b40433def8dd17834b83"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a83c1fec96df3b40433def8dd17834b83">getStatusText</a> ()</td></tr>
+<tr class="memdesc:a83c1fec96df3b40433def8dd17834b83 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Light status as text (uses ShortMessage).  <br /></td></tr>
 <tr class="memitem:a086687f7b443a0cc4434650636f02b27 inherit pub_methods_classLights" id="r_a086687f7b443a0cc4434650636f02b27"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a086687f7b443a0cc4434650636f02b27">getStateText</a> ()</td></tr>
-<tr class="memdesc:a086687f7b443a0cc4434650636f02b27 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helpers.  <br /></td></tr>
+<tr class="memdesc:a086687f7b443a0cc4434650636f02b27 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Light state as text: ON, OFF or DIMMED (uses the label buffer).  <br /></td></tr>
 <tr class="memitem:a5e2894e6935173e46c8d70f4bc7d36ed inherit pub_methods_classLights" id="r_a5e2894e6935173e46c8d70f4bc7d36ed"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a5e2894e6935173e46c8d70f4bc7d36ed">getOnTimeText</a> ()</td></tr>
+<tr class="memdesc:a5e2894e6935173e46c8d70f4bc7d36ed inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer ON time as hh:mm text.  <br /></td></tr>
 <tr class="memitem:afa7da12d1c3c6646a547220f34c90bd3 inherit pub_methods_classLights" id="r_afa7da12d1c3c6646a547220f34c90bd3"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#afa7da12d1c3c6646a547220f34c90bd3">getOffTimeText</a> ()</td></tr>
+<tr class="memdesc:afa7da12d1c3c6646a547220f34c90bd3 inherit pub_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer OFF time as hh:mm text.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -190,7 +202,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a96607414315aab2b715839328e705885 inherit pub_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target light intensity, 0-100%.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
@@ -201,6 +215,7 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a33358409c83b4fdb12571fc9b17d8f4d inherit pro_methods_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the relay according to Status and Dimmed.  <br /></td></tr>
 <tr class="inherit_header pro_attribs_classLights"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classLights')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classLights.html">Lights</a></td></tr>
 <tr class="memitem:ab9b9daa5dd13b45c88587f4fd27f495d inherit pro_attribs_classLights" id="r_ab9b9daa5dd13b45c88587f4fd27f495d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classModule.html">Module</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#ab9b9daa5dd13b45c88587f4fd27f495d">Parent</a></td></tr>
+<tr class="memdesc:ab9b9daa5dd13b45c88587f4fd27f495d inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">The module this component belongs to.  <br /></td></tr>
 <tr class="memitem:a99f6a6cde17f68417241735e1beebfb0 inherit pro_attribs_classLights" id="r_a99f6a6cde17f68417241735e1beebfb0"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a99f6a6cde17f68417241735e1beebfb0">RelayPin</a></td></tr>
 <tr class="memdesc:a99f6a6cde17f68417241735e1beebfb0 inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin controlling the AC relay.  <br /></td></tr>
 <tr class="memitem:a8c71944a56de7dc5d3bc13945969255b inherit pro_attribs_classLights" id="r_a8c71944a56de7dc5d3bc13945969255b"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a8c71944a56de7dc5d3bc13945969255b">DimmingPin</a></td></tr>
@@ -212,15 +227,27 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a17acf452a81bf77e99ed952ac2dbeaaf inherit pro_attribs_classLights" id="r_a17acf452a81bf77e99ed952ac2dbeaaf"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a17acf452a81bf77e99ed952ac2dbeaaf">Status</a></td></tr>
 <tr class="memdesc:a17acf452a81bf77e99ed952ac2dbeaaf inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a> ON or OFF.  <br /></td></tr>
 <tr class="memitem:a844d653d348f7ab75040ecd4e1957216 inherit pro_attribs_classLights" id="r_a844d653d348f7ab75040ecd4e1957216"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a844d653d348f7ab75040ecd4e1957216">TimerEnabled</a></td></tr>
+<tr class="memdesc:a844d653d348f7ab75040ecd4e1957216 inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - the timer switches the light on and off  <br /></td></tr>
 <tr class="memitem:a0906cd4871499182c1152196abdcb8a5 inherit pro_attribs_classLights" id="r_a0906cd4871499182c1152196abdcb8a5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a0906cd4871499182c1152196abdcb8a5">Dimmed</a> = false</td></tr>
 <tr class="memdesc:a0906cd4871499182c1152196abdcb8a5 inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temporary dimming active.  <br /></td></tr>
 <tr class="memitem:a4438e436ef4c11919063f80dc41e73b8 inherit pro_attribs_classLights" id="r_a4438e436ef4c11919063f80dc41e73b8"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLights.html#a4438e436ef4c11919063f80dc41e73b8">DimmingTimer</a> = 0</td></tr>
 <tr class="memdesc:a4438e436ef4c11919063f80dc41e73b8 inherit pro_attribs_classLights"><td class="mdescLeft">&#160;</td><td class="mdescRight">When temporary dimming started.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; Light controller with PWM dimming - remote commands from ESPHome </p>
+<div class="textblock"><p>Light controller with PWM dimming - remote commands from ESPHome. </p>
+<p>Commands:</p><ul>
+<li>On / Of: light on / off</li>
+<li>S &lt;0/1&gt;: set the light state</li>
+<li>TOn / TOf: timer on / off</li>
+<li>T &lt;0/1&gt;: set the timer state</li>
+<li>OnH / OnM / OnT: timer ON hour / minute / time (hhmm)</li>
+<li>OfH / OfM / OfT: timer OFF hour / minute / time (hhmm)</li>
+<li>D: toggle the temporary dimming</li>
+<li>B &lt;0-100&gt;: set the brightness</li>
+<li>DD &lt;minutes&gt;: set the temporary dimming duration </li>
+</ul>
 
-<p class="definition">Definition at line <a class="el" href="Lights__Web_8h_source.html#l00009">9</a> of file <a class="el" href="Lights__Web_8h_source.html">Lights_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Lights__Web_8h_source.html#l00025">25</a> of file <a class="el" href="Lights__Web_8h_source.html">Lights_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acaf75aed6b86ca10828c967049c59383" name="acaf75aed6b86ca10828c967049c59383"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acaf75aed6b86ca10828c967049c59383">&#9670;&#160;</a></span>Lights_Web()</h2>
@@ -246,9 +273,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Lights__Web_8cpp_source.html#l00003">3</a> of file <a class="el" href="Lights__Web_8cpp_source.html">Lights_Web.cpp</a>.</p>
+<p>Constructor: creates the <a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a> and subscribes to the command queue of the module. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The web module this component belongs to </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the lights </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="Lights_8cpp_source.html#l00004">Lights::Lights()</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, and <a class="el" href="Lights_8h_source.html#l00049">Lights::Parent</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Lights__Web_8cpp_source.html#l00008">8</a> of file <a class="el" href="Lights__Web_8cpp_source.html">Lights_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="Lights_8cpp_source.html#l00009">Lights::Lights()</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, and <a class="el" href="Lights_8h_source.html#l00070">Lights::Parent</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -285,13 +322,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called when an external command arrives from ESPHome. </p>
+<p>Handles the commands of the lights. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Lights__Web_8cpp_source.html#l00009">9</a> of file <a class="el" href="Lights__Web_8cpp_source.html">Lights_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Lights__Web_8cpp_source.html#l00014">14</a> of file <a class="el" href="Lights__Web_8cpp_source.html">Lights_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Lights_8cpp_source.html#l00082">Lights::dimLightsOnOff()</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="Lights_8cpp_source.html#l00062">Lights::setBrightness()</a>, <a class="el" href="Lights_8cpp_source.html#l00093">Lights::setDimDuration()</a>, <a class="el" href="Lights_8cpp_source.html#l00050">Lights::setLightOnOff()</a>, <a class="el" href="Lights_8cpp_source.html#l00165">Lights::setOffHour()</a>, <a class="el" href="Lights_8cpp_source.html#l00170">Lights::setOffMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00143">Lights::setOffTime()</a>, <a class="el" href="Lights_8cpp_source.html#l00153">Lights::setOnHour()</a>, <a class="el" href="Lights_8cpp_source.html#l00158">Lights::setOnMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00133">Lights::setOnTime()</a>, <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>, <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>.</p>
+<p class="reference">References <a class="el" href="Lights_8cpp_source.html#l00084">Lights::dimLightsOnOff()</a>, <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="Lights_8cpp_source.html#l00064">Lights::setBrightness()</a>, <a class="el" href="Lights_8cpp_source.html#l00095">Lights::setDimDuration()</a>, <a class="el" href="Lights_8cpp_source.html#l00052">Lights::setLightOnOff()</a>, <a class="el" href="Lights_8cpp_source.html#l00167">Lights::setOffHour()</a>, <a class="el" href="Lights_8cpp_source.html#l00172">Lights::setOffMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00145">Lights::setOffTime()</a>, <a class="el" href="Lights_8cpp_source.html#l00155">Lights::setOnHour()</a>, <a class="el" href="Lights_8cpp_source.html#l00160">Lights::setOnMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00135">Lights::setOnTime()</a>, <a class="el" href="Lights_8cpp_source.html#l00123">Lights::setTimerOnOff()</a>, <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-2';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: creates the AirPump and subscribes to the command queue of the module.">
 <polygon fill="#999999" stroke="#666666" points="157,-59.75 0,-59.75 0,-39 157,-39 157,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="78.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web::AirPump_Web</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-2';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" target="_top" xlink:title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues.">
 <polygon fill="white" stroke="#666666" points="326.75,-20.75 222.25,-20.75 222.25,0 326.75,0 326.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="274.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::AirPump</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-2';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title="Constructor, only child classes can construct it.">
 <polygon fill="white" stroke="#666666" points="356,-59.75 193,-59.75 193,-39 356,-39 356,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="274.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::Common_Web</text>
 </a>

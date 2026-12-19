@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Exchange messages with the wireless Aeroponics module.">
+<g id="a_Node000001"><a xlink:title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a...">
 <polygon fill="#999999" stroke="#666666" points="178.75,-78.75 0,-78.75 0,-58 178.75,-58 178.75,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="89.38" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendMessages</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Send a command message and process the response message.">
+<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="402.88,-98.75 222.62,-98.75 222.62,-78 402.88,-78 402.88,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="312.75" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendCommand</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Update the wireless command content.">
+<g id="a_Node000009"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Updates the content of the commands sent to the module: time, logging settings, day mode,...">
 <polygon fill="white" stroke="#666666" points="410.75,-59.75 214.75,-59.75 214.75,-39 410.75,-39 410.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="312.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::updateCommands</text>
 </a>

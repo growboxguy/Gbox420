@@ -1,127 +1,117 @@
 <map id="Gbox420_Mega_Main_ESPHome/Settings.h" name="Gbox420_Mega_Main_ESPHome/Settings.h">
-<area shape="rect" id="Node000001" title="Default settings for each component within the module." alt="" coords="1369,5,1600,50"/>
-<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html" title="Grow tent monitoring and controlling sketch." alt="" coords="5,570,265,614"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1351,36,1050,57,869,72,689,91,524,115,388,143,336,159,297,176,272,194,266,203,264,212,264,400,262,427,254,453,228,501,195,541,164,571,160,567,191,537,223,498,249,451,256,426,259,400,259,211,261,201,269,190,294,171,334,154,387,138,523,109,689,86,869,67,1049,51,1356,34"/>
-<area shape="rect" id="Node000003" href="$Settings_8cpp.html" title="Saving and loading the settings to/from the EEPROM." alt="" coords="1573,98,1804,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1547,54,1642,97,1637,98,1547,59"/>
-<area shape="rect" id="Node000004" href="$420Common_8h.html" title=" " alt="" coords="2862,191,3093,235"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1499,62,1524,106,1541,125,1562,140,1591,151,1636,161,1766,178,1937,190,2134,198,2540,207,2864,212,2859,212,2540,213,2133,204,1937,195,1766,183,1635,166,1589,156,1559,145,1538,129,1520,109,1497,67"/>
-<area shape="rect" id="Node000032" href="$420Module__Web_8h.html" title=" " alt="" coords="1338,376,1599,421"/>
-<area shape="poly" id="edge83_Node000001_Node000032" title=" " alt="" coords="1485,64,1472,377,1467,374,1481,67"/>
-<area shape="rect" id="Node000041" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="1215,98,1447,143"/>
-<area shape="poly" id="edge79_Node000001_Node000041" title=" " alt="" coords="1437,57,1369,100,1366,95,1432,59"/>
-<area shape="rect" id="Node000005" href="$420Common_8cpp.html" title=" " alt="" coords="2776,283,3020,328"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2951,246,2918,285,2915,281,2946,248"/>
-<area shape="rect" id="Node000006" href="$420Module_8h.html" title=" " alt="" coords="3095,283,3327,328"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="3048,239,3158,283,3153,283,3048,244"/>
-<area shape="rect" id="Node000008" href="$AirPump_8h.html" title=" " alt="" coords="2382,376,2613,421"/>
-<area shape="poly" id="edge63_Node000004_Node000008" title=" " alt="" coords="2880,239,2743,286,2632,333,2540,378,2538,373,2630,328,2741,281,2875,241"/>
-<area shape="rect" id="Node000013" href="$DHTSensor_8h.html" title=" " alt="" coords="3911,376,4143,421"/>
-<area shape="poly" id="edge64_Node000004_Node000013" title=" " alt="" coords="3109,229,3453,281,3709,328,3929,376,3923,375,3708,334,3452,286,3109,234"/>
-<area shape="rect" id="Node000015" href="$Fan_8h.html" title=" " alt="" coords="2638,376,2869,421"/>
-<area shape="poly" id="edge65_Node000004_Node000015" title=" " alt="" coords="2849,230,2802,253,2782,267,2765,285,2754,306,2749,330,2751,377,2747,374,2744,330,2749,304,2761,282,2779,263,2799,248,2844,231"/>
-<area shape="rect" id="Node000019" href="$LightSensor_8h.html" title=" " alt="" coords="4306,469,4537,513"/>
-<area shape="poly" id="edge66_Node000004_Node000019" title=" " alt="" coords="3109,221,3374,244,3701,277,3864,298,4014,321,4142,346,4239,373,4284,394,4328,418,4397,469,4392,467,4325,423,4282,398,4237,379,4141,352,4013,326,3863,303,3700,283,3374,249,3109,227"/>
-<area shape="rect" id="Node000021" href="$Lights_8h.html" title=" " alt="" coords="3249,376,3480,421"/>
-<area shape="poly" id="edge67_Node000004_Node000021" title=" " alt="" coords="3108,222,3178,230,3246,243,3303,260,3325,270,3341,281,3356,303,3365,328,3368,377,3364,374,3359,329,3351,306,3337,285,3322,274,3301,265,3244,248,3177,236,3108,227"/>
-<area shape="rect" id="Node000025" href="$PowerSensorV3_8h.html" title=" " alt="" coords="3535,376,3783,421"/>
-<area shape="poly" id="edge68_Node000004_Node000025" title=" " alt="" coords="3109,228,3236,250,3369,281,3503,327,3615,376,3610,375,3501,332,3368,286,3235,255,3109,234"/>
-<area shape="rect" id="Node000027" href="$Sound_8h.html" title=" " alt="" coords="2910,376,3141,421"/>
-<area shape="poly" id="edge69_Node000004_Node000027" title=" " alt="" coords="3012,244,3025,263,3035,282,3040,307,3041,332,3034,377,3030,373,3035,332,3035,308,3030,284,3021,265,3010,249"/>
-<area shape="rect" id="Node000040" href="$420Common__Web_8h.html" title=" " alt="" coords="1521,283,1821,328"/>
-<area shape="poly" id="edge70_Node000004_Node000040" title=" " alt="" coords="2844,224,1821,297,1821,291,2849,223"/>
-<area shape="rect" id="Node000007" href="$420Module_8cpp.html" title=" " alt="" coords="3149,469,3382,513"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="3219,341,3239,420,3258,470,3253,467,3234,421,3216,345"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="3077,323,2626,379,2614,380,2613,375,2625,373,3082,322"/>
-<area shape="poly" id="edge12_Node000006_Node000013" title=" " alt="" coords="3342,319,3913,384,3908,384,3342,324"/>
-<area shape="poly" id="edge15_Node000006_Node000015" title=" " alt="" coords="3089,331,2864,378,2863,373,3084,332"/>
-<area shape="poly" id="edge20_Node000006_Node000019" title=" " alt="" coords="3342,309,3542,317,3776,330,3996,349,4086,360,4156,373,4220,393,4282,417,4385,469,4380,468,4280,422,4218,398,4154,379,4086,366,3995,354,3775,336,3542,322,3342,314"/>
-<area shape="poly" id="edge23_Node000006_Node000021" title=" " alt="" coords="3261,334,3331,376,3325,375,3260,339"/>
-<area shape="poly" id="edge29_Node000006_Node000025" title=" " alt="" coords="3333,329,3554,375,3549,375,3333,334"/>
-<area shape="poly" id="edge32_Node000006_Node000027" title=" " alt="" coords="3156,334,3070,378,3069,373,3150,336"/>
-<area shape="poly" id="edge42_Node000006_Node000032" title=" " alt="" coords="3077,324,3033,331,2623,358,2218,378,1600,397,1599,392,2218,372,2622,353,3032,325,3082,323"/>
-<area shape="rect" id="Node000009" href="$AirPump_8cpp.html" title=" " alt="" coords="2382,469,2613,513"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="2499,434,2500,470,2496,467,2496,438"/>
-<area shape="rect" id="Node000010" href="$AirPump__Web_8h.html" title=" " alt="" coords="1213,469,1484,513"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="2364,408,1998,436,1547,471,1485,477,1484,472,1547,466,1997,430,2369,408"/>
-<area shape="rect" id="Node000011" href="$AirPump__Web_8cpp.html" title=" " alt="" coords="1315,561,1547,623"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1377,523,1408,562,1403,560,1375,528"/>
-<area shape="rect" id="Node000012" href="$MainModule__Web_8cpp.html" title=" " alt="" coords="1725,671,1956,733"/>
-<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1323,524,1308,550,1298,575,1295,600,1305,621,1332,642,1372,658,1423,671,1481,681,1607,694,1727,701,1722,701,1606,699,1480,687,1422,677,1371,663,1329,646,1301,625,1290,601,1292,574,1303,548,1318,527"/>
-<area shape="poly" id="edge14_Node000013_Node000012" title=" " alt="" coords="4158,422,4205,438,4240,458,4252,470,4257,484,4255,499,4245,515,4226,531,4198,546,4120,574,4015,597,3886,618,3738,636,3574,651,3215,674,2842,689,2486,698,1957,703,1957,698,2486,693,2842,684,3215,669,3573,646,3737,631,3886,613,4014,592,4119,568,4196,542,4223,527,4241,512,4250,497,4252,485,4247,473,4237,462,4203,443,4158,428"/>
-<area shape="rect" id="Node000014" href="$DHTSensor_8cpp.html" title=" " alt="" coords="3999,469,4231,513"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="4059,429,4097,469,4092,468,4057,434"/>
-<area shape="rect" id="Node000016" href="$Fan_8cpp.html" title=" " alt="" coords="2638,469,2869,513"/>
-<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="2755,434,2756,470,2752,467,2752,438"/>
-<area shape="rect" id="Node000017" href="$Fan__Web_8h.html" title=" " alt="" coords="1840,469,2078,513"/>
-<area shape="poly" id="edge17_Node000015_Node000017" title=" " alt="" coords="2620,421,2472,439,2355,448,2238,456,2090,471,2079,473,2078,467,2089,466,2237,450,2354,442,2472,434,2625,421"/>
-<area shape="poly" id="edge19_Node000017_Node000012" title=" " alt="" coords="2094,511,2379,559,2390,576,2394,592,2390,609,2380,625,2351,646,2310,663,2259,677,2200,687,2074,699,1956,703,1956,698,2074,694,2200,681,2258,671,2308,658,2349,642,2376,621,2385,607,2388,592,2385,578,2376,564,2093,517"/>
-<area shape="rect" id="Node000018" href="$Fan__Web_8cpp.html" title=" " alt="" coords="2134,561,2365,623"/>
-<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="2037,516,2163,561,2158,560,2037,521"/>
-<area shape="poly" id="edge22_Node000019_Node000012" title=" " alt="" coords="4387,523,4346,563,4331,581,4321,598,4308,613,4288,625,4249,634,4176,643,3944,657,3627,670,3259,680,2505,695,1957,702,1957,697,2505,689,3259,675,3627,665,3944,652,4175,637,4248,629,4286,621,4305,609,4316,595,4327,578,4342,559,4382,525"/>
-<area shape="rect" id="Node000020" href="$LightSensor_8cpp.html" title=" " alt="" coords="4357,570,4593,614"/>
-<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="4442,525,4466,571,4461,568,4439,529"/>
-<area shape="poly" id="edge24_Node000021_Node000019" title=" " alt="" coords="3496,415,3523,418,3725,435,3883,443,4041,451,4243,466,4308,475,4303,475,4243,471,4040,456,3883,448,3725,440,3523,423,3495,420"/>
-<area shape="rect" id="Node000022" href="$Lights_8cpp.html" title=" " alt="" coords="3406,469,3637,513"/>
-<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="3415,426,3487,469,3482,468,3414,431"/>
-<area shape="rect" id="Node000023" href="$Lights__Web_8h.html" title=" " alt="" coords="2102,469,2357,513"/>
-<area shape="poly" id="edge26_Node000021_Node000023" title=" " alt="" coords="3231,414,3154,423,2933,437,2761,444,2590,452,2370,471,2358,473,2357,467,2369,466,2590,447,2761,439,2933,432,3153,418,3236,413"/>
-<area shape="poly" id="edge28_Node000023_Node000012" title=" " alt="" coords="2354,518,2383,536,2405,560,2415,577,2418,593,2415,609,2405,625,2375,647,2331,665,2276,679,2214,689,2081,701,1957,704,1957,699,2081,695,2214,684,2275,674,2329,660,2372,643,2401,621,2410,607,2413,593,2410,579,2401,563,2379,540,2353,523"/>
-<area shape="rect" id="Node000024" href="$Lights__Web_8cpp.html" title=" " alt="" coords="2491,561,2723,623"/>
-<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="2327,515,2494,561,2489,560,2327,520"/>
-<area shape="poly" id="edge31_Node000025_Node000012" title=" " alt="" coords="3669,434,3669,477,3663,497,3652,515,3617,538,3560,558,3483,577,3389,594,3163,624,2902,649,2629,668,2365,683,1956,700,1956,694,2365,678,2628,663,2901,644,3162,619,3389,589,3482,572,3558,553,3614,533,3648,511,3658,495,3664,476,3665,438"/>
-<area shape="rect" id="Node000026" href="$PowerSensorV3_8cpp.html" title=" " alt="" coords="3712,469,3974,513"/>
-<area shape="poly" id="edge30_Node000025_Node000026" title=" " alt="" coords="3717,425,3802,469,3797,468,3716,430"/>
-<area shape="poly" id="edge33_Node000027_Node000007" title=" " alt="" coords="3098,424,3211,468,3206,468,3097,429"/>
-<area shape="poly" id="edge34_Node000027_Node000009" title=" " alt="" coords="2898,422,2614,473,2613,467,2892,422"/>
-<area shape="poly" id="edge35_Node000027_Node000016" title=" " alt="" coords="2949,425,2819,471,2818,466,2943,427"/>
-<area shape="poly" id="edge36_Node000027_Node000022" title=" " alt="" coords="3157,421,3408,469,3403,469,3156,426"/>
-<area shape="rect" id="Node000028" href="$Sound_8cpp.html" title=" " alt="" coords="2894,469,3125,513"/>
-<area shape="poly" id="edge37_Node000027_Node000028" title=" " alt="" coords="3021,434,3015,470,3012,467,3017,438"/>
-<area shape="rect" id="Node000029" href="$Sound__Web_8h.html" title=" " alt="" coords="1559,469,1815,513"/>
-<area shape="poly" id="edge38_Node000027_Node000029" title=" " alt="" coords="2892,420,2882,423,2722,436,2586,443,2355,447,2124,451,1989,458,1829,471,1816,473,1815,467,1828,466,1988,453,2124,446,2355,442,2586,438,2721,431,2881,418,2897,419"/>
-<area shape="poly" id="edge41_Node000029_Node000012" title=" " alt="" coords="1767,518,1795,536,1817,560,1832,587,1840,616,1844,672,1840,669,1835,617,1827,589,1813,563,1791,541,1765,523"/>
-<area shape="rect" id="Node000030" href="$Sound__Web_8cpp.html" title=" " alt="" coords="1878,561,2109,623"/>
-<area shape="poly" id="edge39_Node000029_Node000030" title=" " alt="" coords="1769,516,1902,561,1897,560,1768,521"/>
-<area shape="rect" id="Node000031" href="$420Module__Web_8cpp.html" title=" " alt="" coords="1571,561,1803,623"/>
-<area shape="poly" id="edge40_Node000029_Node000031" title=" " alt="" coords="1689,527,1689,563,1685,559,1685,531"/>
-<area shape="poly" id="edge43_Node000032_Node000010" title=" " alt="" coords="1430,429,1378,471,1376,466,1425,431"/>
-<area shape="poly" id="edge44_Node000032_Node000017" title=" " alt="" coords="1601,421,1844,468,1838,468,1601,427"/>
-<area shape="poly" id="edge45_Node000032_Node000023" title=" " alt="" coords="1615,412,2090,466,2104,470,2099,470,2089,471,1614,417"/>
-<area shape="poly" id="edge46_Node000032_Node000029" title=" " alt="" coords="1535,424,1637,468,1632,468,1534,430"/>
-<area shape="poly" id="edge47_Node000032_Node000031" title=" " alt="" coords="1488,432,1515,473,1549,511,1583,537,1621,561,1615,560,1580,542,1545,515,1511,476,1486,437"/>
-<area shape="rect" id="Node000033" href="$AeroModule__Web_8h.html" title=" " alt="" coords="613,570,881,614"/>
-<area shape="poly" id="edge48_Node000032_Node000033" title=" " alt="" coords="1320,425,1236,446,1148,471,1099,493,1049,516,947,547,850,572,849,567,946,542,1047,511,1096,488,1146,466,1234,441,1325,424"/>
-<area shape="rect" id="Node000035" href="$HempyModule__Web_8h.html" title=" " alt="" coords="956,570,1240,614"/>
-<area shape="poly" id="edge51_Node000032_Node000035" title=" " alt="" coords="1325,419,1260,442,1202,471,1173,493,1148,520,1111,572,1108,567,1144,517,1169,490,1199,466,1258,437,1320,421"/>
-<area shape="rect" id="Node000037" href="$MainModule__Web_8h.html" title=" " alt="" coords="767,469,1036,513"/>
-<area shape="poly" id="edge54_Node000032_Node000037" title=" " alt="" coords="1320,423,1037,471,1036,466,1325,422"/>
-<area shape="rect" id="Node000038" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="289,570,589,614"/>
-<area shape="poly" id="edge62_Node000032_Node000038" title=" " alt="" coords="1319,403,1199,411,1056,423,905,442,756,471,679,493,605,520,484,572,482,567,603,515,678,488,754,466,904,437,1056,418,1199,406,1325,402"/>
-<area shape="poly" id="edge50_Node000033_Node000012" title=" " alt="" coords="865,615,899,620,1128,647,1356,668,1727,695,1722,695,1356,673,1127,653,899,626,865,620"/>
-<area shape="rect" id="Node000034" href="$AeroModule__Web_8cpp.html" title=" " alt="" coords="631,671,863,733"/>
-<area shape="poly" id="edge49_Node000033_Node000034" title=" " alt="" coords="749,628,749,672,745,669,745,632"/>
-<area shape="poly" id="edge53_Node000035_Node000012" title=" " alt="" coords="1227,615,1259,620,1508,656,1727,687,1722,687,1508,662,1259,626,1227,620"/>
-<area shape="rect" id="Node000036" href="$HempyModule__Web_8cpp.html" title=" " alt="" coords="979,671,1216,733"/>
-<area shape="poly" id="edge52_Node000035_Node000036" title=" " alt="" coords="1100,628,1100,672,1096,669,1096,632"/>
-<area shape="poly" id="edge55_Node000037_Node000002" title=" " alt="" coords="749,506,528,531,278,564,234,572,232,567,277,559,527,525,754,504"/>
-<area shape="poly" id="edge58_Node000037_Node000012" title=" " alt="" coords="904,527,916,578,928,602,944,621,976,630,1045,640,1257,660,1727,694,1721,694,1256,665,1044,645,975,635,942,625,923,605,911,580,901,531"/>
-<area shape="poly" id="edge56_Node000037_Node000033" title=" " alt="" coords="858,521,782,572,780,567,853,523"/>
-<area shape="poly" id="edge57_Node000037_Node000035" title=" " alt="" coords="959,518,1057,569,1052,569,958,523"/>
-<area shape="poly" id="edge59_Node000037_Node000038" title=" " alt="" coords="783,518,541,572,540,567,788,516"/>
-<area shape="poly" id="edge60_Node000038_Node000012" title=" " alt="" coords="563,615,602,620,831,641,1144,661,1727,695,1721,695,1144,667,830,646,601,626,563,620"/>
-<area shape="rect" id="Node000039" href="$ReservoirModule__Web_8cpp.html" title=" " alt="" coords="313,671,565,733"/>
-<area shape="poly" id="edge61_Node000038_Node000039" title=" " alt="" coords="441,628,441,672,437,669,437,632"/>
-<area shape="poly" id="edge71_Node000040_Node000010" title=" " alt="" coords="1663,341,1644,385,1630,405,1613,423,1584,442,1552,458,1485,478,1484,473,1550,453,1581,438,1609,419,1626,402,1639,382,1659,344"/>
-<area shape="poly" id="edge72_Node000040_Node000017" title=" " alt="" coords="1718,334,1928,469,1923,468,1717,339"/>
-<area shape="poly" id="edge73_Node000040_Node000023" title=" " alt="" coords="1751,331,2166,468,2161,468,1751,336"/>
-<area shape="poly" id="edge74_Node000040_Node000029" title=" " alt="" coords="1676,341,1687,470,1683,467,1672,346"/>
-<area shape="poly" id="edge75_Node000040_Node000032" title=" " alt="" coords="1611,334,1518,378,1516,373,1606,336"/>
-<area shape="poly" id="edge76_Node000040_Node000033" title=" " alt="" coords="1503,313,1302,328,1190,340,1078,356,973,376,880,402,806,433,778,451,757,470,744,493,740,520,740,546,744,571,739,568,735,546,734,519,739,491,753,467,775,447,804,428,879,397,972,371,1077,351,1189,335,1302,323,1508,312"/>
-<area shape="poly" id="edge77_Node000040_Node000035" title=" " alt="" coords="1503,316,1414,334,1318,362,1271,382,1226,407,1185,436,1149,470,1132,494,1119,521,1103,571,1100,567,1114,519,1127,492,1145,467,1182,432,1224,402,1269,378,1316,357,1413,329,1509,315"/>
-<area shape="poly" id="edge78_Node000040_Node000038" title=" " alt="" coords="1504,313,1330,323,1137,336,959,354,887,366,832,379,777,398,722,421,619,474,532,528,469,572,467,567,529,524,617,470,720,416,775,393,830,373,886,360,958,349,1136,331,1330,318,1509,312"/>
-<area shape="poly" id="edge80_Node000041_Node000004" title=" " alt="" coords="1462,135,1517,140,1903,166,2284,186,2864,208,2859,209,2283,191,1902,172,1516,145,1463,140"/>
-<area shape="poly" id="edge82_Node000041_Node000032" title=" " alt="" coords="1249,149,1224,170,1205,192,1198,213,1205,234,1223,260,1243,283,1293,322,1346,352,1399,376,1393,375,1344,356,1290,326,1240,287,1218,263,1201,237,1193,213,1201,189,1220,166,1245,152"/>
-<area shape="rect" id="Node000042" href="$Helpers_8cpp.html" title="Implementation of the common helper functions declared in Helpers.h." alt="" coords="1215,191,1447,235"/>
-<area shape="poly" id="edge81_Node000041_Node000042" title=" " alt="" coords="1333,156,1333,192,1329,189,1329,160"/>
+<area shape="rect" id="Node000001" title="Default settings for each component within the module." alt="" coords="1269,5,1500,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html" title="Grow tent monitoring and controlling sketch." alt="" coords="5,587,265,632"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1251,38,974,61,810,77,647,97,498,120,376,148,329,163,293,179,272,195,264,212,264,400,261,429,253,458,227,510,193,555,161,588,157,584,189,551,222,508,248,456,256,428,259,400,259,211,267,192,291,174,327,158,374,143,497,115,646,92,809,72,973,56,1256,36"/>
+<area shape="rect" id="Node000003" href="$Settings_8cpp.html" title="Saving and loading the settings to/from the EEPROM." alt="" coords="1575,98,1807,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1472,52,1620,97,1615,98,1472,57"/>
+<area shape="rect" id="Node000004" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="2774,191,3005,235"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1444,55,1514,96,1529,109,1538,121,1548,131,1564,140,1635,156,1756,169,2096,189,2472,201,2776,210,2771,210,2472,206,2096,194,1756,174,1634,161,1562,145,1545,135,1534,124,1525,112,1511,100,1443,60"/>
+<area shape="rect" id="Node000031" href="$420Module__Web_8h.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="1075,376,1336,421"/>
+<area shape="poly" id="edge73_Node000001_Node000031" title=" " alt="" coords="1307,56,1280,77,1258,100,1238,134,1224,171,1213,211,1207,250,1203,322,1206,377,1201,374,1198,322,1202,249,1208,210,1218,170,1234,132,1254,96,1277,73,1303,59"/>
+<area shape="rect" id="Node000041" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="1269,98,1500,143"/>
+<area shape="poly" id="edge69_Node000001_Node000041" title=" " alt="" coords="1386,63,1387,99,1382,96,1383,68"/>
+<area shape="rect" id="Node000005" href="$420Common_8cpp.html" title="Implementation of the Common base class, documented in 420Common.h." alt="" coords="2582,283,2826,328"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2834,242,2749,285,2748,280,2829,243"/>
+<area shape="rect" id="Node000006" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="3042,283,3273,328"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="2968,238,3096,283,3091,283,2968,243"/>
+<area shape="rect" id="Node000008" href="$AirPump_8h.html" title="On/Off air pump controlled by a relay." alt="" coords="2799,376,3031,421"/>
+<area shape="poly" id="edge53_Node000004_Node000008" title=" " alt="" coords="2896,249,2914,377,2910,374,2893,253"/>
+<area shape="rect" id="Node000012" href="$DHTSensor_8h.html" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="2543,376,2775,421"/>
+<area shape="poly" id="edge54_Node000004_Node000012" title=" " alt="" coords="2884,249,2868,292,2856,312,2841,330,2801,358,2756,378,2755,373,2798,354,2837,326,2852,309,2863,289,2879,252"/>
+<area shape="rect" id="Node000014" href="$Fan_8h.html" title="Two speed fan controlled by two relays." alt="" coords="2287,376,2519,421"/>
+<area shape="poly" id="edge55_Node000004_Node000014" title=" " alt="" coords="2761,230,2665,254,2571,286,2530,306,2491,331,2429,378,2427,373,2488,326,2527,302,2569,281,2664,249,2756,231"/>
+<area shape="rect" id="Node000018" href="$LightSensor_8h.html" title="LM393 light sensor with analog and digital output." alt="" coords="3985,477,4216,522"/>
+<area shape="poly" id="edge56_Node000004_Node000018" title=" " alt="" coords="3021,226,3179,249,3349,281,3507,313,3574,335,3655,374,3671,385,3682,397,3692,408,3708,418,3746,434,3778,444,3837,452,3897,455,3973,466,4012,477,4006,476,3972,471,3896,461,3836,457,3777,449,3744,439,3706,423,3689,412,3678,401,3668,389,3652,378,3572,340,3505,319,3348,286,3178,254,3021,232"/>
+<area shape="rect" id="Node000020" href="$Lights_8h.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming." alt="" coords="3362,376,3593,421"/>
+<area shape="poly" id="edge57_Node000004_Node000020" title=" " alt="" coords="3021,222,3151,243,3220,260,3287,281,3334,301,3379,326,3452,376,3447,375,3376,331,3331,306,3285,286,3219,265,3150,249,3021,228"/>
+<area shape="rect" id="Node000024" href="$PowerSensorV3_8h.html" title="PZEM004T V3.0 AC power meter on a hardware serial port." alt="" coords="3719,376,3967,421"/>
+<area shape="poly" id="edge58_Node000004_Node000024" title=" " alt="" coords="3021,214,3194,219,3390,231,3572,251,3645,264,3701,281,3739,300,3774,325,3827,377,3822,375,3770,329,3736,305,3699,286,3644,270,3571,256,3389,236,3193,225,3021,219"/>
+<area shape="rect" id="Node000026" href="$Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="3055,376,3287,421"/>
+<area shape="poly" id="edge59_Node000004_Node000026" title=" " alt="" coords="2925,243,2974,285,3031,326,3076,352,3122,376,3117,375,3074,356,3028,330,2971,289,2923,248"/>
+<area shape="rect" id="Node000040" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="1308,283,1607,328"/>
+<area shape="poly" id="edge60_Node000004_Node000040" title=" " alt="" coords="2756,224,1608,298,1607,292,2761,222"/>
+<area shape="rect" id="Node000007" href="$420Module_8cpp.html" title="Implementation of the Module class, documented in 420Module.h." alt="" coords="3472,477,3705,522"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="3225,332,3301,374,3326,397,3336,408,3351,418,3422,451,3495,477,3490,476,3420,456,3348,423,3333,412,3322,401,3297,378,3224,338"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="3088,333,2974,378,2972,373,3083,335"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="3029,330,2775,379,2775,373,3024,331"/>
+<area shape="poly" id="edge13_Node000006_Node000014" title=" " alt="" coords="3024,320,2795,346,2531,379,2520,380,2519,375,2531,373,2795,341,3029,319"/>
+<area shape="poly" id="edge17_Node000006_Node000018" title=" " alt="" coords="3289,307,3363,314,3445,326,3527,346,3607,374,3625,384,3636,396,3647,408,3664,418,3708,435,3746,445,3815,453,3885,455,3973,466,4013,477,4008,476,3972,471,3884,460,3814,458,3746,450,3707,440,3662,423,3644,412,3632,400,3621,389,3605,378,3526,351,3444,332,3363,319,3289,313"/>
+<area shape="poly" id="edge19_Node000006_Node000020" title=" " alt="" coords="3249,330,3404,376,3398,375,3249,335"/>
+<area shape="poly" id="edge24_Node000006_Node000024" title=" " alt="" coords="3289,322,3722,381,3717,381,3289,327"/>
+<area shape="poly" id="edge26_Node000006_Node000026" title=" " alt="" coords="3165,341,3170,377,3166,374,3161,345"/>
+<area shape="poly" id="edge35_Node000006_Node000031" title=" " alt="" coords="3024,317,2839,331,1983,371,1337,395,1337,390,1983,365,2839,325,3029,316"/>
+<area shape="rect" id="Node000009" href="$AirPump_8cpp.html" title="Implementation of the AirPump class, documented in AirPump.h." alt="" coords="2961,477,3192,522"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="2964,427,3044,477,3038,476,2963,432"/>
+<area shape="rect" id="Node000010" href="$AirPump__Web_8h.html" title="AirPump controller with remote commands from ESPHome." alt="" coords="1873,477,2144,522"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="2781,421,2607,439,2468,446,2331,453,2157,471,2109,479,2108,474,2156,466,2330,447,2468,440,2607,434,2786,421"/>
+<area shape="rect" id="Node000011" href="$AirPump__Web_8cpp.html" title="Implementation of the AirPump_Web class, documented in AirPump_Web.h." alt="" coords="1981,578,2212,640"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="2037,532,2074,579,2069,577,2035,537"/>
+<area shape="rect" id="Node000013" href="$DHTSensor_8cpp.html" title="Implementation of the DHTSensor class, documented in DHTSensor.h." alt="" coords="2448,477,2680,522"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="2631,431,2586,479,2584,474,2626,433"/>
+<area shape="rect" id="Node000015" href="$Fan_8cpp.html" title="Implementation of the Fan class, documented in Fan.h." alt="" coords="2705,477,2936,522"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="2509,422,2731,477,2726,476,2509,427"/>
+<area shape="rect" id="Node000016" href="$Fan__Web_8h.html" title="Two speed fan controller with remote commands from ESPHome." alt="" coords="1610,477,1849,522"/>
+<area shape="poly" id="edge15_Node000014_Node000016" title=" " alt="" coords="2269,413,2078,439,1861,471,1821,479,1820,474,1860,466,2077,433,2275,412"/>
+<area shape="rect" id="Node000017" href="$Fan__Web_8cpp.html" title="Implementation of the Fan_Web class, documented in Fan_Web.h." alt="" coords="1725,578,1956,640"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="1764,530,1812,579,1807,577,1762,535"/>
+<area shape="rect" id="Node000019" href="$LightSensor_8cpp.html" title="Implementation of the LightSensor class, documented in LightSensor.h." alt="" coords="3982,587,4218,632"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="4102,536,4102,588,4098,584,4098,540"/>
+<area shape="poly" id="edge20_Node000020_Node000018" title=" " alt="" coords="3608,417,3613,418,3793,440,3872,450,3973,466,4014,477,4009,476,3972,471,3871,455,3792,445,3612,423,3608,423"/>
+<area shape="rect" id="Node000021" href="$Lights_8cpp.html" title="Implementation of the Lights class, documented in Lights.h." alt="" coords="3729,477,3960,522"/>
+<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="3573,423,3767,477,3761,476,3573,428"/>
+<area shape="rect" id="Node000022" href="$Lights__Web_8h.html" title="Light controller with PWM dimming and remote commands from ESPHome." alt="" coords="2169,477,2424,522"/>
+<area shape="poly" id="edge22_Node000020_Node000022" title=" " alt="" coords="3344,416,3299,423,3056,438,2867,441,2678,447,2567,456,2437,471,2390,479,2389,474,2436,466,2567,451,2678,442,2867,436,3056,432,3299,418,3349,416"/>
+<area shape="rect" id="Node000023" href="$Lights__Web_8cpp.html" title="Implementation of the Lights_Web class, documented in Lights_Web.h." alt="" coords="2237,578,2468,640"/>
+<area shape="poly" id="edge23_Node000022_Node000023" title=" " alt="" coords="2316,533,2339,579,2334,576,2313,538"/>
+<area shape="rect" id="Node000025" href="$PowerSensorV3_8cpp.html" title="Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h." alt="" coords="4240,477,4502,522"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="3982,421,4229,466,4271,477,4266,476,4228,471,3982,426"/>
+<area shape="poly" id="edge27_Node000026_Node000007" title=" " alt="" coords="3277,422,3499,477,3494,476,3277,427"/>
+<area shape="poly" id="edge28_Node000026_Node000009" title=" " alt="" coords="3143,431,3098,479,3096,474,3138,433"/>
+<area shape="poly" id="edge29_Node000026_Node000015" title=" " alt="" coords="3082,425,2898,479,2897,474,3077,426"/>
+<area shape="poly" id="edge30_Node000026_Node000021" title=" " alt="" coords="3302,413,3718,466,3759,477,3754,476,3717,471,3302,418"/>
+<area shape="rect" id="Node000027" href="$Sound_8cpp.html" title="Implementation of the Sound class, documented in Sound.h." alt="" coords="3217,477,3448,522"/>
+<area shape="poly" id="edge31_Node000026_Node000027" title=" " alt="" coords="3220,427,3300,477,3294,476,3219,432"/>
+<area shape="rect" id="Node000028" href="$Sound__Web_8h.html" title="Sound feedback buzzer with remote commands from ESPHome." alt="" coords="1330,477,1586,522"/>
+<area shape="poly" id="edge32_Node000026_Node000028" title=" " alt="" coords="3037,421,2821,440,2634,446,2470,446,2317,442,2164,439,2001,440,1817,450,1599,471,1550,479,1550,474,1599,466,1816,445,2001,435,2165,434,2317,437,2470,440,2634,441,2820,435,3042,421"/>
+<area shape="rect" id="Node000029" href="$Sound__Web_8cpp.html" title="Implementation of the Sound_Web class, documented in Sound_Web.h." alt="" coords="1469,578,1700,640"/>
+<area shape="poly" id="edge33_Node000028_Node000029" title=" " alt="" coords="1496,530,1551,578,1546,577,1494,535"/>
+<area shape="rect" id="Node000030" href="$420Module__Web_8cpp.html" title="Implementation of the Module_Web class, documented in 420Module_Web.h." alt="" coords="1213,578,1444,640"/>
+<area shape="poly" id="edge34_Node000028_Node000030" title=" " alt="" coords="1422,531,1366,580,1364,575,1418,533"/>
+<area shape="poly" id="edge36_Node000031_Node000010" title=" " alt="" coords="1352,409,1591,432,1861,466,1909,477,1904,477,1860,471,1590,437,1352,414"/>
+<area shape="poly" id="edge37_Node000031_Node000016" title=" " alt="" coords="1352,421,1598,466,1638,477,1633,477,1597,471,1352,426"/>
+<area shape="poly" id="edge38_Node000031_Node000022" title=" " alt="" coords="1352,401,1718,421,1938,440,2157,466,2205,477,2199,476,2156,471,1937,445,1718,427,1352,407"/>
+<area shape="poly" id="edge39_Node000031_Node000028" title=" " alt="" coords="1275,424,1405,477,1400,477,1274,429"/>
+<area shape="poly" id="edge40_Node000031_Node000030" title=" " alt="" coords="1227,432,1313,579,1308,577,1225,437"/>
+<area shape="rect" id="Node000032" href="$AeroModule__Web_8h.html" title="Website component of an Aeroponics module." alt="" coords="613,587,881,632"/>
+<area shape="poly" id="edge41_Node000031_Node000032" title=" " alt="" coords="1057,415,983,437,946,452,911,471,895,485,885,499,876,515,861,532,823,563,784,589,782,584,819,559,857,528,872,512,881,496,891,481,908,466,944,447,982,432,1062,414"/>
+<area shape="rect" id="Node000034" href="$HempyModule__Web_8h.html" title="Website component of a Hempy module." alt="" coords="905,587,1189,632"/>
+<area shape="poly" id="edge43_Node000031_Node000034" title=" " alt="" coords="1203,434,1192,484,1182,509,1168,532,1134,565,1096,589,1094,584,1131,560,1164,529,1177,507,1187,483,1199,438"/>
+<area shape="rect" id="Node000036" href="$MainModule__Web_8cpp.html" title="Complete Main module with all of its components." alt="" coords="922,469,1153,530"/>
+<area shape="poly" id="edge45_Node000031_Node000036" title=" " alt="" coords="1158,428,1090,470,1088,466,1153,430"/>
+<area shape="rect" id="Node000037" href="$MainModule__Web_8h.html" title="Complete Main module with all of its components." alt="" coords="578,477,847,522"/>
+<area shape="poly" id="edge46_Node000031_Node000037" title=" " alt="" coords="1080,425,821,479,820,474,1085,423"/>
+<area shape="rect" id="Node000038" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="289,587,589,632"/>
+<area shape="poly" id="edge52_Node000031_Node000038" title=" " alt="" coords="1057,404,926,413,784,425,656,444,605,456,567,471,530,496,498,527,453,588,450,584,494,524,527,492,564,466,603,451,655,439,783,420,926,408,1062,403"/>
+<area shape="rect" id="Node000033" href="$AeroModule__Web_8cpp.html" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="631,688,863,750"/>
+<area shape="poly" id="edge42_Node000032_Node000033" title=" " alt="" coords="749,645,749,689,745,686,745,649"/>
+<area shape="rect" id="Node000035" href="$HempyModule__Web_8cpp.html" title="Implementation of the HempyModule_Web class, documented in HempyModule_Web.h." alt="" coords="928,688,1166,750"/>
+<area shape="poly" id="edge44_Node000034_Node000035" title=" " alt="" coords="1049,645,1049,689,1045,686,1045,649"/>
+<area shape="poly" id="edge47_Node000037_Node000002" title=" " alt="" coords="569,527,278,581,239,589,237,584,277,576,572,523"/>
+<area shape="poly" id="edge48_Node000037_Node000032" title=" " alt="" coords="725,534,742,587,738,585,723,539"/>
+<area shape="poly" id="edge49_Node000037_Node000034" title=" " alt="" coords="795,524,982,586,977,586,794,530"/>
+<area shape="poly" id="edge50_Node000037_Node000038" title=" " alt="" coords="646,527,495,589,493,584,641,529"/>
+<area shape="rect" id="Node000039" href="$ReservoirModule__Web_8cpp.html" title="Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web...." alt="" coords="313,688,565,750"/>
+<area shape="poly" id="edge51_Node000038_Node000039" title=" " alt="" coords="441,645,441,689,437,686,437,649"/>
+<area shape="poly" id="edge61_Node000040_Node000010" title=" " alt="" coords="1534,331,1949,476,1943,477,1534,336"/>
+<area shape="poly" id="edge62_Node000040_Node000016" title=" " alt="" coords="1502,335,1702,477,1696,476,1500,340"/>
+<area shape="poly" id="edge63_Node000040_Node000022" title=" " alt="" coords="1567,329,2204,476,2199,477,1567,335"/>
+<area shape="poly" id="edge64_Node000040_Node000028" title=" " alt="" coords="1459,342,1460,479,1455,475,1456,345"/>
+<area shape="poly" id="edge65_Node000040_Node000031" title=" " alt="" coords="1385,333,1267,378,1265,373,1380,335"/>
+<area shape="poly" id="edge66_Node000040_Node000032" title=" " alt="" coords="1290,313,1094,329,985,341,877,357,775,377,686,402,615,433,588,451,568,470,559,485,556,499,559,513,568,529,583,547,601,562,645,586,640,586,598,566,579,551,563,532,554,515,551,499,554,483,564,467,585,447,612,429,684,397,774,372,876,351,984,336,1094,324,1295,312"/>
+<area shape="poly" id="edge67_Node000040_Node000034" title=" " alt="" coords="1432,338,1394,381,1350,423,1278,482,1199,533,1094,589,1093,584,1196,528,1274,477,1347,419,1390,377,1427,341"/>
+<area shape="poly" id="edge68_Node000040_Node000038" title=" " alt="" coords="1290,308,1120,315,931,326,760,346,692,361,640,378,606,398,574,423,520,482,478,541,451,588,448,584,474,538,515,478,570,419,603,394,638,374,690,355,759,341,931,320,1119,309,1295,307"/>
+<area shape="poly" id="edge70_Node000041_Node000004" title=" " alt="" coords="1515,140,1519,140,1877,170,2231,190,2543,202,2776,210,2771,210,2543,207,2231,195,1877,175,1519,145,1516,145"/>
+<area shape="poly" id="edge72_Node000041_Node000031" title=" " alt="" coords="1329,150,1305,171,1284,192,1265,227,1245,278,1214,377,1210,374,1240,276,1260,225,1280,189,1301,167,1325,152"/>
+<area shape="rect" id="Node000042" href="$Helpers_8cpp.html" title="Implementation of the common helper functions declared in Helpers.h." alt="" coords="1294,191,1525,235"/>
+<area shape="poly" id="edge71_Node000041_Node000042" title=" " alt="" coords="1396,155,1406,192,1401,189,1393,160"/>
 </map>

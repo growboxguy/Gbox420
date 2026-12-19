@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called every second.">
+<g id="a_Node000001"><a xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="#999999" stroke="#666666" points="124.75,-79.12 0,-79.12 0,-45.62 124.75,-45.62 124.75,-79.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="62.38" y="-52.88" font-family="Helvetica,sans-Serif" font-size="10.00">::refresh_Sec</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" target="_top" xlink:title="Exchange messages with the Reservoir module.">
+<g id="a_Node000002"><a xlink:href="classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" target="_top" xlink:title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ...">
 <polygon fill="white" stroke="#666666" points="285.5,-79.12 160.75,-79.12 160.75,-45.62 285.5,-45.62 285.5,-79.12"/>
 <text xml:space="preserve" text-anchor="start" x="168.75" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="223.12" y="-52.88" font-family="Helvetica,sans-Serif" font-size="10.00">::sendMessages</text>
@@ -40,7 +40,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" target="_top" xlink:title="Send a single command and process the Response received in the Acknowledgement package.">
+<g id="a_Node000003"><a xlink:href="classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="446.25,-105.12 321.5,-105.12 321.5,-71.62 446.25,-71.62 446.25,-105.12"/>
 <text xml:space="preserve" text-anchor="start" x="329.5" y="-91.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="383.88" y="-78.88" font-family="Helvetica,sans-Serif" font-size="10.00">::sendCommand</text>
@@ -59,7 +59,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" target="_top" xlink:title="Updates the command sent to the remote Reservoir Module wirelessly.">
+<g id="a_Node000010"><a xlink:href="classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" target="_top" xlink:title="Updates the content of the module command sent to the module: time and logging settings.">
 <polygon fill="white" stroke="#666666" points="446.25,-53.12 321.5,-53.12 321.5,-19.62 446.25,-19.62 446.25,-53.12"/>
 <text xml:space="preserve" text-anchor="start" x="329.5" y="-39.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="383.88" y="-26.88" font-family="Helvetica,sans-Serif" font-size="10.00">::updateCommands</text>

@@ -1,6 +1,6 @@
 <map id="HempyModule_Web::commandEvent" name="HempyModule_Web::commandEvent">
-<area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="5,150,230,195"/>
-<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title=" " alt="" coords="278,5,442,33"/>
+<area shape="rect" id="Node000001" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,150,230,195"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="278,5,442,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,148,199,96,237,68,276,43,294,37,290,41,279,48,240,73,202,100,144,152"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="281,57,439,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,147,277,101,310,90,305,93,279,106,171,152"/>

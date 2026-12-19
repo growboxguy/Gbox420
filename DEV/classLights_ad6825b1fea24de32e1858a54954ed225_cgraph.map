@@ -10,7 +10,7 @@
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,106,393,90,398,89,325,111"/>
 <area shape="rect" id="Node000006" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="416,109,516,137"/>
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="344,121,404,123,398,123,345,126"/>
-<area shape="rect" id="Node000008" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="398,161,534,189"/>
+<area shape="rect" id="Node000008" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="398,161,534,189"/>
 <area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="324,135,398,157,393,157,324,140"/>
 <area shape="rect" id="Node000007" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="588,109,681,137"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="516,121,576,123,570,123,516,126"/>

@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000001"><a xlink:title="Reports the current state.">
 <polygon fill="#999999" stroke="#666666" points="392.25,-27.12 296.75,-27.12 296.75,-6.38 392.25,-6.38 392.25,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="344.5" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">Common::report</text>
 </a>

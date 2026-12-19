@@ -1,5 +1,5 @@
 <map id="Sound::getEnabledStateText" name="Sound::getEnabledStateText">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,209,33"/>
+<area shape="rect" id="Node000001" title="Enabled state as text (uses ShortMessage)." alt="" coords="5,5,209,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="257,5,318,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,17,244,19,238,19,209,22"/>
 </map>

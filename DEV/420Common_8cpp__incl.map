@@ -1,6 +1,6 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components/420Common.cpp" name="Gbox420_Mega_Main_ESPHome/src/Components/420Common.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="134,5,378,50"/>
-<area shape="rect" id="Node000002" href="$420Common_8h.html" title=" " alt="" coords="198,98,314,126"/>
+<area shape="rect" id="Node000001" title="Implementation of the Common base class, documented in 420Common.h." alt="" coords="134,5,378,50"/>
+<area shape="rect" id="Node000002" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="198,98,314,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,48,258,83,253,82,255,53"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="87,325,171,353"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,128,152,146,100,171,51,205,30,227,13,251,9,262,9,271,22,290,45,306,75,320,70,322,42,310,18,294,4,273,3,261,8,248,26,223,47,201,97,166,150,141,202,125"/>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Abstract base class of every component and module.">
 <polygon fill="#999999" stroke="#666666" points="274.4,-203.75 100.9,-203.75 100.9,-170.25 274.4,-170.25 274.4,-203.75"/>
 <text xml:space="preserve" text-anchor="start" x="108.9" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="187.65" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/420Common.h</text>

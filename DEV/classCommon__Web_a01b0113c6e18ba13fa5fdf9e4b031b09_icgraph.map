@@ -1,23 +1,20 @@
 <map id="Common_Web::Common_Web" name="Common_Web::Common_Web">
-<area shape="rect" id="Node000001" title=" " alt="" coords="580,213,797,241"/>
-<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="constructor" alt="" coords="260,5,515,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="670,199,647,165,615,123,576,82,531,48,505,36,505,31,533,44,580,78,620,120,651,162,675,200"/>
-<area shape="rect" id="Node000003" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title=" " alt="" coords="283,57,492,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="662,201,606,150,570,123,531,100,493,87,492,81,533,95,573,118,610,146,667,202"/>
-<area shape="rect" id="Node000004" href="$classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" title=" " alt="" coords="316,109,459,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="648,206,595,179,531,152,460,135,459,130,533,147,597,174,654,205"/>
-<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="constructor" alt="" coords="243,161,532,189"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="587,211,472,192,472,187,592,209"/>
-<area shape="rect" id="Node000006" href="$classLights__Web.html#acaf75aed6b86ca10828c967049c59383" title=" " alt="" coords="299,213,476,241"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="562,228,477,230,476,225,567,226"/>
-<area shape="rect" id="Node000007" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="constructor" alt="" coords="5,365,195,393"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="581,245,372,282,243,306,177,336,124,367,121,363,175,331,242,301,371,277,586,243"/>
-<area shape="rect" id="Node000008" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="constructor" alt="" coords="300,316,474,360"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="647,247,533,299,476,318,474,313,531,294,642,249"/>
-<area shape="rect" id="Node000009" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title=" " alt="" coords="10,421,190,449"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="679,253,659,300,628,353,587,405,561,427,533,444,484,464,431,476,377,481,324,481,225,469,148,452,149,447,226,464,324,475,377,476,430,471,482,459,531,439,558,422,583,401,624,350,655,298,675,257"/>
-<area shape="rect" id="Node000010" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="279,385,496,430"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="669,252,612,316,575,348,533,375,497,390,496,385,531,370,572,343,609,312,665,254"/>
-<area shape="poly" id="edge10_Node000010_Node000007" title=" " alt="" coords="261,396,195,391,195,386,266,394"/>
-<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="261,420,190,429,190,424,266,419"/>
+<area shape="rect" id="Node000001" title="Constructor, only child classes can construct it." alt="" coords="570,188,787,216"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="250,5,505,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="656,175,601,111,563,76,521,48,493,36,492,31,523,43,567,72,605,107,662,175"/>
+<area shape="rect" id="Node000003" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="273,57,482,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="647,178,591,139,557,118,521,100,483,88,482,83,523,95,560,113,594,134,652,178"/>
+<area shape="rect" id="Node000004" href="$classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" title="Constructor: creates the Fan and subscribes to the command queue of the module." alt="" coords="306,109,449,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="622,183,521,152,450,137,449,132,523,147,628,182"/>
+<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="233,161,522,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="552,191,523,191,522,185,557,190"/>
+<area shape="rect" id="Node000006" href="$classLights__Web.html#acaf75aed6b86ca10828c967049c59383" title="Constructor: creates the Lights and subscribes to the command queue of the module." alt="" coords="289,213,466,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="552,213,467,222,466,217,557,212"/>
+<area shape="rect" id="Node000007" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="290,265,464,310"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="619,222,523,255,466,270,464,265,521,250,624,220"/>
+<area shape="rect" id="Node000008" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,364,185,392"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="656,226,599,279,562,304,523,324,460,341,372,355,185,374,185,369,371,350,459,336,521,319,559,299,595,275,651,228"/>
+<area shape="rect" id="Node000009" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="269,385,486,430"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="662,227,605,299,567,336,523,368,484,387,482,382,521,364,563,332,601,295,657,230"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="251,395,185,390,185,384,256,394"/>
 </map>

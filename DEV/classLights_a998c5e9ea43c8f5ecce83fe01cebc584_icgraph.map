@@ -1,16 +1,16 @@
 <map id="Lights::playSound" name="Lights::playSound">
-<area shape="rect" id="Node000001" title=" " alt="" coords="893,132,1029,160"/>
+<area shape="rect" id="Node000001" title="Plays the on or off sound, if a Sound component is present." alt="" coords="893,132,1029,160"/>
 <area shape="rect" id="Node000002" href="$classLights.html#a482dc659480f840747858394c5baec3c" title="Temporarily dim the lights while working on the plants." alt="" coords="470,5,639,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="935,120,895,86,870,68,844,54,793,37,739,26,640,19,639,13,740,21,794,32,846,49,873,63,899,81,940,121"/>
-<area shape="rect" id="Node000005" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="687,132,845,160"/>
+<area shape="rect" id="Node000005" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="687,132,845,160"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="875,146,845,148,844,143,880,145"/>
-<area shape="rect" id="Node000007" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="259,107,422,134"/>
+<area shape="rect" id="Node000007" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="259,107,422,134"/>
 <area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="882,128,844,123,740,105,658,94,576,91,470,98,403,109,401,104,470,93,575,86,658,89,740,100,845,118,887,128"/>
 <area shape="rect" id="Node000008" href="$classLights.html#ad36b50a778eb37fa382581ac67c0f807" title="Limited to 0&#45;59." alt="" coords="478,208,631,236"/>
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="879,164,845,174,631,212,630,207,844,169,884,163"/>
 <area shape="rect" id="Node000010" href="$classLights.html#af9ddb26d7739994089fda23b3288f278" title="Limited to 0&#45;59." alt="" coords="479,309,630,337"/>
 <area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="923,167,846,208,709,267,596,311,594,306,707,262,844,203,918,168"/>
-<area shape="rect" id="Node000003" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,208,211,236"/>
+<area shape="rect" id="Node000003" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,208,211,236"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,10,407,11,357,16,307,27,260,46,234,62,210,82,169,128,138,174,119,209,114,206,133,171,165,125,206,78,231,58,257,41,305,22,356,11,407,6,457,8"/>
 <area shape="rect" id="Node000004" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="268,55,412,82"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="475,38,405,57,403,52,479,36"/>

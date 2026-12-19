@@ -1,14 +1,14 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/AeroModule_Web.cpp" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/AeroModule_Web.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="64,5,296,67"/>
-<area shape="rect" id="Node000002" href="$AeroModule__Web_8h.html" title=" " alt="" coords="107,115,253,143"/>
+<area shape="rect" id="Node000001" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="64,5,296,67"/>
+<area shape="rect" id="Node000002" href="$AeroModule__Web_8h.html" title="Website component of an Aeroponics module." alt="" coords="107,115,253,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,65,183,99,177,99,180,70"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="325,620,411,648"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="146,146,105,168,59,201,39,221,23,244,12,269,8,296,8,475,10,498,17,519,27,537,40,553,76,580,120,599,169,613,220,622,313,632,307,633,219,628,168,619,118,604,73,584,37,557,22,540,12,521,5,499,3,475,3,296,7,267,18,241,35,218,56,197,103,164,149,141"/>
-<area shape="rect" id="Node000004" href="$420Module__Web_8h.html" title=" " alt="" coords="392,283,533,311"/>
+<area shape="rect" id="Node000004" href="$420Module__Web_8h.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="392,283,533,311"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="253,136,361,156,408,171,439,189,452,207,460,227,466,268,461,267,455,228,447,209,436,193,406,176,360,161,254,141"/>
-<area shape="rect" id="Node000011" href="$420Common__Web_8h.html" title=" " alt="" coords="93,359,331,404"/>
+<area shape="rect" id="Node000011" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="93,359,331,404"/>
 <area shape="poly" id="edge25_Node000002_Node000011" title=" " alt="" coords="183,141,210,343,205,343,181,146"/>
-<area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title=" " alt="" coords="218,191,425,235"/>
+<area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title="Complete Main module with all of its components." alt="" coords="218,191,425,235"/>
 <area shape="poly" id="edge26_Node000002_Node000014" title=" " alt="" coords="202,141,273,181,268,183,203,146"/>
 <area shape="rect" id="Node000016" href="$WirelessCommands__Aero_8h.html" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive..." alt="" coords="105,452,268,496"/>
 <area shape="poly" id="edge29_Node000002_Node000016" title=" " alt="" coords="167,146,134,189,94,255,79,291,71,329,72,367,84,402,100,424,123,443,118,445,97,428,79,405,66,368,66,329,74,290,89,252,130,186,169,141"/>
@@ -22,7 +22,7 @@
 <area shape="rect" id="Node000008" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="596,544,692,572"/>
 <area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="533,304,631,324,673,339,699,357,711,379,716,402,714,426,709,451,689,496,665,534,662,530,684,494,704,449,709,425,710,402,706,381,695,361,671,344,630,329,533,310"/>
 <area shape="poly" id="edge16_Node000004_Node000011" title=" " alt="" coords="420,313,294,356,292,351,424,310"/>
-<area shape="rect" id="Node000013" href="$420Module_8h.html" title=" " alt="" coords="482,368,686,395"/>
+<area shape="rect" id="Node000013" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="482,368,686,395"/>
 <area shape="poly" id="edge23_Node000004_Node000013" title=" " alt="" coords="482,309,555,358,550,359,482,314"/>
 <area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="810,648,695,692,693,687,805,649"/>
 <area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="599,572,426,620,425,615,593,573"/>
@@ -33,7 +33,7 @@
 <area shape="rect" id="Node000010" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="501,620,606,648"/>
 <area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="630,571,583,612,580,608,625,574"/>
 <area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="570,646,619,686,613,685,569,651"/>
-<area shape="rect" id="Node000012" href="$420Common_8h.html" title=" " alt="" coords="446,460,660,488"/>
+<area shape="rect" id="Node000012" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="446,460,660,488"/>
 <area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="294,402,491,454,487,457,294,407"/>
 <area shape="poly" id="edge19_Node000012_Node000003" title=" " alt="" coords="533,487,494,515,452,546,419,579,390,610,387,606,415,575,449,542,491,511,529,489"/>
 <area shape="poly" id="edge18_Node000012_Node000005" title=" " alt="" coords="543,487,518,520,494,561,485,583,481,605,483,626,492,646,511,667,535,682,561,692,590,702,584,702,559,697,532,686,507,671,487,649,477,628,476,605,480,581,489,558,514,517,539,490"/>

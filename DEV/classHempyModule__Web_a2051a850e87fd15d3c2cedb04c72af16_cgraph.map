@@ -1,16 +1,16 @@
 <map id="HempyModule_Web::refresh_FiveSec" name="HempyModule_Web::refresh_FiveSec">
-<area shape="rect" id="Node000001" title="Called every five seconds." alt="" coords="5,166,211,211"/>
-<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title=" " alt="" coords="259,175,514,202"/>
+<area shape="rect" id="Node000001" title="Starts a message exchange with the module." alt="" coords="5,166,211,211"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess..." alt="" coords="259,175,514,202"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,186,246,188,241,189,212,191"/>
-<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title=" " alt="" coords="572,148,830,176"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="572,148,830,176"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="514,175,559,174,554,175,515,180"/>
-<area shape="rect" id="Node000011" href="$classHempyModule__Web.html#aea8051a4d58d6f0c7157cf9a36a95b9a" title=" " alt="" coords="562,200,840,228"/>
+<area shape="rect" id="Node000011" href="$classHempyModule__Web.html#aea8051a4d58d6f0c7157cf9a36a95b9a" title="Updates the content of the commands sent to the module: time, logging settings, stored settings of bo..." alt="" coords="562,200,840,228"/>
 <area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="515,196,549,201,544,202,515,201"/>
 <area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="943,5,1074,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="720,145,790,95,838,67,887,43,926,34,931,32,889,48,840,72,793,100,722,150"/>
 <area shape="rect" id="Node000005" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="960,57,1057,85"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="738,145,807,120,888,94,942,83,948,82,889,99,809,125,740,150"/>
-<area shape="rect" id="Node000006" href="$classHempyModule__Web.html#a819f1f5b59cf65f8d02c858a185cc609" title=" " alt="" coords="888,109,1129,154"/>
+<area shape="rect" id="Node000006" href="$classHempyModule__Web.html#a819f1f5b59cf65f8d02c858a185cc609" title="Clears the pending request flags of a bucket command." alt="" coords="888,109,1129,154"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="830,146,875,144,870,145,831,152"/>
 <area shape="rect" id="Node000007" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="959,177,1058,205"/>
 <area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="830,171,946,185,941,185,830,177"/>

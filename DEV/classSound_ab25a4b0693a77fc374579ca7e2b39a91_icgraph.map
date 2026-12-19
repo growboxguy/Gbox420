@@ -1,5 +1,5 @@
 <map id="Sound::getEnabledState" name="Sound::getEnabledState">
-<area shape="rect" id="Node000001" title=" " alt="" coords="162,5,338,33"/>
-<area shape="rect" id="Node000002" href="$classSound.html#a16d2b9d00dc15b0062a3cb923d29f13a" title="Report the current state, every child must implement it." alt="" coords="5,5,114,33"/>
+<area shape="rect" id="Node000001" title="Returns true if the sounds are enabled." alt="" coords="162,5,338,33"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a16d2b9d00dc15b0062a3cb923d29f13a" title="Log the enabled state in JSON format." alt="" coords="5,5,114,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,19,114,22,114,17,149,19"/>
 </map>

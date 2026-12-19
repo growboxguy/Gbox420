@@ -58,7 +58,7 @@ var sectionId = 'dynsection-2';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: creates the Lights and subscribes to the command queue of the module.">
 <polygon fill="#999999" stroke="#666666" points="133,-98.75 0,-98.75 0,-78 133,-78 133,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="66.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::Lights_Web</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-2';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title="Constructor, only child classes can construct it.">
 <polygon fill="white" stroke="#666666" points="332,-98.75 169,-98.75 169,-78 332,-78 332,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="250.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::Common_Web</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-2';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classLights.html#a48acde7f45e4b9b22969e52fea689040" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classLights.html#a48acde7f45e4b9b22969e52fea689040" target="_top" xlink:title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and...">
 <polygon fill="white" stroke="#666666" points="290.75,-59.75 210.25,-59.75 210.25,-39 290.75,-39 290.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="250.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::Lights</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-2';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="486,-59.75 368,-59.75 368,-39 486,-39 486,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="427" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>

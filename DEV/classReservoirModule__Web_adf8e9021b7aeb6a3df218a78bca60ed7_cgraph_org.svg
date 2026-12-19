@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Process commands received from MQTT subscription or from the ESP&#45;link website.">
+<g id="a_Node000001"><a xlink:title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website.">
 <polygon fill="#999999" stroke="#666666" points="124.75,-46.12 0,-46.12 0,-12.62 124.75,-12.62 124.75,-46.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="62.38" y="-19.88" font-family="Helvetica,sans-Serif" font-size="10.00">::commandEvent</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title="Checks if the command part found by isThisMine() matches a command name.">
 <polygon fill="white" stroke="#666666" points="284,-78.75 160.75,-78.75 160.75,-58 284,-58 284,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="222.38" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::isCmd</text>
 </a>

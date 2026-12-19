@@ -1,5 +1,5 @@
 <map id="Module::addToQueue" name="Module::addToQueue">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,163,58"/>
+<area shape="rect" id="Node000001" title="Adds a component to a queue." alt="" coords="5,31,163,58"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="211,5,358,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,32,198,30,193,31,163,37"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="406,31,505,58"/>

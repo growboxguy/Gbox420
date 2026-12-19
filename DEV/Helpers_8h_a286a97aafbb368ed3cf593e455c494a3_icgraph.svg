@@ -49,7 +49,7 @@
 <script type="application/ecmascript">
 var viewWidth = 749;
 var viewHeight = 274;
-var sectionId = 'dynsection-7';
+var sectionId = 'dynsection-6';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-7';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Send a command message and process the response message.">
+<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="626.62,-201.12 446.38,-201.12 446.38,-180.38 626.62,-180.38 626.62,-201.12"/>
 <text xml:space="preserve" text-anchor="middle" x="536.5" y="-187.62" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendCommand</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-7';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="633,-137.12 440,-137.12 440,-116.38 633,-116.38 633,-137.12"/>
 <text xml:space="preserve" text-anchor="middle" x="536.5" y="-123.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::sendCommand</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-7';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" target="_top" xlink:title="Send a single command and process the Response received in the Acknowledgement package.">
+<g id="a_Node000010"><a xlink:href="classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="598.88,-98.5 474.12,-98.5 474.12,-65 598.88,-65 598.88,-98.5"/>
 <text xml:space="preserve" text-anchor="start" x="482.12" y="-85" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="536.5" y="-72.25" font-family="Helvetica,sans-Serif" font-size="10.00">::sendCommand</text>
@@ -122,7 +122,7 @@ var sectionId = 'dynsection-7';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchange messages with the wireless Aeroponics module.">
+<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a...">
 <polygon fill="white" stroke="#666666" points="397.62,-214.12 218.88,-214.12 218.88,-193.38 397.62,-193.38 397.62,-214.12"/>
 <text xml:space="preserve" text-anchor="middle" x="308.25" y="-200.62" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendMessages</text>
 </a>
@@ -140,7 +140,7 @@ var sectionId = 'dynsection-7';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" target="_top" xlink:title="Refresh state, Called every five seconds.">
+<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" target="_top" xlink:title="Starts a message exchange with the module.">
 <polygon fill="white" stroke="#666666" points="158.88,-265.5 17.62,-265.5 17.62,-232 158.88,-232 158.88,-265.5"/>
 <text xml:space="preserve" text-anchor="start" x="25.62" y="-252" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-239.25" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -159,7 +159,7 @@ var sectionId = 'dynsection-7';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" target="_top" xlink:title="Refresh state, Called every second.">
+<g id="a_Node000005"><a xlink:href="classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" target="_top" xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="white" stroke="#666666" points="170.12,-214.12 6.38,-214.12 6.38,-193.38 170.12,-193.38 170.12,-214.12"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-200.62" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::refresh_Sec</text>
 </a>
@@ -177,7 +177,7 @@ var sectionId = 'dynsection-7';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess...">
 <polygon fill="white" stroke="#666666" points="404,-137.12 212.5,-137.12 212.5,-116.38 404,-116.38 404,-137.12"/>
 <text xml:space="preserve" text-anchor="middle" x="308.25" y="-123.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::sendMessages</text>
 </a>
@@ -195,7 +195,7 @@ var sectionId = 'dynsection-7';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" target="_top" xlink:title="Called every five seconds.">
+<g id="a_Node000008"><a xlink:href="classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" target="_top" xlink:title="Starts a message exchange with the module.">
 <polygon fill="white" stroke="#666666" points="165.25,-175.5 11.25,-175.5 11.25,-142 165.25,-142 165.25,-175.5"/>
 <text xml:space="preserve" text-anchor="start" x="19.25" y="-162" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-149.25" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -214,7 +214,7 @@ var sectionId = 'dynsection-7';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" target="_top" xlink:title="Called every second.">
+<g id="a_Node000009"><a xlink:href="classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" target="_top" xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="white" stroke="#666666" points="176.5,-124.12 0,-124.12 0,-103.38 176.5,-103.38 176.5,-124.12"/>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::refresh_Sec</text>
 </a>
@@ -232,7 +232,7 @@ var sectionId = 'dynsection-7';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" target="_top" xlink:title="Exchange messages with the Reservoir module.">
+<g id="a_Node000011"><a xlink:href="classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" target="_top" xlink:title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ...">
 <polygon fill="white" stroke="#666666" points="370.62,-85.5 245.88,-85.5 245.88,-52 370.62,-52 370.62,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="253.88" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="308.25" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::sendMessages</text>
@@ -251,7 +251,7 @@ var sectionId = 'dynsection-7';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" target="_top" xlink:title="Called every five seconds.">
+<g id="a_Node000012"><a xlink:href="classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" target="_top" xlink:title="Starts a message exchange with the module.">
 <polygon fill="white" stroke="#666666" points="150.62,-85.5 25.88,-85.5 25.88,-52 150.62,-52 150.62,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">::refresh_FiveSec</text>
@@ -270,7 +270,7 @@ var sectionId = 'dynsection-7';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" target="_top" xlink:title="Called every second.">
+<g id="a_Node000013"><a xlink:href="classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" target="_top" xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="white" stroke="#666666" points="150.62,-33.5 25.88,-33.5 25.88,0 150.62,0 150.62,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="33.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="88.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::refresh_Sec</text>

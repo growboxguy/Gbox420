@@ -1,12 +1,12 @@
 <map id="Lights::setLightOnOff" name="Lights::setLightOnOff">
-<area shape="rect" id="Node000001" title=" " alt="" coords="662,83,820,110"/>
+<area shape="rect" id="Node000001" title="Turns the light on or off." alt="" coords="662,83,820,110"/>
 <area shape="rect" id="Node000002" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="470,57,614,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="644,84,615,83,615,78,650,85"/>
-<area shape="rect" id="Node000005" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,83,211,110"/>
+<area shape="rect" id="Node000005" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,83,211,110"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="646,99,211,99,211,94,647,94"/>
 <area shape="rect" id="Node000003" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="268,5,412,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="468,53,397,36,397,31,473,53"/>
-<area shape="rect" id="Node000004" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="259,57,422,85"/>
+<area shape="rect" id="Node000004" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="259,57,422,85"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="452,71,423,74,423,69,457,71"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="240,82,212,88,211,83,246,81"/>
 </map>

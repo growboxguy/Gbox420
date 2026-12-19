@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Enables or disables the sounds, plays the matching sound and logs the change.">
 <polygon fill="#999999" stroke="#666666" points="124.75,-97.75 0,-97.75 0,-77 124.75,-77 124.75,-97.75"/>
 <text xml:space="preserve" text-anchor="middle" x="62.38" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::setSoundOnOff</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" target="_top" xlink:title="Queues the on or off sound.">
 <polygon fill="white" stroke="#666666" points="292.62,-78.75 161.88,-78.75 161.88,-58 292.62,-58 292.62,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="227.25" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnOffSound</text>
 </a>
@@ -121,7 +121,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" target="_top" xlink:title="Queues the falling two tone beep.">
 <polygon fill="white" stroke="#666666" points="447,-98.75 329.75,-98.75 329.75,-78 447,-78 447,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="388.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOffSound</text>
 </a>
@@ -139,7 +139,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classSound.html#a038f9173934d27db8004ded6db667df6" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classSound.html#a038f9173934d27db8004ded6db667df6" target="_top" xlink:title="Queues the rising two tone beep.">
 <polygon fill="white" stroke="#666666" points="446.62,-59.75 330.12,-59.75 330.12,-39 446.62,-39 446.62,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="388.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnSound</text>
 </a>

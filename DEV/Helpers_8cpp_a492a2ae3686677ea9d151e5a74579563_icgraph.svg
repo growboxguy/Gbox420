@@ -49,7 +49,7 @@
 <script type="application/ecmascript">
 var viewWidth = 778;
 var viewHeight = 221;
-var sectionId = 'dynsection-31';
+var sectionId = 'dynsection-30';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-31';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="655.38,-135.75 537.38,-135.75 537.38,-115 655.38,-115 655.38,-135.75"/>
 <text xml:space="preserve" text-anchor="middle" x="596.38" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-31';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title="Turns the pump on or off, plays a sound and logs the change.">
 <polygon fill="white" stroke="#666666" points="648.25,-77.75 544.5,-77.75 544.5,-57 648.25,-57 648.25,-77.75"/>
 <text xml:space="preserve" text-anchor="middle" x="596.38" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::setState</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-31';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000006"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Handles the commands of the lights.">
 <polygon fill="white" stroke="#666666" points="154,-154.75 0,-154.75 0,-134 154,-134 154,-154.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::commandEvent</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-31';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title="Enables or disables the timer.">
 <polygon fill="white" stroke="#666666" points="334.25,-173.75 211.75,-173.75 211.75,-153 334.25,-153 334.25,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="273" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>
@@ -202,7 +202,7 @@ var sectionId = 'dynsection-31';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000008"><a xlink:href="classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" target="_top" xlink:title="Handles the commands of the air pump.">
 <polygon fill="white" stroke="#666666" points="356,-59.75 190,-59.75 190,-39 356,-39 356,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="273" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web::commandEvent</text>
 </a>
@@ -220,7 +220,7 @@ var sectionId = 'dynsection-31';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" target="_top" xlink:title="Turns the pump off.">
 <polygon fill="white" stroke="#666666" points="495,-59.75 397.25,-59.75 397.25,-39 495,-39 495,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="446.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::TurnOff</text>
 </a>
@@ -238,7 +238,7 @@ var sectionId = 'dynsection-31';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classAirPump.html#a2545e4f11f9004488deec68ab74afea7" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="classAirPump.html#a2545e4f11f9004488deec68ab74afea7" target="_top" xlink:title="Turns the pump on.">
 <polygon fill="white" stroke="#666666" points="494.62,-20.75 397.62,-20.75 397.62,0 494.62,0 494.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="446.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::TurnOn</text>
 </a>

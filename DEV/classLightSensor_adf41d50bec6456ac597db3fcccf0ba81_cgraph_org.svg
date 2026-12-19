@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called every five seconds.">
+<g id="a_Node000001"><a xlink:title="Takes a new reading.">
 <polygon fill="#999999" stroke="#666666" points="113.5,-33.5 0,-33.5 0,0 113.5,0 113.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">LightSensor::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="56.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>

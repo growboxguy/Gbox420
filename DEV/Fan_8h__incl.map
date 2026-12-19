@@ -1,8 +1,8 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components/Fan.h" name="Gbox420_Mega_Main_ESPHome/src/Components/Fan.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="140,5,371,50"/>
-<area shape="rect" id="Node000002" href="$420Common_8h.html" title=" " alt="" coords="198,174,314,201"/>
+<area shape="rect" id="Node000001" title="Two speed fan controlled by two relays." alt="" coords="140,5,371,50"/>
+<area shape="rect" id="Node000002" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="198,174,314,201"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,48,240,86,238,125,247,159,242,159,233,126,234,85,246,53"/>
-<area shape="rect" id="Node000009" href="$420Module_8h.html" title=" " alt="" coords="248,98,354,126"/>
+<area shape="rect" id="Node000009" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="248,98,354,126"/>
 <area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="268,48,289,84,284,84,267,53"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="87,401,171,428"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,204,152,221,100,246,51,281,30,302,13,326,9,337,9,347,22,366,45,381,75,395,70,398,42,386,18,369,4,349,3,336,8,324,26,299,47,277,97,242,150,216,202,200"/>

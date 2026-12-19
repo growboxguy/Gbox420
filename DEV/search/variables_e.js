@@ -10,7 +10,7 @@ var searchData=
   ['settingschanged_7',['SettingsChanged',['../Gbox420__Mega__Main__ESPHome_8ino.html#acf1160db8247b0a8b20c55e387491f9f',1,'Gbox420_Mega_Main_ESPHome.ino']]],
   ['shortmessage_8',['ShortMessage',['../Gbox420__Mega__Main__ESPHome_8ino.html#ac6cc713e349ef5024adc92bc2cd6fb5e',1,'ShortMessage:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../Settings_8h.html#ac6cc713e349ef5024adc92bc2cd6fb5e',1,'ShortMessage:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../420Common_8h.html#ac6cc713e349ef5024adc92bc2cd6fb5e',1,'ShortMessage:&#160;Gbox420_Mega_Main_ESPHome.ino']]],
   ['shortmessagelength_9',['ShortMessageLength',['../Settings_8h.html#a9b3bcf511a41a0e22eb12c360e2477fe',1,'Settings.h']]],
-  ['sound1_10',['Sound1',['../structSettings.html#a8a8e8440de1c81b9a0db84cc701c47e8',1,'Settings::Sound1'],['../classMainModule.html#a8ae8e3f694a475d4c460d7bcc62df417',1,'MainModule::Sound1']]],
+  ['sound1_10',['Sound1',['../structSettings.html#a8a8e8440de1c81b9a0db84cc701c47e8',1,'Settings::Sound1'],['../classMainModule.html#aed6844efc7187fb1f35a8b6afd632175',1,'MainModule::Sound1']]],
   ['soundfeedback_11',['SoundFeedback',['../classModule.html#a32695f8a6cb75a0cb1784130245f9081',1,'Module']]],
   ['speedpin_12',['SpeedPin',['../structSettings_1_1FanSettings.html#aed0fd8d859caa9ca8fc6ea1ef3153d78',1,'Settings::FanSettings::SpeedPin'],['../classFan.html#ab1e0d1e06a0df476ed95159b21887ed1',1,'Fan::SpeedPin']]],
   ['spraydisabled_13',['SprayDisabled',['../structAeroCommand__P1.html#a26f84b0b04a083c54f69e3c43d7c171a',1,'AeroCommand_P1']]],

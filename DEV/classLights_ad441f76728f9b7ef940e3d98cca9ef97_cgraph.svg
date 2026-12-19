@@ -121,7 +121,7 @@ var sectionId = 'dynsection-5';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="411,-192.75 293,-192.75 293,-172 411,-172 411,-192.75"/>
 <text xml:space="preserve" text-anchor="middle" x="352" y="-179.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-5';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title="Plays the on or off sound, if a Sound component is present.">
 <polygon fill="white" stroke="#666666" points="561.62,-154.75 459.38,-154.75 459.38,-134 561.62,-134 561.62,-154.75"/>
 <text xml:space="preserve" text-anchor="middle" x="510.5" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::playSound</text>
 </a>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-5';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000008"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="569.5,-78.75 451.5,-78.75 451.5,-58 569.5,-58 569.5,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="510.5" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>

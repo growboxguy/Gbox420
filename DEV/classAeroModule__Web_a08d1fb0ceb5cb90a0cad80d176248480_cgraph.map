@@ -1,5 +1,5 @@
 <map id="AeroModule_Web::sendCommand" name="AeroModule_Web::sendCommand">
-<area shape="rect" id="Node000001" title="Send a command message and process the response message." alt="" coords="5,109,246,137"/>
+<area shape="rect" id="Node000001" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="5,109,246,137"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="316,5,446,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,107,217,76,293,43,317,37,312,40,295,48,219,81,156,111"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="333,57,429,85"/>

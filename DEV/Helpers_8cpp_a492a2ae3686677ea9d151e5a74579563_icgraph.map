@@ -1,25 +1,25 @@
 <map id="toText_onOff" name="toText_onOff">
 <area shape="rect" id="Node000001" title="&quot;ON&quot; or &quot;OFF&quot;" alt="" coords="929,185,1032,213"/>
-<area shape="rect" id="Node000002" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="722,108,879,136"/>
+<area shape="rect" id="Node000002" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="722,108,879,136"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="930,179,834,139,835,133,935,179"/>
-<area shape="rect" id="Node000007" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title=" " alt="" coords="731,185,870,213"/>
+<area shape="rect" id="Node000007" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title="Turns the pump on or off, plays a sound and logs the change." alt="" coords="731,185,870,213"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="911,199,870,202,870,197,916,199"/>
 <area shape="rect" id="Node000011" href="$Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" title="&quot;ON&quot; or &quot;OFF&quot; when Enabled is true, &quot;DISABLED&quot; otherwise" alt="" coords="720,237,881,265"/>
 <area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="918,217,851,239,850,234,913,218"/>
 <area shape="rect" id="Node000003" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="528,57,672,85"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="726,104,658,88,658,83,731,103"/>
-<area shape="rect" id="Node000006" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,83,211,110"/>
+<area shape="rect" id="Node000006" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,83,211,110"/>
 <area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="705,121,211,103,211,98,707,116"/>
 <area shape="rect" id="Node000004" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="297,5,442,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="518,54,434,36,434,31,523,53"/>
-<area shape="rect" id="Node000005" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="288,57,451,85"/>
+<area shape="rect" id="Node000005" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="288,57,451,85"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="510,72,452,74,451,69,515,70"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="270,82,212,89,210,84,275,79"/>
-<area shape="rect" id="Node000008" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Called when an external command arrives from ESPHome." alt="" coords="259,209,480,237"/>
+<area shape="rect" id="Node000008" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="259,209,480,237"/>
 <area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="713,198,672,200,600,198,528,200,445,211,444,206,528,195,600,193,672,195,718,198"/>
-<area shape="rect" id="Node000009" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title=" " alt="" coords="535,209,665,237"/>
+<area shape="rect" id="Node000009" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title="Turns the pump off." alt="" coords="535,209,665,237"/>
 <area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="719,209,666,218,665,213,713,210"/>
-<area shape="rect" id="Node000010" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title=" " alt="" coords="536,261,665,289"/>
+<area shape="rect" id="Node000010" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title="Turns the pump on." alt="" coords="536,261,665,289"/>
 <area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="742,218,721,228,673,251,642,263,641,258,671,246,719,223,737,219"/>
 <area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="517,223,481,226,480,221,522,223"/>
 <area shape="poly" id="edge12_Node000010_Node000008" title=" " alt="" coords="518,257,434,240,435,235,523,257"/>

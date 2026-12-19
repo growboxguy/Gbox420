@@ -1,5 +1,5 @@
 <map id="Fan::Fan" name="Fan::Fan">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,79,60"/>
+<area shape="rect" id="Node000001" title="Constructor: sets the relay pins and subscribes to the report and one minute refresh queues." alt="" coords="5,32,79,60"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="129,5,276,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,37,116,33,112,35,80,42"/>
 <area shape="rect" id="Node000005" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="127,57,279,85"/>

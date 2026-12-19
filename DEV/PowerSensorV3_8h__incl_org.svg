@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="PZEM004T V3.0 AC power meter on a hardware serial port.">
 <polygon fill="#999999" stroke="#666666" points="282.88,-317.25 97.38,-317.25 97.38,-283.75 282.88,-283.75 282.88,-317.25"/>
 <text xml:space="preserve" text-anchor="start" x="105.38" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/PowerSensorV3.h</text>
@@ -39,7 +39,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="267.75,-191 180.5,-191 180.5,-170.25 267.75,-170.25 267.75,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="224.12" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="229.62,-247.75 150.62,-247.75 150.62,-227 229.62,-227 229.62,-247.75"/>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">420Module.h</text>
 </a>

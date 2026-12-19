@@ -1,5 +1,5 @@
 <map id="AeroModule_Web::report" name="AeroModule_Web::report">
-<area shape="rect" id="Node000001" title="Report current state in a JSON format to the LongMessage buffer." alt="" coords="5,57,187,85"/>
+<area shape="rect" id="Node000001" title="Reports the current state in JSON format to the serial output." alt="" coords="5,57,187,85"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="235,5,335,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,54,222,36,217,38,150,59"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="235,57,334,85"/>

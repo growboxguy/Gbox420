@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Library for the PZEM004T V3.0 power sensor">
+<g id="a_Node000001"><a xlink:title="PZEM004T V3.0 AC power meter on a hardware serial port.">
 <polygon fill="#999999" stroke="none" points="262,-188.25 139,-188.25 139,0 262,0 262,-188.25"/>
 <text xml:space="preserve" text-anchor="start" x="162.62" y="-174.75" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3</text>
 <text xml:space="preserve" text-anchor="start" x="199" y="-158" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

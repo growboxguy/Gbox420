@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Light controller with PWM dimming &#45; remote commands from ESPHome">
+<g id="a_Node000001"><a xlink:title="Light controller with PWM dimming &#45; remote commands from ESPHome.">
 <polygon fill="#999999" stroke="none" points="177.25,-71 73,-71 73,0 177.25,0 177.25,-71"/>
 <text xml:space="preserve" text-anchor="start" x="97.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web</text>
 <text xml:space="preserve" text-anchor="start" x="123.62" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -75,7 +75,7 @@ var sectionId = 'dynsection-0';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="none" points="104.25,-504.62 0,-504.62 0,-416.88 104.25,-416.88 104.25,-504.62"/>
 <text xml:space="preserve" text-anchor="start" x="16.88" y="-491.12" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web</text>
 <text xml:space="preserve" text-anchor="start" x="50.62" y="-474.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

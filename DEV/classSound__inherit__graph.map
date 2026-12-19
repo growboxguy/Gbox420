@@ -1,6 +1,6 @@
 <map id="Sound" name="Sound">
 <area shape="rect" id="Node000001" title="Sound feedback using a piezo buzzer." alt="" coords="5,304,176,712"/>
-<area shape="rect" id="Node000003" href="$classSound__Web.html" title="&lt; Sound feedback buzzer &#45; remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off,..." alt="" coords="21,760,160,966"/>
+<area shape="rect" id="Node000003" href="$classSound__Web.html" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="21,760,160,966"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="91,724,93,760,88,759,90,729"/>
 <area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="21,5,161,256"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,269,93,305,88,304,91,274"/>

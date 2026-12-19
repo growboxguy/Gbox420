@@ -58,7 +58,7 @@ var sectionId = 'dynsection-3';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000001"><a xlink:title="Handles the commands of the fan.">
 <polygon fill="#999999" stroke="#666666" points="141.25,-98.75 0,-98.75 0,-78 141.25,-78 141.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="70.62" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan_Web::commandEvent</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-3';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title="Checks if the command part found by isThisMine() matches a command name.">
 <polygon fill="white" stroke="#666666" points="300.5,-174.75 177.25,-174.75 177.25,-154 300.5,-154 300.5,-174.75"/>
 <text xml:space="preserve" text-anchor="middle" x="238.88" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::isCmd</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-3';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classFan.html#ad462f4c80b5024a1266e0a070527425e" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classFan.html#ad462f4c80b5024a1266e0a070527425e" target="_top" xlink:title="Turns the fan on at high speed.">
 <polygon fill="white" stroke="#666666" points="292.25,-98.75 185.5,-98.75 185.5,-78 292.25,-78 292.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="238.88" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::SetHighSpeed</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-3';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classFan.html#a817f97adfe3990ef302f49359b3237f7" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="classFan.html#a817f97adfe3990ef302f49359b3237f7" target="_top" xlink:title="Turns the fan on at low speed.">
 <polygon fill="white" stroke="#666666" points="290.75,-59.75 187,-59.75 187,-39 290.75,-39 290.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="238.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::SetLowSpeed</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-3';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="classFan.html#af5a22c8800d5a4f3295f44a313af71d2" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="classFan.html#af5a22c8800d5a4f3295f44a313af71d2" target="_top" xlink:title="Turns the fan off.">
 <polygon fill="white" stroke="#666666" points="275.38,-20.75 202.38,-20.75 202.38,0 275.38,0 275.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="238.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::TurnOff</text>
 </a>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-3';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" target="_top" xlink:title="Stores the new state, applies it to the relays, logs it and plays a sound.">
 <polygon fill="white" stroke="#666666" points="437.62,-64.75 354.12,-64.75 354.12,-44 437.62,-44 437.62,-64.75"/>
 <text xml:space="preserve" text-anchor="middle" x="395.88" y="-51.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan::setSpeed</text>
 </a>

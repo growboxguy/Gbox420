@@ -118,23 +118,26 @@ Collaboration diagram for LightSensor:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a8ae5d9137bb15edf26c5c1129f612094" id="r_a8ae5d9137bb15edf26c5c1129f612094"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ae5d9137bb15edf26c5c1129f612094">LightSensor</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *<a class="el" href="#ac2abe059a164820fc3ae7e1a1fc3166c">Parent</a>, <a class="el" href="structSettings_1_1LightSensorSettings.html">Settings::LightSensorSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a8ae5d9137bb15edf26c5c1129f612094"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: sets the input pins and subscribes to the report and five second refresh queues.  <br /></td></tr>
 <tr class="memitem:ab4090800579a41124048877fb9f317a0" id="r_ab4090800579a41124048877fb9f317a0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4090800579a41124048877fb9f317a0">report</a> () override</td></tr>
-<tr class="memdesc:ab4090800579a41124048877fb9f317a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Readings.  <br /></td></tr>
+<tr class="memdesc:ab4090800579a41124048877fb9f317a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the last readings in JSON format.  <br /></td></tr>
 <tr class="memitem:adf41d50bec6456ac597db3fcccf0ba81" id="r_adf41d50bec6456ac597db3fcccf0ba81"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf41d50bec6456ac597db3fcccf0ba81">refresh_FiveSec</a> () override</td></tr>
-<tr class="memdesc:adf41d50bec6456ac597db3fcccf0ba81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every five seconds.  <br /></td></tr>
+<tr class="memdesc:adf41d50bec6456ac597db3fcccf0ba81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a new reading.  <br /></td></tr>
 <tr class="memitem:ad245e48d73228f0da5eb895a10e959c0" id="r_ad245e48d73228f0da5eb895a10e959c0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad245e48d73228f0da5eb895a10e959c0">getReading</a> ()</td></tr>
 <tr class="memdesc:ad245e48d73228f0da5eb895a10e959c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest analog reading: 0 (darkest) to 1023 (brightest).  <br /></td></tr>
 <tr class="memitem:a944d5fa4086a10226cdffb5e9a17d80f" id="r_a944d5fa4086a10226cdffb5e9a17d80f"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a944d5fa4086a10226cdffb5e9a17d80f">getReadingText</a> ()</td></tr>
+<tr class="memdesc:a944d5fa4086a10226cdffb5e9a17d80f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest analog reading as text (uses ShortMessage).  <br /></td></tr>
 <tr class="memitem:a06881cb787b1968daf4d1a49923617fe" id="r_a06881cb787b1968daf4d1a49923617fe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06881cb787b1968daf4d1a49923617fe">getDark</a> ()</td></tr>
 <tr class="memdesc:a06881cb787b1968daf4d1a49923617fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Digital output: true = dark.  <br /></td></tr>
 <tr class="memitem:a70fd8f7252cbc9abb2ea501ccfaf08fe" id="r_a70fd8f7252cbc9abb2ea501ccfaf08fe"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70fd8f7252cbc9abb2ea501ccfaf08fe">getDarkText</a> (bool UseWords)</td></tr>
+<tr class="memdesc:a70fd8f7252cbc9abb2ea501ccfaf08fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Digital output as text.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:aa7add0429096fbb9059a341e677d7a32 inherit pub_methods_classCommon" id="r_aa7add0429096fbb9059a341e677d7a32"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">refresh_Sec</a> ()</td></tr>
@@ -145,6 +148,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ac2abe059a164820fc3ae7e1a1fc3166c" id="r_ac2abe059a164820fc3ae7e1a1fc3166c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classModule.html">Module</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2abe059a164820fc3ae7e1a1fc3166c">Parent</a></td></tr>
+<tr class="memdesc:ac2abe059a164820fc3ae7e1a1fc3166c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The module this component belongs to.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -158,7 +162,9 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a4faf4e220b7ccaf52a65eed195fb6eb3" id="r_a4faf4e220b7ccaf52a65eed195fb6eb3"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4faf4e220b7ccaf52a65eed195fb6eb3">AnalogPin</a></td></tr>
 <tr class="memdesc:a4faf4e220b7ccaf52a65eed195fb6eb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">A0 - LM393 analog output.  <br /></td></tr>
 <tr class="memitem:a983e492587ba9fa39d2da0589cda155a" id="r_a983e492587ba9fa39d2da0589cda155a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a983e492587ba9fa39d2da0589cda155a">LightReading</a> = 0</td></tr>
+<tr class="memdesc:a983e492587ba9fa39d2da0589cda155a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest analog reading.  <br /></td></tr>
 <tr class="memitem:a78f75807dd6e97e36793d7cc41deac69" id="r_a78f75807dd6e97e36793d7cc41deac69"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78f75807dd6e97e36793d7cc41deac69">Dark</a> = false</td></tr>
+<tr class="memdesc:a78f75807dd6e97e36793d7cc41deac69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest digital reading: true = dark.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -171,9 +177,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>LM393 light sensor with analog and digital output. </p>
-<p>Read every five seconds. Calibration measures the light source in darkness and at 0,10..100%. </p>
+<p>Read every five seconds </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00011">11</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00016">16</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8ae5d9137bb15edf26c5c1129f612094" name="a8ae5d9137bb15edf26c5c1129f612094"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8ae5d9137bb15edf26c5c1129f612094">&#9670;&#160;</a></span>LightSensor()</h2>
@@ -199,9 +205,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00003">3</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p>Constructor: sets the input pins and subscribes to the report and five second refresh queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The module this component belongs to </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the sensor (digital and analog pins) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="LightSensor_8h_source.html#l00028">AnalogPin</a>, <a class="el" href="LightSensor_8h_source.html#l00027">DigitalPin</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, and <a class="el" href="LightSensor_8h_source.html#l00024">Parent</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00008">8</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="LightSensor_8h_source.html#l00041">AnalogPin</a>, <a class="el" href="LightSensor_8h_source.html#l00040">DigitalPin</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, and <a class="el" href="LightSensor_8h_source.html#l00037">Parent</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -234,13 +250,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Readings. </p>
+<p>Log the last readings in JSON format. </p>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00021">21</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00026">26</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00030">Dark</a>, <a class="el" href="LightSensor_8h_source.html#l00029">LightReading</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>.</p>
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00043">Dark</a>, <a class="el" href="LightSensor_8h_source.html#l00042">LightReading</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -272,13 +288,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every five seconds. </p>
+<p>Takes a new reading. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00015">15</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00020">20</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00030">Dark</a>, <a class="el" href="LightSensor_8h_source.html#l00027">DigitalPin</a>, <a class="el" href="LightSensor_8h_source.html#l00029">LightReading</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00029">readLight()</a>.</p>
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00043">Dark</a>, <a class="el" href="LightSensor_8h_source.html#l00040">DigitalPin</a>, <a class="el" href="LightSensor_8h_source.html#l00042">LightReading</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00034">readLight()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -304,9 +320,9 @@ Here is the call graph for this function:</div>
 
 <p>Latest analog reading: 0 (darkest) to 1023 (brightest). </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00030">30</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00035">35</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00029">LightReading</a>.</p>
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00042">LightReading</a>.</p>
 
 </div>
 </div>
@@ -325,9 +341,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00033">33</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p>Latest analog reading as text (uses ShortMessage). </p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00029">LightReading</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00038">38</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00042">LightReading</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -353,9 +371,9 @@ Here is the call graph for this function:</div>
 
 <p>Digital output: true = dark. </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00031">31</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00036">36</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00030">Dark</a>.</p>
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00043">Dark</a>.</p>
 
 </div>
 </div>
@@ -374,9 +392,18 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00032">32</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p>Digital output as text. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">UseWords</td><td>true - "YES" / "NO", false - "1" / "0" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to a shared text buffer </dd></dl>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00030">Dark</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00252">toText_yesNo()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00037">37</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00043">Dark</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00252">toText_yesNo()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -410,11 +437,11 @@ Here is the call graph for this function:</div>
 
 <p>Analog reading, inverted so that higher = brighter. </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00029">29</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8cpp_source.html#l00034">34</a> of file <a class="el" href="LightSensor_8cpp_source.html">LightSensor.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00028">AnalogPin</a>.</p>
+<p class="reference">References <a class="el" href="LightSensor_8h_source.html#l00041">AnalogPin</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00015">refresh_FiveSec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00020">refresh_FiveSec()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -444,9 +471,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00024">24</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p>The module this component belongs to. </p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00003">LightSensor()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00037">37</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00008">LightSensor()</a>.</p>
 
 </div>
 </div>
@@ -472,9 +501,9 @@ Here is the caller graph for this function:</div>
 
 <p>D0 - LM393 digital output. </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00027">27</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00040">40</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00003">LightSensor()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00015">refresh_FiveSec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00008">LightSensor()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00020">refresh_FiveSec()</a>.</p>
 
 </div>
 </div>
@@ -500,9 +529,9 @@ Here is the caller graph for this function:</div>
 
 <p>A0 - LM393 analog output. </p>
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00028">28</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00041">41</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00003">LightSensor()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00029">readLight()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00008">LightSensor()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00034">readLight()</a>.</p>
 
 </div>
 </div>
@@ -526,9 +555,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00029">29</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p>Latest analog reading. </p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00030">getReading()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00033">getReadingText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00015">refresh_FiveSec()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00021">report()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00042">42</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00035">getReading()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00038">getReadingText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00020">refresh_FiveSec()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00026">report()</a>.</p>
 
 </div>
 </div>
@@ -552,9 +583,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00030">30</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+<p>Latest digital reading: true = dark. </p>
 
-<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00031">getDark()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00032">getDarkText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00015">refresh_FiveSec()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00021">report()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LightSensor_8h_source.html#l00043">43</a> of file <a class="el" href="LightSensor_8h_source.html">LightSensor.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00036">getDark()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00037">getDarkText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00020">refresh_FiveSec()</a>, and <a class="el" href="LightSensor_8cpp_source.html#l00026">report()</a>.</p>
 
 </div>
 </div>

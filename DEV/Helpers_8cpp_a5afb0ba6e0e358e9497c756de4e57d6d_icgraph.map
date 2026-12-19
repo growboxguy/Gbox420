@@ -1,90 +1,88 @@
 <map id="toText" name="toText">
-<area shape="rect" id="Node000001" title="Copies a flash stored text into ShortMessage." alt="" coords="897,733,959,761"/>
-<area shape="rect" id="Node000002" href="$classFan.html#a0ead5d61c00020099b1899ecdfb92f42" title="Returns &quot;0&quot;, &quot;1&quot; or &quot;2&quot;." alt="" coords="651,5,790,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,717,915,567,900,354,877,155,863,85,855,61,847,48,821,30,792,21,790,16,824,25,851,44,860,59,868,83,882,154,905,353,920,567,928,719"/>
-<area shape="rect" id="Node000003" href="$classLights.html#a9b3e722f1a168d74686e7ee94bf1634b" title=" " alt="" coords="628,57,813,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="923,717,914,577,898,380,876,198,862,134,847,99,832,87,814,78,813,73,834,82,851,96,867,132,881,197,903,380,919,576,928,718"/>
-<area shape="rect" id="Node000004" href="$classLights.html#ac3b19d7f4e7b2faf2c3cb802fda8028c" title="0 when the light is off" alt="" coords="604,109,837,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="925,717,924,595,915,425,906,338,892,259,873,195,861,170,847,152,835,140,834,135,851,148,865,167,877,193,897,258,911,338,920,425,929,595,930,719"/>
-<area shape="rect" id="Node000005" href="$classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" title=" " alt="" coords="608,785,834,813"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="880,764,850,775,799,787,797,782,849,770,885,761"/>
-<area shape="rect" id="Node000007" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title=" " alt="" coords="628,213,813,241"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="924,717,920,615,908,476,899,406,886,342,869,290,847,256,831,243,814,235,813,230,834,239,851,252,873,288,891,341,904,405,914,475,925,614,929,719"/>
-<area shape="rect" id="Node000008" href="$classMainModule.html#ad88dd3a588fb3eff60349967a111b82d" title=" " alt="" coords="611,265,830,293"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="923,717,918,625,905,501,895,440,882,384,867,338,847,308,831,294,830,289,851,304,871,336,888,382,900,439,910,501,923,625,928,719"/>
-<area shape="rect" id="Node000009" href="$classModule__Web.html#abdedd0a2941ac12ef34a7035fc9006ea" title=" " alt="" coords="620,317,822,345"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="922,717,915,635,901,527,879,425,865,386,847,360,823,343,822,337,851,356,869,383,884,423,907,526,921,634,927,719"/>
-<area shape="rect" id="Node000010" href="$classSound.html#abbb729ee477b111bf20b3e9f752afaac" title=" " alt="" coords="619,369,822,397"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="921,717,913,645,898,553,876,467,863,434,847,412,823,395,822,390,851,408,867,431,881,465,903,552,918,644,927,719"/>
-<area shape="rect" id="Node000011" href="$classPowerSensorV3.html#a1403859babcd38ca0fb6adb9bad09cbf" title=" " alt="" coords="609,161,832,189"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="924,717,922,605,912,450,902,372,889,301,870,242,860,220,847,204,833,191,832,186,851,200,864,218,875,240,894,299,907,371,917,449,927,604,929,718"/>
-<area shape="rect" id="Node000012" href="$classPowerSensorV3.html#a6b05ebf74a0ad2d30f619bee5b77773c" title=" " alt="" coords="598,421,843,449"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="920,717,910,656,894,579,873,508,861,482,847,464,833,452,832,447,851,460,865,479,878,507,899,578,915,655,925,719"/>
-<area shape="rect" id="Node000013" href="$classDHTSensor.html#a54e069c3cc93a5d44c40a2fb7cd06fee" title=" " alt="" coords="616,525,825,553"/>
-<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="920,717,912,683,899,642,878,602,848,568,826,554,825,549,851,564,882,599,903,640,917,682,925,719"/>
-<area shape="rect" id="Node000014" href="$classModule__Web.html#a08b2c6b525e212b6ce43f33298d6baef" title=" " alt="" coords="620,577,821,605"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="915,718,890,668,871,642,848,620,822,606,821,601,851,616,875,638,894,665,920,719"/>
-<area shape="rect" id="Node000015" href="$classPowerSensorV3.html#a0799057ba96ffc74b372b88d94874d33" title=" " alt="" coords="592,473,849,501"/>
-<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="923,717,919,673,906,618,884,563,868,538,848,516,832,504,831,499,851,512,872,534,889,560,912,617,924,673,928,719"/>
-<area shape="rect" id="Node000016" href="$classPowerSensorV3.html#ae39eb1d040e88a70bc66baf5eebac557" title=" " alt="" coords="612,629,830,657"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="905,721,880,696,848,672,821,660,820,655,851,668,883,692,910,721"/>
-<area shape="rect" id="Node000017" href="$classLightSensor.html#a944d5fa4086a10226cdffb5e9a17d80f" title=" " alt="" coords="618,733,824,761"/>
-<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="879,748,825,750,823,745,884,746"/>
-<area shape="rect" id="Node000018" href="$classAirPump.html#a31ebb57cfb808476157525f2f2f82605" title=" " alt="" coords="638,993,804,1021"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="927,774,924,822,912,878,889,934,872,960,851,983,829,997,805,1005,803,1001,827,992,848,978,868,957,884,932,906,876,919,821,925,778"/>
-<area shape="rect" id="Node000020" href="$classLights.html#a83c1fec96df3b40433def8dd17834b83" title=" " alt="" coords="642,837,799,865"/>
-<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="909,771,883,803,851,827,801,845,799,840,848,822,880,799,905,775"/>
-<area shape="rect" id="Node000021" href="$classDHTSensor.html#a00a1a8496d0cd816a5bae0a5bf0d9b30" title=" " alt="" coords="628,889,813,917"/>
-<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="919,774,894,829,875,856,851,879,814,896,811,892,848,874,871,853,890,827,916,778"/>
-<area shape="rect" id="Node000022" href="$classLights.html#a01127c09f4309967e7323e301ea1bf5b" title=" " alt="" coords="625,941,816,969"/>
-<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="924,774,917,813,903,854,882,896,851,931,818,948,815,944,848,926,878,893,899,852,912,811,921,779"/>
-<area shape="rect" id="Node000023" href="$classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" title=" " alt="" coords="607,681,834,709"/>
-<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="880,732,849,724,798,712,797,707,850,719,885,731"/>
-<area shape="rect" id="Node000024" href="$classAeroModule__Web.html#a35e589a5ceaf97a0978c5f5fe6afcacc" title="Report current state in a JSON format to the LongMessage buffer." alt="" coords="630,1045,811,1073"/>
-<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="924,774,915,840,899,917,878,988,865,1015,851,1034,833,1047,813,1056,810,1051,830,1043,847,1031,861,1013,873,986,894,915,910,839,921,779"/>
-<area shape="rect" id="Node000025" href="$classDHTSensor.html#a8db4eef9755a0f75614bfb482eee93a4" title="Log the last readings in JSON format." alt="" coords="650,1097,791,1125"/>
-<area shape="poly" id="edge29_Node000001_Node000025" title=" " alt="" coords="925,774,918,850,903,942,881,1029,867,1063,851,1086,823,1104,792,1113,790,1108,821,1100,847,1083,863,1061,876,1028,898,941,913,849,923,779"/>
-<area shape="rect" id="Node000026" href="$classReservoirModule__Web.html#ad6a48a2a0744e826c7f6264ed0245aaf" title="Report the current state, every child must implement it." alt="" coords="638,1149,804,1194"/>
-<area shape="poly" id="edge30_Node000001_Node000026" title=" " alt="" coords="926,774,920,860,906,967,884,1070,869,1110,851,1138,830,1155,805,1165,803,1161,827,1150,847,1135,864,1108,878,1069,901,967,915,859,923,779"/>
-<area shape="rect" id="Node000027" href="$HempyModule__Web_8cpp.html#adbb53babbe0988e14e18e4703622081f" title=" " alt="" coords="668,1217,773,1245"/>
-<area shape="poly" id="edge31_Node000001_Node000027" title=" " alt="" coords="927,774,924,874,912,1003,902,1068,889,1126,872,1175,851,1208,834,1221,815,1229,774,1236,772,1231,813,1224,832,1216,847,1204,867,1172,884,1125,896,1067,906,1002,918,873,925,779"/>
-<area shape="rect" id="Node000029" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Send a command message and process the response message." alt="" coords="600,1269,841,1297"/>
-<area shape="poly" id="edge33_Node000001_Node000029" title=" " alt="" coords="928,774,926,883,915,1027,905,1100,892,1166,874,1221,851,1258,835,1271,833,1266,847,1255,869,1219,886,1165,900,1099,909,1027,920,883,925,779"/>
-<area shape="rect" id="Node000033" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title=" " alt="" coords="592,1321,849,1349"/>
-<area shape="poly" id="edge37_Node000001_Node000033" title=" " alt="" coords="928,774,928,892,918,1052,909,1134,895,1208,876,1268,865,1292,851,1310,836,1323,833,1318,847,1307,860,1289,871,1266,890,1206,903,1133,913,1052,922,892,926,779"/>
-<area shape="rect" id="Node000037" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Send a single command and process the Response received in the Acknowledgement package." alt="" coords="638,1373,804,1418"/>
-<area shape="poly" id="edge41_Node000001_Node000037" title=" " alt="" coords="928,774,929,902,920,1077,911,1166,897,1248,877,1315,865,1342,851,1362,830,1379,805,1390,803,1385,827,1375,847,1359,861,1339,872,1314,892,1247,905,1165,915,1076,924,902,926,779"/>
-<area shape="rect" id="Node000041" href="$Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" title="Double to text with 2 decimals, same as the float version." alt="" coords="690,1441,751,1469"/>
-<area shape="poly" id="edge45_Node000001_Node000041" title=" " alt="" coords="927,774,920,925,905,1132,882,1325,868,1394,860,1417,851,1432,829,1448,803,1457,752,1461,752,1456,802,1452,827,1443,847,1428,855,1415,863,1392,877,1324,899,1131,915,924,924,779"/>
-<area shape="rect" id="Node000042" href="$Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" title="Two floats (2 decimals) joined by a separator." alt="" coords="690,1493,751,1521"/>
-<area shape="poly" id="edge46_Node000001_Node000042" title=" " alt="" coords="927,774,921,934,906,1157,883,1367,869,1441,860,1466,851,1482,829,1499,803,1508,752,1513,751,1507,802,1503,827,1494,847,1479,856,1464,864,1440,878,1366,901,1157,916,933,924,779"/>
-<area shape="rect" id="Node000006" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Report the current state, every child must implement it." alt="" coords="332,552,501,580"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="602,780,591,775,560,754,532,729,483,674,446,621,425,583,425,578,451,618,487,670,536,725,563,749,593,770,608,779"/>
-<area shape="poly" id="edge11_Node000011_Node000006" title=" " alt="" coords="598,199,594,204,552,244,518,290,489,341,467,393,436,488,422,552,417,551,431,486,462,391,484,339,513,287,548,240,590,200,601,195"/>
-<area shape="poly" id="edge13_Node000012_Node000006" title=" " alt="" coords="615,455,593,464,548,485,505,509,439,553,435,550,502,505,545,480,591,459,619,452"/>
-<area shape="poly" id="edge17_Node000015_Node000006" title=" " alt="" coords="628,506,593,516,464,554,461,549,591,511,632,503"/>
-<area shape="poly" id="edge19_Node000016_Node000006" title=" " alt="" coords="628,627,591,619,464,583,463,578,593,614,633,624"/>
-<area shape="rect" id="Node000019" href="$classAirPump.html#a499659b4a157fbd5b1a3fb745ae7ce73" title="Log the current state in JSON format." alt="" coords="355,993,478,1021"/>
-<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="620,1008,479,1010,478,1005,624,1006"/>
-<area shape="poly" id="edge27_Node000023_Node000006" title=" " alt="" coords="615,678,591,671,546,650,502,626,438,583,436,577,505,622,548,646,593,666,620,676"/>
-<area shape="rect" id="Node000028" href="$classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" title="Report the current state, every child must implement it." alt="" coords="317,1216,516,1244"/>
-<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="650,1232,517,1233,516,1228,655,1230"/>
-<area shape="rect" id="Node000030" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchange messages with the wireless Aeroponics module." alt="" coords="297,1268,536,1296"/>
-<area shape="poly" id="edge34_Node000029_Node000030" title=" " alt="" coords="583,1283,537,1285,536,1280,588,1282"/>
-<area shape="rect" id="Node000031" href="$classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" title="Refresh state, Called every five seconds." alt="" coords="29,1196,217,1240"/>
-<area shape="poly" id="edge35_Node000030_Node000031" title=" " alt="" coords="328,1265,288,1258,218,1242,217,1237,289,1253,333,1263"/>
-<area shape="rect" id="Node000032" href="$classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" title="Refresh state, Called every second." alt="" coords="14,1264,232,1292"/>
-<area shape="poly" id="edge36_Node000030_Node000032" title=" " alt="" coords="279,1281,234,1282,232,1277,284,1279"/>
-<area shape="rect" id="Node000034" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title=" " alt="" coords="289,1324,544,1352"/>
-<area shape="poly" id="edge38_Node000033_Node000034" title=" " alt="" coords="574,1337,545,1339,544,1334,579,1336"/>
-<area shape="rect" id="Node000035" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Called every five seconds." alt="" coords="20,1316,226,1360"/>
-<area shape="poly" id="edge39_Node000034_Node000035" title=" " alt="" coords="271,1339,227,1340,225,1335,276,1337"/>
-<area shape="rect" id="Node000036" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Called every second." alt="" coords="5,1384,241,1412"/>
-<area shape="poly" id="edge40_Node000034_Node000036" title=" " alt="" coords="328,1357,195,1386,193,1381,332,1354"/>
-<area shape="rect" id="Node000038" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchange messages with the Reservoir module." alt="" coords="333,1436,500,1480"/>
-<area shape="poly" id="edge42_Node000037_Node000038" title=" " alt="" coords="620,1416,501,1443,499,1438,625,1415"/>
-<area shape="rect" id="Node000039" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Called every five seconds." alt="" coords="40,1436,206,1480"/>
-<area shape="poly" id="edge43_Node000038_Node000039" title=" " alt="" coords="315,1459,207,1460,206,1455,320,1457"/>
-<area shape="rect" id="Node000040" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Called every second." alt="" coords="40,1505,206,1550"/>
-<area shape="poly" id="edge44_Node000038_Node000040" title=" " alt="" coords="321,1480,207,1510,206,1505,316,1481"/>
+<area shape="rect" id="Node000001" title="Copies a flash stored text into ShortMessage." alt="" coords="897,708,959,736"/>
+<area shape="rect" id="Node000002" href="$classFan.html#a0ead5d61c00020099b1899ecdfb92f42" title="Returns &quot;0&quot;, &quot;1&quot; or &quot;2&quot; (uses ShortMessage)." alt="" coords="651,5,790,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,692,914,547,899,341,876,150,862,83,855,61,847,48,821,30,792,21,790,16,824,25,851,44,860,59,868,82,882,150,904,341,920,546,928,694"/>
+<area shape="rect" id="Node000003" href="$classLights.html#a9b3e722f1a168d74686e7ee94bf1634b" title="Target brightness as text (uses ShortMessage)." alt="" coords="628,57,813,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="925,692,925,565,917,387,908,296,893,213,874,145,861,119,847,100,832,87,814,78,813,73,834,82,851,96,866,116,879,143,899,212,913,295,922,387,930,565,930,694"/>
+<area shape="rect" id="Node000004" href="$classLights.html#ac3b19d7f4e7b2faf2c3cb802fda8028c" title="Current brightness as text, 0 when the light is off." alt="" coords="604,109,837,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="924,691,923,574,914,411,904,329,890,254,872,193,860,169,847,152,835,140,834,135,851,148,865,167,876,191,895,253,909,328,919,411,928,574,929,693"/>
+<area shape="rect" id="Node000005" href="$classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" title="Current in A as text (uses ShortMessage)." alt="" coords="608,629,834,657"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="895,699,848,672,813,660,812,655,850,667,900,698"/>
+<area shape="rect" id="Node000007" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title="Digital output as text." alt="" coords="628,213,813,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="924,692,919,595,907,463,897,397,884,337,868,288,847,256,831,243,814,235,812,230,834,239,851,252,872,286,889,336,902,396,912,462,924,594,929,694"/>
+<area shape="rect" id="Node000008" href="$classModule__Web.html#abdedd0a2941ac12ef34a7035fc9006ea" title="Debug setting as text (uses ShortMessage)." alt="" coords="620,265,822,293"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="923,691,917,604,903,488,893,430,881,378,866,336,847,308,822,290,821,285,851,304,870,334,886,377,899,429,909,487,922,603,928,693"/>
+<area shape="rect" id="Node000009" href="$classSound.html#abbb729ee477b111bf20b3e9f752afaac" title="Enabled state as text (uses ShortMessage)." alt="" coords="619,317,822,345"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="922,692,914,614,900,514,878,420,864,384,847,360,823,343,822,338,851,356,868,381,883,418,905,513,919,614,927,693"/>
+<area shape="rect" id="Node000010" href="$classPowerSensorV3.html#a1403859babcd38ca0fb6adb9bad09cbf" title="Total consumption in kWh as text (uses ShortMessage)." alt="" coords="609,733,832,761"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="880,729,834,736,831,731,884,726"/>
+<area shape="rect" id="Node000011" href="$classPowerSensorV3.html#a6b05ebf74a0ad2d30f619bee5b77773c" title="Frequency in Hz as text (uses ShortMessage)." alt="" coords="598,161,843,189"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="924,692,921,585,910,438,901,363,887,296,870,241,847,204,835,192,834,187,851,200,874,238,892,294,906,362,916,437,926,585,929,694"/>
+<area shape="rect" id="Node000012" href="$classDHTSensor.html#a54e069c3cc93a5d44c40a2fb7cd06fee" title="Relative humidity as text (uses ShortMessage)." alt="" coords="616,473,825,501"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="922,692,916,652,903,604,881,556,866,535,848,516,826,502,825,497,851,512,870,531,885,553,908,602,921,651,927,693"/>
+<area shape="rect" id="Node000013" href="$classModule__Web.html#a08b2c6b525e212b6ce43f33298d6baef" title="Metric setting as text (uses ShortMessage)." alt="" coords="620,525,821,553"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="918,692,909,663,894,629,874,596,848,568,822,553,821,548,851,564,879,592,899,627,914,661,923,693"/>
+<area shape="rect" id="Node000014" href="$classPowerSensorV3.html#a0799057ba96ffc74b372b88d94874d33" title="Power factor as text (uses ShortMessage)." alt="" coords="592,369,849,397"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="921,692,911,625,896,540,874,462,862,432,847,412,833,400,832,395,851,408,866,429,879,460,901,539,917,624,926,693"/>
+<area shape="rect" id="Node000015" href="$classPowerSensorV3.html#ae39eb1d040e88a70bc66baf5eebac557" title="Power in W as text (uses ShortMessage)." alt="" coords="612,421,830,449"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="925,691,921,642,910,580,900,548,887,517,870,489,848,464,831,451,830,446,851,460,874,485,892,515,905,546,915,579,926,641,930,693"/>
+<area shape="rect" id="Node000016" href="$classLightSensor.html#a944d5fa4086a10226cdffb5e9a17d80f" title="Latest analog reading as text (uses ShortMessage)." alt="" coords="618,681,824,709"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="880,717,825,711,824,706,885,715"/>
+<area shape="rect" id="Node000017" href="$classAirPump.html#a31ebb57cfb808476157525f2f2f82605" title="Returns the state as text (uses ShortMessage)." alt="" coords="638,941,804,969"/>
+<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="926,749,921,792,907,840,885,889,870,911,851,931,829,944,806,953,803,948,827,940,848,926,866,908,881,886,902,839,915,791,923,753"/>
+<area shape="rect" id="Node000019" href="$classLights.html#a83c1fec96df3b40433def8dd17834b83" title="Light status as text (uses ShortMessage)." alt="" coords="642,785,799,813"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="895,746,850,775,801,790,799,785,848,770,899,743"/>
+<area shape="rect" id="Node000020" href="$classDHTSensor.html#a00a1a8496d0cd816a5bae0a5bf0d9b30" title="Temperature as text (uses ShortMessage)." alt="" coords="628,837,813,865"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="915,747,889,791,871,810,851,827,814,843,811,838,848,822,868,806,885,787,911,751"/>
+<area shape="rect" id="Node000021" href="$classLights.html#a01127c09f4309967e7323e301ea1bf5b" title="Timer state as text (uses ShortMessage)." alt="" coords="625,889,816,917"/>
+<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="922,749,914,782,899,816,878,850,851,879,818,896,815,891,848,874,874,847,894,814,909,780,919,753"/>
+<area shape="rect" id="Node000022" href="$classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" title="Voltage in V as text (uses ShortMessage)." alt="" coords="607,577,834,605"/>
+<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="911,694,885,655,868,636,848,620,825,608,824,603,851,616,872,632,889,652,916,694"/>
+<area shape="rect" id="Node000023" href="$classAeroModule__Web.html#a35e589a5ceaf97a0978c5f5fe6afcacc" title="Reports the current state in JSON format to the serial output." alt="" coords="630,993,811,1021"/>
+<area shape="poly" id="edge27_Node000001_Node000023" title=" " alt="" coords="928,749,926,802,915,864,905,897,892,928,874,957,851,982,833,995,813,1004,810,999,830,991,848,979,869,954,887,925,900,895,910,863,921,801,926,754"/>
+<area shape="rect" id="Node000024" href="$classDHTSensor.html#a8db4eef9755a0f75614bfb482eee93a4" title="Log the last readings in JSON format." alt="" coords="650,1045,791,1073"/>
+<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="925,749,917,819,901,904,879,983,866,1013,851,1034,824,1052,792,1061,790,1056,821,1047,847,1031,862,1011,874,981,896,903,911,818,922,753"/>
+<area shape="rect" id="Node000025" href="$classReservoirModule__Web.html#ad6a48a2a0744e826c7f6264ed0245aaf" title="Reports the current state in JSON format to the serial output." alt="" coords="638,1097,804,1142"/>
+<area shape="poly" id="edge29_Node000001_Node000025" title=" " alt="" coords="926,749,919,830,904,929,882,1024,868,1061,851,1086,830,1103,805,1113,803,1108,827,1098,847,1083,863,1058,877,1022,899,928,913,829,923,754"/>
+<area shape="rect" id="Node000026" href="$HempyModule__Web_8cpp.html#adbb53babbe0988e14e18e4703622081f" title=" " alt="" coords="668,1165,773,1193"/>
+<area shape="poly" id="edge30_Node000001_Node000026" title=" " alt="" coords="927,749,923,843,910,964,900,1025,887,1080,871,1125,851,1156,834,1169,814,1177,774,1184,772,1179,813,1172,831,1164,847,1152,866,1122,882,1078,895,1024,905,964,917,843,924,754"/>
+<area shape="rect" id="Node000028" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="600,1217,841,1245"/>
+<area shape="poly" id="edge32_Node000001_Node000028" title=" " alt="" coords="928,749,925,853,913,989,903,1058,890,1120,873,1171,851,1206,835,1219,832,1215,847,1203,868,1169,885,1119,898,1057,908,989,919,853,925,754"/>
+<area shape="rect" id="Node000032" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="592,1269,849,1297"/>
+<area shape="poly" id="edge36_Node000001_Node000032" title=" " alt="" coords="928,749,927,863,916,1015,907,1091,893,1161,875,1219,864,1241,851,1258,835,1271,833,1266,847,1255,859,1238,870,1217,888,1160,901,1091,911,1014,921,863,925,754"/>
+<area shape="rect" id="Node000036" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="638,1321,804,1366"/>
+<area shape="poly" id="edge40_Node000001_Node000036" title=" " alt="" coords="928,748,928,871,919,1038,909,1123,895,1201,876,1266,865,1291,851,1310,830,1327,805,1338,803,1333,827,1323,847,1307,860,1288,871,1264,890,1200,904,1123,913,1038,923,871,926,753"/>
+<area shape="rect" id="Node000040" href="$Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" title="Double to text with 2 decimals, same as the float version." alt="" coords="690,1389,751,1417"/>
+<area shape="poly" id="edge44_Node000001_Node000040" title=" " alt="" coords="927,749,919,894,904,1093,881,1278,867,1343,851,1379,829,1396,803,1405,752,1409,752,1404,802,1400,827,1391,847,1376,862,1342,876,1277,898,1092,914,894,924,754"/>
+<area shape="rect" id="Node000041" href="$Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" title="Two floats (2 decimals) joined by a separator." alt="" coords="690,1441,751,1469"/>
+<area shape="poly" id="edge45_Node000001_Node000041" title=" " alt="" coords="927,749,920,903,905,1119,883,1319,868,1391,860,1415,851,1430,829,1447,803,1456,752,1461,751,1455,802,1451,827,1442,847,1427,855,1413,863,1389,877,1319,900,1118,915,903,924,753"/>
+<area shape="rect" id="Node000006" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Log the last readings in JSON format." alt="" coords="332,500,501,528"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="615,626,591,619,546,598,502,574,438,531,436,525,505,570,548,594,593,614,620,624"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="602,728,591,723,560,702,532,677,483,622,446,569,425,531,425,526,451,566,487,618,536,673,563,697,593,718,608,727"/>
+<area shape="poly" id="edge12_Node000011_Node000006" title=" " alt="" coords="599,198,594,204,556,237,524,276,496,319,473,363,441,444,424,500,419,499,435,442,468,361,491,316,519,273,552,234,590,200,602,194"/>
+<area shape="poly" id="edge16_Node000014_Node000006" title=" " alt="" coords="615,403,593,412,548,433,505,457,439,501,435,498,502,453,545,428,591,407,619,400"/>
+<area shape="poly" id="edge18_Node000015_Node000006" title=" " alt="" coords="628,454,593,464,464,502,461,497,591,459,632,451"/>
+<area shape="rect" id="Node000018" href="$classAirPump.html#a499659b4a157fbd5b1a3fb745ae7ce73" title="Log the current state in JSON format." alt="" coords="355,941,478,969"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="620,956,479,958,478,953,624,954"/>
+<area shape="poly" id="edge26_Node000022_Node000006" title=" " alt="" coords="628,575,591,567,464,531,463,526,593,562,633,572"/>
+<area shape="rect" id="Node000027" href="$classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" title="Reports the current state of both buckets in JSON format to the serial output." alt="" coords="317,1164,516,1192"/>
+<area shape="poly" id="edge31_Node000026_Node000027" title=" " alt="" coords="650,1180,517,1181,516,1176,655,1178"/>
+<area shape="rect" id="Node000029" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="297,1216,536,1244"/>
+<area shape="poly" id="edge33_Node000028_Node000029" title=" " alt="" coords="583,1231,537,1233,536,1228,588,1230"/>
+<area shape="rect" id="Node000030" href="$classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" title="Starts a message exchange with the module." alt="" coords="29,1144,217,1188"/>
+<area shape="poly" id="edge34_Node000029_Node000030" title=" " alt="" coords="328,1213,288,1206,218,1190,217,1185,289,1201,333,1211"/>
+<area shape="rect" id="Node000031" href="$classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" title="Starts a message exchange if one was requested." alt="" coords="14,1212,232,1240"/>
+<area shape="poly" id="edge35_Node000029_Node000031" title=" " alt="" coords="279,1229,234,1230,232,1225,284,1227"/>
+<area shape="rect" id="Node000033" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess..." alt="" coords="289,1272,544,1300"/>
+<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="574,1285,545,1287,544,1282,579,1284"/>
+<area shape="rect" id="Node000034" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Starts a message exchange with the module." alt="" coords="20,1264,226,1308"/>
+<area shape="poly" id="edge38_Node000033_Node000034" title=" " alt="" coords="271,1287,227,1288,225,1283,276,1285"/>
+<area shape="rect" id="Node000035" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Starts a message exchange if one was requested." alt="" coords="5,1332,241,1360"/>
+<area shape="poly" id="edge39_Node000033_Node000035" title=" " alt="" coords="328,1305,195,1334,193,1329,332,1302"/>
+<area shape="rect" id="Node000037" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="333,1384,500,1428"/>
+<area shape="poly" id="edge41_Node000036_Node000037" title=" " alt="" coords="620,1364,501,1391,499,1386,625,1363"/>
+<area shape="rect" id="Node000038" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Starts a message exchange with the module." alt="" coords="40,1384,206,1428"/>
+<area shape="poly" id="edge42_Node000037_Node000038" title=" " alt="" coords="315,1407,207,1408,206,1403,320,1405"/>
+<area shape="rect" id="Node000039" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Starts a message exchange if one was requested." alt="" coords="40,1453,206,1498"/>
+<area shape="poly" id="edge43_Node000037_Node000039" title=" " alt="" coords="321,1428,207,1458,206,1453,316,1429"/>
 </map>

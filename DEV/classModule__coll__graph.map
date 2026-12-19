@@ -1,17 +1,17 @@
 <map id="Module" name="Module">
-<area shape="rect" id="Node000001" title="Forward declaration, avoids a circular include." alt="" coords="231,933,455,1273"/>
-<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="158,151,298,402"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,414,224,515,228,627,238,744,256,859,276,933,270,933,251,860,233,745,223,627,219,515,222,419"/>
-<area shape="poly" id="edge8_Node000001_Node000002" title=" " alt="" coords="157,348,129,384,98,426,71,472,50,520,21,615,13,654,9,692,10,729,17,768,30,811,50,858,82,911,123,957,170,998,219,1033,214,1035,167,1002,120,961,78,914,46,861,25,813,11,770,4,730,3,692,7,654,16,613,45,518,66,469,94,423,125,381,159,343"/>
-<area shape="rect" id="Node000004" href="$classSound.html" title="Sound feedback using a piezo buzzer." alt="" coords="265,519,436,860"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="270,413,303,519,298,520,269,419"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="133,5,323,78"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="228,75,231,134,225,134,228,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="346,857,347,884,346,917,341,915,342,884,344,862"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="435,240,490,312"/>
-<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="470,310,488,415,501,565,502,649,498,737,487,825,468,909,463,924,459,921,463,908,482,824,493,736,497,649,495,565,483,416,469,315"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="454,310,404,504,399,502,452,315"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="543,240,582,312"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="582,303,637,397,664,456,684,519,708,615,723,694,723,732,718,771,705,813,684,861,665,892,642,922,589,973,530,1016,471,1050,468,1046,527,1012,586,969,638,918,660,889,679,858,700,812,713,770,718,732,717,695,703,616,679,520,659,458,633,399,582,308"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="550,310,514,397,466,497,447,533,442,531,462,494,509,395,547,314"/>
+<area shape="rect" id="Node000001" title="Forward declaration, avoids a circular include." alt="" coords="225,933,449,1362"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="153,151,293,402"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,414,226,626,235,744,251,859,267,933,262,933,245,860,230,744,220,626,218,419"/>
+<area shape="poly" id="edge8_Node000001_Node000002" title=" " alt="" coords="152,350,124,386,94,427,68,473,48,520,20,614,12,654,8,691,10,728,17,767,29,810,48,859,79,917,120,970,166,1018,215,1061,210,1062,163,1022,116,974,75,920,43,861,24,812,11,768,5,729,3,691,7,653,15,613,43,518,63,470,90,424,120,382,154,345"/>
+<area shape="rect" id="Node000004" href="$classSound.html" title="Sound feedback using a piezo buzzer." alt="" coords="260,519,431,860"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="264,413,298,519,292,520,264,419"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="127,5,318,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="223,75,225,134,220,134,222,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="340,857,342,884,341,916,336,915,336,884,339,862"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="429,240,485,312"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="464,309,479,414,490,563,491,648,488,736,479,824,463,909,457,930,452,927,457,908,474,823,483,735,486,648,485,563,474,415,463,315"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="449,310,398,504,393,502,447,315"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="538,240,577,312"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="577,304,631,397,657,457,676,519,699,615,712,693,713,731,707,770,695,813,676,861,657,895,635,928,583,987,524,1037,465,1079,462,1075,521,1033,579,983,631,924,653,892,671,859,690,811,702,769,707,730,707,694,694,616,671,520,652,458,626,400,576,309"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="544,310,509,397,461,497,441,533,437,531,456,494,504,395,542,314"/>
 </map>

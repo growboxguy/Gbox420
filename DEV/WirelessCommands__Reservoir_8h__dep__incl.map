@@ -1,9 +1,7 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Reservoir.h" name="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Reservoir.h">
-<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="124,5,382,50"/>
-<area shape="rect" id="Node000002" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="103,98,403,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,63,255,99,251,97,252,68"/>
-<area shape="rect" id="Node000003" href="$MainModule__Web_8cpp.html" title=" " alt="" coords="5,191,237,252"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,151,163,192,160,188,210,153"/>
-<area shape="rect" id="Node000004" href="$ReservoirModule__Web_8cpp.html" title=" " alt="" coords="260,191,512,252"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="295,149,348,190,343,190,293,154"/>
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="26,5,284,50"/>
+<area shape="rect" id="Node000002" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="5,98,305,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,63,158,99,152,97,154,68"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule__Web_8cpp.html" title="Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web...." alt="" coords="29,191,281,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="157,156,157,191,153,189,153,160"/>
 </map>

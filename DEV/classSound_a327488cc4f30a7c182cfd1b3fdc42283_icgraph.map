@@ -1,20 +1,20 @@
 <map id="Sound::buzz" name="Sound::buzz">
-<area shape="rect" id="Node000001" title="Hz, milliseconds. Blocking." alt="" coords="803,56,902,84"/>
-<area shape="rect" id="Node000002" href="$classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" title=" " alt="" coords="442,5,563,33"/>
+<area shape="rect" id="Node000001" title="Plays a tone with the piezo buzzer." alt="" coords="803,56,902,84"/>
+<area shape="rect" id="Node000002" href="$classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" title="Plays the easter egg melody. Blocking, resets the watchdog after every note." alt="" coords="442,5,563,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="785,52,754,47,653,33,563,25,563,20,654,28,755,42,790,52"/>
 <area shape="rect" id="Node000004" href="$classSound.html#ab1fb7a2e72d848ca335b4721cd8540b7" title="Falling two tone beep." alt="" coords="626,56,755,84"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="784,70,755,72,755,67,790,70"/>
 <area shape="rect" id="Node000009" href="$classSound.html#ac26eda99f623e5a839d1c408d8a591d9" title="Rising two tone beep." alt="" coords="627,108,754,136"/>
 <area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="795,89,736,110,735,105,790,89"/>
-<area shape="rect" id="Node000003" href="$classSound__Web.html#a7c54dca6cbaadfe2158690598c917a79" title="Called every second." alt="" coords="5,31,186,58"/>
+<area shape="rect" id="Node000003" href="$classSound__Web.html#a7c54dca6cbaadfe2158690598c917a79" title="Plays the queued sounds, then the easter egg if it was requested." alt="" coords="5,31,186,58"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="426,26,186,42,186,36,428,21"/>
 <area shape="rect" id="Node000005" href="$classSound.html#a93a63a862c3aa1dd50acb0d8eaa61d6c" title="Plays the queued sounds." alt="" coords="427,83,578,110"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="614,81,579,88,578,83,608,81"/>
-<area shape="rect" id="Node000006" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title=" " alt="" coords="252,108,361,136"/>
+<area shape="rect" id="Node000006" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="252,108,361,136"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="414,108,362,117,361,112,409,108"/>
-<area shape="rect" id="Node000008" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Called every second." alt="" coords="234,56,379,84"/>
+<area shape="rect" id="Node000008" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Plays the queued sounds." alt="" coords="234,56,379,84"/>
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="409,84,379,82,379,77,414,84"/>
-<area shape="rect" id="Node000007" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title=" " alt="" coords="6,108,185,136"/>
+<area shape="rect" id="Node000007" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="6,108,185,136"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="234,122,186,124,186,119,239,122"/>
 <area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="216,60,186,58,186,53,221,59"/>
 <area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="609,111,579,109,579,104,614,111"/>

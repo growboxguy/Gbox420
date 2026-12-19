@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h.">
 <polygon fill="#999999" stroke="#666666" points="288.5,-374 91.75,-374 91.75,-340.5 288.5,-340.5 288.5,-374"/>
 <text xml:space="preserve" text-anchor="start" x="99.75" y="-360.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-347.75" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/PowerSensorV3.cpp</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="PowerSensorV3_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="PowerSensorV3_8h.html" target="_top" xlink:title="PZEM004T V3.0 AC power meter on a hardware serial port.">
 <polygon fill="white" stroke="#666666" points="240.5,-304.5 139.75,-304.5 139.75,-283.75 240.5,-283.75 240.5,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3.h</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="267.75,-191 180.5,-191 180.5,-170.25 267.75,-170.25 267.75,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="224.12" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>
@@ -75,7 +75,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="229.62,-247.75 150.62,-247.75 150.62,-227 229.62,-227 229.62,-247.75"/>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">420Module.h</text>
 </a>

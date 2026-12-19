@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000001"><a xlink:title="Log the enabled state in JSON format.">
 <polygon fill="#999999" stroke="#666666" points="81.25,-39.75 0,-39.75 0,-19 81.25,-19 81.25,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="40.62" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::report</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound.html#ab25a4b0693a77fc374579ca7e2b39a91" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classSound.html#ab25a4b0693a77fc374579ca7e2b39a91" target="_top" xlink:title="Returns true if the sounds are enabled.">
 <polygon fill="white" stroke="#666666" points="249.5,-59.75 117.25,-59.75 117.25,-39 249.5,-39 249.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="183.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::getEnabledState</text>
 </a>

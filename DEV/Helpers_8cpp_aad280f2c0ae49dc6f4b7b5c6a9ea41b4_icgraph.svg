@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" target="_top" xlink:title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website.">
 <polygon fill="white" stroke="#666666" points="168.25,-33.5 0,-33.5 0,0 168.25,0 168.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::command</text>
 <text xml:space="preserve" text-anchor="middle" x="84.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Event</text>

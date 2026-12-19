@@ -1,7 +1,7 @@
 <map id="Module::addToRefreshQueue_Sec" name="Module::addToRefreshQueue_Sec">
-<area shape="rect" id="Node000001" title=" " alt="" coords="390,5,627,33"/>
-<area shape="rect" id="Node000002" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title=" " alt="" coords="233,5,342,33"/>
+<area shape="rect" id="Node000001" title="Subscribe to refresh_Sec() calls." alt="" coords="390,5,627,33"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="233,5,342,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,19,342,22,342,17,377,19"/>
-<area shape="rect" id="Node000003" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title=" " alt="" coords="5,5,185,33"/>
+<area shape="rect" id="Node000003" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,5,185,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,19,185,22,185,17,220,19"/>
 </map>

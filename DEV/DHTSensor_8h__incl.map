@@ -1,10 +1,10 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components/DHTSensor.h" name="Gbox420_Mega_Main_ESPHome/src/Components/DHTSensor.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="95,5,326,50"/>
+<area shape="rect" id="Node000001" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="95,5,326,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="74,98,134,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,53,135,90,131,86,184,48"/>
-<area shape="rect" id="Node000003" href="$420Common_8h.html" title=" " alt="" coords="198,174,314,201"/>
+<area shape="rect" id="Node000003" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="198,174,314,201"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,48,262,70,278,97,282,113,281,130,272,161,267,159,276,129,277,114,273,99,258,73,239,53"/>
-<area shape="rect" id="Node000010" href="$420Module_8h.html" title=" " alt="" coords="158,98,263,126"/>
+<area shape="rect" id="Node000010" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="158,98,263,126"/>
 <area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="211,48,213,83,208,82,210,53"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="87,401,171,428"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="198,204,152,221,100,246,51,281,30,302,13,326,9,337,9,347,22,366,45,381,75,395,70,398,42,386,18,369,4,349,3,336,8,324,26,299,47,277,97,242,150,216,202,200"/>

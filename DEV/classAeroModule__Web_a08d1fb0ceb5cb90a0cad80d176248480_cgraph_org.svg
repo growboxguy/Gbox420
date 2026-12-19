@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Send a command message and process the response message.">
+<g id="a_Node000001"><a xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="#999999" stroke="#666666" points="180.25,-98.75 0,-98.75 0,-78 180.25,-78 180.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="90.12" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendCommand</text>
 </a>

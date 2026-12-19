@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b...">
 <polygon fill="#999999" stroke="#666666" points="500.96,-330 304.96,-330 304.96,-296.5 500.96,-296.5 500.96,-330"/>
 <text xml:space="preserve" text-anchor="start" x="312.96" y="-316.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="402.96" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/420Module_Web.h</text>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-0';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="374.96,-260.5 196.96,-260.5 196.96,-227 374.96,-227 374.96,-260.5"/>
 <text xml:space="preserve" text-anchor="start" x="204.96" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00">../Components_Web/420Common</text>
 <text xml:space="preserve" text-anchor="middle" x="285.96" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.h</text>
@@ -177,7 +177,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="179.21,-254.12 26.71,-254.12 26.71,-233.38 179.21,-233.38 179.21,-254.12"/>
 <text xml:space="preserve" text-anchor="middle" x="102.96" y="-240.62" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Module.h</text>
 </a>
@@ -276,7 +276,7 @@ var sectionId = 'dynsection-0';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="242.33,-191 81.58,-191 81.58,-170.25 242.33,-170.25 242.33,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="161.96" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Common.h</text>
 </a>

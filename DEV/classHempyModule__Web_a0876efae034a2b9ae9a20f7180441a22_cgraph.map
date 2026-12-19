@@ -1,5 +1,5 @@
 <map id="HempyModule_Web::report" name="HempyModule_Web::report">
-<area shape="rect" id="Node000001" title="Report the current state, every child must implement it." alt="" coords="5,57,204,85"/>
+<area shape="rect" id="Node000001" title="Reports the current state of both buckets in JSON format to the serial output." alt="" coords="5,57,204,85"/>
 <area shape="rect" id="Node000002" href="$HempyModule__Web_8cpp.html#adbb53babbe0988e14e18e4703622081f" title=" " alt="" coords="252,57,356,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,69,239,71,234,72,204,74"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="404,5,504,33"/>

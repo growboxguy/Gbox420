@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues.">
 <polygon fill="#999999" stroke="#666666" points="297.5,-20.75 193,-20.75 193,0 297.5,0 297.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="245.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::AirPump</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" target="_top" xlink:title="Constructor: creates the AirPump and subscribes to the command queue of the module.">
 <polygon fill="white" stroke="#666666" points="157,-20.75 0,-20.75 0,0 157,0 157,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="78.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web::AirPump_Web</text>
 </a>

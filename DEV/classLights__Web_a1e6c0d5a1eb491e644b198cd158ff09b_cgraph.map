@@ -1,16 +1,16 @@
 <map id="Lights_Web::commandEvent" name="Lights_Web::commandEvent">
-<area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="5,738,211,766"/>
+<area shape="rect" id="Node000001" title="Handles the commands of the lights." alt="" coords="5,738,211,766"/>
 <area shape="rect" id="Node000002" href="$classLights.html#a482dc659480f840747858394c5baec3c" title="Temporarily dim the lights while working on the plants." alt="" coords="663,130,833,158"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,737,122,626,151,454,171,365,196,283,224,217,240,192,257,174,306,142,360,121,417,108,475,103,533,103,587,108,682,125,677,127,587,113,532,108,475,108,418,113,361,126,308,147,260,178,244,196,229,220,201,285,177,366,156,455,127,627,113,738"/>
-<area shape="rect" id="Node000007" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="891,130,1048,158"/>
+<area shape="rect" id="Node000007" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="891,130,1048,158"/>
 <area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="109,738,125,638,156,486,177,407,201,335,227,277,242,255,257,238,279,223,305,211,371,194,450,184,535,178,703,174,775,172,832,167,883,160,878,163,833,172,776,177,703,180,535,184,450,189,372,199,307,216,281,228,260,242,246,258,232,279,206,337,182,409,162,487,130,639,114,739"/>
-<area shape="rect" id="Node000009" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title=" " alt="" coords="259,993,423,1021"/>
+<area shape="rect" id="Node000009" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="259,993,423,1021"/>
 <area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="115,764,136,805,167,861,209,920,233,948,260,973,279,986,273,986,257,977,230,952,205,924,163,864,132,808,115,769"/>
 <area shape="rect" id="Node000010" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="669,232,827,259"/>
 <area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="106,737,107,655,112,594,123,527,141,458,168,389,206,327,230,300,257,275,287,260,327,248,432,236,548,234,656,238,651,241,548,239,432,241,328,254,289,265,260,280,234,303,210,330,173,392,146,459,128,528,118,595,112,655,111,738"/>
 <area shape="rect" id="Node000011" href="$classLights.html#abdd463ddd1589dee48e037f8a4fe8a12" title="Length of the temporary dimming in minutes, limited to 1&#45;255." alt="" coords="884,333,1055,361"/>
 <area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="111,737,127,690,156,624,199,553,226,521,257,493,329,446,408,409,491,382,575,362,657,349,735,342,871,340,866,343,736,347,658,355,576,367,492,387,410,414,332,450,260,497,230,525,203,557,161,626,132,692,116,739"/>
-<area shape="rect" id="Node000012" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="669,434,827,462"/>
+<area shape="rect" id="Node000012" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="669,434,827,462"/>
 <area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="113,737,133,699,165,649,206,595,257,547,303,518,354,494,406,476,460,463,563,447,656,444,651,446,564,452,461,468,408,481,356,499,306,522,260,552,210,598,169,652,138,702,118,739"/>
 <area shape="rect" id="Node000015" href="$classLights.html#aea634a1eab4843ba8e774c1c89d6e417" title="Limited to 0&#45;23." alt="" coords="474,789,612,817"/>
 <area shape="poly" id="edge26_Node000001_Node000015" title=" " alt="" coords="210,763,259,768,461,792,457,795,258,773,212,768"/>
@@ -24,7 +24,7 @@
 <area shape="poly" id="edge36_Node000001_Node000020" title=" " alt="" coords="210,742,658,707,655,712,212,747"/>
 <area shape="rect" id="Node000021" href="$classLights.html#ad6825b1fea24de32e1858a54954ed225" title="Format: hhmm (24h), example: 0420. Invalid input is ignored." alt="" coords="271,892,410,919"/>
 <area shape="poly" id="edge40_Node000001_Node000021" title=" " alt="" coords="122,764,180,818,218,849,260,876,275,885,269,886,257,881,215,854,177,822,122,769"/>
-<area shape="rect" id="Node000022" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="259,561,422,589"/>
+<area shape="rect" id="Node000022" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="259,561,422,589"/>
 <area shape="poly" id="edge44_Node000001_Node000022" title=" " alt="" coords="125,736,257,630,308,595,305,600,260,634,129,740"/>
 <area shape="rect" id="Node000025" href="$Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title="Text to boolean." alt="" coords="309,1045,372,1073"/>
 <area shape="poly" id="edge52_Node000001_Node000025" title=" " alt="" coords="113,763,130,815,159,887,202,963,229,999,260,1030,277,1041,297,1050,291,1050,274,1045,257,1034,225,1003,197,966,154,889,125,817,113,769"/>
@@ -34,7 +34,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="771,156,805,183,835,219,846,241,852,262,854,300,859,335,868,353,882,370,910,383,963,398,1096,430,1091,431,961,403,908,388,879,374,863,356,854,337,849,301,846,263,841,243,830,222,801,187,771,161"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="1132,257,1231,285"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="784,128,840,110,910,97,948,95,986,97,1024,103,1059,116,1097,142,1128,175,1152,210,1170,243,1165,242,1148,213,1124,179,1093,146,1057,121,1022,109,986,102,948,100,911,103,842,116,787,132"/>
-<area shape="rect" id="Node000006" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="901,537,1038,565"/>
+<area shape="rect" id="Node000006" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="901,537,1038,565"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="772,156,806,183,835,219,852,263,858,304,855,342,850,379,846,414,847,450,858,485,883,522,891,531,885,531,879,526,853,487,842,450,840,414,845,378,850,342,852,304,847,264,830,221,803,186,773,161"/>
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="832,142,877,143,872,145,834,147"/>
 <area shape="rect" id="Node000008" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="1106,80,1256,107"/>

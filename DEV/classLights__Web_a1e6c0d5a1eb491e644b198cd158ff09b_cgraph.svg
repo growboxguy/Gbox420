@@ -58,7 +58,7 @@ var sectionId = 'dynsection-3';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000001"><a xlink:title="Handles the commands of the lights.">
 <polygon fill="#999999" stroke="#666666" points="154,-289.75 0,-289.75 0,-269 154,-269 154,-289.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-276.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::commandEvent</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-3';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="782,-745.75 664,-745.75 664,-725 782,-725 782,-745.75"/>
 <text xml:space="preserve" text-anchor="middle" x="723" y="-732.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-3';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title="Checks if the command part found by isThisMine() matches a command name.">
 <polygon fill="white" stroke="#666666" points="313.25,-98.75 190,-98.75 190,-78 313.25,-78 313.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.62" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::isCmd</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-3';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="616,-517.75 498,-517.75 498,-497 616,-497 616,-517.75"/>
 <text xml:space="preserve" text-anchor="middle" x="557" y="-504.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -283,7 +283,7 @@ var sectionId = 'dynsection-3';
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title=" ">
+<g id="a_Node000022"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title="Enables or disables the timer.">
 <polygon fill="white" stroke="#666666" points="312.88,-422.75 190.38,-422.75 190.38,-402 312.88,-402 312.88,-422.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.62" y="-409.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>
@@ -373,7 +373,7 @@ var sectionId = 'dynsection-3';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title="Plays the on or off sound, if a Sound component is present.">
 <polygon fill="white" stroke="#666666" points="774.12,-440.75 671.88,-440.75 671.88,-420 774.12,-420 774.12,-440.75"/>
 <text xml:space="preserve" text-anchor="middle" x="723" y="-427.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::playSound</text>
 </a>

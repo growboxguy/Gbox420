@@ -100,6 +100,9 @@ $(function(){initNavTree('classReservoirModule__Web.html','','classReservoirModu
 </div><!--header-->
 <div class="contents">
 
+<p>This class represents the website component of a ReservoirModule.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for ReservoirModule_Web:</div>
@@ -115,28 +118,28 @@ Collaboration diagram for ReservoirModule_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa70ca0267fa285d53e77f802a0af30b2" id="r_aa70ca0267fa285d53e77f802a0af30b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa70ca0267fa285d53e77f802a0af30b2">ReservoirModule_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classMainModule.html">MainModule</a> *<a class="el" href="#ab1208c0b131c37a4b708c198deb26bd2">Parent</a>, <a class="el" href="structSettings_1_1ReservoirModuleSettings.html">Settings::ReservoirModuleSettings</a> *<a class="el" href="#a39d5bac32388a0850cdc52cc4f74a9c4">DefaultSettings</a>)</td></tr>
-<tr class="memdesc:aa70ca0267fa285d53e77f802a0af30b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">constructor  <br /></td></tr>
+<tr class="memdesc:aa70ca0267fa285d53e77f802a0af30b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues.  <br /></td></tr>
 <tr class="memitem:adf8e9021b7aeb6a3df218a78bca60ed7" id="r_adf8e9021b7aeb6a3df218a78bca60ed7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf8e9021b7aeb6a3df218a78bca60ed7">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:adf8e9021b7aeb6a3df218a78bca60ed7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process commands received from MQTT subscription or from the ESP-link website.  <br /></td></tr>
+<tr class="memdesc:adf8e9021b7aeb6a3df218a78bca60ed7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes the commands received from the MQTT subscription or from the ESP-link website.  <br /></td></tr>
 <tr class="memitem:ad6a48a2a0744e826c7f6264ed0245aaf" id="r_ad6a48a2a0744e826c7f6264ed0245aaf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6a48a2a0744e826c7f6264ed0245aaf">report</a> () override</td></tr>
-<tr class="memdesc:ad6a48a2a0744e826c7f6264ed0245aaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the current state, every child must implement it.  <br /></td></tr>
+<tr class="memdesc:ad6a48a2a0744e826c7f6264ed0245aaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current state in JSON format to the serial output.  <br /></td></tr>
 <tr class="memitem:a0ad6193d2a5b56d8dd9de47e48bdf11e" id="r_a0ad6193d2a5b56d8dd9de47e48bdf11e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ad6193d2a5b56d8dd9de47e48bdf11e">refresh_Sec</a> () override</td></tr>
-<tr class="memdesc:a0ad6193d2a5b56d8dd9de47e48bdf11e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every second.  <br /></td></tr>
+<tr class="memdesc:a0ad6193d2a5b56d8dd9de47e48bdf11e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange if one was requested.  <br /></td></tr>
 <tr class="memitem:aa432bffa00b00d841042dccf264fa3d9" id="r_aa432bffa00b00d841042dccf264fa3d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa432bffa00b00d841042dccf264fa3d9">refresh_FiveSec</a> () override</td></tr>
-<tr class="memdesc:aa432bffa00b00d841042dccf264fa3d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every five seconds.  <br /></td></tr>
+<tr class="memdesc:aa432bffa00b00d841042dccf264fa3d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange with the module.  <br /></td></tr>
 <tr class="memitem:aaacd2f917ae585e9c73e6372aa206a80" id="r_aaacd2f917ae585e9c73e6372aa206a80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaacd2f917ae585e9c73e6372aa206a80">updateCommands</a> ()</td></tr>
-<tr class="memdesc:aaacd2f917ae585e9c73e6372aa206a80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the command sent to the remote Reservoir <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> wirelessly.  <br /></td></tr>
+<tr class="memdesc:aaacd2f917ae585e9c73e6372aa206a80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the content of the module command sent to the module: time and logging settings.  <br /></td></tr>
 <tr class="memitem:a4561e7088396d38e812535532f79d200" id="r_a4561e7088396d38e812535532f79d200"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4561e7088396d38e812535532f79d200">sendMessages</a> ()</td></tr>
-<tr class="memdesc:a4561e7088396d38e812535532f79d200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchange messages with the Reservoir module.  <br /></td></tr>
+<tr class="memdesc:a4561e7088396d38e812535532f79d200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a message.  <br /></td></tr>
 <tr class="memitem:ae663ef6f0295a385d78c84b8ee5e4884" id="r_ae663ef6f0295a385d78c84b8ee5e4884"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Reservoir_8h.html#a44c22856370085b360a2e31ef3eeba19">ReservoirMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae663ef6f0295a385d78c84b8ee5e4884">sendCommand</a> (void *CommandToSend, size_t CommandSize)</td></tr>
-<tr class="memdesc:ae663ef6f0295a385d78c84b8ee5e4884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a single command and process the Response received in the Acknowledgement package.  <br /></td></tr>
+<tr class="memdesc:ae663ef6f0295a385d78c84b8ee5e4884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a single command and processes the response received in the Acknowledgement package.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:a780db297fec9aca2c60ee5d61b56d9e1 inherit pub_methods_classCommon" id="r_a780db297fec9aca2c60ee5d61b56d9e1"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1">refresh_Minute</a> ()</td></tr>
@@ -145,12 +148,16 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ab1208c0b131c37a4b708c198deb26bd2" id="r_ab1208c0b131c37a4b708c198deb26bd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMainModule.html">MainModule</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1208c0b131c37a4b708c198deb26bd2">Parent</a></td></tr>
+<tr class="memdesc:ab1208c0b131c37a4b708c198deb26bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Main module that owns the wireless transmitter.  <br /></td></tr>
 <tr class="memitem:aaa4fbc46511b83b258cffbaa91236515" id="r_aaa4fbc46511b83b258cffbaa91236515"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4fbc46511b83b258cffbaa91236515">WirelessChannel</a> [6]</td></tr>
+<tr class="memdesc:aaa4fbc46511b83b258cffbaa91236515"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wireless pipe address of the module (5 bytes + null terminator), copied from the Name.  <br /></td></tr>
 <tr class="memitem:a39d5bac32388a0850cdc52cc4f74a9c4" id="r_a39d5bac32388a0850cdc52cc4f74a9c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSettings_1_1ReservoirModuleSettings.html">Settings::ReservoirModuleSettings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39d5bac32388a0850cdc52cc4f74a9c4">DefaultSettings</a></td></tr>
+<tr class="memdesc:a39d5bac32388a0850cdc52cc4f74a9c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stored settings of the Reservoir module.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ab18f74b42ccfdcfdf6dd5a0029c65fea" id="r_ab18f74b42ccfdcfdf6dd5a0029c65fea"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab18f74b42ccfdcfdf6dd5a0029c65fea">SyncRequested</a> = true</td></tr>
+<tr class="memdesc:ab18f74b42ccfdcfdf6dd5a0029c65fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second.  <br /></td></tr>
 <tr class="memitem:a9d825a017f1806f59a3b0b38a091f2ab" id="r_a9d825a017f1806f59a3b0b38a091f2ab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d825a017f1806f59a3b0b38a091f2ab">OnlineStatus</a> = false</td></tr>
 <tr class="memdesc:a9d825a017f1806f59a3b0b38a091f2ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start in Offline state, a successful sync will set this to true.  <br /></td></tr>
 <tr class="memitem:a147b5085464bd3b8b41cf7654aec3fab" id="r_a147b5085464bd3b8b41cf7654aec3fab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a147b5085464bd3b8b41cf7654aec3fab">LinkUp</a> = false</td></tr>
@@ -158,6 +165,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a655e2bbd4f72c280d3ba3f9a5a1ea3c8" id="r_a655e2bbd4f72c280d3ba3f9a5a1ea3c8"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a655e2bbd4f72c280d3ba3f9a5a1ea3c8">ReceivedResponse</a> [<a class="el" href="Settings_8h.html#a960eae285f577698d3ed70ee2ccc9f0d">WirelessPayloadSize</a>]</td></tr>
 <tr class="memdesc:a655e2bbd4f72c280d3ba3f9a5a1ea3c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data sent back in the acknowledgement.  <br /></td></tr>
 <tr class="memitem:aaa22497efd4d5072d73d87baf74cd3b2" id="r_aaa22497efd4d5072d73d87baf74cd3b2"><td class="memItemLeft" align="right" valign="top">unsigned long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa22497efd4d5072d73d87baf74cd3b2">LastResponseReceived</a> = 0</td></tr>
+<tr class="memdesc:aaa22497efd4d5072d73d87baf74cd3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of the last response received.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -166,14 +174,18 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00019">19</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<div class="textblock"><p>This class represents the website component of a ReservoirModule. </p>
+<p>Relays Website/MQTT commands to the Reservoir module over the nRF24L01+ wireless link and receives its sensor readings. The commands are described in <a class="el" href="WirelessCommands__Reservoir_8h.html" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans...">WirelessCommands_Reservoir.h</a>. A request flag stays set until the module confirms it in its response. Website commands: T (tare the reservoir scale), TW (tare the waste reservoir scale) </p>
+
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00026">26</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa70ca0267fa285d53e77f802a0af30b2" name="aa70ca0267fa285d53e77f802a0af30b2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa70ca0267fa285d53e77f802a0af30b2">&#9670;&#160;</a></span>ReservoirModule_Web()</h2>
@@ -199,13 +211,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>constructor </p>
-<p>Constructor, creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events. </p>
-<p>&lt; The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name</p>
+<p>Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") The name is also used as the wireless pipe address </td></tr>
+    <tr><td class="paramname">Parent</td><td>The Main module that owns the wireless transmitter </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the Reservoir module </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">12</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00014">14</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00041">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00039">Parent</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">updateCommands()</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00040">WirelessChannel</a>.</p>
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00063">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00061">Parent</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00188">updateCommands()</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00062">WirelessChannel</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -242,14 +260,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Process commands received from MQTT subscription or from the ESP-link website. </p>
-<p>&lt; When a button is pressed on the website</p>
+<p>Processes the commands received from the MQTT subscription or from the ESP-link website. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command, not used </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00041">41</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00040">40</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00005">ReservoirCommand1ToSend</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00032">SyncRequested</a>.</p>
+<p class="reference">References <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00010">ReservoirCommand1ToSend</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00054">SyncRequested</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -281,15 +306,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Report the current state, every child must implement it. </p>
-<p>Logs the start of the JSON report: {"Name":{.</p>
-<dl class="section attention"><dt>Attention</dt><dd>Child classes usually replace this with their complete report </dd></dl>
+<p>Reports the current state in JSON format to the serial output. </p>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">23</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00025">25</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00100">ReservoirResponse::AirTemperature</a>, <a class="el" href="Helpers_8cpp_source.html#l00017">appendField()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00101">ReservoirResponse::Humidity</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00033">OnlineStatus</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00095">ReservoirResponse::PH</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00006">ReservoirResponse1Received</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00096">ReservoirResponse::TDS</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00099">ReservoirResponse::WaterTemperature</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00097">ReservoirResponse::Weight</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00098">ReservoirResponse::WeightWR</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00100">ReservoirResponse::AirTemperature</a>, <a class="el" href="Helpers_8cpp_source.html#l00017">appendField()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00101">ReservoirResponse::Humidity</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00055">OnlineStatus</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00095">ReservoirResponse::PH</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00011">ReservoirResponse1Received</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00096">ReservoirResponse::TDS</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00099">ReservoirResponse::WaterTemperature</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00097">ReservoirResponse::Weight</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00098">ReservoirResponse::WeightWR</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -321,13 +344,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every second. </p>
+<p>Starts a message exchange if one was requested. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00064">64</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00063">63</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">sendMessages()</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00032">SyncRequested</a>.</p>
+<p class="reference">References <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">sendMessages()</a>, and <a class="el" href="ReservoirModule__Web_8h_source.html#l00054">SyncRequested</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -359,13 +382,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every five seconds. </p>
+<p>Starts a message exchange with the module. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00073">73</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00072">72</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">sendMessages()</a>.</p>
+<p class="reference">References <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -389,13 +412,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Updates the command sent to the remote Reservoir <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> wirelessly. </p>
+<p>Updates the content of the module command sent to the module: time and logging settings. </p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">198</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00188">188</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00039">Parent</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00003">ReservoirModuleCommand1ToSend</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00061">Parent</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00008">ReservoirModuleCommand1ToSend</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">ReservoirModule_Web()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00014">ReservoirModule_Web()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -419,15 +442,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Exchange messages with the Reservoir module. </p>
-<p>&lt; special Command, resets communication to first message</p>
-<p>&lt; No acknowledgement: skip the rest, try again at the next refresh</p>
+<p>Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a message. </p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">81</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">77</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ReservoirModule__Web_8h_source.html#l00034">LinkUp</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00005">ReservoirCommand1ToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00003">ReservoirModuleCommand1ToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00007">ReservoirResetToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">updateCommands()</a>.</p>
+<p class="reference">References <a class="el" href="ReservoirModule__Web_8h_source.html#l00056">LinkUp</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00010">ReservoirCommand1ToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00008">ReservoirModuleCommand1ToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">ReservoirResetToSend</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00188">updateCommands()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00073">refresh_FiveSec()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00064">refresh_Sec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00072">refresh_FiveSec()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00063">refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -460,17 +481,21 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Send a single command and process the Response received in the Acknowledgement package. </p>
-<p>&lt; Zero padded copy: the radio sends 32 bytes, the structs are shorter</p>
-<p>&lt; Dump all previously received but unprocessed messages</p>
-<p>&lt; Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)</p>
-<p>&lt; Force another message exchange when a command is active</p>
+<p>Sends a single command and processes the response received in the Acknowledgement package. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">CommandToSend</td><td>Pointer to the command struct, the first byte is its SequenceID </td></tr>
+    <tr><td class="paramname">CommandSize</td><td>Size of the command struct in bytes, limited to WirelessPayloadSize </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>SequenceID of the received response, ReservoirMessages::ReservoirReset if there was no response </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">96</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">89</a> of file <a class="el" href="ReservoirModule__Web_8cpp_source.html">ReservoirModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00036">LastResponseReceived</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00034">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00033">OnlineStatus</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00039">Parent</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00035">ReceivedResponse</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00005">ReservoirCommand1ToSend</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00019">ReservoirModuleResponse1</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00004">ReservoirModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00022">ReservoirReset</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00021">ReservoirResponse1</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00006">ReservoirResponse1Received</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00032">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00029">toText_reservoirSequenceID()</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00040">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00058">LastResponseReceived</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00056">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00055">OnlineStatus</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00061">Parent</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00057">ReceivedResponse</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00010">ReservoirCommand1ToSend</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00019">ReservoirModuleResponse1</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00009">ReservoirModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00022">ReservoirReset</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00021">ReservoirResponse1</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00011">ReservoirResponse1Received</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00054">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00029">toText_reservoirSequenceID()</a>, <a class="el" href="ReservoirModule__Web_8h_source.html#l00062">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -505,9 +530,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00032">32</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p>Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second. </p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00041">commandEvent()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00064">refresh_Sec()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00054">54</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00040">commandEvent()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00063">refresh_Sec()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -533,9 +560,9 @@ Here is the caller graph for this function:</div>
 
 <p>Start in Offline state, a successful sync will set this to true. </p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00033">33</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00055">55</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">report()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00025">report()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -561,9 +588,9 @@ Here is the caller graph for this function:</div>
 
 <p>Result of the last wireless write(): false when the module did not acknowledge the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00034">34</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00056">56</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00081">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00077">sendMessages()</a>.</p>
 
 </div>
 </div>
@@ -589,9 +616,9 @@ Here is the caller graph for this function:</div>
 
 <p>Data sent back in the acknowledgement. </p>
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00035">35</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00057">57</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -615,9 +642,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00036">36</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p>Timestamp of the last response received. </p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00058">58</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -641,9 +670,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00039">39</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p>The Main module that owns the wireless transmitter. </p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">ReservoirModule_Web()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00061">61</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00014">ReservoirModule_Web()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00188">updateCommands()</a>.</p>
 
 </div>
 </div>
@@ -667,9 +698,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00040">40</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p>Wireless pipe address of the module (5 bytes + null terminator), copied from the Name. </p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">ReservoirModule_Web()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00062">62</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00014">ReservoirModule_Web()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00089">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -693,9 +726,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00041">41</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+<p>Stored settings of the Reservoir module. </p>
 
-<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00012">ReservoirModule_Web()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ReservoirModule__Web_8h_source.html#l00063">63</a> of file <a class="el" href="ReservoirModule__Web_8h_source.html">ReservoirModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00014">ReservoirModule_Web()</a>.</p>
 
 </div>
 </div>

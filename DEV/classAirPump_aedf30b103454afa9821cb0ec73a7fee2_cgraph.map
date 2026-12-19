@@ -1,5 +1,5 @@
 <map id="AirPump::AirPump" name="AirPump::AirPump">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,145,60"/>
+<area shape="rect" id="Node000001" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="5,32,145,60"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="201,5,348,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,34,188,30,183,32,146,39"/>
 <area shape="rect" id="Node000005" href="$classAirPump.html#a1ddf4b37cff43430563de75c2c50b9cf" title="Sets the relay according to State." alt="" coords="193,57,356,85"/>

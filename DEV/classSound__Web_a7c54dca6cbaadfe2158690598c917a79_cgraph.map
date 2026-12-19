@@ -1,10 +1,10 @@
 <map id="Sound_Web::refresh_Sec" name="Sound_Web::refresh_Sec">
-<area shape="rect" id="Node000001" title="Called every second." alt="" coords="5,92,186,120"/>
-<area shape="rect" id="Node000002" href="$classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" title=" " alt="" coords="246,65,366,93"/>
+<area shape="rect" id="Node000001" title="Plays the queued sounds, then the easter egg if it was requested." alt="" coords="5,92,186,120"/>
+<area shape="rect" id="Node000002" href="$classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" title="Plays the easter egg melody. Blocking, resets the watchdog after every note." alt="" coords="246,65,366,93"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,92,233,88,228,90,187,97"/>
-<area shape="rect" id="Node000007" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Called every second." alt="" coords="234,117,379,145"/>
+<area shape="rect" id="Node000007" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Plays the queued sounds." alt="" coords="234,117,379,145"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="186,114,221,120,215,121,187,119"/>
-<area shape="rect" id="Node000003" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Hz, milliseconds. Blocking." alt="" coords="803,116,902,144"/>
+<area shape="rect" id="Node000003" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Plays a tone with the piezo buzzer." alt="" coords="803,116,902,144"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,62,374,41,426,24,519,8,594,4,630,8,668,17,756,50,796,74,830,106,825,104,793,79,754,55,666,22,629,14,594,9,520,13,428,30,376,46,333,67"/>
 <area shape="rect" id="Node000004" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="428,39,577,66"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="366,68,416,64,411,65,367,74"/>

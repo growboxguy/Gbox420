@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Send a single command and process the Response received in the Acknowledgement package.">
+<g id="a_Node000001"><a xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="#999999" stroke="#666666" points="124.75,-105.12 0,-105.12 0,-71.62 124.75,-71.62 124.75,-105.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-91.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="62.38" y="-78.88" font-family="Helvetica,sans-Serif" font-size="10.00">::sendCommand</text>

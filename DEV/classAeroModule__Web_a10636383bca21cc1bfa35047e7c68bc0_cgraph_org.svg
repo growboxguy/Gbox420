@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="constructor">
+<g id="a_Node000001"><a xlink:title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,...">
 <polygon fill="#999999" stroke="#666666" points="191.5,-59.75 0,-59.75 0,-39 191.5,-39 191.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="95.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::AeroModule_Web</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" target="_top" xlink:title="Constructor, only child classes can construct it.">
 <polygon fill="white" stroke="#666666" points="407,-59.75 244,-59.75 244,-39 407,-39 407,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="325.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::Common_Web</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Update the wireless command content.">
+<g id="a_Node000006"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Updates the content of the commands sent to the module: time, logging settings, day mode,...">
 <polygon fill="white" stroke="#666666" points="423.5,-20.75 227.5,-20.75 227.5,0 423.5,0 423.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="325.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::updateCommands</text>
 </a>

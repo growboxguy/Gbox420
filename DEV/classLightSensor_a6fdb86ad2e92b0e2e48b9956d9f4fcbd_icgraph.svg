@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classLightSensor.html#adf41d50bec6456ac597db3fcccf0ba81" target="_top" xlink:title="Called every five seconds.">
+<g id="a_Node000002"><a xlink:href="classLightSensor.html#adf41d50bec6456ac597db3fcccf0ba81" target="_top" xlink:title="Takes a new reading.">
 <polygon fill="white" stroke="#666666" points="113.5,-33.5 0,-33.5 0,0 113.5,0 113.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">LightSensor::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="56.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>

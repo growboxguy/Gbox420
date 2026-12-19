@@ -1,8 +1,8 @@
 <map id="Lights::Lights" name="Lights::Lights">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,113,85"/>
+<area shape="rect" id="Node000001" title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and..." alt="" coords="5,57,113,85"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="166,5,313,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,54,177,36,172,39,111,59"/>
-<area shape="rect" id="Node000005" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="161,57,318,85"/>
+<area shape="rect" id="Node000005" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="161,57,318,85"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="113,69,147,70,142,72,114,74"/>
 <area shape="rect" id="Node000007" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="366,109,516,137"/>
 <area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="111,83,161,94,259,107,353,118,348,118,258,113,160,99,111,88"/>

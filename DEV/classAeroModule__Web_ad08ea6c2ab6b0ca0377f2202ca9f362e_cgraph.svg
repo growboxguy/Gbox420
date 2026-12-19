@@ -58,7 +58,7 @@ var sectionId = 'dynsection-6';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Refresh state, Called every five seconds.">
+<g id="a_Node000001"><a xlink:title="Starts a message exchange with the module.">
 <polygon fill="#999999" stroke="#666666" points="141.25,-85.12 0,-85.12 0,-51.62 141.25,-51.62 141.25,-85.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-71.62" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="70.62" y="-58.88" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -68,7 +68,7 @@ var sectionId = 'dynsection-6';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchange messages with the wireless Aeroponics module.">
+<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a...">
 <polygon fill="white" stroke="#666666" points="356,-78.75 177.25,-78.75 177.25,-58 356,-58 356,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="266.62" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendMessages</text>
 </a>
@@ -86,7 +86,7 @@ var sectionId = 'dynsection-6';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Send a command message and process the response message.">
+<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="580.12,-98.75 399.88,-98.75 399.88,-78 580.12,-78 580.12,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="490" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendCommand</text>
 </a>
@@ -104,7 +104,7 @@ var sectionId = 'dynsection-6';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Update the wireless command content.">
+<g id="a_Node000010"><a xlink:href="classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" target="_top" xlink:title="Updates the content of the commands sent to the module: time, logging settings, day mode,...">
 <polygon fill="white" stroke="#666666" points="588,-59.75 392,-59.75 392,-39 588,-39 588,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="490" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::updateCommands</text>
 </a>

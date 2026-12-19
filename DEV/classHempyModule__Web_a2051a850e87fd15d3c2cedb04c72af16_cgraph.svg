@@ -58,7 +58,7 @@ var sectionId = 'dynsection-6';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called every five seconds.">
+<g id="a_Node000001"><a xlink:title="Starts a message exchange with the module.">
 <polygon fill="#999999" stroke="#666666" points="154,-107.12 0,-107.12 0,-73.62 154,-73.62 154,-107.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-93.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-80.88" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -68,7 +68,7 @@ var sectionId = 'dynsection-6';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" target="_top" xlink:title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess...">
 <polygon fill="white" stroke="#666666" points="381.5,-100.75 190,-100.75 190,-80 381.5,-80 381.5,-100.75"/>
 <text xml:space="preserve" text-anchor="middle" x="285.75" y="-87.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::sendMessages</text>
 </a>
@@ -86,7 +86,7 @@ var sectionId = 'dynsection-6';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" target="_top" xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="white" stroke="#666666" points="618.38,-120.75 425.38,-120.75 425.38,-100 618.38,-100 618.38,-120.75"/>
 <text xml:space="preserve" text-anchor="middle" x="521.88" y="-107.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::sendCommand</text>
 </a>
@@ -104,7 +104,7 @@ var sectionId = 'dynsection-6';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="classHempyModule__Web.html#aea8051a4d58d6f0c7157cf9a36a95b9a" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="classHempyModule__Web.html#aea8051a4d58d6f0c7157cf9a36a95b9a" target="_top" xlink:title="Updates the content of the commands sent to the module: time, logging settings, stored settings of bo...">
 <polygon fill="white" stroke="#666666" points="626.25,-81.75 417.5,-81.75 417.5,-61 626.25,-61 626.25,-81.75"/>
 <text xml:space="preserve" text-anchor="middle" x="521.88" y="-68.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::updateCommands</text>
 </a>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-6';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classHempyModule__Web.html#a819f1f5b59cf65f8d02c858a185cc609" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classHempyModule__Web.html#a819f1f5b59cf65f8d02c858a185cc609" target="_top" xlink:title="Clears the pending request flags of a bucket command.">
 <polygon fill="white" stroke="#666666" points="842.5,-150.12 662.25,-150.12 662.25,-116.62 842.5,-116.62 842.5,-150.12"/>
 <text xml:space="preserve" text-anchor="start" x="670.25" y="-136.62" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::dropPending</text>
 <text xml:space="preserve" text-anchor="middle" x="752.38" y="-123.88" font-family="Helvetica,sans-Serif" font-size="10.00">Commands</text>

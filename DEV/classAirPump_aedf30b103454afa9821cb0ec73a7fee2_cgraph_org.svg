@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues.">
 <polygon fill="#999999" stroke="#666666" points="104.5,-39.75 0,-39.75 0,-19 104.5,-19 104.5,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="52.25" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::AirPump</text>
 </a>

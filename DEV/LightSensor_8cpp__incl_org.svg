@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the LightSensor class, documented in LightSensor.h.">
 <polygon fill="#999999" stroke="#666666" points="261.41,-430.75 84.16,-430.75 84.16,-397.25 261.41,-397.25 261.41,-430.75"/>
 <text xml:space="preserve" text-anchor="start" x="92.16" y="-417.25" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="172.79" y="-404.5" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/LightSensor.cpp</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="LightSensor_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="LightSensor_8h.html" target="_top" xlink:title="LM393 light sensor with analog and digital output.">
 <polygon fill="white" stroke="#666666" points="213.41,-361.25 132.16,-361.25 132.16,-340.5 213.41,-340.5 213.41,-361.25"/>
 <text xml:space="preserve" text-anchor="middle" x="172.79" y="-347.75" font-family="Helvetica,sans-Serif" font-size="10.00">LightSensor.h</text>
 </a>
@@ -39,7 +39,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="231.41,-191 144.16,-191 144.16,-170.25 231.41,-170.25 231.41,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="227.29,-247.75 148.29,-247.75 148.29,-227 227.29,-227 227.29,-247.75"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">420Module.h</text>
 </a>
@@ -75,7 +75,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="Lights_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="Lights_8h.html" target="_top" xlink:title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">
 <polygon fill="white" stroke="#666666" points="254.91,-304.5 200.66,-304.5 200.66,-283.75 254.91,-283.75 254.91,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="227.79" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">Lights.h</text>
 </a>

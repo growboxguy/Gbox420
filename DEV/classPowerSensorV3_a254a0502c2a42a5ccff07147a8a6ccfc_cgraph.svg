@@ -58,7 +58,7 @@ var sectionId = 'dynsection-2';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: opens the serial port and subscribes to the report and five second refresh queues.">
 <polygon fill="#999999" stroke="#666666" points="173.5,-77.63 0,-77.63 0,-56.88 173.5,-56.88 173.5,-77.63"/>
 <text xml:space="preserve" text-anchor="middle" x="86.75" y="-64.13" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::PowerSensorV3</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-2';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classModule.html#a2dffaa526893d852b722cf890a6821c6" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classModule.html#a2dffaa526893d852b722cf890a6821c6" target="_top" xlink:title="Subscribe to refresh_FiveSec() calls.">
 <polygon fill="white" stroke="#666666" points="365,-39 209.5,-39 209.5,-5.5 365,-5.5 365,-39"/>
 <text xml:space="preserve" text-anchor="start" x="217.5" y="-25.5" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToRefreshQueue</text>
 <text xml:space="preserve" text-anchor="middle" x="287.25" y="-12.75" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -104,7 +104,7 @@ var sectionId = 'dynsection-2';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title="Subscribe to report() calls.">
 <polygon fill="white" stroke="#666666" points="362.38,-77.63 212.12,-77.63 212.12,-56.88 362.38,-56.88 362.38,-77.63"/>
 <text xml:space="preserve" text-anchor="middle" x="287.25" y="-64.13" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToReportQueue</text>
 </a>
@@ -167,7 +167,7 @@ var sectionId = 'dynsection-2';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title="Adds a component to a queue.">
 <polygon fill="white" stroke="#666666" points="519,-39.63 401,-39.63 401,-18.88 519,-18.88 519,-39.63"/>
 <text xml:space="preserve" text-anchor="middle" x="460" y="-26.13" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToQueue</text>
 </a>

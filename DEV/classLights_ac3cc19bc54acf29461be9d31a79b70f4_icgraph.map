@@ -1,6 +1,6 @@
 <map id="Lights::setOnHour" name="Lights::setOnHour">
 <area shape="rect" id="Node000001" title="Limited to 0&#45;23." alt="" coords="446,5,583,33"/>
-<area shape="rect" id="Node000002" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,5,211,33"/>
+<area shape="rect" id="Node000002" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,5,211,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,21,211,22,211,17,432,17"/>
 <area shape="rect" id="Node000003" href="$classLights.html#ad6825b1fea24de32e1858a54954ed225" title="Format: hhmm (24h), example: 0420. Invalid input is ignored." alt="" coords="259,31,398,58"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="433,30,399,38,398,32,428,31"/>

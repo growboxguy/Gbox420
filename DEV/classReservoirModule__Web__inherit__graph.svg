@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="This class represents the website component of a ReservoirModule.">
 <polygon fill="#999999" stroke="none" points="136.5,-288.75 0,-288.75 0,0 136.5,0 136.5,-288.75"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-275.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-0';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="none" points="120.38,-412.5 16.12,-412.5 16.12,-324.75 120.38,-324.75 120.38,-412.5"/>
 <text xml:space="preserve" text-anchor="start" x="33" y="-399" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web</text>
 <text xml:space="preserve" text-anchor="start" x="66.75" y="-382.25" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

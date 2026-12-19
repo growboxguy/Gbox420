@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; DHT11 or DHT22 digital humidity and temperature sensor">
+<g id="a_Node000001"><a xlink:title="Temperature and humidity sensor (DHT11 / DHT22).">
 <polygon fill="#999999" stroke="none" points="210.88,-171.5 102.12,-171.5 102.12,0 210.88,0 210.88,-171.5"/>
 <text xml:space="preserve" text-anchor="start" x="129.5" y="-158" font-family="Helvetica,sans-Serif" font-size="10.00">DHTSensor</text>
 <text xml:space="preserve" text-anchor="start" x="155" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

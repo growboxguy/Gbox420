@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classLights.html#afa7da12d1c3c6646a547220f34c90bd3" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classLights.html#afa7da12d1c3c6646a547220f34c90bd3" target="_top" xlink:title="Timer OFF time as hh:mm text.">
 <polygon fill="white" stroke="#666666" points="126.25,-59.75 0,-59.75 0,-39 126.25,-39 126.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="63.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::getOffTimeText</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classLights.html#a5e2894e6935173e46c8d70f4bc7d36ed" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classLights.html#a5e2894e6935173e46c8d70f4bc7d36ed" target="_top" xlink:title="Timer ON time as hh:mm text.">
 <polygon fill="white" stroke="#666666" points="125.88,-20.75 0.38,-20.75 0.38,0 125.88,0 125.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="63.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::getOnTimeText</text>
 </a>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Enables or disables the timer.">
 <polygon fill="#999999" stroke="#666666" points="122.5,-96.75 0,-96.75 0,-76 122.5,-76 122.5,-96.75"/>
 <text xml:space="preserve" text-anchor="middle" x="61.25" y="-83.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" target="_top" xlink:title="Plays the on or off sound, if a Sound component is present.">
 <polygon fill="white" stroke="#666666" points="581.88,-96.75 479.62,-96.75 479.62,-76 581.88,-76 581.88,-96.75"/>
 <text xml:space="preserve" text-anchor="middle" x="530.75" y="-83.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::playSound</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="428.25,-173.75 310.25,-173.75 310.25,-153 428.25,-153 428.25,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="369.25" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -155,7 +155,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000008"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="589.75,-211.75 471.75,-211.75 471.75,-191 589.75,-191 589.75,-211.75"/>
 <text xml:space="preserve" text-anchor="middle" x="530.75" y="-198.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>

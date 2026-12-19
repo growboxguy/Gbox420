@@ -1,6 +1,6 @@
 <map id="ReservoirModule_Web::commandEvent" name="ReservoirModule_Web::commandEvent">
-<area shape="rect" id="Node000001" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="5,49,172,94"/>
-<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title=" " alt="" coords="220,5,384,33"/>
+<area shape="rect" id="Node000001" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,49,172,94"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="220,5,384,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,48,230,36,225,38,173,53"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="223,57,381,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,69,210,71,204,72,172,74"/>

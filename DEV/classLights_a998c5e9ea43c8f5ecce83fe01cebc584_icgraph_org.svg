@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Plays the on or off sound, if a Sound component is present.">
 <polygon fill="#999999" stroke="#666666" points="767.75,-174.14 665.5,-174.14 665.5,-153.39 767.75,-153.39 767.75,-174.14"/>
 <text xml:space="preserve" text-anchor="middle" x="716.62" y="-160.64" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::playSound</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="629.5,-174.14 511.5,-174.14 511.5,-153.39 629.5,-153.39 629.5,-174.14"/>
 <text xml:space="preserve" text-anchor="middle" x="570.5" y="-160.64" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title="Enables or disables the timer.">
 <polygon fill="white" stroke="#666666" points="312.5,-193.14 190,-193.14 190,-172.39 312.5,-172.39 312.5,-193.14"/>
 <text xml:space="preserve" text-anchor="middle" x="251.25" y="-179.64" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000003"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Handles the commands of the lights.">
 <polygon fill="white" stroke="#666666" points="154,-117.14 0,-117.14 0,-96.39 154,-96.39 154,-117.14"/>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-103.64" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::commandEvent</text>
 </a>

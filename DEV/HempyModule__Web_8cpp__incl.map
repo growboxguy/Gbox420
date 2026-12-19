@@ -1,18 +1,18 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/HempyModule_Web.cpp" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/HempyModule_Web.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="577,5,814,67"/>
-<area shape="rect" id="Node000002" href="$HempyModule__Web_8h.html" title=" " alt="" coords="614,115,777,143"/>
+<area shape="rect" id="Node000001" title="Implementation of the HempyModule_Web class, documented in HempyModule_Web.h." alt="" coords="577,5,814,67"/>
+<area shape="rect" id="Node000002" href="$HempyModule__Web_8h.html" title="Website component of a Hempy module." alt="" coords="614,115,777,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="697,65,698,100,693,98,695,70"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="526,620,612,648"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="739,141,791,162,845,194,869,215,888,239,900,266,905,296,905,475,903,497,897,517,875,551,842,578,802,598,757,613,711,623,628,633,627,628,710,618,756,608,800,593,839,573,871,548,892,515,898,496,900,475,900,296,895,267,883,241,865,219,842,199,789,167,739,146"/>
-<area shape="rect" id="Node000004" href="$420Common__Web_8h.html" title=" " alt="" coords="577,359,814,404"/>
+<area shape="rect" id="Node000004" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="577,359,814,404"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="697,141,698,344,693,342,694,145"/>
-<area shape="rect" id="Node000011" href="$420Module__Web_8h.html" title=" " alt="" coords="331,283,471,311"/>
+<area shape="rect" id="Node000011" href="$420Module__Web_8h.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="331,283,471,311"/>
 <area shape="poly" id="edge17_Node000002_Node000011" title=" " alt="" coords="611,142,510,163,466,177,437,193,424,209,415,228,405,269,401,266,410,227,420,206,434,189,464,172,509,158,616,139"/>
-<area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title=" " alt="" coords="448,191,655,235"/>
+<area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title="Complete Main module with all of its components." alt="" coords="448,191,655,235"/>
 <area shape="poly" id="edge26_Node000002_Node000014" title=" " alt="" coords="670,145,604,185,601,181,675,142"/>
 <area shape="rect" id="Node000016" href="$WirelessCommands__Hempy_8h.html" title="Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiv..." alt="" coords="661,452,824,496"/>
 <area shape="poly" id="edge29_Node000002_Node000016" title=" " alt="" coords="707,140,735,176,770,228,804,291,829,358,834,382,829,405,814,426,795,444,793,440,810,423,824,403,829,382,824,360,799,293,765,231,731,180,706,146"/>
-<area shape="rect" id="Node000005" href="$420Common_8h.html" title=" " alt="" coords="294,460,508,488"/>
+<area shape="rect" id="Node000005" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="294,460,508,488"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="623,405,459,458,457,453,628,403"/>
 <area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="416,486,547,609,542,609,414,491"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="255,696,339,723"/>
@@ -38,7 +38,7 @@
 <area shape="poly" id="edge22_Node000011_Node000009" title=" " alt="" coords="328,303,299,310,266,321,236,337,213,361,202,382,200,404,204,428,214,451,242,496,274,533,269,533,238,499,209,454,199,429,195,405,197,380,208,357,233,333,264,316,297,305,333,300"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="222,368,276,395"/>
 <area shape="poly" id="edge20_Node000011_Node000012" title=" " alt="" coords="375,313,289,361,288,362,285,358,286,357,379,310"/>
-<area shape="rect" id="Node000013" href="$420Module_8h.html" title=" " alt="" coords="299,368,503,395"/>
+<area shape="rect" id="Node000013" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="299,368,503,395"/>
 <area shape="poly" id="edge24_Node000011_Node000013" title=" " alt="" coords="402,309,404,353,399,351,400,314"/>
 <area shape="poly" id="edge25_Node000013_Node000005" title=" " alt="" coords="402,393,404,446,399,444,400,398"/>
 <area shape="poly" id="edge27_Node000014_Node000011" title=" " alt="" coords="510,238,440,278,437,274,514,234"/>

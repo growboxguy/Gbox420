@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000001"><a xlink:title="Log the last readings in JSON format.">
 <polygon fill="#999999" stroke="#666666" points="127,-156.75 0,-156.75 0,-136 127,-136 127,-156.75"/>
 <text xml:space="preserve" text-anchor="middle" x="63.5" y="-143.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::report</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" target="_top" xlink:title="Current in A as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="344.38,-254.75 174.62,-254.75 174.62,-234 344.38,-234 344.38,-254.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-241.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getCurrentText</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classPowerSensorV3.html#a1403859babcd38ca0fb6adb9bad09cbf" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classPowerSensorV3.html#a1403859babcd38ca0fb6adb9bad09cbf" target="_top" xlink:title="Total consumption in kWh as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="343.25,-215.75 175.75,-215.75 175.75,-195 343.25,-195 343.25,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getEnergyText</text>
 </a>
@@ -85,7 +85,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classPowerSensorV3.html#a6b05ebf74a0ad2d30f619bee5b77773c" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classPowerSensorV3.html#a6b05ebf74a0ad2d30f619bee5b77773c" target="_top" xlink:title="Frequency in Hz as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="351.5,-176.75 167.5,-176.75 167.5,-156 351.5,-156 351.5,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getFrequencyText</text>
 </a>
@@ -103,7 +103,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classPowerSensorV3.html#a0799057ba96ffc74b372b88d94874d33" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classPowerSensorV3.html#a0799057ba96ffc74b372b88d94874d33" target="_top" xlink:title="Power factor as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="356,-137.75 163,-137.75 163,-117 356,-117 356,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getPowerFactorText</text>
 </a>
@@ -121,7 +121,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classPowerSensorV3.html#ae39eb1d040e88a70bc66baf5eebac557" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="classPowerSensorV3.html#ae39eb1d040e88a70bc66baf5eebac557" target="_top" xlink:title="Power in W as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="341.38,-98.75 177.62,-98.75 177.62,-78 341.38,-78 341.38,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getPowerText</text>
 </a>
@@ -139,7 +139,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" target="_top" xlink:title="Voltage in V as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="344.75,-59.75 174.25,-59.75 174.25,-39 344.75,-39 344.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="259.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::getVoltageText</text>
 </a>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-11';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Send a command message and process the response message.">
+<g id="a_Node000001"><a xlink:title="Sends a single command and processes the response received in the Acknowledgement package.">
 <polygon fill="#999999" stroke="#666666" points="594.75,-42.75 414.5,-42.75 414.5,-22 594.75,-22 594.75,-42.75"/>
 <text xml:space="preserve" text-anchor="middle" x="504.62" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendCommand</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-11';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchange messages with the wireless Aeroponics module.">
+<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" target="_top" xlink:title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a...">
 <polygon fill="white" stroke="#666666" points="378.5,-42.75 199.75,-42.75 199.75,-22 378.5,-22 378.5,-42.75"/>
 <text xml:space="preserve" text-anchor="middle" x="289.12" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::sendMessages</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-11';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" target="_top" xlink:title="Refresh state, Called every five seconds.">
+<g id="a_Node000003"><a xlink:href="classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" target="_top" xlink:title="Starts a message exchange with the module.">
 <polygon fill="white" stroke="#666666" points="152.5,-72.12 11.25,-72.12 11.25,-38.62 152.5,-38.62 152.5,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="19.25" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::refresh</text>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">_FiveSec</text>
@@ -104,7 +104,7 @@ var sectionId = 'dynsection-11';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" target="_top" xlink:title="Refresh state, Called every second.">
+<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" target="_top" xlink:title="Starts a message exchange if one was requested.">
 <polygon fill="white" stroke="#666666" points="163.75,-20.75 0,-20.75 0,0 163.75,0 163.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::refresh_Sec</text>
 </a>

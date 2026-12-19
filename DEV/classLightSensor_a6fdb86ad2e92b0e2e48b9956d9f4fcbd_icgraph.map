@@ -1,5 +1,5 @@
 <map id="LightSensor::readLight" name="LightSensor::readLight">
 <area shape="rect" id="Node000001" title="Analog reading, inverted so that higher = brighter." alt="" coords="205,14,371,42"/>
-<area shape="rect" id="Node000002" href="$classLightSensor.html#adf41d50bec6456ac597db3fcccf0ba81" title="Called every five seconds." alt="" coords="5,5,157,50"/>
+<area shape="rect" id="Node000002" href="$classLightSensor.html#adf41d50bec6456ac597db3fcccf0ba81" title="Takes a new reading." alt="" coords="5,5,157,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,28,157,30,157,25,192,27"/>
 </map>

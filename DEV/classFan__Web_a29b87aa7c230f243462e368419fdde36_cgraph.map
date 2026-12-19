@@ -1,20 +1,20 @@
 <map id="Fan_Web::commandEvent" name="Fan_Web::commandEvent">
-<area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="5,107,194,134"/>
-<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title=" " alt="" coords="242,5,406,33"/>
+<area shape="rect" id="Node000001" title="Handles the commands of the fan." alt="" coords="5,107,194,134"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="242,5,406,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,104,241,49,273,38,268,41,243,54,130,108"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="454,60,612,88"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,103,241,93,440,77,436,80,242,98,174,109"/>
-<area shape="rect" id="Node000006" href="$classFan.html#ad462f4c80b5024a1266e0a070527425e" title=" " alt="" coords="253,107,395,134"/>
+<area shape="rect" id="Node000006" href="$classFan.html#ad462f4c80b5024a1266e0a070527425e" title="Turns the fan on at high speed." alt="" coords="253,107,395,134"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="194,118,240,120,235,121,195,123"/>
-<area shape="rect" id="Node000010" href="$classFan.html#a817f97adfe3990ef302f49359b3237f7" title=" " alt="" coords="255,159,393,186"/>
+<area shape="rect" id="Node000010" href="$classFan.html#a817f97adfe3990ef302f49359b3237f7" title="Turns the fan on at low speed." alt="" coords="255,159,393,186"/>
 <area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="163,132,248,154,243,156,163,138"/>
-<area shape="rect" id="Node000011" href="$classFan.html#af5a22c8800d5a4f3295f44a313af71d2" title=" " alt="" coords="275,211,372,238"/>
+<area shape="rect" id="Node000011" href="$classFan.html#af5a22c8800d5a4f3295f44a313af71d2" title="Turns the fan off." alt="" coords="275,211,372,238"/>
 <area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="124,132,178,163,243,195,263,206,258,205,241,200,175,168,123,137"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="687,63,786,90"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="612,72,674,75,669,76,613,78"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="861,63,953,90"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="787,74,848,76,843,77,787,79"/>
-<area shape="rect" id="Node000007" href="$classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" title=" " alt="" coords="478,152,589,180"/>
+<area shape="rect" id="Node000007" href="$classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" title="Stores the new state, applies it to the relays, logs it and plays a sound." alt="" coords="478,152,589,180"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="391,132,465,150,460,151,391,138"/>
 <area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="566,149,687,98,692,96,568,154"/>
 <area shape="rect" id="Node000008" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="660,127,813,154"/>

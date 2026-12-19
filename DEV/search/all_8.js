@@ -25,7 +25,7 @@ var searchData=
   ['hempybucketresponse2_22',['HempyBucketResponse2',['../structHempyBucketResponse2.html',1,'HempyBucketResponse2'],['../structHempyBucketResponse2.html#af7f62c0b2bbae89129754444cde8b815',1,'HempyBucketResponse2::HempyBucketResponse2()']]],
   ['hempycommontemplate_23',['HempyCommonTemplate',['../structHempyCommonTemplate.html',1,'HempyCommonTemplate'],['../structHempyCommonTemplate.html#a72699309ab1a8ba01c1e42eb19f8ed4a',1,'HempyCommonTemplate::HempyCommonTemplate()']]],
   ['hempymessages_24',['HempyMessages',['../WirelessCommands__Hempy_8h.html#aaa3ca1858fc5121de7221e922e9dcee6',1,'WirelessCommands_Hempy.h']]],
-  ['hempymodule1_25',['HempyModule1',['../structSettings.html#a8aad5f767d357df44327a0d67b48568c',1,'Settings::HempyModule1'],['../classMainModule.html#a0c7db2f18baf4561ad690349c66bab6b',1,'MainModule::HempyModule1']]],
+  ['hempymodule1_25',['HempyModule1',['../structSettings.html#a8aad5f767d357df44327a0d67b48568c',1,'Settings::HempyModule1'],['../classMainModule.html#ab7989056d7fada067577917bdbeb1f2f',1,'MainModule::HempyModule1']]],
   ['hempymodule_5fweb_26',['HempyModule_Web',['../classHempyModule__Web.html',1,'HempyModule_Web'],['../classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31',1,'HempyModule_Web::HempyModule_Web()']]],
   ['hempymodule_5fweb_2ecpp_27',['HempyModule_Web.cpp',['../HempyModule__Web_8cpp.html',1,'']]],
   ['hempymodule_5fweb_2eh_28',['HempyModule_Web.h',['../HempyModule__Web_8h.html',1,'']]],

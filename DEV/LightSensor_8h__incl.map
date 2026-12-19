@@ -1,10 +1,10 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components/LightSensor.h" name="Gbox420_Mega_Main_ESPHome/src/Components/LightSensor.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="120,5,351,50"/>
-<area shape="rect" id="Node000002" href="$420Common_8h.html" title=" " alt="" coords="198,249,314,277"/>
+<area shape="rect" id="Node000001" title="LM393 light sensor with analog and digital output." alt="" coords="120,5,351,50"/>
+<area shape="rect" id="Node000002" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="198,249,314,277"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,53,207,82,192,120,185,161,187,181,193,200,206,221,225,240,220,240,202,224,188,202,182,182,180,160,187,118,202,80,222,48"/>
-<area shape="rect" id="Node000009" href="$420Module_8h.html" title=" " alt="" coords="203,174,308,201"/>
+<area shape="rect" id="Node000009" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="203,174,308,201"/>
 <area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="239,48,255,158,249,158,237,53"/>
-<area shape="rect" id="Node000010" href="$Lights_8h.html" title=" " alt="" coords="273,98,345,126"/>
+<area shape="rect" id="Node000010" href="$Lights_8h.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming." alt="" coords="273,98,345,126"/>
 <area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="255,48,290,86,284,86,255,53"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="87,476,171,504"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,279,152,297,100,322,51,357,30,378,13,402,9,413,9,423,22,441,45,457,75,471,70,474,42,462,18,445,4,424,3,412,8,399,26,374,47,353,97,317,150,292,202,276"/>

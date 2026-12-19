@@ -1,9 +1,7 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components_Web/Sound_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Components_Web/Sound_Web.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="249,5,505,50"/>
-<area shape="rect" id="Node000002" href="$Sound__Web_8cpp.html" title=" " alt="" coords="5,98,237,160"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="309,55,200,100,198,95,304,57"/>
-<area shape="rect" id="Node000003" href="$420Module__Web_8cpp.html" title=" " alt="" coords="261,98,493,160"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="379,64,379,99,375,96,375,67"/>
-<area shape="rect" id="Node000004" href="$MainModule__Web_8cpp.html" title=" " alt="" coords="517,98,749,160"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="448,53,557,97,552,97,447,59"/>
+<area shape="rect" id="Node000001" title="Sound feedback buzzer with remote commands from ESPHome." alt="" coords="121,5,377,50"/>
+<area shape="rect" id="Node000002" href="$Sound__Web_8cpp.html" title="Implementation of the Sound_Web class, documented in Sound_Web.h." alt="" coords="5,98,237,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,58,161,100,158,95,207,61"/>
+<area shape="rect" id="Node000003" href="$420Module__Web_8cpp.html" title="Implementation of the Module_Web class, documented in 420Module_Web.h." alt="" coords="261,98,493,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="290,57,341,98,335,97,288,62"/>
 </map>

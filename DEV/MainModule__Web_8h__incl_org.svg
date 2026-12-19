@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Complete Main module with all of its components.">
 <polygon fill="#999999" stroke="#666666" points="552.18,-386.75 350.18,-386.75 350.18,-353.25 552.18,-353.25 552.18,-386.75"/>
 <text xml:space="preserve" text-anchor="start" x="358.18" y="-373.25" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="451.18" y="-360.5" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/MainModule_Web.h</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="420Module__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="420Module__Web_8h.html" target="_top" xlink:title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b...">
 <polygon fill="white" stroke="#666666" points="455.8,-317.25 350.55,-317.25 350.55,-296.5 455.8,-296.5 455.8,-317.25"/>
 <text xml:space="preserve" text-anchor="middle" x="403.18" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">420Module_Web.h</text>
 </a>
@@ -147,7 +147,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="375.18,-260.5 197.18,-260.5 197.18,-227 375.18,-227 375.18,-260.5"/>
 <text xml:space="preserve" text-anchor="start" x="205.18" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00">../Components_Web/420Common</text>
 <text xml:space="preserve" text-anchor="middle" x="286.18" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.h</text>
@@ -166,7 +166,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="179.43,-254.12 26.93,-254.12 26.93,-233.38 179.43,-233.38 179.43,-254.12"/>
 <text xml:space="preserve" text-anchor="middle" x="103.18" y="-240.62" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Module.h</text>
 </a>
@@ -265,7 +265,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="242.55,-191 81.8,-191 81.8,-170.25 242.55,-170.25 242.55,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="162.18" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Common.h</text>
 </a>

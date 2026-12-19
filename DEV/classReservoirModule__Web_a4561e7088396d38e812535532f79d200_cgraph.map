@@ -1,8 +1,8 @@
 <map id="ReservoirModule_Web::sendMessages" name="ReservoirModule_Web::sendMessages">
-<area shape="rect" id="Node000001" title="Exchange messages with the Reservoir module." alt="" coords="5,136,172,180"/>
-<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Send a single command and process the Response received in the Acknowledgement package." alt="" coords="220,101,386,146"/>
+<area shape="rect" id="Node000001" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="5,136,172,180"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="220,101,386,146"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,142,207,138,202,140,173,147"/>
-<area shape="rect" id="Node000009" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the command sent to the remote Reservoir Module wirelessly." alt="" coords="220,170,386,215"/>
+<area shape="rect" id="Node000009" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the content of the module command sent to the module: time and logging settings." alt="" coords="220,170,386,215"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="172,169,207,176,202,177,172,174"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="470,5,601,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,98,380,70,433,43,458,37,453,39,435,48,383,75,338,103"/>

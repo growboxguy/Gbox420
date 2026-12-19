@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classModule__Web.html#ae4ed260392a05eb419546e045a7b4815" target="_top" xlink:title="Notifies the subscribed components of an incoming command. Command: combination of the Name of the co...">
+<g id="a_Node000002"><a xlink:href="classModule__Web.html#ae4ed260392a05eb419546e045a7b4815" target="_top" xlink:title="Notifies the subscribed components of an incoming command.">
 <polygon fill="white" stroke="#666666" points="160.75,-33.5 0,-33.5 0,0 160.75,0 160.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">Module_Web::commandEvent</text>
 <text xml:space="preserve" text-anchor="middle" x="80.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Trigger</text>

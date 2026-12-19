@@ -100,7 +100,7 @@ $(function(){initNavTree('classSound__Web.html','','classSound__Web-members'); }
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; <a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> feedback buzzer - remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off, no value toggles), EE (easter egg)  
+<p><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> feedback buzzer - remote commands from ESPHome.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>&gt;</code></p>
@@ -118,18 +118,20 @@ Collaboration diagram for Sound_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a986e9542148fc1fe9b803ea4edc17235" id="r_a986e9542148fc1fe9b803ea4edc17235"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a986e9542148fc1fe9b803ea4edc17235">Sound_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule__Web.html">Module_Web</a> *Parent, <a class="el" href="structSettings_1_1SoundSettings.html">Settings::SoundSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a986e9542148fc1fe9b803ea4edc17235"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: creates the <a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> and subscribes to the command queue of the module.  <br /></td></tr>
 <tr class="memitem:a3c8c19d238e71f783d3400092a7a2f49" id="r_a3c8c19d238e71f783d3400092a7a2f49"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c8c19d238e71f783d3400092a7a2f49">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:a3c8c19d238e71f783d3400092a7a2f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">EE Section, can delete everything below if you need to save space.  <br /></td></tr>
+<tr class="memdesc:a3c8c19d238e71f783d3400092a7a2f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles the commands of the buzzer.  <br /></td></tr>
 <tr class="memitem:a7c54dca6cbaadfe2158690598c917a79" id="r_a7c54dca6cbaadfe2158690598c917a79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c54dca6cbaadfe2158690598c917a79">refresh_Sec</a> () override</td></tr>
-<tr class="memdesc:a7c54dca6cbaadfe2158690598c917a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every second.  <br /></td></tr>
+<tr class="memdesc:a7c54dca6cbaadfe2158690598c917a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the queued sounds, then the easter egg if it was requested.  <br /></td></tr>
 <tr class="memitem:af58ca11637ed77a64410186fdf34ccc5" id="r_af58ca11637ed77a64410186fdf34ccc5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af58ca11637ed77a64410186fdf34ccc5">playEE</a> ()</td></tr>
+<tr class="memdesc:af58ca11637ed77a64410186fdf34ccc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the easter egg melody, played at the next one second refresh.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:adeb42683b28c16201527f5e2f4083922 inherit pub_methods_classCommon" id="r_adeb42683b28c16201527f5e2f4083922"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">refresh_FiveSec</a> ()</td></tr>
@@ -138,29 +140,40 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a780db297fec9aca2c60ee5d61b56d9e1 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every minute.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classSound"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classSound')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classSound.html">Sound</a></td></tr>
 <tr class="memitem:a9432356bb1ba946460c33f286d2b325b inherit pub_methods_classSound" id="r_a9432356bb1ba946460c33f286d2b325b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a9432356bb1ba946460c33f286d2b325b">Sound</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *Parent, <a class="el" href="structSettings_1_1SoundSettings.html">Settings::SoundSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a9432356bb1ba946460c33f286d2b325b inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: registers itself as the sound feedback of the module and subscribes to the report and one second refresh queues.  <br /></td></tr>
 <tr class="memitem:a16d2b9d00dc15b0062a3cb923d29f13a inherit pub_methods_classSound" id="r_a16d2b9d00dc15b0062a3cb923d29f13a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a16d2b9d00dc15b0062a3cb923d29f13a">report</a> () override</td></tr>
-<tr class="memdesc:a16d2b9d00dc15b0062a3cb923d29f13a inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the current state, every child must implement it.  <br /></td></tr>
+<tr class="memdesc:a16d2b9d00dc15b0062a3cb923d29f13a inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the enabled state in JSON format.  <br /></td></tr>
 <tr class="memitem:a93a63a862c3aa1dd50acb0d8eaa61d6c inherit pub_methods_classSound" id="r_a93a63a862c3aa1dd50acb0d8eaa61d6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a93a63a862c3aa1dd50acb0d8eaa61d6c">checkEvents</a> ()</td></tr>
 <tr class="memdesc:a93a63a862c3aa1dd50acb0d8eaa61d6c inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the queued sounds.  <br /></td></tr>
 <tr class="memitem:a038f9173934d27db8004ded6db667df6 inherit pub_methods_classSound" id="r_a038f9173934d27db8004ded6db667df6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a038f9173934d27db8004ded6db667df6">playOnSound</a> ()</td></tr>
+<tr class="memdesc:a038f9173934d27db8004ded6db667df6 inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the rising two tone beep.  <br /></td></tr>
 <tr class="memitem:a53aa4bec2fd464c5149ca30b29b35ac1 inherit pub_methods_classSound" id="r_a53aa4bec2fd464c5149ca30b29b35ac1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1">playOffSound</a> ()</td></tr>
+<tr class="memdesc:a53aa4bec2fd464c5149ca30b29b35ac1 inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the falling two tone beep.  <br /></td></tr>
 <tr class="memitem:a57ec4abf6dddac078b9d2d4f58567ae8 inherit pub_methods_classSound" id="r_a57ec4abf6dddac078b9d2d4f58567ae8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8">playOnOffSound</a> (bool State)</td></tr>
+<tr class="memdesc:a57ec4abf6dddac078b9d2d4f58567ae8 inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues the on or off sound.  <br /></td></tr>
 <tr class="memitem:a6917e650a721b0e7fc6d998edf6a3cf7 inherit pub_methods_classSound" id="r_a6917e650a721b0e7fc6d998edf6a3cf7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7">setSoundOnOff</a> (bool State)</td></tr>
+<tr class="memdesc:a6917e650a721b0e7fc6d998edf6a3cf7 inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the sounds, plays the matching sound and logs the change.  <br /></td></tr>
 <tr class="memitem:ab25a4b0693a77fc374579ca7e2b39a91 inherit pub_methods_classSound" id="r_ab25a4b0693a77fc374579ca7e2b39a91"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#ab25a4b0693a77fc374579ca7e2b39a91">getEnabledState</a> ()</td></tr>
+<tr class="memdesc:ab25a4b0693a77fc374579ca7e2b39a91 inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the sounds are enabled.  <br /></td></tr>
 <tr class="memitem:abbb729ee477b111bf20b3e9f752afaac inherit pub_methods_classSound" id="r_abbb729ee477b111bf20b3e9f752afaac"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#abbb729ee477b111bf20b3e9f752afaac">getEnabledStateText</a> ()</td></tr>
+<tr class="memdesc:abbb729ee477b111bf20b3e9f752afaac inherit pub_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enabled state as text (uses ShortMessage).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:aa5db49eac845c3c700c0391b9b787e77" id="r_aa5db49eac845c3c700c0391b9b787e77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5db49eac845c3c700c0391b9b787e77">EE</a> ()</td></tr>
+<tr class="memdesc:aa5db49eac845c3c700c0391b9b787e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the easter egg melody. Blocking, resets the watchdog after every note.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:aebffb03224fb2399e6f3797fac4d6b2a" id="r_aebffb03224fb2399e6f3797fac4d6b2a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebffb03224fb2399e6f3797fac4d6b2a">PlayEE</a> = false</td></tr>
+<tr class="memdesc:aebffb03224fb2399e6f3797fac4d6b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - the easter egg is queued  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
 <tr class="memitem:add48c4aed569058fa9fc1314b2e61524" id="r_add48c4aed569058fa9fc1314b2e61524"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add48c4aed569058fa9fc1314b2e61524">melody</a> []</td></tr>
+<tr class="memdesc:add48c4aed569058fa9fc1314b2e61524"><td class="mdescLeft">&#160;</td><td class="mdescRight">Easter egg: note frequencies in Hz, 0 is a rest. Stored in flash.  <br /></td></tr>
 <tr class="memitem:a9206c80d7630f51804e5b9b0c2aad4fa" id="r_a9206c80d7630f51804e5b9b0c2aad4fa"><td class="memItemLeft" align="right" valign="top">static const uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9206c80d7630f51804e5b9b0c2aad4fa">tempo</a> []</td></tr>
+<tr class="memdesc:a9206c80d7630f51804e5b9b0c2aad4fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Easter egg: note durations as 1000 / value milliseconds. Stored in flash.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -169,7 +182,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
@@ -179,20 +194,22 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:ab1fb7a2e72d848ca335b4721cd8540b7 inherit pro_methods_classSound" id="r_ab1fb7a2e72d848ca335b4721cd8540b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#ab1fb7a2e72d848ca335b4721cd8540b7">OffSound</a> ()</td></tr>
 <tr class="memdesc:ab1fb7a2e72d848ca335b4721cd8540b7 inherit pro_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Falling two tone beep.  <br /></td></tr>
 <tr class="memitem:a327488cc4f30a7c182cfd1b3fdc42283 inherit pro_methods_classSound" id="r_a327488cc4f30a7c182cfd1b3fdc42283"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283">buzz</a> (uint32_t Frequency, uint32_t Length)</td></tr>
-<tr class="memdesc:a327488cc4f30a7c182cfd1b3fdc42283 inherit pro_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hz, milliseconds. Blocking.  <br /></td></tr>
+<tr class="memdesc:a327488cc4f30a7c182cfd1b3fdc42283 inherit pro_methods_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays a tone with the piezo buzzer.  <br /></td></tr>
 <tr class="inherit_header pro_attribs_classSound"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classSound')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classSound.html">Sound</a></td></tr>
 <tr class="memitem:a0f5d37c7abf48ccf32e07d2422076759 inherit pro_attribs_classSound" id="r_a0f5d37c7abf48ccf32e07d2422076759"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a0f5d37c7abf48ccf32e07d2422076759">Pin</a></td></tr>
 <tr class="memdesc:a0f5d37c7abf48ccf32e07d2422076759 inherit pro_attribs_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Piezo positive (+) pin, through a 330Ω resistor.  <br /></td></tr>
 <tr class="memitem:a6f8eaea6f87eed02318f88c927266ac4 inherit pro_attribs_classSound" id="r_a6f8eaea6f87eed02318f88c927266ac4"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a6f8eaea6f87eed02318f88c927266ac4">Enabled</a></td></tr>
 <tr class="memdesc:a6f8eaea6f87eed02318f88c927266ac4 inherit pro_attribs_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> ON or OFF.  <br /></td></tr>
 <tr class="memitem:a2e4c00d9fc63a08a193a741fffe896ca inherit pro_attribs_classSound" id="r_a2e4c00d9fc63a08a193a741fffe896ca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a2e4c00d9fc63a08a193a741fffe896ca">PlayOnSound</a> = true</td></tr>
-<tr class="memdesc:a2e4c00d9fc63a08a193a741fffe896ca inherit pro_attribs_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued sounds, true at startup to play both.  <br /></td></tr>
+<tr class="memdesc:a2e4c00d9fc63a08a193a741fffe896ca inherit pro_attribs_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued on sound, true at startup to play both.  <br /></td></tr>
 <tr class="memitem:a02a8c493337336014ba0395bdae5c4a8 inherit pro_attribs_classSound" id="r_a02a8c493337336014ba0395bdae5c4a8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSound.html#a02a8c493337336014ba0395bdae5c4a8">PlayOffSound</a> = true</td></tr>
+<tr class="memdesc:a02a8c493337336014ba0395bdae5c4a8 inherit pro_attribs_classSound"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queued off sound, true at startup to play both.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; <a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> feedback buzzer - remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off, no value toggles), EE (easter egg) </p>
+<div class="textblock"><p><a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> feedback buzzer - remote commands from ESPHome. </p>
+<p>Commands: E &lt;0/1&gt; (sound on/off, no value toggles), EE (easter egg) </p>
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00010">10</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00016">16</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a986e9542148fc1fe9b803ea4edc17235" name="a986e9542148fc1fe9b803ea4edc17235"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a986e9542148fc1fe9b803ea4edc17235">&#9670;&#160;</a></span>Sound_Web()</h2>
@@ -218,9 +235,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00003">3</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+<p>Constructor: creates the <a class="el" href="classSound.html" title="Sound feedback using a piezo buzzer.">Sound</a> and subscribes to the command queue of the module. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The web module this component belongs to </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the buzzer </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="Sound_8cpp_source.html#l00003">Sound::Sound()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00014">Module_Web::addToCommandQueue()</a>, and <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00008">8</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="Sound_8cpp_source.html#l00008">Sound::Sound()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00013">Module_Web::addToCommandQueue()</a>, and <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -257,13 +284,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>EE Section, can delete everything below if you need to save space. </p>
+<p>Handles the commands of the buzzer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command, empty toggles the sound for the E command </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00019">19</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00024">24</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound_8h_source.html#l00027">Sound::Enabled</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00039">playEE()</a>, <a class="el" href="Sound_8cpp_source.html#l00051">Sound::setSoundOnOff()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8h_source.html#l00043">Sound::Enabled</a>, <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00044">playEE()</a>, <a class="el" href="Sound_8cpp_source.html#l00056">Sound::setSoundOnOff()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -295,13 +330,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every second. </p>
+<p>Plays the queued sounds, then the easter egg if it was requested. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00009">9</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00014">14</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Sound__Web_8cpp_source.html#l00139">EE()</a>, <a class="el" href="Sound__Web_8h_source.html#l00020">PlayEE</a>, and <a class="el" href="Sound_8cpp_source.html#l00022">Sound::refresh_Sec()</a>.</p>
+<p class="reference">References <a class="el" href="Sound__Web_8cpp_source.html#l00144">EE()</a>, <a class="el" href="Sound__Web_8h_source.html#l00036">PlayEE</a>, and <a class="el" href="Sound_8cpp_source.html#l00027">Sound::refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -325,11 +360,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00039">39</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+<p>Queues the easter egg melody, played at the next one second refresh. </p>
 
-<p class="reference">References <a class="el" href="Sound__Web_8h_source.html#l00020">PlayEE</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00044">44</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00019">commandEvent()</a>.</p>
+<p class="reference">References <a class="el" href="Sound__Web_8h_source.html#l00036">PlayEE</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00024">commandEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -360,16 +397,14 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>&lt; tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) ///&lt; <a href="https://forum.arduino.cc/index.php?topic=106603.0">https://forum.arduino.cc/index.php?topic=106603.0</a></p>
-<p>&lt; A 0 Hz note is a rest: <a class="el" href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Hz, milliseconds. Blocking.">buzz()</a> returns immediately</p>
-<p>&lt; Pause after the note, or the length of a rest</p>
-<p>&lt; Reset Watchdog timeout to avoid Arduino reseting while playing the song</p>
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00139">139</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
+<p>Plays the easter egg melody. Blocking, resets the watchdog after every note. </p>
 
-<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00072">Sound::buzz()</a>, <a class="el" href="420Common_8cpp_source.html#l00053">Common::getName()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Sound__Web_8h_source.html#l00044">melody</a>, and <a class="el" href="Sound__Web_8h_source.html#l00092">tempo</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8cpp_source.html#l00144">144</a> of file <a class="el" href="Sound__Web_8cpp_source.html">Sound_Web.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00009">refresh_Sec()</a>.</p>
+<p class="reference">References <a class="el" href="Sound_8cpp_source.html#l00077">Sound::buzz()</a>, <a class="el" href="420Common_8cpp_source.html#l00049">Common::getName()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Sound__Web_8h_source.html#l00049">melody</a>, and <a class="el" href="Sound__Web_8h_source.html#l00097">tempo</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00014">refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -404,9 +439,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00020">20</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+<p>true - the easter egg is queued </p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00039">playEE()</a>, and <a class="el" href="Sound__Web_8cpp_source.html#l00009">refresh_Sec()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00036">36</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00044">playEE()</a>, and <a class="el" href="Sound__Web_8cpp_source.html#l00014">refresh_Sec()</a>.</p>
 
 </div>
 </div>
@@ -430,9 +467,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00044">44</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+<p>Easter egg: note frequencies in Hz, 0 is a rest. Stored in flash. </p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00139">EE()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00049">49</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00144">EE()</a>.</p>
 
 </div>
 </div>
@@ -456,9 +495,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00092">92</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+<p>Easter egg: note durations as 1000 / value milliseconds. Stored in flash. </p>
 
-<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00139">EE()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Sound__Web_8h_source.html#l00097">97</a> of file <a class="el" href="Sound__Web_8h_source.html">Sound_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Sound__Web_8cpp_source.html#l00144">EE()</a>.</p>
 
 </div>
 </div>

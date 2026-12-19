@@ -58,7 +58,7 @@ var sectionId = 'dynsection-6';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Turns the pump on.">
 <polygon fill="#999999" stroke="#666666" points="97,-78.75 0,-78.75 0,-58 97,-58 97,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="48.5" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::TurnOn</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-6';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" target="_top" xlink:title="Turns the pump on or off, plays a sound and logs the change.">
 <polygon fill="white" stroke="#666666" points="236.75,-78.75 133,-78.75 133,-58 236.75,-58 236.75,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="184.88" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::setState</text>
 </a>

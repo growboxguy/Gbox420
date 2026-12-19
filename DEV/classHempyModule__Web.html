@@ -100,7 +100,7 @@ $(function(){initNavTree('classHempyModule__Web.html','','classHempyModule__Web-
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; This class represents the website component of a HempyModule Allows controlling the HempyModule wirelessly and receiving a status report from it  
+<p>This class represents the website component of a HempyModule.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>&gt;</code></p>
@@ -118,25 +118,28 @@ Collaboration diagram for HempyModule_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afd07d50ec4c74901b51bf1be986aee31" id="r_afd07d50ec4c74901b51bf1be986aee31"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd07d50ec4c74901b51bf1be986aee31">HempyModule_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classMainModule.html">MainModule</a> *<a class="el" href="#a8d08294acc26299d8940874770a477ca">Parent</a>, <a class="el" href="structSettings_1_1HempyModuleSettings.html">Settings::HempyModuleSettings</a> *<a class="el" href="#a989e755ab92431f59c0596bc5caf1c37">DefaultSettings</a>)</td></tr>
-<tr class="memdesc:afd07d50ec4c74901b51bf1be986aee31"><td class="mdescLeft">&#160;</td><td class="mdescRight">constructor  <br /></td></tr>
+<tr class="memdesc:afd07d50ec4c74901b51bf1be986aee31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues.  <br /></td></tr>
 <tr class="memitem:a938c8f288436a131411acf15dd77f338" id="r_a938c8f288436a131411acf15dd77f338"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a938c8f288436a131411acf15dd77f338">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:a938c8f288436a131411acf15dd77f338"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when an external command arrives from ESPHome.  <br /></td></tr>
+<tr class="memdesc:a938c8f288436a131411acf15dd77f338"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes the commands received from the MQTT subscription or from the ESP-link website.  <br /></td></tr>
 <tr class="memitem:a0876efae034a2b9ae9a20f7180441a22" id="r_a0876efae034a2b9ae9a20f7180441a22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0876efae034a2b9ae9a20f7180441a22">report</a> () override</td></tr>
-<tr class="memdesc:a0876efae034a2b9ae9a20f7180441a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the current state, every child must implement it.  <br /></td></tr>
+<tr class="memdesc:a0876efae034a2b9ae9a20f7180441a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current state of both buckets in JSON format to the serial output.  <br /></td></tr>
 <tr class="memitem:abb955f5ed579471137f20e7f758434d0" id="r_abb955f5ed579471137f20e7f758434d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb955f5ed579471137f20e7f758434d0">refresh_Sec</a> () override</td></tr>
-<tr class="memdesc:abb955f5ed579471137f20e7f758434d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every second.  <br /></td></tr>
+<tr class="memdesc:abb955f5ed579471137f20e7f758434d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange if one was requested.  <br /></td></tr>
 <tr class="memitem:a2051a850e87fd15d3c2cedb04c72af16" id="r_a2051a850e87fd15d3c2cedb04c72af16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2051a850e87fd15d3c2cedb04c72af16">refresh_FiveSec</a> () override</td></tr>
-<tr class="memdesc:a2051a850e87fd15d3c2cedb04c72af16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every five seconds.  <br /></td></tr>
+<tr class="memdesc:a2051a850e87fd15d3c2cedb04c72af16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange with the module.  <br /></td></tr>
 <tr class="memitem:aea8051a4d58d6f0c7157cf9a36a95b9a" id="r_aea8051a4d58d6f0c7157cf9a36a95b9a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea8051a4d58d6f0c7157cf9a36a95b9a">updateCommands</a> ()</td></tr>
+<tr class="memdesc:aea8051a4d58d6f0c7157cf9a36a95b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the content of the commands sent to the module: time, logging settings, stored settings of both buckets.  <br /></td></tr>
 <tr class="memitem:ae2ae3ac97bfef80530c5d4e99d6ee73e" id="r_ae2ae3ac97bfef80530c5d4e99d6ee73e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2ae3ac97bfef80530c5d4e99d6ee73e">sendMessages</a> ()</td></tr>
+<tr class="memdesc:ae2ae3ac97bfef80530c5d4e99d6ee73e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a message.  <br /></td></tr>
 <tr class="memitem:ab2c09ef281b75dc9bcf772905b9758df" id="r_ab2c09ef281b75dc9bcf772905b9758df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Hempy_8h.html#aaa3ca1858fc5121de7221e922e9dcee6">HempyMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2c09ef281b75dc9bcf772905b9758df">sendCommand</a> (void *CommandToSend, size_t CommandSize)</td></tr>
+<tr class="memdesc:ab2c09ef281b75dc9bcf772905b9758df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a single command and processes the response received in the Acknowledgement package.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:a780db297fec9aca2c60ee5d61b56d9e1 inherit pub_methods_classCommon" id="r_a780db297fec9aca2c60ee5d61b56d9e1"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1">refresh_Minute</a> ()</td></tr>
@@ -145,16 +148,21 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a819f1f5b59cf65f8d02c858a185cc609" id="r_a819f1f5b59cf65f8d02c858a185cc609"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a819f1f5b59cf65f8d02c858a185cc609">dropPendingCommands</a> (<a class="el" href="structHempyBucketCommand1.html">HempyBucketCommand1</a> &amp;C)</td></tr>
+<tr class="memdesc:a819f1f5b59cf65f8d02c858a185cc609"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the pending request flags of a bucket command.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a8d08294acc26299d8940874770a477ca" id="r_a8d08294acc26299d8940874770a477ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMainModule.html">MainModule</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d08294acc26299d8940874770a477ca">Parent</a></td></tr>
+<tr class="memdesc:a8d08294acc26299d8940874770a477ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Main module that owns the wireless transmitter.  <br /></td></tr>
 <tr class="memitem:a054261e606b744718adb680479091fee" id="r_a054261e606b744718adb680479091fee"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a054261e606b744718adb680479091fee">WirelessChannel</a> [6]</td></tr>
+<tr class="memdesc:a054261e606b744718adb680479091fee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wireless pipe address of the module (5 bytes + null terminator), copied from the Name.  <br /></td></tr>
 <tr class="memitem:a989e755ab92431f59c0596bc5caf1c37" id="r_a989e755ab92431f59c0596bc5caf1c37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSettings_1_1HempyModuleSettings.html">Settings::HempyModuleSettings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a989e755ab92431f59c0596bc5caf1c37">DefaultSettings</a></td></tr>
+<tr class="memdesc:a989e755ab92431f59c0596bc5caf1c37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stored settings of the Hempy module.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a5871c2ec7af4c2a99516dcd426952a98" id="r_a5871c2ec7af4c2a99516dcd426952a98"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5871c2ec7af4c2a99516dcd426952a98">SyncRequested</a> = true</td></tr>
+<tr class="memdesc:a5871c2ec7af4c2a99516dcd426952a98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second.  <br /></td></tr>
 <tr class="memitem:ad7714ca1bad41a6ea7e689841e9f5579" id="r_ad7714ca1bad41a6ea7e689841e9f5579"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7714ca1bad41a6ea7e689841e9f5579">OnlineStatus</a> = false</td></tr>
 <tr class="memdesc:ad7714ca1bad41a6ea7e689841e9f5579"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start in Offline state, a successful sync will set this to true.  <br /></td></tr>
 <tr class="memitem:a379792645b7449d305e78087f69e3c71" id="r_a379792645b7449d305e78087f69e3c71"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a379792645b7449d305e78087f69e3c71">LinkUp</a> = false</td></tr>
@@ -162,6 +170,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:aa48cb1d77f8492678ee11eb429efe939" id="r_aa48cb1d77f8492678ee11eb429efe939"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa48cb1d77f8492678ee11eb429efe939">ReceivedResponse</a> [<a class="el" href="Settings_8h.html#a960eae285f577698d3ed70ee2ccc9f0d">WirelessPayloadSize</a>]</td></tr>
 <tr class="memdesc:aa48cb1d77f8492678ee11eb429efe939"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data sent back in the acknowledgement.  <br /></td></tr>
 <tr class="memitem:a7adb1f037426930cb916fa164f0005a3" id="r_a7adb1f037426930cb916fa164f0005a3"><td class="memItemLeft" align="right" valign="top">unsigned long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7adb1f037426930cb916fa164f0005a3">LastResponseReceived</a> = 0</td></tr>
+<tr class="memdesc:a7adb1f037426930cb916fa164f0005a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of the last response received.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -170,15 +179,18 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; This class represents the website component of a HempyModule Allows controlling the HempyModule wirelessly and receiving a status report from it </p>
+<div class="textblock"><p>This class represents the website component of a HempyModule. </p>
+<p>Relays Settings/MQTT/Website commands to the Hempy module over the nRF24L01+ wireless link and receives its sensor readings. The module controls two buckets. The commands are described in <a class="el" href="WirelessCommands__Hempy_8h.html" title="Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiv...">WirelessCommands_Hempy.h</a>. A request flag stays set until the module confirms it in its response. Website commands (B1.. for Bucket 1, B2.. for Bucket 2): On, Off, Dis, TareB, TareDW, WI, SW, MW, DT, ET, PS, T, D (settings, value sent as data). Example: B1On, B2TareB, B1WI </p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00012">12</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00023">23</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afd07d50ec4c74901b51bf1be986aee31" name="afd07d50ec4c74901b51bf1be986aee31"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afd07d50ec4c74901b51bf1be986aee31">&#9670;&#160;</a></span>HempyModule_Web()</h2>
@@ -204,13 +216,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>constructor </p>
-<p>Constructor: creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events. </p>
-<p>&lt; The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name</p>
+<p>Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") The name is also used as the wireless pipe address </td></tr>
+    <tr><td class="paramname">Parent</td><td>The Main module that owns the wireless transmitter </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the Hempy module </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">20</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00022">22</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00035">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00033">Parent</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">updateCommands()</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00034">WirelessChannel</a>.</p>
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00065">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00063">Parent</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00415">updateCommands()</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00064">WirelessChannel</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -247,17 +265,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called when an external command arrives from ESPHome. </p>
-<p>&lt; Timeout between 0-10min</p>
-<p>&lt; Timeout between 0-10min</p>
-<p>&lt; Timeout between 0-10min</p>
-<p>&lt; Timeout between 0-10min</p>
+<p>Processes the commands received from the MQTT subscription or from the ESP-link website. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command (used by the settings commands) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">58</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00060">60</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="HempyModule__Web_8h_source.html#l00035">DefaultSettings</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00007">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket2Command1ToSend</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Settings_8h_source.html#l00066">MaxPumpTimeOut</a>, <a class="el" href="Helpers_8cpp_source.html#l00074">smallWeightLimit()</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00026">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00413">toFloat()</a>, <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00069">weightLimit()</a>.</p>
+<p class="reference">References <a class="el" href="HempyModule__Web_8h_source.html#l00065">DefaultSettings</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00017">HempyBucket2Command1ToSend</a>, <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Settings_8h_source.html#l00066">MaxPumpTimeOut</a>, <a class="el" href="Helpers_8cpp_source.html#l00074">smallWeightLimit()</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00056">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00413">toFloat()</a>, <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00069">weightLimit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -289,15 +311,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Report the current state, every child must implement it. </p>
-<p>Logs the start of the JSON report: {"Name":{.</p>
-<dl class="section attention"><dt>Attention</dt><dd>Child classes usually replace this with their complete report </dd></dl>
+<p>Reports the current state of both buckets in JSON format to the serial output. </p>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00052">52</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00054">54</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00007">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00009">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00008">HempyBucket1Response1Received</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00013">HempyBucket2Response1Received</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00027">OnlineStatus</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>.</p>
+<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00013">HempyBucket1Response1Received</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00017">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00019">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00018">HempyBucket2Response1Received</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00057">OnlineStatus</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00033">reportBucket()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -329,13 +349,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every second. </p>
+<p>Starts a message exchange if one was requested. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00203">203</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00205">205</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">sendMessages()</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00026">SyncRequested</a>.</p>
+<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">sendMessages()</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00056">SyncRequested</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -367,13 +387,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called every five seconds. </p>
+<p>Starts a message exchange with the module. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00212">212</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00214">214</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">sendMessages()</a>.</p>
+<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -397,11 +417,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">413</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p>Updates the content of the commands sent to the module: time, logging settings, stored settings of both buckets. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00035">DefaultSettings</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00007">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00009">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00004">HempyModuleCommand1ToSend</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00033">Parent</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00415">415</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">HempyModule_Web()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">sendMessages()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00065">DefaultSettings</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00017">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00019">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00009">HempyModuleCommand1ToSend</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="HempyModule__Web_8h_source.html#l00063">Parent</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00022">HempyModule_Web()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -424,14 +446,14 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; special Command, resets communication to first message</p>
-<p>&lt; No acknowledgement: skip the rest, try again at the next refresh</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">217</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p>Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a message. </p>
 
-<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00007">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00009">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00004">HempyModuleCommand1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00003">HempyResetToSend</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00028">LinkUp</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">219</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00212">refresh_FiveSec()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00203">refresh_Sec()</a>.</p>
+<p class="reference">References <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket1Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00014">HempyBucket1Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00017">HempyBucket2Command1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00019">HempyBucket2Command2ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00009">HempyModuleCommand1ToSend</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00008">HempyResetToSend</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00058">LinkUp</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00415">updateCommands()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00214">refresh_FiveSec()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00205">refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -468,11 +490,19 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00238">238</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p>Clears the pending request flags of a bucket command. </p>
+<p>Commands are not queued for an offline module, they must not fire hours later when it comes back </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">C</td><td>The bucket command to clear </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00240">240</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00106">HempyBucketCommand1::Disable</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00107">HempyBucketCommand1::StartWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00108">HempyBucketCommand1::StopWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00109">HempyBucketCommand1::TareWeightB</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00110">HempyBucketCommand1::TareWeightDW</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -499,17 +529,22 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Zero padded copy: the radio sends 32 bytes, the structs are shorter</p>
-<p>&lt; Dump all previously received but unprocessed messages</p>
-<p>&lt; Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)</p>
-<p>&lt; Force a second packet to actualize the response</p>
-<p>&lt; Force another message exchange when a command is active</p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">247</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
+<p>Sends a single command and processes the response received in the Acknowledgement package. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">CommandToSend</td><td>Pointer to the command struct, the first byte is its SequenceID </td></tr>
+    <tr><td class="paramname">CommandSize</td><td>Size of the command struct in bytes, limited to WirelessPayloadSize </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>SequenceID of the received response, HempyMessages::HempyReset if there was no response </dd></dl>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00120">HempyBucketResponse1::ConfirmDisable</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00121">HempyBucketResponse1::ConfirmStartWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00122">HempyBucketResponse1::ConfirmStopWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00123">HempyBucketResponse1::ConfirmTareWeightB</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00124">HempyBucketResponse1::ConfirmTareWeightDW</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00238">dropPendingCommands()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00126">HempyBucketResponse1::DryWeight</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00007">HempyBucket1Command1ToSend</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00022">HempyBucket1Response1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00008">HempyBucket1Response1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00024">HempyBucket1Response2</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00010">HempyBucket1Response2Received</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket2Command1ToSend</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00026">HempyBucket2Response1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00013">HempyBucket2Response1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00028">HempyBucket2Response2</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00015">HempyBucket2Response2Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00020">HempyModuleResponse1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00005">HempyModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00029">HempyReset</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00118">HempyBucketResponse1::HempyState</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00030">LastResponseReceived</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00028">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00027">OnlineStatus</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00033">Parent</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00119">HempyBucketResponse1::PumpState</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00029">ReceivedResponse</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00026">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00036">toText_hempySequenceID()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00125">HempyBucketResponse1::WeightB</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00127">HempyBucketResponse1::WetWeight</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00034">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">249</a> of file <a class="el" href="HempyModule__Web_8cpp_source.html">HempyModule_Web.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">sendMessages()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00120">HempyBucketResponse1::ConfirmDisable</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00121">HempyBucketResponse1::ConfirmStartWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00122">HempyBucketResponse1::ConfirmStopWatering</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00123">HempyBucketResponse1::ConfirmTareWeightB</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00124">HempyBucketResponse1::ConfirmTareWeightDW</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00240">dropPendingCommands()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00126">HempyBucketResponse1::DryWeight</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00012">HempyBucket1Command1ToSend</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00022">HempyBucket1Response1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00013">HempyBucket1Response1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00024">HempyBucket1Response2</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00015">HempyBucket1Response2Received</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00017">HempyBucket2Command1ToSend</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00026">HempyBucket2Response1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00018">HempyBucket2Response1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00028">HempyBucket2Response2</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">HempyBucket2Response2Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00020">HempyModuleResponse1</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00010">HempyModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00029">HempyReset</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00118">HempyBucketResponse1::HempyState</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00060">LastResponseReceived</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00058">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00057">OnlineStatus</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00063">Parent</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00119">HempyBucketResponse1::PumpState</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00059">ReceivedResponse</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00056">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00036">toText_hempySequenceID()</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00125">HempyBucketResponse1::WeightB</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00127">HempyBucketResponse1::WetWeight</a>, <a class="el" href="HempyModule__Web_8h_source.html#l00064">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -544,9 +579,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00026">26</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p>Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second. </p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00203">refresh_Sec()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00056">56</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00060">commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00205">refresh_Sec()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -572,9 +609,9 @@ Here is the caller graph for this function:</div>
 
 <p>Start in Offline state, a successful sync will set this to true. </p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00027">27</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00057">57</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00052">report()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00054">report()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -600,9 +637,9 @@ Here is the caller graph for this function:</div>
 
 <p>Result of the last wireless write(): false when the module did not acknowledge the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00028">28</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00058">58</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00217">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00219">sendMessages()</a>.</p>
 
 </div>
 </div>
@@ -628,9 +665,9 @@ Here is the caller graph for this function:</div>
 
 <p>Data sent back in the acknowledgement. </p>
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00029">29</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00059">59</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -654,9 +691,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00030">30</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p>Timestamp of the last response received. </p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00060">60</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -680,9 +719,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00033">33</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p>The Main module that owns the wireless transmitter. </p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">HempyModule_Web()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00063">63</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00022">HempyModule_Web()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00415">updateCommands()</a>.</p>
 
 </div>
 </div>
@@ -706,9 +747,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00034">34</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p>Wireless pipe address of the module (5 bytes + null terminator), copied from the Name. </p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">HempyModule_Web()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00064">64</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00022">HempyModule_Web()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00249">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -732,9 +775,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00035">35</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+<p>Stored settings of the Hempy module. </p>
 
-<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00020">HempyModule_Web()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">commandEvent()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HempyModule__Web_8h_source.html#l00065">65</a> of file <a class="el" href="HempyModule__Web_8h_source.html">HempyModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00022">HempyModule_Web()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00060">commandEvent()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00415">updateCommands()</a>.</p>
 
 </div>
 </div>

@@ -21,7 +21,9 @@ var hierarchy =
         [ "HempyModule_Web", "classHempyModule__Web.html", null ],
         [ "Lights_Web", "classLights__Web.html", null ],
         [ "MainModule", "classMainModule.html", null ],
+        [ "MainModule", "classMainModule.html", null ],
         [ "Module_Web", "classModule__Web.html", [
+          [ "MainModule", "classMainModule.html", null ],
           [ "MainModule", "classMainModule.html", null ]
         ] ],
         [ "ReservoirModule_Web", "classReservoirModule__Web.html", null ],

@@ -1,17 +1,17 @@
 <map id="DHTSensor::DHTSensor" name="DHTSensor::DHTSensor">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,27,179,55"/>
+<area shape="rect" id="Node000001" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="5,27,179,55"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="687,27,835,55"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,24,226,13,342,4,433,4,524,9,640,20,675,26,670,26,639,25,523,14,433,9,343,10,227,18,157,29"/>
-<area shape="rect" id="Node000005" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title=" " alt="" coords="227,79,434,123"/>
+<area shape="rect" id="Node000005" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribe to refresh_FiveSec() calls." alt="" coords="227,79,434,123"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="150,53,227,73,222,75,150,58"/>
-<area shape="rect" id="Node000007" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title=" " alt="" coords="230,27,430,55"/>
+<area shape="rect" id="Node000007" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribe to report() calls." alt="" coords="230,27,430,55"/>
 <area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="179,38,217,40,212,42,180,44"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="883,53,982,80"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="835,49,870,57,865,57,835,55"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1030,53,1122,80"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="983,64,1017,66,1012,66,983,69"/>
 <area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="435,120,483,126,535,128,587,125,639,114,689,92,730,66,735,64,692,96,640,120,588,130,535,133,483,131,434,126"/>
-<area shape="rect" id="Node000006" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title=" " alt="" coords="482,78,639,106"/>
+<area shape="rect" id="Node000006" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title="Adds a component to a queue." alt="" coords="482,78,639,106"/>
 <area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="434,94,469,95,464,96,434,99"/>
 <area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="618,75,686,60,691,59,619,80"/>
 <area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="640,84,869,71,864,71,640,89"/>

@@ -1,5 +1,5 @@
 <map id="AirPump::setState" name="AirPump::setState">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,84,144,112"/>
+<area shape="rect" id="Node000001" title="Turns the pump on or off, plays a sound and logs the change." alt="" coords="5,84,144,112"/>
 <area shape="rect" id="Node000002" href="$classAirPump.html#a1ddf4b37cff43430563de75c2c50b9cf" title="Sets the relay according to State." alt="" coords="192,5,355,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,81,191,43,214,37,209,40,193,48,107,86"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="199,57,348,85"/>

@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a35e589a5ceaf97a0978c5f5fe6afcacc" target="_top" xlink:title="Report current state in a JSON format to the LongMessage buffer.">
+<g id="a_Node000002"><a xlink:href="classAeroModule__Web.html#a35e589a5ceaf97a0978c5f5fe6afcacc" target="_top" xlink:title="Reports the current state in JSON format to the serial output.">
 <polygon fill="white" stroke="#666666" points="320.75,-188.75 184.75,-188.75 184.75,-168 320.75,-168 320.75,-188.75"/>
 <text xml:space="preserve" text-anchor="middle" x="252.75" y="-175.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::report</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" target="_top" xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000004"><a xlink:href="classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" target="_top" xlink:title="Log the last readings in JSON format.">
 <polygon fill="white" stroke="#666666" points="316.25,-110.75 189.25,-110.75 189.25,-90 316.25,-90 316.25,-110.75"/>
 <text xml:space="preserve" text-anchor="middle" x="252.75" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3::report</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classReservoirModule__Web.html#ad6a48a2a0744e826c7f6264ed0245aaf" target="_top" xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000005"><a xlink:href="classReservoirModule__Web.html#ad6a48a2a0744e826c7f6264ed0245aaf" target="_top" xlink:title="Reports the current state in JSON format to the serial output.">
 <polygon fill="white" stroke="#666666" points="315.12,-72.12 190.38,-72.12 190.38,-38.62 315.12,-38.62 315.12,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="198.38" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 <text xml:space="preserve" text-anchor="middle" x="252.75" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">::report</text>
@@ -111,7 +111,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" target="_top" xlink:title="Report the current state, every child must implement it.">
+<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" target="_top" xlink:title="Reports the current state of both buckets in JSON format to the serial output.">
 <polygon fill="white" stroke="#666666" points="148.75,-20.75 0,-20.75 0,0 148.75,0 148.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="74.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web::report</text>
 </a>

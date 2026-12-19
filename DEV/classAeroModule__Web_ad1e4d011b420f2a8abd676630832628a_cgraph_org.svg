@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Process commands received from MQTT subscription or from the ESP&#45;link website.">
+<g id="a_Node000001"><a xlink:title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website.">
 <polygon fill="#999999" stroke="#666666" points="183.25,-117.75 0,-117.75 0,-97 183.25,-97 183.25,-117.75"/>
 <text xml:space="preserve" text-anchor="middle" x="91.62" y="-104.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web::commandEvent</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" target="_top" xlink:title="Checks if the command part found by isThisMine() matches a command name.">
 <polygon fill="white" stroke="#666666" points="342.5,-213.75 219.25,-213.75 219.25,-193 342.5,-193 342.5,-213.75"/>
 <text xml:space="preserve" text-anchor="middle" x="280.88" y="-200.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web::isCmd</text>
 </a>

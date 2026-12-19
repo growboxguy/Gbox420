@@ -1,6 +1,6 @@
 <map id="Sound_Web" name="Sound_Web">
-<area shape="rect" id="Node000001" title="&lt; Sound feedback buzzer &#45; remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off,..." alt="" coords="287,933,426,1094"/>
-<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="5,631,144,748"/>
+<area shape="rect" id="Node000001" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="287,933,426,1094"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="5,631,144,748"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,760,128,836,150,873,175,907,201,931,229,951,290,985,284,986,226,956,197,935,172,910,145,876,123,838,94,765"/>
 <area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="48,151,188,402"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,414,83,632,78,631,103,419"/>

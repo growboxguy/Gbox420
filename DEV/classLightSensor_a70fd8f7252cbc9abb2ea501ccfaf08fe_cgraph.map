@@ -1,5 +1,5 @@
 <map id="LightSensor::getDarkText" name="LightSensor::getDarkText">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,190,60"/>
+<area shape="rect" id="Node000001" title="Digital output as text." alt="" coords="5,32,190,60"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="262,5,323,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,31,249,25,244,26,190,36"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#abde6875850650aacd217217377d6d343" title="&quot;YES&quot; or &quot;NO&quot;" alt="" coords="238,57,347,85"/>

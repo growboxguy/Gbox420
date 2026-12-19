@@ -1,5 +1,5 @@
 <map id="Common_Web" name="Common_Web">
-<area shape="rect" id="Node000001" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="31,451,170,568"/>
+<area shape="rect" id="Node000001" title="Interface for components that respond to commands from ESPHome." alt="" coords="31,451,170,568"/>
 <area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,402"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,414,103,452,98,450,100,419"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>

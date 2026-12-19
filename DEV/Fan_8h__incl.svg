@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Two speed fan controlled by two relays.">
 <polygon fill="#999999" stroke="#666666" points="274.54,-317.25 101.04,-317.25 101.04,-283.75 274.54,-283.75 274.54,-317.25"/>
 <text xml:space="preserve" text-anchor="start" x="109.04" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/Fan.h</text>
@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="231.41,-191 144.16,-191 144.16,-170.25 231.41,-170.25 231.41,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>
@@ -50,7 +50,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="261.29,-247.75 182.29,-247.75 182.29,-227 261.29,-227 261.29,-247.75"/>
 <text xml:space="preserve" text-anchor="middle" x="221.79" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">420Module.h</text>
 </a>

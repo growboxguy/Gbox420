@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="0 when the light is off">
+<g id="a_Node000001"><a xlink:title="Current brightness as text, 0 when the light is off.">
 <polygon fill="#999999" stroke="#666666" points="175,-20.75 0,-20.75 0,0 175,0 175,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::getCurrentBrightnessText</text>
 </a>

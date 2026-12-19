@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAirPump__Web.html" target="_top" xlink:title="&lt; AirPump controller &#45; remote commands from ESPHome">
+<g id="a_Node000003"><a xlink:href="classAirPump__Web.html" target="_top" xlink:title="AirPump controller &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="none" points="104.62,-71 0.38,-71 0.38,0 104.62,0 104.62,-71"/>
 <text xml:space="preserve" text-anchor="start" x="18.75" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web</text>
 <text xml:space="preserve" text-anchor="start" x="51" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

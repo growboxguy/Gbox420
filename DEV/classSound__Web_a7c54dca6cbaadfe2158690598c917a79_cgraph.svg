@@ -58,7 +58,7 @@ var sectionId = 'dynsection-4';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called every second.">
+<g id="a_Node000001"><a xlink:title="Plays the queued sounds, then the easter egg if it was requested.">
 <polygon fill="#999999" stroke="#666666" points="135.25,-77.75 0,-77.75 0,-57 135.25,-57 135.25,-77.75"/>
 <text xml:space="preserve" text-anchor="middle" x="67.62" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::refresh_Sec</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-4';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classSound__Web.html#aa5db49eac845c3c700c0391b9b787e77" target="_top" xlink:title="Plays the easter egg melody. Blocking, resets the watchdog after every note.">
 <polygon fill="white" stroke="#666666" points="270.88,-97.75 180.62,-97.75 180.62,-77 270.88,-77 270.88,-97.75"/>
 <text xml:space="preserve" text-anchor="middle" x="225.75" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::EE</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-4';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" target="_top" xlink:title="Called every second.">
+<g id="a_Node000007"><a xlink:href="classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" target="_top" xlink:title="Plays the queued sounds.">
 <polygon fill="white" stroke="#666666" points="280.25,-58.75 171.25,-58.75 171.25,-38 280.25,-38 280.25,-58.75"/>
 <text xml:space="preserve" text-anchor="middle" x="225.75" y="-45.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::refresh_Sec</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-4';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Hz, milliseconds. Blocking.">
+<g id="a_Node000003"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Plays a tone with the piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="672.5,-59.75 598,-59.75 598,-39 672.5,-39 672.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="635.25" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::buzz</text>
 </a>

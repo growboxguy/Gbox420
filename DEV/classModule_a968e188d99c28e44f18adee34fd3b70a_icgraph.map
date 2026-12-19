@@ -1,7 +1,5 @@
 <map id="Module::setDebug" name="Module::setDebug">
-<area shape="rect" id="Node000001" title=" " alt="" coords="487,5,626,33"/>
-<area shape="rect" id="Node000002" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="&lt; Settings" alt="" coords="265,5,439,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,19,439,22,439,17,474,19"/>
-<area shape="rect" id="Node000003" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,217,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,19,217,22,217,17,252,19"/>
+<area shape="rect" id="Node000001" title="Changes the Debug setting, plays an on/off sound when it changed." alt="" coords="228,5,367,33"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="5,5,180,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,19,180,22,180,17,215,19"/>
 </map>

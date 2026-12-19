@@ -1,19 +1,17 @@
 <map id="Common::isThisMine" name="Common::isThisMine">
-<area shape="rect" id="Node000001" title="Checks if lookupName has the form Name_Command." alt="" coords="298,200,456,228"/>
-<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,250,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="360,186,342,154,317,116,286,79,248,48,225,36,224,31,251,44,289,75,321,113,347,152,365,186"/>
-<area shape="rect" id="Node000003" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Called when an external command arrives from ESPHome." alt="" coords="17,57,238,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="352,188,308,143,279,120,248,100,220,88,219,83,251,95,283,115,312,139,357,188"/>
-<area shape="rect" id="Node000004" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Called when an external command arrives from ESPHome." alt="" coords="33,109,222,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="337,192,296,172,249,151,213,140,212,135,251,146,299,167,342,191"/>
-<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Called when an external command arrives from ESPHome." alt="" coords="15,161,240,206"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="279,203,241,200,239,194,284,201"/>
-<area shape="rect" id="Node000006" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="25,229,230,257"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="280,226,231,234,230,229,284,224"/>
-<area shape="rect" id="Node000007" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="22,281,233,309"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="331,236,251,271,206,283,204,278,249,266,335,233"/>
-<area shape="rect" id="Node000008" href="$classReservoirModule__Web.html#adf8e9021b7aeb6a3df218a78bca60ed7" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="44,333,211,378"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="355,237,309,283,251,323,212,339,210,334,248,318,305,279,350,240"/>
-<area shape="rect" id="Node000009" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="EE Section, can delete everything below if you need to save space." alt="" coords="24,401,231,429"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="366,240,348,278,323,318,291,359,251,392,229,403,227,398,248,388,287,355,319,315,344,275,362,244"/>
+<area shape="rect" id="Node000001" title="Checks if lookupName has the form Name_Command." alt="" coords="298,169,456,197"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,250,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,156,312,101,282,72,248,48,223,36,221,31,251,44,285,68,316,98,361,156"/>
+<area shape="rect" id="Node000003" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="17,57,238,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="344,159,301,129,249,100,214,88,213,83,251,95,304,125,350,159"/>
+<area shape="rect" id="Node000004" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Handles the commands of the fan." alt="" coords="33,109,222,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="309,166,249,151,202,140,201,135,250,146,314,164"/>
+<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="15,161,240,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="279,184,241,186,239,181,284,182"/>
+<area shape="rect" id="Node000006" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="25,229,230,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="309,203,250,220,202,231,200,226,249,215,314,200"/>
+<area shape="rect" id="Node000007" href="$classReservoirModule__Web.html#adf8e9021b7aeb6a3df218a78bca60ed7" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="44,281,211,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="349,206,304,241,251,271,212,286,210,281,249,266,301,236,344,208"/>
+<area shape="rect" id="Node000008" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="24,349,231,377"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="363,209,319,277,288,312,251,340,228,351,226,346,248,336,284,308,315,274,359,212"/>
 </map>

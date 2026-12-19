@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the Module_Web class, documented in 420Module_Web.h.">
 <polygon fill="#999999" stroke="#666666" points="421.34,-469 247.84,-469 247.84,-422.75 421.34,-422.75 421.34,-469"/>
 <text xml:space="preserve" text-anchor="start" x="255.84" y="-455.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="start" x="255.84" y="-442.75" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/420Module</text>
@@ -22,7 +22,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="420Module__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="420Module__Web_8h.html" target="_top" xlink:title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b...">
 <polygon fill="white" stroke="#666666" points="444.21,-317.25 338.96,-317.25 338.96,-296.5 444.21,-296.5 444.21,-317.25"/>
 <text xml:space="preserve" text-anchor="middle" x="391.59" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">420Module_Web.h</text>
 </a>
@@ -40,7 +40,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="Sound__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="Sound__Web_8h.html" target="_top" xlink:title="Sound feedback buzzer with remote commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="357.46,-386.75 211.71,-386.75 211.71,-353.25 357.46,-353.25 357.46,-386.75"/>
 <text xml:space="preserve" text-anchor="start" x="219.71" y="-373.25" font-family="Helvetica,sans-Serif" font-size="10.00">../Components_Web/Sound</text>
 <text xml:space="preserve" text-anchor="middle" x="284.59" y="-360.5" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.h</text>
@@ -149,7 +149,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Common__Web_8h.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="363.59,-260.5 185.59,-260.5 185.59,-227 363.59,-227 363.59,-260.5"/>
 <text xml:space="preserve" text-anchor="start" x="193.59" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00">../Components_Web/420Common</text>
 <text xml:space="preserve" text-anchor="middle" x="274.59" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.h</text>
@@ -168,7 +168,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="167.84,-254.12 15.34,-254.12 15.34,-233.38 167.84,-233.38 167.84,-254.12"/>
 <text xml:space="preserve" text-anchor="middle" x="91.59" y="-240.62" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Module.h</text>
 </a>
@@ -267,7 +267,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="348.96,-191 188.21,-191 188.21,-170.25 348.96,-170.25 348.96,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="268.59" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/420Common.h</text>
 </a>
@@ -357,7 +357,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="Sound_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000014"><a xlink:href="Sound_8h.html" target="_top" xlink:title="Sound feedback using a piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="155.84,-317.25 27.34,-317.25 27.34,-296.5 155.84,-296.5 155.84,-317.25"/>
 <text xml:space="preserve" text-anchor="middle" x="91.59" y="-303.75" font-family="Helvetica,sans-Serif" font-size="10.00">../Components/Sound.h</text>
 </a>

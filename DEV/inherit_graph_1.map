@@ -2,9 +2,9 @@
 <area shape="rect" id="Node000000" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="5,259,86,286"/>
 <area shape="rect" id="Node000001" href="$classAirPump.html" title="On/Off air pump controlled by a relay." alt="" coords="157,8,233,36"/>
 <area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="49,243,59,202,75,152,99,101,132,53,160,34,157,38,136,57,104,103,80,154,64,204,55,244"/>
-<area shape="rect" id="Node000003" href="$classCommon__Web.html" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="137,207,252,234"/>
+<area shape="rect" id="Node000003" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="137,207,252,234"/>
 <area shape="poly" id="edge9_Node000000_Node000003" title=" " alt="" coords="99,251,155,233,151,237,102,256"/>
-<area shape="rect" id="Node000016" href="$classDHTSensor.html" title="&lt; DHT11 or DHT22 digital humidity and temperature sensor" alt="" coords="148,363,242,390"/>
+<area shape="rect" id="Node000016" href="$classDHTSensor.html" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="148,363,242,390"/>
 <area shape="poly" id="edge20_Node000000_Node000016" title=" " alt="" coords="70,294,101,322,135,348,159,362,154,363,132,352,98,326,70,300"/>
 <area shape="rect" id="Node000006" href="$classFan.html" title="Two speed fan controlled by two relays." alt="" coords="173,67,216,94"/>
 <area shape="poly" id="edge21_Node000000_Node000006" title=" " alt="" coords="55,244,85,182,107,148,132,117,151,101,175,88,171,93,154,105,136,121,111,152,90,185,60,246"/>
@@ -14,28 +14,28 @@
 <area shape="poly" id="edge24_Node000000_Node000009" title=" " alt="" coords="100,270,166,271,162,274,102,275"/>
 <area shape="rect" id="Node000012" href="$classModule.html" title="Forward declaration, avoids a circular include." alt="" coords="160,131,230,158"/>
 <area shape="poly" id="edge26_Node000000_Node000012" title=" " alt="" coords="72,246,132,193,178,156,175,161,135,197,76,250"/>
-<area shape="rect" id="Node000018" href="$classPowerSensorV3.html" title="&lt; Library for the PZEM004T V3.0 power sensor" alt="" coords="134,467,256,494"/>
+<area shape="rect" id="Node000018" href="$classPowerSensorV3.html" title="PZEM004T V3.0 AC power meter on a hardware serial port." alt="" coords="134,467,256,494"/>
 <area shape="poly" id="edge28_Node000000_Node000018" title=" " alt="" coords="54,299,67,335,84,375,106,416,135,452,154,466,149,466,132,456,102,419,79,377,62,337,54,304"/>
 <area shape="rect" id="Node000015" href="$classSound.html" title="Sound feedback using a piezo buzzer." alt="" coords="164,311,226,338"/>
 <area shape="poly" id="edge29_Node000000_Node000015" title=" " alt="" coords="100,289,166,313,162,315,101,294"/>
-<area shape="rect" id="Node000002" href="$classAirPump__Web.html" title="&lt; AirPump controller &#45; remote commands from ESPHome" alt="" coords="332,5,443,33"/>
+<area shape="rect" id="Node000002" href="$classAirPump__Web.html" title="AirPump controller &#45; remote commands from ESPHome." alt="" coords="332,5,443,33"/>
 <area shape="poly" id="edge8_Node000001_Node000002" title=" " alt="" coords="248,19,333,18,329,22,250,24"/>
 <area shape="poly" id="edge11_Node000003_Node000002" title=" " alt="" coords="228,195,254,168,269,135,274,105,281,75,289,59,302,44,333,28,329,31,306,48,293,62,286,77,279,106,274,137,258,171,232,199"/>
-<area shape="rect" id="Node000004" href="$classAeroModule__Web.html" title="&lt; This class represents the website component of a AeroModule Allows controlling the AeroModule wirel..." alt="" coords="320,263,454,290"/>
+<area shape="rect" id="Node000004" href="$classAeroModule__Web.html" title="This class represents the website component of an AeroModule." alt="" coords="320,263,454,290"/>
 <area shape="poly" id="edge10_Node000003_Node000004" title=" " alt="" coords="259,237,340,261,335,263,260,242"/>
-<area shape="rect" id="Node000005" href="$classFan__Web.html" title="&lt; Fan controller (2 speed) &#45; remote commands from ESPHome Commands: O (off), L (low speed),..." alt="" coords="348,57,426,85"/>
+<area shape="rect" id="Node000005" href="$classFan__Web.html" title="Fan controller (2 speed) &#45; remote commands from ESPHome." alt="" coords="348,57,426,85"/>
 <area shape="poly" id="edge12_Node000003_Node000005" title=" " alt="" coords="225,195,254,168,268,148,276,131,285,113,302,96,324,83,350,76,345,80,326,88,306,100,289,116,280,133,272,151,258,172,229,199"/>
-<area shape="rect" id="Node000007" href="$classHempyModule__Web.html" title="&lt; This class represents the website component of a HempyModule Allows controlling the HempyModule wir..." alt="" coords="312,315,463,342"/>
+<area shape="rect" id="Node000007" href="$classHempyModule__Web.html" title="This class represents the website component of a HempyModule." alt="" coords="312,315,463,342"/>
 <area shape="poly" id="edge13_Node000003_Node000007" title=" " alt="" coords="248,239,258,245,273,260,282,274,291,287,305,300,331,314,325,314,303,304,287,290,277,276,269,263,254,249,248,244"/>
-<area shape="rect" id="Node000008" href="$classLights__Web.html" title="&lt; Light controller with PWM dimming &#45; remote commands from ESPHome" alt="" coords="340,367,435,394"/>
+<area shape="rect" id="Node000008" href="$classLights__Web.html" title="Light controller with PWM dimming &#45; remote commands from ESPHome." alt="" coords="340,367,435,394"/>
 <area shape="poly" id="edge14_Node000003_Node000008" title=" " alt="" coords="252,241,258,245,269,259,276,274,282,301,288,327,295,339,306,352,322,363,342,372,336,373,319,367,302,356,290,342,283,329,277,302,271,275,265,262,254,249,252,246"/>
-<area shape="rect" id="Node000010" href="$classMainModule.html" title=" " alt="" coords="518,135,620,162"/>
+<area shape="rect" id="Node000010" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="518,135,620,162"/>
 <area shape="poly" id="edge15_Node000003_Node000010" title=" " alt="" coords="266,204,303,197,520,156,516,160,305,202,269,209"/>
-<area shape="rect" id="Node000011" href="$classModule__Web.html" title="&lt; Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted..." alt="" coords="335,109,439,137"/>
+<area shape="rect" id="Node000011" href="$classModule__Web.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="335,109,439,137"/>
 <area shape="poly" id="edge16_Node000003_Node000011" title=" " alt="" coords="228,196,303,153,347,136,343,139,305,158,232,200"/>
-<area shape="rect" id="Node000013" href="$classReservoirModule__Web.html" title=" " alt="" coords="304,211,470,238"/>
+<area shape="rect" id="Node000013" href="$classReservoirModule__Web.html" title="This class represents the website component of a ReservoirModule." alt="" coords="304,211,470,238"/>
 <area shape="poly" id="edge18_Node000003_Node000013" title=" " alt="" coords="267,219,306,222,301,224,269,225"/>
-<area shape="rect" id="Node000014" href="$classSound__Web.html" title="&lt; Sound feedback buzzer &#45; remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off,..." alt="" coords="339,419,435,446"/>
+<area shape="rect" id="Node000014" href="$classSound__Web.html" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="339,419,435,446"/>
 <area shape="poly" id="edge19_Node000003_Node000014" title=" " alt="" coords="253,241,258,245,272,267,279,287,282,327,284,366,291,385,306,404,321,415,341,426,336,425,319,420,302,408,287,387,279,367,276,328,274,288,268,269,254,249,252,246"/>
 <area shape="poly" id="edge17_Node000011_Node000010" title=" " alt="" coords="454,130,521,141,516,142,455,135"/>
 <area shape="poly" id="edge22_Node000006_Node000005" title=" " alt="" coords="231,76,350,71,345,75,233,81"/>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-2';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on...">
 <polygon fill="#999999" stroke="#666666" points="82,-116.75 0,-116.75 0,-96 82,-96 82,-116.75"/>
 <text xml:space="preserve" text-anchor="middle" x="41" y="-103.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::Sound</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-2';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" target="_top" xlink:title="Subscribe to refresh_Sec() calls.">
 <polygon fill="white" stroke="#666666" points="296,-174.75 118,-174.75 118,-154 296,-154 296,-174.75"/>
 <text xml:space="preserve" text-anchor="middle" x="207" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToRefreshQueue_Sec</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-2';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="classModule.html#aee2cbab440d38d29948205820ad50be8" target="_top" xlink:title="Subscribe to report() calls.">
 <polygon fill="white" stroke="#666666" points="282.12,-135.75 131.88,-135.75 131.88,-115 282.12,-115 282.12,-135.75"/>
 <text xml:space="preserve" text-anchor="middle" x="207" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToReportQueue</text>
 </a>
@@ -184,7 +184,7 @@ var sectionId = 'dynsection-2';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title="Adds a component to a queue.">
 <polygon fill="white" stroke="#666666" points="450,-173.75 332,-173.75 332,-153 450,-153 450,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="391" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToQueue</text>
 </a>
@@ -274,7 +274,7 @@ var sectionId = 'dynsection-2';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Hz, milliseconds. Blocking.">
+<g id="a_Node000010"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Plays a tone with the piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="578.5,-40.75 504,-40.75 504,-20 578.5,-20 578.5,-40.75"/>
 <text xml:space="preserve" text-anchor="middle" x="541.25" y="-27.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::buzz</text>
 </a>

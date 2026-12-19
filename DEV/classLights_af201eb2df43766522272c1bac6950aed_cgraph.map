@@ -1,12 +1,12 @@
 <map id="Lights::setLightOnOff" name="Lights::setLightOnOff">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,125,163,153"/>
+<area shape="rect" id="Node000001" title="Turns the light on or off." alt="" coords="5,125,163,153"/>
 <area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="417,5,565,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,123,142,78,174,54,210,35,258,21,307,13,404,10,399,13,308,18,259,26,212,40,177,58,145,82,99,127"/>
 <area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="442,69,541,97"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,126,427,89,425,94,164,131"/>
-<area shape="rect" id="Node000005" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="221,201,358,229"/>
+<area shape="rect" id="Node000005" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="221,201,358,229"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="124,151,238,194,233,197,124,156"/>
-<area shape="rect" id="Node000006" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="211,49,368,77"/>
+<area shape="rect" id="Node000006" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="211,49,368,77"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="123,122,237,81,234,85,125,127"/>
 <area shape="rect" id="Node000007" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="416,145,566,173"/>
 <area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="163,140,402,152,399,157,163,146"/>

@@ -1,5 +1,5 @@
 <map id="Fan::setSpeed" name="Fan::setSpeed">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,117,85"/>
+<area shape="rect" id="Node000001" title="Stores the new state, applies it to the relays, logs it and plays a sound." alt="" coords="5,57,117,85"/>
 <area shape="rect" id="Node000002" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="165,5,317,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,54,178,36,174,39,113,59"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="167,57,315,85"/>

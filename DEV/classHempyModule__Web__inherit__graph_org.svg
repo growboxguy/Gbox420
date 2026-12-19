@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; This class represents the website component of a HempyModule Allows controlling the HempyModule wir...">
+<g id="a_Node000001"><a xlink:title="This class represents the website component of a HempyModule.">
 <polygon fill="#999999" stroke="none" points="144,-305.5 0,-305.5 0,0 144,0 144,-305.5"/>
 <text xml:space="preserve" text-anchor="start" x="23.25" y="-292" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-275.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
@@ -58,7 +58,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once">
+<g id="a_Node000002"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="none" points="124.12,-429.25 19.88,-429.25 19.88,-341.5 124.12,-341.5 124.12,-429.25"/>
 <text xml:space="preserve" text-anchor="start" x="36.75" y="-415.75" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web</text>
 <text xml:space="preserve" text-anchor="start" x="70.5" y="-399" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

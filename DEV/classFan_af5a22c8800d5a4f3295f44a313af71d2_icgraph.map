@@ -1,5 +1,5 @@
 <map id="Fan::TurnOff" name="Fan::TurnOff">
-<area shape="rect" id="Node000001" title=" " alt="" coords="242,5,339,33"/>
-<area shape="rect" id="Node000002" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Called when an external command arrives from ESPHome." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000001" title="Turns the fan off." alt="" coords="242,5,339,33"/>
+<area shape="rect" id="Node000002" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Handles the commands of the fan." alt="" coords="5,5,194,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,19,194,22,194,17,229,19"/>
 </map>

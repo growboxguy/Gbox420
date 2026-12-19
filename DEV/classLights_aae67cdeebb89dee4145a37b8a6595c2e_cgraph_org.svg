@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000001"><a xlink:title="Sets the brightness of the light.">
 <polygon fill="#999999" stroke="#666666" points="118,-59.75 0,-59.75 0,-39 118,-39 118,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="59" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>

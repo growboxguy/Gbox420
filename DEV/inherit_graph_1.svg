@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once">
+<g id="a_Node000003"><a xlink:href="classCommon__Web.html" target="_top" xlink:title="Interface for components that respond to commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="185.38,-215.75 98.88,-215.75 98.88,-195 185.38,-195 185.38,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="142.12" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">Common_Web</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="classDHTSensor.html" target="_top" xlink:title="&lt; DHT11 or DHT22 digital humidity and temperature sensor">
+<g id="a_Node000016"><a xlink:href="classDHTSensor.html" target="_top" xlink:title="Temperature and humidity sensor (DHT11 / DHT22).">
 <polygon fill="white" stroke="#666666" points="177.12,-98.75 107.12,-98.75 107.12,-78 177.12,-78 177.12,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="142.12" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">DHTSensor</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classPowerSensorV3.html" target="_top" xlink:title="&lt; Library for the PZEM004T V3.0 power sensor">
+<g id="a_Node000018"><a xlink:href="classPowerSensorV3.html" target="_top" xlink:title="PZEM004T V3.0 AC power meter on a hardware serial port.">
 <polygon fill="white" stroke="#666666" points="188,-20.75 96.25,-20.75 96.25,0 188,0 188,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="142.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">PowerSensorV3</text>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAirPump__Web.html" target="_top" xlink:title="&lt; AirPump controller &#45; remote commands from ESPHome">
+<g id="a_Node000002"><a xlink:href="classAirPump__Web.html" target="_top" xlink:title="AirPump controller &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="328.12,-366.75 244.62,-366.75 244.62,-346 328.12,-346 328.12,-366.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-353.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump_Web</text>
 </a>
@@ -209,7 +209,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html" target="_top" xlink:title="&lt; This class represents the website component of a AeroModule Allows controlling the AeroModule wirel...">
+<g id="a_Node000004"><a xlink:href="classAeroModule__Web.html" target="_top" xlink:title="This class represents the website component of an AeroModule.">
 <polygon fill="white" stroke="#666666" points="336.75,-173.75 236,-173.75 236,-153 336.75,-153 336.75,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModule_Web</text>
 </a>
@@ -227,7 +227,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classFan__Web.html" target="_top" xlink:title="&lt; Fan controller (2 speed) &#45; remote commands from ESPHome Commands: O (off), L (low speed),...">
+<g id="a_Node000005"><a xlink:href="classFan__Web.html" target="_top" xlink:title="Fan controller (2 speed) &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="315.75,-327.75 257,-327.75 257,-307 315.75,-307 315.75,-327.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-314.25" font-family="Helvetica,sans-Serif" font-size="10.00">Fan_Web</text>
 </a>
@@ -245,7 +245,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html" target="_top" xlink:title="&lt; This class represents the website component of a HempyModule Allows controlling the HempyModule wir...">
+<g id="a_Node000007"><a xlink:href="classHempyModule__Web.html" target="_top" xlink:title="This class represents the website component of a HempyModule.">
 <polygon fill="white" stroke="#666666" points="343.12,-134.75 229.62,-134.75 229.62,-114 343.12,-114 343.12,-134.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModule_Web</text>
 </a>
@@ -263,7 +263,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classLights__Web.html" target="_top" xlink:title="&lt; Light controller with PWM dimming &#45; remote commands from ESPHome">
+<g id="a_Node000008"><a xlink:href="classLights__Web.html" target="_top" xlink:title="Light controller with PWM dimming &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="322.12,-95.75 250.62,-95.75 250.62,-75 322.12,-75 322.12,-95.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-82.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web</text>
 </a>
@@ -281,7 +281,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classMainModule.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="classMainModule.html" target="_top" xlink:title="This class represents a complete MainModule with all of its components.">
 <polygon fill="white" stroke="#666666" points="460.75,-269.75 384.75,-269.75 384.75,-249 460.75,-249 460.75,-269.75"/>
 <text xml:space="preserve" text-anchor="middle" x="422.75" y="-256.25" font-family="Helvetica,sans-Serif" font-size="10.00">MainModule</text>
 </a>
@@ -299,7 +299,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="classModule__Web.html" target="_top" xlink:title="&lt; Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted...">
+<g id="a_Node000011"><a xlink:href="classModule__Web.html" target="_top" xlink:title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b...">
 <polygon fill="white" stroke="#666666" points="325.5,-288.75 247.25,-288.75 247.25,-268 325.5,-268 325.5,-288.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-275.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module_Web</text>
 </a>
@@ -317,7 +317,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classReservoirModule__Web.html" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="classReservoirModule__Web.html" target="_top" xlink:title="This class represents the website component of a ReservoirModule.">
 <polygon fill="white" stroke="#666666" points="348.75,-212.75 224,-212.75 224,-192 348.75,-192 348.75,-212.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModule_Web</text>
 </a>
@@ -335,7 +335,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="classSound__Web.html" target="_top" xlink:title="&lt; Sound feedback buzzer &#45; remote commands from ESPHome Commands: E &lt;0/1&gt; (sound on/off,...">
+<g id="a_Node000014"><a xlink:href="classSound__Web.html" target="_top" xlink:title="Sound feedback buzzer &#45; remote commands from ESPHome.">
 <polygon fill="white" stroke="#666666" points="322.5,-56.75 250.25,-56.75 250.25,-36 322.5,-36 322.5,-56.75"/>
 <text xml:space="preserve" text-anchor="middle" x="286.38" y="-43.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web</text>
 </a>

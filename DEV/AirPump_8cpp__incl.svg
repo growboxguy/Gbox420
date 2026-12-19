@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the AirPump class, documented in AirPump.h.">
 <polygon fill="#999999" stroke="#666666" points="273.54,-374 100.04,-374 100.04,-340.5 273.54,-340.5 273.54,-374"/>
 <text xml:space="preserve" text-anchor="start" x="108.04" y="-360.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="186.79" y="-347.75" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/AirPump.cpp</text>
@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="AirPump_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="AirPump_8h.html" target="_top" xlink:title="On/Off air pump controlled by a relay.">
 <polygon fill="white" stroke="#666666" points="180.91,-304.5 114.66,-304.5 114.66,-283.75 180.91,-283.75 180.91,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="147.79" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump.h</text>
 </a>
@@ -50,7 +50,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="Sound_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="Sound_8h.html" target="_top" xlink:title="Sound feedback using a piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="254.29,-304.5 199.29,-304.5 199.29,-283.75 254.29,-283.75 254.29,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="226.79" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">Sound.h</text>
 </a>
@@ -68,7 +68,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="231.41,-191 144.16,-191 144.16,-170.25 231.41,-170.25 231.41,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>
@@ -86,7 +86,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="420Module_8h.html" target="_top" xlink:title="Common parent class of all modules.">
 <polygon fill="white" stroke="#666666" points="227.29,-247.75 148.29,-247.75 148.29,-227 227.29,-227 227.29,-247.75"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">420Module.h</text>
 </a>

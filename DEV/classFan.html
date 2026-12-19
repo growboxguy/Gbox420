@@ -118,6 +118,7 @@ Collaboration diagram for Fan:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2bf10abddbcad94045ad7e3d567f17b8" id="r_a2bf10abddbcad94045ad7e3d567f17b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bf10abddbcad94045ad7e3d567f17b8">Fan</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *<a class="el" href="#ac14747dc1e04a25e43ddc36903cd88b5">Parent</a>, <a class="el" href="structSettings_1_1FanSettings.html">Settings::FanSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a2bf10abddbcad94045ad7e3d567f17b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: sets the relay pins and subscribes to the report and one minute refresh queues.  <br /></td></tr>
 <tr class="memitem:a6f9287db7933a5fbedaa4da92be21da8" id="r_a6f9287db7933a5fbedaa4da92be21da8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f9287db7933a5fbedaa4da92be21da8">report</a> () override</td></tr>
 <tr class="memdesc:a6f9287db7933a5fbedaa4da92be21da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the current speed in JSON format.  <br /></td></tr>
 <tr class="memitem:a00ab7bb4338f78a0173cbb47ad323a23" id="r_a00ab7bb4338f78a0173cbb47ad323a23"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00ab7bb4338f78a0173cbb47ad323a23">refresh_Minute</a> () override</td></tr>
@@ -125,17 +126,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af883d2353a8d2ee85c02d2638ea75157" id="r_af883d2353a8d2ee85c02d2638ea75157"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af883d2353a8d2ee85c02d2638ea75157">fanSpeed</a> ()</td></tr>
 <tr class="memdesc:af883d2353a8d2ee85c02d2638ea75157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns 0, 1 or 2.  <br /></td></tr>
 <tr class="memitem:a0ead5d61c00020099b1899ecdfb92f42" id="r_a0ead5d61c00020099b1899ecdfb92f42"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ead5d61c00020099b1899ecdfb92f42">fanSpeedText</a> ()</td></tr>
-<tr class="memdesc:a0ead5d61c00020099b1899ecdfb92f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "0", "1" or "2".  <br /></td></tr>
+<tr class="memdesc:a0ead5d61c00020099b1899ecdfb92f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "0", "1" or "2" (uses ShortMessage).  <br /></td></tr>
 <tr class="memitem:af5a22c8800d5a4f3295f44a313af71d2" id="r_af5a22c8800d5a4f3295f44a313af71d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5a22c8800d5a4f3295f44a313af71d2">TurnOff</a> ()</td></tr>
+<tr class="memdesc:af5a22c8800d5a4f3295f44a313af71d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the fan off.  <br /></td></tr>
 <tr class="memitem:a817f97adfe3990ef302f49359b3237f7" id="r_a817f97adfe3990ef302f49359b3237f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a817f97adfe3990ef302f49359b3237f7">SetLowSpeed</a> ()</td></tr>
+<tr class="memdesc:a817f97adfe3990ef302f49359b3237f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the fan on at low speed.  <br /></td></tr>
 <tr class="memitem:ad462f4c80b5024a1266e0a070527425e" id="r_ad462f4c80b5024a1266e0a070527425e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad462f4c80b5024a1266e0a070527425e">SetHighSpeed</a> ()</td></tr>
+<tr class="memdesc:ad462f4c80b5024a1266e0a070527425e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the fan on at high speed.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:aa7add0429096fbb9059a341e677d7a32 inherit pub_methods_classCommon" id="r_aa7add0429096fbb9059a341e677d7a32"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">refresh_Sec</a> ()</td></tr>
@@ -154,6 +158,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ac14747dc1e04a25e43ddc36903cd88b5" id="r_ac14747dc1e04a25e43ddc36903cd88b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classModule.html">Module</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac14747dc1e04a25e43ddc36903cd88b5">Parent</a></td></tr>
+<tr class="memdesc:ac14747dc1e04a25e43ddc36903cd88b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The module this component belongs to.  <br /></td></tr>
 <tr class="memitem:aef6b83ab70fe4e7f6553ec02bc340b40" id="r_aef6b83ab70fe4e7f6553ec02bc340b40"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef6b83ab70fe4e7f6553ec02bc340b40">State</a></td></tr>
 <tr class="memdesc:aef6b83ab70fe4e7f6553ec02bc340b40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the stored setting: true = On.  <br /></td></tr>
 <tr class="memitem:ac92de6a09570efc22e98d57fca9e4542" id="r_ac92de6a09570efc22e98d57fca9e4542"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac92de6a09570efc22e98d57fca9e4542">HighSpeed</a></td></tr>
@@ -166,6 +171,7 @@ Protected Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a3fc78d0c935fc7eae8b2e5d463b33eba" id="r_a3fc78d0c935fc7eae8b2e5d463b33eba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fc78d0c935fc7eae8b2e5d463b33eba">setSpeed</a> (bool NewState, bool NewHighSpeed)</td></tr>
+<tr class="memdesc:a3fc78d0c935fc7eae8b2e5d463b33eba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the new state, applies it to the relays, logs it and plays a sound.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -177,7 +183,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Two speed fan controlled by two relays. </p>
 <p>One relay switches the fan on/off, the other selects the speed. Both are active LOW. Speed: 0 = off, 1 = low, 2 = high </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00011">11</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00016">16</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2bf10abddbcad94045ad7e3d567f17b8" name="a2bf10abddbcad94045ad7e3d567f17b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bf10abddbcad94045ad7e3d567f17b8">&#9670;&#160;</a></span>Fan()</h2>
@@ -203,11 +209,21 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00004">4</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p>Constructor: sets the relay pins and subscribes to the report and one minute refresh queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The module this component belongs to </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the fan (state, speed and relay pins) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>, <a class="el" href="Fan_8h_source.html#l00027">HighSpeed</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="Fan_8h_source.html#l00028">OnOffPin</a>, <a class="el" href="Fan_8h_source.html#l00025">Parent</a>, <a class="el" href="Fan_8h_source.html#l00029">SpeedPin</a>, and <a class="el" href="Fan_8h_source.html#l00026">State</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00009">9</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00003">Fan_Web::Fan_Web()</a>.</p>
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>, <a class="el" href="Fan_8h_source.html#l00036">HighSpeed</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="Fan_8h_source.html#l00037">OnOffPin</a>, <a class="el" href="Fan_8h_source.html#l00034">Parent</a>, <a class="el" href="Fan_8h_source.html#l00038">SpeedPin</a>, and <a class="el" href="Fan_8h_source.html#l00035">State</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00008">Fan_Web::Fan_Web()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -249,9 +265,9 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00019">19</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00024">24</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00061">fanSpeed()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00066">fanSpeed()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, and <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -287,9 +303,9 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00025">25</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00030">30</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -315,11 +331,11 @@ Here is the call graph for this function:</div>
 
 <p>Returns 0, 1 or 2. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00061">61</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00066">66</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Fan_8h_source.html#l00027">HighSpeed</a>, and <a class="el" href="Fan_8h_source.html#l00026">State</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8h_source.html#l00036">HighSpeed</a>, and <a class="el" href="Fan_8h_source.html#l00035">State</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00068">fanSpeedText()</a>, and <a class="el" href="Fan_8cpp_source.html#l00019">report()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00073">fanSpeedText()</a>, and <a class="el" href="Fan_8cpp_source.html#l00024">report()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -343,11 +359,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Returns "0", "1" or "2". </p>
+<p>Returns "0", "1" or "2" (uses ShortMessage). </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00068">68</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00073">73</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00061">fanSpeed()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00066">fanSpeed()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -371,11 +387,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00046">46</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p>Turns the fan off. </p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00051">51</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00009">Fan_Web::commandEvent()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00014">Fan_Web::commandEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -404,11 +422,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00051">51</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p>Turns the fan on at low speed. </p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00056">56</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00009">Fan_Web::commandEvent()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00014">Fan_Web::commandEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -437,11 +457,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00056">56</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p>Turns the fan on at high speed. </p>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00061">61</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00009">Fan_Web::commandEvent()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan__Web_8cpp_source.html#l00014">Fan_Web::commandEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -480,11 +502,11 @@ Here is the caller graph for this function:</div>
 
 <p>Sets the relays according to State and HighSpeed. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00030">30</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00035">35</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Fan_8h_source.html#l00027">HighSpeed</a>, <a class="el" href="Fan_8h_source.html#l00028">OnOffPin</a>, <a class="el" href="Fan_8h_source.html#l00029">SpeedPin</a>, and <a class="el" href="Fan_8h_source.html#l00026">State</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8h_source.html#l00036">HighSpeed</a>, <a class="el" href="Fan_8h_source.html#l00037">OnOffPin</a>, <a class="el" href="Fan_8h_source.html#l00038">SpeedPin</a>, and <a class="el" href="Fan_8h_source.html#l00035">State</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00025">refresh_Minute()</a>, and <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00030">refresh_Minute()</a>, and <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -520,11 +542,20 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00036">36</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
+<p>Stores the new state, applies it to the relays, logs it and plays a sound. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">NewState</td><td>true - On, false - Off </td></tr>
+    <tr><td class="paramname">NewHighSpeed</td><td>true - High speed, false - Low speed </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>, <a class="el" href="420Common_8cpp_source.html#l00053">Common::getName()</a>, <a class="el" href="Fan_8h_source.html#l00027">HighSpeed</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Fan_8h_source.html#l00025">Parent</a>, and <a class="el" href="Fan_8h_source.html#l00026">State</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8cpp_source.html#l00041">41</a> of file <a class="el" href="Fan_8cpp_source.html">Fan.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00056">SetHighSpeed()</a>, <a class="el" href="Fan_8cpp_source.html#l00051">SetLowSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00046">TurnOff()</a>.</p>
+<p class="reference">References <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>, <a class="el" href="420Common_8cpp_source.html#l00049">Common::getName()</a>, <a class="el" href="Fan_8h_source.html#l00036">HighSpeed</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Fan_8h_source.html#l00034">Parent</a>, and <a class="el" href="Fan_8h_source.html#l00035">State</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00061">SetHighSpeed()</a>, <a class="el" href="Fan_8cpp_source.html#l00056">SetLowSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00051">TurnOff()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -559,9 +590,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00025">25</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p>The module this component belongs to. </p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, <a class="el" href="Fan__Web_8cpp_source.html#l00003">Fan_Web::Fan_Web()</a>, and <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00034">34</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, <a class="el" href="Fan__Web_8cpp_source.html#l00008">Fan_Web::Fan_Web()</a>, and <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
 
 </div>
 </div>
@@ -587,9 +620,9 @@ Here is the caller graph for this function:</div>
 
 <p>Reference to the stored setting: true = On. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00026">26</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00035">35</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>, <a class="el" href="Fan_8cpp_source.html#l00061">fanSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>, <a class="el" href="Fan_8cpp_source.html#l00066">fanSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
 
 </div>
 </div>
@@ -615,9 +648,9 @@ Here is the caller graph for this function:</div>
 
 <p>Reference to the stored setting: true = High speed. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00027">27</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00036">36</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>, <a class="el" href="Fan_8cpp_source.html#l00061">fanSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00036">setSpeed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>, <a class="el" href="Fan_8cpp_source.html#l00066">fanSpeed()</a>, and <a class="el" href="Fan_8cpp_source.html#l00041">setSpeed()</a>.</p>
 
 </div>
 </div>
@@ -643,9 +676,9 @@ Here is the caller graph for this function:</div>
 
 <p>Relay pin: power. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00028">28</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00037">37</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, and <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, and <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>.</p>
 
 </div>
 </div>
@@ -671,9 +704,9 @@ Here is the caller graph for this function:</div>
 
 <p>Relay pin: speed. </p>
 
-<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00029">29</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Fan_8h_source.html#l00038">38</a> of file <a class="el" href="Fan_8h_source.html">Fan.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00004">Fan()</a>, and <a class="el" href="Fan_8cpp_source.html#l00030">checkFanStatus()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00009">Fan()</a>, and <a class="el" href="Fan_8cpp_source.html#l00035">checkFanStatus()</a>.</p>
 
 </div>
 </div>

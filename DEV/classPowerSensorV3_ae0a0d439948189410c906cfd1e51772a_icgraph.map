@@ -1,5 +1,5 @@
 <map id="PowerSensorV3::getCurrentText" name="PowerSensorV3::getCurrentText">
-<area shape="rect" id="Node000001" title=" " alt="" coords="223,5,449,33"/>
-<area shape="rect" id="Node000002" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Report the current state, every child must implement it." alt="" coords="5,5,175,33"/>
+<area shape="rect" id="Node000001" title="Current in A as text (uses ShortMessage)." alt="" coords="223,5,449,33"/>
+<area shape="rect" id="Node000002" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Log the last readings in JSON format." alt="" coords="5,5,175,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,19,175,22,175,17,210,19"/>
 </map>

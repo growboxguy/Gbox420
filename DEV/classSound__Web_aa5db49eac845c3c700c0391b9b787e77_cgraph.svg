@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Plays the easter egg melody. Blocking, resets the watchdog after every note.">
 <polygon fill="#999999" stroke="#666666" points="90.25,-59.75 0,-59.75 0,-39 90.25,-39 90.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="45.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::EE</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Hz, milliseconds. Blocking.">
+<g id="a_Node000002"><a xlink:href="classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" target="_top" xlink:title="Plays a tone with the piezo buzzer.">
 <polygon fill="white" stroke="#666666" points="219.12,-98.75 144.62,-98.75 144.62,-78 219.12,-78 219.12,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="181.88" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::buzz</text>
 </a>

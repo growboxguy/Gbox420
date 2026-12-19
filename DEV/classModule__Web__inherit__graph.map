@@ -1,12 +1,13 @@
 <map id="Module_Web" name="Module_Web">
-<area shape="rect" id="Node000001" title="&lt; Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted..." alt="" coords="86,1017,270,1290"/>
-<area shape="rect" id="Node000005" href="$classMainModule.html" title=" " alt="" coords="98,1338,258,1813"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="178,1303,180,1339,175,1338,177,1308"/>
-<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="5,578,144,695"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,707,153,1017,148,1017,89,712"/>
+<area shape="rect" id="Node000001" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="86,1106,270,1380"/>
+<area shape="rect" id="Node000005" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="98,1428,258,2058"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="170,1392,171,1428,166,1428,169,1397"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="186,1392,189,1428,184,1428,185,1397"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="5,623,144,740"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,751,155,1106,150,1107,88,757"/>
 <area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="108,5,248,256"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="149,273,89,579,84,578,150,268"/>
-<area shape="rect" id="Node000004" href="$classModule.html" title="Forward declaration, avoids a circular include." alt="" coords="168,304,392,969"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="206,268,215,304,210,305,206,273"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="212,981,207,1018,202,1017,211,986"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,274,88,623,83,623,152,269"/>
+<area shape="rect" id="Node000004" href="$classModule.html" title="Forward declaration, avoids a circular include." alt="" coords="168,304,392,1058"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="203,268,212,304,207,305,204,274"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="209,1070,205,1107,200,1106,208,1076"/>
 </map>

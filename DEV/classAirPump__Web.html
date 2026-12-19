@@ -100,7 +100,7 @@ $(function(){initNavTree('classAirPump__Web.html','','classAirPump__Web-members'
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; <a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> controller - remote commands from ESPHome  
+<p><a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> controller - remote commands from ESPHome.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="AirPump__Web_8h_source.html">AirPump_Web.h</a>&gt;</code></p>
@@ -118,15 +118,16 @@ Collaboration diagram for AirPump_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1f13fdecaac22c336c7eed98ef8d1488" id="r_a1f13fdecaac22c336c7eed98ef8d1488"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f13fdecaac22c336c7eed98ef8d1488">AirPump_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule__Web.html">Module_Web</a> *<a class="el" href="classAirPump.html#a180858064ed6a5511a9907f3d4fbe4a5">Parent</a>, <a class="el" href="structSettings_1_1AirPumpSettings.html">Settings::AirPumpSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:a1f13fdecaac22c336c7eed98ef8d1488"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: creates the <a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> and subscribes to the command queue of the module.  <br /></td></tr>
 <tr class="memitem:aabb630c23690924c97f07d9ea4b55cb4" id="r_aabb630c23690924c97f07d9ea4b55cb4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabb630c23690924c97f07d9ea4b55cb4">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:aabb630c23690924c97f07d9ea4b55cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when an external command arrives from ESPHome.  <br /></td></tr>
+<tr class="memdesc:aabb630c23690924c97f07d9ea4b55cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles the commands of the air pump.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:aa7add0429096fbb9059a341e677d7a32 inherit pub_methods_classCommon" id="r_aa7add0429096fbb9059a341e677d7a32"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">refresh_Sec</a> ()</td></tr>
@@ -135,15 +136,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adeb42683b28c16201527f5e2f4083922 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called every five seconds.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classAirPump"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classAirPump')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classAirPump.html">AirPump</a></td></tr>
 <tr class="memitem:aedf30b103454afa9821cb0ec73a7fee2 inherit pub_methods_classAirPump" id="r_aedf30b103454afa9821cb0ec73a7fee2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2">AirPump</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classModule.html">Module</a> *<a class="el" href="classAirPump.html#a180858064ed6a5511a9907f3d4fbe4a5">Parent</a>, <a class="el" href="structSettings_1_1AirPumpSettings.html">Settings::AirPumpSettings</a> *DefaultSettings)</td></tr>
+<tr class="memdesc:aedf30b103454afa9821cb0ec73a7fee2 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: sets the relay pin and subscribes to the report and one minute refresh queues.  <br /></td></tr>
 <tr class="memitem:a499659b4a157fbd5b1a3fb745ae7ce73 inherit pub_methods_classAirPump" id="r_a499659b4a157fbd5b1a3fb745ae7ce73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a499659b4a157fbd5b1a3fb745ae7ce73">report</a> () override</td></tr>
 <tr class="memdesc:a499659b4a157fbd5b1a3fb745ae7ce73 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the current state in JSON format.  <br /></td></tr>
 <tr class="memitem:a3af4c6adc7592dd1fb29830c35a7918d inherit pub_methods_classAirPump" id="r_a3af4c6adc7592dd1fb29830c35a7918d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a3af4c6adc7592dd1fb29830c35a7918d">refresh_Minute</a> () override</td></tr>
 <tr class="memdesc:a3af4c6adc7592dd1fb29830c35a7918d inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-applies the state to the relay.  <br /></td></tr>
 <tr class="memitem:a2545e4f11f9004488deec68ab74afea7 inherit pub_methods_classAirPump" id="r_a2545e4f11f9004488deec68ab74afea7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a2545e4f11f9004488deec68ab74afea7">TurnOn</a> ()</td></tr>
+<tr class="memdesc:a2545e4f11f9004488deec68ab74afea7 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the pump on.  <br /></td></tr>
 <tr class="memitem:adbce295ddc8dd194850ebfbfabb343e5 inherit pub_methods_classAirPump" id="r_adbce295ddc8dd194850ebfbfabb343e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5">TurnOff</a> ()</td></tr>
+<tr class="memdesc:adbce295ddc8dd194850ebfbfabb343e5 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the pump off.  <br /></td></tr>
 <tr class="memitem:a3d9afb9e4897447be51362e3dafc5089 inherit pub_methods_classAirPump" id="r_a3d9afb9e4897447be51362e3dafc5089"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a3d9afb9e4897447be51362e3dafc5089">setState</a> (bool NewState)</td></tr>
+<tr class="memdesc:a3d9afb9e4897447be51362e3dafc5089 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the pump on or off, plays a sound and logs the change.  <br /></td></tr>
 <tr class="memitem:a0274edf60781c3a7b6fc6996f99e1438 inherit pub_methods_classAirPump" id="r_a0274edf60781c3a7b6fc6996f99e1438"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a0274edf60781c3a7b6fc6996f99e1438">getState</a> ()</td></tr>
+<tr class="memdesc:a0274edf60781c3a7b6fc6996f99e1438 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the pump is on.  <br /></td></tr>
 <tr class="memitem:a31ebb57cfb808476157525f2f2f82605 inherit pub_methods_classAirPump" id="r_a31ebb57cfb808476157525f2f2f82605"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a31ebb57cfb808476157525f2f2f82605">getStateText</a> ()</td></tr>
+<tr class="memdesc:a31ebb57cfb808476157525f2f2f82605 inherit pub_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the state as text (uses ShortMessage).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -152,7 +159,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
@@ -161,15 +170,17 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a1ddf4b37cff43430563de75c2c50b9cf inherit pro_methods_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the relay according to State.  <br /></td></tr>
 <tr class="inherit_header pro_attribs_classAirPump"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classAirPump')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classAirPump.html">AirPump</a></td></tr>
 <tr class="memitem:a180858064ed6a5511a9907f3d4fbe4a5 inherit pro_attribs_classAirPump" id="r_a180858064ed6a5511a9907f3d4fbe4a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classModule.html">Module</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a180858064ed6a5511a9907f3d4fbe4a5">Parent</a></td></tr>
+<tr class="memdesc:a180858064ed6a5511a9907f3d4fbe4a5 inherit pro_attribs_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">The module this component belongs to.  <br /></td></tr>
 <tr class="memitem:ab0d57ac63757da66c308e8d8137522d5 inherit pro_attribs_classAirPump" id="r_ab0d57ac63757da66c308e8d8137522d5"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#ab0d57ac63757da66c308e8d8137522d5">State</a></td></tr>
 <tr class="memdesc:ab0d57ac63757da66c308e8d8137522d5 inherit pro_attribs_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the stored setting: true = On.  <br /></td></tr>
 <tr class="memitem:a5375dafb3431e51477a030c711b9345c inherit pro_attribs_classAirPump" id="r_a5375dafb3431e51477a030c711b9345c"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAirPump.html#a5375dafb3431e51477a030c711b9345c">Pin</a></td></tr>
 <tr class="memdesc:a5375dafb3431e51477a030c711b9345c inherit pro_attribs_classAirPump"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relay pin.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; <a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> controller - remote commands from ESPHome </p>
+<div class="textblock"><p><a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> controller - remote commands from ESPHome. </p>
+<p>Commands: On (turn on), Of (turn off), S &lt;0/1&gt; (set the state) </p>
 
-<p class="definition">Definition at line <a class="el" href="AirPump__Web_8h_source.html#l00009">9</a> of file <a class="el" href="AirPump__Web_8h_source.html">AirPump_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AirPump__Web_8h_source.html#l00016">16</a> of file <a class="el" href="AirPump__Web_8h_source.html">AirPump_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a1f13fdecaac22c336c7eed98ef8d1488" name="a1f13fdecaac22c336c7eed98ef8d1488"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f13fdecaac22c336c7eed98ef8d1488">&#9670;&#160;</a></span>AirPump_Web()</h2>
@@ -195,9 +206,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AirPump__Web_8cpp_source.html#l00003">3</a> of file <a class="el" href="AirPump__Web_8cpp_source.html">AirPump_Web.cpp</a>.</p>
+<p>Constructor: creates the <a class="el" href="classAirPump.html" title="On/Off air pump controlled by a relay.">AirPump</a> and subscribes to the command queue of the module. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Parent</td><td>The web module this component belongs to </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the pump </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="AirPump_8cpp_source.html#l00004">AirPump::AirPump()</a>, <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, and <a class="el" href="AirPump_8h_source.html#l00024">AirPump::Parent</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AirPump__Web_8cpp_source.html#l00008">8</a> of file <a class="el" href="AirPump__Web_8cpp_source.html">AirPump_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="AirPump_8cpp_source.html#l00009">AirPump::AirPump()</a>, <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, and <a class="el" href="AirPump_8h_source.html#l00037">AirPump::Parent</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -234,13 +255,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Called when an external command arrives from ESPHome. </p>
+<p>Handles the commands of the air pump. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="AirPump__Web_8cpp_source.html#l00009">9</a> of file <a class="el" href="AirPump__Web_8cpp_source.html">AirPump_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AirPump__Web_8cpp_source.html#l00014">14</a> of file <a class="el" href="AirPump__Web_8cpp_source.html">AirPump_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::setState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>, <a class="el" href="AirPump_8cpp_source.html#l00037">AirPump::TurnOff()</a>, and <a class="el" href="AirPump_8cpp_source.html#l00032">AirPump::TurnOn()</a>.</p>
+<p class="reference">References <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="AirPump_8cpp_source.html#l00047">AirPump::setState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00403">toBool()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::TurnOff()</a>, and <a class="el" href="AirPump_8cpp_source.html#l00037">AirPump::TurnOn()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

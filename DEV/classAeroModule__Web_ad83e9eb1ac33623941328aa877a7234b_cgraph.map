@@ -1,8 +1,8 @@
 <map id="AeroModule_Web::sendMessages" name="AeroModule_Web::sendMessages">
-<area shape="rect" id="Node000001" title="Exchange messages with the wireless Aeroponics module." alt="" coords="5,136,244,164"/>
-<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Send a command message and process the response message." alt="" coords="302,109,542,137"/>
+<area shape="rect" id="Node000001" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="5,136,244,164"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="302,109,542,137"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,137,289,135,284,136,245,142"/>
-<area shape="rect" id="Node000009" href="$classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" title="Update the wireless command content." alt="" coords="292,161,553,189"/>
+<area shape="rect" id="Node000009" href="$classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" title="Updates the content of the commands sent to the module: time, logging settings, day mode,..." alt="" coords="292,161,553,189"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="244,157,279,162,274,163,244,163"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="623,5,753,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,106,520,76,600,43,620,39,625,37,602,48,522,81,455,111"/>

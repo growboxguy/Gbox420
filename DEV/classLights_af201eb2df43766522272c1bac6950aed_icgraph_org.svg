@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Turns the light on or off.">
 <polygon fill="#999999" stroke="#666666" points="610.75,-20.75 492.75,-20.75 492.75,0 610.75,0 610.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="551.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000005"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Handles the commands of the lights.">
 <polygon fill="white" stroke="#666666" points="154,-20.75 0,-20.75 0,0 154,0 154,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::commandEvent</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title="Enables or disables the timer.">
 <polygon fill="white" stroke="#666666" points="312.5,-39.75 190,-39.75 190,-19 312.5,-19 312.5,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.25" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>

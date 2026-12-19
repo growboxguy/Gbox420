@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classLights.html#a48acde7f45e4b9b22969e52fea689040" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classLights.html#a48acde7f45e4b9b22969e52fea689040" target="_top" xlink:title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and...">
 <polygon fill="white" stroke="#666666" points="616.75,-210.75 536.25,-210.75 536.25,-190 616.75,-190 616.75,-210.75"/>
 <text xml:space="preserve" text-anchor="middle" x="576.5" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::Lights</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="0&#45;100%, other values are limited">
+<g id="a_Node000007"><a xlink:href="classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" target="_top" xlink:title="Sets the brightness of the light.">
 <polygon fill="white" stroke="#666666" points="789.5,-143.75 671.5,-143.75 671.5,-123 789.5,-123 789.5,-143.75"/>
 <text xml:space="preserve" text-anchor="middle" x="730.5" y="-130.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setBrightness</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="classLights.html#af201eb2df43766522272c1bac6950aed" target="_top" xlink:title="Turns the light on or off.">
 <polygon fill="white" stroke="#666666" points="635.5,-133.75 517.5,-133.75 517.5,-113 635.5,-113 635.5,-133.75"/>
 <text xml:space="preserve" text-anchor="middle" x="576.5" y="-120.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setLightOnOff</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classLights__Web.html#acaf75aed6b86ca10828c967049c59383" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classLights__Web.html#acaf75aed6b86ca10828c967049c59383" target="_top" xlink:title="Constructor: creates the Lights and subscribes to the command queue of the module.">
 <polygon fill="white" stroke="#666666" points="481.5,-210.75 348.5,-210.75 348.5,-190 481.5,-190 481.5,-210.75"/>
 <text xml:space="preserve" text-anchor="middle" x="415" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::Lights_Web</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Called when an external command arrives from ESPHome.">
+<g id="a_Node000005"><a xlink:href="classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" target="_top" xlink:title="Handles the commands of the lights.">
 <polygon fill="white" stroke="#666666" points="154,-115.75 0,-115.75 0,-95 154,-95 154,-115.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights_Web::commandEvent</text>
 </a>
@@ -227,7 +227,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="classLights.html#aa066b06704a557d91d8549283914820b" target="_top" xlink:title="Enables or disables the timer.">
 <polygon fill="white" stroke="#666666" points="312.5,-96.75 190,-96.75 190,-76 312.5,-76 312.5,-96.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.25" y="-83.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lights::setTimerOnOff</text>
 </a>

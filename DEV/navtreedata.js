@@ -55,7 +55,7 @@ var NAVTREEINDEX =
 "420Common_8cpp.html",
 "LightSensor_8h.html",
 "classLights.html#a83c1fec96df3b40433def8dd17834b83",
-"structAeroModuleCommand.html#a1a36617f40dd649811da2893eab19aed"
+"structAeroCommand__P2.html#ad79a8201c24d914daa1dcef57db968d6"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

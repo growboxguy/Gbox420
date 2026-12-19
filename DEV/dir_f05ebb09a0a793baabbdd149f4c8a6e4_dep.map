@@ -7,9 +7,9 @@
 <area shape="poly" id="edge2" href="dir_000001_000003.html" alt="" coords="165,91,164,126,159,124,162,96"/>
 <area shape="rect" id="edge2-headlabel" href="dir_000001_000003.html" title="4" alt="" coords="166,113,174,130"/>
 <area shape="poly" id="edge4" href="dir_000003_000000.html" alt="" coords="165,167,146,204,142,201,161,171"/>
-<area shape="rect" id="edge4-headlabel" href="dir_000003_000000.html" title="4" alt="" coords="149,196,157,213"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000003_000000.html" title="1" alt="" coords="149,196,157,213"/>
 <area shape="poly" id="edge3" href="dir_000003_000001.html" alt="" coords="175,139,178,110,181,106,180,141"/>
-<area shape="rect" id="edge3-headlabel" href="dir_000003_000001.html" title="9" alt="" coords="167,104,175,121"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000003_000001.html" title="5" alt="" coords="167,104,175,121"/>
 <area shape="rect" id="clust2" href="dir_f05ebb09a0a793baabbdd149f4c8a6e4.html" alt="" coords="27,54,251,255"/>
 <area shape="rect" id="clust1" href="dir_9512bd6caba8e1eabbfe402e11e360ba.html" title="Gbox420_Mega_Main_ESPHome" alt="" coords="16,16,261,265"/>
 </map>

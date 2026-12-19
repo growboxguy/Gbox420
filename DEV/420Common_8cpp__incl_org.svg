@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the Common base class, documented in 420Common.h.">
 <polygon fill="#999999" stroke="#666666" points="279.41,-260.5 96.16,-260.5 96.16,-227 279.41,-227 279.41,-260.5"/>
 <text xml:space="preserve" text-anchor="start" x="104.16" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components/420Common.cpp</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="420Common_8h.html" target="_top" xlink:title="Abstract base class of every component and module.">
 <polygon fill="white" stroke="#666666" points="231.41,-191 144.16,-191 144.16,-170.25 231.41,-170.25 231.41,-191"/>
 <text xml:space="preserve" text-anchor="middle" x="187.79" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">420Common.h</text>
 </a>

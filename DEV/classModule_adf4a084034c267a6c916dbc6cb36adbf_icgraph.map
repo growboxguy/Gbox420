@@ -1,8 +1,5 @@
 <map id="Module::Module" name="Module::Module">
-<area shape="rect" id="Node000001" title=" " alt="" coords="486,5,611,33"/>
-<area shape="rect" id="Node000002" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="constructor" alt="" coords="5,5,195,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,22,195,22,195,17,471,17"/>
-<area shape="rect" id="Node000003" href="$classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2" title="constructor" alt="" coords="243,31,438,58"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="473,28,439,35,438,30,468,29"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="225,33,195,32,195,27,230,32"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="249,5,374,33"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2" title="Constructor." alt="" coords="5,5,201,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,19,201,22,201,17,236,19"/>
 </map>

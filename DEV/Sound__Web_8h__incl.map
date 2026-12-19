@@ -1,12 +1,12 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components_Web/Sound_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Components_Web/Sound_Web.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="199,5,455,50"/>
-<area shape="rect" id="Node000002" href="$420Common__Web_8h.html" title=" " alt="" coords="252,191,403,218"/>
+<area shape="rect" id="Node000001" title="Sound feedback buzzer with remote commands from ESPHome." alt="" coords="199,5,455,50"/>
+<area shape="rect" id="Node000002" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="252,191,403,218"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,48,330,176,325,174,326,53"/>
-<area shape="rect" id="Node000010" href="$420Module__Web_8h.html" title=" " alt="" coords="378,98,578,143"/>
+<area shape="rect" id="Node000010" href="$420Module__Web_8h.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="378,98,578,143"/>
 <area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="363,48,432,89,427,91,364,53"/>
-<area shape="rect" id="Node000013" href="$Sound_8h.html" title=" " alt="" coords="40,106,212,134"/>
+<area shape="rect" id="Node000013" href="$Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="40,106,212,134"/>
 <area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="277,53,171,102,167,98,281,48"/>
-<area shape="rect" id="Node000003" href="$420Common_8h.html" title=" " alt="" coords="161,266,376,294"/>
+<area shape="rect" id="Node000003" href="$420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="161,266,376,294"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,217,291,256,287,252,315,221"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="330,493,413,521"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="247,296,215,324,178,362,165,382,157,403,156,424,165,444,188,460,226,474,317,497,312,497,224,479,186,465,161,447,151,425,151,402,160,380,174,358,211,320,251,292"/>
@@ -33,7 +33,7 @@
 <area shape="poly" id="edge20_Node000010_Node000008" title=" " alt="" coords="483,141,508,327,502,326,479,145"/>
 <area shape="rect" id="Node000011" title=" " alt="" coords="529,191,582,218"/>
 <area shape="poly" id="edge18_Node000010_Node000011" title=" " alt="" coords="499,140,535,179,530,179,498,146"/>
-<area shape="rect" id="Node000012" href="$420Module_8h.html" title=" " alt="" coords="24,191,228,218"/>
+<area shape="rect" id="Node000012" href="$420Module_8h.html" title="Common parent class of all modules." alt="" coords="24,191,228,218"/>
 <area shape="poly" id="edge22_Node000010_Node000012" title=" " alt="" coords="383,145,198,189,196,184,386,141"/>
 <area shape="poly" id="edge23_Node000012_Node000003" title=" " alt="" coords="151,216,232,258,228,260,152,222"/>
 <area shape="poly" id="edge25_Node000013_Node000003" title=" " alt="" coords="87,137,56,152,26,172,15,183,9,194,9,205,15,217,34,231,65,243,148,263,144,266,64,249,31,236,11,220,4,206,4,192,11,179,22,168,53,148,90,133"/>

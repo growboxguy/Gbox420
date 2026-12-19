@@ -58,7 +58,7 @@ var sectionId = 'dynsection-9';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Queues the rising two tone beep.">
 <polygon fill="#999999" stroke="#666666" points="634.75,-20.75 518.25,-20.75 518.25,0 634.75,0 634.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="576.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnSound</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-9';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" target="_top" xlink:title="Queues the on or off sound.">
 <polygon fill="white" stroke="#666666" points="482.25,-20.75 351.5,-20.75 351.5,0 482.25,0 482.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="416.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::playOnOffSound</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-9';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" target="_top" xlink:title="Enables or disables the sounds, plays the matching sound and logs the change.">
 <polygon fill="white" stroke="#666666" points="315.5,-20.75 190.75,-20.75 190.75,0 315.5,0 315.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="253.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound::setSoundOnOff</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-9';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" target="_top" xlink:title="EE Section, can delete everything below if you need to save space.">
+<g id="a_Node000004"><a xlink:href="classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" target="_top" xlink:title="Handles the commands of the buzzer.">
 <polygon fill="white" stroke="#666666" points="154.75,-20.75 0,-20.75 0,0 154.75,0 154.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Sound_Web::commandEvent</text>
 </a>

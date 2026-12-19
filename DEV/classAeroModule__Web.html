@@ -100,7 +100,7 @@ $(function(){initNavTree('classAeroModule__Web.html','','classAeroModule__Web-me
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; This class represents the website component of a AeroModule Allows controlling the AeroModule wirelessly and receiving a status report from it  
+<p>This class represents the website component of an AeroModule.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>&gt;</code></p>
@@ -118,28 +118,28 @@ Collaboration diagram for AeroModule_Web:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a10636383bca21cc1bfa35047e7c68bc0" id="r_a10636383bca21cc1bfa35047e7c68bc0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10636383bca21cc1bfa35047e7c68bc0">AeroModule_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="classMainModule.html">MainModule</a> *<a class="el" href="#ac65b403daa0c26b1bce554f72752c6a2">Parent</a>, <a class="el" href="structSettings_1_1AeroModuleSettings.html">Settings::AeroModuleSettings</a> *<a class="el" href="#ad1cede443ad2cc1b07a2def7ce7c9325">DefaultSettings</a>)</td></tr>
-<tr class="memdesc:a10636383bca21cc1bfa35047e7c68bc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">constructor  <br /></td></tr>
+<tr class="memdesc:a10636383bca21cc1bfa35047e7c68bc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues.  <br /></td></tr>
 <tr class="memitem:ad1e4d011b420f2a8abd676630832628a" id="r_ad1e4d011b420f2a8abd676630832628a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1e4d011b420f2a8abd676630832628a">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:ad1e4d011b420f2a8abd676630832628a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process commands received from MQTT subscription or from the ESP-link website.  <br /></td></tr>
+<tr class="memdesc:ad1e4d011b420f2a8abd676630832628a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes the commands received from the MQTT subscription or from the ESP-link website.  <br /></td></tr>
 <tr class="memitem:a35e589a5ceaf97a0978c5f5fe6afcacc" id="r_a35e589a5ceaf97a0978c5f5fe6afcacc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35e589a5ceaf97a0978c5f5fe6afcacc">report</a> () override</td></tr>
-<tr class="memdesc:a35e589a5ceaf97a0978c5f5fe6afcacc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report current state in a JSON format to the LongMessage buffer.  <br /></td></tr>
+<tr class="memdesc:a35e589a5ceaf97a0978c5f5fe6afcacc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current state in JSON format to the serial output.  <br /></td></tr>
 <tr class="memitem:a361a228ca413a4b6da1c95269e1e317c" id="r_a361a228ca413a4b6da1c95269e1e317c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a361a228ca413a4b6da1c95269e1e317c">refresh_Sec</a> () override</td></tr>
-<tr class="memdesc:a361a228ca413a4b6da1c95269e1e317c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh state, Called every second.  <br /></td></tr>
+<tr class="memdesc:a361a228ca413a4b6da1c95269e1e317c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange if one was requested.  <br /></td></tr>
 <tr class="memitem:ad08ea6c2ab6b0ca0377f2202ca9f362e" id="r_ad08ea6c2ab6b0ca0377f2202ca9f362e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad08ea6c2ab6b0ca0377f2202ca9f362e">refresh_FiveSec</a> () override</td></tr>
-<tr class="memdesc:ad08ea6c2ab6b0ca0377f2202ca9f362e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh state, Called every five seconds.  <br /></td></tr>
+<tr class="memdesc:ad08ea6c2ab6b0ca0377f2202ca9f362e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a message exchange with the module.  <br /></td></tr>
 <tr class="memitem:ac7dff4137986e2704ec0039b8b81fa52" id="r_ac7dff4137986e2704ec0039b8b81fa52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7dff4137986e2704ec0039b8b81fa52">updateCommands</a> ()</td></tr>
-<tr class="memdesc:ac7dff4137986e2704ec0039b8b81fa52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the wireless command content.  <br /></td></tr>
+<tr class="memdesc:ac7dff4137986e2704ec0039b8b81fa52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the content of the commands sent to the module: time, logging settings, day mode, stored settings.  <br /></td></tr>
 <tr class="memitem:ad83e9eb1ac33623941328aa877a7234b" id="r_ad83e9eb1ac33623941328aa877a7234b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad83e9eb1ac33623941328aa877a7234b">sendMessages</a> ()</td></tr>
-<tr class="memdesc:ad83e9eb1ac33623941328aa877a7234b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchange messages with the wireless Aeroponics module.  <br /></td></tr>
+<tr class="memdesc:ad83e9eb1ac33623941328aa877a7234b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a message.  <br /></td></tr>
 <tr class="memitem:a08d1fb0ceb5cb90a0cad80d176248480" id="r_a08d1fb0ceb5cb90a0cad80d176248480"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Aero_8h.html#a8bb425e4f8baf66562458375c8a8f7cd">AeroMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08d1fb0ceb5cb90a0cad80d176248480">sendCommand</a> (void *CommandToSend, size_t CommandSize)</td></tr>
-<tr class="memdesc:a08d1fb0ceb5cb90a0cad80d176248480"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a command message and process the response message.  <br /></td></tr>
+<tr class="memdesc:a08d1fb0ceb5cb90a0cad80d176248480"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a single command and processes the response received in the Acknowledgement package.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon" id="r_acb2878b3487685fd31e32406ff2216d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5">isThisMine</a> (const char *lookupName)</td></tr>
 <tr class="memdesc:acb2878b3487685fd31e32406ff2216d5 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lookupName has the form Name_Command.  <br /></td></tr>
 <tr class="memitem:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon" id="r_aff984a5f8cc767c566587f4e50577f04"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aff984a5f8cc767c566587f4e50577f04">getName</a> (const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
 <tr class="memdesc:aff984a5f8cc767c566587f4e50577f04 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns "Name text", or "Name_text" with UnderscoreSeparator.  <br /></td></tr>
 <tr class="memitem:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon" id="r_aa3d4c654dc17770fe3c3eb18e5d98907"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#aa3d4c654dc17770fe3c3eb18e5d98907">getName</a> (const char *AppendToEnd, bool UnderscoreSeparator=false)</td></tr>
-<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM (s).  <br /></td></tr>
+<tr class="memdesc:aa3d4c654dc17770fe3c3eb18e5d98907 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as above, but the appended text is stored in RAM.  <br /></td></tr>
 <tr class="memitem:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon" id="r_a5212464667108abdac7897df5c4ed944"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a5212464667108abdac7897df5c4ed944">appendName</a> ()</td></tr>
 <tr class="memdesc:a5212464667108abdac7897df5c4ed944 inherit pub_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the content of ShortMessage with "Name ".  <br /></td></tr>
 <tr class="memitem:a780db297fec9aca2c60ee5d61b56d9e1 inherit pub_methods_classCommon" id="r_a780db297fec9aca2c60ee5d61b56d9e1"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1">refresh_Minute</a> ()</td></tr>
@@ -148,12 +148,16 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ac65b403daa0c26b1bce554f72752c6a2" id="r_ac65b403daa0c26b1bce554f72752c6a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMainModule.html">MainModule</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac65b403daa0c26b1bce554f72752c6a2">Parent</a></td></tr>
+<tr class="memdesc:ac65b403daa0c26b1bce554f72752c6a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Main module that owns the wireless transmitter.  <br /></td></tr>
 <tr class="memitem:abeb569cc7ac8e438aa1a74effa33beb9" id="r_abeb569cc7ac8e438aa1a74effa33beb9"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abeb569cc7ac8e438aa1a74effa33beb9">WirelessChannel</a> [6]</td></tr>
+<tr class="memdesc:abeb569cc7ac8e438aa1a74effa33beb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wireless pipe address of the module (5 bytes + null terminator), copied from the Name.  <br /></td></tr>
 <tr class="memitem:ad1cede443ad2cc1b07a2def7ce7c9325" id="r_ad1cede443ad2cc1b07a2def7ce7c9325"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSettings_1_1AeroModuleSettings.html">Settings::AeroModuleSettings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1cede443ad2cc1b07a2def7ce7c9325">DefaultSettings</a></td></tr>
+<tr class="memdesc:ad1cede443ad2cc1b07a2def7ce7c9325"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stored settings of the Aeroponics module.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a73359cc7bc47775eca0745b969a17622" id="r_a73359cc7bc47775eca0745b969a17622"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73359cc7bc47775eca0745b969a17622">SyncRequested</a> = true</td></tr>
+<tr class="memdesc:a73359cc7bc47775eca0745b969a17622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second.  <br /></td></tr>
 <tr class="memitem:a9244a442136a981214233b40fae31206" id="r_a9244a442136a981214233b40fae31206"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9244a442136a981214233b40fae31206">OnlineStatus</a> = false</td></tr>
 <tr class="memdesc:a9244a442136a981214233b40fae31206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start in Offline state, a successful sync will set this to true.  <br /></td></tr>
 <tr class="memitem:a2795d9dcd2a937c9a3c90e1197b499c9" id="r_a2795d9dcd2a937c9a3c90e1197b499c9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2795d9dcd2a937c9a3c90e1197b499c9">LinkUp</a> = false</td></tr>
@@ -161,6 +165,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a530c5363247f1c9e975b0ab4231fdaa7" id="r_a530c5363247f1c9e975b0ab4231fdaa7"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a530c5363247f1c9e975b0ab4231fdaa7">ReceivedResponse</a> [<a class="el" href="Settings_8h.html#a960eae285f577698d3ed70ee2ccc9f0d">WirelessPayloadSize</a>]</td></tr>
 <tr class="memdesc:a530c5363247f1c9e975b0ab4231fdaa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data sent back in the acknowledgement.  <br /></td></tr>
 <tr class="memitem:a4aae109823c99ade5a409cbd8c83f2db" id="r_a4aae109823c99ade5a409cbd8c83f2db"><td class="memItemLeft" align="right" valign="top">unsigned long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4aae109823c99ade5a409cbd8c83f2db">LastResponseReceived</a> = 0</td></tr>
+<tr class="memdesc:a4aae109823c99ade5a409cbd8c83f2db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of the last response received.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -169,15 +174,18 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon__Web"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon__Web')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon__Web.html">Common_Web</a></td></tr>
 <tr class="memitem:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web" id="r_a01b0113c6e18ba13fa5fdf9e4b031b09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09">Common_Web</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
+<tr class="memdesc:a01b0113c6e18ba13fa5fdf9e4b031b09 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor, only child classes can construct it.  <br /></td></tr>
 <tr class="memitem:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web" id="r_abbf3471daf67c2e4287484c62732ed47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47">isCmd</a> (PGM_P cmd) const</td></tr>
+<tr class="memdesc:abbf3471daf67c2e4287484c62732ed47 inherit pro_methods_classCommon__Web"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the command part found by <a class="el" href="classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command.">isThisMine()</a> matches a command name.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon" id="r_a1f240af5ca16ce9ff2195eadebb0e2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8">Common</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>)</td></tr>
 <tr class="memdesc:a1f240af5ca16ce9ff2195eadebb0e2a8 inherit pro_methods_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only child classes can construct it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; This class represents the website component of a AeroModule Allows controlling the AeroModule wirelessly and receiving a status report from it </p>
+<div class="textblock"><p>This class represents the website component of an AeroModule. </p>
+<p>Relays Settings/MQTT/Website commands to the Aeroponics module over the nRF24L01+ wireless link and receives its sensor readings. The commands are described in <a class="el" href="WirelessCommands__Aero_8h.html" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive...">WirelessCommands_Aero.h</a>. A request flag stays set until the module confirms it in its response. Website commands: SprayEn, SprayDis, SprayNow, SprayOff, PumpOn, PumpOff, PumpDis, Mix, T (tare), Refill, Drain, Dur, PMn, PMx, DI, NI, PS, PT, PP (settings, value sent as data) </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00012">12</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00022">22</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a10636383bca21cc1bfa35047e7c68bc0" name="a10636383bca21cc1bfa35047e7c68bc0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10636383bca21cc1bfa35047e7c68bc0">&#9670;&#160;</a></span>AeroModule_Web()</h2>
@@ -203,13 +211,19 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>constructor </p>
-<p>Constructor: creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events. </p>
-<p>&lt; The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name</p>
+<p>Constructor: loads the stored settings, sets the wireless address and subscribes to the report, refresh and command queues. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") The name is also used as the wireless pipe address </td></tr>
+    <tr><td class="paramname">Parent</td><td>The Main module that owns the wireless transmitter </td></tr>
+    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the Aeroponics module </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">14</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00016">16</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00016">Common_Web::Common_Web()</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00034">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00032">Parent</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">updateCommands()</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00033">WirelessChannel</a>.</p>
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00059">DefaultSettings</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00057">Parent</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00358">updateCommands()</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00058">WirelessChannel</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -246,14 +260,21 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Process commands received from MQTT subscription or from the ESP-link website. </p>
-<p>&lt; When a button is pressed on the website</p>
+<p>Processes the commands received from the MQTT subscription or from the ESP-link website. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
+    <tr><td class="paramname">Data</td><td>Value sent with the command (used by the settings commands) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">55</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00051">51</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00005">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00007">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00006">AeroResponse1Received</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00034">DefaultSettings</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Settings_8h_source.html#l00066">MaxPumpTimeOut</a>, <a class="el" href="Settings_8h_source.html#l00065">MaxSprayDuration</a>, <a class="el" href="Helpers_8cpp_source.html#l00079">pressureLimit()</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00025">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00413">toFloat()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00010">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00012">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00011">AeroResponse1Received</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00059">DefaultSettings</a>, <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Settings_8h_source.html#l00066">MaxPumpTimeOut</a>, <a class="el" href="Settings_8h_source.html#l00065">MaxSprayDuration</a>, <a class="el" href="Helpers_8cpp_source.html#l00079">pressureLimit()</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00050">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00413">toFloat()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00411">toInt()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -285,13 +306,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Report current state in a JSON format to the LongMessage buffer. </p>
+<p>Reports the current state in JSON format to the serial output. </p>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">28</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00027">27</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00005">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00007">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00006">AeroResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">AeroResponse_P1::AeroState</a>, <a class="el" href="Helpers_8cpp_source.html#l00017">appendField()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00117">AeroResponse_P1::LastSprayPressure</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="420Common_8h_source.html#l00024">Common::Name</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00026">OnlineStatus</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00115">AeroResponse_P1::Pressure</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">AeroResponse_P1::PressureTankPresent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00116">AeroResponse_P1::PumpState</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">AeroResponse_P1::SprayEnabled</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00118">AeroResponse_P1::Weight</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00010">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00012">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00011">AeroResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">AeroResponse_P1::AeroState</a>, <a class="el" href="Helpers_8cpp_source.html#l00017">appendField()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00117">AeroResponse_P1::LastSprayPressure</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00051">OnlineStatus</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00115">AeroResponse_P1::Pressure</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">AeroResponse_P1::PressureTankPresent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00116">AeroResponse_P1::PumpState</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">AeroResponse_P1::SprayEnabled</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00118">AeroResponse_P1::Weight</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -323,13 +344,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Refresh state, Called every second. </p>
+<p>Starts a message exchange if one was requested. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#aa7add0429096fbb9059a341e677d7a32">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00192">192</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00185">185</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">sendMessages()</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00025">SyncRequested</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">sendMessages()</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00050">SyncRequested</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -361,13 +382,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Refresh state, Called every five seconds. </p>
+<p>Starts a message exchange with the module. </p>
 
 <p>Reimplemented from <a class="el" href="classCommon.html#adeb42683b28c16201527f5e2f4083922">Common</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00204">204</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00194">194</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">sendMessages()</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -391,13 +412,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Update the wireless command content. </p>
+<p>Updates the content of the commands sent to the module: time, logging settings, day mode, stored settings. </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">377</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00358">358</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00005">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00007">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00003">AeroModuleCommand1ToSend</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00034">DefaultSettings</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00032">Parent</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00010">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00012">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00008">AeroModuleCommand1ToSend</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00059">DefaultSettings</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="AeroModule__Web_8h_source.html#l00057">Parent</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">AeroModule_Web()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00016">AeroModule_Web()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -421,15 +442,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Exchange messages with the wireless Aeroponics module. </p>
-<p>&lt; special Command, resets communication to first message</p>
-<p>&lt; No acknowledgement: skip the rest, try again at the next refresh</p>
+<p>Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a message. </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">212</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">199</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00005">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00007">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00003">AeroModuleCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00009">AeroResetToSend</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00027">LinkUp</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">updateCommands()</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00010">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00012">AeroCommand2ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00008">AeroModuleCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">AeroResetToSend</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00052">LinkUp</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00358">updateCommands()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00204">refresh_FiveSec()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00192">refresh_Sec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00194">refresh_FiveSec()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00185">refresh_Sec()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -462,18 +481,21 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Send a command message and process the response message. </p>
-<p>&lt; Zero padded copy: the radio sends 32 bytes, the structs are shorter</p>
-<p>&lt; Dump all previously received but unprocessed messages</p>
-<p>&lt; Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)</p>
-<p>&lt; Force another message exchange when a command is active</p>
-<p>&lt; Force another message exchange when a command is active</p>
+<p>Sends a single command and processes the response received in the Acknowledgement package. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">CommandToSend</td><td>Pointer to the command struct, the first byte is its SequenceID </td></tr>
+    <tr><td class="paramname">CommandSize</td><td>Size of the command struct in bytes, limited to WirelessPayloadSize </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>SequenceID of the received response, AeroMessages::AeroReset if there was no response </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">230</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">214</a> of file <a class="el" href="AeroModule__Web_8cpp_source.html">AeroModule_Web.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00005">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00007">AeroCommand2ToSend</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00020">AeroModuleResponse1</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00004">AeroModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00025">AeroReset</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00022">AeroResponse1</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00006">AeroResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00024">AeroResponse2</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00008">AeroResponse2Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">AeroResponse_P1::AeroState</a>, <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00109">AeroResponse_P1::ConfirmSprayDisabled</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00108">AeroResponse_P1::ConfirmSprayEnabled</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00110">AeroResponse_P1::ConfirmSprayNow</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00111">AeroResponse_P1::ConfirmSprayOff</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00029">LastResponseReceived</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00117">AeroResponse_P1::LastSprayPressure</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00027">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00026">OnlineStatus</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00032">Parent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00115">AeroResponse_P1::Pressure</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">AeroResponse_P1::PressureTankPresent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00116">AeroResponse_P1::PumpState</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00028">ReceivedResponse</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">AeroResponse_P1::SprayEnabled</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00025">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00032">toText_aeroSequenceID()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00118">AeroResponse_P1::Weight</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00033">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
+<p class="reference">References <a class="el" href="AeroModule__Web_8cpp_source.html#l00010">AeroCommand1ToSend</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00012">AeroCommand2ToSend</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00020">AeroModuleResponse1</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00009">AeroModuleResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00025">AeroReset</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00022">AeroResponse1</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00011">AeroResponse1Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00024">AeroResponse2</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00013">AeroResponse2Received</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">AeroResponse_P1::AeroState</a>, <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00109">AeroResponse_P1::ConfirmSprayDisabled</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00108">AeroResponse_P1::ConfirmSprayEnabled</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00110">AeroResponse_P1::ConfirmSprayNow</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00111">AeroResponse_P1::ConfirmSprayOff</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00054">LastResponseReceived</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00117">AeroResponse_P1::LastSprayPressure</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00052">LinkUp</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00051">OnlineStatus</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00057">Parent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00115">AeroResponse_P1::Pressure</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">AeroResponse_P1::PressureTankPresent</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00116">AeroResponse_P1::PumpState</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00053">ReceivedResponse</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">AeroResponse_P1::SprayEnabled</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00050">SyncRequested</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00032">toText_aeroSequenceID()</a>, <a class="el" href="WirelessCommands__Aero_8h_source.html#l00118">AeroResponse_P1::Weight</a>, <a class="el" href="AeroModule__Web_8h_source.html#l00058">WirelessChannel</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00051">WirelessReceiveTimeout</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">sendMessages()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -508,9 +530,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00025">25</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p>Trigger a sync with the external <a class="el" href="classModule.html" title="Forward declaration, avoids a circular include.">Module</a> within 1 second. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">commandEvent()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00192">refresh_Sec()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00050">50</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00051">commandEvent()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00185">refresh_Sec()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -536,9 +560,9 @@ Here is the caller graph for this function:</div>
 
 <p>Start in Offline state, a successful sync will set this to true. </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00026">26</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00051">51</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00027">report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -564,9 +588,9 @@ Here is the caller graph for this function:</div>
 
 <p>Result of the last wireless write(): false when the module did not acknowledge the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00027">27</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00052">52</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00212">sendMessages()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00199">sendMessages()</a>.</p>
 
 </div>
 </div>
@@ -592,9 +616,9 @@ Here is the caller graph for this function:</div>
 
 <p>Data sent back in the acknowledgement. </p>
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00028">28</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00053">53</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -618,9 +642,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00029">29</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p>Timestamp of the last response received. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00054">54</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -644,9 +670,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00032">32</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p>The Main module that owns the wireless transmitter. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">AeroModule_Web()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00057">57</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00016">AeroModule_Web()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00358">updateCommands()</a>.</p>
 
 </div>
 </div>
@@ -670,9 +698,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00033">33</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p>Wireless pipe address of the module (5 bytes + null terminator), copied from the Name. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">AeroModule_Web()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">sendCommand()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00058">58</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00016">AeroModule_Web()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00214">sendCommand()</a>.</p>
 
 </div>
 </div>
@@ -696,9 +726,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00034">34</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+<p>Stored settings of the Aeroponics module. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00014">AeroModule_Web()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">commandEvent()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">updateCommands()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="AeroModule__Web_8h_source.html#l00059">59</a> of file <a class="el" href="AeroModule__Web_8h_source.html">AeroModule_Web.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00016">AeroModule_Web()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00051">commandEvent()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00358">updateCommands()</a>.</p>
 
 </div>
 </div>

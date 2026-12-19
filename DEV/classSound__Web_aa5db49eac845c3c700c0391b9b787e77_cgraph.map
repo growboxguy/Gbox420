@@ -1,6 +1,6 @@
 <map id="Sound_Web::EE" name="Sound_Web::EE">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,126,85"/>
-<area shape="rect" id="Node000002" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Hz, milliseconds. Blocking." alt="" coords="198,5,298,33"/>
+<area shape="rect" id="Node000001" title="Plays the easter egg melody. Blocking, resets the watchdog after every note." alt="" coords="5,57,126,85"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Plays a tone with the piezo buzzer." alt="" coords="198,5,298,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,54,186,36,181,39,118,59"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="174,57,322,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,69,161,70,156,72,127,74"/>

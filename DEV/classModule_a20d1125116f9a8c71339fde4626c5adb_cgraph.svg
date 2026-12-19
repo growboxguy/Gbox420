@@ -49,7 +49,7 @@
 <script type="application/ecmascript">
 var viewWidth = 680;
 var viewHeight = 67;
-var sectionId = 'dynsection-18';
+var sectionId = 'dynsection-15';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -58,7 +58,7 @@ var sectionId = 'dynsection-18';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Settings.">
+<g id="a_Node000001"><a xlink:title="Subscribe to refresh_Minute() calls.">
 <polygon fill="#999999" stroke="#666666" points="155.5,-46.12 0,-46.12 0,-12.62 155.5,-12.62 155.5,-46.12"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.62" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToRefreshQueue</text>
 <text xml:space="preserve" text-anchor="middle" x="77.75" y="-19.88" font-family="Helvetica,sans-Serif" font-size="10.00">_Minute</text>
@@ -86,7 +86,7 @@ var sectionId = 'dynsection-18';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="classModule.html#ac1086d85173f0b3e211d46863ffab50f" target="_top" xlink:title="Adds a component to a queue.">
 <polygon fill="white" stroke="#666666" points="309.5,-20.75 191.5,-20.75 191.5,0 309.5,0 309.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="250.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Module::addToQueue</text>
 </a>

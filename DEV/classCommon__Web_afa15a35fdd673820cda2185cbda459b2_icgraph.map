@@ -1,5 +1,5 @@
 <map id="Common_Web::commandEvent" name="Common_Web::commandEvent">
 <area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="268,14,493,42"/>
-<area shape="rect" id="Node000002" href="$classModule__Web.html#ae4ed260392a05eb419546e045a7b4815" title="Notifies the subscribed components of an incoming command. Command: combination of the Name of the co..." alt="" coords="5,5,220,50"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#ae4ed260392a05eb419546e045a7b4815" title="Notifies the subscribed components of an incoming command." alt="" coords="5,5,220,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,28,220,30,220,25,255,28"/>
 </map>

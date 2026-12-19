@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAirPump.html#a31ebb57cfb808476157525f2f2f82605" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="classAirPump.html#a31ebb57cfb808476157525f2f2f82605" target="_top" xlink:title="Returns the state as text (uses ShortMessage).">
 <polygon fill="white" stroke="#666666" points="253.25,-59.75 128.5,-59.75 128.5,-39 253.25,-39 253.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="190.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AirPump::getStateText</text>
 </a>

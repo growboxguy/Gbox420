@@ -1,5 +1,5 @@
 <map id="toText_yesNo" name="toText_yesNo">
 <area shape="rect" id="Node000001" title="&quot;YES&quot; or &quot;NO&quot;" alt="" coords="238,5,347,33"/>
-<area shape="rect" id="Node000002" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title=" " alt="" coords="5,5,190,33"/>
+<area shape="rect" id="Node000002" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title="Digital output as text." alt="" coords="5,5,190,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,19,190,22,190,17,225,19"/>
 </map>

@@ -8,7 +8,7 @@ var searchData=
   ['hempybucket2command2tosend_5',['HempyBucket2Command2ToSend',['../HempyModule__Web_8cpp.html#a98c4ae22137e32bdb673a6b7715498f1',1,'HempyModule_Web.cpp']]],
   ['hempybucket2response1received_6',['HempyBucket2Response1Received',['../HempyModule__Web_8cpp.html#ad5af3e2fedd2bdd8c9e5c1e28e6b2120',1,'HempyModule_Web.cpp']]],
   ['hempybucket2response2received_7',['HempyBucket2Response2Received',['../HempyModule__Web_8cpp.html#af1cba7cbd08450e057ce09bff698eadb',1,'HempyModule_Web.cpp']]],
-  ['hempymodule1_8',['HempyModule1',['../structSettings.html#a8aad5f767d357df44327a0d67b48568c',1,'Settings::HempyModule1'],['../classMainModule.html#a0c7db2f18baf4561ad690349c66bab6b',1,'MainModule::HempyModule1']]],
+  ['hempymodule1_8',['HempyModule1',['../structSettings.html#a8aad5f767d357df44327a0d67b48568c',1,'Settings::HempyModule1'],['../classMainModule.html#ab7989056d7fada067577917bdbeb1f2f',1,'MainModule::HempyModule1']]],
   ['hempymodulecommand1tosend_9',['HempyModuleCommand1ToSend',['../HempyModule__Web_8cpp.html#ad081d34c81a51a006aacdc4f0df59919',1,'HempyModule_Web.cpp']]],
   ['hempymoduleresponse1received_10',['HempyModuleResponse1Received',['../HempyModule__Web_8cpp.html#aac29a71e9b03147898d7220c3684746e',1,'HempyModule_Web.cpp']]],
   ['hempyresettosend_11',['HempyResetToSend',['../HempyModule__Web_8cpp.html#a59103555968a94b5a3a9c5c947f9351a',1,'HempyModule_Web.cpp']]],

@@ -6,15 +6,15 @@
 <area shape="poly" id="edge20_Node000001_Node000009" title=" " alt="" coords="150,331,355,360,608,387,800,399,795,399,607,392,355,365,150,337"/>
 <area shape="rect" id="Node000012" href="$classLights.html#a482dc659480f840747858394c5baec3c" title="Temporarily dim the lights while working on the plants." alt="" coords="390,309,559,337"/>
 <area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="150,321,376,321,373,326,150,326"/>
-<area shape="rect" id="Node000003" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="396,157,553,185"/>
+<area shape="rect" id="Node000003" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="396,157,553,185"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="328,205,403,188,399,190,330,210"/>
 <area shape="rect" id="Node000004" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="814,311,962,338"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="508,154,562,136,629,122,665,121,701,124,735,133,766,150,783,167,791,184,794,222,796,260,802,278,815,296,820,303,814,301,811,300,797,280,790,261,789,222,786,186,778,170,763,155,733,138,700,129,665,126,630,128,563,141,510,159"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="838,259,938,286"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="495,155,545,126,614,97,652,87,691,83,729,87,766,99,806,129,838,168,862,208,879,245,874,243,858,211,834,171,803,133,763,104,728,92,691,88,653,92,615,102,548,130,498,159"/>
-<area shape="rect" id="Node000007" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="618,208,754,236"/>
+<area shape="rect" id="Node000007" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="618,208,754,236"/>
 <area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="535,183,613,204,608,204,535,188"/>
-<area shape="rect" id="Node000008" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="607,309,765,337"/>
+<area shape="rect" id="Node000008" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="607,309,765,337"/>
 <area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="496,183,656,300,650,300,495,188"/>
 <area shape="poly" id="edge13_Node000003_Node000009" title=" " alt="" coords="549,154,602,150,659,153,716,166,742,178,766,194,783,212,792,231,796,268,798,308,803,328,815,348,829,363,846,379,841,377,825,367,811,351,798,330,792,308,791,269,787,232,779,215,763,199,740,183,714,171,658,158,602,155,550,159"/>
 <area shape="rect" id="Node000010" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="&quot;ON&quot; or &quot;OFF&quot;" alt="" coords="634,5,738,33"/>
