@@ -1,10 +1,14 @@
+/*! \file
+ *  \brief     Implementation of the Sound_Web class, documented in Sound_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Sound_Web.h"
 
-Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings) : Common(Name), Common_Web(Name), Sound(Name, Parent, DefaultSettings), Parent(Parent)
+Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings)
+    : Common(Name), Common_Web(Name), Sound(Name, Parent, DefaultSettings)
 {
-  Parent->SoundFeedback = this;
-  Parent->addToWebsiteQueue_Load(this);
-  Parent->addToCommandQueue(this);
+  Parent->addToCommandQueue(this); // Parent->SoundFeedback is already set by the Sound constructor
 }
 
 void Sound_Web::refresh_Sec()
@@ -17,52 +21,33 @@ void Sound_Web::refresh_Sec()
   }
 }
 
-void Sound_Web::websiteEvent_Load(__attribute__((unused)) char *Url)
+bool Sound_Web::commandEvent(char *Command, char *Data)
 {
-  WebServer.setArgBoolean(getName(F("E"), true), Enabled);
-}
-
-bool Sound_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
-{ ///< When the website field is submitted
   if (!isThisMine(Command))
-  {
     return false;
-  }
-  else
+
+  if (isCmd(PSTR("E")))
   {
-    if (strcmp_P(ShortMessage, (PGM_P)F("E")) == 0)
-    {
-      setSoundOnOff(toBool(Data));
-    }
-    else if (strcmp_P(ShortMessage, (PGM_P)F("Ee")) == 0)
-    {
-      playEE();
-    }
-    return true;
+    bool HasValue = Data != nullptr && Data[0] != '\0';
+    setSoundOnOff(HasValue ? toBool(Data) : !Enabled); // No value: toggle
   }
+  else if (isCmd(PSTR("EE")))
+    playEE();
+  else
+    return false;
+
+  return true;
 }
 
-///< EE Section, can delete everything below if you need to save space
+// EE Section, can delete everything below if you need to save space
 
 void Sound_Web::playEE()
 {
   PlayEE = true;
 }
 
-void Sound_Web::EE()
-{
-  Parent->addToLog(F("♬Easter egg♬"));
-  for (int thisNote = 0; thisNote < 134; thisNote++)
-  {
-    int noteDuration = 1000 / (uint8_t)pgm_read_word(&tempo[thisNote]); ///< tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) ///< https://forum.arduino.cc/index.php?topic=106603.0
-    buzz((int)pgm_read_word(&melody[thisNote]), noteDuration);
-    delay(noteDuration);
-    buzz(0, noteDuration);
-    wdt_reset(); ///< Reset Watchdog timeout to avoid Arduino reseting while playing the song
-  }
-}
-
-const PROGMEM int Sound_Web::melody[] = { ///< https://www.arduino.cc/reference/en/language/variables/utilities/progmem/
+const PROGMEM int Sound_Web::melody[] = {
+    // https://www.arduino.cc/reference/en/language/variables/utilities/progmem/
     2637, 2637, 0, 2637,
     0, 2093, 2637, 0,
     3136, 0, 0, 0,
@@ -155,3 +140,15 @@ const PROGMEM uint8_t Sound_Web::tempo[] = {
     18, 18, 18, 18, 18, 18,
     10, 10, 10,
     10, 10, 10};
+
+void Sound_Web::EE()
+{
+  logToSerials(getName(F("♬Easter egg♬")), true, 1);
+  for (uint8_t thisNote = 0; thisNote < sizeof(tempo); thisNote++)
+  {
+    int noteDuration = 1000 / pgm_read_byte(&tempo[thisNote]); // tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) // https://forum.arduino.cc/index.php?topic=106603.0
+    buzz(pgm_read_word(&melody[thisNote]), noteDuration);      // A 0 Hz note is a rest: buzz() returns immediately
+    delay(noteDuration);                                       // Pause after the note, or the length of a rest
+    wdt_reset();                                               // Reset Watchdog timeout to avoid Arduino reseting while playing the song
+  }
+}

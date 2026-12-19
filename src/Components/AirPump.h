@@ -1,28 +1,41 @@
+/*! \file
+ *  \brief     On/Off air pump controlled by a relay
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
 #include "420Common.h"
 #include "420Module.h"
 
-///< Air Pump controller
+/**
+  \brief On/Off air pump controlled by a relay
+  \details The relay is active LOW. The state is stored in the module settings.
+*/
 class AirPump : virtual public Common
 {
 public:
-  AirPump(const __FlashStringHelper *Name,
-          Module *Parent,
-          Settings::AirPumpSettings *DefaultSettings); ///< Keep original constructor signature
+  /** \brief Constructor: sets the relay pin and subscribes to the report and one minute refresh queues
+   *  \param Name            Name of the instance, stored in flash: F("..")
+   *  \param Parent          The module this component belongs to
+   *  \param DefaultSettings Stored settings of the pump (state and relay pin) */
+  AirPump(const __FlashStringHelper *Name, Module *Parent, Settings::AirPumpSettings *DefaultSettings);
 
-  void refresh_Minute();
-  void report(bool FriendlyFormat = false);
-  void TurnOn();
-  void TurnOff();
+  void report() override;         ///< Log the current state in JSON format
+  void refresh_Minute() override; ///< Re-applies the state to the relay
+  void TurnOn();                  ///< Turns the pump on
+  void TurnOff();                 ///< Turns the pump off
+
+  /** \brief Turns the pump on or off, plays a sound and logs the change
+   *  \param NewState true - On, false - Off */
   void setState(bool NewState);
-  bool getState();
-  char *getStateText(bool FriendlyFormat = false);
 
-private:
+  bool getState();       ///< Returns true if the pump is on
+  char *getStateText();  ///< Returns the state as text (uses ShortMessage)
+
 protected:
-  Module *Parent;
-  bool &State;
-  uint8_t &Pin;
-  void checkStatus();
+  Module *Parent;     ///< The module this component belongs to
+  bool &State;        ///< Reference to the stored setting: true = On
+  uint8_t &Pin;       ///< Relay pin
+  void checkStatus(); ///< Sets the relay according to State
 };
