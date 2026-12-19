@@ -1,29 +1,31 @@
+/*! \file
+ *  \brief     Implementation of the Sound class, documented in Sound.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Sound.h"
 
 Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSettings *DefaultSettings)
-    : Common(Name), Parent(Parent), Pin(DefaultSettings->Pin), Enabled(DefaultSettings->Enabled)
+    : Common(Name),
+      Pin(DefaultSettings->Pin),
+      Enabled(DefaultSettings->Enabled)
 {
-  Parent->SoundFeedback = this; ///< Pointer for child objects to use sound feedback
+  Parent->SoundFeedback = this; // Other components use this for sound feedback
   pinMode(Pin, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);
   Parent->addToRefreshQueue_Sec(this);
-  logToSerials(F("Sound ready"), true, 3);
+  Parent->addToReportQueue(this);
   checkEvents();
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void Sound::report(bool FriendlyFormat)
+void Sound::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getEnabledStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%d\"}}"), (PGM_P)Name, getEnabledState());
+  logToSerials(LongMessage, true, 0);
 }
 
 void Sound::refresh_Sec()
 {
-  Common::refresh_Sec();
   checkEvents();
 }
 
@@ -40,79 +42,55 @@ void Sound::checkEvents()
   PlayOffSound = false;
 }
 
+void Sound::playOnSound() { PlayOnSound = true; }
+void Sound::playOffSound() { PlayOffSound = true; }
+
 void Sound::playOnOffSound(bool State)
 {
   if (State)
-    PlayOnSound = true;
+    playOnSound();
   else
-    PlayOffSound = true;
-}
-
-void Sound::playOnSound()
-{
-  PlayOnSound = true;
-}
-
-void Sound::playOffSound()
-{
-  PlayOffSound = true;
+    playOffSound();
 }
 
 void Sound::setSoundOnOff(bool State)
 {
   Enabled = State;
   playOnOffSound(Enabled);
-  Parent->addToLog(getName(getEnabledStateText(true)));
+  logToSerials(getName(toText_enabledDisabled(Enabled)), true, 1);
 }
 
 void Sound::OnSound()
 {
-  if (Enabled)
-  {
-    buzz(250, 100);
-    buzz(0, 20);
-    buzz(750, 100);
-  }
+  buzz(250, 100);
+  delay(20);
+  buzz(750, 100);
 }
 
 void Sound::OffSound()
 {
-  if (Enabled)
-  {
-    buzz(750, 100);
-    buzz(0, 20);
-    buzz(250, 100);
-  }
+  buzz(750, 100);
+  delay(20);
+  buzz(250, 100);
 }
 
-void Sound::buzz(uint32_t frequency, uint32_t length)
+void Sound::buzz(uint32_t Frequency, uint32_t Length)
 {
-  digitalWrite(13, HIGH); // Blink built-in LED
-  uint32_t delayValue = 1000000 / frequency / 2;
-  uint32_t numCycles = frequency * length / 1000;
-  for (uint32_t i = 0; i < numCycles; i++)
+  if (Frequency == 0)
+    return;
+
+  digitalWrite(LED_BUILTIN, HIGH);
+  uint32_t HalfPeriod = 1000000 / Frequency / 2; // microseconds
+  uint32_t Cycles = Frequency * Length / 1000;
+  for (uint32_t i = 0; i < Cycles; i++)
   {
     digitalWrite(Pin, HIGH);
-    delayMicroseconds(delayValue);
+    delayMicroseconds(HalfPeriod);
     digitalWrite(Pin, LOW);
-    delayMicroseconds(delayValue);
+    delayMicroseconds(HalfPeriod);
   }
-  digitalWrite(13, LOW); // Blink built-in LED
+  digitalWrite(LED_BUILTIN, LOW);
 }
 
-bool Sound::getEnabledState()
-{
-  return Enabled;
-}
-
-char *Sound::getEnabledStateText(bool FriendlyFormat)
-{
-  if (FriendlyFormat)
-  {
-    return toText_enabledDisabled(Enabled);
-  }
-  else
-  {
-    return toText(Enabled);
-  }
-}
+bool Sound::getEnabledState() { return Enabled; }
+char *Sound::getEnabledStateText() { return toText(Enabled); }

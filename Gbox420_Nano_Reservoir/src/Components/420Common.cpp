@@ -1,146 +1,59 @@
+/*! \file
+ *  \brief     Implementation of the Common base class, documented in 420Common.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "420Common.h"
 
-Common::Common(const __FlashStringHelper *Name)
-{
-  this->Name = Name;
-  logToSerials(F("Initializing"), false, 2);
-  logToSerials(this->Name, false, 1);
-}
-
-/*
-Common::Common()
-{
-  //logToSerials(F("Initializing without name"), false, 2);
-}
-*/
-
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer - Append the start of the JSON
- */
-void Common::report(__attribute__((unused)) bool FriendlyFormat)
-{
-  strcat_P(LongMessage, (PGM_P)F("\""));
-  strcat_P(LongMessage, (PGM_P)Name);
-  strcat_P(LongMessage, (PGM_P)F("\":{"));
-}
-
-void Common::refresh_Sec()
+Common::Common(const __FlashStringHelper *Name) : Name(Name)
 {
   if (Debug)
   {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 1sec"), true, 1); ///< Prints "COMPONENTNAME - 1sec" to the console
+    snprintf_P(ShortMessage, ShortMessageLength, PSTR("Initializing %S"), (PGM_P)this->Name);
+    logToSerials(ShortMessage, true, 2);
   }
 }
 
-void Common::refresh_FiveSec()
+void Common::report()
 {
-  if (Debug)
-  {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 5sec"), true, 1); ///< Prints "COMPONENTNAME - 5sec" to the console
-  }
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("{\"%S\":{"), (PGM_P)Name);
+  logToSerials(ShortMessage, true, 0);
 }
 
-void Common::refresh_Minute()
+bool Common::isThisMine(const char *lookupName)
 {
-  if (Debug)
-  {
-    logToSerials(Name, false, 2);
-    logToSerials(F("- 1min"), true, 1); ///< Prints "COMPONENTNAME - 1min" to the console
-  }
-}
+  // The text has to start with the component name, followed by _
+  size_t NameLength = strlen_P((PGM_P)Name);
+  if (strncmp_P(lookupName, (PGM_P)Name, NameLength) != 0 || lookupName[NameLength] != '_')
+    return false;
 
-bool Common::isThisMine(char const *lookupName) ///< Returns true when the lookupName starts with the Name of the instance followed by _
-{
-  ///< Serial.print("Component :");
-  ///< Serial.println(lookupName);
-  ///< Serial.print("Object :");
-  ///< Serial.println(Name);
-
-  char *ReturnChar = ShortMessage; ///< return text will be loaded into a global temp buffer
-  uint8_t CharacterCount = 0;      // Tracks which character is currently getting compared
-  char FlashCurrentChar;           // Character read back from the Flash storage (Name is stored in flash)
-  char RAMCurrentChar;             // Character read back from the RAM (lookupName is stored in RAM)
-
-  const char *FlashAddressPointer = (const char PROGMEM *)Name; ///< Get the flash storage address of the first character of Name
-  while (1)
+  // Everything after the _ is the command
+  const char *Command = lookupName + NameLength + 1;
+  size_t CommandLength = strlen(Command);
+  if (CommandLength > WordLength) // ShortMessageLength has to be larger than WordLength
   {
-    FlashCurrentChar = pgm_read_byte(FlashAddressPointer++); ///< read the current character from the flash and increment the pointer to the next char
-    RAMCurrentChar = lookupName[CharacterCount++];           ///< read the character at the same position from the lookupName
-    ///< Serial.print(FlashCurrentChar);
-    ///< Serial.print(RAMCurrentChar);
-    if (FlashCurrentChar == '\0')
-      break; ///< reached the string termination sign
-    if (FlashCurrentChar != RAMCurrentChar)
-    {
-      ///< Serial.println("No match");
-      return false; ///< stop the while loop
-    }
-  }
-  if (FlashCurrentChar == '\0' && RAMCurrentChar == '_') ///< End of the Name, _ sign at the lookupName
-  {                                                      ///< if instance name is confirmed: continue reading the remaining characters from the lookupName
-    int SafetyCount = 0;
-    ///< Serial.print("Inside second check: ");
-    while (1)
-    {
-      RAMCurrentChar = lookupName[CharacterCount++]; ///< read the next lookName character from RAM
-      ///< Serial.print(RAMCurrentChar);
-      *ReturnChar++ = RAMCurrentChar;
-      if (RAMCurrentChar == '\0')
-        break; ///< reached the string termination sign
-      if (SafetyCount++ > MaxWordLength)
-      {
-        *ReturnChar = '\0';
-        logToSerials(F("Too long:"), false, 3);
-        logToSerials(lookupName, true, 1);
-        return false;
-      }
-    }
-    return true;
-  }
-  else
-  {
+    logToSerials(F("Too long:"), false, 1);
+    logToSerials(lookupName, true, 0);
     return false;
   }
+  memmove(ShortMessage, Command, CommandLength + 1); // memmove: safe even if lookupName points into ShortMessage
+  return true;
 }
 
-void Common::appendName(bool ClearBuffer)
+void Common::appendName()
 {
-  if (ClearBuffer)
-  {
-    memset(&ShortMessage[0], 0, MaxShortTextLength); // blank out the ShortMessage global buffer
-  }
-  strcpy_P(ShortMessage, (PGM_P)Name);
-  strcat_P(ShortMessage, (PGM_P)F(" "));
+  strlcpy_P(ShortMessage, (PGM_P)Name, ShortMessageLength);
+  strlcat_P(ShortMessage, PSTR(" "), ShortMessageLength);
 }
-
-/**
-  \brief Returns the name of the caller component
-  \param AppendToEnd Appended after the Name
-  \param UnderscoreSeparator true - Sparate the name and the AppendToEnd with an underscore, false (default): Use space
-*/
 
 char *Common::getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator)
 {
-  static char ReturnChar[MaxWordLength] = "";
-  strcpy_P(ReturnChar, (PGM_P)Name);
-  if (UnderscoreSeparator)
-    strcat_P(ReturnChar, (PGM_P)F("_"));
-  else
-    strcat_P(ReturnChar, (PGM_P)F(" "));
-  strcat_P(ReturnChar, (PGM_P)AppendToEnd);
-  return ReturnChar;
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S%c%S"), (PGM_P)Name, UnderscoreSeparator ? '_' : ' ', (PGM_P)AppendToEnd);
+  return ShortMessage;
 }
 
-char *Common::getName(char *AppendToEnd, bool UnderscoreSeparator)
+char *Common::getName(const char *AppendToEnd, bool UnderscoreSeparator)
 {
-  static char ReturnChar[MaxWordLength] = "";
-  strcpy_P(ReturnChar, (PGM_P)Name);
-  if (UnderscoreSeparator)
-    strcat_P(ReturnChar, (PGM_P)F("_"));
-  else
-    strcat_P(ReturnChar, (PGM_P)F(" "));
-  strcat(ReturnChar, AppendToEnd);
-  return ReturnChar;
+  snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S%c%s"), (PGM_P)Name, UnderscoreSeparator ? '_' : ' ', AppendToEnd);
+  return ShortMessage;
 }

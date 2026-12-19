@@ -62,12 +62,9 @@ links_Gbox420_Mega_Main_ESPHome() {
 
   link_same Components_Web/420Common_Web.h
   link_hcpp Components_Web/AirPump_Web
-  link_hcpp Components_Web/DHTSensor_Web
   link_hcpp Components_Web/Fan_Web
   #link_hcpp Components_Web/Fan_PWM_Web
   link_hcpp Components_Web/Lights_Web
-  #link_hcpp Components_Web/PowerSensor_Web
-  link_hcpp Components_Web/PowerSensorV3_Web
   link_hcpp Components_Web/Sound_Web
 
   link_hcpp Components/420Common
