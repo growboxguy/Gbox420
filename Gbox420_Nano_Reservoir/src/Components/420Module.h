@@ -1,56 +1,75 @@
+/*! \file
+ *  \brief     Common parent class of all modules
+ *  \details   A module keeps queues of components and calls their report and refresh functions.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
 #include "420Common.h"
-#include "../../Settings.h"
-#include "../Helpers.h"
 
-///< Common parent class of all modules
+class Sound; ///< Forward declaration, avoids a circular include
 
-class Sound;
-
+/**
+  \brief Common parent class of all modules
+  \details A module holds queues of components and calls their report and refresh functions.
+  Components subscribe to the queues they need, usually in their constructor.
+  The queue size is set by QueueDepth in Settings.h
+*/
 class Module : virtual public Common
 {
 public:
-  Module(const __FlashStringHelper *Name);                                                                        ///< constructor
-  void runReport(bool ForceRun = false, bool ClearBuffer = true, bool KeepBuffer = false, bool JSONOnly = false); ///< Generate a text log of all sensor readings to the Serial output and/or to the LongMessage buffer.
-  void runAll();
-  void run1sec();
-  void run5sec();
-  void run1min();
-  virtual void addToLog(const __FlashStringHelper *Text, uint8_t indent = 3);
-  virtual void addToLog(const char *Text, uint8_t indent = 3);
-  void addToReportQueue(Common *Component);          ///< Subscribing to the report queue: Calls the report() method
-  void addToRefreshQueue_Sec(Common *Component);     ///< Subscribing to the 1 sec refresh queue: Calls the refresh_Sec() method
-  void addToRefreshQueue_FiveSec(Common *Component); ///< Subscribing to the 5 sec refresh queue: Calls the refresh_FiveSec() method
-  void addToRefreshQueue_Minute(Common *Component);  ///< Subscribing to the 1 minute refresh queue: Calls the refresh_Minute() method
-  char *getFormattedTime(bool PrintToSerials);
-  Sound *SoundFeedback = NULL;
-  Sound *getSoundObject();
-  bool *SerialReportDate;         ///< Enable/disable reporting the current time to the Serial output
-  bool *SerialReportMemory;       ///< Enable/disable reporting the remaining free memory to the Serial output
-  bool *SerialReportJSONFriendly; ///< Enable/disable sending Text formatted reports to the Serial output
-  bool *SerialReportJSON;         ///< Enable/disable sending JSON formatted reports to the Serial output
-  bool *SerialReportWireless;     ///< Enable/disable sending wireless package exchange reports to the Serial output
+  /** \param Name Name of the module, stored in flash: F("..") */
+  Module(const __FlashStringHelper *Name);
+
+  void runReport(); ///< Calls report() on every subscribed component
+  void run1sec();   ///< Calls refresh_Sec() on every subscribed component
+  void run5sec();   ///< Calls refresh_FiveSec() on every subscribed component
+  void run1min();   ///< Calls refresh_Minute() on every subscribed component
+
+  /** \name Queue subscriptions
+   *  A component can be added to every queue it needs. When a queue is full an error is logged and the component is not added.
+   *  \param Component The component to call
+   *  \{
+   */
+  void addToReportQueue(Common *Component);            ///< Subscribe to report() calls
+  void addToRefreshQueue_Sec(Common *Component);       ///< Subscribe to refresh_Sec() calls
+  void addToRefreshQueue_FiveSec(Common *Component);   ///< Subscribe to refresh_FiveSec() calls
+  void addToRefreshQueue_Minute(Common *Component);    ///< Subscribe to refresh_Minute() calls
+  /** \} */
+
+  Sound *SoundFeedback = nullptr; ///< Set by the Sound component, stays nullptr without one
+  Sound *getSoundObject();        ///< Returns the Sound component, nullptr without one
+
+  bool *SerialReportDate = nullptr;         ///< Report the current time to the Serial output
+  bool *SerialReportMemory = nullptr;       ///< Report the remaining free memory to the Serial output
+  bool *SerialReportJSONFriendly = nullptr; ///< Send text formatted reports to the Serial output
+  bool *SerialReportJSON = nullptr;         ///< Send JSON formatted reports to the Serial output
+  bool *SerialReportWireless = nullptr;     ///< Report wireless package exchanges to the Serial output
+
+protected:
+  /** \brief Changes the Debug setting, plays an on/off sound when it changed
+   *  \param DebugEnabled New value */
+  void setDebug(bool DebugEnabled);
+
+  /** \brief Changes the Metric setting, plays an on/off sound when it changed
+   *  \param MetricEnabled New value: true - metric units, false - imperial units */
+  void setMetric(bool MetricEnabled);
+
+  Common *ReportQueue[QueueDepth] = {}; ///< Components called by runReport(). {} initializes every item to a null pointer
+  Common *RefreshQueue_Sec[QueueDepth] = {};       ///< Components called by run1sec()
+  Common *RefreshQueue_FiveSec[QueueDepth] = {};   ///< Components called by run5sec()
+  Common *RefreshQueue_Minute[QueueDepth] = {};    ///< Components called by run1min()
+  uint8_t ReportQueueItemCount = 0;                ///< Number of items in ReportQueue
+  uint8_t RefreshQueueItemCount_Sec = 0;           ///< Number of items in RefreshQueue_Sec
+  uint8_t RefreshQueueItemCount_FiveSec = 0;       ///< Number of items in RefreshQueue_FiveSec
+  uint8_t RefreshQueueItemCount_Minute = 0;        ///< Number of items in RefreshQueue_Minute
 
 private:
-protected:
-  void setDebug(bool State);
-  void setMetric(bool MetricEnabled);
-  void setSerialReportingFrequency(uint16_t Frequency); ///< Set the of Frequency of Serial reports in seconds (5 sec increments, 5 sec minimum)
-  void setSerialReportDate(bool State);                 ///< Enable/disable reporting the current time to the Serial output
-  void setSerialReportMemory(bool State);               ///< Enable/disable reporting the remaining free memory to the Serial output
-  void setSerialReportJSON(bool State);                 ///< Enable/disable sending JSON formatted reports to the Serial output
-  void setSerialReportJSONFriendly(bool State);         ///< Enable/disable sending JSON report with friendly values (Sec,%,Min,kg/lbs..etc appended) to Serial
-  void setSerialReportWireless(bool State);             ///< Enable/disable sending wireless package exchange reports to the Serial output
-
-  bool RunAllRequested = false;
-  bool ConsoleReportRequested = false;
-  Common *ReportQueue[QueueDepth] = {}; ///< aggregate initializer: Same as initializing to null pointers
-  Common *RefreshQueue_Sec[QueueDepth] = {};
-  Common *RefreshQueue_FiveSec[QueueDepth] = {};
-  Common *RefreshQueue_Minute[QueueDepth] = {};
-  uint8_t ReportQueueItemCount = 0; ///< Tracking queue item count
-  uint8_t RefreshQueueItemCount_Sec = 0;
-  uint8_t RefreshQueueItemCount_FiveSec = 0;
-  uint8_t RefreshQueueItemCount_Minute = 0;
+  /** \brief Adds a component to a queue
+   *  \param Queue     The queue to add to
+   *  \param ItemCount Number of items in the queue, incremented when the component was added
+   *  \param Component The component to add
+   *  \param ErrorText Logged when the queue is full */
+  void addToQueue(Common **Queue, uint8_t &ItemCount, Common *Component, const __FlashStringHelper *ErrorText);
 };

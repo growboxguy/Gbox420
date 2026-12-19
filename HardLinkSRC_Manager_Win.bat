@@ -85,9 +85,6 @@ call :link_same "%~1.cpp"
 exit /b 0
 
 rem --------------------------------------------------------- project lists ---
-:links_Gbox420_Mega_Dev
-rem TODO: add links (no ON script was provided for this project)
-exit /b 0
 
 :links_Gbox420_Mega_Main_ESPHome
 call :link_as SerialLog_Mega.cpp SerialLog.cpp
@@ -108,12 +105,9 @@ call :link_hcpp Modules_Web\ReservoirModule_Web
 
 call :link_same Components_Web\420Common_Web.h
 call :link_hcpp Components_Web\AirPump_Web
-call :link_hcpp Components_Web\DHTSensor_Web
 call :link_hcpp Components_Web\Fan_Web
 rem call :link_hcpp Components_Web\Fan_PWM_Web
 call :link_hcpp Components_Web\Lights_Web
-rem call :link_hcpp Components_Web\PowerSensor_Web
-call :link_hcpp Components_Web\PowerSensorV3_Web
 call :link_hcpp Components_Web\Sound_Web
 
 call :link_hcpp Components\420Common
