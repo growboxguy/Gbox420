@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Fan class, documented in Fan.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Fan.h"
 #include "Sound.h"
 

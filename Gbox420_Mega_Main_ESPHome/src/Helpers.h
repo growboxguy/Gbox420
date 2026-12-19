@@ -164,8 +164,9 @@ void appendFormat_P(PGM_P Format, ...);
 bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
 
 /** \brief Parses a time sync command: "TIME:" followed by 6 numbers separated by colons
+ *  \details Format: TIME:yyyy:mm:dd:hh:mm:ss (24h)
  *  \param Text   Null terminated command text, for example "TIME:2026:12:19:14:30:05"
- *  \param Values [out] The 6 parsed numbers in the order they appear in the command. Each number can have up to 4 digits
+ *  \param Values [out] The 6 parsed numbers: Values[0] year, [1] month, [2] day, [3] hour, [4] minute, [5] second. Each number can have up to 4 digits
  *  \return true if the command was valid, false otherwise. Values may be partially written when false is returned
  */
 bool parseTimeCommand(const char *Text, int Values[6]);

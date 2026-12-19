@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "PowerSensorV3.h"
 
 PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort)

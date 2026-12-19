@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Lights_Web class, documented in Lights_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Lights_Web.h"
 
 Lights_Web::Lights_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::LightsSettings *DefaultSettings)

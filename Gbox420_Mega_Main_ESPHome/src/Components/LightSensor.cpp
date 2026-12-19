@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the LightSensor class, documented in LightSensor.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "LightSensor.h"
 
 LightSensor::LightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::LightSensorSettings *DefaultSettings)
@@ -24,7 +29,7 @@ void LightSensor::report()
   logToSerials(LongMessage, true, 0);
 }
 
-///< Readings
+// Readings
 
 int LightSensor::readLight() { return 1023 - analogRead(AnalogPin); }
 int LightSensor::getReading() { return LightReading; }

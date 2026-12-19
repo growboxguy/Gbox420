@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the AirPump class, documented in AirPump.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "AirPump.h"
 #include "Sound.h"
 

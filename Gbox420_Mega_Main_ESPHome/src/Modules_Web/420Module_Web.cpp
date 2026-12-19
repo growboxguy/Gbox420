@@ -1,16 +1,15 @@
+/*! \file
+ *  \brief     Implementation of the Module_Web class, documented in 420Module_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "420Module_Web.h"
 #include "../Components_Web/Sound_Web.h"
 
-/**
- * @brief Constructor: creates an instance of the class
- */
 Module_Web::Module_Web(const __FlashStringHelper *Name) : Common(Name), Module(Name)
 {
 }
 
-/**
- * @brief Subscribe to MQTT or ESP-link website commands  (Pressing a button, setting a value)
- */
 void Module_Web::addToCommandQueue(Common_Web *Subscriber)
 {
   if (CommandQueue_Count < QueueDepth)
@@ -19,9 +18,6 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
     logToSerials(F("CommandQueue overflow!"), true, 0);
 }
 
-/**
- * @brief Notify subscribed components of a received MQTT/Website command
- */
 void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
   if (Command == nullptr || Command[0] == '\0')
@@ -90,7 +86,7 @@ void Module_Web::settingsEvent_Command(__attribute__((unused)) char *Command, __
 }
 */
 
-///< Settings
+// Settings
 void Module_Web::setDebug(bool DebugEnabled)
 {
   if (DebugEnabled == Debug)

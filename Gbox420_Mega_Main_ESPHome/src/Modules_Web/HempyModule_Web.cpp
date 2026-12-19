@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the HempyModule_Web class, documented in HempyModule_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "HempyModule_Web.h"
 
 struct HempyCommonTemplate HempyResetToSend = {HempyMessages::HempyReset};                       ///< Special command to fetch the next Response from the Receiver
@@ -14,14 +19,11 @@ struct HempyBucketResponse1 HempyBucket2Response1Received = {HempyMessages::Hemp
 struct HempyBucketCommand2 HempyBucket2Command2ToSend = {HempyMessages::HempyBucket2Command2};      ///< Command to send will be stored here
 struct HempyBucketResponse2 HempyBucket2Response2Received = {HempyMessages::HempyBucket2Response2}; ///< Response will be stored here
 
-/**
- * @brief Constructor: creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events
- */
 HempyModule_Web::HempyModule_Web(const __FlashStringHelper *Name, MainModule *Parent, Settings::HempyModuleSettings *DefaultSettings) : Common(Name), Common_Web(Name), Parent(Parent)
 {
   this->DefaultSettings = DefaultSettings;
   updateCommands();
-  strncpy_P((char *)WirelessChannel, (PGM_P)Name, sizeof(WirelessChannel)); ///< The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name
+  strncpy_P((char *)WirelessChannel, (PGM_P)Name, sizeof(WirelessChannel)); // The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_FiveSec(this);
@@ -118,12 +120,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B1T")))
   {
-    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
+    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, MaxPumpTimeOut); // Timeout between 0-10min
     logToSerials(F("B1 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B1D")))
   {
-    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
+    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, MaxPumpTimeOut); // Timeout between 0-10min
     logToSerials(F("B1 drain wait time set"), true, 1);
   }
   // Bucket2
@@ -184,12 +186,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B2T")))
   {
-    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
+    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, MaxPumpTimeOut); // Timeout between 0-10min
     logToSerials(F("B2 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B2D")))
   {
-    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
+    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, MaxPumpTimeOut); // Timeout between 0-10min
     logToSerials(F("B2 drain wait time set"), true, 1);
   }
   else
@@ -217,8 +219,8 @@ void HempyModule_Web::refresh_FiveSec()
 void HempyModule_Web::sendMessages()
 {
   updateCommands();
-  sendCommand(&HempyResetToSend, sizeof(HempyResetToSend)); ///< special Command, resets communication to first message
-  if (!LinkUp)                                              ///< No acknowledgement: skip the rest, try again at the next refresh
+  sendCommand(&HempyResetToSend, sizeof(HempyResetToSend)); // special Command, resets communication to first message
+  if (!LinkUp)                                              // No acknowledgement: skip the rest, try again at the next refresh
     return;
   sendCommand(&HempyModuleCommand1ToSend, sizeof(HempyModuleCommand1ToSend));
   if (!LinkUp)
@@ -254,15 +256,15 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend, size_t CommandSi
   }
   if (CommandSize > WirelessPayloadSize)
     CommandSize = WirelessPayloadSize;
-  uint8_t Packet[WirelessPayloadSize] = {}; ///< Zero padded copy: the radio sends 32 bytes, the structs are shorter
+  uint8_t Packet[WirelessPayloadSize] = {}; // Zero padded copy: the radio sends 32 bytes, the structs are shorter
   memcpy(Packet, CommandToSend, CommandSize);
   HempyMessages ReceivedSequenceID = HempyMessages::HempyReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
-  Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
+  Parent->Wireless->flush_rx(); // Dump all previously received but unprocessed messages
   LinkUp = Parent->Wireless->write(Packet, WirelessPayloadSize);
   if (LinkUp)
   {
-    if (Parent->waitForAckPayload()) ///< Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
+    if (Parent->waitForAckPayload()) // Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
     {
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((HempyCommonTemplate *)ReceivedResponse)->SequenceID;
@@ -304,7 +306,7 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend, size_t CommandSi
 
         if (HempyBucket1Command1ToSend.Disable || HempyBucket1Command1ToSend.StartWatering || HempyBucket1Command1ToSend.StopWatering || HempyBucket1Command1ToSend.TareWeightB || HempyBucket1Command1ToSend.TareWeightDW)
         {
-          SyncRequested = true; ///< Force a second packet to actualize the response
+          SyncRequested = true; // Force a second packet to actualize the response
         }
 
         if (HempyBucket1Response1Received.ConfirmDisable)
@@ -354,7 +356,7 @@ HempyMessages HempyModule_Web::sendCommand(void *CommandToSend, size_t CommandSi
         }
         if (HempyBucket2Command1ToSend.Disable || HempyBucket2Command1ToSend.StartWatering || HempyBucket2Command1ToSend.StopWatering || HempyBucket2Command1ToSend.TareWeightB || HempyBucket2Command1ToSend.TareWeightDW)
         {
-          SyncRequested = true; ///< Force another message exchange when a command is active
+          SyncRequested = true; // Force another message exchange when a command is active
         }
         if (HempyBucket2Response1Received.ConfirmDisable)
           HempyBucket2Command1ToSend.Disable = false;
