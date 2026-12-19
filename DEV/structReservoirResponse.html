@@ -100,7 +100,7 @@ $(function(){initNavTree('structReservoirResponse.html','','structReservoirRespo
 </div><!--header-->
 <div class="contents">
 
-<p>&lt; 31 bytes, max is 32!  
+<p>Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1).  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>&gt;</code></p>
@@ -124,21 +124,32 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a420492313bb3c52e99530394716f3c43" id="r_a420492313bb3c52e99530394716f3c43"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a420492313bb3c52e99530394716f3c43">PH</a> = 0.0</td></tr>
+<tr class="memdesc:a420492313bb3c52e99530394716f3c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">pH of the nutrient solution  <br /></td></tr>
 <tr class="memitem:a892d50278d9cad4ffa8446ad5e04ad9c" id="r_a892d50278d9cad4ffa8446ad5e04ad9c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a892d50278d9cad4ffa8446ad5e04ad9c">TDS</a> = 0.0</td></tr>
+<tr class="memdesc:a892d50278d9cad4ffa8446ad5e04ad9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total dissolved solids of the nutrient solution.  <br /></td></tr>
 <tr class="memitem:a083ddeb4a32f40673967a55788766d41" id="r_a083ddeb4a32f40673967a55788766d41"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a083ddeb4a32f40673967a55788766d41">Weight</a> = 0.0</td></tr>
+<tr class="memdesc:a083ddeb4a32f40673967a55788766d41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight of the reservoir.  <br /></td></tr>
 <tr class="memitem:aa86e4d149f647767d4e0f7ae69200ea9" id="r_aa86e4d149f647767d4e0f7ae69200ea9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa86e4d149f647767d4e0f7ae69200ea9">WeightWR</a> = 0.0</td></tr>
+<tr class="memdesc:aa86e4d149f647767d4e0f7ae69200ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight of the waste reservoir.  <br /></td></tr>
 <tr class="memitem:adb4f714d86c3db255ee270bbba9c87ca" id="r_adb4f714d86c3db255ee270bbba9c87ca"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb4f714d86c3db255ee270bbba9c87ca">WaterTemperature</a> = 0.0</td></tr>
+<tr class="memdesc:adb4f714d86c3db255ee270bbba9c87ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temperature of the nutrient solution.  <br /></td></tr>
 <tr class="memitem:ad0885f038772e64f176777b717b414ad" id="r_ad0885f038772e64f176777b717b414ad"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0885f038772e64f176777b717b414ad">AirTemperature</a> = 0.0</td></tr>
+<tr class="memdesc:ad0885f038772e64f176777b717b414ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Air temperature around the reservoir.  <br /></td></tr>
 <tr class="memitem:ab733752f122ef2b270656d24ec9eb916" id="r_ab733752f122ef2b270656d24ec9eb916"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab733752f122ef2b270656d24ec9eb916">Humidity</a> = 0.0</td></tr>
+<tr class="memdesc:ab733752f122ef2b270656d24ec9eb916"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relative humidity of the air around the reservoir.  <br /></td></tr>
 <tr class="memitem:a531b3bc9507542103ca617f94e11ea3e" id="r_a531b3bc9507542103ca617f94e11ea3e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a531b3bc9507542103ca617f94e11ea3e">ConfirmTareWeight</a> = false</td></tr>
+<tr class="memdesc:a531b3bc9507542103ca617f94e11ea3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The TareWeight request was received.  <br /></td></tr>
 <tr class="memitem:a2ee2fde4e3cf52fe026ca7ba201b4cdd" id="r_a2ee2fde4e3cf52fe026ca7ba201b4cdd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ee2fde4e3cf52fe026ca7ba201b4cdd">ConfirmTareWeightWR</a> = false</td></tr>
+<tr class="memdesc:a2ee2fde4e3cf52fe026ca7ba201b4cdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The TareWeightWR request was received.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structReservoirCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structReservoirCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structReservoirCommonTemplate.html">ReservoirCommonTemplate</a></td></tr>
 <tr class="memitem:ad179321859cef5829a98c1d194c591d8 inherit pub_attribs_structReservoirCommonTemplate" id="r_ad179321859cef5829a98c1d194c591d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Reservoir_8h.html#a44c22856370085b360a2e31ef3eeba19">ReservoirMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirCommonTemplate.html#ad179321859cef5829a98c1d194c591d8">SequenceID</a></td></tr>
+<tr class="memdesc:ad179321859cef5829a98c1d194c591d8 inherit pub_attribs_structReservoirCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>&lt; 31 bytes, max is 32! </p>
+<div class="textblock"><p>Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1). </p>
+<dl class="section attention"><dt>Attention</dt><dd>The struct is 31 bytes, the maximum is 32! </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00072">72</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00091">91</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad4149882ecb4a298037511ad72957c9a" name="ad4149882ecb4a298037511ad72957c9a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad4149882ecb4a298037511ad72957c9a">&#9670;&#160;</a></span>ReservoirResponse()</h2>
@@ -162,10 +173,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00074">74</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00094">94</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00043">ReservoirCommonTemplate::ReservoirCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00042">ReservoirCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00053">ReservoirCommonTemplate::ReservoirCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00051">ReservoirCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -187,7 +204,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00075">75</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>pH of the nutrient solution </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00095">95</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -205,7 +224,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00076">76</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Total dissolved solids of the nutrient solution. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00096">96</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -223,7 +244,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00077">77</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Weight of the reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00097">97</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -241,7 +264,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00078">78</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Weight of the waste reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00098">98</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -259,7 +284,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00079">79</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Temperature of the nutrient solution. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00099">99</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -277,7 +304,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00080">80</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Air temperature around the reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00100">100</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -295,7 +324,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00081">81</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Relative humidity of the air around the reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00101">101</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>.</p>
 
@@ -313,7 +344,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00082">82</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>The TareWeight request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00102">102</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -329,7 +362,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00083">83</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>The TareWeightWR request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00103">103</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>

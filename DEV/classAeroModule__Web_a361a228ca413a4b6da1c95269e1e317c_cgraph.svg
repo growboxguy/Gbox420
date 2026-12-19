@@ -121,7 +121,7 @@ var sectionId = 'dynsection-5';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" target="_top" xlink:title="printf style append to LongMessage.">
+<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" target="_top" xlink:title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow.">
 <polygon fill="white" stroke="#666666" points="760.75,-176.75 663,-176.75 663,-156 760.75,-156 760.75,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="711.88" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">appendFormat_P</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-5';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" target="_top" xlink:title="Appends a space and a text to LongMessage.">
 <polygon fill="white" stroke="#666666" points="748,-137.75 675.75,-137.75 675.75,-117 748,-117 748,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="711.88" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">appendText</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-5';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="749.12,-98.75 674.62,-98.75 674.62,-78 749.12,-78 749.12,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="711.88" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-5';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title="Copies a flash stored text into ShortMessage.">
 <polygon fill="white" stroke="#666666" points="734.88,-59.75 688.88,-59.75 688.88,-39 734.88,-39 734.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="711.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-5';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="WirelessCommands__Aero_8h.html#a8b25a3b015e02ca338524e347965ee00" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="WirelessCommands__Aero_8h.html#a8b25a3b015e02ca338524e347965ee00" target="_top" xlink:title="Converts an Aero sequence ID to a short text for logging.">
 <polygon fill="white" stroke="#666666" points="777.25,-20.75 646.5,-20.75 646.5,0 777.25,0 777.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="711.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_aeroSequenceID</text>
 </a>

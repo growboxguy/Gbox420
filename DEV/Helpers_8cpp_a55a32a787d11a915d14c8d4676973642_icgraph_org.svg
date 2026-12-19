@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Text to float, 0.0 if the text is nullptr.">
 <polygon fill="#999999" stroke="#666666" points="269.75,-65.75 219.25,-65.75 219.25,-45 269.75,-45 269.75,-65.75"/>
 <text xml:space="preserve" text-anchor="middle" x="244.5" y="-52.25" font-family="Helvetica,sans-Serif" font-size="10.00">toFloat</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#abd308761c65912a15eb4cff96be95b0a" target="_top" xlink:title="Rounding numbers.">
+<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#abd308761c65912a15eb4cff96be95b0a" target="_top" xlink:title="Text to float, limited to Min..Max.">
 <polygon fill="white" stroke="#666666" points="116.88,-20.75 66.38,-20.75 66.38,0 116.88,0 116.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="91.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toFloat</text>
 </a>

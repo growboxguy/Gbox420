@@ -100,6 +100,9 @@ $(function(){initNavTree('structHempyBucketResponse1.html','','structHempyBucket
 </div><!--header-->
 <div class="contents">
 
+<p>First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Response1, HempyBucket2Response1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for HempyBucketResponse1:</div>
@@ -121,22 +124,33 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a166c1fddcb19002d24235d29eb3a278d" id="r_a166c1fddcb19002d24235d29eb3a278d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008">HempyStates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a166c1fddcb19002d24235d29eb3a278d">HempyState</a> = <a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008a055c1a591abb0e8cd86dc969727bcc0b">HempyStates::DISABLED</a></td></tr>
+<tr class="memdesc:a166c1fddcb19002d24235d29eb3a278d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current state of the bucket.  <br /></td></tr>
 <tr class="memitem:a85eae75ee3aa726115db42eb670b5daf" id="r_a85eae75ee3aa726115db42eb670b5daf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3e">WaterPumpStates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85eae75ee3aa726115db42eb670b5daf">PumpState</a> = <a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3ea055c1a591abb0e8cd86dc969727bcc0b">WaterPumpStates::DISABLED</a></td></tr>
+<tr class="memdesc:a85eae75ee3aa726115db42eb670b5daf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current state of the water pump.  <br /></td></tr>
 <tr class="memitem:ae7649197c683c5bd1151a52514ac0455" id="r_ae7649197c683c5bd1151a52514ac0455"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7649197c683c5bd1151a52514ac0455">ConfirmDisable</a> = false</td></tr>
+<tr class="memdesc:ae7649197c683c5bd1151a52514ac0455"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Disable request was received.  <br /></td></tr>
 <tr class="memitem:a30b853ba85eba3b33d6bf00f8fb9b862" id="r_a30b853ba85eba3b33d6bf00f8fb9b862"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30b853ba85eba3b33d6bf00f8fb9b862">ConfirmStartWatering</a> = false</td></tr>
+<tr class="memdesc:a30b853ba85eba3b33d6bf00f8fb9b862"><td class="mdescLeft">&#160;</td><td class="mdescRight">The StartWatering request was received.  <br /></td></tr>
 <tr class="memitem:a3c0b0c8cb2d9909d91f7520dd7e7f3bb" id="r_a3c0b0c8cb2d9909d91f7520dd7e7f3bb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c0b0c8cb2d9909d91f7520dd7e7f3bb">ConfirmStopWatering</a> = false</td></tr>
+<tr class="memdesc:a3c0b0c8cb2d9909d91f7520dd7e7f3bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The StopWatering request was received.  <br /></td></tr>
 <tr class="memitem:ae09d44cf25c3203d4fb69e0beab51466" id="r_ae09d44cf25c3203d4fb69e0beab51466"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae09d44cf25c3203d4fb69e0beab51466">ConfirmTareWeightB</a> = false</td></tr>
+<tr class="memdesc:ae09d44cf25c3203d4fb69e0beab51466"><td class="mdescLeft">&#160;</td><td class="mdescRight">The TareWeightB request was received.  <br /></td></tr>
 <tr class="memitem:a2b3470a38ab9d76598122a8aba276200" id="r_a2b3470a38ab9d76598122a8aba276200"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b3470a38ab9d76598122a8aba276200">ConfirmTareWeightDW</a> = false</td></tr>
+<tr class="memdesc:a2b3470a38ab9d76598122a8aba276200"><td class="mdescLeft">&#160;</td><td class="mdescRight">The TareWeightDW request was received.  <br /></td></tr>
 <tr class="memitem:acf0afd85d336333c3cf6eefd0dfa9aaf" id="r_acf0afd85d336333c3cf6eefd0dfa9aaf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf0afd85d336333c3cf6eefd0dfa9aaf">WeightB</a> = 0.0</td></tr>
 <tr class="memdesc:acf0afd85d336333c3cf6eefd0dfa9aaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bucket weight.  <br /></td></tr>
 <tr class="memitem:ad106e9d422b580dc9e20673de0c800d7" id="r_ad106e9d422b580dc9e20673de0c800d7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad106e9d422b580dc9e20673de0c800d7">DryWeight</a> = 0.0</td></tr>
+<tr class="memdesc:ad106e9d422b580dc9e20673de0c800d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight of the bucket when it is dry.  <br /></td></tr>
 <tr class="memitem:aa9dd1186551f593b6d6d4b81ce900539" id="r_aa9dd1186551f593b6d6d4b81ce900539"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9dd1186551f593b6d6d4b81ce900539">WetWeight</a> = 0.0</td></tr>
+<tr class="memdesc:aa9dd1186551f593b6d6d4b81ce900539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight of the bucket when it is wet.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structHempyCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structHempyCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structHempyCommonTemplate.html">HempyCommonTemplate</a></td></tr>
 <tr class="memitem:a782e1a1d285c61a764d8fb15e7cd45d3 inherit pub_attribs_structHempyCommonTemplate" id="r_a782e1a1d285c61a764d8fb15e7cd45d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Hempy_8h.html#aaa3ca1858fc5121de7221e922e9dcee6">HempyMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyCommonTemplate.html#a782e1a1d285c61a764d8fb15e7cd45d3">SequenceID</a></td></tr>
+<tr class="memdesc:a782e1a1d285c61a764d8fb15e7cd45d3 inherit pub_attribs_structHempyCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00096">96</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<div class="textblock"><p>First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Response1, HempyBucket2Response1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00114">114</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abb1ee2bc1e0f2e5d401c543275721f09" name="abb1ee2bc1e0f2e5d401c543275721f09"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abb1ee2bc1e0f2e5d401c543275721f09">&#9670;&#160;</a></span>HempyBucketResponse1()</h2>
@@ -160,10 +174,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00098">98</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00117">117</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00061">HempyCommonTemplate::HempyCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00060">HempyCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00072">HempyCommonTemplate::HempyCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00070">HempyCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -185,7 +205,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00099">99</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Current state of the bucket. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00118">118</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -203,7 +225,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00100">100</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Current state of the water pump. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00119">119</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -221,7 +245,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00101">101</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>The Disable request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00120">120</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -239,7 +265,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00102">102</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>The StartWatering request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00121">121</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -257,7 +285,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00103">103</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>The StopWatering request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00122">122</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -275,7 +305,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00104">104</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>The TareWeightB request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00123">123</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -293,7 +325,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00105">105</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>The TareWeightDW request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00124">124</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -313,7 +347,7 @@ Here is the call graph for this function:</div>
 
 <p>Bucket weight. </p>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00106">106</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00125">125</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -331,7 +365,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00107">107</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Weight of the bucket when it is dry. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00126">126</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 
@@ -349,7 +385,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00108">108</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Weight of the bucket when it is wet. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00127">127</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 

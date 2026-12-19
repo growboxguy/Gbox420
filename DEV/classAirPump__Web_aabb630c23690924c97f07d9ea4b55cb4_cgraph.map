@@ -6,13 +6,13 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,129,274,117,474,88,470,91,275,122,201,134"/>
 <area shape="rect" id="Node000006" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title=" " alt="" coords="497,197,635,225"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="227,130,331,129,386,133,440,143,490,162,535,189,529,188,488,167,438,148,385,139,331,134,228,136"/>
-<area shape="rect" id="Node000011" href="$Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title=" " alt="" coords="325,157,388,185"/>
+<area shape="rect" id="Node000011" href="$Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title="Text to boolean." alt="" coords="325,157,388,185"/>
 <area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="227,155,312,165,307,167,227,160"/>
 <area shape="rect" id="Node000012" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title=" " alt="" coords="292,209,422,237"/>
 <area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="162,158,299,203,295,206,161,163"/>
 <area shape="rect" id="Node000013" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title=" " alt="" coords="292,261,422,289"/>
 <area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="136,158,197,201,276,246,294,256,288,255,273,251,194,205,135,163"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="725,69,825,97"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="725,69,825,97"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="645,76,712,81,707,82,646,82"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="905,69,997,97"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="825,81,892,83,887,84,825,86"/>
@@ -21,7 +21,7 @@
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="624,194,699,178,704,177,625,199"/>
 <area shape="rect" id="Node000008" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="701,197,849,225"/>
 <area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="635,209,688,211,683,211,636,214"/>
-<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title=" " alt="" coords="723,249,827,277"/>
+<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="&quot;ON&quot; or &quot;OFF&quot;" alt="" coords="723,249,827,277"/>
 <area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="625,223,711,247,705,246,625,228"/>
 <area shape="rect" id="Node000010" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="916,249,986,277"/>
 <area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="827,261,903,263,898,263,827,266"/>

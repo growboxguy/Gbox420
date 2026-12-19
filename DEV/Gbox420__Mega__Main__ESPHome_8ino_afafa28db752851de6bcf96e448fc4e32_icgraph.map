@@ -1,8 +1,8 @@
 <map id="syncTime" name="syncTime">
-<area shape="rect" id="Node000001" title="Request current time from ESPHome." alt="" coords="234,31,318,58"/>
-<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title=" " alt="" coords="111,5,186,33"/>
+<area shape="rect" id="Node000001" title="Request the current time from ESPHome." alt="" coords="234,31,318,58"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute." alt="" coords="111,5,186,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,33,186,29,186,24,221,33"/>
-<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title=" " alt="" coords="5,31,63,58"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="5,31,63,58"/>
 <area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="218,47,63,47,63,42,219,42"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,32,64,41,62,36,98,30"/>
 </map>

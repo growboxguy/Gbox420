@@ -59,7 +59,7 @@
 <!-- Node40 -->
 <g id="Node000040" class="node">
 <title>Node40</title>
-<g id="a_Node000040"><a xlink:href="Helpers_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000040"><a xlink:href="Helpers_8cpp.html" target="_top" xlink:title="Implementation of the common helper functions declared in Helpers.h.">
 <polygon fill="white" stroke="#666666" points="2560.88,-406.5 2387.38,-406.5 2387.38,-373 2560.88,-373 2560.88,-406.5"/>
 <text xml:space="preserve" text-anchor="start" x="2395.38" y="-393" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="2474.12" y="-380.25" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Helpers.cpp</text>

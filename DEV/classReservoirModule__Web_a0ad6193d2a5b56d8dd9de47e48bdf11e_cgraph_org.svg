@@ -78,7 +78,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" target="_top" xlink:title="printf style append to LongMessage.">
+<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" target="_top" xlink:title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow.">
 <polygon fill="white" stroke="#666666" points="607.38,-176.75 509.62,-176.75 509.62,-156 607.38,-156 607.38,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.5" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">appendFormat_P</text>
 </a>
@@ -96,7 +96,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" target="_top" xlink:title="Appends a space and a text to LongMessage.">
 <polygon fill="white" stroke="#666666" points="594.62,-137.75 522.38,-137.75 522.38,-117 594.62,-117 594.62,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.5" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">appendText</text>
 </a>
@@ -114,7 +114,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="595.75,-98.75 521.25,-98.75 521.25,-78 595.75,-78 595.75,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -132,7 +132,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title="Copies a flash stored text into ShortMessage.">
 <polygon fill="white" stroke="#666666" points="581.5,-59.75 535.5,-59.75 535.5,-39 581.5,-39 581.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>
@@ -150,7 +150,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="WirelessCommands__Reservoir_8h.html#aa0010be5d17927bfc754972a8385093d" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="WirelessCommands__Reservoir_8h.html#aa0010be5d17927bfc754972a8385093d" target="_top" xlink:title="Converts a Reservoir sequence ID to a short text for logging.">
 <polygon fill="white" stroke="#666666" points="634.75,-20.75 482.25,-20.75 482.25,0 634.75,0 634.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_reservoirSequenceID</text>
 </a>

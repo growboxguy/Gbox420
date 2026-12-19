@@ -1,5 +1,5 @@
 <map id="toText_enabledDisabled" name="toText_enabledDisabled">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,183,33"/>
+<area shape="rect" id="Node000001" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="5,5,183,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="231,5,300,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,17,218,19,213,19,183,22"/>
 </map>

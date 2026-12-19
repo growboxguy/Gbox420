@@ -12,9 +12,9 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="247,296,215,324,178,362,165,382,157,403,156,424,165,444,188,460,226,474,317,497,312,497,224,479,186,465,161,447,151,425,151,402,160,380,174,358,211,320,251,292"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="607,418,693,445"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="376,284,474,302,523,318,570,340,608,370,636,406,631,404,604,374,567,344,521,323,472,307,377,290"/>
-<area shape="rect" id="Node000006" href="$Settings_8h.html" title=" " alt="" coords="316,418,426,445"/>
+<area shape="rect" id="Node000006" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="316,418,426,445"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="279,292,356,405,351,405,276,297"/>
-<area shape="rect" id="Node000007" href="$SerialLog_8h.html" title=" " alt="" coords="175,418,293,445"/>
+<area shape="rect" id="Node000007" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="175,418,293,445"/>
 <area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="268,292,243,403,238,401,264,296"/>
 <area shape="rect" id="Node000008" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="461,342,556,370"/>
 <area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="312,292,454,336,449,338,311,297"/>

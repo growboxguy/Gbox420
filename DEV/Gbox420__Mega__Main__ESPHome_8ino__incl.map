@@ -12,9 +12,9 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="625,52,549,100,545,96,630,49"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="575,106,753,134"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="665,48,666,92,661,90,663,53"/>
-<area shape="rect" id="Node000008" href="$SerialLog_8h.html" title=" " alt="" coords="524,510,617,538"/>
+<area shape="rect" id="Node000008" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="524,510,617,538"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="736,48,790,71,841,104,862,125,879,148,890,174,894,203,894,375,887,397,866,418,835,437,798,455,713,487,632,510,631,505,711,482,796,450,833,432,863,413,882,394,889,374,889,203,885,175,875,151,858,128,837,108,787,76,736,53"/>
-<area shape="rect" id="Node000009" href="$Settings_8h.html" title=" " alt="" coords="641,510,727,538"/>
+<area shape="rect" id="Node000009" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="641,510,727,538"/>
 <area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="794,38,857,59,887,75,912,96,933,121,942,144,945,171,945,203,945,374,944,402,941,424,931,444,912,464,873,491,829,509,784,519,743,524,742,519,783,514,827,504,871,486,909,460,926,441,935,422,939,401,940,374,940,203,940,171,937,146,928,123,909,100,884,80,855,64,794,43"/>
 <area shape="rect" id="Node000010" href="$MainModule__Web_8h.html" title=" " alt="" coords="119,98,337,143"/>
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="557,52,348,97,346,92,561,49"/>

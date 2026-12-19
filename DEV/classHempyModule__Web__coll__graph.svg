@@ -971,7 +971,7 @@ var sectionId = 'dynsection-1';
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="&lt; AeroModule default settings">
+<g id="a_Node000030"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="Default settings of the Aeroponics module (sent to the module wirelessly).">
 <polygon fill="white" stroke="none" points="869.13,-1838.75 717.13,-1838.75 717.13,-1784.5 869.13,-1784.5 869.13,-1838.75"/>
 <text xml:space="preserve" text-anchor="start" x="721.13" y="-1825.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::AeroModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="791.63" y="-1808.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -1157,7 +1157,7 @@ var sectionId = 'dynsection-1';
 <!-- Node34 -->
 <g id="Node000034" class="node">
 <title>Node34</title>
-<g id="a_Node000034"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="&lt; Hempy default settings">
+<g id="a_Node000034"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="Hempy module default settings (two buckets).">
 <polygon fill="white" stroke="none" points="623.51,-1838.75 458.76,-1838.75 458.76,-1784.5 623.51,-1784.5 623.51,-1838.75"/>
 <text xml:space="preserve" text-anchor="start" x="462.76" y="-1825.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::HempyModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="539.63" y="-1808.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -1754,7 +1754,7 @@ var sectionId = 'dynsection-1';
 <!-- Node33 -->
 <g id="Node000033" class="node">
 <title>Node33</title>
-<g id="a_Node000033"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="&lt; ReservoirModule default settings">
+<g id="a_Node000033"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="ReservoirModule default settings (nothing is stored yet).">
 <polygon fill="white" stroke="none" points="629.26,-337.12 493.01,-337.12 493.01,-270.12 629.26,-270.12 629.26,-337.12"/>
 <text xml:space="preserve" text-anchor="start" x="497.01" y="-323.62" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::ReservoirModule</text>
 <text xml:space="preserve" text-anchor="start" x="541.26" y="-310.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>

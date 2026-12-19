@@ -100,6 +100,9 @@ $(function(){initNavTree('structReservoirModuleCommand.html','','structReservoir
 </div><!--header-->
 <div class="contents">
 
+<p>Module-level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for ReservoirModuleCommand:</div>
@@ -121,19 +124,29 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a145fb7a18032191b2afc68f2bbc18d8b" id="r_a145fb7a18032191b2afc68f2bbc18d8b"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a145fb7a18032191b2afc68f2bbc18d8b">Time</a> = 0</td></tr>
+<tr class="memdesc:a145fb7a18032191b2afc68f2bbc18d8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current time of the Main module.  <br /></td></tr>
 <tr class="memitem:ac876c85d8a66d6d77363eb6f2493263d" id="r_ac876c85d8a66d6d77363eb6f2493263d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac876c85d8a66d6d77363eb6f2493263d">Debug</a> = true</td></tr>
+<tr class="memdesc:ac876c85d8a66d6d77363eb6f2493263d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable extra log messages.  <br /></td></tr>
 <tr class="memitem:a2845f104b4eaf0319be6717db384f9f3" id="r_a2845f104b4eaf0319be6717db384f9f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2845f104b4eaf0319be6717db384f9f3">Metric</a> = true</td></tr>
+<tr class="memdesc:a2845f104b4eaf0319be6717db384f9f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - metric units, false - imperial units  <br /></td></tr>
 <tr class="memitem:ae24d68c3ed8e20e1eb06837bc62715e1" id="r_ae24d68c3ed8e20e1eb06837bc62715e1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae24d68c3ed8e20e1eb06837bc62715e1">SerialReportDate</a> = true</td></tr>
+<tr class="memdesc:ae24d68c3ed8e20e1eb06837bc62715e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the date in the serial log.  <br /></td></tr>
 <tr class="memitem:a0cdf6c45c108146473ce4eed6d07ae08" id="r_a0cdf6c45c108146473ce4eed6d07ae08"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cdf6c45c108146473ce4eed6d07ae08">SerialReportMemory</a> = true</td></tr>
+<tr class="memdesc:a0cdf6c45c108146473ce4eed6d07ae08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the free memory in the serial log.  <br /></td></tr>
 <tr class="memitem:a7d9554703e1f794fd0dd2fa4c52f87de" id="r_a7d9554703e1f794fd0dd2fa4c52f87de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d9554703e1f794fd0dd2fa4c52f87de">SerialReportJSONFriendly</a> = true</td></tr>
+<tr class="memdesc:a7d9554703e1f794fd0dd2fa4c52f87de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use a JSON friendly serial log format.  <br /></td></tr>
 <tr class="memitem:ad02ef44eedccc256772853c2049575ec" id="r_ad02ef44eedccc256772853c2049575ec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad02ef44eedccc256772853c2049575ec">SerialReportJSON</a> = true</td></tr>
+<tr class="memdesc:ad02ef44eedccc256772853c2049575ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report JSON formatted data on the serial port.  <br /></td></tr>
 <tr class="memitem:a518f6caf083996b33ecdd02f3cfcef1f" id="r_a518f6caf083996b33ecdd02f3cfcef1f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a518f6caf083996b33ecdd02f3cfcef1f">SerialReportWireless</a> = true</td></tr>
+<tr class="memdesc:a518f6caf083996b33ecdd02f3cfcef1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the wireless communication on the serial port.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structReservoirCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structReservoirCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structReservoirCommonTemplate.html">ReservoirCommonTemplate</a></td></tr>
 <tr class="memitem:ad179321859cef5829a98c1d194c591d8 inherit pub_attribs_structReservoirCommonTemplate" id="r_ad179321859cef5829a98c1d194c591d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Reservoir_8h.html#a44c22856370085b360a2e31ef3eeba19">ReservoirMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirCommonTemplate.html#ad179321859cef5829a98c1d194c591d8">SequenceID</a></td></tr>
+<tr class="memdesc:ad179321859cef5829a98c1d194c591d8 inherit pub_attribs_structReservoirCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00046">46</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<div class="textblock"><p>Module-level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00057">57</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a193bf37451c470fc259b2937232467f4" name="a193bf37451c470fc259b2937232467f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a193bf37451c470fc259b2937232467f4">&#9670;&#160;</a></span>ReservoirModuleCommand()</h2>
@@ -157,10 +170,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00048">48</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00060">60</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00043">ReservoirCommonTemplate::ReservoirCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00042">ReservoirCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00053">ReservoirCommonTemplate::ReservoirCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00051">ReservoirCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -182,7 +201,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00049">49</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Current time of the Main module. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00061">61</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -198,7 +219,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00050">50</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Enable extra log messages. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00062">62</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -214,7 +237,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00051">51</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>true - metric units, false - imperial units </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00063">63</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -230,7 +255,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00052">52</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Include the date in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00064">64</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +273,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00053">53</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Include the free memory in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00065">65</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -262,7 +291,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00054">54</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Use a JSON friendly serial log format. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00066">66</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -278,7 +309,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00055">55</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Report JSON formatted data on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00067">67</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -294,7 +327,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00056">56</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Report the wireless communication on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00068">68</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>

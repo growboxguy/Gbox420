@@ -67,7 +67,7 @@ var sectionId = 'dynsection-8';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a3a304f7195303475fa8b71c15994903b" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a3a304f7195303475fa8b71c15994903b" target="_top" xlink:title="Name of an AeroNoTankStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="906.88,-465.75 772.38,-465.75 772.38,-445 906.88,-445 906.88,-465.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-452.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_aeroNoTankState</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-8';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" target="_top" xlink:title="Name of an AeroTankStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="900.12,-426.75 779.12,-426.75 779.12,-406 900.12,-406 900.12,-426.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-413.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_aeroTankState</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-8';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title="&quot;ENABLED&quot; or &quot;DISABLED&quot;">
 <polygon fill="white" stroke="#666666" points="906.12,-387.75 773.12,-387.75 773.12,-367 906.12,-367 906.12,-387.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-374.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_enabledDisabled</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-8';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" target="_top" xlink:title=" ">
+<g id="a_Node000012"><a xlink:href="Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" target="_top" xlink:title="Name of a HempyStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="894.88,-254.75 784.38,-254.75 784.38,-234 894.88,-234 894.88,-254.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-241.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_hempyState</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-8';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" target="_top" xlink:title="Converting text to value.">
+<g id="a_Node000013"><a xlink:href="Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" target="_top" xlink:title="Name of a LightStates value (&quot;OFF&quot;, &quot;ON&quot;, &quot;FADEIN&quot;..), &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="888.88,-215.75 790.38,-215.75 790.38,-195 888.88,-195 888.88,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_lightState</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-8';
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="Helpers_8cpp.html#a20cf8d8aa7d121c2e6c5115bcabc4de4" target="_top" xlink:title=" ">
+<g id="a_Node000015"><a xlink:href="Helpers_8cpp.html#a20cf8d8aa7d121c2e6c5115bcabc4de4" target="_top" xlink:title="&quot;ONLINE&quot; or &quot;OFFLINE&quot;">
 <polygon fill="white" stroke="#666666" points="895.62,-176.75 783.62,-176.75 783.62,-156 895.62,-156 895.62,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onlineStatus</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-8';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title=" ">
+<g id="a_Node000016"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title="&quot;ON&quot; or &quot;OFF&quot;">
 <polygon fill="white" stroke="#666666" points="878.38,-330.75 800.88,-330.75 800.88,-310 878.38,-310 878.38,-330.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-317.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onOff</text>
 </a>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-8';
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" target="_top" xlink:title=" ">
+<g id="a_Node000024"><a xlink:href="Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" target="_top" xlink:title="&quot;ON&quot; or &quot;OFF&quot; when Enabled is true, &quot;DISABLED&quot; otherwise">
 <polygon fill="white" stroke="#666666" points="715.75,-253.75 595.5,-253.75 595.5,-233 715.75,-233 715.75,-253.75"/>
 <text xml:space="preserve" text-anchor="middle" x="655.62" y="-240.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onOffDisabled</text>
 </a>
@@ -211,7 +211,7 @@ var sectionId = 'dynsection-8';
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="Helpers_8cpp.html#acff9d4fa3ae46bc88ab3ceb5752320cc" target="_top" xlink:title=" ">
+<g id="a_Node000025"><a xlink:href="Helpers_8cpp.html#acff9d4fa3ae46bc88ab3ceb5752320cc" target="_top" xlink:title="Name of a PressurePumpStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="912.88,-137.75 766.38,-137.75 766.38,-117 912.88,-117 912.88,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_pressurePumpState</text>
 </a>
@@ -229,7 +229,7 @@ var sectionId = 'dynsection-8';
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="Helpers_8cpp.html#a3b740dc4d27318ed952e743720a89e43" target="_top" xlink:title=" ">
+<g id="a_Node000026"><a xlink:href="Helpers_8cpp.html#a3b740dc4d27318ed952e743720a89e43" target="_top" xlink:title="Name of a WasteReservoirStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="918.5,-98.75 760.75,-98.75 760.75,-78 918.5,-78 918.5,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_wasteReservoirStates</text>
 </a>
@@ -247,7 +247,7 @@ var sectionId = 'dynsection-8';
 <!-- Node27 -->
 <g id="Node000027" class="node">
 <title>Node27</title>
-<g id="a_Node000027"><a xlink:href="Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" target="_top" xlink:title=" ">
+<g id="a_Node000027"><a xlink:href="Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" target="_top" xlink:title="Name of a WaterPumpStates value, &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="905.75,-59.75 773.5,-59.75 773.5,-39 905.75,-39 905.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_waterPumpState</text>
 </a>
@@ -265,7 +265,7 @@ var sectionId = 'dynsection-8';
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="Helpers_8cpp.html#abde6875850650aacd217217377d6d343" target="_top" xlink:title=" ">
+<g id="a_Node000028"><a xlink:href="Helpers_8cpp.html#abde6875850650aacd217217377d6d343" target="_top" xlink:title="&quot;YES&quot; or &quot;NO&quot;">
 <polygon fill="white" stroke="#666666" points="880.62,-20.75 798.62,-20.75 798.62,0 880.62,0 880.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="839.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_yesNo</text>
 </a>

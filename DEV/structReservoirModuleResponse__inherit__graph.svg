@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Module&#45;level response (sequence ID: ReservoirModuleResponse1).">
 <polygon fill="#999999" stroke="none" points="160.5,-54.25 3,-54.25 3,0 160.5,0 160.5,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="16.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModuleResponse</text>
 <text xml:space="preserve" text-anchor="start" x="7" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -39,7 +39,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="163.5,-144.5 0,-144.5 0,-90.25 163.5,-90.25 163.5,-144.5"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-131" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-114.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

@@ -8,7 +8,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,62,374,41,426,24,519,8,594,4,630,8,668,17,756,50,796,74,830,106,825,104,793,79,754,55,666,22,629,14,594,9,520,13,428,30,376,46,333,67"/>
 <area shape="rect" id="Node000004" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="428,39,577,66"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="366,68,416,64,411,65,367,74"/>
-<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="453,91,552,118"/>
+<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="453,91,552,118"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,84,441,96,436,96,367,89"/>
 <area shape="rect" id="Node000006" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="644,64,737,92"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="552,95,632,86,627,87,553,100"/>

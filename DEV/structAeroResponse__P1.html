@@ -100,6 +100,9 @@ $(function(){initNavTree('structAeroResponse__P1.html','','structAeroResponse__P
 </div><!--header-->
 <div class="contents">
 
+<p>First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: AeroResponse1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for AeroResponse_P1:</div>
@@ -121,23 +124,35 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a75242be002c3888b6ae715ec444cbe1b" id="r_a75242be002c3888b6ae715ec444cbe1b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75242be002c3888b6ae715ec444cbe1b">ConfirmSprayEnabled</a> = false</td></tr>
+<tr class="memdesc:a75242be002c3888b6ae715ec444cbe1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SprayEnabled request was received.  <br /></td></tr>
 <tr class="memitem:a2f8f7896771d7d3c91c49f67c415f208" id="r_a2f8f7896771d7d3c91c49f67c415f208"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f8f7896771d7d3c91c49f67c415f208">ConfirmSprayDisabled</a> = false</td></tr>
+<tr class="memdesc:a2f8f7896771d7d3c91c49f67c415f208"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SprayDisabled request was received.  <br /></td></tr>
 <tr class="memitem:a53afd9805d9b0c0655c94cd2274b06b9" id="r_a53afd9805d9b0c0655c94cd2274b06b9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53afd9805d9b0c0655c94cd2274b06b9">ConfirmSprayNow</a> = false</td></tr>
+<tr class="memdesc:a53afd9805d9b0c0655c94cd2274b06b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SprayNow request was received.  <br /></td></tr>
 <tr class="memitem:a40b326d74b2b9fb5a640a369e222b859" id="r_a40b326d74b2b9fb5a640a369e222b859"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40b326d74b2b9fb5a640a369e222b859">ConfirmSprayOff</a> = false</td></tr>
+<tr class="memdesc:a40b326d74b2b9fb5a640a369e222b859"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SprayOff request was received.  <br /></td></tr>
 <tr class="memitem:afaf1ec972bc6d018cad34e176a8f88c3" id="r_afaf1ec972bc6d018cad34e176a8f88c3"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaf1ec972bc6d018cad34e176a8f88c3">AeroState</a> = 0</td></tr>
+<tr class="memdesc:afaf1ec972bc6d018cad34e176a8f88c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current state of the controller (<a class="el" href="Helpers_8h.html#a0ab8c05e02c35040a837eaff4e4cb6ff" title="States of an aeroponics system that has a pressure tank.">AeroTankStates</a> or <a class="el" href="Helpers_8h.html#a952fd937a2a5647df76a1155b6a97c10" title="States of an aeroponics system without a pressure tank.">AeroNoTankStates</a>, depending on PressureTankPresent).  <br /></td></tr>
 <tr class="memitem:a343c755d312dced6ad42b9647f19a9bd" id="r_a343c755d312dced6ad42b9647f19a9bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a343c755d312dced6ad42b9647f19a9bd">PressureTankPresent</a> = false</td></tr>
+<tr class="memdesc:a343c755d312dced6ad42b9647f19a9bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - the system has a pressure tank  <br /></td></tr>
 <tr class="memitem:afc5f655b4228819437ad4a11a5705eeb" id="r_afc5f655b4228819437ad4a11a5705eeb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc5f655b4228819437ad4a11a5705eeb">SprayEnabled</a> = false</td></tr>
+<tr class="memdesc:afc5f655b4228819437ad4a11a5705eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current spray enabled setting of the Aero module.  <br /></td></tr>
 <tr class="memitem:a1f77fb2c3cc6019df9e8e4e826d4bfe1" id="r_a1f77fb2c3cc6019df9e8e4e826d4bfe1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f77fb2c3cc6019df9e8e4e826d4bfe1">Pressure</a> = 0.0</td></tr>
+<tr class="memdesc:a1f77fb2c3cc6019df9e8e4e826d4bfe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current pressure.  <br /></td></tr>
 <tr class="memitem:a03903f35efd39cb39f368f518c778762" id="r_a03903f35efd39cb39f368f518c778762"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Helpers_8h.html#ae288d641b11001a563d0abc6db14356a">PressurePumpStates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03903f35efd39cb39f368f518c778762">PumpState</a> = <a class="el" href="Helpers_8h.html#ae288d641b11001a563d0abc6db14356aa055c1a591abb0e8cd86dc969727bcc0b">PressurePumpStates::DISABLED</a></td></tr>
+<tr class="memdesc:a03903f35efd39cb39f368f518c778762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current state of the pressure pump.  <br /></td></tr>
 <tr class="memitem:a706d5797d86629e6a068583404f6d1c4" id="r_a706d5797d86629e6a068583404f6d1c4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a706d5797d86629e6a068583404f6d1c4">LastSprayPressure</a> = 0.0</td></tr>
 <tr class="memdesc:a706d5797d86629e6a068583404f6d1c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used only without a pressure tank.  <br /></td></tr>
 <tr class="memitem:adc632c0cb5d89df3f8c86c1843c4b732" id="r_adc632c0cb5d89df3f8c86c1843c4b732"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc632c0cb5d89df3f8c86c1843c4b732">Weight</a> = 0.0</td></tr>
+<tr class="memdesc:adc632c0cb5d89df3f8c86c1843c4b732"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight of the reservoir.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structAeroCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structAeroCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structAeroCommonTemplate.html">AeroCommonTemplate</a></td></tr>
 <tr class="memitem:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate" id="r_ac88b0f30491947e1ad7572ce8608bd12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Aero_8h.html#a8bb425e4f8baf66562458375c8a8f7cd">AeroMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAeroCommonTemplate.html#ac88b0f30491947e1ad7572ce8608bd12">SequenceID</a></td></tr>
+<tr class="memdesc:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00086">86</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<div class="textblock"><p>First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: AeroResponse1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00104">104</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a94f7733c1bc462ff9bd8b92113bcba40" name="a94f7733c1bc462ff9bd8b92113bcba40"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94f7733c1bc462ff9bd8b92113bcba40">&#9670;&#160;</a></span>AeroResponse_P1()</h2>
@@ -161,10 +176,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00088">88</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00107">107</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00048">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00049">AeroCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00059">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00060">AeroCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -186,7 +207,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00089">89</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>The SprayEnabled request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00108">108</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -204,7 +227,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00090">90</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>The SprayDisabled request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00109">109</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -222,7 +247,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00091">91</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>The SprayNow request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00110">110</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -240,7 +267,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00092">92</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>The SprayOff request was received. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00111">111</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -258,7 +287,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00093">93</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Current state of the controller (<a class="el" href="Helpers_8h.html#a0ab8c05e02c35040a837eaff4e4cb6ff" title="States of an aeroponics system that has a pressure tank.">AeroTankStates</a> or <a class="el" href="Helpers_8h.html#a952fd937a2a5647df76a1155b6a97c10" title="States of an aeroponics system without a pressure tank.">AeroNoTankStates</a>, depending on PressureTankPresent). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">112</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -276,7 +307,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00094">94</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>true - the system has a pressure tank </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">113</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -294,7 +327,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00095">95</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Current spray enabled setting of the Aero module. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">114</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -312,7 +347,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00096">96</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Current pressure. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00115">115</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -330,7 +367,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00097">97</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Current state of the pressure pump. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00116">116</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -350,7 +389,7 @@ Here is the call graph for this function:</div>
 
 <p>Used only without a pressure tank. </p>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00098">98</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00117">117</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 
@@ -368,7 +407,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00099">99</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Weight of the reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00118">118</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, and <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>.</p>
 

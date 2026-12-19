@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" target="_top" xlink:title="Appends a JSON key&#45;value pair to LongMessage.">
 <polygon fill="white" stroke="#666666" points="247.25,-98.75 172,-98.75 172,-78 247.25,-78 247.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="209.62" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">appendField</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="246.88,-59.75 172.38,-59.75 172.38,-39 246.88,-39 246.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="209.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title="Copies a flash stored text into ShortMessage.">
 <polygon fill="white" stroke="#666666" points="232.62,-20.75 186.62,-20.75 186.62,0 232.62,0 232.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="209.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>

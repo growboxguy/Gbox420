@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: ...">
 <polygon fill="#999999" stroke="none" points="284.62,-54.25 166.88,-54.25 166.88,0 284.62,0 284.62,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="180.75" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommand_P1</text>
 <text xml:space="preserve" text-anchor="start" x="224.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -26,7 +26,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="139.5,-230.25 0,-230.25 0,-176 139.5,-176 139.5,-230.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-216.75" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="68.25" y="-200" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

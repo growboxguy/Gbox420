@@ -100,6 +100,9 @@ $(function(){initNavTree('structAeroModuleCommand.html','','structAeroModuleComm
 </div><!--header-->
 <div class="contents">
 
+<p>Module-level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for AeroModuleCommand:</div>
@@ -121,19 +124,29 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a1a36617f40dd649811da2893eab19aed" id="r_a1a36617f40dd649811da2893eab19aed"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a36617f40dd649811da2893eab19aed">Time</a> = 0</td></tr>
+<tr class="memdesc:a1a36617f40dd649811da2893eab19aed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current time of the Main module.  <br /></td></tr>
 <tr class="memitem:a34d8ff1cafe895fd8b21c148c71b39a7" id="r_a34d8ff1cafe895fd8b21c148c71b39a7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34d8ff1cafe895fd8b21c148c71b39a7">Debug</a> = true</td></tr>
+<tr class="memdesc:a34d8ff1cafe895fd8b21c148c71b39a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable extra log messages.  <br /></td></tr>
 <tr class="memitem:ae07ad9447e215a7e442f350edba1ba7d" id="r_ae07ad9447e215a7e442f350edba1ba7d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae07ad9447e215a7e442f350edba1ba7d">Metric</a> = true</td></tr>
+<tr class="memdesc:ae07ad9447e215a7e442f350edba1ba7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - metric units, false - imperial units  <br /></td></tr>
 <tr class="memitem:a65e8a5483c561c8effc5b775a7028dfe" id="r_a65e8a5483c561c8effc5b775a7028dfe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65e8a5483c561c8effc5b775a7028dfe">SerialReportDate</a> = true</td></tr>
+<tr class="memdesc:a65e8a5483c561c8effc5b775a7028dfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the date in the serial log.  <br /></td></tr>
 <tr class="memitem:a1fd1467f9323a573059bf36de4f1f555" id="r_a1fd1467f9323a573059bf36de4f1f555"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fd1467f9323a573059bf36de4f1f555">SerialReportMemory</a> = true</td></tr>
+<tr class="memdesc:a1fd1467f9323a573059bf36de4f1f555"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the free memory in the serial log.  <br /></td></tr>
 <tr class="memitem:a985d2db1e92a1c1e7fe2268a20fc4d36" id="r_a985d2db1e92a1c1e7fe2268a20fc4d36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a985d2db1e92a1c1e7fe2268a20fc4d36">SerialReportJSONFriendly</a> = true</td></tr>
+<tr class="memdesc:a985d2db1e92a1c1e7fe2268a20fc4d36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use a JSON friendly serial log format.  <br /></td></tr>
 <tr class="memitem:a1f18f0272f34632c27b49c3957ec11d0" id="r_a1f18f0272f34632c27b49c3957ec11d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f18f0272f34632c27b49c3957ec11d0">SerialReportJSON</a> = true</td></tr>
+<tr class="memdesc:a1f18f0272f34632c27b49c3957ec11d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report JSON formatted data on the serial port.  <br /></td></tr>
 <tr class="memitem:aab3c1bcf1479077f4dcb1f82c6ab561e" id="r_aab3c1bcf1479077f4dcb1f82c6ab561e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab3c1bcf1479077f4dcb1f82c6ab561e">SerialReportWireless</a> = true</td></tr>
+<tr class="memdesc:aab3c1bcf1479077f4dcb1f82c6ab561e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the wireless communication on the serial port.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structAeroCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structAeroCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structAeroCommonTemplate.html">AeroCommonTemplate</a></td></tr>
 <tr class="memitem:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate" id="r_ac88b0f30491947e1ad7572ce8608bd12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Aero_8h.html#a8bb425e4f8baf66562458375c8a8f7cd">AeroMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAeroCommonTemplate.html#ac88b0f30491947e1ad7572ce8608bd12">SequenceID</a></td></tr>
+<tr class="memdesc:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00052">52</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<div class="textblock"><p>Module-level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00064">64</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0c1d7441acbac3b75169112ef9beefb5" name="a0c1d7441acbac3b75169112ef9beefb5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0c1d7441acbac3b75169112ef9beefb5">&#9670;&#160;</a></span>AeroModuleCommand()</h2>
@@ -157,10 +170,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00054">54</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00067">67</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00048">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00049">AeroCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00059">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00060">AeroCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -182,7 +201,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00055">55</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Current time of the Main module. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00068">68</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -198,7 +219,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00056">56</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Enable extra log messages. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00069">69</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -214,7 +237,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00057">57</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>true - metric units, false - imperial units </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00070">70</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -230,7 +255,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00058">58</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Include the date in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00071">71</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +273,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00059">59</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Include the free memory in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00072">72</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -262,7 +291,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00060">60</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Use a JSON friendly serial log format. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00073">73</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -278,7 +309,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00061">61</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Report JSON formatted data on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00074">74</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -294,7 +327,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00062">62</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Report the wireless communication on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00075">75</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>

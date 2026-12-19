@@ -1,5 +1,5 @@
 <map id="toText_hempySequenceID" name="toText_hempySequenceID">
-<area shape="rect" id="Node000001" title=" " alt="" coords="897,44,1088,72"/>
+<area shape="rect" id="Node000001" title="Converts a Hempy sequence ID to a short text for logging." alt="" coords="897,44,1088,72"/>
 <area shape="rect" id="Node000002" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title=" " alt="" coords="592,44,849,72"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="879,58,850,61,850,56,884,58"/>
 <area shape="rect" id="Node000003" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title=" " alt="" coords="289,44,544,72"/>

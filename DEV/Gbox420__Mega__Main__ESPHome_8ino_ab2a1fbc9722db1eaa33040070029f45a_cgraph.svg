@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings.">
 <polygon fill="#999999" stroke="#666666" points="86.5,-59.75 0,-59.75 0,-39 86.5,-39 86.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="43.25" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">checkWireless</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="202.25,-98.75 127.75,-98.75 127.75,-78 202.25,-78 202.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="165" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title="Checks if the wireless transceiver is present and still configured.">
 <polygon fill="white" stroke="#666666" points="204.5,-59.75 125.5,-59.75 125.5,-39 204.5,-39 204.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="165" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">radioHealthy</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize RF24 wireless transciever.">
+<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize the RF24 wireless transceiver.">
 <polygon fill="white" stroke="#666666" points="207.5,-20.75 122.5,-20.75 122.5,0 207.5,0 207.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="165" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">setupWireless</text>
 </a>

@@ -1,5 +1,5 @@
 <map id="HempyCommonTemplate" name="HempyCommonTemplate">
-<area shape="rect" id="Node000001" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,208,223"/>
+<area shape="rect" id="Node000001" title="Common header shared between Command and Response packages." alt="" coords="5,151,208,223"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="46,5,168,78"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,75,109,134,104,133,105,80"/>
 </map>

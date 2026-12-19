@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000001"><a xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="#999999" stroke="none" points="139.5,-54.25 0,-54.25 0,0 139.5,0 139.5,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="68.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

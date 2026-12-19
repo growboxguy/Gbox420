@@ -1,5 +1,5 @@
 <map id="AeroCommonTemplate" name="AeroCommonTemplate">
-<area shape="rect" id="Node000001" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,191,223"/>
+<area shape="rect" id="Node000001" title="Common header shared between Command and Response packages." alt="" coords="5,151,191,223"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="46,5,151,78"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,75,101,134,96,133,97,80"/>
 </map>

@@ -1,6 +1,6 @@
 <map id="HempyBucketCommand1" name="HempyBucketCommand1">
-<area shape="rect" id="Node000001" title=" " alt="" coords="221,385,424,458"/>
-<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,208,223"/>
+<area shape="rect" id="Node000001" title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,..." alt="" coords="221,385,424,458"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,208,223"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,233,187,296,245,359,274,386,269,385,241,363,183,299,138,238"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="46,5,168,78"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,75,109,134,104,133,106,80"/>

@@ -1,6 +1,6 @@
 <map id="PowerSensorV3::report" name="PowerSensorV3::report">
 <area shape="rect" id="Node000001" title="Report the current state, every child must implement it." alt="" coords="5,188,175,216"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title=" " alt="" coords="301,5,402,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="301,5,402,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,186,115,156,143,117,178,77,221,44,252,30,288,23,284,26,254,35,224,48,182,81,147,120,119,159,101,189"/>
 <area shape="rect" id="Node000003" href="$classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" title=" " alt="" coords="238,57,464,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,186,152,141,185,116,222,95,244,88,240,92,224,100,188,121,156,145,107,189"/>
@@ -14,9 +14,9 @@
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="124,214,223,250,259,261,254,262,222,255,124,219"/>
 <area shape="rect" id="Node000009" href="$classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" title=" " alt="" coords="238,317,465,345"/>
 <area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="106,214,156,258,189,282,224,302,244,312,239,312,222,307,186,287,153,263,105,219"/>
-<area shape="rect" id="Node000010" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="302,369,401,397"/>
+<area shape="rect" id="Node000010" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="302,369,401,397"/>
 <area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="99,213,119,245,147,283,182,322,224,354,254,368,289,378,284,378,253,373,221,359,179,326,143,286,115,248,99,219"/>
-<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="544,188,605,216"/>
+<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="544,188,605,216"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="452,83,481,96,505,112,526,132,559,175,553,174,522,136,502,116,479,100,452,88"/>
 <area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="439,135,481,147,542,179,536,180,479,152,439,140"/>
 <area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="472,187,531,196,526,197,472,192"/>

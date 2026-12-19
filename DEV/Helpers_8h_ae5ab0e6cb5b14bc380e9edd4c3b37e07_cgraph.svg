@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Two floats (2 decimals) joined by a separator.">
 <polygon fill="#999999" stroke="#666666" points="46,-20.75 0,-20.75 0,0 46,0 46,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="23" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" target="_top" xlink:title="Copies a flash stored text into ShortMessage.">
 <polygon fill="white" stroke="#666666" points="128,-20.75 82,-20.75 82,0 128,0 128,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="105" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>

@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000000"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="#666666" points="151.75,-78.75 0,-78.75 0,-58 151.75,-58 151.75,-78.75"/>
 <text xml:space="preserve" text-anchor="middle" x="75.88" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommonTemplate</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="structReservoirCommand.html" target="_top" xlink:title=" ">
+<g id="a_Node000001"><a xlink:href="structReservoirCommand.html" target="_top" xlink:title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1).">
 <polygon fill="white" stroke="#666666" points="318.5,-137.75 205.75,-137.75 205.75,-117 318.5,-117 318.5,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="262.12" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommand</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structReservoirModuleCommand.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="structReservoirModuleCommand.html" target="_top" xlink:title="Module&#45;level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1).">
 <polygon fill="white" stroke="#666666" points="336.5,-98.75 187.75,-98.75 187.75,-78 336.5,-78 336.5,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="262.12" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModuleCommand</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structReservoirModuleResponse.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="structReservoirModuleResponse.html" target="_top" xlink:title="Module&#45;level response (sequence ID: ReservoirModuleResponse1).">
 <polygon fill="white" stroke="#666666" points="335,-59.75 189.25,-59.75 189.25,-39 335,-39 335,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="262.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirModuleResponse</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="structReservoirResponse.html" target="_top" xlink:title="&lt; 31 bytes, max is 32!">
+<g id="a_Node000004"><a xlink:href="structReservoirResponse.html" target="_top" xlink:title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1...">
 <polygon fill="white" stroke="#666666" points="317,-20.75 207.25,-20.75 207.25,0 317,0 317,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="262.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirResponse</text>
 </a>

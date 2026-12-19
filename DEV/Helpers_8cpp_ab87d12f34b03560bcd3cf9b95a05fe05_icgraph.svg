@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Rounds to the nearest multiple of 10, a tie (5) rounds towards zero: 5 &#45;&gt; 0, 6 &#45;&gt; 10,...">
+<g id="a_Node000001"><a xlink:title="Rounds to the nearest multiple of 10, a tie (5) rounds towards zero.">
 <polygon fill="#999999" stroke="#666666" points="80.5,-20.75 0,-20.75 0,0 80.5,0 80.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="40.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">roundToTenth</text>
 </a>

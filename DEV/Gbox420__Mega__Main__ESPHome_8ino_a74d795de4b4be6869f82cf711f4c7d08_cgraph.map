@@ -1,5 +1,5 @@
 <map id="setupWireless" name="setupWireless">
-<area shape="rect" id="Node000001" title="Initialize RF24 wireless transciever." alt="" coords="5,5,119,33"/>
+<area shape="rect" id="Node000001" title="Initialize the RF24 wireless transceiver." alt="" coords="5,5,119,33"/>
 <area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a1db8d74ea9b2f516fe15fb41da6a22cc" title="Wireless communication with Modules over nRF24L01+." alt="" coords="167,5,244,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,17,154,19,148,19,119,22"/>
 </map>

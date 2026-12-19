@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1).">
 <polygon fill="#999999" stroke="none" points="143.25,-171.5 0,-171.5 0,0 143.25,0 143.25,-171.5"/>
 <text xml:space="preserve" text-anchor="start" x="17.25" y="-158" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModuleCommand</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -42,7 +42,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="141.38,-261.75 1.88,-261.75 1.88,-207.5 141.38,-207.5 141.38,-261.75"/>
 <text xml:space="preserve" text-anchor="start" x="15.75" y="-248.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="5.88" y="-231.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

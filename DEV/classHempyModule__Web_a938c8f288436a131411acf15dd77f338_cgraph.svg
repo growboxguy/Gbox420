@@ -104,7 +104,7 @@ var sectionId = 'dynsection-3';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="438,-194.75 363.5,-194.75 363.5,-174 438,-174 438,-194.75"/>
 <text xml:space="preserve" text-anchor="middle" x="400.75" y="-181.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -122,7 +122,7 @@ var sectionId = 'dynsection-3';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#a6b4f7394fdb7ba23887f3b18bbd9a06d" target="_top" xlink:title="Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs).">
+<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#a6b4f7394fdb7ba23887f3b18bbd9a06d" target="_top" xlink:title="Upper limit of the watering increment, evaporation and drain targets.">
 <polygon fill="white" stroke="#666666" points="316.62,-137.75 215.12,-137.75 215.12,-117 316.62,-117 316.62,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="265.88" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">smallWeightLimit</text>
 </a>
@@ -140,7 +140,7 @@ var sectionId = 'dynsection-3';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" target="_top" xlink:title="Text to float, 0.0 if the text is nullptr.">
 <polygon fill="white" stroke="#666666" points="291.12,-98.75 240.62,-98.75 240.62,-78 291.12,-78 291.12,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="265.88" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">toFloat</text>
 </a>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-3';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title="Text to int, 0 if the text is nullptr.">
 <polygon fill="white" stroke="#666666" points="285.12,-59.75 246.62,-59.75 246.62,-39 285.12,-39 285.12,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="265.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toInt</text>
 </a>
@@ -176,7 +176,7 @@ var sectionId = 'dynsection-3';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#aad280f2c0ae49dc6f4b7b5c6a9ea41b4" target="_top" xlink:title="Upper limit of the weight settings in the current unit (kg / lbs).">
+<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#aad280f2c0ae49dc6f4b7b5c6a9ea41b4" target="_top" xlink:title="Upper limit of the weight settings.">
 <polygon fill="white" stroke="#666666" points="302.75,-20.75 229,-20.75 229,0 302.75,0 302.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="265.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">weightLimit</text>
 </a>

@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Fan default settings">
+<g id="a_Node000001"><a xlink:title="Fan default settings.">
 <polygon fill="#999999" stroke="none" points="116.88,-54.25 6.88,-54.25 6.88,0 116.88,0 116.88,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="10.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::FanSettings</text>
 <text xml:space="preserve" text-anchor="start" x="60.38" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

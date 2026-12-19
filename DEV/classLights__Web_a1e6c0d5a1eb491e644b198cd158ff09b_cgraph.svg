@@ -301,7 +301,7 @@ var sectionId = 'dynsection-3';
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" target="_top" xlink:title=" ">
+<g id="a_Node000025"><a xlink:href="Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" target="_top" xlink:title="Text to boolean.">
 <polygon fill="white" stroke="#666666" points="275.38,-59.75 227.88,-59.75 227.88,-39 275.38,-39 275.38,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toBool</text>
 </a>
@@ -319,7 +319,7 @@ var sectionId = 'dynsection-3';
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title=" ">
+<g id="a_Node000026"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title="Text to int, 0 if the text is nullptr.">
 <polygon fill="white" stroke="#666666" points="270.88,-20.75 232.38,-20.75 232.38,0 270.88,0 270.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="251.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toInt</text>
 </a>
@@ -355,7 +355,7 @@ var sectionId = 'dynsection-3';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="919.12,-650.75 844.62,-650.75 844.62,-630 919.12,-630 919.12,-650.75"/>
 <text xml:space="preserve" text-anchor="middle" x="881.88" y="-637.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -535,7 +535,7 @@ var sectionId = 'dynsection-3';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title="&quot;ON&quot; or &quot;OFF&quot;">
 <polygon fill="white" stroke="#666666" points="761.75,-479.75 684.25,-479.75 684.25,-459 761.75,-459 761.75,-479.75"/>
 <text xml:space="preserve" text-anchor="middle" x="723" y="-466.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onOff</text>
 </a>
@@ -616,7 +616,7 @@ var sectionId = 'dynsection-3';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" target="_top" xlink:title="Parses &quot;hhmm&quot; (example: 0420).">
+<g id="a_Node000018"><a xlink:href="Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" target="_top" xlink:title="Parses a time given as &quot;hhmm&quot; (example: 0420).">
 <polygon fill="white" stroke="#666666" points="437.25,-175.75 369.5,-175.75 369.5,-155 437.25,-155 437.25,-175.75"/>
 <text xml:space="preserve" text-anchor="middle" x="403.38" y="-162.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTime</text>
 </a>
@@ -733,7 +733,7 @@ var sectionId = 'dynsection-3';
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title=" ">
+<g id="a_Node000024"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title="&quot;ENABLED&quot; or &quot;DISABLED&quot;">
 <polygon fill="white" stroke="#666666" points="789.5,-212.75 656.5,-212.75 656.5,-192 789.5,-192 789.5,-212.75"/>
 <text xml:space="preserve" text-anchor="middle" x="723" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_enabledDisabled</text>
 </a>

@@ -1,5 +1,5 @@
 <map id="appendFormat_P" name="appendFormat_P">
-<area shape="rect" id="Node000001" title="printf style append to LongMessage, the format string has to be stored in flash: PSTR(&quot;...." alt="" coords="897,176,1028,204"/>
+<area shape="rect" id="Node000001" title="printf style append to LongMessage" alt="" coords="897,176,1028,204"/>
 <area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Send a command message and process the response message." alt="" coords="600,91,841,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="904,171,762,122,763,117,909,171"/>
 <area shape="rect" id="Node000006" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title=" " alt="" coords="592,176,849,204"/>

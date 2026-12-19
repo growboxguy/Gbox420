@@ -1,15 +1,15 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,136,193,164"/>
-<area shape="rect" id="Node000001" href="$structHempyBucketCommand1.html" title=" " alt="" coords="241,5,428,33"/>
+<area shape="rect" id="Node000000" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,136,193,164"/>
+<area shape="rect" id="Node000001" href="$structHempyBucketCommand1.html" title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,..." alt="" coords="241,5,428,33"/>
 <area shape="poly" id="edge31_Node000000_Node000001" title=" " alt="" coords="125,124,176,83,239,43,274,32,270,35,242,48,179,87,129,127"/>
-<area shape="rect" id="Node000002" href="$structHempyBucketCommand2.html" title="&lt; Did not fit into HempyBucketCommand1" alt="" coords="241,57,428,85"/>
+<area shape="rect" id="Node000002" href="$structHempyBucketCommand2.html" title="Second command package of a bucket: watering targets." alt="" coords="241,57,428,85"/>
 <area shape="poly" id="edge32_Node000000_Node000002" title=" " alt="" coords="150,128,240,95,283,84,278,87,242,100,152,132"/>
-<area shape="rect" id="Node000003" href="$structHempyBucketResponse1.html" title=" " alt="" coords="243,109,426,137"/>
+<area shape="rect" id="Node000003" href="$structHempyBucketResponse1.html" title="First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Respo..." alt="" coords="243,109,426,137"/>
 <area shape="poly" id="edge33_Node000000_Node000003" title=" " alt="" coords="208,135,245,132,240,135,209,140"/>
-<area shape="rect" id="Node000004" href="$structHempyBucketResponse2.html" title="&lt; Nothing extra to report" alt="" coords="243,161,426,189"/>
+<area shape="rect" id="Node000004" href="$structHempyBucketResponse2.html" title="Second response package of a bucket." alt="" coords="243,161,426,189"/>
 <area shape="poly" id="edge34_Node000000_Node000004" title=" " alt="" coords="208,159,245,165,240,166,209,164"/>
-<area shape="rect" id="Node000005" href="$structHempyModuleCommand.html" title=" " alt="" coords="243,213,426,241"/>
+<area shape="rect" id="Node000005" href="$structHempyModuleCommand.html" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1)." alt="" coords="243,213,426,241"/>
 <area shape="poly" id="edge35_Node000000_Node000005" title=" " alt="" coords="153,167,241,198,283,212,278,213,240,203,152,172"/>
-<area shape="rect" id="Node000006" href="$structHempyModuleResponse.html" title=" " alt="" coords="245,265,424,293"/>
+<area shape="rect" id="Node000006" href="$structHempyModuleResponse.html" title="Module&#45;level response (sequence ID: HempyModuleResponse1)." alt="" coords="245,265,424,293"/>
 <area shape="poly" id="edge36_Node000000_Node000006" title=" " alt="" coords="128,172,180,212,242,250,274,265,269,265,239,255,177,216,127,177"/>
 </map>

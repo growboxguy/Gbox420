@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,...">
 <polygon fill="#999999" stroke="none" points="314.25,-54.25 162,-54.25 162,0 314.25,0 314.25,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="175.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketCommand1</text>
 <text xml:space="preserve" text-anchor="start" x="236.62" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -37,7 +37,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="152.25,-230.25 0,-230.25 0,-176 152.25,-176 152.25,-230.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-216.75" font-family="Helvetica,sans-Serif" font-size="10.00">HempyCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="74.62" y="-200" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

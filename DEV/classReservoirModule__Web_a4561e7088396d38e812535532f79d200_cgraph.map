@@ -4,15 +4,15 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,142,207,138,202,140,173,147"/>
 <area shape="rect" id="Node000009" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the command sent to the remote Reservoir Module wirelessly." alt="" coords="220,170,386,215"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="172,169,207,176,202,177,172,174"/>
-<area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="printf style append to LongMessage." alt="" coords="470,5,601,33"/>
+<area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="470,5,601,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,98,380,70,433,43,458,37,453,39,435,48,383,75,338,103"/>
-<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title=" " alt="" coords="488,57,584,85"/>
+<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="488,57,584,85"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="386,102,475,84,470,86,387,107"/>
-<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="486,109,585,137"/>
+<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="486,109,585,137"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="386,121,473,123,468,124,387,126"/>
-<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="505,161,566,189"/>
+<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="505,161,566,189"/>
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="387,139,492,165,487,165,386,144"/>
-<area shape="rect" id="Node000008" href="$WirelessCommands__Reservoir_8h.html#aa0010be5d17927bfc754972a8385093d" title=" " alt="" coords="434,213,637,241"/>
+<area shape="rect" id="Node000008" href="$WirelessCommands__Reservoir_8h.html#aa0010be5d17927bfc754972a8385093d" title="Converts a Reservoir sequence ID to a short text for logging." alt="" coords="434,213,637,241"/>
 <area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="365,144,388,156,412,178,421,188,435,198,452,208,446,207,433,203,418,192,408,182,384,160,364,149"/>
 <area shape="rect" id="Node000006" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="685,109,778,137"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="586,121,672,123,667,123,586,126"/>

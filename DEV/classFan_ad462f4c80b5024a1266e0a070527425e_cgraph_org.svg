@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000005"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="356.62,-20.75 282.12,-20.75 282.12,0 356.62,0 356.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="319.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>

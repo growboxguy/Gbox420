@@ -1,5 +1,5 @@
 <map id="Lights::getStatusText" name="Lights::getStatusText">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,163,33"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="211,5,272,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="211,5,272,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,17,197,19,192,19,163,22"/>
 </map>

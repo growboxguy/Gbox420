@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Log the current speed in JSON format." alt="" coords="5,32,96,60"/>
 <area shape="rect" id="Node000002" href="$classFan.html#af883d2353a8d2ee85c02d2638ea75157" title="Returns 0, 1 or 2." alt="" coords="144,5,256,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,35,131,31,126,33,97,40"/>
-<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="150,57,250,85"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="150,57,250,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,51,137,60,132,61,96,56"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="304,57,396,85"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,69,291,71,286,71,250,74"/>

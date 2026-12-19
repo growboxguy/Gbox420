@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="1183.5,-1003.12 1109,-1003.12 1109,-982.38 1183.5,-982.38 1183.5,-1003.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1146.25" y="-989.62" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node97 -->
 <g id="Node000097" class="node">
 <title>Node97</title>
-<g id="a_Node000097"><a xlink:href="SerialLog_8cpp.html#ae42d67c52071e3e70dc36bbed7dd40da" target="_top" xlink:title="Logs a null&#45;terminated RAM string.">
+<g id="a_Node000097"><a xlink:href="SerialLog_8cpp.html#ae42d67c52071e3e70dc36bbed7dd40da" target="_top" xlink:title="Logs a null&#45;terminated text stored in RAM.">
 <polygon fill="white" stroke="#666666" points="1183.5,-964.12 1109,-964.12 1109,-943.38 1183.5,-943.38 1183.5,-964.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1146.25" y="-950.62" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -129,7 +129,7 @@
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title=" ">
+<g id="a_Node000028"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings.">
 <polygon fill="white" stroke="#666666" points="791.5,-461.12 705,-461.12 705,-440.38 791.5,-440.38 791.5,-461.12"/>
 <text xml:space="preserve" text-anchor="middle" x="748.25" y="-447.62" font-family="Helvetica,sans-Serif" font-size="10.00">checkWireless</text>
 </a>
@@ -147,7 +147,7 @@
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title=" ">
+<g id="a_Node000030"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title="Arduino setup function: runs once after power&#45;up or reset.">
 <polygon fill="white" stroke="#666666" points="298.25,-451.12 255.25,-451.12 255.25,-430.38 298.25,-430.38 298.25,-451.12"/>
 <text xml:space="preserve" text-anchor="middle" x="276.75" y="-437.62" font-family="Helvetica,sans-Serif" font-size="10.00">setup</text>
 </a>
@@ -312,7 +312,7 @@
 <!-- Node45 -->
 <g id="Node000045" class="node">
 <title>Node45</title>
-<g id="a_Node000045"><a xlink:href="SerialLog_8h.html#a8acdb419efeefc69fd4b9d3c7a4f1cab" target="_top" xlink:title="Needed so that char buffers don&#39;t match the pointer template and print one character.">
+<g id="a_Node000045"><a xlink:href="SerialLog_8h.html#a8acdb419efeefc69fd4b9d3c7a4f1cab" target="_top" xlink:title="Logs a null&#45;terminated text stored in RAM (non&#45;const version).">
 <polygon fill="white" stroke="#666666" points="1013.75,-779.12 939.25,-779.12 939.25,-758.38 1013.75,-758.38 1013.75,-779.12"/>
 <text xml:space="preserve" text-anchor="middle" x="976.5" y="-765.62" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -366,7 +366,7 @@
 <!-- Node49 -->
 <g id="Node000049" class="node">
 <title>Node49</title>
-<g id="a_Node000049"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request current time from ESPHome.">
+<g id="a_Node000049"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request the current time from ESPHome.">
 <polygon fill="white" stroke="#666666" points="779.88,-383.12 716.62,-383.12 716.62,-362.38 779.88,-362.38 779.88,-383.12"/>
 <text xml:space="preserve" text-anchor="middle" x="748.25" y="-369.62" font-family="Helvetica,sans-Serif" font-size="10.00">syncTime</text>
 </a>
@@ -601,7 +601,7 @@
 <!-- Node65 -->
 <g id="Node000065" class="node">
 <title>Node65</title>
-<g id="a_Node000065"><a xlink:href="Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" target="_top" xlink:title="Store the sketch default settings in EEPROM.">
+<g id="a_Node000065"><a xlink:href="Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" target="_top" xlink:title="Store the sketch default settings in the EEPROM and restart the sketch.">
 <polygon fill="white" stroke="#666666" points="1022.38,-1657.12 930.62,-1657.12 930.62,-1636.38 1022.38,-1636.38 1022.38,-1657.12"/>
 <text xml:space="preserve" text-anchor="middle" x="976.5" y="-1643.62" font-family="Helvetica,sans-Serif" font-size="10.00">restoreDefaults</text>
 </a>
@@ -1550,7 +1550,7 @@
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title=" ">
+<g id="a_Node000029"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title="Thread function, runs every minute.">
 <polygon fill="white" stroke="#666666" points="536.25,-451.12 479.75,-451.12 479.75,-430.38 536.25,-430.38 536.25,-451.12"/>
 <text xml:space="preserve" text-anchor="middle" x="508" y="-437.62" font-family="Helvetica,sans-Serif" font-size="10.00">run1min</text>
 </a>
@@ -1730,7 +1730,7 @@
 <!-- Node48 -->
 <g id="Node000048" class="node">
 <title>Node48</title>
-<g id="a_Node000048"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afe461d27b9c48d5921c00d521181f12f" target="_top" xlink:title=" ">
+<g id="a_Node000048"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afe461d27b9c48d5921c00d521181f12f" target="_top" xlink:title="Arduino main loop: runs continuously after setup().">
 <polygon fill="white" stroke="#666666" points="766.75,-422.12 729.75,-422.12 729.75,-401.38 766.75,-401.38 766.75,-422.12"/>
 <text xml:space="preserve" text-anchor="middle" x="748.25" y="-408.62" font-family="Helvetica,sans-Serif" font-size="10.00">loop</text>
 </a>

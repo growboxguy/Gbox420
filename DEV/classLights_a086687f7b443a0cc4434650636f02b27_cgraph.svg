@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" target="_top" xlink:title="Converting text to value.">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" target="_top" xlink:title="Name of a LightStates value (&quot;OFF&quot;, &quot;ON&quot;, &quot;FADEIN&quot;..), &quot;?&quot; if unknown.">
 <polygon fill="white" stroke="#666666" points="247.25,-20.75 148.75,-20.75 148.75,0 247.25,0 247.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="198" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_lightState</text>
 </a>

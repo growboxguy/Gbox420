@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Hempy default settings">
+<g id="a_Node000001"><a xlink:title="Hempy module default settings (two buckets).">
 <polygon fill="#999999" stroke="none" points="237.52,-54.25 72.77,-54.25 72.77,0 237.52,0 237.52,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="76.77" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::HempyModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="153.64" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

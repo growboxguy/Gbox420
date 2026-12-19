@@ -99,6 +99,9 @@ $(function(){initNavTree('WirelessCommands__Hempy_8h.html','',''); });
   <div class="headertitle"><div class="title">WirelessCommands_Hempy.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiver.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;TimeLib.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for WirelessCommands_Hempy.h:</div>
@@ -116,15 +119,19 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:HempyCommonTemplate" id="r_HempyCommonTemplate"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyCommonTemplate.html">HempyCommonTemplate</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; Shared between Command and Response packages  <a href="structHempyCommonTemplate.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..).">Common</a> header shared between Command and Response packages.  <a href="structHempyCommonTemplate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyModuleCommand" id="r_HempyModuleCommand"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyModuleCommand.html">HempyModuleCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Module-level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1).  <a href="structHempyModuleCommand.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyModuleResponse" id="r_HempyModuleResponse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyModuleResponse.html">HempyModuleResponse</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Module-level response (sequence ID: HempyModuleResponse1).  <a href="structHempyModuleResponse.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyBucketCommand1" id="r_HempyBucketCommand1"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyBucketCommand1.html">HempyBucketCommand1</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1, HempyBucket2Command1).  <a href="structHempyBucketCommand1.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyBucketResponse1" id="r_HempyBucketResponse1"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyBucketResponse1.html">HempyBucketResponse1</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Response1, HempyBucket2Response1).  <a href="structHempyBucketResponse1.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyBucketCommand2" id="r_HempyBucketCommand2"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyBucketCommand2.html">HempyBucketCommand2</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; Did not fit into <a class="el" href="structHempyBucketCommand1.html">HempyBucketCommand1</a>  <a href="structHempyBucketCommand2.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second command package of a bucket: watering targets.  <a href="structHempyBucketCommand2.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HempyBucketResponse2" id="r_HempyBucketResponse2"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyBucketResponse2.html">HempyBucketResponse2</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; Nothing extra to report  <a href="structHempyBucketResponse2.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second response package of a bucket.  <a href="structHempyBucketResponse2.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -152,13 +159,20 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#aaa3ca1858fc5121de7221e922e9dcee6a76979817c7927cad14c1b6277e524813">HempyReset</a>
 <br />
  }</td></tr>
-<tr class="memdesc:aaa3ca1858fc5121de7221e922e9dcee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiver Both modules need to include this.  <a href="#aaa3ca1858fc5121de7221e922e9dcee6">More...</a><br /></td></tr>
+<tr class="memdesc:aaa3ca1858fc5121de7221e922e9dcee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sequence IDs of the messages exchanged with the Hempy module.  <a href="#aaa3ca1858fc5121de7221e922e9dcee6">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2dfc5a288a660fa53119b306f47f58c6" id="r_a2dfc5a288a660fa53119b306f47f58c6"><td class="memItemLeft" align="right" valign="top">static const __FlashStringHelper *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dfc5a288a660fa53119b306f47f58c6">toText_hempySequenceID</a> (uint8_t SequenceID)</td></tr>
+<tr class="memdesc:a2dfc5a288a660fa53119b306f47f58c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a Hempy sequence ID to a short text for logging.  <br /></td></tr>
 </table>
-<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiver. </p>
+<p>Both modules need to include this. Max 32 bytes can be sent in one message. The Main module is always the Transmitter, the Hempy module replies with a pre-cached Acknowledgement (ACK) package. HempyReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message. </p><dl class="section note"><dt>Note</dt><dd>Requires the <a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008" title="States of a Hempy bucket.">HempyStates</a> and <a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3e" title="States of a water pump.">WaterPumpStates</a> enums from <a class="el" href="Helpers_8h.html" title="Set of common functions any class can use.">Helpers.h</a> to be included before this file. </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="aaa3ca1858fc5121de7221e922e9dcee6" name="aaa3ca1858fc5121de7221e922e9dcee6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa3ca1858fc5121de7221e922e9dcee6">&#9670;&#160;</a></span>HempyMessages</h2>
 
@@ -171,25 +185,34 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>&lt; GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiver Both modules need to include this. </p>
-<p>Max 32 bytes can be sent in one message. The Main module is always the Transmitter, the Hempy module replies with a pre-cached Acknowledgement (ACK) package. HempyReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message. </p>
+<p>Sequence IDs of the messages exchanged with the Hempy module. </p>
+<p>The Main module sends a Command, the Hempy module answers with the matching Response in the Acknowledgement package. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ac0a56d59649ba34d3e2e4dbf1ec6433b" name="aaa3ca1858fc5121de7221e922e9dcee6ac0a56d59649ba34d3e2e4dbf1ec6433b"></a>HempyModuleCommand1&#160;</td><td class="fielddoc"><p>Syncs module-level variables: Time, Debug, Serial logging settings. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ad14997d4014326c6cff3692a6b88d1ab" name="aaa3ca1858fc5121de7221e922e9dcee6ad14997d4014326c6cff3692a6b88d1ab"></a>HempyModuleResponse1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a2171c4b9dc83d25a5ed86a9096c29b68" name="aaa3ca1858fc5121de7221e922e9dcee6a2171c4b9dc83d25a5ed86a9096c29b68"></a>HempyBucket1Command1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a855525b1c589ead7e8975bba08cc162c" name="aaa3ca1858fc5121de7221e922e9dcee6a855525b1c589ead7e8975bba08cc162c"></a>HempyBucket1Response1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ab99229c876adc8d34f3c9f4acbf02c18" name="aaa3ca1858fc5121de7221e922e9dcee6ab99229c876adc8d34f3c9f4acbf02c18"></a>HempyBucket1Command2&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6afe6440abb0240095283cf5b90104f99b" name="aaa3ca1858fc5121de7221e922e9dcee6afe6440abb0240095283cf5b90104f99b"></a>HempyBucket1Response2&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a222871c918633b003dc36d28eb834bdd" name="aaa3ca1858fc5121de7221e922e9dcee6a222871c918633b003dc36d28eb834bdd"></a>HempyBucket2Command1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6aed2dbc79dbfebedf02717ab5eef4a894" name="aaa3ca1858fc5121de7221e922e9dcee6aed2dbc79dbfebedf02717ab5eef4a894"></a>HempyBucket2Response1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ac6977a64b32c894f311de3ac55fabe60" name="aaa3ca1858fc5121de7221e922e9dcee6ac6977a64b32c894f311de3ac55fabe60"></a>HempyBucket2Command2&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a97cb7fe2c82d657226cb22082ce7a532" name="aaa3ca1858fc5121de7221e922e9dcee6a97cb7fe2c82d657226cb22082ce7a532"></a>HempyBucket2Response2&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ad14997d4014326c6cff3692a6b88d1ab" name="aaa3ca1858fc5121de7221e922e9dcee6ad14997d4014326c6cff3692a6b88d1ab"></a>HempyModuleResponse1&#160;</td><td class="fielddoc"><p>Reply to HempyModuleCommand1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a2171c4b9dc83d25a5ed86a9096c29b68" name="aaa3ca1858fc5121de7221e922e9dcee6a2171c4b9dc83d25a5ed86a9096c29b68"></a>HempyBucket1Command1&#160;</td><td class="fielddoc"><p>First command package of Bucket 1 (see <a class="el" href="structHempyBucketCommand1.html" title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,...">HempyBucketCommand1</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a855525b1c589ead7e8975bba08cc162c" name="aaa3ca1858fc5121de7221e922e9dcee6a855525b1c589ead7e8975bba08cc162c"></a>HempyBucket1Response1&#160;</td><td class="fielddoc"><p>Reply to HempyBucket1Command1 (see <a class="el" href="structHempyBucketResponse1.html" title="First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Respo...">HempyBucketResponse1</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ab99229c876adc8d34f3c9f4acbf02c18" name="aaa3ca1858fc5121de7221e922e9dcee6ab99229c876adc8d34f3c9f4acbf02c18"></a>HempyBucket1Command2&#160;</td><td class="fielddoc"><p>Second command package of Bucket 1 (see <a class="el" href="structHempyBucketCommand2.html" title="Second command package of a bucket: watering targets.">HempyBucketCommand2</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6afe6440abb0240095283cf5b90104f99b" name="aaa3ca1858fc5121de7221e922e9dcee6afe6440abb0240095283cf5b90104f99b"></a>HempyBucket1Response2&#160;</td><td class="fielddoc"><p>Reply to HempyBucket1Command2 (see <a class="el" href="structHempyBucketResponse2.html" title="Second response package of a bucket.">HempyBucketResponse2</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a222871c918633b003dc36d28eb834bdd" name="aaa3ca1858fc5121de7221e922e9dcee6a222871c918633b003dc36d28eb834bdd"></a>HempyBucket2Command1&#160;</td><td class="fielddoc"><p>First command package of Bucket 2 (see <a class="el" href="structHempyBucketCommand1.html" title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,...">HempyBucketCommand1</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6aed2dbc79dbfebedf02717ab5eef4a894" name="aaa3ca1858fc5121de7221e922e9dcee6aed2dbc79dbfebedf02717ab5eef4a894"></a>HempyBucket2Response1&#160;</td><td class="fielddoc"><p>Reply to HempyBucket2Command1 (see <a class="el" href="structHempyBucketResponse1.html" title="First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Respo...">HempyBucketResponse1</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6ac6977a64b32c894f311de3ac55fabe60" name="aaa3ca1858fc5121de7221e922e9dcee6ac6977a64b32c894f311de3ac55fabe60"></a>HempyBucket2Command2&#160;</td><td class="fielddoc"><p>Second command package of Bucket 2 (see <a class="el" href="structHempyBucketCommand2.html" title="Second command package of a bucket: watering targets.">HempyBucketCommand2</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a97cb7fe2c82d657226cb22082ce7a532" name="aaa3ca1858fc5121de7221e922e9dcee6a97cb7fe2c82d657226cb22082ce7a532"></a>HempyBucket2Response2&#160;</td><td class="fielddoc"><p>Reply to HempyBucket2Command2 (see <a class="el" href="structHempyBucketResponse2.html" title="Second response package of a bucket.">HempyBucketResponse2</a>). </p>
+</td></tr>
 <tr><td class="fieldname"><a id="aaa3ca1858fc5121de7221e922e9dcee6a76979817c7927cad14c1b6277e524813" name="aaa3ca1858fc5121de7221e922e9dcee6a76979817c7927cad14c1b6277e524813"></a>HempyReset&#160;</td><td class="fielddoc"><p>Special command sent at the start and end of a multi-message exchange. Should always be the last. </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00012">12</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00017">17</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -217,9 +240,18 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00027">27</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Converts a Hempy sequence ID to a short text for logging. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>One of the <a class="el" href="#aaa3ca1858fc5121de7221e922e9dcee6" title="Sequence IDs of the messages exchanged with the Hempy module.">HempyMessages</a> values </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Short code stored in flash (for example "H1C1"), "?" for an unknown ID </dd></dl>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00016">HempyBucket1Command1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00018">HempyBucket1Command2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00017">HempyBucket1Response1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00019">HempyBucket1Response2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00020">HempyBucket2Command1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00022">HempyBucket2Command2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00021">HempyBucket2Response1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00023">HempyBucket2Response2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00014">HempyModuleCommand1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00015">HempyModuleResponse1</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00024">HempyReset</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00036">36</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+
+<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00021">HempyBucket1Command1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00023">HempyBucket1Command2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00022">HempyBucket1Response1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00024">HempyBucket1Response2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00025">HempyBucket2Command1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00027">HempyBucket2Command2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00026">HempyBucket2Response1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00028">HempyBucket2Response2</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00019">HempyModuleCommand1</a>, <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00020">HempyModuleResponse1</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00029">HempyReset</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>.</p>
 <div class="dynheader">

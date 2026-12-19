@@ -58,7 +58,7 @@ var sectionId = 'dynsection-4';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="printf style append to LongMessage.">
+<g id="a_Node000001"><a xlink:title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow.">
 <polygon fill="#999999" stroke="#666666" points="766.75,-137.12 669,-137.12 669,-116.38 766.75,-116.38 766.75,-137.12"/>
 <text xml:space="preserve" text-anchor="middle" x="717.88" y="-123.62" font-family="Helvetica,sans-Serif" font-size="10.00">appendFormat_P</text>
 </a>

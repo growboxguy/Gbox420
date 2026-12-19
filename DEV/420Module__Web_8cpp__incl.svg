@@ -160,7 +160,7 @@ var sectionId = 'dynsection-0';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Settings_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="Settings_8h.html" target="_top" xlink:title="Default settings for each component within the module.">
 <polygon fill="white" stroke="#666666" points="393.96,-77.5 311.21,-77.5 311.21,-56.75 393.96,-56.75 393.96,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="352.59" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../Settings.h</text>
 </a>
@@ -287,7 +287,7 @@ var sectionId = 'dynsection-0';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="293.09,-77.5 214.09,-77.5 214.09,-56.75 293.09,-56.75 293.09,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="253.59" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../SerialLog.h</text>
 </a>

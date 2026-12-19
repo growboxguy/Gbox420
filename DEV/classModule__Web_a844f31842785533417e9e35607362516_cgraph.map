@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="5,22,223,67"/>
 <area shape="rect" id="Node000002" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title=" " alt="" coords="271,5,488,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,31,258,31,252,31,224,37"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="731,31,831,58"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="731,31,831,58"/>
 <area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="223,42,716,42,716,47,223,47"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="536,5,683,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="488,17,523,19,518,19,489,22"/>

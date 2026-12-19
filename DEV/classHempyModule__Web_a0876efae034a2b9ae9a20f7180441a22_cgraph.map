@@ -2,11 +2,11 @@
 <area shape="rect" id="Node000001" title="Report the current state, every child must implement it." alt="" coords="5,57,204,85"/>
 <area shape="rect" id="Node000002" href="$HempyModule__Web_8cpp.html#adbb53babbe0988e14e18e4703622081f" title=" " alt="" coords="252,57,356,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,69,239,71,234,72,204,74"/>
-<area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title=" " alt="" coords="404,5,504,33"/>
+<area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="404,5,504,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,54,395,39,400,38,347,59"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="404,57,504,85"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="404,57,504,85"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="356,69,392,71,386,71,357,74"/>
-<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="424,109,485,137"/>
+<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="424,109,485,137"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="347,83,411,108,406,108,346,88"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="552,57,645,85"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="504,69,540,71,534,71,504,74"/>

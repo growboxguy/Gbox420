@@ -1,5 +1,5 @@
 <map id="toText_yesNo" name="toText_yesNo">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,115,33"/>
+<area shape="rect" id="Node000001" title="&quot;YES&quot; or &quot;NO&quot;" alt="" coords="5,5,115,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="163,5,232,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,17,150,19,144,19,115,22"/>
 </map>

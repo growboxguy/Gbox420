@@ -99,41 +99,43 @@ $(function(){initNavTree('SerialLog_8cpp_source.html','',''); });
   <div class="headertitle"><div class="title">SerialLog.cpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="SerialLog_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="SerialLog_8h.html">SerialLog.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="foldopen" id="foldopen00003" data-start="{" data-end="}">
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">    3</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(uint8_t Indent)</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>{</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>  <span class="keywordflow">while</span> (Indent-- &gt; 0)</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(<span class="charliteral">&#39; &#39;</span>);</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>}</div>
+<a href="SerialLog_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="SerialLog_8h.html">SerialLog.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">   10</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(uint8_t Indent)</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>{</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  <span class="keywordflow">while</span> (Indent-- &gt; 0)</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(<span class="charliteral">&#39; &#39;</span>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>}</div>
 </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">    9</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a>(<span class="keyword">const</span> __FlashStringHelper *ToPrint, <span class="keywordtype">bool</span> BreakLine, uint8_t Indent)</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>  <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(Indent);</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(ToPrint);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <span class="keywordflow">if</span> (BreakLine)</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.println();</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="}">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">   16</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a>(<span class="keyword">const</span> __FlashStringHelper *ToPrint, <span class="keywordtype">bool</span> BreakLine, uint8_t Indent)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(Indent);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(ToPrint);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keywordflow">if</span> (BreakLine)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.println();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
 </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#ae42d67c52071e3e70dc36bbed7dd40da">   17</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *ToPrint, <span class="keywordtype">bool</span> BreakLine, uint8_t Indent)</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordflow">if</span> (ToPrint == <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(Indent);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(ToPrint);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordflow">if</span> (BreakLine)</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.println();</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="SerialLog_8cpp.html#ae42d67c52071e3e70dc36bbed7dd40da">   24</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *ToPrint, <span class="keywordtype">bool</span> BreakLine, uint8_t Indent)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordflow">if</span> (ToPrint == <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <a class="code hl_function" href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a>(Indent);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.print(ToPrint);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordflow">if</span> (BreakLine)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_variable" href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a>.println();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
 </div>
-<div class="ttc" id="aGbox420__Mega__Main__ESPHome_8ino_html_aaa89c80a04f1a6b0b5f2e425a9d045db"><div class="ttname"><a href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a></div><div class="ttdeci">HardwareSerial &amp; ArduinoSerial</div><div class="ttdoc">Reference to the Arduino Serial output : Mega 2560 Rev3 Serial:0(RX) 1(TX) also showed on USB,...</div><div class="ttdef"><b>Definition</b> <a href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">Gbox420_Mega_Main_ESPHome.ino:30</a></div></div>
-<div class="ttc" id="aSerialLog_8cpp_html_a0dac09fb8661507e00cd04d74b4ad1ba"><div class="ttname"><a href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a></div><div class="ttdeci">void printIndent(uint8_t Indent)</div><div class="ttdoc">Prints the leading spaces of a log line.</div><div class="ttdef"><b>Definition</b> <a href="#l00003">SerialLog.cpp:3</a></div></div>
-<div class="ttc" id="aSerialLog_8cpp_html_a144a94d1be393a07bb6ec696926e2153"><div class="ttname"><a href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a></div><div class="ttdeci">void logToSerials(const __FlashStringHelper *ToPrint, bool BreakLine, uint8_t Indent)</div><div class="ttdoc">Logs a Flash string, e.g.</div><div class="ttdef"><b>Definition</b> <a href="#l00009">SerialLog.cpp:9</a></div></div>
-<div class="ttc" id="aSerialLog_8h_html"><div class="ttname"><a href="SerialLog_8h.html">SerialLog.h</a></div></div>
+<div class="ttc" id="aGbox420__Mega__Main__ESPHome_8ino_html_aaa89c80a04f1a6b0b5f2e425a9d045db"><div class="ttname"><a href="Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a></div><div class="ttdeci">HardwareSerial &amp; ArduinoSerial</div><div class="ttdoc">Reference to the Arduino Serial output. Mega 2560 Rev3: Serial0 = 0(RX) 1(TX), also shown on USB....</div><div class="ttdef"><b>Definition</b> <a href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">Gbox420_Mega_Main_ESPHome.ino:30</a></div></div>
+<div class="ttc" id="aSerialLog_8cpp_html_a0dac09fb8661507e00cd04d74b4ad1ba"><div class="ttname"><a href="SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a></div><div class="ttdeci">void printIndent(uint8_t Indent)</div><div class="ttdoc">Prints the leading spaces of a log line.</div><div class="ttdef"><b>Definition</b> <a href="#l00010">SerialLog.cpp:10</a></div></div>
+<div class="ttc" id="aSerialLog_8cpp_html_a144a94d1be393a07bb6ec696926e2153"><div class="ttname"><a href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153">logToSerials</a></div><div class="ttdeci">void logToSerials(const __FlashStringHelper *ToPrint, bool BreakLine, uint8_t Indent)</div><div class="ttdoc">Logs a text stored in Flash memory.</div><div class="ttdef"><b>Definition</b> <a href="#l00016">SerialLog.cpp:16</a></div></div>
+<div class="ttc" id="aSerialLog_8h_html"><div class="ttname"><a href="SerialLog_8h.html">SerialLog.h</a></div><div class="ttdoc">Logging to the Arduino Serial output.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

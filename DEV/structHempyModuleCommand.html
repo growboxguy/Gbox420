@@ -100,6 +100,9 @@ $(function(){initNavTree('structHempyModuleCommand.html','','structHempyModuleCo
 </div><!--header-->
 <div class="contents">
 
+<p>Module-level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for HempyModuleCommand:</div>
@@ -121,19 +124,29 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a49c5fc3c7e2d4cd35002bd1dcc0c1e63" id="r_a49c5fc3c7e2d4cd35002bd1dcc0c1e63"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49c5fc3c7e2d4cd35002bd1dcc0c1e63">Time</a> = 0</td></tr>
+<tr class="memdesc:a49c5fc3c7e2d4cd35002bd1dcc0c1e63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current time of the Main module.  <br /></td></tr>
 <tr class="memitem:a46e3da35ed3d3bb6c599e4a9c952bb80" id="r_a46e3da35ed3d3bb6c599e4a9c952bb80"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46e3da35ed3d3bb6c599e4a9c952bb80">Debug</a> = true</td></tr>
+<tr class="memdesc:a46e3da35ed3d3bb6c599e4a9c952bb80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable extra log messages.  <br /></td></tr>
 <tr class="memitem:a68aeb5f13185273720488f0277d68d59" id="r_a68aeb5f13185273720488f0277d68d59"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68aeb5f13185273720488f0277d68d59">Metric</a> = true</td></tr>
+<tr class="memdesc:a68aeb5f13185273720488f0277d68d59"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - metric units, false - imperial units  <br /></td></tr>
 <tr class="memitem:afe06a97408b7753621e3406379d8110b" id="r_afe06a97408b7753621e3406379d8110b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe06a97408b7753621e3406379d8110b">SerialReportDate</a> = true</td></tr>
+<tr class="memdesc:afe06a97408b7753621e3406379d8110b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the date in the serial log.  <br /></td></tr>
 <tr class="memitem:aeabe63b0d12d9215ee4b8ce4c5b60b08" id="r_aeabe63b0d12d9215ee4b8ce4c5b60b08"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeabe63b0d12d9215ee4b8ce4c5b60b08">SerialReportMemory</a> = true</td></tr>
+<tr class="memdesc:aeabe63b0d12d9215ee4b8ce4c5b60b08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include the free memory in the serial log.  <br /></td></tr>
 <tr class="memitem:a758189202d39c54e6e9702cd1496bcbe" id="r_a758189202d39c54e6e9702cd1496bcbe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a758189202d39c54e6e9702cd1496bcbe">SerialReportJSONFriendly</a> = true</td></tr>
+<tr class="memdesc:a758189202d39c54e6e9702cd1496bcbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use a JSON friendly serial log format.  <br /></td></tr>
 <tr class="memitem:a4a02f918387a8a6decf08418c6ef911f" id="r_a4a02f918387a8a6decf08418c6ef911f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a02f918387a8a6decf08418c6ef911f">SerialReportJSON</a> = true</td></tr>
+<tr class="memdesc:a4a02f918387a8a6decf08418c6ef911f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report JSON formatted data on the serial port.  <br /></td></tr>
 <tr class="memitem:acc5bf8fdaf8fc6579e00da06cb8340d5" id="r_acc5bf8fdaf8fc6579e00da06cb8340d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc5bf8fdaf8fc6579e00da06cb8340d5">SerialReportWireless</a> = true</td></tr>
+<tr class="memdesc:acc5bf8fdaf8fc6579e00da06cb8340d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the wireless communication on the serial port.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structHempyCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structHempyCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structHempyCommonTemplate.html">HempyCommonTemplate</a></td></tr>
 <tr class="memitem:a782e1a1d285c61a764d8fb15e7cd45d3 inherit pub_attribs_structHempyCommonTemplate" id="r_a782e1a1d285c61a764d8fb15e7cd45d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Hempy_8h.html#aaa3ca1858fc5121de7221e922e9dcee6">HempyMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHempyCommonTemplate.html#a782e1a1d285c61a764d8fb15e7cd45d3">SequenceID</a></td></tr>
+<tr class="memdesc:a782e1a1d285c61a764d8fb15e7cd45d3 inherit pub_attribs_structHempyCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00064">64</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<div class="textblock"><p>Module-level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00076">76</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a86f08540a3a51890d08646c5708ab366" name="a86f08540a3a51890d08646c5708ab366"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a86f08540a3a51890d08646c5708ab366">&#9670;&#160;</a></span>HempyModuleCommand()</h2>
@@ -157,10 +170,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00066">66</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00079">79</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00061">HempyCommonTemplate::HempyCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00060">HempyCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00072">HempyCommonTemplate::HempyCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00070">HempyCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -182,7 +201,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00067">67</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Current time of the Main module. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00080">80</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -198,7 +219,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00068">68</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Enable extra log messages. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00081">81</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -214,7 +237,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00069">69</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>true - metric units, false - imperial units </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00082">82</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -230,7 +255,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00070">70</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Include the date in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00083">83</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +273,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00071">71</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Include the free memory in the serial log. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00084">84</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -262,7 +291,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00072">72</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Use a JSON friendly serial log format. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00085">85</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -278,7 +309,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00073">73</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Report JSON formatted data on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00086">86</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>
@@ -294,7 +327,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00074">74</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
+<p>Report the wireless communication on the serial port. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Hempy_8h_source.html#l00087">87</a> of file <a class="el" href="WirelessCommands__Hempy_8h_source.html">WirelessCommands_Hempy.h</a>.</p>
 
 </div>
 </div>

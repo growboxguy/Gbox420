@@ -1014,7 +1014,7 @@
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="&lt; AeroModule default settings">
+<g id="a_Node000029"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="Default settings of the Aeroponics module (sent to the module wirelessly).">
 <polygon fill="white" stroke="none" points="508.03,-1838.75 356.03,-1838.75 356.03,-1784.5 508.03,-1784.5 508.03,-1838.75"/>
 <text xml:space="preserve" text-anchor="start" x="360.03" y="-1825.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::AeroModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="430.53" y="-1808.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -1058,7 +1058,7 @@
 <!-- Node34 -->
 <g id="Node000034" class="node">
 <title>Node34</title>
-<g id="a_Node000034"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="&lt; Hempy default settings">
+<g id="a_Node000034"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="Hempy module default settings (two buckets).">
 <polygon fill="white" stroke="none" points="864.41,-1838.75 699.66,-1838.75 699.66,-1784.5 864.41,-1784.5 864.41,-1838.75"/>
 <text xml:space="preserve" text-anchor="start" x="703.66" y="-1825.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::HempyModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="780.53" y="-1808.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -1697,7 +1697,7 @@
 <!-- Node32 -->
 <g id="Node000032" class="node">
 <title>Node32</title>
-<g id="a_Node000032"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="&lt; ReservoirModule default settings">
+<g id="a_Node000032"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="ReservoirModule default settings (nothing is stored yet).">
 <polygon fill="white" stroke="none" points="1823.16,-353.88 1686.91,-353.88 1686.91,-286.88 1823.16,-286.88 1823.16,-353.88"/>
 <text xml:space="preserve" text-anchor="start" x="1690.91" y="-340.38" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::ReservoirModule</text>
 <text xml:space="preserve" text-anchor="start" x="1735.16" y="-327.62" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>

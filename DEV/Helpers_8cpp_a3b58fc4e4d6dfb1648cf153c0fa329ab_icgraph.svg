@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a1bf875d401a6a401bfd9bb6b99c50dd9" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a1bf875d401a6a401bfd9bb6b99c50dd9" target="_top" xlink:title="Distance with a unit: cm or inch, depending on the Metric setting.">
 <polygon fill="white" stroke="#666666" points="99.25,-371.75 6.75,-371.75 6.75,-351 99.25,-351 99.25,-371.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-358.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_distance</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="Helpers_8cpp.html#adae29daa2cbcf6a66e69bc176c7a33af" target="_top" xlink:title="Status and state names.">
+<g id="a_Node000003"><a xlink:href="Helpers_8cpp.html#adae29daa2cbcf6a66e69bc176c7a33af" target="_top" xlink:title="Integer with the &quot;ms&quot; unit.">
 <polygon fill="white" stroke="#666666" points="105.25,-332.75 0.75,-332.75 0.75,-312 105.25,-312 105.25,-332.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-319.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_milisecond</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#acbca9f69587e993aa467ac834551f109" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="Helpers_8cpp.html#acbca9f69587e993aa467ac834551f109" target="_top" xlink:title="Integer with the &quot;min&quot; unit.">
 <polygon fill="white" stroke="#666666" points="95.88,-293.75 10.12,-293.75 10.12,-273 95.88,-273 95.88,-293.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-280.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_minute</text>
 </a>
@@ -85,7 +85,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#aefadc96b122c256b8dee67f4413757eb" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#aefadc96b122c256b8dee67f4413757eb" target="_top" xlink:title="Float with a % sign.">
 <polygon fill="white" stroke="#666666" points="106,-254.75 0,-254.75 0,-234 106,-234 106,-254.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-241.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_percentage</text>
 </a>
@@ -103,7 +103,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#a5c19f6c71d42d44edb469c03a593b4b8" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#a5c19f6c71d42d44edb469c03a593b4b8" target="_top" xlink:title="Integer with a % sign.">
 <polygon fill="white" stroke="#666666" points="106,-215.75 0,-215.75 0,-195 106,-195 106,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_percentage</text>
 </a>
@@ -121,7 +121,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a46a0939d1fea85c3947bca06176a182a" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a46a0939d1fea85c3947bca06176a182a" target="_top" xlink:title="Pressure with a unit: bar or psi, depending on the Metric setting.">
 <polygon fill="white" stroke="#666666" points="99.62,-176.75 6.38,-176.75 6.38,-156 99.62,-156 99.62,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_pressure</text>
 </a>
@@ -139,7 +139,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" target="_top" xlink:title="Integer with the &quot;sec&quot; unit.">
 <polygon fill="white" stroke="#666666" points="95.88,-137.75 10.12,-137.75 10.12,-117 95.88,-117 95.88,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_second</text>
 </a>
@@ -157,7 +157,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#a2390731a2d4a092d24abf8954f5fa35b" target="_top" xlink:title="Status and state names &#45; result is in the label buffer.">
+<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#a2390731a2d4a092d24abf8954f5fa35b" target="_top" xlink:title="Total dissolved solids with the &quot;ppm&quot; unit.">
 <polygon fill="white" stroke="#666666" points="88.38,-98.75 17.62,-98.75 17.62,-78 88.38,-78 88.38,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_TDS</text>
 </a>
@@ -175,7 +175,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="Helpers_8cpp.html#a96fefc295e562f7f3bc6ebab918b0dba" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="Helpers_8cpp.html#a96fefc295e562f7f3bc6ebab918b0dba" target="_top" xlink:title="Temperature with a unit: °C or °F, depending on the Metric setting.">
 <polygon fill="white" stroke="#666666" points="91.38,-59.75 14.62,-59.75 14.62,-39 91.38,-39 91.38,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_temp</text>
 </a>
@@ -193,7 +193,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" target="_top" xlink:title="Weight with a unit: kg or lbs, depending on the Metric setting.">
 <polygon fill="white" stroke="#666666" points="95.12,-20.75 10.88,-20.75 10.88,0 95.12,0 95.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_weight</text>
 </a>

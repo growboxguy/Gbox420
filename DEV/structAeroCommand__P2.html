@@ -100,6 +100,9 @@ $(function(){initNavTree('structAeroCommand__P2.html','','structAeroCommand__P2-
 </div><!--header-->
 <div class="contents">
 
+<p>Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for AeroCommand_P2:</div>
@@ -121,21 +124,33 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a9575967bb8a82bf55b29c74cc7291102" id="r_a9575967bb8a82bf55b29c74cc7291102"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9575967bb8a82bf55b29c74cc7291102">PumpOn</a> = false</td></tr>
+<tr class="memdesc:a9575967bb8a82bf55b29c74cc7291102"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: turn the pump on.  <br /></td></tr>
 <tr class="memitem:ab029244c68693b385493df8505aef4e2" id="r_ab029244c68693b385493df8505aef4e2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab029244c68693b385493df8505aef4e2">PumpOff</a> = false</td></tr>
+<tr class="memdesc:ab029244c68693b385493df8505aef4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: turn the pump off.  <br /></td></tr>
 <tr class="memitem:a5a3612057b823e989b1285b24bc039c9" id="r_a5a3612057b823e989b1285b24bc039c9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a3612057b823e989b1285b24bc039c9">PumpDisable</a> = false</td></tr>
+<tr class="memdesc:a5a3612057b823e989b1285b24bc039c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: disable the pump.  <br /></td></tr>
 <tr class="memitem:a37754a3a07dc6ff2947c2c19a8dd8d7f" id="r_a37754a3a07dc6ff2947c2c19a8dd8d7f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37754a3a07dc6ff2947c2c19a8dd8d7f">MixReservoir</a> = false</td></tr>
+<tr class="memdesc:a37754a3a07dc6ff2947c2c19a8dd8d7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: mix the reservoir.  <br /></td></tr>
 <tr class="memitem:ad79a8201c24d914daa1dcef57db968d6" id="r_ad79a8201c24d914daa1dcef57db968d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad79a8201c24d914daa1dcef57db968d6">RefillPressureTank</a> = false</td></tr>
+<tr class="memdesc:ad79a8201c24d914daa1dcef57db968d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: refill the pressure tank.  <br /></td></tr>
 <tr class="memitem:a9796c705e7f65e34d6bdd720ea6dfcb3" id="r_a9796c705e7f65e34d6bdd720ea6dfcb3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9796c705e7f65e34d6bdd720ea6dfcb3">DrainPressureTank</a> = false</td></tr>
+<tr class="memdesc:a9796c705e7f65e34d6bdd720ea6dfcb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: drain the pressure tank.  <br /></td></tr>
 <tr class="memitem:a3b932bceb23cef63feafa97e636d25d0" id="r_a3b932bceb23cef63feafa97e636d25d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b932bceb23cef63feafa97e636d25d0">TareWeight</a> = false</td></tr>
+<tr class="memdesc:a3b932bceb23cef63feafa97e636d25d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: tare the weight scale.  <br /></td></tr>
 <tr class="memitem:a874514b9f8905cf599d18eac54072dc2" id="r_a874514b9f8905cf599d18eac54072dc2"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a874514b9f8905cf599d18eac54072dc2">PumpSpeed</a> = 0</td></tr>
+<tr class="memdesc:a874514b9f8905cf599d18eac54072dc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pump speed setting.  <br /></td></tr>
 <tr class="memitem:adf2ab51d30398ee5f3434bd5d220a1c4" id="r_adf2ab51d30398ee5f3434bd5d220a1c4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf2ab51d30398ee5f3434bd5d220a1c4">PumpPrimingTime</a> = 0</td></tr>
+<tr class="memdesc:adf2ab51d30398ee5f3434bd5d220a1c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time the pump spends priming.  <br /></td></tr>
 <tr class="memitem:a31e40e2380d283bed8562f7d722264ee" id="r_a31e40e2380d283bed8562f7d722264ee"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31e40e2380d283bed8562f7d722264ee">PumpTimeOut</a> = 0</td></tr>
+<tr class="memdesc:a31e40e2380d283bed8562f7d722264ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum time the pump is allowed to run.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structAeroCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structAeroCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structAeroCommonTemplate.html">AeroCommonTemplate</a></td></tr>
 <tr class="memitem:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate" id="r_ac88b0f30491947e1ad7572ce8608bd12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Aero_8h.html#a8bb425e4f8baf66562458375c8a8f7cd">AeroMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAeroCommonTemplate.html#ac88b0f30491947e1ad7572ce8608bd12">SequenceID</a></td></tr>
+<tr class="memdesc:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00102">102</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<div class="textblock"><p>Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00122">122</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a07c426dacd3fdadcf6a864b0fcd90d55" name="a07c426dacd3fdadcf6a864b0fcd90d55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a07c426dacd3fdadcf6a864b0fcd90d55">&#9670;&#160;</a></span>AeroCommand_P2()</h2>
@@ -159,10 +174,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00104">104</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00125">125</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00048">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00049">AeroCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00059">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00060">AeroCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -184,7 +205,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00105">105</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: turn the pump on. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00126">126</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -200,7 +223,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00106">106</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: turn the pump off. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00127">127</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -216,7 +241,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00107">107</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: disable the pump. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00128">128</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -232,7 +259,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00108">108</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: mix the reservoir. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00129">129</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -248,7 +277,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00109">109</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: refill the pressure tank. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00130">130</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +295,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00110">110</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: drain the pressure tank. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00131">131</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -280,7 +313,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00111">111</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: tare the weight scale. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00132">132</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -296,7 +331,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00112">112</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Pump speed setting. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00133">133</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -312,7 +349,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00113">113</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Time the pump spends priming. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00134">134</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -328,7 +367,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00114">114</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Maximum time the pump is allowed to run. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00135">135</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>

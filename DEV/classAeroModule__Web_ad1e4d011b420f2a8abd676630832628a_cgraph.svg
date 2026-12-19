@@ -103,7 +103,7 @@ var sectionId = 'dynsection-3';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="453,-155.75 378.5,-155.75 378.5,-135 453,-135 453,-155.75"/>
 <text xml:space="preserve" text-anchor="middle" x="415.75" y="-142.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-3';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#ac2821d4055b17527620f06add498574f" target="_top" xlink:title="Text formatting.">
+<g id="a_Node000006"><a xlink:href="Helpers_8cpp.html#ac2821d4055b17527620f06add498574f" target="_top" xlink:title="Upper limit of the pressure settings.">
 <polygon fill="white" stroke="#666666" points="322.25,-98.75 239.5,-98.75 239.5,-78 322.25,-78 322.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="280.88" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">pressureLimit</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-3';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" target="_top" xlink:title="Text to float, 0.0 if the text is nullptr.">
 <polygon fill="white" stroke="#666666" points="306.12,-59.75 255.62,-59.75 255.62,-39 306.12,-39 306.12,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="280.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">toFloat</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-3';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" target="_top" xlink:title="Text to int, 0 if the text is nullptr.">
 <polygon fill="white" stroke="#666666" points="300.12,-20.75 261.62,-20.75 261.62,0 300.12,0 300.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="280.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toInt</text>
 </a>

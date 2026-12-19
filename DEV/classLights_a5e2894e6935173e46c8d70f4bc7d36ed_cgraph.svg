@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a5b2e2509465e2b81433747a87588965d" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a5b2e2509465e2b81433747a87588965d" target="_top" xlink:title="Time to text in hh:mm format.">
 <polygon fill="white" stroke="#666666" points="235.25,-20.75 161.5,-20.75 161.5,0 235.25,0 235.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="198.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_time</text>
 </a>

@@ -1,6 +1,6 @@
 <map id="HempyModuleCommand" name="HempyModuleCommand">
-<area shape="rect" id="Node000001" title=" " alt="" coords="159,430,358,502"/>
-<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,208,223"/>
+<area shape="rect" id="Node000001" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1)." alt="" coords="159,430,358,502"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,208,223"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,234,242,430,237,431,131,238"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="46,5,168,78"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,75,109,134,104,133,106,80"/>

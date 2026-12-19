@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Arduino setup function: runs once after power&#45;up or reset.">
 <polygon fill="#999999" stroke="#666666" points="43,-135.75 0,-135.75 0,-115 43,-115 43,-135.75"/>
 <text xml:space="preserve" text-anchor="middle" x="21.5" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">setup</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="511.25,-250.75 436.75,-250.75 436.75,-230 511.25,-230 511.25,-250.75"/>
 <text xml:space="preserve" text-anchor="middle" x="474" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title="Thread function, runs every minute.">
 <polygon fill="white" stroke="#666666" points="135.5,-193.75 79,-193.75 79,-173 135.5,-173 135.5,-193.75"/>
 <text xml:space="preserve" text-anchor="middle" x="107.25" y="-180.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1min</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize RF24 wireless transciever.">
+<g id="a_Node000008"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize the RF24 wireless transceiver.">
 <polygon fill="white" stroke="#666666" points="379,-135.75 294,-135.75 294,-115 379,-115 379,-135.75"/>
 <text xml:space="preserve" text-anchor="middle" x="336.5" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">setupWireless</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request current time from ESPHome.">
+<g id="a_Node000010"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request the current time from ESPHome.">
 <polygon fill="white" stroke="#666666" points="246.38,-251.75 183.12,-251.75 183.12,-231 246.38,-231 246.38,-251.75"/>
 <text xml:space="preserve" text-anchor="middle" x="214.75" y="-238.25" font-family="Helvetica,sans-Serif" font-size="10.00">syncTime</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ad9eace513773bac642ba8ed639be71fe" target="_top" xlink:title=" ">
+<g id="a_Node000013"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ad9eace513773bac642ba8ed639be71fe" target="_top" xlink:title="Thread function, runs every second.">
 <polygon fill="white" stroke="#666666" points="134.38,-59.75 80.12,-59.75 80.12,-39 134.38,-39 134.38,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="107.25" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1sec</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a128f3b85166f7f4a7591b5f0294af58b" target="_top" xlink:title=" ">
+<g id="a_Node000015"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a128f3b85166f7f4a7591b5f0294af58b" target="_top" xlink:title="Thread function, runs every 5 seconds.">
 <polygon fill="white" stroke="#666666" points="134.38,-20.75 80.12,-20.75 80.12,0 134.38,0 134.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="107.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">run5sec</text>
 </a>
@@ -164,7 +164,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings.">
 <polygon fill="white" stroke="#666666" points="258,-212.75 171.5,-212.75 171.5,-192 258,-192 258,-212.75"/>
 <text xml:space="preserve" text-anchor="middle" x="214.75" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00">checkWireless</text>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" target="_top" xlink:title="Store settings in EEPROM &#45; Only updates changed bytes.">
+<g id="a_Node000009"><a xlink:href="Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" target="_top" xlink:title="Store the settings in the EEPROM.">
 <polygon fill="white" stroke="#666666" points="254.25,-173.75 175.25,-173.75 175.25,-153 254.25,-153 254.25,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="214.75" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">saveSettings</text>
 </a>
@@ -218,7 +218,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title="Checks if the wireless transceiver is present and still configured.">
 <polygon fill="white" stroke="#666666" points="376,-174.75 297,-174.75 297,-154 376,-154 376,-174.75"/>
 <text xml:space="preserve" text-anchor="middle" x="336.5" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00">radioHealthy</text>
 </a>
@@ -299,7 +299,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Numbers to text &#45; result is in ShortMessage.">
+<g id="a_Node000012"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Parses a time sync command: &quot;TIME:&quot; followed by 6 numbers separated by colons.">
 <polygon fill="white" stroke="#666666" points="533,-289.75 415,-289.75 415,-269 533,-269 533,-289.75"/>
 <text xml:space="preserve" text-anchor="middle" x="474" y="-276.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTimeCommand</text>
 </a>

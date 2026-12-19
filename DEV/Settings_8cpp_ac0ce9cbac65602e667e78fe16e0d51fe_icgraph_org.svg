@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Store settings in EEPROM &#45; Only updates changed bytes.">
+<g id="a_Node000001"><a xlink:title="Store the settings in the EEPROM.">
 <polygon fill="#999999" stroke="#666666" points="401.25,-59.75 322.25,-59.75 322.25,-39 401.25,-39 401.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="361.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">saveSettings</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Settings_8cpp.html#acf8f5a3ec22c99bc4ee6a767fc5c2ac3" target="_top" xlink:title="Load settings from EEPROM.">
+<g id="a_Node000002"><a xlink:href="Settings_8cpp.html#acf8f5a3ec22c99bc4ee6a767fc5c2ac3" target="_top" xlink:title="Load the settings from the EEPROM.">
 <polygon fill="white" stroke="#666666" points="278.75,-98.75 202,-98.75 202,-78 278.75,-78 278.75,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="240.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">loadSettings</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" target="_top" xlink:title="Store the sketch default settings in EEPROM.">
+<g id="a_Node000003"><a xlink:href="Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" target="_top" xlink:title="Store the sketch default settings in the EEPROM and restart the sketch.">
 <polygon fill="white" stroke="#666666" points="286.25,-59.75 194.5,-59.75 194.5,-39 286.25,-39 286.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="240.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">restoreDefaults</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title="Thread function, runs every minute.">
 <polygon fill="white" stroke="#666666" points="268.62,-20.75 212.12,-20.75 212.12,0 268.62,0 268.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="240.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1min</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title="Arduino setup function: runs once after power&#45;up or reset.">
 <polygon fill="white" stroke="#666666" points="100.75,-20.75 57.75,-20.75 57.75,0 100.75,0 100.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="79.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">setup</text>
 </a>

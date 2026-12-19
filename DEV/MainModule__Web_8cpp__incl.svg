@@ -361,7 +361,7 @@ var sectionId = 'dynsection-0';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title="Default settings for each component within the module.">
 <polygon fill="white" stroke="#666666" points="709.38,-77.5 626.62,-77.5 626.62,-56.75 709.38,-56.75 709.38,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="668" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../Settings.h</text>
 </a>
@@ -488,7 +488,7 @@ var sectionId = 'dynsection-0';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="885.5,-77.5 806.5,-77.5 806.5,-56.75 885.5,-56.75 885.5,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="846" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../SerialLog.h</text>
 </a>
@@ -623,7 +623,7 @@ var sectionId = 'dynsection-0';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="WirelessCommands__Hempy_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000016"><a xlink:href="WirelessCommands__Hempy_8h.html" target="_top" xlink:title="Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiv...">
 <polygon fill="white" stroke="#666666" points="328.25,-216.5 205.75,-216.5 205.75,-183 328.25,-183 328.25,-216.5"/>
 <text xml:space="preserve" text-anchor="start" x="213.75" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">../WirelessCommands</text>
 <text xml:space="preserve" text-anchor="middle" x="267" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Hempy.h</text>
@@ -687,7 +687,7 @@ var sectionId = 'dynsection-0';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="WirelessCommands__Aero_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000018"><a xlink:href="WirelessCommands__Aero_8h.html" target="_top" xlink:title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive...">
 <polygon fill="white" stroke="#666666" points="449.25,-147 326.75,-147 326.75,-113.5 449.25,-113.5 449.25,-147"/>
 <text xml:space="preserve" text-anchor="start" x="334.75" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">../WirelessCommands</text>
 <text xml:space="preserve" text-anchor="middle" x="388" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">_Aero.h</text>
@@ -751,7 +751,7 @@ var sectionId = 'dynsection-0';
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="WirelessCommands__Reservoir_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000020"><a xlink:href="WirelessCommands__Reservoir_8h.html" target="_top" xlink:title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans...">
 <polygon fill="white" stroke="#666666" points="150.25,-216.5 27.75,-216.5 27.75,-183 150.25,-183 150.25,-216.5"/>
 <text xml:space="preserve" text-anchor="start" x="35.75" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">../WirelessCommands</text>
 <text xml:space="preserve" text-anchor="middle" x="89" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Reservoir.h</text>

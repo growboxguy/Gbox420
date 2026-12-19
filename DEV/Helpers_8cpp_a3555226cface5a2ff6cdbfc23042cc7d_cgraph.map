@@ -1,5 +1,5 @@
 <map id="toText_second" name="toText_second">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,120,33"/>
+<area shape="rect" id="Node000001" title="Integer with the &quot;sec&quot; unit." alt="" coords="5,5,120,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="168,5,244,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,17,155,19,149,19,120,22"/>
 </map>

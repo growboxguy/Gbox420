@@ -1,5 +1,5 @@
 <map id="PowerSensorV3::getEnergyText" name="PowerSensorV3::getEnergyText">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,229,33"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="277,5,338,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="277,5,338,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,17,264,19,258,19,229,22"/>
 </map>

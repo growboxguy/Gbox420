@@ -1,5 +1,5 @@
 <map id="toText_reservoirSequenceID" name="toText_reservoirSequenceID">
-<area shape="rect" id="Node000001" title=" " alt="" coords="648,48,852,76"/>
+<area shape="rect" id="Node000001" title="Converts a Reservoir sequence ID to a short text for logging." alt="" coords="648,48,852,76"/>
 <area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Send a single command and process the Response received in the Acknowledgement package." alt="" coords="434,40,600,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="630,62,601,65,601,60,635,62"/>
 <area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchange messages with the Reservoir module." alt="" coords="220,40,386,85"/>

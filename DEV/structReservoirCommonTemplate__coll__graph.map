@@ -1,5 +1,5 @@
 <map id="ReservoirCommonTemplate" name="ReservoirCommonTemplate">
-<area shape="rect" id="Node000001" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,223,223"/>
+<area shape="rect" id="Node000001" title="Common header shared between Command and Response packages." alt="" coords="5,151,223,223"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="46,5,183,78"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,75,117,134,112,133,113,80"/>
 </map>

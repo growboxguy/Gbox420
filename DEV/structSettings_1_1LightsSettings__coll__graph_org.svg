@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Lights default settings">
+<g id="a_Node000001"><a xlink:title="Lights default settings.">
 <polygon fill="#999999" stroke="none" points="144.25,-54.25 21.5,-54.25 21.5,0 144.25,0 144.25,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="25.5" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::LightsSettings</text>
 <text xml:space="preserve" text-anchor="start" x="81.38" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

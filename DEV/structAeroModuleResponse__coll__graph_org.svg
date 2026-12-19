@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Module&#45;level response (sequence ID: AeroModuleResponse1).">
 <polygon fill="#999999" stroke="none" points="212.5,-54.25 79,-54.25 79,0 212.5,0 212.5,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="92.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModuleResponse</text>
 <text xml:space="preserve" text-anchor="start" x="144.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -26,7 +26,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="139.5,-163.25 0,-163.25 0,-109 139.5,-109 139.5,-163.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-149.75" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="68.25" y="-133" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

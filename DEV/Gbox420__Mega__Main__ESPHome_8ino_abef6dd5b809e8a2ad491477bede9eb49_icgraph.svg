@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ad9eace513773bac642ba8ed639be71fe" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ad9eace513773bac642ba8ed639be71fe" target="_top" xlink:title="Thread function, runs every second.">
 <polygon fill="white" stroke="#666666" points="133.25,-20.75 79,-20.75 79,0 133.25,0 133.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="106.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1sec</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title="Arduino setup function: runs once after power&#45;up or reset.">
 <polygon fill="white" stroke="#666666" points="43,-20.75 0,-20.75 0,0 43,0 43,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="21.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">setup</text>
 </a>

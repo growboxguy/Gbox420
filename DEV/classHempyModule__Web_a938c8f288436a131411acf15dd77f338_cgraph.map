@@ -4,15 +4,15 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,148,199,96,237,68,276,43,294,37,290,41,279,48,240,73,202,100,144,152"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="281,57,439,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,147,277,101,310,90,305,93,279,106,171,152"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="490,83,589,110"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="490,83,589,110"/>
 <area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="229,150,476,106,473,110,231,155"/>
-<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#a6b4f7394fdb7ba23887f3b18bbd9a06d" title="Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs)." alt="" coords="292,159,428,186"/>
+<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#a6b4f7394fdb7ba23887f3b18bbd9a06d" title="Upper limit of the watering increment, evaporation and drain targets." alt="" coords="292,159,428,186"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="230,170,279,172,274,173,231,175"/>
-<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title=" " alt="" coords="326,211,394,238"/>
+<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title="Text to float, 0.0 if the text is nullptr." alt="" coords="326,211,394,238"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="225,193,314,213,308,215,225,198"/>
-<area shape="rect" id="Node000008" href="$Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title=" " alt="" coords="334,263,386,290"/>
+<area shape="rect" id="Node000008" href="$Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title="Text to int, 0 if the text is nullptr." alt="" coords="334,263,386,290"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="162,193,279,247,322,265,317,265,277,252,161,198"/>
-<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#aad280f2c0ae49dc6f4b7b5c6a9ea41b4" title="Upper limit of the weight settings in the current unit (kg / lbs)." alt="" coords="311,315,409,342"/>
+<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#aad280f2c0ae49dc6f4b7b5c6a9ea41b4" title="Upper limit of the weight settings." alt="" coords="311,315,409,342"/>
 <area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="142,193,202,246,239,275,279,299,299,311,294,310,276,304,236,279,198,250,140,198"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="439,80,477,87,472,88,440,85"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="637,83,730,110"/>

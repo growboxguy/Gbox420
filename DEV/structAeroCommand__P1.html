@@ -100,6 +100,9 @@ $(function(){initNavTree('structAeroCommand__P1.html','','structAeroCommand__P1-
 </div><!--header-->
 <div class="contents">
 
+<p>First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: AeroCommand1).  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for AeroCommand_P1:</div>
@@ -121,21 +124,33 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a8b89d73e74e84f5605f7cfeae624fb5b" id="r_a8b89d73e74e84f5605f7cfeae624fb5b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b89d73e74e84f5605f7cfeae624fb5b">DayMode</a> = true</td></tr>
+<tr class="memdesc:a8b89d73e74e84f5605f7cfeae624fb5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">true - use the day spray interval, false - use the night spray interval  <br /></td></tr>
 <tr class="memitem:a7bf55ce18a898069d2175e3b9681f3a0" id="r_a7bf55ce18a898069d2175e3b9681f3a0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bf55ce18a898069d2175e3b9681f3a0">SprayEnabled</a> = false</td></tr>
+<tr class="memdesc:a7bf55ce18a898069d2175e3b9681f3a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: enable spraying.  <br /></td></tr>
 <tr class="memitem:a26f84b0b04a083c54f69e3c43d7c171a" id="r_a26f84b0b04a083c54f69e3c43d7c171a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26f84b0b04a083c54f69e3c43d7c171a">SprayDisabled</a> = false</td></tr>
+<tr class="memdesc:a26f84b0b04a083c54f69e3c43d7c171a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: disable spraying.  <br /></td></tr>
 <tr class="memitem:a89c2a9893265def3ad234b12a34e4f39" id="r_a89c2a9893265def3ad234b12a34e4f39"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89c2a9893265def3ad234b12a34e4f39">SprayNow</a> = false</td></tr>
+<tr class="memdesc:a89c2a9893265def3ad234b12a34e4f39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: start a spray immediately.  <br /></td></tr>
 <tr class="memitem:a095ba6459b9c093050e84696dee40249" id="r_a095ba6459b9c093050e84696dee40249"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a095ba6459b9c093050e84696dee40249">SprayOff</a> = false</td></tr>
+<tr class="memdesc:a095ba6459b9c093050e84696dee40249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request: stop the spray.  <br /></td></tr>
 <tr class="memitem:a88561608390ebfe2762b9ff6758bd98b" id="r_a88561608390ebfe2762b9ff6758bd98b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88561608390ebfe2762b9ff6758bd98b">Duration</a> = 0.0</td></tr>
+<tr class="memdesc:a88561608390ebfe2762b9ff6758bd98b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duration of a spray.  <br /></td></tr>
 <tr class="memitem:a3af7fb387ca4b7e418eebd52fd2dd39e" id="r_a3af7fb387ca4b7e418eebd52fd2dd39e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3af7fb387ca4b7e418eebd52fd2dd39e">DayInterval</a> = 0</td></tr>
+<tr class="memdesc:a3af7fb387ca4b7e418eebd52fd2dd39e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time between sprays during the day.  <br /></td></tr>
 <tr class="memitem:ab3e3518d25a25a381ee577af0eaa6318" id="r_ab3e3518d25a25a381ee577af0eaa6318"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3e3518d25a25a381ee577af0eaa6318">NightInterval</a> = 0</td></tr>
+<tr class="memdesc:ab3e3518d25a25a381ee577af0eaa6318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time between sprays during the night.  <br /></td></tr>
 <tr class="memitem:a5db14a6ce52c084ec51a799464264f02" id="r_a5db14a6ce52c084ec51a799464264f02"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5db14a6ce52c084ec51a799464264f02">MinPressure</a> = 0.0</td></tr>
+<tr class="memdesc:a5db14a6ce52c084ec51a799464264f02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pressure at which the pump starts refilling the tank.  <br /></td></tr>
 <tr class="memitem:a6f75538dcdaf2989bf066ac54020b8f3" id="r_a6f75538dcdaf2989bf066ac54020b8f3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f75538dcdaf2989bf066ac54020b8f3">MaxPressure</a> = 0.0</td></tr>
+<tr class="memdesc:a6f75538dcdaf2989bf066ac54020b8f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pressure at which the pump stops.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structAeroCommonTemplate"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structAeroCommonTemplate')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structAeroCommonTemplate.html">AeroCommonTemplate</a></td></tr>
 <tr class="memitem:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate" id="r_ac88b0f30491947e1ad7572ce8608bd12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="WirelessCommands__Aero_8h.html#a8bb425e4f8baf66562458375c8a8f7cd">AeroMessages</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAeroCommonTemplate.html#ac88b0f30491947e1ad7572ce8608bd12">SequenceID</a></td></tr>
+<tr class="memdesc:ac88b0f30491947e1ad7572ce8608bd12 inherit pub_attribs_structAeroCommonTemplate"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the message type.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00071">71</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<div class="textblock"><p>First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: AeroCommand1). </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00087">87</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4b88419e3abd9fa16ca99fa7a9bef690" name="a4b88419e3abd9fa16ca99fa7a9bef690"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b88419e3abd9fa16ca99fa7a9bef690">&#9670;&#160;</a></span>AeroCommand_P1()</h2>
@@ -159,10 +174,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>Identifies the message type </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00073">73</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00090">90</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00048">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00049">AeroCommonTemplate::SequenceID</a>.</p>
+<p class="reference">References <a class="el" href="WirelessCommands__Aero_8h_source.html#l00059">AeroCommonTemplate::AeroCommonTemplate()</a>, and <a class="el" href="WirelessCommands__Aero_8h_source.html#l00060">AeroCommonTemplate::SequenceID</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -184,7 +205,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00074">74</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>true - use the day spray interval, false - use the night spray interval </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00091">91</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -200,7 +223,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00075">75</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: enable spraying. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00092">92</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -216,7 +241,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00076">76</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: disable spraying. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00093">93</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -232,7 +259,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00077">77</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: start a spray immediately. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00094">94</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -248,7 +277,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00078">78</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Request: stop the spray. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00095">95</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +295,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00079">79</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Duration of a spray. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00096">96</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -280,7 +313,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00080">80</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Time between sprays during the day. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00097">97</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -296,7 +331,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00081">81</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Time between sprays during the night. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00098">98</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -312,7 +349,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00082">82</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Pressure at which the pump starts refilling the tank. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00099">99</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>
@@ -328,7 +367,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00083">83</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
+<p>Pressure at which the pump stops. </p>
+
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Aero_8h_source.html#l00100">100</a> of file <a class="el" href="WirelessCommands__Aero_8h_source.html">WirelessCommands_Aero.h</a>.</p>
 
 </div>
 </div>

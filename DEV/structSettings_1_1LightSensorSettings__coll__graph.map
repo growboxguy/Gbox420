@@ -1,5 +1,5 @@
 <map id="Settings::LightSensorSettings" name="Settings::LightSensorSettings">
-<area shape="rect" id="Node000001" title="&lt; LightSensor default settings" alt="" coords="5,173,206,245"/>
+<area shape="rect" id="Node000001" title="LightSensor default settings." alt="" coords="5,173,206,245"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="78,5,134,78"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,75,108,157,103,156,104,79"/>
 </map>

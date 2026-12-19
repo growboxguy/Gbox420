@@ -9,7 +9,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,72,525,55,530,55,439,78"/>
 <area shape="rect" id="Node000006" href="$classAirPump.html#a1ddf4b37cff43430563de75c2c50b9cf" title="Sets the relay according to State." alt="" coords="528,76,691,103"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="441,87,515,89,509,89,441,92"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="739,24,839,51"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="739,24,839,51"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="684,35,726,37,721,38,684,40"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="887,24,979,51"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="839,35,874,37,868,37,839,40"/>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Settings saved to the EEPROM.">
 <polygon fill="#999999" stroke="none" points="1206.73,-54.25 1158.98,-54.25 1158.98,0 1206.73,0 1206.73,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="1162.98" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>
 <text xml:space="preserve" text-anchor="start" x="1181.36" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="&lt; AeroModule default settings">
+<g id="a_Node000003"><a xlink:href="structSettings_1_1AeroModuleSettings.html" target="_top" xlink:title="Default settings of the Aeroponics module (sent to the module wirelessly).">
 <polygon fill="white" stroke="none" points="748.86,-186.38 596.86,-186.38 596.86,-132.12 748.86,-132.12 748.86,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="600.86" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::AeroModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="671.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -74,7 +74,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="structSettings_1_1AirPumpSettings.html" target="_top" xlink:title="&lt; AirPump default settings">
+<g id="a_Node000007"><a xlink:href="structSettings_1_1AirPumpSettings.html" target="_top" xlink:title="AirPump default settings.">
 <polygon fill="white" stroke="none" points="1499.23,-186.38 1364.48,-186.38 1364.48,-132.12 1499.23,-132.12 1499.23,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="1368.48" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::AirPumpSettings</text>
 <text xml:space="preserve" text-anchor="start" x="1430.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -98,7 +98,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="structSettings_1_1FanSettings.html" target="_top" xlink:title="&lt; Fan default settings">
+<g id="a_Node000009"><a xlink:href="structSettings_1_1FanSettings.html" target="_top" xlink:title="Fan default settings.">
 <polygon fill="white" stroke="none" points="578.86,-186.38 468.86,-186.38 468.86,-132.12 578.86,-132.12 578.86,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="472.86" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::FanSettings</text>
 <text xml:space="preserve" text-anchor="start" x="522.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -123,7 +123,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="structSettings_1_1MainModuleSettings.html" target="_top" xlink:title="&lt; MainModule default settings">
+<g id="a_Node000010"><a xlink:href="structSettings_1_1MainModuleSettings.html" target="_top" xlink:title="MainModule default settings.">
 <polygon fill="white" stroke="none" points="356.61,-186.38 203.11,-186.38 203.11,-132.12 356.61,-132.12 356.61,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="207.11" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::MainModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="278.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -148,7 +148,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="structSettings_1_1LightsSettings.html" target="_top" xlink:title="&lt; Lights default settings">
+<g id="a_Node000013"><a xlink:href="structSettings_1_1LightsSettings.html" target="_top" xlink:title="Lights default settings.">
 <polygon fill="white" stroke="none" points="1022.23,-186.38 899.48,-186.38 899.48,-132.12 1022.23,-132.12 1022.23,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="903.48" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::LightsSettings</text>
 <text xml:space="preserve" text-anchor="start" x="959.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -173,7 +173,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="structSettings_1_1SoundSettings.html" target="_top" xlink:title="&lt; Sound default settings">
+<g id="a_Node000015"><a xlink:href="structSettings_1_1SoundSettings.html" target="_top" xlink:title="Sound default settings.">
 <polygon fill="white" stroke="none" points="1163.61,-186.38 1040.11,-186.38 1040.11,-132.12 1163.61,-132.12 1163.61,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="1044.11" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::SoundSettings</text>
 <text xml:space="preserve" text-anchor="start" x="1100.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -233,7 +233,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="&lt; Hempy default settings">
+<g id="a_Node000011"><a xlink:href="structSettings_1_1HempyModuleSettings.html" target="_top" xlink:title="Hempy module default settings (two buckets).">
 <polygon fill="white" stroke="none" points="1346.23,-186.38 1181.48,-186.38 1181.48,-132.12 1346.23,-132.12 1346.23,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="1185.48" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::HempyModuleSettings</text>
 <text xml:space="preserve" text-anchor="start" x="1262.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -357,7 +357,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="structSettings_1_1DHTSensorSettings.html" target="_top" xlink:title="&lt; DHTSensor default settings">
+<g id="a_Node000008"><a xlink:href="structSettings_1_1DHTSensorSettings.html" target="_top" xlink:title="DHTSensor default settings.">
 <polygon fill="white" stroke="none" points="1816.61,-186.38 1669.11,-186.38 1669.11,-132.12 1816.61,-132.12 1816.61,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="1673.11" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::DHTSensorSettings</text>
 <text xml:space="preserve" text-anchor="start" x="1741.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -404,7 +404,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="structSettings_1_1LightSensorSettings.html" target="_top" xlink:title="&lt; LightSensor default settings">
+<g id="a_Node000012"><a xlink:href="structSettings_1_1LightSensorSettings.html" target="_top" xlink:title="LightSensor default settings.">
 <polygon fill="white" stroke="none" points="1985.11,-186.38 1834.61,-186.38 1834.61,-132.12 1985.11,-132.12 1985.11,-186.38"/>
 <text xml:space="preserve" text-anchor="start" x="1838.61" y="-172.88" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::LightSensorSettings</text>
 <text xml:space="preserve" text-anchor="start" x="1908.36" y="-156.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -529,7 +529,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="&lt; ReservoirModule default settings">
+<g id="a_Node000014"><a xlink:href="structSettings_1_1ReservoirModuleSettings.html" target="_top" xlink:title="ReservoirModule default settings (nothing is stored yet).">
 <polygon fill="white" stroke="none" points="2138.98,-192.75 2002.73,-192.75 2002.73,-125.75 2138.98,-125.75 2138.98,-192.75"/>
 <text xml:space="preserve" text-anchor="start" x="2006.73" y="-179.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings::ReservoirModule</text>
 <text xml:space="preserve" text-anchor="start" x="2050.98" y="-166.5" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>

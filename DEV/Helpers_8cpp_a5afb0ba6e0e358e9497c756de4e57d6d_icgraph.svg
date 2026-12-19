@@ -58,7 +58,7 @@ var sectionId = 'dynsection-10';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Copies a flash stored text into ShortMessage.">
 <polygon fill="#999999" stroke="#666666" points="715,-612.12 669,-612.12 669,-591.38 715,-591.38 715,-612.12"/>
 <text xml:space="preserve" text-anchor="middle" x="692" y="-598.62" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>
@@ -555,7 +555,7 @@ var sectionId = 'dynsection-10';
 <!-- Node41 -->
 <g id="Node000041" class="node">
 <title>Node41</title>
-<g id="a_Node000041"><a xlink:href="Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" target="_top" xlink:title=" ">
+<g id="a_Node000041"><a xlink:href="Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" target="_top" xlink:title="Double to text with 2 decimals, same as the float version.">
 <polygon fill="white" stroke="#666666" points="559.5,-81.12 513.5,-81.12 513.5,-60.38 559.5,-60.38 559.5,-81.12"/>
 <text xml:space="preserve" text-anchor="middle" x="536.5" y="-67.62" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>
@@ -573,7 +573,7 @@ var sectionId = 'dynsection-10';
 <!-- Node42 -->
 <g id="Node000042" class="node">
 <title>Node42</title>
-<g id="a_Node000042"><a xlink:href="Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" target="_top" xlink:title=" ">
+<g id="a_Node000042"><a xlink:href="Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" target="_top" xlink:title="Two floats (2 decimals) joined by a separator.">
 <polygon fill="white" stroke="#666666" points="559.5,-42.12 513.5,-42.12 513.5,-21.38 559.5,-21.38 559.5,-42.12"/>
 <text xml:space="preserve" text-anchor="middle" x="536.5" y="-28.62" font-family="Helvetica,sans-Serif" font-size="10.00">toText</text>
 </a>

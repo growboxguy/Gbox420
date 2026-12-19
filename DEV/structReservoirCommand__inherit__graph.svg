@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1).">
 <polygon fill="#999999" stroke="none" points="144,-71 19.5,-71 19.5,0 144,0 144,-71"/>
 <text xml:space="preserve" text-anchor="start" x="33.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommand</text>
 <text xml:space="preserve" text-anchor="start" x="23.5" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -41,7 +41,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="163.5,-161.25 0,-161.25 0,-107 163.5,-107 163.5,-161.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-147.75" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-131" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

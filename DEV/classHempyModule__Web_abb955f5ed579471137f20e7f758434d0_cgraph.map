@@ -6,17 +6,17 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="544,175,589,174,584,175,545,180"/>
 <area shape="rect" id="Node000011" href="$classHempyModule__Web.html#aea8051a4d58d6f0c7157cf9a36a95b9a" title=" " alt="" coords="592,200,870,228"/>
 <area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="545,196,579,201,574,202,545,201"/>
-<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="printf style append to LongMessage." alt="" coords="973,5,1104,33"/>
+<area shape="rect" id="Node000004" href="$Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="Unlike snprintf(LongMessage + len, LongMessageLength &#45; len, ..) it can never overflow." alt="" coords="973,5,1104,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="750,145,820,95,868,67,917,43,956,34,961,32,919,48,870,72,823,100,752,150"/>
-<area shape="rect" id="Node000005" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title=" " alt="" coords="990,57,1087,85"/>
+<area shape="rect" id="Node000005" href="$Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="990,57,1087,85"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="768,145,837,120,918,94,972,83,978,82,919,99,839,125,770,150"/>
 <area shape="rect" id="Node000006" href="$classHempyModule__Web.html#a819f1f5b59cf65f8d02c858a185cc609" title=" " alt="" coords="918,109,1159,154"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="860,146,905,144,900,145,861,152"/>
-<area shape="rect" id="Node000007" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="989,177,1088,205"/>
+<area shape="rect" id="Node000007" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="989,177,1088,205"/>
 <area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="860,171,976,185,971,185,860,177"/>
-<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="1008,229,1069,257"/>
+<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="1008,229,1069,257"/>
 <area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="830,174,871,186,896,200,919,214,957,226,995,237,990,236,955,231,917,219,893,205,869,191,829,179"/>
-<area shape="rect" id="Node000010" href="$WirelessCommands__Hempy_8h.html#a2dfc5a288a660fa53119b306f47f58c6" title=" " alt="" coords="943,281,1134,309"/>
+<area shape="rect" id="Node000010" href="$WirelessCommands__Hempy_8h.html#a2dfc5a288a660fa53119b306f47f58c6" title="Converts a Hempy sequence ID to a short text for logging." alt="" coords="943,281,1134,309"/>
 <area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="848,174,872,186,890,206,897,227,904,248,920,266,932,276,927,275,917,271,899,250,892,229,885,209,869,191,847,179"/>
 <area shape="rect" id="Node000008" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1207,177,1299,205"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1088,189,1193,191,1188,191,1089,194"/>

@@ -1,5 +1,5 @@
 <map id="Lights::getTimerOnOffText" name="Lights::getTimerOnOffText">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,197,33"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="245,5,306,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="245,5,306,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,17,232,19,226,19,197,22"/>
 </map>

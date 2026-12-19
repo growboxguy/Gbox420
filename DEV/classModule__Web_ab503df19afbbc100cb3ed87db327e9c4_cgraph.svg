@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="269.75,-98.75 195.25,-98.75 195.25,-78 269.75,-78 269.75,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="232.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" target="_top" xlink:title="&quot;ENABLED&quot; or &quot;DISABLED&quot;">
 <polygon fill="white" stroke="#666666" points="299,-20.75 166,-20.75 166,0 299,0 299,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="232.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_enabledDisabled</text>
 </a>

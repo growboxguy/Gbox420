@@ -99,6 +99,9 @@ $(function(){initNavTree('WirelessCommands__Reservoir_8h.html','',''); });
   <div class="headertitle"><div class="title">WirelessCommands_Reservoir.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ transceiver.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;TimeLib.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for WirelessCommands_Reservoir.h:</div>
@@ -116,12 +119,15 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:ReservoirCommonTemplate" id="r_ReservoirCommonTemplate"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirCommonTemplate.html">ReservoirCommonTemplate</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; Shared between Command and Response packages  <a href="structReservoirCommonTemplate.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..).">Common</a> header shared between Command and Response packages.  <a href="structReservoirCommonTemplate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ReservoirModuleCommand" id="r_ReservoirModuleCommand"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirModuleCommand.html">ReservoirModuleCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Module-level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1).  <a href="structReservoirModuleCommand.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ReservoirModuleResponse" id="r_ReservoirModuleResponse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirModuleResponse.html">ReservoirModuleResponse</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Module-level response (sequence ID: ReservoirModuleResponse1).  <a href="structReservoirModuleResponse.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ReservoirCommand" id="r_ReservoirCommand"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirCommand.html">ReservoirCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1).  <a href="structReservoirCommand.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ReservoirResponse" id="r_ReservoirResponse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structReservoirResponse.html">ReservoirResponse</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; 31 bytes, max is 32!  <a href="structReservoirResponse.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1).  <a href="structReservoirResponse.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -137,13 +143,19 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a44c22856370085b360a2e31ef3eeba19aebff8abbc726908aaf1a6bb7e7237e5b">ReservoirReset</a>
 <br />
  }</td></tr>
-<tr class="memdesc:a44c22856370085b360a2e31ef3eeba19"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ transceiver Both modules need to include this.  <a href="#a44c22856370085b360a2e31ef3eeba19">More...</a><br /></td></tr>
+<tr class="memdesc:a44c22856370085b360a2e31ef3eeba19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sequence IDs of the messages exchanged with the Reservoir module.  <a href="#a44c22856370085b360a2e31ef3eeba19">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aa0010be5d17927bfc754972a8385093d" id="r_aa0010be5d17927bfc754972a8385093d"><td class="memItemLeft" align="right" valign="top">static const __FlashStringHelper *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0010be5d17927bfc754972a8385093d">toText_reservoirSequenceID</a> (uint8_t SequenceID)</td></tr>
+<tr class="memdesc:aa0010be5d17927bfc754972a8385093d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a Reservoir sequence ID to a short text for logging.  <br /></td></tr>
 </table>
-<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ transceiver. </p>
+<p>Both modules need to include this. Max 32 bytes can be sent in one message. The Main module is always the Transmitter, the Reservoir module replies with a pre-cached Acknowledgement (ACK) package. ReservoirReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message. </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a44c22856370085b360a2e31ef3eeba19" name="a44c22856370085b360a2e31ef3eeba19"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a44c22856370085b360a2e31ef3eeba19">&#9670;&#160;</a></span>ReservoirMessages</h2>
 
@@ -156,19 +168,22 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>&lt; GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ transceiver Both modules need to include this. </p>
-<p>Max 32 bytes can be sent in one message. The Main module is always the Transmitter, the Reservoir module replies with a pre-cached Acknowledgement (ACK) package. ReservoirReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message. </p>
+<p>Sequence IDs of the messages exchanged with the Reservoir module. </p>
+<p>The Main module sends a Command, the Reservoir module answers with the matching Response in the Acknowledgement package. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a994f345c293260176f18c5d9d67a1ff7" name="a44c22856370085b360a2e31ef3eeba19a994f345c293260176f18c5d9d67a1ff7"></a>ReservoirModuleCommand1&#160;</td><td class="fielddoc"><p>Syncs module-level variables: Time, Debug, Serial logging settings. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a8f1c717d237f13d5bed41f2248f2ad76" name="a44c22856370085b360a2e31ef3eeba19a8f1c717d237f13d5bed41f2248f2ad76"></a>ReservoirModuleResponse1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a5a1c3f3f067eb522fed760402969ca22" name="a44c22856370085b360a2e31ef3eeba19a5a1c3f3f067eb522fed760402969ca22"></a>ReservoirCommand1&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a24c5d9d376a7287dc3515879efdda845" name="a44c22856370085b360a2e31ef3eeba19a24c5d9d376a7287dc3515879efdda845"></a>ReservoirResponse1&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a8f1c717d237f13d5bed41f2248f2ad76" name="a44c22856370085b360a2e31ef3eeba19a8f1c717d237f13d5bed41f2248f2ad76"></a>ReservoirModuleResponse1&#160;</td><td class="fielddoc"><p>Reply to ReservoirModuleCommand1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a5a1c3f3f067eb522fed760402969ca22" name="a44c22856370085b360a2e31ef3eeba19a5a1c3f3f067eb522fed760402969ca22"></a>ReservoirCommand1&#160;</td><td class="fielddoc"><p>Command package of the reservoir (see <a class="el" href="structReservoirCommand.html" title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1).">ReservoirCommand</a>). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19a24c5d9d376a7287dc3515879efdda845" name="a44c22856370085b360a2e31ef3eeba19a24c5d9d376a7287dc3515879efdda845"></a>ReservoirResponse1&#160;</td><td class="fielddoc"><p>Reply to ReservoirCommand1 (see <a class="el" href="structReservoirResponse.html" title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1...">ReservoirResponse</a>). </p>
+</td></tr>
 <tr><td class="fieldname"><a id="a44c22856370085b360a2e31ef3eeba19aebff8abbc726908aaf1a6bb7e7237e5b" name="a44c22856370085b360a2e31ef3eeba19aebff8abbc726908aaf1a6bb7e7237e5b"></a>ReservoirReset&#160;</td><td class="fielddoc"><p>Special command sent at the start and end of a multi-message exchange. Should always be the last. </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00012">12</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00016">16</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
 
 </div>
 </div>
@@ -196,9 +211,18 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00021">21</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+<p>Converts a Reservoir sequence ID to a short text for logging. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SequenceID</td><td>One of the <a class="el" href="#a44c22856370085b360a2e31ef3eeba19" title="Sequence IDs of the messages exchanged with the Reservoir module.">ReservoirMessages</a> values </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Short code stored in flash (for example "RC1"), "?" for an unknown ID </dd></dl>
 
-<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00016">ReservoirCommand1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00014">ReservoirModuleCommand1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00015">ReservoirModuleResponse1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00018">ReservoirReset</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00017">ReservoirResponse1</a>.</p>
+<p class="definition">Definition at line <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00029">29</a> of file <a class="el" href="WirelessCommands__Reservoir_8h_source.html">WirelessCommands_Reservoir.h</a>.</p>
+
+<p class="reference">References <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00020">ReservoirCommand1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00018">ReservoirModuleCommand1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00019">ReservoirModuleResponse1</a>, <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00022">ReservoirReset</a>, and <a class="el" href="WirelessCommands__Reservoir_8h_source.html#l00021">ReservoirResponse1</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>.</p>
 <div class="dynheader">

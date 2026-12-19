@@ -95,7 +95,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="WirelessCommands__Hempy_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000015"><a xlink:href="WirelessCommands__Hempy_8h.html" target="_top" xlink:title="Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiv...">
 <polygon fill="white" stroke="#666666" points="614.05,-203.75 491.55,-203.75 491.55,-170.25 614.05,-170.25 614.05,-203.75"/>
 <text xml:space="preserve" text-anchor="start" x="499.55" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">../WirelessCommands</text>
 <text xml:space="preserve" text-anchor="middle" x="552.8" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">_Hempy.h</text>
@@ -159,7 +159,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="Settings_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="Settings_8h.html" target="_top" xlink:title="Default settings for each component within the module.">
 <polygon fill="white" stroke="#666666" points="111.18,-77.5 28.43,-77.5 28.43,-56.75 111.18,-56.75 111.18,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="69.8" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../Settings.h</text>
 </a>
@@ -177,7 +177,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="334.8,-77.5 246.8,-77.5 246.8,-56.75 334.8,-56.75 334.8,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="290.8" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../SerialLog.h</text>
 </a>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="#999999" stroke="#666666" points="2344.79,-545.5 2171.29,-545.5 2171.29,-512 2344.79,-512 2344.79,-545.5"/>
 <text xml:space="preserve" text-anchor="start" x="2179.29" y="-532" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="2258.04" y="-519.25" font-family="Helvetica,sans-Serif" font-size="10.00">/SerialLog.h</text>
@@ -40,7 +40,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html" target="_top" xlink:title="Implementation of the Serial logging functions.">
 <polygon fill="white" stroke="#666666" points="2536.79,-476 2363.29,-476 2363.29,-442.5 2536.79,-442.5 2536.79,-476"/>
 <text xml:space="preserve" text-anchor="start" x="2371.29" y="-462.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="2450.04" y="-449.75" font-family="Helvetica,sans-Serif" font-size="10.00">/SerialLog.cpp</text>
@@ -59,7 +59,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="Settings_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="Settings_8cpp.html" target="_top" xlink:title="Saving and loading the settings to/from the EEPROM.">
 <polygon fill="white" stroke="#666666" points="2728.79,-476 2555.29,-476 2555.29,-442.5 2728.79,-442.5 2728.79,-476"/>
 <text xml:space="preserve" text-anchor="start" x="2563.29" y="-462.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="2642.04" y="-449.75" font-family="Helvetica,sans-Serif" font-size="10.00">/Settings.cpp</text>
@@ -1178,7 +1178,7 @@
 <!-- Node43 -->
 <g id="Node000043" class="node">
 <title>Node43</title>
-<g id="a_Node000043"><a xlink:href="Helpers_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000043"><a xlink:href="Helpers_8cpp.html" target="_top" xlink:title="Implementation of the common helper functions declared in Helpers.h.">
 <polygon fill="white" stroke="#666666" points="2433.79,-406.5 2260.29,-406.5 2260.29,-373 2433.79,-373 2433.79,-406.5"/>
 <text xml:space="preserve" text-anchor="start" x="2268.29" y="-393" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="2347.04" y="-380.25" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Helpers.cpp</text>

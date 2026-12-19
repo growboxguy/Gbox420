@@ -1,6 +1,6 @@
 <map id="HempyBucketCommand2" name="HempyBucketCommand2">
-<area shape="rect" id="Node000001" title="&lt; Did not fit into HempyBucketCommand1" alt="" coords="113,385,316,458"/>
-<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,208,223"/>
+<area shape="rect" id="Node000001" title="Second command package of a bucket: watering targets." alt="" coords="113,385,316,458"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,208,223"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,235,201,385,196,386,128,239"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="46,5,168,78"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,75,109,134,104,133,106,80"/>

@@ -1,5 +1,5 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h" name="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="133,5,365,50"/>
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive..." alt="" coords="133,5,365,50"/>
 <area shape="rect" id="Node000002" href="$AeroModule__Web_8h.html" title=" " alt="" coords="115,98,383,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,63,251,99,247,97,248,68"/>
 <area shape="rect" id="Node000003" href="$AeroModule__Web_8cpp.html" title=" " alt="" coords="5,191,237,252"/>

@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Parses &quot;hhmm&quot; (example: 0420).">
+<g id="a_Node000001"><a xlink:title="Parses a time given as &quot;hhmm&quot; (example: 0420).">
 <polygon fill="#999999" stroke="#666666" points="399,-39.75 331.25,-39.75 331.25,-19 399,-19 399,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="365.12" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTime</text>
 </a>

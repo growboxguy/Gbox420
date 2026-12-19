@@ -1,10 +1,10 @@
 <map id="toText_onOff" name="toText_onOff">
-<area shape="rect" id="Node000001" title=" " alt="" coords="929,185,1032,213"/>
+<area shape="rect" id="Node000001" title="&quot;ON&quot; or &quot;OFF&quot;" alt="" coords="929,185,1032,213"/>
 <area shape="rect" id="Node000002" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="722,108,879,136"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="930,179,834,139,835,133,935,179"/>
 <area shape="rect" id="Node000007" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title=" " alt="" coords="731,185,870,213"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="911,199,870,202,870,197,916,199"/>
-<area shape="rect" id="Node000011" href="$Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" title=" " alt="" coords="720,237,881,265"/>
+<area shape="rect" id="Node000011" href="$Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" title="&quot;ON&quot; or &quot;OFF&quot; when Enabled is true, &quot;DISABLED&quot; otherwise" alt="" coords="720,237,881,265"/>
 <area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="918,217,851,239,850,234,913,218"/>
 <area shape="rect" id="Node000003" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="528,57,672,85"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="726,104,658,88,658,83,731,103"/>

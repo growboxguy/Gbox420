@@ -14,7 +14,7 @@
 <area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="125,201,179,231,244,263,262,271,256,272,242,267,177,236,125,206"/>
 <area shape="rect" id="Node000011" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title=" " alt="" coords="251,346,452,374"/>
 <area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="112,201,164,265,201,301,244,332,256,340,250,339,241,337,198,306,160,269,110,206"/>
-<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="969,226,1068,254"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="969,226,1068,254"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="921,237,956,239,950,240,922,242"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1116,226,1208,254"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1068,237,1103,239,1098,240,1069,242"/>

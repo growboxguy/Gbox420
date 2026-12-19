@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the common helper functions declared in Helpers.h.">
 <polygon fill="#999999" stroke="#666666" points="253.15,-203.75 79.65,-203.75 79.65,-170.25 253.15,-170.25 253.15,-203.75"/>
 <text xml:space="preserve" text-anchor="start" x="87.65" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="166.4" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Helpers.cpp</text>
@@ -122,7 +122,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="255.9,-77.5 176.9,-77.5 176.9,-56.75 255.9,-56.75 255.9,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="216.4" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../SerialLog.h</text>
 </a>
@@ -140,7 +140,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title="Default settings for each component within the module.">
 <polygon fill="white" stroke="#666666" points="347.27,-77.5 273.52,-77.5 273.52,-56.75 347.27,-56.75 347.27,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="310.4" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../Settings.h</text>
 </a>

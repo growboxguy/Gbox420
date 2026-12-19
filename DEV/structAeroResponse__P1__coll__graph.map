@@ -1,6 +1,6 @@
 <map id="AeroResponse_P1" name="AeroResponse_P1">
-<area shape="rect" id="Node000001" title=" " alt="" coords="352,408,506,480"/>
-<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,191,223"/>
+<area shape="rect" id="Node000001" title="First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: ..." alt="" coords="352,408,506,480"/>
+<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,191,223"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,234,136,272,159,311,188,349,223,382,253,400,286,414,355,434,350,435,285,419,251,405,219,386,184,353,155,314,132,274,116,239"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="46,5,151,78"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,75,101,134,96,133,98,80"/>

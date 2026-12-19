@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,137,184,138,180,140,151,142"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="609,5,758,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,123,334,78,366,54,402,35,450,21,500,13,596,11,591,12,500,18,451,26,404,40,369,58,338,82,291,127"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="634,69,733,97"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="634,69,733,97"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="355,126,621,91,616,93,356,131"/>
 <area shape="rect" id="Node000006" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="414,201,550,229"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="317,151,430,195,425,196,316,156"/>
@@ -12,7 +12,7 @@
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="315,122,430,82,425,84,317,127"/>
 <area shape="rect" id="Node000008" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="608,145,759,173"/>
 <area shape="poly" id="edge12_Node000002_Node000008" title=" " alt="" coords="356,140,595,154,590,156,356,146"/>
-<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title=" " alt="" coords="430,253,533,281"/>
+<area shape="rect" id="Node000009" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="&quot;ON&quot; or &quot;OFF&quot;" alt="" coords="430,253,533,281"/>
 <area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="293,151,341,194,404,238,419,248,414,247,402,243,337,198,291,156"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="807,69,899,97"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="733,81,794,83,789,84,734,86"/>

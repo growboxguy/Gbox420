@@ -99,6 +99,9 @@ $(function(){initNavTree('SerialLog_8cpp.html','',''); });
   <div class="headertitle"><div class="title">SerialLog.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementation of the Serial logging functions.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="SerialLog_8h_source.html">SerialLog.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for SerialLog.cpp:</div>
@@ -113,11 +116,17 @@ Functions</h2></td></tr>
 <tr class="memitem:a0dac09fb8661507e00cd04d74b4ad1ba" id="r_a0dac09fb8661507e00cd04d74b4ad1ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0dac09fb8661507e00cd04d74b4ad1ba">printIndent</a> (uint8_t Indent)</td></tr>
 <tr class="memdesc:a0dac09fb8661507e00cd04d74b4ad1ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints the leading spaces of a log line.  <br /></td></tr>
 <tr class="memitem:a144a94d1be393a07bb6ec696926e2153" id="r_a144a94d1be393a07bb6ec696926e2153"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a144a94d1be393a07bb6ec696926e2153">logToSerials</a> (const __FlashStringHelper *ToPrint, bool BreakLine, uint8_t Indent)</td></tr>
-<tr class="memdesc:a144a94d1be393a07bb6ec696926e2153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a Flash string, e.g.  <br /></td></tr>
+<tr class="memdesc:a144a94d1be393a07bb6ec696926e2153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a text stored in Flash memory.  <br /></td></tr>
 <tr class="memitem:ae42d67c52071e3e70dc36bbed7dd40da" id="r_ae42d67c52071e3e70dc36bbed7dd40da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae42d67c52071e3e70dc36bbed7dd40da">logToSerials</a> (const char *ToPrint, bool BreakLine, uint8_t Indent)</td></tr>
-<tr class="memdesc:ae42d67c52071e3e70dc36bbed7dd40da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a null-terminated RAM string.  <br /></td></tr>
+<tr class="memdesc:ae42d67c52071e3e70dc36bbed7dd40da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a null-terminated text stored in RAM.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Implementation of the Serial logging functions. </p>
+<p>The functions are documented in <a class="el" href="SerialLog_8h.html" title="Logging to the Arduino Serial output.">SerialLog.h</a> </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>4.20 </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a0dac09fb8661507e00cd04d74b4ad1ba" name="a0dac09fb8661507e00cd04d74b4ad1ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0dac09fb8661507e00cd04d74b4ad1ba">&#9670;&#160;</a></span>printIndent()</h2>
 
@@ -134,12 +143,18 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Prints the leading spaces of a log line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Indent</td><td>Number of spaces to print </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00003">3</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00010">10</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00017">logToSerials()</a>, and <a class="el" href="SerialLog_8h_source.html#l00029">logToSerials()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00024">logToSerials()</a>, and <a class="el" href="SerialLog_8h_source.html#l00063">logToSerials()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -172,14 +187,21 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Logs a Flash string, e.g. </p>
-<p>logToSerials(F("System Initialized"), true, 0); </p>
+<p>Logs a text stored in Flash memory. </p>
+<p>Use it with the F() macro, so the text does not use up the limited RAM: logToSerials(F("System Initialized"), true, 0); </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ToPrint</td><td>Text to log, stored in Flash </td></tr>
+    <tr><td class="paramname">BreakLine</td><td>true: Ends the log line with a new line </td></tr>
+    <tr><td class="paramname">Indent</td><td>Number of spaces printed in front of the text </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00009">9</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00016">16</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, and <a class="el" href="SerialLog_8cpp_source.html#l00003">printIndent()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, and <a class="el" href="SerialLog_8cpp_source.html#l00010">printIndent()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00014">Module_Web::addToCommandQueue()</a>, <a class="el" href="420Module_8cpp_source.html#l00034">Module::addToQueue()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00173">checkWireless()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00041">ReservoirModule_Web::commandEvent()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="Lights_8cpp_source.html#l00082">Lights::dimLightsOnOff()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00139">Sound_Web::EE()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="SerialLog_8h_source.html#l00022">logToSerials()</a>, <a class="el" href="SerialLog_8h_source.html#l00039">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="AirPump_8cpp_source.html#l00016">AirPump::report()</a>, <a class="el" href="420Common_8cpp_source.html#l00016">Common::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="Fan_8cpp_source.html#l00019">Fan::report()</a>, <a class="el" href="Lights_8cpp_source.html#l00039">Lights::report()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00021">LightSensor::report()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00031">PowerSensorV3::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="Sound_8cpp_source.html#l00016">Sound::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="Settings_8cpp_source.html#l00024">restoreDefaults()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="Lights_8cpp_source.html#l00062">Lights::setBrightness()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="Lights_8cpp_source.html#l00093">Lights::setDimDuration()</a>, <a class="el" href="Lights_8cpp_source.html#l00050">Lights::setLightOnOff()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Lights_8cpp_source.html#l00170">Lights::setOffMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00158">Lights::setOnMinute()</a>, <a class="el" href="Sound_8cpp_source.html#l00051">Sound::setSoundOnOff()</a>, <a class="el" href="Fan_8cpp_source.html#l00036">Fan::setSpeed()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::setState()</a>, <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">syncTime()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00014">Module_Web::addToCommandQueue()</a>, <a class="el" href="420Module_8cpp_source.html#l00034">Module::addToQueue()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00244">checkWireless()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00041">ReservoirModule_Web::commandEvent()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="Lights_8cpp_source.html#l00082">Lights::dimLightsOnOff()</a>, <a class="el" href="Sound__Web_8cpp_source.html#l00139">Sound_Web::EE()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="SerialLog_8h_source.html#l00050">logToSerials()</a>, <a class="el" href="SerialLog_8h_source.html#l00080">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="AirPump_8cpp_source.html#l00016">AirPump::report()</a>, <a class="el" href="420Common_8cpp_source.html#l00016">Common::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="Fan_8cpp_source.html#l00019">Fan::report()</a>, <a class="el" href="Lights_8cpp_source.html#l00039">Lights::report()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00021">LightSensor::report()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00031">PowerSensorV3::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="Sound_8cpp_source.html#l00016">Sound::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="Settings_8cpp_source.html#l00036">restoreDefaults()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="Lights_8cpp_source.html#l00062">Lights::setBrightness()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="Lights_8cpp_source.html#l00093">Lights::setDimDuration()</a>, <a class="el" href="Lights_8cpp_source.html#l00050">Lights::setLightOnOff()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Lights_8cpp_source.html#l00170">Lights::setOffMinute()</a>, <a class="el" href="Lights_8cpp_source.html#l00158">Lights::setOnMinute()</a>, <a class="el" href="Sound_8cpp_source.html#l00051">Sound::setSoundOnOff()</a>, <a class="el" href="Fan_8cpp_source.html#l00036">Fan::setSpeed()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::setState()</a>, <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00172">syncTime()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -207,21 +229,29 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>BreakLine</em></span>, </td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>BreakLine</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>Indent</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>Indent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">3</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Logs a null-terminated RAM string. </p>
+<p>Logs a null-terminated text stored in RAM. </p>
+<p>Does nothing if ToPrint is a null pointer </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ToPrint</td><td>Text to log, stored in RAM </td></tr>
+    <tr><td class="paramname">BreakLine</td><td>true: Ends the log line with a new line </td></tr>
+    <tr><td class="paramname">Indent</td><td>Number of spaces printed in front of the text </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00017">17</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SerialLog_8cpp_source.html#l00024">24</a> of file <a class="el" href="SerialLog_8cpp_source.html">SerialLog.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, and <a class="el" href="SerialLog_8cpp_source.html#l00003">printIndent()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, and <a class="el" href="SerialLog_8cpp_source.html#l00010">printIndent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

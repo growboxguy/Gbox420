@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Implementation of the Serial logging functions.">
 <polygon fill="#999999" stroke="#666666" points="173.5,-147 0,-147 0,-113.5 173.5,-113.5 173.5,-147"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="86.75" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">/SerialLog.cpp</text>
@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="121.75,-77.5 51.75,-77.5 51.75,-56.75 121.75,-56.75 121.75,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="86.75" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">SerialLog.h</text>
 </a>

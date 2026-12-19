@@ -1,15 +1,15 @@
 <map id="AeroCommonTemplate" name="AeroCommonTemplate">
-<area shape="rect" id="Node000001" title="&lt; Shared between Command and Response packages" alt="" coords="475,5,661,78"/>
-<area shape="rect" id="Node000002" href="$structAeroCommand__P1.html" title=" " alt="" coords="5,137,162,410"/>
+<area shape="rect" id="Node000001" title="Common header shared between Command and Response packages." alt="" coords="475,5,661,78"/>
+<area shape="rect" id="Node000002" href="$structAeroCommand__P1.html" title="First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: ..." alt="" coords="5,137,162,410"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="458,58,297,87,225,106,176,128,162,139,158,135,173,123,223,101,296,81,462,54"/>
-<area shape="rect" id="Node000003" href="$structAeroCommand__P2.html" title=" " alt="" coords="187,137,344,410"/>
+<area shape="rect" id="Node000003" href="$structAeroCommand__P2.html" title="Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2)." alt="" coords="187,137,344,410"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="458,71,407,95,357,128,345,139,341,135,354,124,405,91,463,68"/>
-<area shape="rect" id="Node000004" href="$structAeroModuleCommand.html" title=" " alt="" coords="368,159,559,388"/>
+<area shape="rect" id="Node000004" href="$structAeroModuleCommand.html" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1)." alt="" coords="368,159,559,388"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="548,90,517,161,513,158,544,93"/>
-<area shape="rect" id="Node000005" href="$structAeroModuleResponse.html" title=" " alt="" coords="583,237,761,310"/>
+<area shape="rect" id="Node000005" href="$structAeroModuleResponse.html" title="Module&#45;level response (sequence ID: AeroModuleResponse1)." alt="" coords="583,237,761,310"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="591,89,659,238,653,237,588,93"/>
-<area shape="rect" id="Node000006" href="$structAeroResponse__P1.html" title=" " alt="" coords="784,126,956,421"/>
+<area shape="rect" id="Node000006" href="$structAeroResponse__P1.html" title="First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: ..." alt="" coords="784,126,956,421"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="675,70,727,93,775,124,787,136,782,135,772,128,725,97,675,75"/>
-<area shape="rect" id="Node000007" href="$structAeroResponse__P2.html" title=" " alt="" coords="980,170,1179,377"/>
+<area shape="rect" id="Node000007" href="$structAeroResponse__P2.html" title="Second response package of the aeroponics controller: confirmations (sequence ID: AeroResponse2)." alt="" coords="980,170,1179,377"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="675,42,746,49,822,64,899,88,971,123,997,144,1021,171,1016,170,994,148,968,128,897,93,821,69,745,55,676,47"/>
 </map>

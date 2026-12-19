@@ -126,18 +126,25 @@ Functions</h2></td></tr>
 <tr class="memitem:a1db8d74ea9b2f516fe15fb41da6a22cc" id="r_a1db8d74ea9b2f516fe15fb41da6a22cc"><td class="memItemLeft" align="right" valign="top">RF24&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless</a> (<a class="el" href="Settings_8h.html#a4d45fc55ee1227a658dfdfcb4520fd8f">WirelessCEPin</a>, <a class="el" href="Settings_8h.html#aa7b7d41edc4791587fccc71f1b488e42">WirelessCSNPin</a>)</td></tr>
 <tr class="memdesc:a1db8d74ea9b2f516fe15fb41da6a22cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wireless communication with Modules over nRF24L01+.  <br /></td></tr>
 <tr class="memitem:a4fc01d736fe50cf5b977f755b675f11d" id="r_a4fc01d736fe50cf5b977f755b675f11d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d">setup</a> ()</td></tr>
+<tr class="memdesc:a4fc01d736fe50cf5b977f755b675f11d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arduino setup function: runs once after power-up or reset.  <br /></td></tr>
 <tr class="memitem:afe461d27b9c48d5921c00d521181f12f" id="r_afe461d27b9c48d5921c00d521181f12f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe461d27b9c48d5921c00d521181f12f">loop</a> ()</td></tr>
+<tr class="memdesc:afe461d27b9c48d5921c00d521181f12f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arduino main loop: runs continuously after <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a>.  <br /></td></tr>
 <tr class="memitem:ad9eace513773bac642ba8ed639be71fe" id="r_ad9eace513773bac642ba8ed639be71fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9eace513773bac642ba8ed639be71fe">run1sec</a> ()</td></tr>
+<tr class="memdesc:ad9eace513773bac642ba8ed639be71fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread function, runs every second.  <br /></td></tr>
 <tr class="memitem:a128f3b85166f7f4a7591b5f0294af58b" id="r_a128f3b85166f7f4a7591b5f0294af58b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a128f3b85166f7f4a7591b5f0294af58b">run5sec</a> ()</td></tr>
+<tr class="memdesc:a128f3b85166f7f4a7591b5f0294af58b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread function, runs every 5 seconds.  <br /></td></tr>
 <tr class="memitem:a7ae83b8212e2418e69cd6ae535bc1f5b" id="r_a7ae83b8212e2418e69cd6ae535bc1f5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b">run1min</a> ()</td></tr>
+<tr class="memdesc:a7ae83b8212e2418e69cd6ae535bc1f5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread function, runs every minute.  <br /></td></tr>
 <tr class="memitem:afafa28db752851de6bcf96e448fc4e32" id="r_afafa28db752851de6bcf96e448fc4e32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afafa28db752851de6bcf96e448fc4e32">syncTime</a> (bool WaitForResponse)</td></tr>
-<tr class="memdesc:afafa28db752851de6bcf96e448fc4e32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request current time from ESPHome.  <br /></td></tr>
+<tr class="memdesc:afafa28db752851de6bcf96e448fc4e32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request the current time from ESPHome.  <br /></td></tr>
 <tr class="memitem:abef6dd5b809e8a2ad491477bede9eb49" id="r_abef6dd5b809e8a2ad491477bede9eb49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abef6dd5b809e8a2ad491477bede9eb49">heartBeat</a> ()</td></tr>
 <tr class="memdesc:abef6dd5b809e8a2ad491477bede9eb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the integrated LED on the Arduino board ON/OFF.  <br /></td></tr>
 <tr class="memitem:a74d795de4b4be6869f82cf711f4c7d08" id="r_a74d795de4b4be6869f82cf711f4c7d08"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74d795de4b4be6869f82cf711f4c7d08">setupWireless</a> ()</td></tr>
-<tr class="memdesc:a74d795de4b4be6869f82cf711f4c7d08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize RF24 wireless transciever.  <br /></td></tr>
+<tr class="memdesc:a74d795de4b4be6869f82cf711f4c7d08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the RF24 wireless transceiver.  <br /></td></tr>
 <tr class="memitem:a7f5792f00d3a5b3922326ad5a0f7236f" id="r_a7f5792f00d3a5b3922326ad5a0f7236f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f5792f00d3a5b3922326ad5a0f7236f">radioHealthy</a> ()</td></tr>
+<tr class="memdesc:a7f5792f00d3a5b3922326ad5a0f7236f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the wireless transceiver is present and still configured.  <br /></td></tr>
 <tr class="memitem:ab2a1fbc9722db1eaa33040070029f45a" id="r_ab2a1fbc9722db1eaa33040070029f45a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2a1fbc9722db1eaa33040070029f45a">checkWireless</a> ()</td></tr>
+<tr class="memdesc:ab2a1fbc9722db1eaa33040070029f45a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-initializes the wireless transceiver if it stopped responding or lost its settings.  <br /></td></tr>
 <tr class="memitem:a0814e0017d2d2eee32e2a750c5f7db51" id="r_a0814e0017d2d2eee32e2a750c5f7db51"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0814e0017d2d2eee32e2a750c5f7db51">readEspSerial</a> ()</td></tr>
 <tr class="memdesc:a0814e0017d2d2eee32e2a750c5f7db51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the serial input from ESPHome and processes it.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -148,11 +155,11 @@ Variables</h2></td></tr>
 <tr class="memitem:ac6cc713e349ef5024adc92bc2cd6fb5e" id="r_ac6cc713e349ef5024adc92bc2cd6fb5e"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6cc713e349ef5024adc92bc2cd6fb5e">ShortMessage</a> [<a class="el" href="Settings_8h.html#a9b3bcf511a41a0e22eb12c360e2477fe">ShortMessageLength</a>] = &quot;&quot;</td></tr>
 <tr class="memdesc:ac6cc713e349ef5024adc92bc2cd6fb5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temp storage for assembling short text messages (Log entries, Error messages,..etc).  <br /></td></tr>
 <tr class="memitem:aaa89c80a04f1a6b0b5f2e425a9d045db" id="r_aaa89c80a04f1a6b0b5f2e425a9d045db"><td class="memItemLeft" align="right" valign="top">HardwareSerial &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa89c80a04f1a6b0b5f2e425a9d045db">ArduinoSerial</a> = Serial</td></tr>
-<tr class="memdesc:aaa89c80a04f1a6b0b5f2e425a9d045db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the Arduino Serial output : Mega 2560 Rev3 Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3).  <br /></td></tr>
+<tr class="memdesc:aaa89c80a04f1a6b0b5f2e425a9d045db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the Arduino Serial output. Mega 2560 Rev3: Serial0 = 0(RX) 1(TX), also shown on USB. Serial1 = 19(RX1) 18(TX1), Serial2 = 17(RX2) 16(TX2), Serial3 = 15(RX3) 14(TX3).  <br /></td></tr>
 <tr class="memitem:a986f5751f967fdb64a3563042cedbbce" id="r_a986f5751f967fdb64a3563042cedbbce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMainModule.html">MainModule</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a986f5751f967fdb64a3563042cedbbce">Main1</a></td></tr>
-<tr class="memdesc:a986f5751f967fdb64a3563042cedbbce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a Grow Box with all components (<a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a>, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc).  <br /></td></tr>
+<tr class="memdesc:a986f5751f967fdb64a3563042cedbbce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a Grow Box with all components (<a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a>, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc). Created in <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a>.  <br /></td></tr>
 <tr class="memitem:aa5d20d2c57bfa8a66c233eb21b7cdf6e" id="r_aa5d20d2c57bfa8a66c233eb21b7cdf6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSettings.html">Settings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5d20d2c57bfa8a66c233eb21b7cdf6e">ModuleSettings</a> = <a class="el" href="Settings_8cpp.html#acf8f5a3ec22c99bc4ee6a767fc5c2ac3">loadSettings</a>()</td></tr>
-<tr class="memdesc:aa5d20d2c57bfa8a66c233eb21b7cdf6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the settings from the EEPROM before <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d">setup()</a> runs. If the EEPROM is empty it is initialized with the defaults from <a class="el" href="Settings_8h.html">Settings.h</a>.  <br /></td></tr>
+<tr class="memdesc:aa5d20d2c57bfa8a66c233eb21b7cdf6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the settings from the EEPROM before <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a> runs. If the EEPROM is empty it is initialized with the defaults from <a class="el" href="Settings_8h.html" title="Default settings for each component within the module.">Settings.h</a>.  <br /></td></tr>
 <tr class="memitem:abd3c39b29d5b6b4bf8fcf5ab816dfc23" id="r_abd3c39b29d5b6b4bf8fcf5ab816dfc23"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd3c39b29d5b6b4bf8fcf5ab816dfc23">Debug</a> = <a class="el" href="#aa5d20d2c57bfa8a66c233eb21b7cdf6e">ModuleSettings</a>-&gt;Debug</td></tr>
 <tr class="memdesc:abd3c39b29d5b6b4bf8fcf5ab816dfc23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output.  <br /></td></tr>
 <tr class="memitem:ad4bc476e1eec919c51a9701a18e72918" id="r_ad4bc476e1eec919c51a9701a18e72918"><td class="memItemLeft" align="right" valign="top">bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4bc476e1eec919c51a9701a18e72918">Metric</a> = <a class="el" href="#aa5d20d2c57bfa8a66c233eb21b7cdf6e">ModuleSettings</a>-&gt;Metric</td></tr>
@@ -160,15 +167,20 @@ Variables</h2></td></tr>
 <tr class="memitem:acf1160db8247b0a8b20c55e387491f9f" id="r_acf1160db8247b0a8b20c55e387491f9f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf1160db8247b0a8b20c55e387491f9f">SettingsChanged</a> = false</td></tr>
 <tr class="memdesc:acf1160db8247b0a8b20c55e387491f9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set after a command, saved to EEPROM within a minute.  <br /></td></tr>
 <tr class="memitem:a34e7440d5e4b719d02f1539526ed3249" id="r_a34e7440d5e4b719d02f1539526ed3249"><td class="memItemLeft" align="right" valign="top">Thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34e7440d5e4b719d02f1539526ed3249">OneSecThread</a> = Thread()</td></tr>
-<tr class="memdesc:a34e7440d5e4b719d02f1539526ed3249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread that triggers every second to run the <a class="el" href="#ad9eace513773bac642ba8ed639be71fe">run1sec()</a> function.  <br /></td></tr>
+<tr class="memdesc:a34e7440d5e4b719d02f1539526ed3249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread that triggers every second to run the <a class="el" href="#ad9eace513773bac642ba8ed639be71fe" title="Thread function, runs every second.">run1sec()</a> function.  <br /></td></tr>
 <tr class="memitem:a53a9d8bb350581bc4ffb215418731b79" id="r_a53a9d8bb350581bc4ffb215418731b79"><td class="memItemLeft" align="right" valign="top">Thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53a9d8bb350581bc4ffb215418731b79">FiveSecThread</a> = Thread()</td></tr>
+<tr class="memdesc:a53a9d8bb350581bc4ffb215418731b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread that triggers every 5 seconds to run the <a class="el" href="#a128f3b85166f7f4a7591b5f0294af58b" title="Thread function, runs every 5 seconds.">run5sec()</a> function.  <br /></td></tr>
 <tr class="memitem:a2ddf18e39c01b0be11987f5625da3a48" id="r_a2ddf18e39c01b0be11987f5625da3a48"><td class="memItemLeft" align="right" valign="top">Thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ddf18e39c01b0be11987f5625da3a48">MinuteThread</a> = Thread()</td></tr>
+<tr class="memdesc:a2ddf18e39c01b0be11987f5625da3a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread that triggers every minute to run the <a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute.">run1min()</a> function.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Grow tent monitoring and controlling sketch. </p>
-<p>Main module for Mega2560 + ESP8266 running ESPHome, communicating over Serial0 (RX/TX)</p>
-<p>To change the default pin layout / startup settings navigate to: <a class="el" href="Settings_8h.html">Settings.h</a> </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
-<dl class="section version"><dt>Version</dt><dd>4.20 </dd></dl>
+<p>Main module for Mega2560 + ESP8266 running ESPHome, communicating over Serial0 (RX/TX). To change the default pin layout / startup settings navigate to: <a class="el" href="Settings_8h.html" title="Default settings for each component within the module.">Settings.h</a> </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>4.20</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">Todo</a></b></dt><dd><p class="startdd">Alerts </p>
+<p class="interdd">Sketch.yaml point to guide for documentation </p>
+<p class="enddd">SerialReport parameters for RF24 </p>
+</dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -193,9 +205,9 @@ Variables</h2></td></tr>
 
 <p>Wireless communication with Modules over nRF24L01+. </p>
 
-<p class="reference">References <a class="el" href="Settings_8h_source.html#l00033">WirelessCEPin</a>, and <a class="el" href="Settings_8h_source.html#l00032">WirelessCSNPin</a>.</p>
+<p class="reference">References <a class="el" href="Settings_8h_source.html#l00046">WirelessCEPin</a>, and <a class="el" href="Settings_8h_source.html#l00045">WirelessCSNPin</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00168">radioHealthy()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00154">setupWireless()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00232">radioHealthy()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00213">setupWireless()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -218,21 +230,24 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Setup code, runs once:</p>
-<p>&lt; Clear MCU Status Register</p>
-<p>&lt; Disable watchdog</p>
-<p>&lt; Match ESPHome UART baud rate (115200 on both sides)</p>
-<p>&lt; Onboard LED - Heartbeat every second to confirm code is running</p>
-<p>&lt; Logs to both Arduino and ESP serials, adds new line after the text (true), and uses no indentation (0). More on why texts are in F(""): <a href="https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3">https://gist.github.com/sticilface/e54016485fcccd10950e93ddcd4461a3</a></p>
-<p>&lt; This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters</p>
-<p>Get current time from ESPHome</p>
-<p>&lt; Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch</p>
-<p>&lt; fix watchdog not loading sketch after a reset error on Mega2560</p>
-<p>&lt; Run all the loops once to initialize the components and get the first readings</p>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">45</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Arduino setup function: runs once after power-up or reset. </p>
+<p>Order of operations:</p><ol type="1">
+<li>Clears the reset flags and disables the watchdog, so a watchdog left running by a previous reset cannot restart the sketch during setup</li>
+<li>Starts the Serial port used by the ESPHome link (115200 baud, must match the ESPHome UART configuration)</li>
+<li>Sets up the 1 second, 5 second and 1 minute refresh threads</li>
+<li>Initializes the nRF24L01+ wireless transceiver</li>
+<li>Creates the Main module with all of its components</li>
+<li>Asks ESPHome for the current time and waits for the answer (30 seconds at most)</li>
+<li>Enables the 8 second watchdog and runs every refresh function once to get the first readings</li>
+</ol>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a74d795de4b4be6869f82cf711f4c7d08" title="Initialize the RF24 wireless transceiver.">setupWireless()</a> </dd>
+<dd>
+<a class="el" href="#afafa28db752851de6bcf96e448fc4e32" title="Request the current time from ESPHome.">syncTime()</a> </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00041">FiveSecThread</a>, <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00042">MinuteThread</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">ModuleSettings</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00040">OneSecThread</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00089">run1sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00096">run5sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00154">setupWireless()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">syncTime()</a>, and <a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">59</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00041">FiveSecThread</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00042">MinuteThread</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">ModuleSettings</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00040">OneSecThread</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">run1sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00134">run5sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00213">setupWireless()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00172">syncTime()</a>, and <a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -255,12 +270,20 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Checks if it's time to trigger one of the threads (<a class="el" href="#ad9eace513773bac642ba8ed639be71fe">run1sec()</a>, <a class="el" href="#a128f3b85166f7f4a7591b5f0294af58b">run5sec()</a>,<a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b">run1min()</a>..etc)</p>
-<p>&lt; Checks for incoming serial data from ESPHome and process it</p>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00082">82</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Arduino main loop: runs continuously after <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a>. </p>
+<p>Checks if one of the refresh threads is due and processes the incoming serial data from ESPHome. Keep everything in here non-blocking: a long delay would postpone the serial processing.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ad9eace513773bac642ba8ed639be71fe" title="Thread function, runs every second.">run1sec()</a> </dd>
+<dd>
+<a class="el" href="#a128f3b85166f7f4a7591b5f0294af58b" title="Thread function, runs every 5 seconds.">run5sec()</a> </dd>
+<dd>
+<a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute.">run1min()</a> </dd>
+<dd>
+<a class="el" href="#a0814e0017d2d2eee32e2a750c5f7db51" title="Reads the serial input from ESPHome and processes it.">readEspSerial()</a> </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00106">106</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -283,14 +306,16 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; reset watchdog timeout</p>
-<p>&lt; Blinks built-in led</p>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00089">89</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Thread function, runs every second. </p>
+<p>Resets the watchdog, blinks the built-in LED and runs the 1 second refresh of every component in the Main module</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component.">Module::run1sec()</a> </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00144">heartBeat()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">120</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00197">heartBeat()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -319,11 +344,15 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00096">96</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Thread function, runs every 5 seconds. </p>
+<p>Resets the watchdog and runs the 5 second refresh of every component in the Main module (sensor readings, wireless exchange with the remote modules, reporting to ESPHome)</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component.">Module::run5sec()</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00134">134</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -346,13 +375,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Only writes the bytes that changed</p>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">102</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Thread function, runs every minute. </p>
+<p>Resets the watchdog, runs the 1 minute refresh of every component in the Main module, checks the wireless transceiver, asks ESPHome for the time if the clock is still not set and saves the settings to the EEPROM if a command changed them.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classModule.html#a4919fab3f319c503da8423c144d30b43" title="Calls refresh_Minute() on every subscribed component.">Module::run1min()</a> </dd>
+<dd>
+<a class="el" href="#ab2a1fbc9722db1eaa33040070029f45a" title="Re-initializes the wireless transceiver if it stopped responding or lost its settings.">checkWireless()</a> </dd>
+<dd>
+<a class="el" href="#afafa28db752851de6bcf96e448fc4e32" title="Request the current time from ESPHome.">syncTime()</a> </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00173">checkWireless()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">ModuleSettings</a>, <a class="el" href="Settings_8cpp_source.html#l00006">saveSettings()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00035">SettingsChanged</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">syncTime()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">150</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00244">checkWireless()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">ModuleSettings</a>, <a class="el" href="Settings_8cpp_source.html#l00013">saveSettings()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00035">SettingsChanged</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00172">syncTime()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -381,19 +417,20 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Request current time from ESPHome. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Request the current time from ESPHome. </p>
+<p>Logs "Syncing time", which ESPHome answers with a TIME: message. The answer is processed by <a class="el" href="#a0814e0017d2d2eee32e2a750c5f7db51" title="Reads the serial input from ESPHome and processes it.">readEspSerial()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">WaitForResponse</td><td>true: Blocks until the time is set (2 minutes at most), asks again every 10 seconds </td></tr>
+    <tr><td class="paramname">WaitForResponse</td><td>true: Blocks until the time is set (30 seconds at most) and asks again every 5 seconds. false: Only sends the request and returns right away.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a0814e0017d2d2eee32e2a750c5f7db51" title="Reads the serial input from ESPHome and processes it.">readEspSerial()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">120</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00172">172</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">References <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>.</p>
+<p class="reference">References <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -423,10 +460,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Turns the integrated LED on the Arduino board ON/OFF. </p>
+<p>Toggles the LED every time it is called. Called every second from <a class="el" href="#ad9eace513773bac642ba8ed639be71fe" title="Thread function, runs every second.">run1sec()</a>, a blinking LED confirms that the sketch is running. </p>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00144">144</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00197">197</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00089">run1sec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">run1sec()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -450,13 +488,15 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Initialize RF24 wireless transciever. </p>
+<p>Initialize the RF24 wireless transceiver. </p>
+<p>Configures the nRF24L01+ chip as the transmitter of the Main module: 250 kbps data rate, 16 bit CRC, maximum power, dynamic payloads with acknowledgement payloads, and the retry settings from <a class="el" href="Settings_8h.html" title="Default settings for each component within the module.">Settings.h</a>. Can be called again to re-initialize the chip. </p><dl class="section return"><dt>Returns</dt><dd>true if the chip answers on the SPI bus, false if it is not detected</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ab2a1fbc9722db1eaa33040070029f45a" title="Re-initializes the wireless transceiver if it stopped responding or lost its settings.">checkWireless()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00154">154</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00213">213</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">References <a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless()</a>, <a class="el" href="Settings_8h_source.html#l00034">WirelessDelay</a>, <a class="el" href="Settings_8h_source.html#l00036">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00035">WirelessRetry</a>.</p>
+<p class="reference">References <a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless()</a>, <a class="el" href="Settings_8h_source.html#l00047">WirelessDelay</a>, <a class="el" href="Settings_8h_source.html#l00049">WirelessPayloadSize</a>, and <a class="el" href="Settings_8h_source.html#l00048">WirelessRetry</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00173">checkWireless()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00244">checkWireless()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -485,11 +525,14 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00168">168</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Checks if the wireless transceiver is present and still configured. </p>
+<p>After a power glitch the chip falls back to its default 2 Mbps data rate, so a changed data rate also means the chip was reset. </p><dl class="section return"><dt>Returns</dt><dd>true if the chip answers on the SPI bus and still uses 250 kbps </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00232">232</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
 <p class="reference">References <a class="el" href="#a1db8d74ea9b2f516fe15fb41da6a22cc">Wireless()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00173">checkWireless()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00244">checkWireless()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -518,11 +561,17 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00173">173</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p>Re-initializes the wireless transceiver if it stopped responding or lost its settings. </p>
+<p>Called every minute from <a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute.">run1min()</a>. Logs a message when the chip is lost, and another one when it recovers.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a7f5792f00d3a5b3922326ad5a0f7236f" title="Checks if the wireless transceiver is present and still configured.">radioHealthy()</a> </dd>
+<dd>
+<a class="el" href="#a74d795de4b4be6869f82cf711f4c7d08" title="Initialize the RF24 wireless transceiver.">setupWireless()</a> </dd></dl>
 
-<p class="reference">References <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00168">radioHealthy()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00154">setupWireless()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00244">244</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>.</p>
+<p class="reference">References <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00232">radioHealthy()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00213">setupWireless()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -552,15 +601,27 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Reads the serial input from ESPHome and processes it. </p>
-<p>The ESPHome sends commands to the Arduino over the serial connection in the format: CMD:&lt;command&gt;:</p>
-<p>Value is optional, can be empty. Example: CMD:Lt1_B:75 (Lt1_B is the command, 75 is the value) CMD:&lt;command&gt; Example: CMD:Lt1_On (Lt1_On is the command, no value is passed) TIME:&lt;year&gt;:&lt;month&gt;:&lt;day&gt;:&lt;hour&gt;:&lt;minute&gt;:&lt;second&gt; Response "Time synced" passed back to ESPHome </p>
-<p>Let ESPHome know that the time has been synced</p>
+<p>ESPHome sends one message per line over the serial connection. Supported messages:</p>
+<pre class="fragment">* CMD:&lt;command&gt;:&lt;value&gt;                                Value is optional, can be empty. Example: CMD:Lt1_B:75 (Lt1_B is the command, 75 is the value)
+* CMD:&lt;command&gt;                                        Example: CMD:Lt1_On (Lt1_On is the command, no value is passed)
+* TIME:&lt;year&gt;:&lt;month&gt;:&lt;day&gt;:&lt;hour&gt;:&lt;minute&gt;:&lt;second&gt;   Sets the clock. The first time it succeeds "Time synced" is logged back to ESPHome
+* </pre><p>Rules:</p><ul>
+<li>At most 64 bytes are read per call, so the main loop is never blocked for long</li>
+<li>Only printable ASCII characters are accepted. A line that is too long (longer than ShortMessageLength) or contains any other control character is dropped completely</li>
+<li>Carriage returns, trailing spaces and empty lines are ignored</li>
+<li>TIME: messages are validated (year 2020 or later, valid month, day, hour, minute, second) before the clock is set</li>
+<li>Every CMD: message is passed to the Main module and marks the settings as changed, so they are saved to the EEPROM within a minute</li>
+<li>Any other message is dropped</li>
+</ul>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classModule__Web.html#ae4ed260392a05eb419546e045a7b4815" title="Notifies the subscribed components of an incoming command. Command: combination of the Name of the co...">Module_Web::commandEventTrigger()</a> </dd>
+<dd>
+<a class="el" href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" title="Parses a time sync command: &quot;TIME:&quot; followed by 6 numbers separated by colons.">parseTimeCommand()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">196</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">281</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Helpers_8cpp_source.html#l00178">parseTimeCommand()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00035">SettingsChanged</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">Main1</a>, <a class="el" href="Helpers_8cpp_source.html#l00205">parseTimeCommand()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00035">SettingsChanged</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00082">loop()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">syncTime()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00106">loop()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00172">syncTime()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -589,11 +650,11 @@ Here is the caller graph for this function:</div>
 
 <p>Temp storage for assembling long messages for Serial reporting. </p>
 <p>&lt; Loading defaults and storing/reading user settings</p>
-<p>Temporary storage array for assembling long messages (REST API - Google Sheets reporting). </p>
+<p>Temporary storage array for assembling long messages (Serial reporting to ESPHome). </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">26</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00011">appendField()</a>, <a class="el" href="Helpers_8cpp_source.html#l00026">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00019">appendText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="AirPump_8cpp_source.html#l00016">AirPump::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="Fan_8cpp_source.html#l00019">Fan::report()</a>, <a class="el" href="Lights_8cpp_source.html#l00039">Lights::report()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00021">LightSensor::report()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00031">PowerSensorV3::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="Sound_8cpp_source.html#l00016">Sound::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, and <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00017">appendField()</a>, <a class="el" href="Helpers_8cpp_source.html#l00032">appendFormat_P()</a>, <a class="el" href="Helpers_8cpp_source.html#l00025">appendText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="AirPump_8cpp_source.html#l00016">AirPump::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="Fan_8cpp_source.html#l00019">Fan::report()</a>, <a class="el" href="Lights_8cpp_source.html#l00039">Lights::report()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00021">LightSensor::report()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00031">PowerSensorV3::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="Sound_8cpp_source.html#l00016">Sound::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, and <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>.</p>
 
 </div>
 </div>
@@ -614,7 +675,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">27</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common_8cpp_source.html#l00042">Common::appendName()</a>, <a class="el" href="420Common_8cpp_source.html#l00053">Common::getName()</a>, <a class="el" href="420Common_8cpp_source.html#l00060">Common::getName()</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="420Common_8cpp_source.html#l00016">Common::report()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>, <a class="el" href="Helpers_8cpp_source.html#l00092">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00122">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00149">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00098">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00143">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00104">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00116">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00110">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00135">toText_floatDecimals()</a>, <a class="el" href="Helpers_8cpp_source.html#l00206">toText_time()</a>, <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00085">withUnit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="420Common_8cpp_source.html#l00042">Common::appendName()</a>, <a class="el" href="420Common_8cpp_source.html#l00053">Common::getName()</a>, <a class="el" href="420Common_8cpp_source.html#l00060">Common::getName()</a>, <a class="el" href="420Common__Web_8h_source.html#l00017">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00022">Common::isThisMine()</a>, <a class="el" href="420Common_8cpp_source.html#l00016">Common::report()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00150">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00177">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00126">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00171">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00132">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00144">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00138">toText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00163">toText_floatDecimals()</a>, <a class="el" href="Helpers_8cpp_source.html#l00233">toText_time()</a>, <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00113">withUnit()</a>.</p>
 
 </div>
 </div>
@@ -630,12 +691,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Reference to the Arduino Serial output : Mega 2560 Rev3 Serial:0(RX) 1(TX) also showed on USB, Serial1:19(RX1) 18(TX1), Serial2:17(RX2), 16(TX2), Serial4:15(RX3) 14(TX3). </p>
-<p>Logging to the Arduino Serial output. </p>
+<p>Reference to the Arduino Serial output. Mega 2560 Rev3: Serial0 = 0(RX) 1(TX), also shown on USB. Serial1 = 19(RX1) 18(TX1), Serial2 = 17(RX2) 16(TX2), Serial3 = 15(RX3) 14(TX3). </p>
+<p>Serial port used for logging, defined in the main sketch (Serial0: connected to ESPHome and to the USB port). </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">30</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00017">logToSerials()</a>, <a class="el" href="SerialLog_8h_source.html#l00029">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00003">printIndent()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>, <a class="el" href="Settings_8cpp_source.html#l00024">restoreDefaults()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00024">logToSerials()</a>, <a class="el" href="SerialLog_8h_source.html#l00063">logToSerials()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00010">printIndent()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>, <a class="el" href="Settings_8cpp_source.html#l00036">restoreDefaults()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>
@@ -651,11 +712,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Represents a Grow Box with all components (<a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a>, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc). </p>
+<p>Represents a Grow Box with all components (<a class="el" href="classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming.">Lights</a>, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc). Created in <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a>. </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00031">31</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00089">run1sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00096">run5sec()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00120">run1sec()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00134">run5sec()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>
@@ -671,11 +732,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Loads the settings from the EEPROM before <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d">setup()</a> runs. If the EEPROM is empty it is initialized with the defaults from <a class="el" href="Settings_8h.html">Settings.h</a>. </p>
+<p>Loads the settings from the EEPROM before <a class="el" href="#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power-up or reset.">setup()</a> runs. If the EEPROM is empty it is initialized with the defaults from <a class="el" href="Settings_8h.html" title="Default settings for each component within the module.">Settings.h</a>. </p>
+<p>Pointer to the settings of the current module. </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">32</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00017">MainModule::MainModule()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00017">MainModule::MainModule()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>
@@ -692,10 +754,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output. </p>
+<p>Reference to the Debug setting: enables extra log messages. </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">33</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00105">Module_Web::getDebugText()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="420Module_8cpp_source.html#l00069">Module::setDebug()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">AeroModule_Web::updateCommands()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">HempyModule_Web::updateCommands()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">ReservoirModule_Web::updateCommands()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="420Common_8cpp_source.html#l00003">Common::Common()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00025">Module_Web::commandEventTrigger()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00105">Module_Web::getDebugText()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="420Module_8cpp_source.html#l00069">Module::setDebug()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">AeroModule_Web::updateCommands()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">HempyModule_Web::updateCommands()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">ReservoirModule_Web::updateCommands()</a>.</p>
 
 </div>
 </div>
@@ -712,10 +775,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch. </p>
+<p>Reference to the Metric setting: true - metric units (°C, bar, kg), false - imperial units (°F, psi, lbs). </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">34</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="Helpers_8cpp_source.html#l00046">convertBetweenPressureUnits()</a>, <a class="el" href="Helpers_8cpp_source.html#l00039">convertBetweenTempUnits()</a>, <a class="el" href="Helpers_8cpp_source.html#l00053">convertBetweenWeightUnits()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00122">Module_Web::getMetricText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00062">pressureLimit()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00027">DHTSensor::readSensor()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="420Module_8cpp_source.html#l00079">Module::setMetric()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Helpers_8cpp_source.html#l00061">smallWeightLimit()</a>, <a class="el" href="Helpers_8cpp_source.html#l00215">toText_distance()</a>, <a class="el" href="Helpers_8cpp_source.html#l00213">toText_pressure()</a>, <a class="el" href="Helpers_8cpp_source.html#l00212">toText_temp()</a>, <a class="el" href="Helpers_8cpp_source.html#l00214">toText_weight()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">AeroModule_Web::updateCommands()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">HempyModule_Web::updateCommands()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">ReservoirModule_Web::updateCommands()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00060">weightLimit()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>, <a class="el" href="Helpers_8cpp_source.html#l00052">convertBetweenPressureUnits()</a>, <a class="el" href="Helpers_8cpp_source.html#l00045">convertBetweenTempUnits()</a>, <a class="el" href="Helpers_8cpp_source.html#l00059">convertBetweenWeightUnits()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00122">Module_Web::getMetricText()</a>, <a class="el" href="Helpers_8cpp_source.html#l00079">pressureLimit()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00027">DHTSensor::readSensor()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>, <a class="el" href="420Module_8cpp_source.html#l00079">Module::setMetric()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Helpers_8cpp_source.html#l00074">smallWeightLimit()</a>, <a class="el" href="Helpers_8cpp_source.html#l00242">toText_distance()</a>, <a class="el" href="Helpers_8cpp_source.html#l00240">toText_pressure()</a>, <a class="el" href="Helpers_8cpp_source.html#l00239">toText_temp()</a>, <a class="el" href="Helpers_8cpp_source.html#l00241">toText_weight()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00377">AeroModule_Web::updateCommands()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00413">HempyModule_Web::updateCommands()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00198">ReservoirModule_Web::updateCommands()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00069">weightLimit()</a>.</p>
 
 </div>
 </div>
@@ -743,7 +807,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00035">35</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>.</p>
 
 </div>
 </div>
@@ -759,12 +823,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Thread that triggers every second to run the <a class="el" href="#ad9eace513773bac642ba8ed639be71fe">run1sec()</a> function. </p>
+<p>Thread that triggers every second to run the <a class="el" href="#ad9eace513773bac642ba8ed639be71fe" title="Thread function, runs every second.">run1sec()</a> function. </p>
 <p>Controller for managing the three threads above. </p>
 
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00040">40</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>
@@ -780,9 +844,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p>Thread that triggers every 5 seconds to run the <a class="el" href="#a128f3b85166f7f4a7591b5f0294af58b" title="Thread function, runs every 5 seconds.">run5sec()</a> function. </p>
+
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00041">41</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>
@@ -798,9 +864,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p>Thread that triggers every minute to run the <a class="el" href="#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute.">run1min()</a> function. </p>
+
 <p class="definition">Definition at line <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00042">42</a> of file <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html">Gbox420_Mega_Main_ESPHome.ino</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00045">setup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00059">setup()</a>.</p>
 
 </div>
 </div>

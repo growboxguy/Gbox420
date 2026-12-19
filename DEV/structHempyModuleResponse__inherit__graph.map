@@ -1,5 +1,5 @@
 <map id="HempyModuleResponse" name="HempyModuleResponse">
-<area shape="rect" id="Node000001" title=" " alt="" coords="9,126,204,198"/>
-<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,5,208,78"/>
+<area shape="rect" id="Node000001" title="Module&#45;level response (sequence ID: HempyModuleResponse1)." alt="" coords="9,126,204,198"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,5,208,78"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,91,109,127,104,125,105,95"/>
 </map>

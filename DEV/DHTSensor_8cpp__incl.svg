@@ -140,7 +140,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000007"><a xlink:href="Settings_8h.html" target="_top" xlink:title="Default settings for each component within the module.">
 <polygon fill="white" stroke="#666666" points="319.16,-77.5 236.41,-77.5 236.41,-56.75 319.16,-56.75 319.16,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="277.79" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../Settings.h</text>
 </a>
@@ -158,7 +158,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="SerialLog_8h.html" target="_top" xlink:title="Logging to the Arduino Serial output.">
 <polygon fill="white" stroke="#666666" points="100.79,-77.5 12.79,-77.5 12.79,-56.75 100.79,-56.75 100.79,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="56.79" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">../../SerialLog.h</text>
 </a>

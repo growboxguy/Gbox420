@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Request current time from ESPHome.">
+<g id="a_Node000001"><a xlink:title="Request the current time from ESPHome.">
 <polygon fill="#999999" stroke="#666666" points="63.25,-40.75 0,-40.75 0,-20 63.25,-20 63.25,-40.75"/>
 <text xml:space="preserve" text-anchor="middle" x="31.62" y="-27.25" font-family="Helvetica,sans-Serif" font-size="10.00">syncTime</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000002"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="314.25,-59.75 239.75,-59.75 239.75,-39 314.25,-39 314.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="277" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -94,7 +94,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Numbers to text &#45; result is in ShortMessage.">
+<g id="a_Node000005"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Parses a time sync command: &quot;TIME:&quot; followed by 6 numbers separated by colons.">
 <polygon fill="white" stroke="#666666" points="336,-20.75 218,-20.75 218,0 336,0 336,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="277" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTimeCommand</text>
 </a>

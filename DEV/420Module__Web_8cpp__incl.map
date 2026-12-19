@@ -10,7 +10,7 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="575,233,619,252,639,265,657,281,679,309,698,339,726,402,743,463,753,513,748,510,738,465,721,404,693,341,675,312,654,285,636,270,616,257,576,238"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="565,292,618,320"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="538,233,575,280,569,279,537,239"/>
-<area shape="rect" id="Node000006" href="$Settings_8h.html" title=" " alt="" coords="420,527,531,555"/>
+<area shape="rect" id="Node000006" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="420,527,531,555"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="528,234,482,513,478,511,523,237"/>
 <area shape="rect" id="Node000007" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="565,452,660,479"/>
 <area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="569,233,605,252,620,266,632,282,641,302,646,322,646,365,638,405,626,439,623,436,633,404,640,364,640,323,636,303,628,285,616,269,601,257,569,239"/>
@@ -24,7 +24,7 @@
 <area shape="poly" id="edge13_Node000007_Node000006" title=" " alt="" coords="591,479,514,522,512,517,586,481"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="554,527,637,555"/>
 <area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="612,478,604,514,600,510,608,482"/>
-<area shape="rect" id="Node000009" href="$SerialLog_8h.html" title=" " alt="" coords="291,527,396,555"/>
+<area shape="rect" id="Node000009" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="291,527,396,555"/>
 <area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="567,479,407,525,405,520,562,481"/>
 <area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="368,553,441,595,436,595,366,558"/>
 <area shape="rect" id="Node000011" href="$420Common_8h.html" title=" " alt="" coords="256,376,471,404"/>

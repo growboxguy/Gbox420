@@ -1,5 +1,5 @@
 <map id="toFloat" name="toFloat">
 <area shape="rect" id="Node000001" title="Text to float, limited to Min..Max." alt="" coords="5,5,73,33"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title=" " alt="" coords="121,5,188,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title="Text to float, 0.0 if the text is nullptr." alt="" coords="121,5,188,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,17,107,19,102,20,73,22"/>
 </map>

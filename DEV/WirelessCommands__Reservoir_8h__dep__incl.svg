@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans...">
 <polygon fill="#999999" stroke="#666666" points="282.62,-185.25 88.88,-185.25 88.88,-151.75 282.62,-151.75 282.62,-185.25"/>
 <text xml:space="preserve" text-anchor="start" x="96.88" y="-171.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
 <text xml:space="preserve" text-anchor="middle" x="185.75" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">/src/WirelessCommands_Reservoir.h</text>

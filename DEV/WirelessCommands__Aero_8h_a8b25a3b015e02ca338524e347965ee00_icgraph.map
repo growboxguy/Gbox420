@@ -1,5 +1,5 @@
 <map id="toText_aeroSequenceID" name="toText_aeroSequenceID">
-<area shape="rect" id="Node000001" title=" " alt="" coords="846,44,1021,72"/>
+<area shape="rect" id="Node000001" title="Converts an Aero sequence ID to a short text for logging." alt="" coords="846,44,1021,72"/>
 <area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Send a command message and process the response message." alt="" coords="558,44,798,72"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="828,58,799,61,799,56,833,58"/>
 <area shape="rect" id="Node000003" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchange messages with the wireless Aeroponics module." alt="" coords="272,44,510,72"/>

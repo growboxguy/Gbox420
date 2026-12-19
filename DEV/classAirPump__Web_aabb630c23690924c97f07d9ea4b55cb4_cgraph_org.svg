@@ -74,7 +74,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" target="_top" xlink:title=" ">
+<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" target="_top" xlink:title="Text to boolean.">
 <polygon fill="white" stroke="#666666" points="287.38,-98.75 239.88,-98.75 239.88,-78 287.38,-78 287.38,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="263.62" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">toBool</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="614.5,-164.75 540,-164.75 540,-144 614.5,-144 614.5,-164.75"/>
 <text xml:space="preserve" text-anchor="middle" x="577.25" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -209,7 +209,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title=" ">
+<g id="a_Node000009"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title="&quot;ON&quot; or &quot;OFF&quot;">
 <polygon fill="white" stroke="#666666" points="616,-29.75 538.5,-29.75 538.5,-9 616,-9 616,-29.75"/>
 <text xml:space="preserve" text-anchor="middle" x="577.25" y="-16.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onOff</text>
 </a>

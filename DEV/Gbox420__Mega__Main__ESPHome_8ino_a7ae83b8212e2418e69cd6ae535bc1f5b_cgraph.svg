@@ -58,7 +58,7 @@ var sectionId = 'dynsection-7';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Thread function, runs every minute.">
 <polygon fill="#999999" stroke="#666666" points="56.5,-95.75 0,-95.75 0,-75 56.5,-75 56.5,-95.75"/>
 <text xml:space="preserve" text-anchor="middle" x="28.25" y="-82.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1min</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-7';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" target="_top" xlink:title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings.">
 <polygon fill="white" stroke="#666666" points="179,-134.75 92.5,-134.75 92.5,-114 179,-114 179,-134.75"/>
 <text xml:space="preserve" text-anchor="middle" x="135.75" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">checkWireless</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-7';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" target="_top" xlink:title="Store settings in EEPROM &#45; Only updates changed bytes.">
+<g id="a_Node000008"><a xlink:href="Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" target="_top" xlink:title="Store the settings in the EEPROM.">
 <polygon fill="white" stroke="#666666" points="175.25,-95.75 96.25,-95.75 96.25,-75 175.25,-75 175.25,-95.75"/>
 <text xml:space="preserve" text-anchor="middle" x="135.75" y="-82.25" font-family="Helvetica,sans-Serif" font-size="10.00">saveSettings</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-7';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request current time from ESPHome.">
+<g id="a_Node000009"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" target="_top" xlink:title="Request the current time from ESPHome.">
 <polygon fill="white" stroke="#666666" points="167.38,-56.75 104.12,-56.75 104.12,-36 167.38,-36 167.38,-56.75"/>
 <text xml:space="preserve" text-anchor="middle" x="135.75" y="-43.25" font-family="Helvetica,sans-Serif" font-size="10.00">syncTime</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-7';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000003"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="432.25,-59.75 357.75,-59.75 357.75,-39 432.25,-39 432.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="395" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-7';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" target="_top" xlink:title="Checks if the wireless transceiver is present and still configured.">
 <polygon fill="white" stroke="#666666" points="297,-173.75 218,-173.75 218,-153 297,-153 297,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="257.5" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">radioHealthy</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-7';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize RF24 wireless transciever.">
+<g id="a_Node000007"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" target="_top" xlink:title="Initialize the RF24 wireless transceiver.">
 <polygon fill="white" stroke="#666666" points="300,-134.75 215,-134.75 215,-114 300,-114 300,-134.75"/>
 <text xml:space="preserve" text-anchor="middle" x="257.5" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">setupWireless</text>
 </a>
@@ -256,7 +256,7 @@ var sectionId = 'dynsection-7';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Numbers to text &#45; result is in ShortMessage.">
+<g id="a_Node000011"><a xlink:href="Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" target="_top" xlink:title="Parses a time sync command: &quot;TIME:&quot; followed by 6 numbers separated by colons.">
 <polygon fill="white" stroke="#666666" points="454,-20.75 336,-20.75 336,0 454,0 454,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="395" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTimeCommand</text>
 </a>

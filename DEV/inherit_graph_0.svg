@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000000"><a xlink:href="structAeroCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="#666666" points="127.75,-117.75 0,-117.75 0,-97 127.75,-97 127.75,-117.75"/>
 <text xml:space="preserve" text-anchor="middle" x="63.88" y="-104.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommonTemplate</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="structAeroCommand__P1.html" target="_top" xlink:title=" ">
+<g id="a_Node000001"><a xlink:href="structAeroCommand__P1.html" target="_top" xlink:title="First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: ...">
 <polygon fill="white" stroke="#666666" points="279.12,-215.75 173.12,-215.75 173.12,-195 279.12,-195 279.12,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommand_P1</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structAeroCommand__P2.html" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="structAeroCommand__P2.html" target="_top" xlink:title="Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2).">
 <polygon fill="white" stroke="#666666" points="279.12,-176.75 173.12,-176.75 173.12,-156 279.12,-156 279.12,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroCommand_P2</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structAeroModuleCommand.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="structAeroModuleCommand.html" target="_top" xlink:title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1).">
 <polygon fill="white" stroke="#666666" points="288.5,-137.75 163.75,-137.75 163.75,-117 288.5,-117 288.5,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModuleCommand</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="structAeroModuleResponse.html" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="structAeroModuleResponse.html" target="_top" xlink:title="Module&#45;level response (sequence ID: AeroModuleResponse1).">
 <polygon fill="white" stroke="#666666" points="287,-98.75 165.25,-98.75 165.25,-78 287,-78 287,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroModuleResponse</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="structAeroResponse__P1.html" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="structAeroResponse__P1.html" target="_top" xlink:title="First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: ...">
 <polygon fill="white" stroke="#666666" points="277.62,-59.75 174.62,-59.75 174.62,-39 277.62,-39 277.62,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroResponse_P1</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="structAeroResponse__P2.html" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="structAeroResponse__P2.html" target="_top" xlink:title="Second response package of the aeroponics controller: confirmations (sequence ID: AeroResponse2).">
 <polygon fill="white" stroke="#666666" points="277.62,-20.75 174.62,-20.75 174.62,0 277.62,0 277.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="226.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AeroResponse_P2</text>
 </a>

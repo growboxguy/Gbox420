@@ -1,5 +1,5 @@
 <map id="toText" name="toText">
-<area shape="rect" id="Node000001" title=" " alt="" coords="897,733,959,761"/>
+<area shape="rect" id="Node000001" title="Copies a flash stored text into ShortMessage." alt="" coords="897,733,959,761"/>
 <area shape="rect" id="Node000002" href="$classFan.html#a0ead5d61c00020099b1899ecdfb92f42" title="Returns &quot;0&quot;, &quot;1&quot; or &quot;2&quot;." alt="" coords="651,5,790,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,717,915,567,900,354,877,155,863,85,855,61,847,48,821,30,792,21,790,16,824,25,851,44,860,59,868,83,882,154,905,353,920,567,928,719"/>
 <area shape="rect" id="Node000003" href="$classLights.html#a9b3e722f1a168d74686e7ee94bf1634b" title=" " alt="" coords="628,57,813,85"/>
@@ -54,9 +54,9 @@
 <area shape="poly" id="edge37_Node000001_Node000033" title=" " alt="" coords="928,774,928,892,918,1052,909,1134,895,1208,876,1268,865,1292,851,1310,836,1323,833,1318,847,1307,860,1289,871,1266,890,1206,903,1133,913,1052,922,892,926,779"/>
 <area shape="rect" id="Node000037" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Send a single command and process the Response received in the Acknowledgement package." alt="" coords="638,1373,804,1418"/>
 <area shape="poly" id="edge41_Node000001_Node000037" title=" " alt="" coords="928,774,929,902,920,1077,911,1166,897,1248,877,1315,865,1342,851,1362,830,1379,805,1390,803,1385,827,1375,847,1359,861,1339,872,1314,892,1247,905,1165,915,1076,924,902,926,779"/>
-<area shape="rect" id="Node000041" href="$Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" title=" " alt="" coords="690,1441,751,1469"/>
+<area shape="rect" id="Node000041" href="$Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" title="Double to text with 2 decimals, same as the float version." alt="" coords="690,1441,751,1469"/>
 <area shape="poly" id="edge45_Node000001_Node000041" title=" " alt="" coords="927,774,920,925,905,1132,882,1325,868,1394,860,1417,851,1432,829,1448,803,1457,752,1461,752,1456,802,1452,827,1443,847,1428,855,1415,863,1392,877,1324,899,1131,915,924,924,779"/>
-<area shape="rect" id="Node000042" href="$Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" title=" " alt="" coords="690,1493,751,1521"/>
+<area shape="rect" id="Node000042" href="$Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" title="Two floats (2 decimals) joined by a separator." alt="" coords="690,1493,751,1521"/>
 <area shape="poly" id="edge46_Node000001_Node000042" title=" " alt="" coords="927,774,921,934,906,1157,883,1367,869,1441,860,1466,851,1482,829,1499,803,1508,752,1513,751,1507,802,1503,827,1494,847,1479,856,1464,864,1440,878,1366,901,1157,916,933,924,779"/>
 <area shape="rect" id="Node000006" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Report the current state, every child must implement it." alt="" coords="332,552,501,580"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="602,780,591,775,560,754,532,729,483,674,446,621,425,583,425,578,451,618,487,670,536,725,563,749,593,770,608,779"/>

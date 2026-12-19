@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; 31 bytes, max is 32!">
+<g id="a_Node000001"><a xlink:title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1...">
 <polygon fill="#999999" stroke="none" points="257.5,-54.25 136,-54.25 136,0 257.5,0 257.5,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="149.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirResponse</text>
 <text xml:space="preserve" text-anchor="start" x="195.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -37,7 +37,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structReservoirCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="163.5,-263.75 0,-263.75 0,-209.5 163.5,-209.5 163.5,-263.75"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-250.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReservoirCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="80.25" y="-233.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

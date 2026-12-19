@@ -1,5 +1,5 @@
 <map id="toText_wasteReservoirStates" name="toText_wasteReservoirStates">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,216,33"/>
+<area shape="rect" id="Node000001" title="Name of a WasteReservoirStates value, &quot;?&quot; if unknown." alt="" coords="5,5,216,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="264,5,333,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,17,251,19,245,19,216,22"/>
 </map>

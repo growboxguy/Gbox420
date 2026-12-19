@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="&lt; Did not fit into HempyBucketCommand1">
+<g id="a_Node000001"><a xlink:title="Second command package of a bucket: watering targets.">
 <polygon fill="#999999" stroke="none" points="233.25,-54.25 81,-54.25 81,0 233.25,0 233.25,-54.25"/>
 <text xml:space="preserve" text-anchor="start" x="94.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketCommand2</text>
 <text xml:space="preserve" text-anchor="start" x="155.62" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
@@ -26,7 +26,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000002"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="none" points="152.25,-230.25 0,-230.25 0,-176 152.25,-176 152.25,-230.25"/>
 <text xml:space="preserve" text-anchor="start" x="13.88" y="-216.75" font-family="Helvetica,sans-Serif" font-size="10.00">HempyCommonTemplate</text>
 <text xml:space="preserve" text-anchor="start" x="74.62" y="-200" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>

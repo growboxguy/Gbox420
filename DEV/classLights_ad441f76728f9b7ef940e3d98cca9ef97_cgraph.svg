@@ -157,7 +157,7 @@ var sectionId = 'dynsection-5';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000005"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="699.12,-116.75 624.62,-116.75 624.62,-96 699.12,-96 699.12,-116.75"/>
 <text xml:space="preserve" text-anchor="middle" x="661.88" y="-103.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>
@@ -220,7 +220,7 @@ var sectionId = 'dynsection-5';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title=" ">
+<g id="a_Node000010"><a xlink:href="Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" target="_top" xlink:title="&quot;ON&quot; or &quot;OFF&quot;">
 <polygon fill="white" stroke="#666666" points="549.25,-306.75 471.75,-306.75 471.75,-286 549.25,-286 549.25,-306.75"/>
 <text xml:space="preserve" text-anchor="middle" x="510.5" y="-293.25" font-family="Helvetica,sans-Serif" font-size="10.00">toText_onOff</text>
 </a>

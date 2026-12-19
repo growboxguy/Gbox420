@@ -99,6 +99,9 @@ $(function(){initNavTree('Helpers_8cpp.html','',''); });
   <div class="headertitle"><div class="title">Helpers.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementation of the common helper functions declared in <a class="el" href="Helpers_8h.html" title="Set of common functions any class can use.">Helpers.h</a>.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="Helpers_8h_source.html">Helpers.h</a>&quot;</code><br />
 <code>#include &lt;stdarg.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -112,19 +115,25 @@ Include dependency graph for Helpers.cpp:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a81f9fa68d706b046996e6781bc7574b8" id="r_a81f9fa68d706b046996e6781bc7574b8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81f9fa68d706b046996e6781bc7574b8">getFreeMemory</a> ()</td></tr>
+<tr class="memdesc:a81f9fa68d706b046996e6781bc7574b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the amount of free RAM.  <br /></td></tr>
 <tr class="memitem:a759e15293b261d6921ca4dd6280b6eb5" id="r_a759e15293b261d6921ca4dd6280b6eb5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a759e15293b261d6921ca4dd6280b6eb5">appendField</a> (const __FlashStringHelper *Key, const char *Value, const char *Suffix)</td></tr>
+<tr class="memdesc:a759e15293b261d6921ca4dd6280b6eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a JSON key-value pair to LongMessage.  <br /></td></tr>
 <tr class="memitem:a286a97aafbb368ed3cf593e455c494a3" id="r_a286a97aafbb368ed3cf593e455c494a3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a286a97aafbb368ed3cf593e455c494a3">appendText</a> (const char *Text)</td></tr>
+<tr class="memdesc:a286a97aafbb368ed3cf593e455c494a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a space and a text to LongMessage.  <br /></td></tr>
 <tr class="memitem:a5409a50738e2ca0197d1a04e52b604ad" id="r_a5409a50738e2ca0197d1a04e52b604ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5409a50738e2ca0197d1a04e52b604ad">appendFormat_P</a> (PGM_P Format,...)</td></tr>
-<tr class="memdesc:a5409a50738e2ca0197d1a04e52b604ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">printf style append to LongMessage.  <br /></td></tr>
+<tr class="memdesc:a5409a50738e2ca0197d1a04e52b604ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow.  <br /></td></tr>
 <tr class="memitem:ac3c5e4580e7b7eb984177631c03466e1" id="r_ac3c5e4580e7b7eb984177631c03466e1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3c5e4580e7b7eb984177631c03466e1">convertBetweenTempUnits</a> (float Value)</td></tr>
+<tr class="memdesc:ac3c5e4580e7b7eb984177631c03466e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a temperature between °F and °C.  <br /></td></tr>
 <tr class="memitem:af5faad5ff5382f6d56651869e8736809" id="r_af5faad5ff5382f6d56651869e8736809"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5faad5ff5382f6d56651869e8736809">convertBetweenPressureUnits</a> (float Value)</td></tr>
+<tr class="memdesc:af5faad5ff5382f6d56651869e8736809"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a pressure between psi and bar.  <br /></td></tr>
 <tr class="memitem:a588d11bf61169d2a9098952fe24ad505" id="r_a588d11bf61169d2a9098952fe24ad505"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a588d11bf61169d2a9098952fe24ad505">convertBetweenWeightUnits</a> (float Value)</td></tr>
+<tr class="memdesc:a588d11bf61169d2a9098952fe24ad505"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a weight between lbs and kg.  <br /></td></tr>
 <tr class="memitem:aad280f2c0ae49dc6f4b7b5c6a9ea41b4" id="r_aad280f2c0ae49dc6f4b7b5c6a9ea41b4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad280f2c0ae49dc6f4b7b5c6a9ea41b4">weightLimit</a> ()</td></tr>
-<tr class="memdesc:aad280f2c0ae49dc6f4b7b5c6a9ea41b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper limit of the weight settings in the current unit (kg / lbs).  <br /></td></tr>
+<tr class="memdesc:aad280f2c0ae49dc6f4b7b5c6a9ea41b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper limit of the weight settings.  <br /></td></tr>
 <tr class="memitem:a6b4f7394fdb7ba23887f3b18bbd9a06d" id="r_a6b4f7394fdb7ba23887f3b18bbd9a06d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b4f7394fdb7ba23887f3b18bbd9a06d">smallWeightLimit</a> ()</td></tr>
-<tr class="memdesc:a6b4f7394fdb7ba23887f3b18bbd9a06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs).  <br /></td></tr>
+<tr class="memdesc:a6b4f7394fdb7ba23887f3b18bbd9a06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper limit of the watering increment, evaporation and drain targets.  <br /></td></tr>
 <tr class="memitem:ac2821d4055b17527620f06add498574f" id="r_ac2821d4055b17527620f06add498574f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2821d4055b17527620f06add498574f">pressureLimit</a> ()</td></tr>
-<tr class="memdesc:ac2821d4055b17527620f06add498574f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text formatting.  <br /></td></tr>
+<tr class="memdesc:ac2821d4055b17527620f06add498574f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper limit of the pressure settings.  <br /></td></tr>
 <tr class="memitem:a78d747a8ed19e799aff6a20f8a3ed127" id="r_a78d747a8ed19e799aff6a20f8a3ed127"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78d747a8ed19e799aff6a20f8a3ed127">toLabel</a> (const __FlashStringHelper *FlashText)</td></tr>
 <tr class="memdesc:a78d747a8ed19e799aff6a20f8a3ed127"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a state name from Flash into its own buffer, leaving ShortMessage untouched.  <br /></td></tr>
 <tr class="memitem:a3b58fc4e4d6dfb1648cf153c0fa329ab" id="r_a3b58fc4e4d6dfb1648cf153c0fa329ab"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b58fc4e4d6dfb1648cf153c0fa329ab">withUnit</a> (float Number, const __FlashStringHelper *Unit)</td></tr>
@@ -132,56 +141,94 @@ Functions</h2></td></tr>
 <tr class="memitem:af3b59db3078cd229483ec7353d5b56c5" id="r_af3b59db3078cd229483ec7353d5b56c5"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3b59db3078cd229483ec7353d5b56c5">withUnit</a> (int Number, const __FlashStringHelper *Unit)</td></tr>
 <tr class="memdesc:af3b59db3078cd229483ec7353d5b56c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an integer and a unit into ShortMessage.  <br /></td></tr>
 <tr class="memitem:a5afb0ba6e0e358e9497c756de4e57d6d" id="r_a5afb0ba6e0e358e9497c756de4e57d6d"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5afb0ba6e0e358e9497c756de4e57d6d">toText</a> (const __FlashStringHelper *FlashText)</td></tr>
+<tr class="memdesc:a5afb0ba6e0e358e9497c756de4e57d6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a flash stored text into ShortMessage.  <br /></td></tr>
 <tr class="memitem:a56726ad44350dd54b1216f9bb5dfa0c9" id="r_a56726ad44350dd54b1216f9bb5dfa0c9"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56726ad44350dd54b1216f9bb5dfa0c9">toText</a> (int Number)</td></tr>
+<tr class="memdesc:a56726ad44350dd54b1216f9bb5dfa0c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer to text.  <br /></td></tr>
 <tr class="memitem:a4d700f5749c921015411b175175d2ecc" id="r_a4d700f5749c921015411b175175d2ecc"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d700f5749c921015411b175175d2ecc">toText</a> (long Number)</td></tr>
+<tr class="memdesc:a4d700f5749c921015411b175175d2ecc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Long integer to text.  <br /></td></tr>
 <tr class="memitem:a035e82af3c4eca9caf516cabc4002ebf" id="r_a035e82af3c4eca9caf516cabc4002ebf"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a035e82af3c4eca9caf516cabc4002ebf">toText</a> (unsigned long Number)</td></tr>
+<tr class="memdesc:a035e82af3c4eca9caf516cabc4002ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unsigned long integer to text.  <br /></td></tr>
 <tr class="memitem:a3b0ab627a2b02be3b85f66c5abe6cc8f" id="r_a3b0ab627a2b02be3b85f66c5abe6cc8f"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b0ab627a2b02be3b85f66c5abe6cc8f">toText</a> (unsigned int Number)</td></tr>
+<tr class="memdesc:a3b0ab627a2b02be3b85f66c5abe6cc8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unsigned integer to text.  <br /></td></tr>
 <tr class="memitem:a0692e3a6aaa18f4af65088299fe040c4" id="r_a0692e3a6aaa18f4af65088299fe040c4"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0692e3a6aaa18f4af65088299fe040c4">toText</a> (float Number)</td></tr>
+<tr class="memdesc:a0692e3a6aaa18f4af65088299fe040c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Float to text with 2 decimals, an invalid (NaN) number is reported as -1.00.  <br /></td></tr>
 <tr class="memitem:a39678f48b58037dfe3ce494aa6d54ae4" id="r_a39678f48b58037dfe3ce494aa6d54ae4"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39678f48b58037dfe3ce494aa6d54ae4">toText</a> (double Number)</td></tr>
+<tr class="memdesc:a39678f48b58037dfe3ce494aa6d54ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Double to text with 2 decimals, same as the float version.  <br /></td></tr>
 <tr class="memitem:ac25d0d8d823ed38739589f089d161a7b" id="r_ac25d0d8d823ed38739589f089d161a7b"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac25d0d8d823ed38739589f089d161a7b">toText_floatDecimals</a> (float Number)</td></tr>
+<tr class="memdesc:ac25d0d8d823ed38739589f089d161a7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Float to text with 6 decimals.  <br /></td></tr>
 <tr class="memitem:a9d285c78770d6e1681452c577594e7a4" id="r_a9d285c78770d6e1681452c577594e7a4"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d285c78770d6e1681452c577594e7a4">toText</a> (int Number1, const char *Separator, int Number2)</td></tr>
+<tr class="memdesc:a9d285c78770d6e1681452c577594e7a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two integers joined by a separator, example: toText(1, "/", 2) gives "1/2".  <br /></td></tr>
 <tr class="memitem:ae5ab0e6cb5b14bc380e9edd4c3b37e07" id="r_ae5ab0e6cb5b14bc380e9edd4c3b37e07"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5ab0e6cb5b14bc380e9edd4c3b37e07">toText</a> (float Number1, const char *Separator, float Number2)</td></tr>
+<tr class="memdesc:ae5ab0e6cb5b14bc380e9edd4c3b37e07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two floats (2 decimals) joined by a separator.  <br /></td></tr>
 <tr class="memitem:a594d628b44cc4f989433514fa906ac15" id="r_a594d628b44cc4f989433514fa906ac15"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a594d628b44cc4f989433514fa906ac15">parseTime</a> (const char *Text, uint8_t &amp;Hour, uint8_t &amp;Minute)</td></tr>
-<tr class="memdesc:a594d628b44cc4f989433514fa906ac15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses "hhmm" (example: 0420).  <br /></td></tr>
+<tr class="memdesc:a594d628b44cc4f989433514fa906ac15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a time given as "hhmm" (example: 0420).  <br /></td></tr>
 <tr class="memitem:abfa86eed7e8ca8048c600897a3bb44e8" id="r_abfa86eed7e8ca8048c600897a3bb44e8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfa86eed7e8ca8048c600897a3bb44e8">parseTimeCommand</a> (const char *Text, int Values[6])</td></tr>
-<tr class="memdesc:abfa86eed7e8ca8048c600897a3bb44e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Numbers to text - result is in ShortMessage.  <br /></td></tr>
+<tr class="memdesc:abfa86eed7e8ca8048c600897a3bb44e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a time sync command: "TIME:" followed by 6 numbers separated by colons.  <br /></td></tr>
 <tr class="memitem:a5b2e2509465e2b81433747a87588965d" id="r_a5b2e2509465e2b81433747a87588965d"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b2e2509465e2b81433747a87588965d">toText_time</a> (uint8_t Hour, uint8_t Minute)</td></tr>
+<tr class="memdesc:a5b2e2509465e2b81433747a87588965d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time to text in hh:mm format.  <br /></td></tr>
 <tr class="memitem:a96fefc295e562f7f3bc6ebab918b0dba" id="r_a96fefc295e562f7f3bc6ebab918b0dba"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96fefc295e562f7f3bc6ebab918b0dba">toText_temp</a> (float Temp)</td></tr>
+<tr class="memdesc:a96fefc295e562f7f3bc6ebab918b0dba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temperature with a unit: °C or °F, depending on the Metric setting.  <br /></td></tr>
 <tr class="memitem:a46a0939d1fea85c3947bca06176a182a" id="r_a46a0939d1fea85c3947bca06176a182a"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46a0939d1fea85c3947bca06176a182a">toText_pressure</a> (float Pressure)</td></tr>
+<tr class="memdesc:a46a0939d1fea85c3947bca06176a182a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pressure with a unit: bar or psi, depending on the Metric setting.  <br /></td></tr>
 <tr class="memitem:a664a11ed36bd0724e93c56a7072d6e93" id="r_a664a11ed36bd0724e93c56a7072d6e93"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a664a11ed36bd0724e93c56a7072d6e93">toText_weight</a> (float Weight)</td></tr>
+<tr class="memdesc:a664a11ed36bd0724e93c56a7072d6e93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight with a unit: kg or lbs, depending on the Metric setting.  <br /></td></tr>
 <tr class="memitem:a1bf875d401a6a401bfd9bb6b99c50dd9" id="r_a1bf875d401a6a401bfd9bb6b99c50dd9"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bf875d401a6a401bfd9bb6b99c50dd9">toText_distance</a> (float Distance)</td></tr>
+<tr class="memdesc:a1bf875d401a6a401bfd9bb6b99c50dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance with a unit: cm or inch, depending on the Metric setting.  <br /></td></tr>
 <tr class="memitem:a2390731a2d4a092d24abf8954f5fa35b" id="r_a2390731a2d4a092d24abf8954f5fa35b"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2390731a2d4a092d24abf8954f5fa35b">toText_TDS</a> (float TDS)</td></tr>
-<tr class="memdesc:a2390731a2d4a092d24abf8954f5fa35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status and state names - result is in the label buffer.  <br /></td></tr>
+<tr class="memdesc:a2390731a2d4a092d24abf8954f5fa35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total dissolved solids with the "ppm" unit.  <br /></td></tr>
 <tr class="memitem:aefadc96b122c256b8dee67f4413757eb" id="r_aefadc96b122c256b8dee67f4413757eb"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefadc96b122c256b8dee67f4413757eb">toText_percentage</a> (float Number)</td></tr>
+<tr class="memdesc:aefadc96b122c256b8dee67f4413757eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Float with a % sign.  <br /></td></tr>
 <tr class="memitem:a5c19f6c71d42d44edb469c03a593b4b8" id="r_a5c19f6c71d42d44edb469c03a593b4b8"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c19f6c71d42d44edb469c03a593b4b8">toText_percentage</a> (int Number)</td></tr>
+<tr class="memdesc:a5c19f6c71d42d44edb469c03a593b4b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer with a % sign.  <br /></td></tr>
 <tr class="memitem:acbca9f69587e993aa467ac834551f109" id="r_acbca9f69587e993aa467ac834551f109"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbca9f69587e993aa467ac834551f109">toText_minute</a> (int Minute)</td></tr>
+<tr class="memdesc:acbca9f69587e993aa467ac834551f109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer with the "min" unit.  <br /></td></tr>
 <tr class="memitem:a3555226cface5a2ff6cdbfc23042cc7d" id="r_a3555226cface5a2ff6cdbfc23042cc7d"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3555226cface5a2ff6cdbfc23042cc7d">toText_second</a> (int Second)</td></tr>
+<tr class="memdesc:a3555226cface5a2ff6cdbfc23042cc7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer with the "sec" unit.  <br /></td></tr>
 <tr class="memitem:adae29daa2cbcf6a66e69bc176c7a33af" id="r_adae29daa2cbcf6a66e69bc176c7a33af"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adae29daa2cbcf6a66e69bc176c7a33af">toText_milisecond</a> (int MiliSecond)</td></tr>
-<tr class="memdesc:adae29daa2cbcf6a66e69bc176c7a33af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status and state names.  <br /></td></tr>
+<tr class="memdesc:adae29daa2cbcf6a66e69bc176c7a33af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer with the "ms" unit.  <br /></td></tr>
 <tr class="memitem:abde6875850650aacd217217377d6d343" id="r_abde6875850650aacd217217377d6d343"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abde6875850650aacd217217377d6d343">toText_yesNo</a> (bool Status)</td></tr>
+<tr class="memdesc:abde6875850650aacd217217377d6d343"><td class="mdescLeft">&#160;</td><td class="mdescRight">"YES" or "NO"  <br /></td></tr>
 <tr class="memitem:a48935dcf40d74fb4c8a7d5610e68e654" id="r_a48935dcf40d74fb4c8a7d5610e68e654"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48935dcf40d74fb4c8a7d5610e68e654">toText_enabledDisabled</a> (bool Status)</td></tr>
+<tr class="memdesc:a48935dcf40d74fb4c8a7d5610e68e654"><td class="mdescLeft">&#160;</td><td class="mdescRight">"ENABLED" or "DISABLED"  <br /></td></tr>
 <tr class="memitem:a492a2ae3686677ea9d151e5a74579563" id="r_a492a2ae3686677ea9d151e5a74579563"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a492a2ae3686677ea9d151e5a74579563">toText_onOff</a> (bool Status)</td></tr>
+<tr class="memdesc:a492a2ae3686677ea9d151e5a74579563"><td class="mdescLeft">&#160;</td><td class="mdescRight">"ON" or "OFF"  <br /></td></tr>
 <tr class="memitem:a20cf8d8aa7d121c2e6c5115bcabc4de4" id="r_a20cf8d8aa7d121c2e6c5115bcabc4de4"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20cf8d8aa7d121c2e6c5115bcabc4de4">toText_onlineStatus</a> (bool Status)</td></tr>
+<tr class="memdesc:a20cf8d8aa7d121c2e6c5115bcabc4de4"><td class="mdescLeft">&#160;</td><td class="mdescRight">"ONLINE" or "OFFLINE"  <br /></td></tr>
 <tr class="memitem:a39438a6c7550ac60ea181f200f4f5a98" id="r_a39438a6c7550ac60ea181f200f4f5a98"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39438a6c7550ac60ea181f200f4f5a98">toText_onOffDisabled</a> (bool Enabled, bool OnStatus)</td></tr>
+<tr class="memdesc:a39438a6c7550ac60ea181f200f4f5a98"><td class="mdescLeft">&#160;</td><td class="mdescRight">"ON" or "OFF" when Enabled is true, "DISABLED" otherwise  <br /></td></tr>
 <tr class="memitem:a4e494d70f006864797c2fedc825c6969" id="r_a4e494d70f006864797c2fedc825c6969"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e494d70f006864797c2fedc825c6969">toText_waterPumpState</a> (<a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3e">WaterPumpStates</a> State)</td></tr>
+<tr class="memdesc:a4e494d70f006864797c2fedc825c6969"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a <a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3e" title="States of a water pump.">WaterPumpStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:a3b740dc4d27318ed952e743720a89e43" id="r_a3b740dc4d27318ed952e743720a89e43"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b740dc4d27318ed952e743720a89e43">toText_wasteReservoirStates</a> (<a class="el" href="Helpers_8h.html#a5dd4014c7749cdea920386bc6a5aa115">WasteReservoirStates</a> State)</td></tr>
+<tr class="memdesc:a3b740dc4d27318ed952e743720a89e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a <a class="el" href="Helpers_8h.html#a5dd4014c7749cdea920386bc6a5aa115" title="States of a waste reservoir.">WasteReservoirStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:acff9d4fa3ae46bc88ab3ceb5752320cc" id="r_acff9d4fa3ae46bc88ab3ceb5752320cc"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acff9d4fa3ae46bc88ab3ceb5752320cc">toText_pressurePumpState</a> (<a class="el" href="Helpers_8h.html#ae288d641b11001a563d0abc6db14356a">PressurePumpStates</a> State)</td></tr>
+<tr class="memdesc:acff9d4fa3ae46bc88ab3ceb5752320cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a <a class="el" href="Helpers_8h.html#ae288d641b11001a563d0abc6db14356a" title="States of a pressure pump.">PressurePumpStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:a5f42915bd4c2a64ba45457ca44a9536e" id="r_a5f42915bd4c2a64ba45457ca44a9536e"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f42915bd4c2a64ba45457ca44a9536e">toText_aeroTankState</a> (<a class="el" href="Helpers_8h.html#a0ab8c05e02c35040a837eaff4e4cb6ff">AeroTankStates</a> State)</td></tr>
+<tr class="memdesc:a5f42915bd4c2a64ba45457ca44a9536e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of an <a class="el" href="Helpers_8h.html#a0ab8c05e02c35040a837eaff4e4cb6ff" title="States of an aeroponics system that has a pressure tank.">AeroTankStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:a3a304f7195303475fa8b71c15994903b" id="r_a3a304f7195303475fa8b71c15994903b"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a304f7195303475fa8b71c15994903b">toText_aeroNoTankState</a> (<a class="el" href="Helpers_8h.html#a952fd937a2a5647df76a1155b6a97c10">AeroNoTankStates</a> State)</td></tr>
+<tr class="memdesc:a3a304f7195303475fa8b71c15994903b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of an <a class="el" href="Helpers_8h.html#a952fd937a2a5647df76a1155b6a97c10" title="States of an aeroponics system without a pressure tank.">AeroNoTankStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:afae7323eab6af86d824696fdd8cea7ef" id="r_afae7323eab6af86d824696fdd8cea7ef"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afae7323eab6af86d824696fdd8cea7ef">toText_hempyState</a> (<a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008">HempyStates</a> State)</td></tr>
+<tr class="memdesc:afae7323eab6af86d824696fdd8cea7ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a <a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008" title="States of a Hempy bucket.">HempyStates</a> value, "?" if unknown.  <br /></td></tr>
 <tr class="memitem:a982ab386700ad7c2fd6c75c8f8559988" id="r_a982ab386700ad7c2fd6c75c8f8559988"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a982ab386700ad7c2fd6c75c8f8559988">toText_lightState</a> (<a class="el" href="Helpers_8h.html#a4df48ed3c2cc27683d7fa31eedfb39b5">LightStates</a> State)</td></tr>
-<tr class="memdesc:a982ab386700ad7c2fd6c75c8f8559988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converting text to value.  <br /></td></tr>
+<tr class="memdesc:a982ab386700ad7c2fd6c75c8f8559988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a <a class="el" href="Helpers_8h.html#a4df48ed3c2cc27683d7fa31eedfb39b5" title="States of the light controller with PWM dimming.">LightStates</a> value ("OFF", "ON", "FADEIN"..), "?" if unknown.  <br /></td></tr>
 <tr class="memitem:ad59e718ae584720d74cd17c7259c8ccb" id="r_ad59e718ae584720d74cd17c7259c8ccb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad59e718ae584720d74cd17c7259c8ccb">toBool</a> (const char *Boolean)</td></tr>
+<tr class="memdesc:ad59e718ae584720d74cd17c7259c8ccb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text to boolean.  <br /></td></tr>
 <tr class="memitem:a6b36ea39544e15698846409fdea215c0" id="r_a6b36ea39544e15698846409fdea215c0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b36ea39544e15698846409fdea215c0">toInt</a> (const char *Integer)</td></tr>
+<tr class="memdesc:a6b36ea39544e15698846409fdea215c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text to int, 0 if the text is nullptr.  <br /></td></tr>
 <tr class="memitem:a55a32a787d11a915d14c8d4676973642" id="r_a55a32a787d11a915d14c8d4676973642"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55a32a787d11a915d14c8d4676973642">toFloat</a> (const char *Float)</td></tr>
+<tr class="memdesc:a55a32a787d11a915d14c8d4676973642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text to float, 0.0 if the text is nullptr.  <br /></td></tr>
 <tr class="memitem:a47403dd4f30c78294b4a80fb414d1ba6" id="r_a47403dd4f30c78294b4a80fb414d1ba6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47403dd4f30c78294b4a80fb414d1ba6">toInt</a> (const char *Integer, int Min, int Max)</td></tr>
 <tr class="memdesc:a47403dd4f30c78294b4a80fb414d1ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text to int, limited to Min..Max (safe to store in a smaller integer type).  <br /></td></tr>
 <tr class="memitem:abd308761c65912a15eb4cff96be95b0a" id="r_abd308761c65912a15eb4cff96be95b0a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd308761c65912a15eb4cff96be95b0a">toFloat</a> (const char *Float, float Min, float Max)</td></tr>
-<tr class="memdesc:abd308761c65912a15eb4cff96be95b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rounding numbers.  <br /></td></tr>
+<tr class="memdesc:abd308761c65912a15eb4cff96be95b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text to float, limited to Min..Max.  <br /></td></tr>
 <tr class="memitem:ab87d12f34b03560bcd3cf9b95a05fe05" id="r_ab87d12f34b03560bcd3cf9b95a05fe05"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab87d12f34b03560bcd3cf9b95a05fe05">roundToTenth</a> (int Number)</td></tr>
-<tr class="memdesc:ab87d12f34b03560bcd3cf9b95a05fe05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rounds to the nearest multiple of 10, a tie (5) rounds towards zero: 5 -&gt; 0, 6 -&gt; 10, -5 -&gt; 0, -6 -&gt; -10.  <br /></td></tr>
+<tr class="memdesc:ab87d12f34b03560bcd3cf9b95a05fe05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rounds to the nearest multiple of 10, a tie (5) rounds towards zero.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Implementation of the common helper functions declared in <a class="el" href="Helpers_8h.html" title="Set of common functions any class can use.">Helpers.h</a>. </p>
+<p>The public functions are documented in <a class="el" href="Helpers_8h.html" title="Set of common functions any class can use.">Helpers.h</a>, this file documents the file-local helpers and the implementation details. </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a81f9fa68d706b046996e6781bc7574b8" name="a81f9fa68d706b046996e6781bc7574b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a81f9fa68d706b046996e6781bc7574b8">&#9670;&#160;</a></span>getFreeMemory()</h2>
 
@@ -197,7 +244,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00004">4</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Gets the amount of free RAM. </p>
+<dl class="section return"><dt>Returns</dt><dd>Free bytes between the heap and the stack </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00010">10</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00055">MainModule::report()</a>.</p>
 <div class="dynheader">
@@ -227,15 +277,24 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>Suffix</em></span>&#160;)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>Suffix</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Buffer already full, (LongMessageLength - len) would be 0 or underflow</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00011">11</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Appends a JSON key-value pair to LongMessage. </p>
+<p>Adds <span class="tt">,"&lt;Key&gt;&lt;Suffix&gt;":"&lt;Value&gt;"</span> at the end of LongMessage. Nothing is added when the buffer is full. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Key</td><td>Name of the field, stored in flash: F("..") </td></tr>
+    <tr><td class="paramname">Value</td><td>Value of the field </td></tr>
+    <tr><td class="paramname">Suffix</td><td>Optional text appended to the key (for example a module or channel number) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00021">LongMessageLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00017">17</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00031">PowerSensorV3::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, and <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>.</p>
 <div class="dynheader">
@@ -261,9 +320,17 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00019">19</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Appends a space and a text to LongMessage. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Text</td><td>Text to append, truncated if it does not fit into LongMessage </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00021">LongMessageLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00025">25</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>.</p>
 <div class="dynheader">
@@ -293,14 +360,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>printf style append to LongMessage. </p>
-<p>printf style append to LongMessage, the format string has to be stored in flash: PSTR("..")</p>
-<p>Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow Conversions </p>
-<p>&lt; Buffer already full</p>
+<p>Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow. </p>
+<p>printf style append to LongMessage </p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00026">26</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00032">32</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00021">LongMessageLength</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, and <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, and <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>.</p>
 <div class="dynheader">
@@ -325,10 +390,17 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; °F to °C, 2 decimals</p>
-<p>&lt; °C to °F, 2 decimals</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00039">39</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Converts a temperature between °F and °C. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Value</td><td>Metric: temperature in °F. Imperial: temperature in °C </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Metric: temperature in °C. Imperial: temperature in °F </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00045">45</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
@@ -348,10 +420,17 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; psi to bar, 2 decimals</p>
-<p>&lt; bar to psi, 2 decimals</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00046">46</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Converts a pressure between psi and bar. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Value</td><td>Metric: pressure in psi. Imperial: pressure in bar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Metric: pressure in bar. Imperial: pressure in psi </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00052">52</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
@@ -371,10 +450,17 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; lbs to kg, 2 decimals</p>
-<p>&lt; kg to lbs, 2 decimals</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00053">53</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Converts a weight between lbs and kg. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Value</td><td>Metric: weight in lbs. Imperial: weight in kg </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Metric: weight in kg. Imperial: weight in lbs </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00059">59</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
@@ -395,11 +481,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Upper limit of the weight settings in the current unit (kg / lbs). </p>
+<p>Upper limit of the weight settings. </p>
+<p>Upper limit of the weight settings in the current unit (kg / lbs).</p>
+<dl class="section return"><dt>Returns</dt><dd>MaxWeightMetric (kg) or MaxWeightImperial (lbs), depending on the Metric setting </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00060">60</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00069">69</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Settings_8h_source.html#l00042">MaxWeightImperial</a>, <a class="el" href="Settings_8h_source.html#l00041">MaxWeightMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
+<p class="reference">References <a class="el" href="Settings_8h_source.html#l00060">MaxWeightImperial</a>, <a class="el" href="Settings_8h_source.html#l00059">MaxWeightMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>.</p>
 <div class="dynheader">
@@ -425,11 +513,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs). </p>
+<p>Upper limit of the watering increment, evaporation and drain targets. </p>
+<p>Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs).</p>
+<dl class="section return"><dt>Returns</dt><dd>MaxSmallWeightMetric (kg) or MaxSmallWeightImperial (lbs), depending on the Metric setting </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00061">61</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00074">74</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Settings_8h_source.html#l00044">MaxSmallWeightImperial</a>, <a class="el" href="Settings_8h_source.html#l00043">MaxSmallWeightMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
+<p class="reference">References <a class="el" href="Settings_8h_source.html#l00062">MaxSmallWeightImperial</a>, <a class="el" href="Settings_8h_source.html#l00061">MaxSmallWeightMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>.</p>
 <div class="dynheader">
@@ -455,12 +545,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Text formatting. </p>
-<p>Upper limit of the pressure settings in the current unit (bar / psi). </p>
+<p>Upper limit of the pressure settings. </p>
+<p>Upper limit of the pressure settings in the current unit (bar / psi).</p>
+<dl class="section return"><dt>Returns</dt><dd>MaxPressureMetric (bar) or MaxPressureImperial (psi), depending on the Metric setting </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00062">62</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00079">79</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Settings_8h_source.html#l00046">MaxPressureImperial</a>, <a class="el" href="Settings_8h_source.html#l00045">MaxPressureMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
+<p class="reference">References <a class="el" href="Settings_8h_source.html#l00064">MaxPressureImperial</a>, <a class="el" href="Settings_8h_source.html#l00063">MaxPressureMetric</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>.</p>
 <div class="dynheader">
@@ -495,11 +586,17 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Copies a state name from Flash into its own buffer, leaving ShortMessage untouched. </p>
-<p>&lt; Longest label: BYPASSCLOSE (11 characters)</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">FlashText</td><td>Text stored in flash: F("..") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to a static 16 byte label buffer, overwritten by the next call. Longest label: BYPASSCLOSE (11 characters) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00067">67</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00087">87</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00315">toText_aeroNoTankState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00290">toText_aeroTankState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00226">toText_enabledDisabled()</a>, <a class="el" href="Helpers_8cpp_source.html#l00336">toText_hempyState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00355">toText_lightState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00228">toText_onlineStatus()</a>, <a class="el" href="Helpers_8cpp_source.html#l00227">toText_onOff()</a>, <a class="el" href="Helpers_8cpp_source.html#l00230">toText_onOffDisabled()</a>, <a class="el" href="Helpers_8cpp_source.html#l00265">toText_pressurePumpState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00250">toText_wasteReservoirStates()</a>, <a class="el" href="Helpers_8cpp_source.html#l00235">toText_waterPumpState()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00225">toText_yesNo()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00342">toText_aeroNoTankState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00317">toText_aeroTankState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00253">toText_enabledDisabled()</a>, <a class="el" href="Helpers_8cpp_source.html#l00363">toText_hempyState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00382">toText_lightState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00255">toText_onlineStatus()</a>, <a class="el" href="Helpers_8cpp_source.html#l00254">toText_onOff()</a>, <a class="el" href="Helpers_8cpp_source.html#l00257">toText_onOffDisabled()</a>, <a class="el" href="Helpers_8cpp_source.html#l00292">toText_pressurePumpState()</a>, <a class="el" href="Helpers_8cpp_source.html#l00277">toText_wasteReservoirStates()</a>, <a class="el" href="Helpers_8cpp_source.html#l00262">toText_waterPumpState()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00252">toText_yesNo()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -536,13 +633,20 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Writes a float with two decimals and a unit into ShortMessage. </p>
-<p>&lt; Same as <a class="el" href="#a0692e3a6aaa18f4af65088299fe040c4">toText(float)</a>: an invalid reading is reported as -1 instead of "nan"</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Number</td><td>Number to write, an invalid (NaN) number is reported as -1 </td></tr>
+    <tr><td class="paramname">Unit</td><td>Unit appended after the number, stored in flash: F("..") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to ShortMessage </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00075">75</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00099">99</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00215">toText_distance()</a>, <a class="el" href="Helpers_8cpp_source.html#l00221">toText_milisecond()</a>, <a class="el" href="Helpers_8cpp_source.html#l00219">toText_minute()</a>, <a class="el" href="Helpers_8cpp_source.html#l00217">toText_percentage()</a>, <a class="el" href="Helpers_8cpp_source.html#l00218">toText_percentage()</a>, <a class="el" href="Helpers_8cpp_source.html#l00213">toText_pressure()</a>, <a class="el" href="Helpers_8cpp_source.html#l00220">toText_second()</a>, <a class="el" href="Helpers_8cpp_source.html#l00216">toText_TDS()</a>, <a class="el" href="Helpers_8cpp_source.html#l00212">toText_temp()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00214">toText_weight()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00242">toText_distance()</a>, <a class="el" href="Helpers_8cpp_source.html#l00248">toText_milisecond()</a>, <a class="el" href="Helpers_8cpp_source.html#l00246">toText_minute()</a>, <a class="el" href="Helpers_8cpp_source.html#l00244">toText_percentage()</a>, <a class="el" href="Helpers_8cpp_source.html#l00245">toText_percentage()</a>, <a class="el" href="Helpers_8cpp_source.html#l00240">toText_pressure()</a>, <a class="el" href="Helpers_8cpp_source.html#l00247">toText_second()</a>, <a class="el" href="Helpers_8cpp_source.html#l00243">toText_TDS()</a>, <a class="el" href="Helpers_8cpp_source.html#l00239">toText_temp()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00241">toText_weight()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -579,10 +683,18 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Writes an integer and a unit into ShortMessage. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Number</td><td>Number to write </td></tr>
+    <tr><td class="paramname">Unit</td><td>Unit appended after the number, stored in flash: F("..") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to ShortMessage </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00085">85</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00113">113</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
 
 </div>
 </div>
@@ -600,13 +712,21 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Not every external library supports __FlashStringHelper, this converts it to a RAM stored char *</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00092">92</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Copies a flash stored text into ShortMessage. </p>
+<p>Not every external library supports __FlashStringHelper, this converts it to a RAM stored char * </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">FlashText</td><td>Text stored in flash: F("..") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to ShortMessage </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00120">120</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00068">Fan::fanSpeedText()</a>, <a class="el" href="Lights_8cpp_source.html#l00185">Lights::getBrightnessText()</a>, <a class="el" href="Lights_8cpp_source.html#l00186">Lights::getCurrentBrightnessText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00048">PowerSensorV3::getCurrentText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00032">LightSensor::getDarkText()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00103">MainModule::getDayModeText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00105">Module_Web::getDebugText()</a>, <a class="el" href="Sound_8cpp_source.html#l00091">Sound::getEnabledStateText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00046">PowerSensorV3::getEnergyText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00049">PowerSensorV3::getFrequencyText()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00048">DHTSensor::getHumidityText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00122">Module_Web::getMetricText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00050">PowerSensorV3::getPowerFactorText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00045">PowerSensorV3::getPowerText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00033">LightSensor::getReadingText()</a>, <a class="el" href="AirPump_8cpp_source.html#l00056">AirPump::getStateText()</a>, <a class="el" href="Lights_8cpp_source.html#l00181">Lights::getStatusText()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00038">DHTSensor::getTempText()</a>, <a class="el" href="Lights_8cpp_source.html#l00182">Lights::getTimerOnOffText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00047">PowerSensorV3::getVoltageText()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="Helpers_8cpp_source.html#l00130">toText()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00149">toText()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Fan_8cpp_source.html#l00068">Fan::fanSpeedText()</a>, <a class="el" href="Lights_8cpp_source.html#l00185">Lights::getBrightnessText()</a>, <a class="el" href="Lights_8cpp_source.html#l00186">Lights::getCurrentBrightnessText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00048">PowerSensorV3::getCurrentText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00032">LightSensor::getDarkText()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00103">MainModule::getDayModeText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00105">Module_Web::getDebugText()</a>, <a class="el" href="Sound_8cpp_source.html#l00091">Sound::getEnabledStateText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00046">PowerSensorV3::getEnergyText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00049">PowerSensorV3::getFrequencyText()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00048">DHTSensor::getHumidityText()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00122">Module_Web::getMetricText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00050">PowerSensorV3::getPowerFactorText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00045">PowerSensorV3::getPowerText()</a>, <a class="el" href="LightSensor_8cpp_source.html#l00033">LightSensor::getReadingText()</a>, <a class="el" href="AirPump_8cpp_source.html#l00056">AirPump::getStateText()</a>, <a class="el" href="Lights_8cpp_source.html#l00181">Lights::getStatusText()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00038">DHTSensor::getTempText()</a>, <a class="el" href="Lights_8cpp_source.html#l00182">Lights::getTimerOnOffText()</a>, <a class="el" href="PowerSensorV3_8cpp_source.html#l00047">PowerSensorV3::getVoltageText()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00028">AeroModule_Web::report()</a>, <a class="el" href="DHTSensor_8cpp_source.html#l00012">DHTSensor::report()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00023">ReservoirModule_Web::report()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00031">reportBucket()</a>, <a class="el" href="AeroModule__Web_8cpp_source.html#l00230">AeroModule_Web::sendCommand()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00247">HempyModule_Web::sendCommand()</a>, <a class="el" href="ReservoirModule__Web_8cpp_source.html#l00096">ReservoirModule_Web::sendCommand()</a>, <a class="el" href="Helpers_8cpp_source.html#l00158">toText()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00177">toText()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -630,7 +750,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00098">98</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Integer to text. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00126">126</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -651,7 +773,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00104">104</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Long integer to text. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00132">132</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -672,7 +796,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00110">110</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Unsigned long integer to text. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00138">138</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -693,7 +819,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00116">116</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Unsigned integer to text. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00144">144</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -713,9 +841,10 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Minimum 4 characters, 2 decimals</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00122">122</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Float to text with 2 decimals, an invalid (NaN) number is reported as -1.00. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00150">150</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -736,9 +865,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00130">130</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Double to text with 2 decimals, same as the float version. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00092">toText()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00158">158</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -761,9 +892,17 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Minimum 8 characters, 6 decimals</p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00135">135</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Float to text with 6 decimals. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Number</td><td>Number to convert, an invalid (NaN) number is reported as -1 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to ShortMessage </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00163">163</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>.</p>
 
@@ -793,9 +932,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00143">143</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Two integers joined by a separator, example: toText(1, "/", 2) gives "1/2". </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00171">171</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
 
 </div>
 </div>
@@ -823,9 +964,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00149">149</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Two floats (2 decimals) joined by a separator. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>, <a class="el" href="Helpers_8cpp_source.html#l00092">toText()</a>, and <a class="el" href="Settings_8h_source.html#l00019">WordLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00177">177</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>, <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>, and <a class="el" href="Settings_8h_source.html#l00028">WordLength</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -858,10 +1001,18 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Parses "hhmm" (example: 0420). </p>
-<p>Returns false and leaves Hour and Minute untouched on invalid input </p>
+<p>Parses a time given as "hhmm" (example: 0420). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Text</td><td>Null terminated text, exactly 4 digits </td></tr>
+    <tr><td class="paramname">Hour</td><td>[out] Hour (0-23). Left untouched when the input is invalid </td></tr>
+    <tr><td class="paramname">Minute</td><td>[out] Minute (0-59). Left untouched when the input is invalid </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the text was a valid time, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00160">160</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00187">187</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="Lights_8cpp_source.html#l00143">Lights::setOffTime()</a>, and <a class="el" href="Lights_8cpp_source.html#l00133">Lights::setOnTime()</a>.</p>
 <div class="dynheader">
@@ -891,11 +1042,19 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Numbers to text - result is in ShortMessage. </p>
+<p>Parses a time sync command: "TIME:" followed by 6 numbers separated by colons. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Text</td><td>Null terminated command text, for example "TIME:2026:12:19:14:30:05" </td></tr>
+    <tr><td class="paramname">Values</td><td>[out] The 6 parsed numbers in the order they appear in the command. Each number can have up to 4 digits </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the command was valid, false otherwise. Values may be partially written when false is returned </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00178">178</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00205">205</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00196">readEspSerial()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00281">readEspSerial()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -923,9 +1082,19 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00206">206</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Time to text in hh:mm format. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Hour</td><td>Hour (0-23) </td></tr>
+    <tr><td class="paramname">Minute</td><td>Minute (0-59) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to ShortMessage, example: "04:20" </dd></dl>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00020">ShortMessageLength</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00233">233</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00027">ShortMessage</a>, and <a class="el" href="Settings_8h_source.html#l00029">ShortMessageLength</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="Lights_8cpp_source.html#l00184">Lights::getOffTimeText()</a>, and <a class="el" href="Lights_8cpp_source.html#l00183">Lights::getOnTimeText()</a>.</p>
 <div class="dynheader">
@@ -951,9 +1120,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00212">212</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Temperature with a unit: °C or °F, depending on the Metric setting. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00239">239</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -977,9 +1148,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00213">213</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Pressure with a unit: bar or psi, depending on the Metric setting. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00240">240</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1003,9 +1176,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00214">214</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Weight with a unit: kg or lbs, depending on the Metric setting. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00241">241</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1029,9 +1204,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00215">215</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Distance with a unit: cm or inch, depending on the Metric setting. </p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00242">242</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1055,11 +1232,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Status and state names - result is in the label buffer. </p>
+<p>Total dissolved solids with the "ppm" unit. </p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00216">216</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00243">243</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1083,9 +1260,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00217">217</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Float with a % sign. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00244">244</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1109,9 +1288,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00218">218</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Integer with a % sign. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00245">245</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1135,9 +1316,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00219">219</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Integer with the "min" unit. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00246">246</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1161,9 +1344,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00220">220</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Integer with the "sec" unit. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00247">247</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1187,11 +1372,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Status and state names. </p>
+<p>Integer with the "ms" unit. </p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00221">221</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00248">248</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00075">withUnit()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00099">withUnit()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1215,9 +1400,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00225">225</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>"YES" or "NO" </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00252">252</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="LightSensor_8cpp_source.html#l00032">LightSensor::getDarkText()</a>.</p>
 <div class="dynheader">
@@ -1248,9 +1435,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00226">226</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>"ENABLED" or "DISABLED" </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00253">253</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="420Module__Web_8cpp_source.html#l00094">Module_Web::setDebug()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00110">Module_Web::setMetric()</a>, <a class="el" href="Sound_8cpp_source.html#l00051">Sound::setSoundOnOff()</a>, and <a class="el" href="Lights_8cpp_source.html#l00121">Lights::setTimerOnOff()</a>.</p>
 <div class="dynheader">
@@ -1281,11 +1470,13 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00227">227</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>"ON" or "OFF" </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00254">254</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Lights_8cpp_source.html#l00050">Lights::setLightOnOff()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::setState()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00230">toText_onOffDisabled()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Lights_8cpp_source.html#l00050">Lights::setLightOnOff()</a>, <a class="el" href="AirPump_8cpp_source.html#l00042">AirPump::setState()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00257">toText_onOffDisabled()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1314,9 +1505,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00228">228</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>"ONLINE" or "OFFLINE" </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00255">255</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1344,9 +1537,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00230">230</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>"ON" or "OFF" when Enabled is true, "DISABLED" otherwise </p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00227">toText_onOff()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00257">257</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00254">toText_onOff()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1370,9 +1565,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00235">235</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of a <a class="el" href="Helpers_8h.html#a5b33d345639b147753546ed45e6f8c3e" title="States of a water pump.">WaterPumpStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00022">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00022">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00022">RUNNING</a>, and <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00262">262</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00035">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00036">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00037">RUNNING</a>, and <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1396,9 +1593,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00250">250</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of a <a class="el" href="Helpers_8h.html#a5dd4014c7749cdea920386bc6a5aa115" title="States of a waste reservoir.">WasteReservoirStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00021">FULL</a>, <a class="el" href="Helpers_8h_source.html#l00021">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00021">RESERVED</a>, and <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00277">277</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00027">FULL</a>, <a class="el" href="Helpers_8h_source.html#l00028">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00029">RESERVED</a>, and <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1422,9 +1621,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00265">265</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of a <a class="el" href="Helpers_8h.html#ae288d641b11001a563d0abc6db14356a" title="States of a pressure pump.">PressurePumpStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00024">BLOWOFF</a>, <a class="el" href="Helpers_8h_source.html#l00024">BYPASSCLOSE</a>, <a class="el" href="Helpers_8h_source.html#l00024">BYPASSOPEN</a>, <a class="el" href="Helpers_8h_source.html#l00024">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00024">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00024">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00024">PRIMING</a>, <a class="el" href="Helpers_8h_source.html#l00024">RUNNING</a>, and <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00292">292</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00057">BLOWOFF</a>, <a class="el" href="Helpers_8h_source.html#l00059">BYPASSCLOSE</a>, <a class="el" href="Helpers_8h_source.html#l00060">BYPASSOPEN</a>, <a class="el" href="Helpers_8h_source.html#l00053">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00054">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00058">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00055">PRIMING</a>, <a class="el" href="Helpers_8h_source.html#l00056">RUNNING</a>, and <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1448,9 +1649,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00290">290</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of an <a class="el" href="Helpers_8h.html#a0ab8c05e02c35040a837eaff4e4cb6ff" title="States of an aeroponics system that has a pressure tank.">AeroTankStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00025">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00025">DRAIN</a>, <a class="el" href="Helpers_8h_source.html#l00025">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00025">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00025">REFILL</a>, <a class="el" href="Helpers_8h_source.html#l00025">RELEASE</a>, <a class="el" href="Helpers_8h_source.html#l00025">SPRAY</a>, <a class="el" href="Helpers_8h_source.html#l00025">STOPSPRAY</a>, and <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00317">317</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00066">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00072">DRAIN</a>, <a class="el" href="Helpers_8h_source.html#l00067">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00073">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00071">REFILL</a>, <a class="el" href="Helpers_8h_source.html#l00070">RELEASE</a>, <a class="el" href="Helpers_8h_source.html#l00068">SPRAY</a>, <a class="el" href="Helpers_8h_source.html#l00069">STOPSPRAY</a>, and <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1474,9 +1677,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00315">315</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of an <a class="el" href="Helpers_8h.html#a952fd937a2a5647df76a1155b6a97c10" title="States of an aeroponics system without a pressure tank.">AeroNoTankStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00026">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00026">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00026">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00026">PRIMING</a>, <a class="el" href="Helpers_8h_source.html#l00026">RELEASE</a>, <a class="el" href="Helpers_8h_source.html#l00026">SPRAY</a>, and <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00342">342</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00079">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00080">IDLE</a>, <a class="el" href="Helpers_8h_source.html#l00084">MIX</a>, <a class="el" href="Helpers_8h_source.html#l00081">PRIMING</a>, <a class="el" href="Helpers_8h_source.html#l00083">RELEASE</a>, <a class="el" href="Helpers_8h_source.html#l00082">SPRAY</a>, and <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1500,9 +1705,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00336">336</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Name of a <a class="el" href="Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008" title="States of a Hempy bucket.">HempyStates</a> value, "?" if unknown. </p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00023">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00023">DRAINING</a>, <a class="el" href="Helpers_8h_source.html#l00023">DRY</a>, <a class="el" href="Helpers_8h_source.html#l00023">IDLE</a>, <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>, and <a class="el" href="Helpers_8h_source.html#l00023">WATERING</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00363">363</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00043">DISABLED</a>, <a class="el" href="Helpers_8h_source.html#l00046">DRAINING</a>, <a class="el" href="Helpers_8h_source.html#l00047">DRY</a>, <a class="el" href="Helpers_8h_source.html#l00044">IDLE</a>, <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>, and <a class="el" href="Helpers_8h_source.html#l00045">WATERING</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1526,12 +1733,11 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Converting text to value. </p>
-<p>Text to values. </p>
+<p>Name of a <a class="el" href="Helpers_8h.html#a4df48ed3c2cc27683d7fa31eedfb39b5" title="States of the light controller with PWM dimming.">LightStates</a> value ("OFF", "ON", "FADEIN"..), "?" if unknown. </p>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00355">355</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00382">382</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00027">DIMMED</a>, <a class="el" href="Helpers_8h_source.html#l00027">FADEIN</a>, <a class="el" href="Helpers_8h_source.html#l00027">FADEOUT</a>, <a class="el" href="Helpers_8cpp_source.html#l00067">toLabel()</a>, <a class="el" href="Helpers_8h_source.html#l00027">TURNEDOFF</a>, and <a class="el" href="Helpers_8h_source.html#l00027">TURNEDON</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8h_source.html#l00094">DIMMED</a>, <a class="el" href="Helpers_8h_source.html#l00092">FADEIN</a>, <a class="el" href="Helpers_8h_source.html#l00093">FADEOUT</a>, <a class="el" href="Helpers_8cpp_source.html#l00087">toLabel()</a>, <a class="el" href="Helpers_8h_source.html#l00090">TURNEDOFF</a>, and <a class="el" href="Helpers_8h_source.html#l00091">TURNEDON</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="Lights_8cpp_source.html#l00189">Lights::getStateText()</a>.</p>
 <div class="dynheader">
@@ -1562,7 +1768,16 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00376">376</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Text to boolean. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Boolean</td><td>Text to convert (case insensitive), can be nullptr </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true for "on", "1", "true" or "yes", false for anything else </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00403">403</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AirPump__Web_8cpp_source.html#l00009">AirPump_Web::commandEvent()</a>, <a class="el" href="Lights__Web_8cpp_source.html#l00009">Lights_Web::commandEvent()</a>, and <a class="el" href="Sound__Web_8cpp_source.html#l00019">Sound_Web::commandEvent()</a>.</p>
 <div class="dynheader">
@@ -1588,7 +1803,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00384">384</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Text to int, 0 if the text is nullptr. </p>
+
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00411">411</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>, and <a class="el" href="Lights__Web_8cpp_source.html#l00009">Lights_Web::commandEvent()</a>.</p>
 <div class="dynheader">
@@ -1614,9 +1831,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00386">386</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p>Text to float, 0.0 if the text is nullptr. </p>
 
-<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00398">toFloat()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00413">413</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="AeroModule__Web_8cpp_source.html#l00055">AeroModule_Web::commandEvent()</a>, <a class="el" href="HempyModule__Web_8cpp_source.html#l00058">HempyModule_Web::commandEvent()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00425">toFloat()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1650,8 +1869,17 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Text to int, limited to Min..Max (safe to store in a smaller integer type). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Integer</td><td>Text to convert, can be nullptr (treated as 0) </td></tr>
+    <tr><td class="paramname">Min</td><td>Lowest value returned </td></tr>
+    <tr><td class="paramname">Max</td><td>Highest value returned </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The converted number, limited to Min..Max </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00388">388</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00415">415</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
 </div>
 </div>
@@ -1674,17 +1902,25 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>Max</em></span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>Max</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0e9f</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rounding numbers. </p>
 <p>Text to float, limited to Min..Max. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Float</td><td>Text to convert, can be nullptr (treated as 0.0) </td></tr>
+    <tr><td class="paramname">Min</td><td>Lowest value returned (also returned for an invalid number) </td></tr>
+    <tr><td class="paramname">Max</td><td>Highest value returned </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The converted number, limited to Min..Max </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00398">398</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00425">425</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00386">toFloat()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00413">toFloat()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1708,13 +1944,20 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Rounds to the nearest multiple of 10, a tie (5) rounds towards zero: 5 -&gt; 0, 6 -&gt; 10, -5 -&gt; 0, -6 -&gt; -10. </p>
+<p>Rounds to the nearest multiple of 10, a tie (5) rounds towards zero. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Number</td><td>Number to round </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Rounded number, examples: 5 -&gt; 0, 6 -&gt; 10, -5 -&gt; 0, -6 -&gt; -10 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00411">411</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Helpers_8cpp_source.html#l00437">437</a> of file <a class="el" href="Helpers_8cpp_source.html">Helpers.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00411">roundToTenth()</a>.</p>
+<p class="reference">References <a class="el" href="Helpers_8cpp_source.html#l00437">roundToTenth()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00411">roundToTenth()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Helpers_8cpp_source.html#l00437">roundToTenth()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

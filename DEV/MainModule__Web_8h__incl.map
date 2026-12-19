@@ -10,7 +10,7 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="545,124,548,174,548,219,530,322,508,405,504,402,525,321,543,218,543,174,542,128"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="682,182,735,210"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="570,124,671,174,665,175,569,129"/>
-<area shape="rect" id="Node000006" href="$Settings_8h.html" title=" " alt="" coords="34,418,145,445"/>
+<area shape="rect" id="Node000006" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="34,418,145,445"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="470,118,351,126,212,138,93,155,52,165,31,176,15,202,9,231,10,262,17,294,44,355,73,404,68,405,39,358,12,296,5,263,3,230,10,200,28,172,50,160,92,149,211,133,350,121,475,115"/>
 <area shape="rect" id="Node000007" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="291,342,387,370"/>
 <area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="544,124,539,170,532,196,520,220,489,258,452,290,415,317,380,337,378,332,412,312,449,286,485,254,515,217,527,194,534,169,541,128"/>
@@ -24,7 +24,7 @@
 <area shape="poly" id="edge13_Node000007_Node000006" title=" " alt="" coords="293,372,150,415,148,410,296,368"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="298,418,380,445"/>
 <area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="341,368,341,403,337,401,337,372"/>
-<area shape="rect" id="Node000009" href="$SerialLog_8h.html" title=" " alt="" coords="169,418,274,445"/>
+<area shape="rect" id="Node000009" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="169,418,274,445"/>
 <area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="320,369,256,412,254,407,316,371"/>
 <area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="223,444,224,479,219,476,220,448"/>
 <area shape="rect" id="Node000011" href="$420Common_8h.html" title=" " alt="" coords="114,266,329,294"/>

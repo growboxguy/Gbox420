@@ -1,5 +1,5 @@
 <map id="toText_lightState" name="toText_lightState">
-<area shape="rect" id="Node000001" title="Text to values." alt="" coords="204,5,335,33"/>
+<area shape="rect" id="Node000001" title="Name of a LightStates value (&quot;OFF&quot;, &quot;ON&quot;, &quot;FADEIN&quot;..), &quot;?&quot; if unknown." alt="" coords="204,5,335,33"/>
 <area shape="rect" id="Node000002" href="$classLights.html#a086687f7b443a0cc4434650636f02b27" title="Helpers." alt="" coords="5,5,156,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,19,156,22,156,17,191,19"/>
 </map>

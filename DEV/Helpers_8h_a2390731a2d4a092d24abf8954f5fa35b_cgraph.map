@@ -1,5 +1,5 @@
 <map id="toText_TDS" name="toText_TDS">
-<area shape="rect" id="Node000001" title="Status and state names &#45; result is in the label buffer." alt="" coords="5,5,100,33"/>
+<area shape="rect" id="Node000001" title="Total dissolved solids with the &quot;ppm&quot; unit." alt="" coords="5,5,100,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="148,5,224,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,17,135,19,130,19,100,22"/>
 </map>

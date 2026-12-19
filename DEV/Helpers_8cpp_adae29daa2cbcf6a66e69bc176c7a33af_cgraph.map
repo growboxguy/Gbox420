@@ -1,5 +1,5 @@
 <map id="toText_milisecond" name="toText_milisecond">
-<area shape="rect" id="Node000001" title="Status and state names." alt="" coords="5,5,145,33"/>
+<area shape="rect" id="Node000001" title="Integer with the &quot;ms&quot; unit." alt="" coords="5,5,145,33"/>
 <area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="193,5,269,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,17,180,19,175,19,145,22"/>
 </map>

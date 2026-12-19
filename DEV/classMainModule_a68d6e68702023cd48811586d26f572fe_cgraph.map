@@ -6,9 +6,9 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,183,187,140,263,95,283,89,279,93,266,100,190,145,132,187"/>
 <area shape="rect" id="Node000004" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="273,211,431,238"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,208,259,213,255,216,218,213"/>
-<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="526,185,625,213"/>
+<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="526,185,625,213"/>
 <area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="217,197,512,197,509,201,218,202"/>
-<area shape="rect" id="Node000007" href="$Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" title="Store the sketch default settings in EEPROM." alt="" coords="291,109,413,137"/>
+<area shape="rect" id="Node000007" href="$Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" title="Store the sketch default settings in the EEPROM and restart the sketch." alt="" coords="291,109,413,137"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="156,182,292,140,289,144,159,187"/>
 <area shape="rect" id="Node000009" href="$classMainModule.html#a2854b076b632e6e26a6ea3258d3ecd8a" title="Refreshes all components and sends their status to the Serial outputrefresh_Minute." alt="" coords="278,419,426,446"/>
 <area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="127,211,267,352,326,408,320,408,263,356,125,216"/>
@@ -20,7 +20,7 @@
 <area shape="rect" id="Node000006" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="762,185,854,213"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="625,197,749,198,744,200,626,202"/>
 <area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="395,135,521,179,516,181,395,140"/>
-<area shape="rect" id="Node000008" href="$Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" title="Store settings in EEPROM &#45; Only updates changed bytes." alt="" coords="523,109,628,137"/>
+<area shape="rect" id="Node000008" href="$Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" title="Store the settings in the EEPROM." alt="" coords="523,109,628,137"/>
 <area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="413,121,510,122,505,124,414,126"/>
 <area shape="rect" id="Node000010" href="$classModule.html#a4919fab3f319c503da8423c144d30b43" title="Calls refresh_Minute() on every subscribed component." alt="" coords="510,393,641,421"/>
 <area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="425,422,497,416,492,417,426,427"/>
@@ -37,7 +37,7 @@
 <area shape="poly" id="edge18_Node000016_Node000005" title=" " alt="" coords="403,260,438,247,486,223,514,216,509,218,488,228,440,252,406,264"/>
 <area shape="rect" id="Node000017" href="$classModule.html#a968e188d99c28e44f18adee34fd3b70a" title=" " alt="" coords="506,237,645,265"/>
 <area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="439,264,493,260,488,262,440,269"/>
-<area shape="rect" id="Node000018" href="$Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title=" " alt="" coords="487,289,664,317"/>
+<area shape="rect" id="Node000018" href="$Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="487,289,664,317"/>
 <area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="439,284,474,290,469,291,440,290"/>
 <area shape="rect" id="Node000019" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="773,289,843,317"/>
 <area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="664,301,760,303,755,304,665,306"/>

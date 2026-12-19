@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" target="_top" xlink:title="Parses &quot;hhmm&quot; (example: 0420).">
+<g id="a_Node000002"><a xlink:href="Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" target="_top" xlink:title="Parses a time given as &quot;hhmm&quot; (example: 0420).">
 <polygon fill="white" stroke="#666666" points="231.12,-137.75 163.38,-137.75 163.38,-117 231.12,-117 231.12,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="197.25" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">parseTime</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000006"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="382.88,-59.75 308.38,-59.75 308.38,-39 382.88,-39 382.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="345.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>

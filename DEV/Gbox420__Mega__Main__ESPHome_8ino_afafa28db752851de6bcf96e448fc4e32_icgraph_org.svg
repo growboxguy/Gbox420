@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Request current time from ESPHome.">
+<g id="a_Node000001"><a xlink:title="Request the current time from ESPHome.">
 <polygon fill="#999999" stroke="#666666" points="234.75,-20.75 171.5,-20.75 171.5,0 234.75,0 234.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="203.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">syncTime</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" target="_top" xlink:title="Thread function, runs every minute.">
 <polygon fill="white" stroke="#666666" points="135.5,-39.75 79,-39.75 79,-19 135.5,-19 135.5,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="107.25" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">run1min</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" target="_top" xlink:title="Arduino setup function: runs once after power&#45;up or reset.">
 <polygon fill="white" stroke="#666666" points="43,-20.75 0,-20.75 0,0 43,0 43,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="21.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">setup</text>
 </a>

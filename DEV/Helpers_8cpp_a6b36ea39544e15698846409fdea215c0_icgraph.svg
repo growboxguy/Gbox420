@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Text to int, 0 if the text is nullptr.">
 <polygon fill="#999999" stroke="#666666" points="257.75,-65.75 219.25,-65.75 219.25,-45 257.75,-45 257.75,-65.75"/>
 <text xml:space="preserve" text-anchor="middle" x="238.5" y="-52.25" font-family="Helvetica,sans-Serif" font-size="10.00">toInt</text>
 </a>

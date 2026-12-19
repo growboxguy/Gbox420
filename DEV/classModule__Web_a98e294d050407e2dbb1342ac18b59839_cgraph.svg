@@ -104,7 +104,7 @@ var sectionId = 'dynsection-7';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a Flash string, e.g.">
+<g id="a_Node000004"><a xlink:href="SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" target="_top" xlink:title="Logs a text stored in Flash memory.">
 <polygon fill="white" stroke="#666666" points="502.75,-27.12 428.25,-27.12 428.25,-6.38 502.75,-6.38 502.75,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="465.5" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">logToSerials</text>
 </a>

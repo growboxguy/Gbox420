@@ -10,14 +10,14 @@
 <area shape="poly" id="edge25_Node000002_Node000011" title=" " alt="" coords="183,141,210,343,205,343,181,146"/>
 <area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title=" " alt="" coords="218,191,425,235"/>
 <area shape="poly" id="edge26_Node000002_Node000014" title=" " alt="" coords="202,141,273,181,268,183,203,146"/>
-<area shape="rect" id="Node000016" href="$WirelessCommands__Aero_8h.html" title=" " alt="" coords="105,452,268,496"/>
+<area shape="rect" id="Node000016" href="$WirelessCommands__Aero_8h.html" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive..." alt="" coords="105,452,268,496"/>
 <area shape="poly" id="edge29_Node000002_Node000016" title=" " alt="" coords="167,146,134,189,94,255,79,291,71,329,72,367,84,402,100,424,123,443,118,445,97,428,79,405,66,368,66,329,74,290,89,252,130,186,169,141"/>
 <area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="438,313,417,334,396,360,382,392,373,425,364,493,363,556,366,606,362,603,358,556,358,493,368,424,377,390,391,358,413,330,442,310"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="602,696,686,723"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="533,302,644,321,705,336,764,356,826,376,881,392,904,403,922,420,933,442,937,472,937,560,936,609,928,629,911,650,875,669,820,685,701,705,701,699,819,680,873,664,908,646,923,626,930,608,932,559,932,473,928,444,918,423,901,408,879,397,825,381,762,362,703,341,643,326,534,308"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="405,368,459,395"/>
 <area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="459,309,444,354,440,351,456,314"/>
-<area shape="rect" id="Node000007" href="$Settings_8h.html" title=" " alt="" coords="788,620,898,648"/>
+<area shape="rect" id="Node000007" href="$Settings_8h.html" title="Default settings for each component within the module." alt="" coords="788,620,898,648"/>
 <area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="533,305,644,325,693,340,726,357,753,384,776,416,795,449,810,485,831,552,841,606,837,604,826,553,805,486,790,452,771,418,749,388,722,361,691,345,642,331,534,310"/>
 <area shape="rect" id="Node000008" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="596,544,692,572"/>
 <area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="533,304,631,324,673,339,699,357,711,379,716,402,714,426,709,451,689,496,665,534,662,530,684,494,704,449,709,425,710,402,706,381,695,361,671,344,630,329,533,310"/>
@@ -30,7 +30,7 @@
 <area shape="poly" id="edge15_Node000008_Node000007" title=" " alt="" coords="680,570,795,614,790,614,679,575"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="682,620,764,648"/>
 <area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="659,570,700,610,695,609,657,575"/>
-<area shape="rect" id="Node000010" href="$SerialLog_8h.html" title=" " alt="" coords="501,620,606,648"/>
+<area shape="rect" id="Node000010" href="$SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="501,620,606,648"/>
 <area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="630,571,583,612,580,608,625,574"/>
 <area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="570,646,619,686,613,685,569,651"/>
 <area shape="rect" id="Node000012" href="$420Common_8h.html" title=" " alt="" coords="446,460,660,488"/>

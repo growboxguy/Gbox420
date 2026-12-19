@@ -4,13 +4,13 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,131,213,89,297,43,317,37,313,40,299,48,215,93,151,135"/>
 <area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="301,57,459,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,130,319,88,315,92,177,135"/>
-<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="510,83,609,110"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="510,83,609,110"/>
 <area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="250,130,496,102,493,106,251,135"/>
-<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#ac2821d4055b17527620f06add498574f" title="Text formatting." alt="" coords="325,159,435,186"/>
+<area shape="rect" id="Node000006" href="$Helpers_8cpp.html#ac2821d4055b17527620f06add498574f" title="Upper limit of the pressure settings." alt="" coords="325,159,435,186"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="250,157,312,165,307,166,250,162"/>
-<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title=" " alt="" coords="346,211,414,238"/>
+<area shape="rect" id="Node000007" href="$Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title="Text to float, 0.0 if the text is nullptr." alt="" coords="346,211,414,238"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="176,159,333,208,329,211,175,164"/>
-<area shape="rect" id="Node000008" href="$Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title=" " alt="" coords="354,263,406,290"/>
+<area shape="rect" id="Node000008" href="$Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title="Text to int, 0 if the text is nullptr." alt="" coords="354,263,406,290"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="149,159,215,202,299,247,342,266,337,265,297,252,212,206,148,164"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="459,80,497,87,492,88,460,85"/>
 <area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="657,83,750,110"/>

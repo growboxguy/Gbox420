@@ -8,7 +8,7 @@
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="122,333,299,242,299,247,125,338"/>
 <area shape="rect" id="Node000014" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="233,413,450,458"/>
 <area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="138,362,263,406,258,409,137,367"/>
-<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="1184,248,1283,276"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="1184,248,1283,276"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1136,259,1171,262,1166,262,1137,264"/>
 <area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1331,248,1424,276"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1284,259,1318,262,1313,262,1284,264"/>

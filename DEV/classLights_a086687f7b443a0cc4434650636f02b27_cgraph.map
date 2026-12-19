@@ -1,6 +1,6 @@
 <map id="Lights::getStateText" name="Lights::getStateText">
 <area shape="rect" id="Node000001" title="Helpers." alt="" coords="5,5,156,33"/>
-<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" title="Converting text to value." alt="" coords="204,5,335,33"/>
+<area shape="rect" id="Node000002" href="$Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" title="Name of a LightStates value (&quot;OFF&quot;, &quot;ON&quot;, &quot;FADEIN&quot;..), &quot;?&quot; if unknown." alt="" coords="204,5,335,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,17,191,19,185,19,156,22"/>
 <area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="383,5,452,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,17,370,19,365,19,335,22"/>

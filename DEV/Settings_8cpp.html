@@ -99,6 +99,9 @@ $(function(){initNavTree('Settings_8cpp.html','',''); });
   <div class="headertitle"><div class="title">Settings.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Saving and loading the settings to/from the EEPROM.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;avr/eeprom.h&gt;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="Settings_8h_source.html">Settings.h</a>&quot;</code><br />
@@ -114,13 +117,19 @@ Include dependency graph for Settings.cpp:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ac0ce9cbac65602e667e78fe16e0d51fe" id="r_ac0ce9cbac65602e667e78fe16e0d51fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0ce9cbac65602e667e78fe16e0d51fe">saveSettings</a> (<a class="el" href="structSettings.html">Settings</a> *ToSave)</td></tr>
-<tr class="memdesc:ac0ce9cbac65602e667e78fe16e0d51fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store settings in EEPROM - Only updates changed bytes.  <br /></td></tr>
+<tr class="memdesc:ac0ce9cbac65602e667e78fe16e0d51fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store the settings in the EEPROM.  <br /></td></tr>
 <tr class="memitem:acf8f5a3ec22c99bc4ee6a767fc5c2ac3" id="r_acf8f5a3ec22c99bc4ee6a767fc5c2ac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSettings.html">Settings</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf8f5a3ec22c99bc4ee6a767fc5c2ac3">loadSettings</a> (bool ResetEEPROM)</td></tr>
-<tr class="memdesc:acf8f5a3ec22c99bc4ee6a767fc5c2ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load settings from EEPROM.  <br /></td></tr>
+<tr class="memdesc:acf8f5a3ec22c99bc4ee6a767fc5c2ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the settings from the EEPROM.  <br /></td></tr>
 <tr class="memitem:a1e64e2a81ba79fa159ec927aa0e538d8" id="r_a1e64e2a81ba79fa159ec927aa0e538d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e64e2a81ba79fa159ec927aa0e538d8">restoreDefaults</a> ()</td></tr>
-<tr class="memdesc:a1e64e2a81ba79fa159ec927aa0e538d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store the sketch default settings in EEPROM.  <br /></td></tr>
+<tr class="memdesc:a1e64e2a81ba79fa159ec927aa0e538d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store the sketch default settings in the EEPROM and restart the sketch.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Saving and loading the settings to/from the EEPROM. </p>
+<p>The functions are documented in <a class="el" href="Settings_8h.html" title="Default settings for each component within the module.">Settings.h</a> </p><dl class="section author"><dt>Author</dt><dd>GrowBoxGuy - <a href="https://sites.google.com/site/growboxguy/">https://sites.google.com/site/growboxguy/</a> </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>4.20 </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ac0ce9cbac65602e667e78fe16e0d51fe" name="ac0ce9cbac65602e667e78fe16e0d51fe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac0ce9cbac65602e667e78fe16e0d51fe">&#9670;&#160;</a></span>saveSettings()</h2>
 
@@ -136,12 +145,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Store settings in EEPROM - Only updates changed bytes. </p>
+<p>Store the settings in the EEPROM. </p>
+<p>Only the bytes that changed are written (eeprom_update_block), which keeps the wear of the EEPROM low. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ToSave</td><td>Pointer to the settings to store. They are written starting at EEPROM address 0 </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section attention"><dt>Attention</dt><dd>Use cautiously, EEPROM has a write limit of 100,000 cycles </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00006">6</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00013">13</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Settings_8cpp_source.html#l00011">loadSettings()</a>, <a class="el" href="Settings_8cpp_source.html#l00024">restoreDefaults()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00102">run1min()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Settings_8cpp_source.html#l00023">loadSettings()</a>, <a class="el" href="Settings_8cpp_source.html#l00036">restoreDefaults()</a>, and <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00150">run1min()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -159,24 +174,18 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="structSettings.html">Settings</a> * loadSettings </td>
           <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>ResetEEPROM</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span></td><td>)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>ResetEEPROM</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load settings from EEPROM. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ResetEEPROM</td><td>- Force loading the defaults from the sketch and overwriting the EEPROM with it </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structSettings.html">Settings</a> object </dd></dl>
+<p>Load the settings from the EEPROM. </p>
+<p>Implementation note: The stored version is read from the position where CompatibilityVersion is located in the current <a class="el" href="structSettings.html" title="Settings saved to the EEPROM.">Settings</a> struct. Since it is the last member, a change in the size of the struct moves it, so the check fails and the defaults are loaded. A change that keeps the size the same (reordered members, a different type of the same size) is only detected by increasing Version. </p>
 
-<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00011">11</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00023">23</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Settings_8cpp_source.html#l00006">saveSettings()</a>, and <a class="el" href="Settings_8h_source.html#l00014">Version</a>.</p>
+<p class="reference">References <a class="el" href="Settings_8cpp_source.html#l00013">saveSettings()</a>, and <a class="el" href="Settings_8h_source.html#l00022">Version</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -200,12 +209,12 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Store the sketch default settings in EEPROM. </p>
-<dl class="section attention"><dt>Attention</dt><dd>Restarts the Arduino sketch! </dd></dl>
+<p>Store the sketch default settings in the EEPROM and restart the sketch. </p>
+<dl class="section attention"><dt>Attention</dt><dd>Does not return: after saving, the sketch restarts by jumping to the start of the program </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00024">24</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Settings_8cpp_source.html#l00036">36</a> of file <a class="el" href="Settings_8cpp_source.html">Settings.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="SerialLog_8cpp_source.html#l00009">logToSerials()</a>, and <a class="el" href="Settings_8cpp_source.html#l00006">saveSettings()</a>.</p>
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00030">ArduinoSerial</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, and <a class="el" href="Settings_8cpp_source.html#l00013">saveSettings()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00068">MainModule::commandEvent()</a>.</p>
 <div class="dynheader">

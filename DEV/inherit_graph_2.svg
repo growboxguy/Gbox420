@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="&lt; Shared between Command and Response packages">
+<g id="a_Node000000"><a xlink:href="structHempyCommonTemplate.html" target="_top" xlink:title="Common header shared between Command and Response packages.">
 <polygon fill="white" stroke="#666666" points="140.5,-117.75 0,-117.75 0,-97 140.5,-97 140.5,-117.75"/>
 <text xml:space="preserve" text-anchor="middle" x="70.25" y="-104.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyCommonTemplate</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="structHempyBucketCommand1.html" target="_top" xlink:title=" ">
+<g id="a_Node000001"><a xlink:href="structHempyBucketCommand1.html" target="_top" xlink:title="First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1,...">
 <polygon fill="white" stroke="#666666" points="317,-215.75 176.5,-215.75 176.5,-195 317,-195 317,-215.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-202.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketCommand1</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structHempyBucketCommand2.html" target="_top" xlink:title="&lt; Did not fit into HempyBucketCommand1">
+<g id="a_Node000002"><a xlink:href="structHempyBucketCommand2.html" target="_top" xlink:title="Second command package of a bucket: watering targets.">
 <polygon fill="white" stroke="#666666" points="317,-176.75 176.5,-176.75 176.5,-156 317,-156 317,-176.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketCommand2</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structHempyBucketResponse1.html" target="_top" xlink:title=" ">
+<g id="a_Node000003"><a xlink:href="structHempyBucketResponse1.html" target="_top" xlink:title="First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Respo...">
 <polygon fill="white" stroke="#666666" points="315.5,-137.75 178,-137.75 178,-117 315.5,-117 315.5,-137.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketResponse1</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="structHempyBucketResponse2.html" target="_top" xlink:title="&lt; Nothing extra to report">
+<g id="a_Node000004"><a xlink:href="structHempyBucketResponse2.html" target="_top" xlink:title="Second response package of a bucket.">
 <polygon fill="white" stroke="#666666" points="315.5,-98.75 178,-98.75 178,-78 315.5,-78 315.5,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyBucketResponse2</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="structHempyModuleCommand.html" target="_top" xlink:title=" ">
+<g id="a_Node000005"><a xlink:href="structHempyModuleCommand.html" target="_top" xlink:title="Module&#45;level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1).">
 <polygon fill="white" stroke="#666666" points="315.5,-59.75 178,-59.75 178,-39 315.5,-39 315.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModuleCommand</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="structHempyModuleResponse.html" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="structHempyModuleResponse.html" target="_top" xlink:title="Module&#45;level response (sequence ID: HempyModuleResponse1).">
 <polygon fill="white" stroke="#666666" points="314,-20.75 179.5,-20.75 179.5,0 314,0 314,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">HempyModuleResponse</text>
 </a>
