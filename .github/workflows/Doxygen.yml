@@ -22,7 +22,7 @@ jobs:
   doxygen:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Doxygen and Graphviz
         run: |
@@ -34,7 +34,7 @@ jobs:
 
       - name: Keep the warnings log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: doxygen-warnings
           path: doxygen_warnings.log
