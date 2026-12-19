@@ -1,26 +1,38 @@
+/*! \file
+ *  \brief     Saving and loading the settings to/from the EEPROM
+ *  \details   The functions are documented in Settings.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
+ */
+
 #include <avr/eeprom.h>
 #include <stddef.h>
 #include "Settings.h"
 #include "SerialLog.h"
- 
+
 void saveSettings(Settings *ToSave)
 {
   eeprom_update_block(ToSave, (void *)0, sizeof(Settings)); // Only writes the bytes that changed
 }
- 
+
+/**
+ * \details Implementation note: The stored version is read from the position where CompatibilityVersion is located in the current Settings struct.
+ *          Since it is the last member, a change in the size of the struct moves it, so the check fails and the defaults are loaded.
+ *          A change that keeps the size the same (reordered members, a different type of the same size) is only detected by increasing Version.
+ */
 Settings *loadSettings(bool ResetEEPROM)
 {
   Settings *LoadedSettings = new Settings(); // Starts with the sketch defaults from Settings.h
   uint8_t StoredVersion = eeprom_read_byte((const uint8_t *)offsetof(Settings, CompatibilityVersion));
   bool UseDefaults = ResetEEPROM || StoredVersion != Version;
- 
+
   if (UseDefaults)
     saveSettings(LoadedSettings); // Overwrite EEPROM with the defaults
   else
-    eeprom_read_block(LoadedSettings, (const void *)0, sizeof(Settings)); // Apply the stored settings  
+    eeprom_read_block(LoadedSettings, (const void *)0, sizeof(Settings)); // Apply the stored settings
   return LoadedSettings;
 }
- 
+
 void restoreDefaults()
 {
   logToSerials(F("Restoring default settings"), true, 0);
@@ -30,4 +42,3 @@ void restoreDefaults()
   ArduinoSerial.flush(); // Let the log finish sending
   __asm__ __volatile__("jmp 0x0000");
 }
- 
