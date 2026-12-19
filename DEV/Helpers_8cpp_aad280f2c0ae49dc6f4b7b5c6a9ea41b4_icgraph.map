@@ -1,0 +1,5 @@
+<map id="weightLimit" name="weightLimit">
+<area shape="rect" id="Node000001" title="Upper limit of the weight settings in the current unit (kg / lbs)." alt="" coords="278,14,376,42"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Called when an external command arrives from ESPHome." alt="" coords="5,5,230,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,28,230,30,230,25,264,28"/>
+</map>

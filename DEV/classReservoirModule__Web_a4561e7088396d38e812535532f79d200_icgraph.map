@@ -1,0 +1,7 @@
+<map id="ReservoirModule_Web::sendMessages" name="ReservoirModule_Web::sendMessages">
+<area shape="rect" id="Node000001" title="Exchange messages with the Reservoir module." alt="" coords="220,40,386,85"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Called every five seconds." alt="" coords="5,5,172,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,47,172,44,172,38,207,46"/>
+<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Called every second." alt="" coords="5,75,172,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,79,173,86,172,81,207,78"/>
+</map>

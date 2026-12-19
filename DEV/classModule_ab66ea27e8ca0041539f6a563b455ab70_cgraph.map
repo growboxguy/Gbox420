@@ -1,0 +1,9 @@
+<map id="Module::runReport" name="Module::runReport">
+<area shape="rect" id="Node000001" title="Calls report() on every subscribed component." alt="" coords="5,5,147,33"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2" title="Report the current state, every child must implement it." alt="" coords="195,5,322,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,17,182,19,177,19,147,22"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="370,5,469,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,17,357,19,352,19,322,22"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="517,5,610,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="470,17,504,19,499,19,470,22"/>
+</map>

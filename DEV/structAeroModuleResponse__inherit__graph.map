@@ -1,0 +1,5 @@
+<map id="AeroModuleResponse" name="AeroModuleResponse">
+<area shape="rect" id="Node000001" title=" " alt="" coords="9,126,187,198"/>
+<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,5,191,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,90,101,126,96,125,97,95"/>
+</map>

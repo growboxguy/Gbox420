@@ -1,0 +1,13 @@
+<map id="Fan::setSpeed" name="Fan::setSpeed">
+<area shape="rect" id="Node000001" title=" " alt="" coords="432,57,543,85"/>
+<area shape="rect" id="Node000002" href="$classFan.html#ad462f4c80b5024a1266e0a070527425e" title=" " alt="" coords="242,5,384,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,52,362,36,362,31,427,52"/>
+<area shape="rect" id="Node000004" href="$classFan.html#a817f97adfe3990ef302f49359b3237f7" title=" " alt="" coords="244,57,382,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="413,71,383,74,382,69,419,71"/>
+<area shape="rect" id="Node000005" href="$classFan.html#af5a22c8800d5a4f3295f44a313af71d2" title=" " alt="" coords="264,109,362,137"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="427,90,362,111,361,106,421,90"/>
+<area shape="rect" id="Node000003" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Called when an external command arrives from ESPHome." alt="" coords="5,57,194,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="236,38,160,59,159,54,240,36"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="225,72,194,74,194,69,230,71"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="246,109,159,88,160,83,251,107"/>
+</map>

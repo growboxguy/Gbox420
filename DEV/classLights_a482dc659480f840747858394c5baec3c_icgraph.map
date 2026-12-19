@@ -1,0 +1,7 @@
+<map id="Lights::dimLightsOnOff" name="Lights::dimLightsOnOff">
+<area shape="rect" id="Node000001" title="Temporarily dim the lights while working on the plants." alt="" coords="259,32,428,60"/>
+<area shape="rect" id="Node000002" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,5,211,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,35,211,33,211,28,245,34"/>
+<area shape="rect" id="Node000003" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="36,57,180,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="240,57,181,66,180,61,246,56"/>
+</map>

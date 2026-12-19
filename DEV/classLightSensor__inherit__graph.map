@@ -1,0 +1,5 @@
+<map id="LightSensor" name="LightSensor">
+<area shape="rect" id="Node000001" title="LM393 light sensor with analog and digital output." alt="" coords="5,304,145,622"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="5,5,145,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,268,78,305,73,304,75,274"/>
+</map>

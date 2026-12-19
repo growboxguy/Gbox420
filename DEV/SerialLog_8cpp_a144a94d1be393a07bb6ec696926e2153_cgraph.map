@@ -1,0 +1,5 @@
+<map id="logToSerials" name="logToSerials">
+<area shape="rect" id="Node000001" title="Logs a Flash string, e.g." alt="" coords="5,5,105,33"/>
+<area shape="rect" id="Node000002" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="153,5,245,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,17,140,19,135,19,105,22"/>
+</map>

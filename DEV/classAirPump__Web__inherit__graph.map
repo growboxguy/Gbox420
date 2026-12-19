@@ -1,0 +1,10 @@
+<map id="AirPump_Web" name="AirPump_Web">
+<area shape="rect" id="Node000001" title="&lt; AirPump controller &#45; remote commands from ESPHome" alt="" coords="85,648,224,743"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="5,394,144,511"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,523,142,648,137,648,97,527"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="85,5,225,256"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="119,273,92,395,87,393,121,268"/>
+<area shape="rect" id="Node000004" href="$classAirPump.html" title="On/Off air pump controlled by a relay." alt="" coords="169,304,304,600"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="191,268,202,305,196,305,190,274"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,613,172,650,168,647,180,616"/>
+</map>

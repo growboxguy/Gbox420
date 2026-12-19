@@ -1,0 +1,7 @@
+<map id="Fan::fanSpeedText" name="Fan::fanSpeedText">
+<area shape="rect" id="Node000001" title="Returns &quot;0&quot;, &quot;1&quot; or &quot;2&quot;." alt="" coords="5,32,145,60"/>
+<area shape="rect" id="Node000002" href="$classFan.html#af883d2353a8d2ee85c02d2638ea75157" title="Returns 0, 1 or 2." alt="" coords="193,5,305,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,33,179,29,174,31,146,38"/>
+<area shape="rect" id="Node000003" href="$Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title=" " alt="" coords="218,57,280,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,53,206,64,200,65,145,59"/>
+</map>

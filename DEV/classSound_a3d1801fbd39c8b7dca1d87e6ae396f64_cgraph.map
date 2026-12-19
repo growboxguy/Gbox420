@@ -1,0 +1,12 @@
+<map id="Sound::refresh_Sec" name="Sound::refresh_Sec">
+<area shape="rect" id="Node000001" title="Called every second." alt="" coords="5,32,151,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a93a63a862c3aa1dd50acb0d8eaa61d6c" title="Plays the queued sounds." alt="" coords="199,32,350,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,43,186,45,181,46,151,48"/>
+<area shape="rect" id="Node000003" href="$classSound.html#ab1fb7a2e72d848ca335b4721cd8540b7" title="Falling two tone beep." alt="" coords="398,5,526,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,32,385,30,380,31,351,38"/>
+<area shape="rect" id="Node000005" href="$classSound.html#ac26eda99f623e5a839d1c408d8a591d9" title="Rising two tone beep." alt="" coords="398,57,526,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="351,53,386,61,381,61,350,59"/>
+<area shape="rect" id="Node000004" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Hz, milliseconds. Blocking." alt="" coords="574,32,674,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="527,27,561,35,556,35,527,32"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="526,59,556,56,562,56,527,64"/>
+</map>

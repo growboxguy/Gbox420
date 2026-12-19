@@ -1,0 +1,23 @@
+<map id="Lights_Web::Lights_Web" name="Lights_Web::Lights_Web">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,183,52"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="501,24,648,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,21,230,10,339,3,448,10,503,20,497,21,448,15,339,8,231,15,160,26"/>
+<area shape="rect" id="Node000005" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title=" " alt="" coords="231,24,448,52"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="183,35,217,37,212,39,184,40"/>
+<area shape="rect" id="Node000006" href="$classLights.html#a48acde7f45e4b9b22969e52fea689040" title=" " alt="" coords="286,76,393,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="163,50,273,74,268,76,163,55"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="727,24,826,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="648,35,714,37,709,38,649,40"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="900,24,992,52"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="826,35,887,38,882,38,827,40"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="448,35,488,37,483,38,449,40"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="393,75,491,56,496,55,394,81"/>
+<area shape="rect" id="Node000007" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="496,76,653,104"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="393,87,483,89,478,90,394,92"/>
+<area shape="rect" id="Node000009" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="701,128,852,156"/>
+<area shape="poly" id="edge12_Node000006_Node000009" title=" " alt="" coords="394,97,496,112,689,135,683,135,496,118,393,102"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="631,73,709,55,715,54,632,78"/>
+<area shape="rect" id="Node000008" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="702,76,851,104"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="653,87,690,90,684,90,654,92"/>
+<area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="632,102,708,124,702,123,631,107"/>
+</map>

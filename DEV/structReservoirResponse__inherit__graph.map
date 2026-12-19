@@ -1,0 +1,5 @@
+<map id="ReservoirResponse" name="ReservoirResponse">
+<area shape="rect" id="Node000001" title="&lt; 31 bytes, max is 32!" alt="" coords="28,126,200,377"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,5,223,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,90,117,126,112,125,114,95"/>
+</map>

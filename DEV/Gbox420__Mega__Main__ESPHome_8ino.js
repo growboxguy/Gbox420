@@ -1,0 +1,26 @@
+var Gbox420__Mega__Main__ESPHome_8ino =
+[
+    [ "Wireless", "Gbox420__Mega__Main__ESPHome_8ino.html#a1db8d74ea9b2f516fe15fb41da6a22cc", null ],
+    [ "setup", "Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d", null ],
+    [ "loop", "Gbox420__Mega__Main__ESPHome_8ino.html#afe461d27b9c48d5921c00d521181f12f", null ],
+    [ "run1sec", "Gbox420__Mega__Main__ESPHome_8ino.html#ad9eace513773bac642ba8ed639be71fe", null ],
+    [ "run5sec", "Gbox420__Mega__Main__ESPHome_8ino.html#a128f3b85166f7f4a7591b5f0294af58b", null ],
+    [ "run1min", "Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b", null ],
+    [ "syncTime", "Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32", null ],
+    [ "heartBeat", "Gbox420__Mega__Main__ESPHome_8ino.html#abef6dd5b809e8a2ad491477bede9eb49", null ],
+    [ "setupWireless", "Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08", null ],
+    [ "radioHealthy", "Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f", null ],
+    [ "checkWireless", "Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a", null ],
+    [ "readEspSerial", "Gbox420__Mega__Main__ESPHome_8ino.html#a0814e0017d2d2eee32e2a750c5f7db51", null ],
+    [ "LongMessage", "Gbox420__Mega__Main__ESPHome_8ino.html#ad60b6e9d831fa83acd3a31e6171d760f", null ],
+    [ "ShortMessage", "Gbox420__Mega__Main__ESPHome_8ino.html#ac6cc713e349ef5024adc92bc2cd6fb5e", null ],
+    [ "ArduinoSerial", "Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db", null ],
+    [ "Main1", "Gbox420__Mega__Main__ESPHome_8ino.html#a986f5751f967fdb64a3563042cedbbce", null ],
+    [ "ModuleSettings", "Gbox420__Mega__Main__ESPHome_8ino.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e", null ],
+    [ "Debug", "Gbox420__Mega__Main__ESPHome_8ino.html#abd3c39b29d5b6b4bf8fcf5ab816dfc23", null ],
+    [ "Metric", "Gbox420__Mega__Main__ESPHome_8ino.html#ad4bc476e1eec919c51a9701a18e72918", null ],
+    [ "SettingsChanged", "Gbox420__Mega__Main__ESPHome_8ino.html#acf1160db8247b0a8b20c55e387491f9f", null ],
+    [ "OneSecThread", "Gbox420__Mega__Main__ESPHome_8ino.html#a34e7440d5e4b719d02f1539526ed3249", null ],
+    [ "FiveSecThread", "Gbox420__Mega__Main__ESPHome_8ino.html#a53a9d8bb350581bc4ffb215418731b79", null ],
+    [ "MinuteThread", "Gbox420__Mega__Main__ESPHome_8ino.html#a2ddf18e39c01b0be11987f5625da3a48", null ]
+];

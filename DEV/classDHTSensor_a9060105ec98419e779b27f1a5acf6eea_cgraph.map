@@ -1,0 +1,5 @@
+<map id="DHTSensor::refresh_FiveSec" name="DHTSensor::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Takes a new reading." alt="" coords="5,5,153,50"/>
+<area shape="rect" id="Node000002" href="$classDHTSensor.html#ab285d467a8f3b0591bf9b27d2a765ed6" title="Updates Temp and Humidity." alt="" coords="201,14,375,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,25,188,27,182,28,153,30"/>
+</map>

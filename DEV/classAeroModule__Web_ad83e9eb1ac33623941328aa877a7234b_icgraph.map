@@ -1,0 +1,7 @@
+<map id="AeroModule_Web::sendMessages" name="AeroModule_Web::sendMessages">
+<area shape="rect" id="Node000001" title="Exchange messages with the wireless Aeroponics module." alt="" coords="272,44,510,72"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" title="Refresh state, Called every five seconds." alt="" coords="20,5,209,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,44,209,41,209,35,259,43"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" title="Refresh state, Called every second." alt="" coords="5,74,224,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,73,224,79,224,73,259,72"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="Module::addToRefreshQueue_FiveSec" name="Module::addToRefreshQueue_FiveSec">
+<area shape="rect" id="Node000001" title=" " alt="" coords="285,49,492,94"/>
+<area shape="rect" id="Node000002" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title=" " alt="" coords="34,5,208,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,49,196,36,196,31,272,47"/>
+<area shape="rect" id="Node000003" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="constructor" alt="" coords="26,57,216,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,72,217,74,216,69,272,71"/>
+<area shape="rect" id="Node000004" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title=" " alt="" coords="5,109,237,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="272,94,196,111,195,106,267,95"/>
+</map>

@@ -1,0 +1,26 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Components/Lights.h" name="Gbox420_Mega_Main_ESPHome/src/Components/Lights.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="140,5,371,50"/>
+<area shape="rect" id="Node000002" href="$420Common_8h.html" title=" " alt="" coords="198,174,314,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,48,240,86,238,125,247,159,242,159,233,126,234,85,246,53"/>
+<area shape="rect" id="Node000009" href="$420Module_8h.html" title=" " alt="" coords="248,98,354,126"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="268,48,289,84,284,84,267,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="87,401,171,428"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,204,152,221,100,246,51,281,30,302,13,326,9,337,9,347,22,366,45,381,75,395,70,398,42,386,18,369,4,349,3,336,8,324,26,299,47,277,97,242,150,216,202,200"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="454,325,540,353"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="277,199,466,316,461,318,276,204"/>
+<area shape="rect" id="Node000005" href="$Settings_8h.html" title=" " alt="" coords="321,325,431,353"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="270,199,318,248,362,312,357,311,314,251,269,204"/>
+<area shape="rect" id="Node000006" href="$SerialLog_8h.html" title=" " alt="" coords="22,325,140,353"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="242,204,110,317,106,313,240,199"/>
+<area shape="rect" id="Node000007" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="208,249,303,277"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="257,200,258,235,253,233,254,204"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="334,353,186,399,185,394,329,353"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="91,351,115,388,110,388,88,356"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="246,276,204,327,151,391,147,387,200,323,242,279"/>
+<area shape="poly" id="edge10_Node000007_Node000004" title=" " alt="" coords="299,275,442,319,437,321,299,280"/>
+<area shape="poly" id="edge13_Node000007_Node000005" title=" " alt="" coords="278,275,344,317,339,317,277,280"/>
+<area shape="poly" id="edge12_Node000007_Node000006" title=" " alt="" coords="223,280,127,321,125,316,226,276"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="215,325,297,353"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="257,275,258,311,253,308,254,280"/>
+<area shape="poly" id="edge15_Node000009_Node000002" title=" " alt="" coords="295,124,274,162,270,159,291,128"/>
+</map>

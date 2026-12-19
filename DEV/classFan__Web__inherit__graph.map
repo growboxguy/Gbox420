@@ -1,0 +1,10 @@
+<map id="Fan_Web" name="Fan_Web">
+<area shape="rect" id="Node000001" title="&lt; Fan controller (2 speed) &#45; remote commands from ESPHome Commands: O (off), L (low speed),..." alt="" coords="87,715,226,810"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="&lt; header guard, same as the ifndef/define guard https://en.wikipedia.org/wiki/Pragma_once" alt="" coords="5,427,144,544"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,556,145,715,140,715,94,560"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="86,5,226,256"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,274,91,428,85,427,125,269"/>
+<area shape="rect" id="Node000004" href="$classFan.html" title="Two speed fan controlled by two relays." alt="" coords="168,304,306,667"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="188,268,199,305,193,304,188,274"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,679,172,717,167,714,178,683"/>
+</map>

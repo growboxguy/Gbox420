@@ -1,0 +1,9 @@
+<map id="toInt" name="toInt">
+<area shape="rect" id="Node000001" title=" " alt="" coords="298,65,349,93"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Process commands received from MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,250,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="281,59,249,47,211,36,211,31,251,42,286,59"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Called when an external command arrives from ESPHome." alt="" coords="15,57,240,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="279,80,241,82,240,77,285,79"/>
+<area shape="rect" id="Node000004" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="25,125,230,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="286,99,251,116,211,127,210,122,249,111,281,100"/>
+</map>

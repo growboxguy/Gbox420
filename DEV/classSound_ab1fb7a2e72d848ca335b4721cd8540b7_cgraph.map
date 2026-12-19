@@ -1,0 +1,5 @@
+<map id="Sound::OffSound" name="Sound::OffSound">
+<area shape="rect" id="Node000001" title="Falling two tone beep." alt="" coords="5,5,134,33"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Hz, milliseconds. Blocking." alt="" coords="182,5,281,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,17,169,19,163,19,134,22"/>
+</map>

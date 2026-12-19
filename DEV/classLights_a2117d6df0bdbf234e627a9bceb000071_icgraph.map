@@ -1,0 +1,9 @@
+<map id="Lights::checkTimer" name="Lights::checkTimer">
+<area shape="rect" id="Node000001" title="Switches the light according to the timer." alt="" coords="470,32,614,60"/>
+<area shape="rect" id="Node000002" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="268,5,412,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,34,413,31,413,26,457,34"/>
+<area shape="rect" id="Node000003" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="259,57,422,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="457,57,423,64,422,58,452,57"/>
+<area shape="rect" id="Node000004" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,57,211,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="240,71,211,74,211,69,246,71"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Lights" name="Lights">
+<area shape="rect" id="Node000001" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming." alt="" coords="5,304,207,1248"/>
+<area shape="rect" id="Node000003" href="$classLights__Web.html" title="&lt; Light controller with PWM dimming &#45; remote commands from ESPHome" alt="" coords="37,1296,176,1390"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,1260,109,1297,104,1295,105,1265"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="36,5,176,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,268,109,305,104,305,106,274"/>
+</map>

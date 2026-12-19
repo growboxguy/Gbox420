@@ -1,0 +1,5 @@
+<map id="AirPump::TurnOff" name="AirPump::TurnOff">
+<area shape="rect" id="Node000001" title=" " alt="" coords="275,5,405,33"/>
+<area shape="rect" id="Node000002" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Called when an external command arrives from ESPHome." alt="" coords="5,5,227,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,19,227,22,227,17,262,19"/>
+</map>

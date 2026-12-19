@@ -1,0 +1,81 @@
+<map id="Lights_Web::commandEvent" name="Lights_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="5,738,211,766"/>
+<area shape="rect" id="Node000002" href="$classLights.html#a482dc659480f840747858394c5baec3c" title="Temporarily dim the lights while working on the plants." alt="" coords="663,130,833,158"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,737,122,626,151,454,171,365,196,283,224,217,240,192,257,174,306,142,360,121,417,108,475,103,533,103,587,108,682,125,677,127,587,113,532,108,475,108,418,113,361,126,308,147,260,178,244,196,229,220,201,285,177,366,156,455,127,627,113,738"/>
+<area shape="rect" id="Node000007" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="891,130,1048,158"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="109,738,125,638,156,486,177,407,201,335,227,277,242,255,257,238,279,223,305,211,371,194,450,184,535,178,703,174,775,172,832,167,883,160,878,163,833,172,776,177,703,180,535,184,450,189,372,199,307,216,281,228,260,242,246,258,232,279,206,337,182,409,162,487,130,639,114,739"/>
+<area shape="rect" id="Node000009" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title=" " alt="" coords="259,993,423,1021"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="115,764,136,805,167,861,209,920,233,948,260,973,279,986,273,986,257,977,230,952,205,924,163,864,132,808,115,769"/>
+<area shape="rect" id="Node000010" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="669,232,827,259"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="106,737,107,655,112,594,123,527,141,458,168,389,206,327,230,300,257,275,287,260,327,248,432,236,548,234,656,238,651,241,548,239,432,241,328,254,289,265,260,280,234,303,210,330,173,392,146,459,128,528,118,595,112,655,111,738"/>
+<area shape="rect" id="Node000011" href="$classLights.html#abdd463ddd1589dee48e037f8a4fe8a12" title="Length of the temporary dimming in minutes, limited to 1&#45;255." alt="" coords="884,333,1055,361"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="111,737,127,690,156,624,199,553,226,521,257,493,329,446,408,409,491,382,575,362,657,349,735,342,871,340,866,343,736,347,658,355,576,367,492,387,410,414,332,450,260,497,230,525,203,557,161,626,132,692,116,739"/>
+<area shape="rect" id="Node000012" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title=" " alt="" coords="669,434,827,462"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="113,737,133,699,165,649,206,595,257,547,303,518,354,494,406,476,460,463,563,447,656,444,651,446,564,452,461,468,408,481,356,499,306,522,260,552,210,598,169,652,138,702,118,739"/>
+<area shape="rect" id="Node000015" href="$classLights.html#aea634a1eab4843ba8e774c1c89d6e417" title="Limited to 0&#45;23." alt="" coords="474,789,612,817"/>
+<area shape="poly" id="edge26_Node000001_Node000015" title=" " alt="" coords="210,763,259,768,461,792,457,795,258,773,212,768"/>
+<area shape="rect" id="Node000016" href="$classLights.html#ad36b50a778eb37fa382581ac67c0f807" title="Limited to 0&#45;59." alt="" coords="672,637,824,665"/>
+<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="159,735,258,712,472,679,658,658,654,661,473,684,259,717,162,740"/>
+<area shape="rect" id="Node000017" href="$classLights.html#a33282803e5696f0cf860a0bde17dfa76" title="Format: hhmm (24h), example: 1620. Invalid input is ignored." alt="" coords="271,840,411,867"/>
+<area shape="poly" id="edge31_Node000001_Node000017" title=" " alt="" coords="139,764,260,819,291,833,285,834,258,824,139,769"/>
+<area shape="rect" id="Node000019" href="$classLights.html#ac3cc19bc54acf29461be9d31a79b70f4" title="Limited to 0&#45;23." alt="" coords="474,992,612,1019"/>
+<area shape="poly" id="edge35_Node000001_Node000019" title=" " alt="" coords="117,764,140,799,171,843,212,889,260,928,340,954,467,987,462,988,338,959,257,933,208,893,167,846,135,802,117,769"/>
+<area shape="rect" id="Node000020" href="$classLights.html#af9ddb26d7739994089fda23b3288f278" title="Limited to 0&#45;59." alt="" coords="672,689,824,717"/>
+<area shape="poly" id="edge36_Node000001_Node000020" title=" " alt="" coords="210,742,658,707,655,712,212,747"/>
+<area shape="rect" id="Node000021" href="$classLights.html#ad6825b1fea24de32e1858a54954ed225" title="Format: hhmm (24h), example: 0420. Invalid input is ignored." alt="" coords="271,892,410,919"/>
+<area shape="poly" id="edge40_Node000001_Node000021" title=" " alt="" coords="122,764,180,818,218,849,260,876,275,885,269,886,257,881,215,854,177,822,122,769"/>
+<area shape="rect" id="Node000022" href="$classLights.html#aa066b06704a557d91d8549283914820b" title=" " alt="" coords="259,561,422,589"/>
+<area shape="poly" id="edge44_Node000001_Node000022" title=" " alt="" coords="125,736,257,630,308,595,305,600,260,634,129,740"/>
+<area shape="rect" id="Node000025" href="$Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title=" " alt="" coords="309,1045,372,1073"/>
+<area shape="poly" id="edge52_Node000001_Node000025" title=" " alt="" coords="113,763,130,815,159,887,202,963,229,999,260,1030,277,1041,297,1050,291,1050,274,1045,257,1034,225,1003,197,966,154,889,125,817,113,769"/>
+<area shape="rect" id="Node000026" href="$Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title=" " alt="" coords="315,1097,366,1125"/>
+<area shape="poly" id="edge53_Node000001_Node000026" title=" " alt="" coords="112,764,127,824,153,909,172,956,196,1002,226,1045,260,1082,279,1094,302,1105,297,1104,277,1099,257,1086,221,1048,192,1004,167,958,148,911,121,825,111,769"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="1107,434,1255,462"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="771,156,805,183,835,219,846,241,852,262,854,300,859,335,868,353,882,370,910,383,963,398,1096,430,1091,431,961,403,908,388,879,374,863,356,854,337,849,301,846,263,841,243,830,222,801,187,771,161"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="1132,257,1231,285"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="784,128,840,110,910,97,948,95,986,97,1024,103,1059,116,1097,142,1128,175,1152,210,1170,243,1165,242,1148,213,1124,179,1093,146,1057,121,1022,109,986,102,948,100,911,103,842,116,787,132"/>
+<area shape="rect" id="Node000006" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="901,537,1038,565"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="772,156,806,183,835,219,852,263,858,304,855,342,850,379,846,414,847,450,858,485,883,522,891,531,885,531,879,526,853,487,842,450,840,414,845,378,850,342,852,304,847,264,830,221,803,186,773,161"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="832,142,877,143,872,145,834,147"/>
+<area shape="rect" id="Node000008" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="1106,80,1256,107"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="757,128,805,73,839,44,880,22,928,7,968,3,1009,9,1059,22,1109,42,1153,70,1147,71,1107,47,1057,27,1008,14,968,9,929,12,882,27,842,48,808,77,761,131"/>
+<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1304,257,1397,285"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1230,268,1292,270,1287,272,1232,273"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="981,156,1164,421,1159,421,980,161"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="1018,156,1059,174,1112,209,1156,246,1151,247,1109,213,1057,178,1018,161"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="1029,127,1108,110,1103,113,1031,132"/>
+<area shape="poly" id="edge13_Node000010_Node000004" title=" " alt="" coords="825,229,936,218,998,218,1058,224,1099,234,1138,250,1132,251,1097,239,1058,229,997,223,936,223,827,233"/>
+<area shape="poly" id="edge16_Node000011_Node000003" title=" " alt="" coords="1014,359,1059,376,1147,425,1141,426,1057,381,1015,364"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="1009,330,1128,289,1124,292,1012,335"/>
+<area shape="poly" id="edge19_Node000012_Node000003" title=" " alt="" coords="827,446,1094,447,1089,449,828,451"/>
+<area shape="poly" id="edge20_Node000012_Node000004" title=" " alt="" coords="762,432,879,319,939,295,1002,280,1063,272,1118,270,1113,272,1063,277,1003,286,941,300,882,324,765,436"/>
+<area shape="poly" id="edge21_Node000012_Node000006" title=" " alt="" coords="770,460,821,490,882,522,902,531,897,532,880,527,818,495,770,465"/>
+<area shape="poly" id="edge22_Node000012_Node000007" title=" " alt="" coords="758,432,947,172,951,169,762,436"/>
+<area shape="poly" id="edge25_Node000012_Node000008" title=" " alt="" coords="755,432,789,363,830,270,841,225,843,186,851,151,862,134,879,117,903,101,929,89,985,75,1041,71,1097,76,1092,78,1041,76,985,80,931,94,905,105,882,121,866,137,856,153,848,187,846,226,835,272,794,365,759,435"/>
+<area shape="rect" id="Node000013" href="$Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title=" " alt="" coords="918,485,1021,513"/>
+<area shape="poly" id="edge23_Node000012_Node000013" title=" " alt="" coords="811,460,905,483,900,484,812,465"/>
+<area shape="rect" id="Node000014" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="1146,664,1216,691"/>
+<area shape="poly" id="edge24_Node000013_Node000014" title=" " alt="" coords="1021,506,1059,523,1094,552,1124,586,1168,651,1162,650,1120,589,1091,556,1057,528,1022,511"/>
+<area shape="poly" id="edge28_Node000016_Node000003" title=" " alt="" coords="824,663,889,672,957,679,1016,679,1040,675,1057,668,1081,650,1102,628,1136,576,1158,522,1172,479,1176,475,1163,524,1141,578,1107,631,1085,654,1059,673,1041,680,1017,684,956,684,888,678,825,668"/>
+<area shape="poly" id="edge29_Node000016_Node000004" title=" " alt="" coords="824,650,881,645,943,633,1004,610,1031,594,1056,574,1072,557,1081,540,1089,506,1092,467,1103,422,1134,354,1163,301,1167,297,1138,356,1109,424,1097,468,1094,506,1086,542,1076,560,1060,578,1034,598,1006,615,944,638,882,650,825,655"/>
+<area shape="poly" id="edge30_Node000016_Node000006" title=" " alt="" coords="779,634,925,570,920,573,782,639"/>
+<area shape="poly" id="edge33_Node000017_Node000015" title=" " alt="" coords="398,837,473,820,468,822,400,842"/>
+<area shape="poly" id="edge34_Node000017_Node000016" title=" " alt="" coords="411,864,461,867,514,865,567,852,591,841,614,826,629,810,636,792,639,755,640,715,647,695,661,676,666,675,670,672,665,679,652,698,645,716,644,755,642,794,633,812,617,830,594,846,569,857,515,870,460,873,412,869"/>
+<area shape="rect" id="Node000018" href="$Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" title="Parses &quot;hhmm&quot; (example: 0420)." alt="" coords="498,890,588,918"/>
+<area shape="poly" id="edge32_Node000017_Node000018" title=" " alt="" coords="399,865,486,889,480,890,399,870"/>
+<area shape="poly" id="edge37_Node000020_Node000003" title=" " alt="" coords="813,715,869,721,933,722,997,712,1028,701,1057,686,1082,665,1104,640,1138,583,1160,525,1173,479,1176,475,1165,526,1143,585,1109,644,1086,669,1059,690,1030,706,999,717,933,727,869,727,813,720"/>
+<area shape="poly" id="edge38_Node000020_Node000004" title=" " alt="" coords="823,710,881,711,943,704,1004,686,1032,671,1056,652,1078,625,1090,600,1095,575,1095,548,1092,490,1095,458,1103,422,1132,354,1162,300,1166,296,1137,356,1109,424,1100,459,1098,490,1100,548,1100,575,1095,602,1083,628,1060,655,1035,675,1006,691,944,710,881,716,824,715"/>
+<area shape="poly" id="edge39_Node000020_Node000006" title=" " alt="" coords="805,686,831,674,865,651,896,625,945,578,949,575,900,629,868,655,834,678,807,691"/>
+<area shape="poly" id="edge41_Node000021_Node000018" title=" " alt="" coords="410,902,485,904,480,905,411,908"/>
+<area shape="poly" id="edge42_Node000021_Node000019" title=" " alt="" coords="385,917,424,935,449,953,472,971,495,985,489,984,470,976,446,957,422,940,385,922"/>
+<area shape="poly" id="edge43_Node000021_Node000020" title=" " alt="" coords="375,917,426,934,487,947,520,949,553,947,584,940,614,927,640,909,662,886,698,832,723,777,738,733,742,729,728,778,703,834,667,889,643,913,617,932,586,945,554,952,520,954,487,952,424,939,376,923"/>
+<area shape="poly" id="edge47_Node000022_Node000003" title=" " alt="" coords="422,580,575,592,759,600,850,601,934,597,1005,588,1057,574,1090,554,1119,528,1162,477,1166,474,1123,532,1093,558,1059,579,1006,593,934,602,851,606,759,606,574,597,423,585"/>
+<area shape="poly" id="edge48_Node000022_Node000004" title=" " alt="" coords="356,559,405,517,470,471,578,403,665,352,757,313,880,278,942,267,1005,262,1118,264,1113,266,1005,267,943,272,881,283,759,318,668,357,581,407,472,476,409,521,360,562"/>
+<area shape="poly" id="edge49_Node000022_Node000006" title=" " alt="" coords="422,569,887,552,884,556,423,574"/>
+<area shape="rect" id="Node000023" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="471,485,615,513"/>
+<area shape="poly" id="edge45_Node000022_Node000023" title=" " alt="" coords="379,558,492,517,488,520,382,563"/>
+<area shape="rect" id="Node000024" href="$Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title=" " alt="" coords="881,841,1058,869"/>
+<area shape="poly" id="edge50_Node000022_Node000024" title=" " alt="" coords="371,587,499,648,664,726,920,834,915,835,662,731,496,653,371,592"/>
+<area shape="poly" id="edge46_Node000023_Node000012" title=" " alt="" coords="601,482,677,465,672,468,603,487"/>
+<area shape="poly" id="edge51_Node000024_Node000014" title=" " alt="" coords="1023,838,1057,821,1089,793,1118,762,1161,706,1166,703,1122,765,1093,797,1059,825,1025,843"/>
+</map>

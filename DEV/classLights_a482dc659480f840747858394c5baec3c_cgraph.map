@@ -1,0 +1,18 @@
+<map id="Lights::dimLightsOnOff" name="Lights::dimLightsOnOff">
+<area shape="rect" id="Node000001" title="Temporarily dim the lights while working on the plants." alt="" coords="5,100,175,128"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="429,5,577,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,97,169,79,222,62,320,41,416,28,411,30,321,46,223,67,171,84,126,102"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="454,63,553,90"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,97,222,86,337,77,441,76,435,77,337,82,223,91,157,102"/>
+<area shape="rect" id="Node000005" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title=" " alt="" coords="233,201,370,229"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="117,126,224,181,252,195,247,195,222,186,116,131"/>
+<area shape="rect" id="Node000006" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="0&#45;100%, other values are limited" alt="" coords="223,100,380,128"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="174,111,209,113,204,115,176,116"/>
+<area shape="rect" id="Node000007" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="428,127,578,154"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="153,126,223,137,321,142,415,144,410,145,321,147,222,142,153,131"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="626,63,719,90"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="553,74,614,76,609,77,553,79"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="329,97,427,49,451,41,456,39,429,54,331,102"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="379,97,441,88,436,89,380,102"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="380,122,415,128,410,129,380,127"/>
+</map>

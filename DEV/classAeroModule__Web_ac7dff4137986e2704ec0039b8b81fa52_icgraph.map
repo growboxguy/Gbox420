@@ -1,0 +1,11 @@
+<map id="AeroModule_Web::updateCommands" name="AeroModule_Web::updateCommands">
+<area shape="rect" id="Node000001" title="Update the wireless command content." alt="" coords="575,32,836,60"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="constructor" alt="" coords="272,5,527,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,33,528,33,527,28,562,33"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchange messages with the wireless Aeroponics module." alt="" coords="280,57,518,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="557,58,519,64,519,59,562,58"/>
+<area shape="rect" id="Node000004" href="$classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" title="Refresh state, Called every five seconds." alt="" coords="20,18,209,63"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="262,57,209,53,209,48,267,56"/>
+<area shape="rect" id="Node000005" href="$classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" title="Refresh state, Called every second." alt="" coords="5,87,224,114"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="262,85,224,92,224,87,267,85"/>
+</map>

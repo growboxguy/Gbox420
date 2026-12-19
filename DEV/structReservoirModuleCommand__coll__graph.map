@@ -1,0 +1,11 @@
+<map id="ReservoirModuleCommand" name="ReservoirModuleCommand">
+<area shape="rect" id="Node000001" title=" " alt="" coords="167,430,381,502"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,223,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,234,257,430,252,431,140,238"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,5,183,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,75,117,134,112,133,114,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="248,151,301,223"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="277,221,277,414,272,412,272,224"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="338,151,376,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="360,221,356,309,347,359,330,407,324,418,320,414,325,405,342,358,351,308,357,225"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="HempyModule_Web::updateCommands" name="HempyModule_Web::updateCommands">
+<area shape="rect" id="Node000001" title=" " alt="" coords="626,32,904,60"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="constructor" alt="" coords="289,5,578,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="608,34,578,33,578,28,613,33"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title=" " alt="" coords="306,57,561,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="608,58,562,64,561,59,613,57"/>
+<area shape="rect" id="Node000004" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Called every five seconds." alt="" coords="20,18,226,63"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="288,57,226,53,226,48,293,57"/>
+<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Called every second." alt="" coords="5,87,241,114"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="287,85,241,92,241,87,293,84"/>
+</map>

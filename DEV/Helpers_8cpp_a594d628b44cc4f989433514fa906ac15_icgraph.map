@@ -1,0 +1,10 @@
+<map id="parseTime" name="parseTime">
+<area shape="rect" id="Node000001" title="Parses &quot;hhmm&quot; (example: 0420)." alt="" coords="447,32,537,60"/>
+<area shape="rect" id="Node000002" href="$classLights.html#a33282803e5696f0cf860a0bde17dfa76" title="Format: hhmm (24h), example: 1620. Invalid input is ignored." alt="" coords="259,5,399,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,36,399,33,399,28,434,36"/>
+<area shape="rect" id="Node000004" href="$classLights.html#ad6825b1fea24de32e1858a54954ed225" title="Format: hhmm (24h), example: 0420. Invalid input is ignored." alt="" coords="259,57,398,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="434,55,399,63,399,58,429,55"/>
+<area shape="rect" id="Node000003" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Called when an external command arrives from ESPHome." alt="" coords="5,32,211,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,30,211,36,211,31,246,29"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="241,62,211,60,211,55,247,61"/>
+</map>

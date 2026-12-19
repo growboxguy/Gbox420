@@ -1,0 +1,15 @@
+<map id="AeroCommonTemplate::AeroCommonTemplate" name="AeroCommonTemplate::AeroCommonTemplate">
+<area shape="rect" id="Node000001" title=" " alt="" coords="323,144,501,188"/>
+<area shape="rect" id="Node000002" href="$structAeroCommand__P1.html#a4b88419e3abd9fa16ca99fa7a9bef690" title=" " alt="" coords="5,5,275,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,132,333,88,304,66,274,48,243,36,242,31,276,43,307,62,336,84,384,132"/>
+<area shape="rect" id="Node000003" href="$structAeroCommand__P2.html#a07c426dacd3fdadcf6a864b0fcd90d55" title=" " alt="" coords="5,57,275,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="357,136,318,117,274,99,236,88,235,83,276,94,320,112,363,135"/>
+<area shape="rect" id="Node000004" href="$structAeroModuleCommand.html#a0c1d7441acbac3b75169112ef9beefb5" title=" " alt="" coords="53,109,227,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="305,154,228,145,227,140,310,151"/>
+<area shape="rect" id="Node000005" href="$structAeroModuleResponse.html#ac9450d3c58a6e27c1722901e8918393b" title=" " alt="" coords="55,178,225,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="305,180,226,192,225,187,310,178"/>
+<area shape="rect" id="Node000006" href="$structAeroResponse__P1.html#a94f7733c1bc462ff9bd8b92113bcba40" title=" " alt="" coords="9,247,271,274"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="362,195,320,219,276,238,237,249,235,243,274,233,318,215,357,197"/>
+<area shape="rect" id="Node000007" href="$structAeroResponse__P2.html#a4d85b1ad5502d6eb3864e2bf041a7c93" title=" " alt="" coords="9,299,271,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="384,199,336,247,307,270,276,288,244,301,242,295,274,283,304,265,333,243,379,201"/>
+</map>

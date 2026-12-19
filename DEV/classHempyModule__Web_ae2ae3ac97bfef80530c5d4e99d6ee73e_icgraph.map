@@ -1,0 +1,7 @@
+<map id="HempyModule_Web::sendMessages" name="HempyModule_Web::sendMessages">
+<area shape="rect" id="Node000001" title=" " alt="" coords="289,44,544,72"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Called every five seconds." alt="" coords="20,5,226,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,44,226,41,226,36,276,43"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Called every second." alt="" coords="5,74,241,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,73,241,79,241,73,276,72"/>
+</map>

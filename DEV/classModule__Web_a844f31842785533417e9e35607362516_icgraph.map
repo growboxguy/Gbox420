@@ -1,0 +1,7 @@
+<map id="Module_Web::addToCommandQueue" name="Module_Web::addToCommandQueue">
+<area shape="rect" id="Node000001" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="243,24,460,68"/>
+<area shape="rect" id="Node000002" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="constructor" alt="" coords="5,5,195,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,33,195,32,195,27,230,32"/>
+<area shape="rect" id="Node000003" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title=" " alt="" coords="10,57,190,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,59,190,65,190,59,230,58"/>
+</map>

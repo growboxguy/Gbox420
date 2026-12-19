@@ -1,0 +1,9 @@
+<map id="Sound::report" name="Sound::report">
+<area shape="rect" id="Node000001" title="Report the current state, every child must implement it." alt="" coords="5,32,114,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#ab25a4b0693a77fc374579ca7e2b39a91" title=" " alt="" coords="162,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,36,149,33,143,35,115,41"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="200,57,300,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,50,187,62,182,63,114,56"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="386,57,478,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="300,69,374,71,368,71,300,74"/>
+</map>

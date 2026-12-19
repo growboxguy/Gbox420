@@ -1,0 +1,5 @@
+<map id="HempyBucketCommand2" name="HempyBucketCommand2">
+<area shape="rect" id="Node000001" title="&lt; Did not fit into HempyBucketCommand1" alt="" coords="5,126,208,287"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,5,208,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,90,109,126,104,125,106,95"/>
+</map>

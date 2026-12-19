@@ -1,0 +1,7 @@
+<map id="Settings::FanSettings" name="Settings::FanSettings">
+<area shape="rect" id="Node000001" title="&lt; Fan default settings" alt="" coords="14,173,161,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,61,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="28,75,29,113,37,148,42,159,37,160,32,150,24,113,27,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="123,5,162,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,76,116,150,112,159,108,156,111,148,132,80"/>
+</map>

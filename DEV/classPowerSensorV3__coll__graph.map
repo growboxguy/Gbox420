@@ -1,0 +1,11 @@
+<map id="PowerSensorV3" name="PowerSensorV3">
+<area shape="rect" id="Node000001" title="&lt; Library for the PZEM004T V3.0 power sensor" alt="" coords="191,586,355,837"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,402"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,413,226,586,221,587,154,418"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,75,103,134,98,134,100,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="195,240,350,312"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,310,275,570,270,569,271,314"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="381,240,420,312"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="403,310,405,362,402,426,392,495,374,563,364,586,360,582,369,561,387,494,396,425,400,362,401,314"/>
+</map>

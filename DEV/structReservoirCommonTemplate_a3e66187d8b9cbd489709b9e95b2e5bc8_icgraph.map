@@ -1,0 +1,11 @@
+<map id="ReservoirCommonTemplate::ReservoirCommonTemplate" name="ReservoirCommonTemplate::ReservoirCommonTemplate">
+<area shape="rect" id="Node000001" title=" " alt="" coords="274,109,484,154"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommand.html#a27b8c08f3d833423771c9d81eb1fd2a2" title=" " alt="" coords="5,5,226,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="315,103,225,65,193,53,192,48,227,60,320,102"/>
+<area shape="rect" id="Node000003" href="$structReservoirModuleCommand.html#a193bf37451c470fc259b2937232467f4" title=" " alt="" coords="12,75,219,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="256,117,220,113,219,108,261,115"/>
+<area shape="rect" id="Node000004" href="$structReservoirModuleResponse.html#a6e56f829912a33c913ab29c592704032" title=" " alt="" coords="14,144,217,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,148,218,156,216,150,261,147"/>
+<area shape="rect" id="Node000005" href="$structReservoirResponse.html#ad4149882ecb4a298037511ad72957c9a" title=" " alt="" coords="38,213,193,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="320,160,227,203,194,215,192,210,225,199,315,162"/>
+</map>

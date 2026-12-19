@@ -1,0 +1,28 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Components/PowerSensorV3.h" name="Gbox420_Mega_Main_ESPHome/src/Components/PowerSensorV3.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="135,5,382,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,182,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,53,135,93,132,89,217,48"/>
+<area shape="rect" id="Node000003" href="$420Common_8h.html" title=" " alt="" coords="246,174,362,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,48,310,70,327,97,330,113,330,130,320,161,316,159,324,129,325,114,322,99,306,73,288,53"/>
+<area shape="rect" id="Node000010" href="$420Module_8h.html" title=" " alt="" coords="206,98,312,126"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="260,48,261,83,256,82,258,53"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="136,401,219,428"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="247,204,201,221,148,246,99,281,78,302,61,326,57,337,57,347,70,366,93,381,124,396,119,397,91,386,66,369,52,349,52,336,56,324,74,299,96,277,146,242,199,216,251,200"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="503,325,588,353"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="326,199,514,316,509,318,324,204"/>
+<area shape="rect" id="Node000006" href="$Settings_8h.html" title=" " alt="" coords="369,325,479,353"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="319,199,366,248,411,312,406,311,362,251,318,204"/>
+<area shape="rect" id="Node000007" href="$SerialLog_8h.html" title=" " alt="" coords="71,325,188,353"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="292,201,158,317,155,313,287,202"/>
+<area shape="rect" id="Node000008" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="256,249,352,277"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="306,200,307,235,302,233,303,204"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="383,353,235,399,233,394,377,353"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="139,351,163,388,158,387,137,356"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="295,276,253,327,199,391,196,387,249,323,290,279"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="348,275,490,319,485,321,347,280"/>
+<area shape="poly" id="edge14_Node000008_Node000006" title=" " alt="" coords="326,275,393,317,387,317,325,280"/>
+<area shape="poly" id="edge13_Node000008_Node000007" title=" " alt="" coords="271,279,175,321,173,316,275,276"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="263,325,345,353"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="306,275,306,311,302,308,303,280"/>
+<area shape="poly" id="edge16_Node000010_Node000003" title=" " alt="" coords="267,124,291,160,285,160,266,129"/>
+</map>

@@ -1,0 +1,46 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/HempyModule_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/HempyModule_Web.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="554,5,838,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="526,527,612,555"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="756,48,806,72,854,106,874,126,891,149,901,175,905,203,905,383,903,405,897,425,875,458,842,485,802,505,757,520,711,530,628,541,627,535,710,525,756,515,800,500,839,481,871,455,892,422,898,404,900,383,900,203,896,176,886,152,870,130,851,110,804,77,757,53"/>
+<area shape="rect" id="Node000003" href="$420Common__Web_8h.html" title=" " alt="" coords="577,266,814,311"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="697,48,698,252,693,250,694,53"/>
+<area shape="rect" id="Node000010" href="$420Module__Web_8h.html" title=" " alt="" coords="331,191,471,218"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="551,42,492,64,463,80,438,100,424,117,415,136,405,176,401,174,410,134,420,114,434,96,460,76,490,59,555,39"/>
+<area shape="rect" id="Node000013" href="$MainModule__Web_8h.html" title=" " alt="" coords="448,98,655,143"/>
+<area shape="poly" id="edge25_Node000001_Node000013" title=" " alt="" coords="659,52,600,92,597,87,663,49"/>
+<area shape="rect" id="Node000015" href="$WirelessCommands__Hempy_8h.html" title=" " alt="" coords="661,359,824,404"/>
+<area shape="poly" id="edge28_Node000001_Node000015" title=" " alt="" coords="713,48,742,87,775,139,806,200,829,266,834,289,829,312,814,334,795,352,793,347,810,330,824,310,829,289,824,267,801,203,770,142,737,90,712,53"/>
+<area shape="rect" id="Node000004" href="$420Common_8h.html" title=" " alt="" coords="294,368,508,395"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="623,313,459,365,457,360,628,310"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="416,393,547,516,542,517,414,398"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="255,603,339,631"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="414,393,440,424,465,466,474,489,478,512,476,535,466,557,443,580,415,596,385,607,355,614,354,608,383,602,413,591,440,576,462,553,471,534,473,512,469,490,460,468,436,427,412,398"/>
+<area shape="rect" id="Node000006" href="$Settings_8h.html" title=" " alt="" coords="43,527,154,555"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="363,397,305,423,238,454,180,488,130,520,127,516,177,483,236,449,303,418,367,394"/>
+<area shape="rect" id="Node000007" href="$SerialLog_8h.html" title=" " alt="" coords="334,527,452,555"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="402,394,397,513,392,510,398,397"/>
+<area shape="rect" id="Node000008" href="$Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="249,452,345,479"/>
+<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="387,394,327,444,324,439,382,397"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="134,553,249,596,245,599,133,558"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="378,555,327,596,325,591,373,556"/>
+<area shape="poly" id="edge12_Node000008_Node000002" title=" " alt="" coords="345,477,514,524,509,525,345,482"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="299,478,300,588,295,586,295,481"/>
+<area shape="poly" id="edge15_Node000008_Node000006" title=" " alt="" coords="260,482,149,524,147,519,263,478"/>
+<area shape="poly" id="edge14_Node000008_Node000007" title=" " alt="" coords="315,477,367,518,361,518,314,482"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="177,527,260,555"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="285,478,245,519,242,514,281,481"/>
+<area shape="poly" id="edge18_Node000010_Node000002" title=" " alt="" coords="445,216,484,235,502,249,517,265,535,295,550,328,567,397,573,461,573,513,569,510,568,461,562,398,544,330,531,297,512,268,498,253,481,240,445,222"/>
+<area shape="poly" id="edge22_Node000010_Node000003" title=" " alt="" coords="448,216,606,261,601,263,449,222"/>
+<area shape="poly" id="edge17_Node000010_Node000005" title=" " alt="" coords="328,208,232,219,179,229,127,245,80,267,43,296,29,314,18,334,11,356,9,380,9,467,11,515,18,534,33,553,68,572,122,587,242,608,238,611,121,592,66,577,30,557,13,536,5,516,4,467,4,380,6,355,13,332,24,311,39,293,78,263,125,240,177,224,232,213,333,205"/>
+<area shape="poly" id="edge20_Node000010_Node000006" title=" " alt="" coords="328,211,295,219,259,230,224,246,194,268,170,296,151,327,123,394,109,460,102,512,97,511,103,459,118,393,146,324,166,292,190,264,221,241,257,225,294,214,332,208"/>
+<area shape="poly" id="edge21_Node000010_Node000008" title=" " alt="" coords="328,210,299,217,266,228,236,244,213,268,202,289,200,312,204,335,214,359,242,403,274,440,269,440,238,406,209,361,199,337,195,312,197,288,208,265,233,240,264,223,297,212,333,207"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="222,275,276,302"/>
+<area shape="poly" id="edge19_Node000010_Node000011" title=" " alt="" coords="375,221,289,269,288,269,285,265,286,264,379,217"/>
+<area shape="rect" id="Node000012" href="$420Module_8h.html" title=" " alt="" coords="299,275,503,302"/>
+<area shape="poly" id="edge23_Node000010_Node000012" title=" " alt="" coords="402,217,404,260,399,258,400,221"/>
+<area shape="poly" id="edge24_Node000012_Node000004" title=" " alt="" coords="402,301,404,353,399,351,400,305"/>
+<area shape="poly" id="edge26_Node000013_Node000010" title=" " alt="" coords="510,145,440,185,437,181,514,142"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="519,191,585,218"/>
+<area shape="poly" id="edge27_Node000013_Node000014" title=" " alt="" coords="553,141,554,176,549,174,551,145"/>
+<area shape="poly" id="edge29_Node000015_Node000002" title=" " alt="" coords="721,403,596,519,593,515,716,405"/>
+</map>

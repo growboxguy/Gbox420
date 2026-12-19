@@ -1,0 +1,7 @@
+<map id="Fan" name="Fan">
+<area shape="rect" id="Node000001" title="Two speed fan controlled by two relays." alt="" coords="6,304,144,667"/>
+<area shape="rect" id="Node000003" href="$classFan__Web.html" title="&lt; Fan controller (2 speed) &#45; remote commands from ESPHome Commands: O (off), L (low speed),..." alt="" coords="6,715,145,810"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="76,679,78,716,73,715,74,684"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="5,5,145,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,269,78,305,73,304,75,274"/>
+</map>

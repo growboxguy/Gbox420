@@ -1,0 +1,7 @@
+<map id="Lights::report" name="Lights::report">
+<area shape="rect" id="Node000001" title="Report current state in a JSON format to the serial output." alt="" coords="5,5,113,33"/>
+<area shape="rect" id="Node000002" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="161,5,260,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,17,148,19,142,19,113,22"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="308,5,400,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="261,17,295,19,290,19,261,22"/>
+</map>

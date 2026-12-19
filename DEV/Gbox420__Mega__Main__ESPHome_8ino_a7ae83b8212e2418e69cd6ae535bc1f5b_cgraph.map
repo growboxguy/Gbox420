@@ -1,0 +1,26 @@
+<map id="run1min" name="run1min">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,109,81,137"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" title=" " alt="" coords="129,57,244,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,107,133,89,130,93,83,112"/>
+<area shape="rect" id="Node000008" href="$Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" title="Store settings in EEPROM &#45; Only updates changed bytes." alt="" coords="134,109,239,137"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="80,121,120,122,116,125,82,126"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" title="Request current time from ESPHome." alt="" coords="144,161,228,189"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="81,134,134,154,129,157,81,139"/>
+<area shape="rect" id="Node000003" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a Flash string, e.g." alt="" coords="482,157,582,185"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="238,83,469,151,465,154,237,88"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" title=" " alt="" coords="296,5,401,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="231,54,291,37,286,40,233,59"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" title="Initialize RF24 wireless transciever." alt="" coords="292,57,405,85"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="244,69,279,70,274,72,245,74"/>
+<area shape="rect" id="Node000004" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="659,157,751,185"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="582,169,646,171,641,171,582,174"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a1db8d74ea9b2f516fe15fb41da6a22cc" title="Wireless communication with Modules over nRF24L01+." alt="" coords="493,32,571,60"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="402,24,480,37,475,39,402,29"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="405,61,481,52,476,54,406,66"/>
+<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="229,172,469,170,465,174,229,177"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a0814e0017d2d2eee32e2a750c5f7db51" title="Reads the serial input from ESPHome and processes it." alt="" coords="294,209,404,237"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="229,185,288,204,283,205,228,190"/>
+<area shape="poly" id="edge12_Node000010_Node000003" title=" " alt="" coords="400,206,465,190,470,189,401,211"/>
+<area shape="rect" id="Node000011" href="$Helpers_8cpp.html#abfa86eed7e8ca8048c600897a3bb44e8" title="Numbers to text &#45; result is in ShortMessage." alt="" coords="453,209,611,237"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="404,221,440,223,435,223,404,226"/>
+</map>

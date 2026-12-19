@@ -1,0 +1,28 @@
+var structSettings =
+[
+    [ "AeroModuleSettings", "structSettings_1_1AeroModuleSettings.html", "structSettings_1_1AeroModuleSettings" ],
+    [ "AirPumpSettings", "structSettings_1_1AirPumpSettings.html", "structSettings_1_1AirPumpSettings" ],
+    [ "DHTSensorSettings", "structSettings_1_1DHTSensorSettings.html", "structSettings_1_1DHTSensorSettings" ],
+    [ "FanSettings", "structSettings_1_1FanSettings.html", "structSettings_1_1FanSettings" ],
+    [ "MainModuleSettings", "structSettings_1_1MainModuleSettings.html", "structSettings_1_1MainModuleSettings" ],
+    [ "HempyModuleSettings", "structSettings_1_1HempyModuleSettings.html", "structSettings_1_1HempyModuleSettings" ],
+    [ "LightSensorSettings", "structSettings_1_1LightSensorSettings.html", "structSettings_1_1LightSensorSettings" ],
+    [ "LightsSettings", "structSettings_1_1LightsSettings.html", "structSettings_1_1LightsSettings" ],
+    [ "ReservoirModuleSettings", "structSettings_1_1ReservoirModuleSettings.html", null ],
+    [ "SoundSettings", "structSettings_1_1SoundSettings.html", "structSettings_1_1SoundSettings" ],
+    [ "Debug", "structSettings.html#ae85fc15d5c9994d5249d43ff3009fbd5", null ],
+    [ "Metric", "structSettings.html#aaa7eb601917b369479553ede68e16581", null ],
+    [ "AeroModule1", "structSettings.html#a384089d7d207a69156cd768f1881e40c", null ],
+    [ "Ap1", "structSettings.html#a1cb9dab01816e68ef7fa0534169a6ec3", null ],
+    [ "DHT1", "structSettings.html#aec1acd152ecb3b5e311b0c00d2d250ed", null ],
+    [ "FanI", "structSettings.html#a2cbaa15588456e98628e24d056c8173b", null ],
+    [ "FanE", "structSettings.html#a7b8af9117d243b0f212f3298f1b3e21e", null ],
+    [ "Main1", "structSettings.html#acf1b55c13b029f141c830fc43b6f795e", null ],
+    [ "HempyModule1", "structSettings.html#a8aad5f767d357df44327a0d67b48568c", null ],
+    [ "Ls1", "structSettings.html#a21c64523571f77ea253f03d263816224", null ],
+    [ "Lt1", "structSettings.html#a09771e5b5bdc58f62c2f38db6648b9ff", null ],
+    [ "Lt2", "structSettings.html#a5d7c18bf01bb1f3443e73c7416d44c06", null ],
+    [ "ReservoirMod1", "structSettings.html#a10455d02c43f3c699a25ad37a2f3013a", null ],
+    [ "Sound1", "structSettings.html#a8a8e8440de1c81b9a0db84cc701c47e8", null ],
+    [ "CompatibilityVersion", "structSettings.html#a073845c882435533a9058bddc336f951", null ]
+];

@@ -1,0 +1,16 @@
+<map id="Wireless" name="Wireless">
+<area shape="rect" id="Node000001" title="Wireless communication with Modules over nRF24L01+." alt="" coords="559,37,636,65"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" title=" " alt="" coords="401,37,507,65"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="541,51,507,54,507,49,546,51"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title=" " alt="" coords="5,37,63,65"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="541,33,510,29,398,14,310,8,223,13,111,28,64,42,62,37,110,23,222,8,310,3,399,8,511,23,546,33"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" title="Initialize RF24 wireless transciever." alt="" coords="397,89,511,117"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="547,70,495,91,494,86,542,71"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_8ino.html#ab2a1fbc9722db1eaa33040070029f45a" title=" " alt="" coords="234,37,349,65"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,51,350,54,349,49,388,51"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title=" " alt="" coords="111,37,186,65"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="216,52,187,54,186,49,221,51"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="93,53,64,54,62,49,97,50"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="391,84,337,68,338,63,396,84"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="379,103,255,99,182,91,110,79,63,65,63,60,111,74,183,86,255,93,385,103"/>
+</map>

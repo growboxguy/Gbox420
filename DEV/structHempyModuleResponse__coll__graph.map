@@ -1,0 +1,9 @@
+<map id="HempyModuleResponse" name="HempyModuleResponse">
+<area shape="rect" id="Node000001" title=" " alt="" coords="81,296,276,368"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="&lt; Shared between Command and Response packages" alt="" coords="5,151,208,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,234,164,296,159,296,130,239"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,5,168,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="108,75,109,134,104,133,106,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="233,151,272,223"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="237,221,207,282,203,279,232,224"/>
+</map>

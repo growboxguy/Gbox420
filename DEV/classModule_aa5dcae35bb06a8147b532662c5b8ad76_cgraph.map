@@ -1,0 +1,5 @@
+<map id="Module::run1sec" name="Module::run1sec">
+<area shape="rect" id="Node000001" title="Calls refresh_Sec() on every subscribed component." alt="" coords="5,5,134,33"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aa7add0429096fbb9059a341e677d7a32" title="Called every second." alt="" coords="182,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,17,169,19,163,19,134,22"/>
+</map>
