@@ -16,13 +16,13 @@ static const uint8_t Version = 1; ///< Increment this after changing the SAVED T
 ///< NOT SAVED TO EEPROM
 
 ///< Global constants
-static const uint8_t WordLength = 32;           ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
-static const uint8_t ShortMessageLength = 128;  ///< Default char* buffer length for storing multiple words. Memory intense!
-static const uint16_t LongMessageLength = 1280; ///< Default char* buffer length for storing long text strings. Memory intense!
-static const uint8_t LogDepth = 4;              ///< Total number of log entries displayed on the website. Note: A maximum of 1024 bits can be transferred during a Website Refresh/Load event.
-static const uint8_t QueueDepth = 16;           ///< Limits the maximum number of components allowed within a module. Memory intense!
-static const uint8_t MovingAverageDepth = 10;   ///< Number of historical readings retained for calculating moving averages. Memory intense!
-static const uint8_t NTPTimeout = 15;           ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
+static const uint8_t WordLength = 32;          ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
+static const uint8_t ShortMessageLength = 128; ///< Default char* buffer length for storing multiple words. Memory intense!
+static const uint16_t LongMessageLength = 512; ///< Default char* buffer length for storing long text strings. Memory intense!
+static const uint8_t LogDepth = 4;             ///< Total number of log entries displayed on the website. Note: A maximum of 1024 bits can be transferred during a Website Refresh/Load event.
+static const uint8_t QueueDepth = 16;          ///< Limits the maximum number of components allowed within a module. Memory intense!
+static const uint8_t MovingAverageDepth = 10;  ///< Number of historical readings retained for calculating moving averages. Memory intense!
+static const uint8_t NTPTimeout = 15;          ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
 
 ///< Global variables
 extern char LongMessage[LongMessageLength];   ///< Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
@@ -120,7 +120,7 @@ struct __attribute__((packed)) Settings
     uint8_t PumpSpeed_B1;       ///< PWM duty cycle of the Bucket 1 pump
     uint8_t PumpSpeed_B2;       ///< PWM duty cycle of the Bucket 2 pump
   };
-  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 2.0, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 2.0, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35};
+  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35};
 
   struct LightSensorSettings ///< LightSensor default settings
   {

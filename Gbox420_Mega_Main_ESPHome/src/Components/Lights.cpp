@@ -20,7 +20,6 @@ Lights::Lights(const __FlashStringHelper *Name, Module *Parent, Settings::Lights
   pinMode(RelayPin, OUTPUT);
   pinMode(DimmingPin, OUTPUT);
   setBrightness(Brightness, false, false);
-  checkTimer();
   updateRelay();
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
@@ -40,9 +39,9 @@ void Lights::refresh_Sec()
 void Lights::report()
 {
   snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02d:%02d\",\"Of\":\"%02d:%02d\"}}"),
+             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02d:%02d\",\"Of\":\"%02d:%02d\",\"DD\":\"%d\"}}"),
              (PGM_P)Name, Status, Status ? Brightness : 0, Brightness, TimerEnabled,
-             OnHour, OnMinute, OffHour, OffMinute);
+             OnHour, OnMinute, OffHour, OffMinute, DimmingDuration);
   logToSerials(LongMessage, true, 0);
 }
 
@@ -123,8 +122,8 @@ void Lights::setTimerOnOff(bool TimerState)
 {
   TimerEnabled = TimerState;
   snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%s %s\"}"),
-             getName(F("timer"), false),
+             PSTR("%s %s"),
+             getName(F("timer")),
              toText_enabledDisabled(TimerEnabled));
   logToSerials(LongMessage, true, 1);
   playSound(TimerEnabled);

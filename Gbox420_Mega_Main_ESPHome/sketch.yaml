@@ -11,7 +11,6 @@ profiles:
       - platform: arduino:avr
     libraries:
       - RF24 (1.4.10)
-      - TimerThree (1.1.0)
       - ArduinoThread (2.1.1)
       - Time (1.6.1)
       - DHT sensor library (1.4.6)

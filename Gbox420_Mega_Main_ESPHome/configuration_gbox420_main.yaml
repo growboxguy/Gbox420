@@ -14,6 +14,7 @@
       event_type: gbox_clear_log
       id: clear
   sensor:
+    # MAIN MODULE SERIAL OUTPUT (Except JSON)
     - name: "Gbox420 Main Message"
       unique_id: gbox420_main_message
       default_entity_id: sensor.gbox420_main_message
@@ -52,6 +53,26 @@
       event_type: esphome.gbox_main_json
 
   sensor:
+    # MAIN MODULE CLOCK STATUS
+    - name: "Gbox420 Main Clock"
+      unique_id: gbox420_main_clock
+      default_entity_id: sensor.gbox420_main_clock
+      icon: mdi:clock-check-outline
+      state: >
+        {% set t = trigger.event.data.raw_json.get('Main1', {}).get('T') %}
+        {% if t is none %}
+          {{ this.state }}
+        {% else %}
+          {% set d = strptime(t, '%Y/%m/%d-%H:%M:%S', none) %}
+          {% if d is none or d.year < 2020 %}
+            NOT SET
+          {% elif ((d - now().replace(tzinfo=none)).total_seconds() | abs) > 60 %}
+            DRIFT
+          {% else %}
+            OK
+          {% endif %}
+        {% endif %}
+
     # INTERNAL FAN
     - name: "Gbox420 Internal Fan"
       default_entity_id: sensor.gbox420_internal_fan
@@ -694,16 +715,12 @@
         {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
         {% set s = j.get('AS') %}
         {% if s is not none %}
-          {{ {
-            0: 'DISABLED',
-            1: 'IDLE',
-            2: 'SPRAY',
-            3: 'STOPSPRAY',
-            4: 'RELEASE',
-            5: 'REFILL',
-            6: 'DRAIN',
-            7: 'MIX'
-          }.get(s | int(-1), 'UNKNOWN') }}
+          {% if j.get('TP', '1') | int(1) == 1 %}
+            {% set names = {0: 'DISABLED', 1: 'IDLE', 2: 'SPRAY', 3: 'STOPSPRAY', 4: 'RELEASE', 5: 'REFILL', 6: 'DRAIN', 7: 'MIX'} %}
+          {% else %}
+            {% set names = {0: 'DISABLED', 1: 'IDLE', 2: 'PRIMING', 3: 'SPRAY', 4: 'RELEASE', 5: 'MIX'} %}
+          {% endif %}
+          {{ names.get(s | int(-1), 'UNKNOWN') }}
         {% else %}
           {{ this.state }}
         {% endif %}
@@ -863,6 +880,7 @@
       default_entity_id: number.gbox420_bucket1_draintarget
       unique_id: gbox420_bucket1_draintarget
       icon: mdi:water-minus
+      max: 3
       min: 0
       step: 0.05
       unit_of_measurement: "kg"
@@ -881,6 +899,7 @@
       default_entity_id: number.gbox420_bucket1_evaporationtarget
       unique_id: gbox420_bucket1_evaporationtarget
       icon: mdi:waves-arrow-up
+      max: 3
       min: 0
       step: 0.1
       unit_of_measurement: "kg"
@@ -1013,6 +1032,7 @@
       default_entity_id: number.gbox420_bucket2_draintarget
       unique_id: gbox420_bucket2_draintarget
       icon: mdi:water-minus
+      max: 3
       min: 0
       step: 0.05
       unit_of_measurement: "kg"
@@ -1031,6 +1051,7 @@
       default_entity_id: number.gbox420_bucket2_evaporationtarget
       unique_id: gbox420_bucket2_evaporationtarget
       icon: mdi:waves-arrow-up
+      max: 3
       min: 0
       step: 0.1
       unit_of_measurement: "kg"
@@ -1204,6 +1225,25 @@
             data: >
               {{ '%02d%02d' | format(states('number.gbox420_light1_offtimehour') | int(0),value | int) }}
 
+    # LIGHT 1 DIM DURATION
+    - name: "Gbox420 Light1 DimDuration"
+      unique_id: gbox420_light1_dimduration
+      default_entity_id: number.gbox420_light1_dimduration
+      icon: mdi:timer-sand
+      min: 1
+      max: 255
+      step: 1
+      unit_of_measurement: "min"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {{ j.get('DD', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt1_DD
+            data: "{{ value }}"
+
     # LIGHT 2 BRIGHTNESS
     - name: "Gbox420 Light2 Brightness"
       unique_id: gbox420_light2_brightness
@@ -1311,6 +1351,25 @@
                  states('number.gbox420_light2_offtimehour') | int(0),
                  value | int) }}
 
+    # LIGHT 2 DIM DURATION
+    - name: "Gbox420 Light2 DimDuration"
+      unique_id: gbox420_light2_dimduration
+      default_entity_id: number.gbox420_light2_dimduration
+      icon: mdi:timer-sand
+      min: 1
+      max: 255
+      step: 1
+      unit_of_measurement: "min"
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {{ j.get('DD', this.state) | float(none) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: Lt2_DD
+            data: "{{ value }}"
+
     # AEROPONICS MIN PRESSURE
     - name: "Gbox420 Aero1 MinPressure"
       unique_id: gbox420_aero1_minpressure
@@ -1355,7 +1414,7 @@
       default_entity_id: number.gbox420_aero1_sprayduration
       icon: mdi:timer-star-outline
       min: 0
-      max: 30
+      max: 10
       step: 0.1
       unit_of_measurement: "s"
       optimistic: false
@@ -1384,7 +1443,7 @@
       set_value:
         - action: esphome.mainesp_send_command
           data:
-            command: Aero1_DInt
+            command: Aero1_DI
             data: "{{ value }}"
 
     # AEROPONICS NIGHT INTERVAL
@@ -1403,7 +1462,7 @@
       set_value:
         - action: esphome.mainesp_send_command
           data:
-            command: Aero1_NInt
+            command: Aero1_NI
             data: "{{ value }}"
 
     # AEROPONICS PUMP SPEED
@@ -1431,7 +1490,7 @@
       default_entity_id: number.gbox420_aero1_pumptimeout
       icon: mdi:timer-alert
       min: 0
-      max: 300
+      max: 600
       step: 1
       unit_of_measurement: "s"
       optimistic: false
@@ -1460,7 +1519,7 @@
       set_value:
         - action: esphome.mainesp_send_command
           data:
-            command: Aero1_PPT
+            command: Aero1_PP
             data: "{{ value }}"
 
   switch:

@@ -118,12 +118,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B1T")))
   {
-    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, 600); ///< Timeout between 0-10min
+    DefaultSettings->PumpTimeOut_B1 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
     logToSerials(F("B1 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B1D")))
   {
-    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, 600); ///< Timeout between 0-10min
+    DefaultSettings->DrainWaitTime_B1 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
     logToSerials(F("B1 drain wait time set"), true, 1);
   }
   // Bucket2
@@ -184,12 +184,12 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B2T")))
   {
-    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, 600); ///< Timeout between 0-10min
+    DefaultSettings->PumpTimeOut_B2 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
     logToSerials(F("B2 pump timeout set"), true, 1);
   }
   else if (isCmd(PSTR("B2D")))
   {
-    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, 600); ///< Timeout between 0-10min
+    DefaultSettings->DrainWaitTime_B2 = toInt(Data, 0, MaxPumpTimeOut); ///< Timeout between 0-10min
     logToSerials(F("B2 drain wait time set"), true, 1);
   }
   else

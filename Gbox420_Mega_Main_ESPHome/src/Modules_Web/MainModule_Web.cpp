@@ -5,7 +5,7 @@
 #include "../Components_Web/Sound_Web.h"
 #include "../Components/DHTSensor.h"
 #include "../Components_Web/Lights_Web.h"
-#include "../Components_Web/LightSensor_Web.h"
+#include "../Components/LightSensor.h"
 #include "../Components_Web/Fan_Web.h"
 #include "../Components_Web/AirPump_Web.h"
 // #include "../Components/PowerSensor.h"  ///< For PZEM004T V1.0 or PZEM004T V2.0
@@ -27,7 +27,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   Ap1 = new AirPump_Web(F("Ap1"), this, &ModuleSettings->Ap1);          ///< Air pump
   Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);           ///< Light1
   Lt2 = new Lights_Web(F("Lt2"), this, &ModuleSettings->Lt2);           ///< Light2 (optional)
-  Ls1 = new LightSensor_Web(F("Ls1"), this, &ModuleSettings->Ls1, Lt1); ///< Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
+  Ls1 = new LightSensor(F("Ls1"), this, &ModuleSettings->Ls1); ///< Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); ///< For PZEM004T V1.0 or PZEM004T V2.0
   Pow1 = new PowerSensorV3(F("Pow1"), this, &Serial2);                                         ///< Only for PZEM004T V3.0)
@@ -83,6 +83,10 @@ bool MainModule::commandEvent(char *Command, char *Data)
   {
     runAll();
     logToSerials(getName(F("reporting")), true, 1);
+  }
+  else if (isCmd(PSTR("RD")))
+  {
+    restoreDefaults(); ///< Writes the sketch defaults to the EEPROM and restarts, does not return
   }
   else
   {

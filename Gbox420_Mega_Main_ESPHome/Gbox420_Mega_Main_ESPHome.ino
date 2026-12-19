@@ -71,16 +71,8 @@ void setup()
   if (Debug)
     logToSerials(F("Creating Main module"), true, 0);
   Main1 = new MainModule(F("Main1"), &ModuleSettings->Main1, &Wireless); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
+  syncTime(true);                                                        /// Get current time from ESPHome
 
-  if (Debug)
-    logToSerials(F("Syncing time"), true, 0);
-  unsigned long syncStart = millis();
-  const unsigned long TimeSyncTimeout = 120000UL; // 2 minutes
-  while (timeStatus() != timeSet && millis() - syncStart < TimeSyncTimeout)
-  {
-    readEspSerial();
-    delay(10);
-  }
   wdt_enable(WDTO_8S); ///< Watchdog timeout set to 8 seconds, if watchdog is not reset every 8 seconds it assumes a lockup and resets the sketch
   boot_rww_enable();   ///< fix watchdog not loading sketch after a reset error on Mega2560
   logToSerials(F("Main module running"), true, 0);
@@ -112,10 +104,37 @@ void run1min()
   wdt_reset();
   Main1->run1min();
   checkWireless();
+  if (timeStatus() == timeNotSet)
+    syncTime(false); ///<Ask for the time from ESPHome if not set
   if (SettingsChanged)
   {
     SettingsChanged = false;
     saveSettings(ModuleSettings); ///< Only writes the bytes that changed
+  }
+}
+
+/**
+ * \brief Request current time from ESPHome
+ * \param WaitForResponse true: Blocks until the time is set (2 minutes at most), asks again every 10 seconds
+ */
+void syncTime(bool WaitForResponse)
+{
+  logToSerials(F("Syncing time"), true, 0);
+  if (WaitForResponse)
+  {
+    unsigned long syncStart = millis();
+    unsigned long lastRequest = syncStart;
+    const unsigned long TimeSyncTimeout = 30000UL; // 30 sec
+    while (timeStatus() != timeSet && millis() - syncStart < TimeSyncTimeout)
+    {
+      readEspSerial();
+      if (millis() - lastRequest >= 5000UL) // retry every 5 sec
+      {
+        lastRequest = millis();
+        logToSerials(F("Syncing time"), true, 0);
+      }
+      delay(10);
+    }
   }
 }
 

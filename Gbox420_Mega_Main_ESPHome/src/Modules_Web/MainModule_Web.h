@@ -13,8 +13,8 @@ class Fan_Web;
 class AirPump_Web;
 // class PowerSensor;  ///< For PZEM004T V1.0 or PZEM004T V2.0
 class PowerSensorV3; ///< Only for PZEM004T V3.0
-class LightSensor_Web;
 class DHTSensor;
+class LightSensor;
 class HempyModule_Web;
 class AeroModule_Web;
 class ReservoirModule_Web;
@@ -30,7 +30,7 @@ public:
   AirPump_Web *Ap1 = nullptr;                                                                                 ///< Air pump
   Lights_Web *Lt1 = nullptr;                                                                                  ///< Pointer to a Light assembly No1
   Lights_Web *Lt2 = nullptr;                                                                                  ///< Pointer to a Light assembly No2
-  LightSensor_Web *Ls1 = nullptr;                                                                             ///< Pointer to a Light Sensor object measuring light intensity in the grow box
+  LightSensor *Ls1 = nullptr;                                                                             ///< Pointer to a Light Sensor object measuring light intensity in the grow box
   // PowerSensor_Web *Pow1 = nullptr;   ///< For PZEM004T V1.0 or PZEM004T V2.0
   PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
   DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
