@@ -17,15 +17,15 @@
 #include "RF24.h"                   // https://github.com/maniacbug/RF24
 #include "SerialLog.h"              // Logging messages to Serial
 #include "Settings.h"
-#include "src/Modules/AeroModule_Tank.h"
+#include "src/Modules/AeroModule.h"
 #include "src/WirelessCommands_Aero.h" // Structs for wireless communication via the nRF24L01 chip, defines the messages exchanged with the main modul
 
 // Global variable initialization
 bool &Debug = *new bool;   
 bool &Metric = *new bool;
-char LongMessage[MaxLongTextLength] = "";            // Temp storage for assembling long messages (REST API - Google Sheets reporting)
-char ShortMessage[MaxShortTextLength] = "";           // Temp storage for assembling short messages (Log entries, Error messages)
-char CurrentTime[MaxWordLength] = "";                // Buffer for storing current time in text format
+char LongMessage[LongMessageLength] = "";            // Temp storage for assembling long messages (REST API - Google Sheets reporting)
+char ShortMessage[ShortMessageLength] = "";           // Temp storage for assembling short messages (Log entries, Error messages)
+char CurrentTime[WordLength] = "";                // Buffer for storing current time in text format
 void *ReceivedMessage = malloc(WirelessPayloadSize); // Stores a pointer to the latest received data. A void pointer is a pointer that has no associated data type with it. A void pointer can hold address of any type and can be typcasted to any type. Malloc allocates a fixed size memory section and returns the address of it.
 uint32_t ReceivedMessageTimestamp = millis();        // Stores the timestamp when the last wireless package was received
 
@@ -75,7 +75,7 @@ void setup()
   MinuteThread.onRun(run1min);
 
   ///< Create the Aeroponics object
-  AeroMod1 = new AeroModule(F("Aero1"), &ModuleSettings->Aero1); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
+  AeroMod1 = new AeroModule(F("Aero1"), &ModuleSettings->AeroModule1); ///< This is the main object representing an entire Grow Box with all components in it. Receives its name and the settings loaded from the EEPROM as parameters
 
   //logToSerials(F("Starting loops:"), true, 0);
 }
