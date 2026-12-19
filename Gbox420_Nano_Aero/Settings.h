@@ -14,16 +14,16 @@ static const uint8_t Version = 10; ///< Increment this after changing the struct
 ///< NOT SAVED TO EEPROM
 
 ///< Global constants
-static const uint8_t MaxWordLength = 32;       ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
-static const uint8_t MaxShortTextLength = 64;   ///< Default char* buffer length for storing multiple words. Memory intense!
-static const uint16_t MaxLongTextLength = 256; ///< Default char* buffer length for storing long text strings. Memory intense!
+static const uint8_t WordLength = 32;       ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
+static const uint8_t ShortMessageLength = 64;   ///< Default char* buffer length for storing multiple words. Memory intense!
+static const uint16_t LongMessageLength = 256; ///< Default char* buffer length for storing long text strings. Memory intense!
 static const uint8_t QueueDepth = 8;           ///< Limits the maximum number of active modules. Memory intense!
 static const uint8_t MovingAverageDepth = 10;  ///< Number of historical readings retained for calculating moving averages. Memory intense!
 
 ///< Global variables
-extern char LongMessage[MaxLongTextLength];  // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
-extern char ShortMessage[MaxShortTextLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[MaxWordLength];      // Buffer for storing the current time string in text format
+extern char LongMessage[LongMessageLength];  // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
+extern char ShortMessage[ShortMessageLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
+extern char CurrentTime[WordLength];      // Buffer for storing the current time string in text format
 
 ///< nRF24L01+ wireless receiver
 static const uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano
@@ -50,9 +50,9 @@ typedef struct __attribute__((packed))
     bool SerialReportJSON;         ///< Enable/disable streaming raw JSON formatted data strings to the Serial monitor output
     bool SerialReportWireless;     ///< Enable/disable outputting RF transceiver package exchange statistics to the Serial monitor
   };
-  struct AeroponicsModuleSettings Aero1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true};
+  struct AeroponicsModuleSettings AeroModule1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true};
 
-  struct AeroponicsSettings ///< Aeroponics_Tank default settings
+  struct AeroponicsSettings ///< Aeroponics default settings
   {
     float Duration;                     ///< Spray time in seconds (Actual duration is ~0.5sec longer due to thread + solenoid delay)
     float MinPressure;                  ///< Turn on pump below this pressure
@@ -65,7 +65,7 @@ typedef struct __attribute__((packed))
     bool SpraySolenoidNegativeLogic;    ///< true - Relay turns on to LOW signal, false - Relay turns on to HIGH signal
     bool SprayEnabled;                  ///< Enable/disable spraying cycle
   };
-  struct AeroponicsSettings AeroT1 = {.Duration = 1.0, .MinPressure = 5.0, .MaxPressure = 7.0, .SpraySolenoidClosingDelay = 600, .TankDrainingTimeout = 180, .DayInterval = 6, .NightInterval = 10, .SpraySolenoidPin = 5, .SpraySolenoidNegativeLogic = true, .SprayEnabled = true};
+  struct AeroponicsSettings Aero1 = {.Duration = 1.0, .MinPressure = 5.0, .MaxPressure = 7.0, .SpraySolenoidClosingDelay = 600, .TankDrainingTimeout = 180, .DayInterval = 6, .NightInterval = 10, .SpraySolenoidPin = 5, .SpraySolenoidNegativeLogic = true, .SprayEnabled = true};
 
   struct PressureSensorSettings ///< PressureSensor default settings
   {

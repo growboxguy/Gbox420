@@ -1,10 +1,10 @@
 # Arduino Maker Workshop - Configuration
-name: "Gbox420_Aero_Tank"
+name: "Gbox420_Aero"
 version: "1.0.0"
 
 profiles:
-  Gbox420_Aero_Tank:
-    name: "Gbox420_Aero_Tank"  
+  Gbox420_Aero:
+    name: "Gbox420_Aero"  
     notes: >
       Gbox420 Aeroponics (With pressure tank) Module for Arduino Nano 
       Documentation: https://sites.google.com/site/growboxguy/aeroponics/aero-module
@@ -18,4 +18,4 @@ profiles:
       - "HX711 Arduino Library (0.7.5)"
       - "movingAvg (2.3.1)"
     protocol: "serial"
-default_profile: Gbox420_Aero_Tank
+default_profile: Gbox420_Aero
