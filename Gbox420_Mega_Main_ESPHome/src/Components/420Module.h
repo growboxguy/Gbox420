@@ -1,3 +1,9 @@
+/*! \file
+ *  \brief     Common parent class of all modules
+ *  \details   A module keeps queues of components and calls their report and refresh functions.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
 #include "420Common.h"
@@ -13,6 +19,7 @@ class Sound; ///< Forward declaration, avoids a circular include
 class Module : virtual public Common
 {
 public:
+  /** \param Name Name of the module, stored in flash: F("..") */
   Module(const __FlashStringHelper *Name);
 
   void runReport(); ///< Calls report() on every subscribed component
@@ -20,13 +27,19 @@ public:
   void run5sec();   ///< Calls refresh_FiveSec() on every subscribed component
   void run1min();   ///< Calls refresh_Minute() on every subscribed component
 
-  void addToReportQueue(Common *Component);
-  void addToRefreshQueue_Sec(Common *Component);
-  void addToRefreshQueue_FiveSec(Common *Component);
-  void addToRefreshQueue_Minute(Common *Component);
+  /** \name Queue subscriptions
+   *  A component can be added to every queue it needs. When a queue is full an error is logged and the component is not added.
+   *  \param Component The component to call
+   *  \{
+   */
+  void addToReportQueue(Common *Component);            ///< Subscribe to report() calls
+  void addToRefreshQueue_Sec(Common *Component);       ///< Subscribe to refresh_Sec() calls
+  void addToRefreshQueue_FiveSec(Common *Component);   ///< Subscribe to refresh_FiveSec() calls
+  void addToRefreshQueue_Minute(Common *Component);    ///< Subscribe to refresh_Minute() calls
+  /** \} */
 
   Sound *SoundFeedback = nullptr; ///< Set by the Sound component, stays nullptr without one
-  Sound *getSoundObject();
+  Sound *getSoundObject();        ///< Returns the Sound component, nullptr without one
 
   bool *SerialReportDate = nullptr;         ///< Report the current time to the Serial output
   bool *SerialReportMemory = nullptr;       ///< Report the remaining free memory to the Serial output
@@ -35,18 +48,28 @@ public:
   bool *SerialReportWireless = nullptr;     ///< Report wireless package exchanges to the Serial output
 
 protected:
+  /** \brief Changes the Debug setting, plays an on/off sound when it changed
+   *  \param DebugEnabled New value */
   void setDebug(bool DebugEnabled);
+
+  /** \brief Changes the Metric setting, plays an on/off sound when it changed
+   *  \param MetricEnabled New value: true - metric units, false - imperial units */
   void setMetric(bool MetricEnabled);
 
-  Common *ReportQueue[QueueDepth] = {}; ///< {} initializes every item to a null pointer
-  Common *RefreshQueue_Sec[QueueDepth] = {};
-  Common *RefreshQueue_FiveSec[QueueDepth] = {};
-  Common *RefreshQueue_Minute[QueueDepth] = {};
-  uint8_t ReportQueueItemCount = 0; ///< Number of items in each queue
-  uint8_t RefreshQueueItemCount_Sec = 0;
-  uint8_t RefreshQueueItemCount_FiveSec = 0;
-  uint8_t RefreshQueueItemCount_Minute = 0;
+  Common *ReportQueue[QueueDepth] = {}; ///< Components called by runReport(). {} initializes every item to a null pointer
+  Common *RefreshQueue_Sec[QueueDepth] = {};       ///< Components called by run1sec()
+  Common *RefreshQueue_FiveSec[QueueDepth] = {};   ///< Components called by run5sec()
+  Common *RefreshQueue_Minute[QueueDepth] = {};    ///< Components called by run1min()
+  uint8_t ReportQueueItemCount = 0;                ///< Number of items in ReportQueue
+  uint8_t RefreshQueueItemCount_Sec = 0;           ///< Number of items in RefreshQueue_Sec
+  uint8_t RefreshQueueItemCount_FiveSec = 0;       ///< Number of items in RefreshQueue_FiveSec
+  uint8_t RefreshQueueItemCount_Minute = 0;        ///< Number of items in RefreshQueue_Minute
 
 private:
+  /** \brief Adds a component to a queue
+   *  \param Queue     The queue to add to
+   *  \param ItemCount Number of items in the queue, incremented when the component was added
+   *  \param Component The component to add
+   *  \param ErrorText Logged when the queue is full */
   void addToQueue(Common **Queue, uint8_t &ItemCount, Common *Component, const __FlashStringHelper *ErrorText);
 };

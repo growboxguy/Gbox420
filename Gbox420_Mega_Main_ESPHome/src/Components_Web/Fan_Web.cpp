@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Fan_Web class, documented in Fan_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Fan_Web.h"
 
 Fan_Web::Fan_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::FanSettings *DefaultSettings)

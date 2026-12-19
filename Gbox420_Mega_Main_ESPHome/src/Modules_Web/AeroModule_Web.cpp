@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the AeroModule_Web class, documented in AeroModule_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "AeroModule_Web.h"
 
 struct AeroModuleCommand AeroModuleCommand1ToSend = {AeroMessages::AeroModuleCommand1};      ///< Command to send will be stored here
@@ -8,23 +13,17 @@ struct AeroCommand_P2 AeroCommand2ToSend = {AeroMessages::AeroCommand2};        
 struct AeroResponse_P2 AeroResponse2Received = {AeroMessages::AeroResponse2};                ///< Default startup values
 struct AeroCommonTemplate AeroResetToSend = {AeroMessages::AeroReset};                       ///< Special command to fetch the next Response from the Receiver
 
-/**
- * @brief Constructor: creates an instance of the class, loads the EEPROM stored persistent settings and subscribes to events
- */
 AeroModule_Web::AeroModule_Web(const __FlashStringHelper *Name, MainModule *Parent, Settings::AeroModuleSettings *DefaultSettings) : Common(Name), Common_Web(Name), Parent(Parent)
 {
   this->DefaultSettings = DefaultSettings;
   updateCommands();
-  strncpy_P((char *)WirelessChannel, (PGM_P)Name, sizeof(WirelessChannel)); ///< The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name
+  strncpy_P((char *)WirelessChannel, (PGM_P)Name, sizeof(WirelessChannel)); // The name is the wireless pipe address (first 5 bytes are used), zero padded, never reads past the name
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
   Parent->addToRefreshQueue_FiveSec(this);
   Parent->addToCommandQueue(this);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
 void AeroModule_Web::report()
 {
   const AeroResponse_P1 &R = AeroResponse1Received;
@@ -49,11 +48,8 @@ void AeroModule_Web::report()
   logToSerials(LongMessage, true, 0);
 }
 
-/**
- * @brief Process commands received from MQTT subscription or from the ESP-link website
- */
 bool AeroModule_Web::commandEvent(char *Command, char *Data)
-{ ///< When a button is pressed on the website
+{ // When a button is pressed on the website
   if (!isThisMine(Command))
     return false;
 
@@ -186,9 +182,6 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   return true;
 }
 
-/**
- * @brief Refresh state, Called every second
- */
 void AeroModule_Web::refresh_Sec()
 {
   if (SyncRequested)
@@ -198,22 +191,16 @@ void AeroModule_Web::refresh_Sec()
   }
 }
 
-/**
- * @brief Refresh state, Called every five seconds
- */
 void AeroModule_Web::refresh_FiveSec()
 {
   sendMessages();
 }
 
-/**
- * @brief Exchange messages with the wireless Aeroponics module
- */
 void AeroModule_Web::sendMessages()
 {
   updateCommands();
-  sendCommand(&AeroResetToSend, sizeof(AeroResetToSend)); ///< special Command, resets communication to first message
-  if (!LinkUp)                                            ///< No acknowledgement: skip the rest, try again at the next refresh
+  sendCommand(&AeroResetToSend, sizeof(AeroResetToSend)); // special Command, resets communication to first message
+  if (!LinkUp)                                            // No acknowledgement: skip the rest, try again at the next refresh
     return;
   sendCommand(&AeroModuleCommand1ToSend, sizeof(AeroModuleCommand1ToSend));
   if (!LinkUp)
@@ -224,9 +211,6 @@ void AeroModule_Web::sendMessages()
   sendCommand(&AeroCommand2ToSend, sizeof(AeroCommand2ToSend));
 }
 
-/**
- * @brief Send a command message and process the response message
- */
 AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize)
 {
   AeroMessages SequenceIDToSend = ((AeroCommonTemplate *)CommandToSend)->SequenceID;
@@ -237,15 +221,15 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize
   }
   if (CommandSize > WirelessPayloadSize)
     CommandSize = WirelessPayloadSize;
-  uint8_t Packet[WirelessPayloadSize] = {}; ///< Zero padded copy: the radio sends 32 bytes, the structs are shorter
+  uint8_t Packet[WirelessPayloadSize] = {}; // Zero padded copy: the radio sends 32 bytes, the structs are shorter
   memcpy(Packet, CommandToSend, CommandSize);
   AeroMessages ReceivedSequenceID = AeroMessages::AeroReset;
   Parent->Wireless->openWritingPipe(WirelessChannel);
-  Parent->Wireless->flush_rx(); ///< Dump all previously received but unprocessed messages
+  Parent->Wireless->flush_rx(); // Dump all previously received but unprocessed messages
   LinkUp = Parent->Wireless->write(Packet, WirelessPayloadSize);
   if (LinkUp)
   {
-    if (Parent->waitForAckPayload()) ///< Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
+    if (Parent->waitForAckPayload()) // Gives the nRF24L01+ chip time to update the isAckPayloadAvailable flag (50 ms at most)
     {
       Parent->Wireless->read(ReceivedResponse, WirelessPayloadSize);
       ReceivedSequenceID = ((AeroCommonTemplate *)ReceivedResponse)->SequenceID;
@@ -281,7 +265,7 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize
         }
         if (AeroCommand1ToSend.SprayEnabled || AeroCommand1ToSend.SprayDisabled || AeroCommand1ToSend.SprayNow || AeroCommand1ToSend.SprayOff)
         {
-          SyncRequested = true; ///< Force another message exchange when a command is active
+          SyncRequested = true; // Force another message exchange when a command is active
         }
         if (AeroResponse1Received.ConfirmSprayEnabled)
           AeroCommand1ToSend.SprayEnabled = false;
@@ -308,7 +292,7 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize
         }
         if (AeroCommand2ToSend.PumpOn || AeroCommand2ToSend.PumpOff || AeroCommand2ToSend.PumpDisable || AeroCommand2ToSend.MixReservoir || AeroCommand2ToSend.RefillPressureTank || AeroCommand2ToSend.DrainPressureTank || AeroCommand2ToSend.TareWeight)
         {
-          SyncRequested = true; ///< Force another message exchange when a command is active
+          SyncRequested = true; // Force another message exchange when a command is active
         }
         if (AeroResponse2Received.ConfirmPumpOn)
           AeroCommand2ToSend.PumpOn = false;
@@ -371,9 +355,6 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize
   return ReceivedSequenceID;
 }
 
-/**
- * @brief Update the wireless command content
- */
 void AeroModule_Web::updateCommands()
 {
   AeroModuleCommand1ToSend.Time = now();

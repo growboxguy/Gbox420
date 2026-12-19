@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Common base class, documented in 420Common.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "420Common.h"
 
 Common::Common(const __FlashStringHelper *Name) : Name(Name)
@@ -9,10 +14,6 @@ Common::Common(const __FlashStringHelper *Name) : Name(Name)
   }
 }
 
-/**
-  \brief Logs the start of the JSON report: {"Name":{
-  \attention Child classes usually replace this with their complete report
-*/
 void Common::report()
 {
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("{\"%S\":{"), (PGM_P)Name);
@@ -45,18 +46,12 @@ void Common::appendName()
   strlcat_P(ShortMessage, PSTR(" "), ShortMessageLength);
 }
 
-/**
-  \brief Returns the name of the caller component followed by a text stored in flash (%S)
-  \param AppendToEnd Appended after the Name
-  \param UnderscoreSeparator true - Separate the name and the AppendToEnd with an underscore, false (default): Use space
-*/
 char *Common::getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator)
 {
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S%c%S"), (PGM_P)Name, UnderscoreSeparator ? '_' : ' ', (PGM_P)AppendToEnd);
   return ShortMessage;
 }
 
-/** \brief Same as above, but the appended text is stored in RAM (%s) */
 char *Common::getName(const char *AppendToEnd, bool UnderscoreSeparator)
 {
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S%c%s"), (PGM_P)Name, UnderscoreSeparator ? '_' : ' ', AppendToEnd);

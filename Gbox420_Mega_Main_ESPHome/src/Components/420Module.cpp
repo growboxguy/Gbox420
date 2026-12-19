@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Module class, documented in 420Module.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "420Module.h"
 #include "Sound.h"
 
@@ -9,7 +14,7 @@ void Module::runReport()
     ReportQueue[i]->report();
 }
 
-///< Refresh queues
+// Refresh queues
 
 void Module::run1sec()
 {
@@ -29,7 +34,7 @@ void Module::run1min()
     RefreshQueue_Minute[i]->refresh_Minute();
 }
 
-///< Queue subscriptions
+// Queue subscriptions
 
 void Module::addToQueue(Common **Queue, uint8_t &ItemCount, Common *Component, const __FlashStringHelper *ErrorText)
 {
@@ -59,7 +64,7 @@ void Module::addToRefreshQueue_Minute(Common *Component)
   addToQueue(RefreshQueue_Minute, RefreshQueueItemCount_Minute, Component, F("Refresh 1m OF"));
 }
 
-///< Settings
+// Settings
 
 Sound *Module::getSoundObject()
 {

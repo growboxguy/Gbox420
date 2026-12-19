@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Lights class, documented in Lights.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Lights.h"
 #include "Sound.h"
 
@@ -33,9 +38,6 @@ void Lights::refresh_Sec()
   updateRelay();
 }
 
-/**
- * @brief Report current state in a JSON format to the serial output
- */
 void Lights::report()
 {
   snprintf_P(LongMessage, LongMessageLength,
@@ -45,7 +47,7 @@ void Lights::report()
   logToSerials(LongMessage, true, 0);
 }
 
-///< Switching and dimming
+// Switching and dimming
 
 void Lights::setLightOnOff(bool NewStatus, bool LogThis, bool Silent)
 {
@@ -101,7 +103,7 @@ void Lights::updateRelay()
   digitalWrite(RelayPin, (Status || Dimmed) ? LOW : HIGH);
 }
 
-///< Timer
+// Timer
 
 void Lights::checkTimer()
 {
@@ -174,7 +176,7 @@ void Lights::setOffMinute(int NewMinute)
   playSound(true);
 }
 
-///< Getters
+// Getters
 
 bool Lights::getStatus() { return Status; }
 int Lights::getBrightness() { return Brightness; }
@@ -192,7 +194,7 @@ char *Lights::getStateText()
                                                                  : LightStates::TURNEDOFF);
 }
 
-///< Helpers
+// Helpers
 
 void Lights::playSound(bool On)
 {

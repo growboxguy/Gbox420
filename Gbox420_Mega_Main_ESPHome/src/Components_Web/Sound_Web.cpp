@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Sound_Web class, documented in Sound_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Sound_Web.h"
 
 Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::SoundSettings *DefaultSettings)
@@ -34,7 +39,7 @@ bool Sound_Web::commandEvent(char *Command, char *Data)
   return true;
 }
 
-///< EE Section, can delete everything below if you need to save space
+// EE Section, can delete everything below if you need to save space
 
 void Sound_Web::playEE()
 {
@@ -42,7 +47,7 @@ void Sound_Web::playEE()
 }
 
 const PROGMEM int Sound_Web::melody[] = {
-    ///< https://www.arduino.cc/reference/en/language/variables/utilities/progmem/
+    // https://www.arduino.cc/reference/en/language/variables/utilities/progmem/
     2637, 2637, 0, 2637,
     0, 2093, 2637, 0,
     3136, 0, 0, 0,
@@ -141,9 +146,9 @@ void Sound_Web::EE()
   logToSerials(getName(F("♬Easter egg♬")), true, 1);
   for (uint8_t thisNote = 0; thisNote < sizeof(tempo); thisNote++)
   {
-    int noteDuration = 1000 / pgm_read_byte(&tempo[thisNote]); ///< tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) ///< https://forum.arduino.cc/index.php?topic=106603.0
-    buzz(pgm_read_word(&melody[thisNote]), noteDuration);      ///< A 0 Hz note is a rest: buzz() returns immediately
-    delay(noteDuration);                                       ///< Pause after the note, or the length of a rest
-    wdt_reset();                                               ///< Reset Watchdog timeout to avoid Arduino reseting while playing the song
+    int noteDuration = 1000 / pgm_read_byte(&tempo[thisNote]); // tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) // https://forum.arduino.cc/index.php?topic=106603.0
+    buzz(pgm_read_word(&melody[thisNote]), noteDuration);      // A 0 Hz note is a rest: buzz() returns immediately
+    delay(noteDuration);                                       // Pause after the note, or the length of a rest
+    wdt_reset();                                               // Reset Watchdog timeout to avoid Arduino reseting while playing the song
   }
 }

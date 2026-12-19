@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the Sound class, documented in Sound.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Sound.h"
 
 Sound::Sound(const __FlashStringHelper *Name, Module *Parent, Settings::SoundSettings *DefaultSettings)
