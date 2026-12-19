@@ -1,8 +1,12 @@
 #pragma once
 
-/*!
- *  \brief     Default Settings for each component within the module. Loaded when the Arduino starts.
- *  \details   Settings are stored in EEPROM and kept between reboots. Stored values are updated by the website controls on user interaction.
+/*! \file
+ *  \brief     Default settings for each component within the module. Loaded when the Arduino starts.
+ *  \details   Settings are stored in the EEPROM and kept between reboots. Stored values are updated by the commands received from ESPHome.
+ *             The constants and global buffers at the top are not saved to the EEPROM, only the Settings struct is.
+ *
+ *             Changing a default value in this file does not change the values already stored in the EEPROM.
+ *             To apply new defaults increase Version, or send the Main1_RD command (RESET button on the dashboard).
  *  \warning   EEPROM has a write limit of 100,000 cycles. Constantly updating variables inside a loop will wear out the EEPROM memory!
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
@@ -11,11 +15,16 @@
 
 #include "Arduino.h"
 
-static const uint8_t Version = 1; ///< Increment this after changing the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
+/**
+ * \brief Version of the settings layout stored in the EEPROM
+ * \details Increment this after changing the SAVED TO EEPROM section (the Settings struct) to force overwriting the stored settings in the Arduino's EEPROM.
+ */
+static const uint8_t Version = 1;
 
-///< NOT SAVED TO EEPROM
+// NOT SAVED TO EEPROM
 
-///< Global constants
+/** \name Global constants (not saved to EEPROM) */
+///@{
 static const uint8_t WordLength = 32;          ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
 static const uint8_t ShortMessageLength = 128; ///< Default char* buffer length for storing multiple words. Memory intense!
 static const uint16_t LongMessageLength = 512; ///< Default char* buffer length for storing long text strings. Memory intense!
@@ -23,12 +32,16 @@ static const uint8_t LogDepth = 4;             ///< Total number of log entries 
 static const uint8_t QueueDepth = 16;          ///< Limits the maximum number of components allowed within a module. Memory intense!
 static const uint8_t MovingAverageDepth = 10;  ///< Number of historical readings retained for calculating moving averages. Memory intense!
 static const uint8_t NTPTimeout = 15;          ///< (Sec) Network Time Protocol response timeout window used during the ESP-link reset sequence.
+///@}
 
-///< Global variables
-extern char LongMessage[LongMessageLength];   ///< Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
+/** \name Global variables (not saved to EEPROM) */
+///@{
+extern char LongMessage[LongMessageLength];   ///< Temporary storage array for assembling long messages (Serial reporting to ESPHome)
 extern char ShortMessage[ShortMessageLength]; ///< Temporary storage array for assembling short messages (Log entries, Error messages)
+///@}
 
-///< nRF24L01+ wireless receiver
+/** \name nRF24L01+ wireless transceiver (not saved to EEPROM) */
+///@{
 static const uint8_t WirelessCSNPin = 49;             ///< nRF24l01+ wireless transmitter CSN pin connection
 static const uint8_t WirelessCEPin = 53;              ///< nRF24l01+ wireless transmitter CE pin connection
 static const uint8_t WirelessDelay = 8;               ///< Retransmission delay step (250us increments), Max 15. 0 maps to 250us, 15 maps to 4000us.
@@ -36,8 +49,13 @@ static const uint8_t WirelessRetry = 10;              ///< Hardware retransmissi
 static const uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
 static const uint16_t WirelessMessageTimeout = 500;   ///< (ms) Complete single package exchange cycle time limit window (including retries and delays).
 static const uint16_t WirelessReceiveTimeout = 65000; ///< (ms) Offline designation delay threshold. Should be set several seconds longer than the child module's respective timeout values.
+///@}
 
-///< Safety limits for values accepted from ESPHome commands. Each Metric/Imperial pair must describe the same physical limit
+/**
+ * \name Safety limits for values accepted from ESPHome commands (not saved to EEPROM)
+ * Each Metric/Imperial pair must describe the same physical limit
+ */
+///@{
 static const float MaxWeightMetric = 60.0f;       ///< (kg) Upper limit of every Hempy weight setting: set it to what your buckets can hold
 static const float MaxWeightImperial = 130.0f;    ///< (lbs) Same limit in Imperial
 static const float MaxSmallWeightMetric = 1.0f;   ///< (kg) Upper limit of the watering increment, evaporation target and drain target
@@ -46,17 +64,29 @@ static const float MaxPressureMetric = 8.0f;      ///< (bar) Upper limit of the 
 static const float MaxPressureImperial = 14.5f;   ///< (psi) Same limit in Imperial
 static const float MaxSprayDuration = 10.0f;      ///< (Sec) Upper limit of the Aero spray duration
 static const uint16_t MaxPumpTimeOut = 600;       ///< (Sec) Upper limit of the Hempy pump timeout
+///@}
 
-///< SAVED TO EEPROM - Settings struct
-///< If you change things here, increase the Version variable at the top of this file
+// SAVED TO EEPROM - Settings struct
+// If you change things here, increase the Version variable at the top of this file
 
+/**
+ * \brief Settings saved to the EEPROM
+ * \details The whole struct is written to the EEPROM starting at address 0 by saveSettings() and read back by loadSettings().
+ *          Every component receives a pointer to its own sub-struct and keeps references to its members,
+ *          so a value changed at runtime is automatically part of the next saveSettings().
+ *          The struct is packed: it has no padding bytes between the members.
+ * \attention If you change anything in this struct increase Version.
+ *            CompatibilityVersion has to stay the last member: loadSettings() reads it to check if the stored layout matches.
+ */
 struct __attribute__((packed)) Settings
 {
   bool Debug = false; ///< Logs debug messages to serial and web outputs
   bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default temperature and pressure values below.
 
   // initialized via Designated initializer https://riptutorial.com/c/example/18609/using-designated-initializers
-  struct AeroModuleSettings ///< AeroModule default settings
+
+  /** \brief Default settings of the Aeroponics module (sent to the module wirelessly) */
+  struct AeroModuleSettings
   {
     float Duration;           ///< Spray length in seconds (Actual duration is ~0.5sec longer due to thread + solenoid execution overhead)
     float MaxPressure;        ///< Upper cut-off pressure point where the pump motor disengages
@@ -68,40 +98,45 @@ struct __attribute__((packed)) Settings
     uint8_t PumpSpeed;        ///< PWM duty cycle of the pump motor
     bool PressureTankPresent; ///< Is a pressure tank part of the piping?
   };
-  struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100, .PressureTankPresent = true};
+  struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100, .PressureTankPresent = true}; ///< Aeroponics module defaults
 
-  struct AirPumpSettings ///< AirPump default settings
+  /** \brief AirPump default settings */
+  struct AirPumpSettings
   {
     uint8_t Pin; ///< Relay control pin of the AC air pump
     bool State;  ///< true: ON, false: OFF
   };
-  struct AirPumpSettings Ap1 = {.Pin = 23, .State = true};
+  struct AirPumpSettings Ap1 = {.Pin = 23, .State = true}; ///< Air pump defaults
 
-  struct DHTSensorSettings ///< DHTSensor default settings
+  /** \brief DHTSensor default settings */
+  struct DHTSensorSettings
   {
     uint8_t Pin;  ///< Data (DAT) pin mapped to the DHT sensor
     uint8_t Type; ///< Sensor model: 11 for DHT11, 12 for DHT12, 21 for DHT21/AM2301, 22 for DHT22
   };
-  struct DHTSensorSettings DHT1 = {.Pin = 3, .Type = 22};
+  struct DHTSensorSettings DHT1 = {.Pin = 3, .Type = 22}; ///< Temperature and humidity sensor defaults
 
-  struct FanSettings ///< Fan default settings
+  /** \brief Fan default settings */
+  struct FanSettings
   {
     uint8_t OnOffPin; ///< Relay pin switching the fan on and off
     uint8_t SpeedPin; ///< Relay pin switching the fan speed
     bool State;       ///< true: ON, false: OFF
     bool HighSpeed;   ///< true: High speed, false: Low speed
   };
-  struct FanSettings FanI = {.OnOffPin = 25, .SpeedPin = 26, .State = true, .HighSpeed = true};
-  struct FanSettings FanE = {.OnOffPin = 27, .SpeedPin = 28, .State = true, .HighSpeed = true};
+  struct FanSettings FanI = {.OnOffPin = 25, .SpeedPin = 26, .State = true, .HighSpeed = true}; ///< Internal fan defaults
+  struct FanSettings FanE = {.OnOffPin = 27, .SpeedPin = 28, .State = true, .HighSpeed = true}; ///< Exhaust fan defaults
 
-  struct MainModuleSettings ///< MainModule default settings
+  /** \brief MainModule default settings */
+  struct MainModuleSettings
   {
     bool SerialReportDate;   ///< Enable/disable printing timestamps to the Serial monitor output
     bool SerialReportMemory; ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
   };
-  struct MainModuleSettings Main1 = {.SerialReportDate = true, .SerialReportMemory = true};
+  struct MainModuleSettings Main1 = {.SerialReportDate = true, .SerialReportMemory = true}; ///< Main module defaults
 
-  struct HempyModuleSettings ///< Hempy default settings
+  /** \brief Hempy module default settings (two buckets) */
+  struct HempyModuleSettings
   {
     float StartWeight_B1;       ///< Bucket 1: Water at boot if the weight is below this
     float WateringIncrement_B1; ///< (kg/lbs) Bucket 1: Amount of water added per watering cycle
@@ -120,21 +155,23 @@ struct __attribute__((packed)) Settings
     uint8_t PumpSpeed_B1;       ///< PWM duty cycle of the Bucket 1 pump
     uint8_t PumpSpeed_B2;       ///< PWM duty cycle of the Bucket 2 pump
   };
-  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35};
+  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35}; ///< Hempy module defaults
 
-  struct LightSensorSettings ///< LightSensor default settings
+  /** \brief LightSensor default settings */
+  struct LightSensorSettings
   {
     uint8_t DigitalPin; ///< Pin reading the digital output (D0) of the light sensor
     uint8_t AnalogPin;  ///< Pin reading the analog output (A0) of the light sensor
   };
-  struct LightSensorSettings Ls1 = {.DigitalPin = 4, .AnalogPin = A0};
+  struct LightSensorSettings Ls1 = {.DigitalPin = 4, .AnalogPin = A0}; ///< Light sensor defaults
 
-  struct LightsSettings ///< Lights default settings
+  /** \brief Lights default settings */
+  struct LightsSettings
   {
     uint8_t RelayPin;        ///< Relay pin switching the LED driver power
     uint8_t DimmingPin;      ///< PWM pin driving the dimming optocoupler
-    uint8_t DimmingLimit;    ///< Minimum dimming level, prevents drop-out or flickering
-    uint8_t DimmingDuration; ///< Duration of dimming transitions in minutes
+    uint8_t DimmingLimit;    ///< Minimum dimming level (%), prevents drop-out or flickering
+    uint8_t DimmingDuration; ///< Timeout of the temporary dimming in minutes
     uint8_t Brightness;      ///< Brightness, 0 - 100%
     uint8_t OnHour;          ///< Timer: Turn on hour
     uint8_t OnMinute;        ///< Timer: Turn on minute
@@ -143,20 +180,22 @@ struct __attribute__((packed)) Settings
     bool Status;             ///< true: ON, false: OFF
     bool TimerEnabled;       ///< Follow the On/Off schedule
   };
-  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true};
-  struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false};
+  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true};  ///< Light 1 defaults
+  struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false}; ///< Light 2 defaults (optional)
 
-  struct ReservoirModuleSettings ///< ReservoirModule default settings
+  /** \brief ReservoirModule default settings (nothing is stored yet) */
+  struct ReservoirModuleSettings
   {
   };
-  struct ReservoirModuleSettings ReservoirMod1 = {};
+  struct ReservoirModuleSettings ReservoirMod1 = {}; ///< Reservoir module defaults
 
-  struct SoundSettings ///< Sound default settings
+  /** \brief Sound default settings */
+  struct SoundSettings
   {
     uint8_t Pin;  ///< Piezo buzzer red (+) pin
     bool Enabled; ///< Enable/Disable audible alerts
   };
-  struct SoundSettings Sound1 = {.Pin = 2, .Enabled = true};
+  struct SoundSettings Sound1 = {.Pin = 2, .Enabled = true}; ///< Sound feedback defaults
 
   uint8_t CompatibilityVersion = Version; ///< Layout validation. Must remain the last variable in the struct.
 };
@@ -164,20 +203,25 @@ struct __attribute__((packed)) Settings
 static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
-  \brief Store settings in EEPROM - Only updates changed bytes
-  \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
-*/
+ * \brief Store the settings in the EEPROM
+ * \details Only the bytes that changed are written (eeprom_update_block), which keeps the wear of the EEPROM low.
+ * \param ToSave Pointer to the settings to store. They are written starting at EEPROM address 0
+ * \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
+ */
 void saveSettings(Settings *ToSave);
 
 /**
-  \brief Load settings from EEPROM
-  \param ResetEEPROM - Force loading the defaults from the sketch and overwriting the EEPROM with it
-  \return Pointer to the Settings object
-*/
+ * \brief Load the settings from the EEPROM
+ * \details Creates a new Settings object that starts with the sketch defaults.
+ *          If the version stored in the EEPROM matches Version the stored values replace the defaults.
+ *          Otherwise (empty EEPROM, or the layout changed) the defaults are written to the EEPROM.
+ * \param ResetEEPROM true: Ignore the stored values, use the defaults from the sketch and overwrite the EEPROM with them
+ * \return Pointer to the Settings object. It is created with new and never freed: it lives as long as the sketch runs
+ */
 Settings *loadSettings(bool ResetEEPROM = false);
 
 /**
-  \brief Store the sketch default settings in EEPROM
-  \attention Restarts the Arduino sketch!
-*/
+ * \brief Store the sketch default settings in the EEPROM and restart the sketch
+ * \attention Does not return: after saving, the sketch restarts by jumping to the start of the program
+ */
 void restoreDefaults();

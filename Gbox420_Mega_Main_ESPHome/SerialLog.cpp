@@ -1,3 +1,10 @@
+/*! \file
+ *  \brief     Implementation of the Serial logging functions
+ *  \details   The functions are documented in SerialLog.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
+ */
+
 #include "SerialLog.h"
 
 void printIndent(uint8_t Indent)
