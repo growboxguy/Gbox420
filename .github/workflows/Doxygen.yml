@@ -1,29 +1,57 @@
-name: Doxygen Documentation
+name: Doxygen
 
 on:
   push:
-    branches:
-      - master  # Run the action when pushing to master branch
+    branches: [master, DEV]
+    paths:
+      - 'Gbox420_Mega_Main_ESPHome/**'
+      - 'Doxyfile'
+      - 'README.md'
+      - 'Gbox420.png'
+      - '.github/workflows/doxygen.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: doxygen-${{ github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest  # Choose the OS environment
-
+  doxygen:
+    runs-on: ubuntu-latest
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Set up Doxygen
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y doxygen graphviz
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen graphviz
 
-    - name: Generate Doxygen documentation
-      run: doxygen Doxyfile  # Run doxygen with your configuration file
+      - name: Generate documentation
+        run: doxygen Doxyfile
 
-    - name: Deploy to GitHub Pages
-      uses: JamesIves/github-pages-deploy-action@v4
-      with:
-        branch: Doxygen  # Branch to deploy to
-        folder: html      # Folder containing generated HTML files
-        token: ${{ secrets.GITHUB_TOKEN }}  # Automatically provided by GitHub
+      - name: Keep the warnings log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-warnings
+          path: doxygen_warnings.log
+          if-no-files-found: ignore
+
+      - name: Publish master to the site root
+        if: github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./html
+          keep_files: true
+
+      - name: Publish DEV to the DEV subfolder
+        if: github.ref == 'refs/heads/DEV'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./html
+          destination_dir: DEV
