@@ -1,73 +1,110 @@
 /*! \file
- *  \brief     Complete Main module with all of its components
- *  \details   Responsible for setting up each module, updating their statuses and reporting it
+ *  \brief     Implementation of the MainModule class, documented in MainModule_Web.h
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  */
 
-#pragma once
+#include "MainModule_Web.h"
+#include "HempyModule_Web.h"
+#include "AeroModule_Web.h"
+#include "ReservoirModule_Web.h"
+#include "../Components_Web/Sound_Web.h"
+#include "../Components/DHTSensor.h"
+#include "../Components_Web/Lights_Web.h"
+#include "../Components/LightSensor.h"
+#include "../Components_Web/Fan_Web.h"
+#include "../Components_Web/AirPump_Web.h"
+// #include "../Components/PowerSensor.h"  // For PZEM004T V1.0 or PZEM004T V2.0
+#include "../Components/PowerSensorV3.h" // Only for PZEM004T V3.0
 
-#include "420Module_Web.h"
-#include "RF24.h"
-
-// forward declaration of classes
-class Sound_Web;
-class Lights_Web;
-class Fan_Web;
-class AirPump_Web;
-// class PowerSensor;  // For PZEM004T V1.0 or PZEM004T V2.0
-class PowerSensorV3; // Only for PZEM004T V3.0
-class DHTSensor;
-class LightSensor;
-class HempyModule_Web;
-class AeroModule_Web;
-class ReservoirModule_Web;
-
-/**
-  \brief This class represents a complete MainModule with all of its components
-  \details Responsible for setting up each module, updating their statuses and reporting it.
-  Website commands: D (toggle Debug), U (toggle Metric units), R (report everything now), RD (restore the default settings and restart)
-*/
-class MainModule : virtual public Common_Web, virtual public Module_Web
+MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSettings *DefaultSettings, RF24 *Wireless)
+    : Common(Name), Common_Web(Name), Module(Name), Module_Web(Name)
 {
-public:
-  /** \brief Constructor: creates the components, loads the stored settings and subscribes to the report, refresh and command queues
-   *  \param Name            Name of the instance, stored in flash: F("..")
-   *  \param DefaultSettings Stored settings of the Main module
-   *  \param Wireless        Pointer to the NRF24L01 wireless transmitter */
-  MainModule(const __FlashStringHelper *Name, Settings::MainModuleSettings *DefaultSettings, RF24 *Wireless);
+  SerialReportDate = &DefaultSettings->SerialReportDate;
+  SerialReportMemory = &DefaultSettings->SerialReportMemory;
 
-  RF24 *Wireless = nullptr;                        ///< Pointer to NRF24L01 wireless transmitter
-  Sound_Web *Sound1 = nullptr;                     ///< Pointer to a Piezo speaker - sound feedback
-  Fan_Web *FanI = nullptr;                         ///< Internal fan
-  Fan_Web *FanE = nullptr;                         ///< Exhaust fan
-  AirPump_Web *Ap1 = nullptr;                      ///< Air pump
-  Lights_Web *Lt1 = nullptr;                       ///< Pointer to a Light assembly No1
-  Lights_Web *Lt2 = nullptr;                       ///< Pointer to a Light assembly No2
-  LightSensor *Ls1 = nullptr;                      ///< Pointer to a Light Sensor object measuring light intensity in the grow box
-  // PowerSensor_Web *Pow1 = nullptr;              // For PZEM004T V1.0 or PZEM004T V2.0
-  PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
-  DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
-  AeroModule_Web *AeroModule1 = nullptr;           ///< Represents the website controls and feedback for a AeroModule
-  ReservoirModule_Web *ReservoirModule1 = nullptr; ///< Represents the website controls and feedback for a ReservoirModule
-  HempyModule_Web *HempyModule1 = nullptr;         ///< Represents the website controls and feedback for a HempyModule
+  this->Wireless = Wireless;
+  Sound1 = new Sound_Web(F("Sound1"), this, &ModuleSettings->Sound1);   // Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  FanI = new Fan_Web(F("FanI"), this, &ModuleSettings->FanI);           // Internal fan. passing parameters: 1. Component name; 2. MainModule object the component belongs to; 3. Persistent settings stored in EEPROM)
+  FanE = new Fan_Web(F("FanE"), this, &ModuleSettings->FanE);           // Exhaust fan.
+  Ap1 = new AirPump_Web(F("Ap1"), this, &ModuleSettings->Ap1);          // Air pump
+  Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);           // Light1
+  Lt2 = new Lights_Web(F("Lt2"), this, &ModuleSettings->Lt2);           // Light2 (optional)
+  Ls1 = new LightSensor(F("Ls1"), this, &ModuleSettings->Ls1); // Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
+  DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
+  // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); // For PZEM004T V1.0 or PZEM004T V2.0
+  Pow1 = new PowerSensorV3(F("Pow1"), this, &Serial2);                                         // Only for PZEM004T V3.0)
+  HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Module used to relay Settings/MQTT/Website commands to the Hempy module and receive sensor readings
+  AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            // Module used to relay Settings/MQTT/Website commands to the Aeroponics module and receive sensor readings
+  ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); // Module used to relay Settings/MQTT/Website commands to the Reservoir module and receive sensor readings
+  addToReportQueue(this);                                                                      //< Attach to the report event: When triggered the module reports to the Serial Console or to MQTT
+  addToRefreshQueue_FiveSec(this);                                                             //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
+  addToCommandQueue(this);
+}
 
-  /** \brief Processes the commands received from the MQTT subscription or from the ESP-link website
-   *  \param Command Command text in the form Name_Command
-   *  \param Data    Value sent with the command, not used
-   *  \return true if the command was handled, false otherwise */
-  bool commandEvent(char *Command, char *Data) override;
+void MainModule::runAll()
+{
+  run1min();
+  run1sec();
+  run5sec();
+}
 
-  /** \brief Reports the current state in JSON format to the serial output
-   *  \details Reported fields: Metric, Debug, current date and time, free memory */
-  void report() override;
+void MainModule::report()
+{
+  time_t Now = now(); // One snapshot for all fields
+  snprintf_P(LongMessage, LongMessageLength,
+             PSTR("{\"%S\":{\"M\":\"%d\",\"D\":\"%d\",\"T\":\"%04d/%02d/%02d-%02d:%02d:%02d\",\"R\":\"%d\"}}"),
+             (PGM_P)Name, Metric, Debug,
+             year(Now), month(Now), day(Now), hour(Now), minute(Now), second(Now), getFreeMemory());
+  logToSerials(LongMessage, true, 0);
+}
 
-  bool getDayMode();        ///< Returns true if the lights are on or daylight is detected
-  char *getDayModeText();   ///< Day mode as text (uses ShortMessage)
-  void runAll();            ///< Refreshes all components and sends their status to the Serial output
+bool MainModule::commandEvent(char *Command, char *Data)
+{
+  if (!isThisMine(Command))
+    return false;
 
-  /** \brief Waits for the acknowledgement payload of the last wireless write()
-   *  \details Replaces a fixed 50 ms delay: usually returns within a millisecond
-   *  \param TimeoutMs Longest time to wait in milliseconds (default: 50)
-   *  \return true if the ack payload can be read, false on timeout */
-  bool waitForAckPayload(uint8_t TimeoutMs = 50);
-};
+  if (isCmd(PSTR("D")))
+  {
+    setDebug(!Debug);
+  }
+  else if (isCmd(PSTR("U")))
+  {
+    setMetric(!Metric);
+    runAll(); // Refresh all components and send their status to the Serial output
+  }
+  else if (isCmd(PSTR("R")))
+  {
+    runAll();
+    logToSerials(getName(F("reporting")), true, 1);
+  }
+  else if (isCmd(PSTR("RD")))
+  {
+    restoreDefaults(); // Writes the sketch defaults to the EEPROM and restarts, does not return
+  }
+  else
+  {
+    return false;
+  }
+  return true;
+}
+
+bool MainModule::getDayMode()
+{
+  return Lt1->getStatus() || Lt2->getStatus() || !Ls1->getDark(); // True if any of the lights are on OR the light sensor is detecting light
+}
+
+char *MainModule::getDayModeText()
+{
+  return toText(getDayMode());
+}
+
+bool MainModule::waitForAckPayload(uint8_t TimeoutMs)
+{
+  unsigned long Started = millis();
+  do
+  {
+    if (Wireless->isAckPayloadAvailable())
+      return true;
+  } while (millis() - Started < TimeoutMs);
+  return false;
+}

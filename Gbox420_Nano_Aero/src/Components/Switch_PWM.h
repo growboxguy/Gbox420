@@ -1,24 +1,48 @@
-#pragma once
+/*! \file
+ *  \brief     PWM controllable electronic switch like a MOSFET transistor
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
 
-///< PWM controllable electronic switch like a MOSFET transistor
+#pragma once
 
 #include "Switch.h"
 
+/**
+  \brief PWM controllable electronic switch like a MOSFET transistor
+  \details The duty cycle (0-100%) is mapped between DutyCycleLowLimit and DutyCycleHighLimit, so the motor never stalls at a very low speed.
+  All settings are references to the stored settings: changes are saved to the EEPROM.
+*/
 class Switch_PWM : public Switch
 {
 public:
+  /** \brief Constructor: sets the pin to the OFF level first, then enables the output
+   *  \param Name               Name of the instance, stored in flash: F("..")
+   *  \param Pin                Reference to the stored PWM pin setting
+   *  \param DutyCycle          Reference to the stored duty cycle (0-100%) used when the switch is on
+   *  \param DutyCycleLowLimit  Reference to the stored lowest duty cycle (%) the switch will use
+   *  \param DutyCycleHighLimit Reference to the stored highest duty cycle (%) the switch will use
+   *  \param NegativeLogic      Reference to the stored logic setting: true - the output is inverted (LOW is on) */
   Switch_PWM(const __FlashStringHelper *Name, uint8_t &Pin, uint8_t &DutyCycle, uint8_t &DutyCycleLowLimit, uint8_t &DutyCycleHighLimit, bool &NegativeLogic);
-  void report(bool FriendlyFormat = false);
-  void setDutyCycle(uint8_t DutyCycle);
-  void turnOn();
-  uint8_t getDutyCycle();
+
+  void report() override; ///< Log the duty cycle in JSON format
+
+  /** \brief Sets the duty cycle. A switch that is already on starts using it right away
+   *  \param NewDutyCycle 0-100%, higher values are limited to 100 */
+  void setDutyCycle(uint8_t NewDutyCycle);
+
+  void turnOn() override;  ///< Turn the switch on using the stored duty cycle
+  void turnOff() override; ///< Turn the switch off (also stops the PWM signal)
+  uint8_t getDutyCycle();  ///< Returns the duty cycle (0-100%)
+
+  /** \brief Text representation of the duty cycle
+   *  \param FriendlyFormat true - with a % sign, false (default) - number only
+   *  \return Pointer to a shared text buffer */
   char *getDutyCycleText(bool FriendlyFormat = false);
 
-private:
 protected:
-  bool &NegativeLogic;
-  uint8_t &Pin;
+  bool &NegativeLogic;         ///< Reference to the stored logic setting (hides Switch::NegativeLogic)
+  uint8_t &Pin;                ///< Reference to the stored PWM pin (hides Switch::Pin)
   uint8_t &DutyCycle;          ///< PWM duty cycle when the switch is on. 100 = always on.
-  uint8_t &DutyCycleLowLimit;  ///< Limits the lowers PWM duty cycle when the switch is on.
-  uint8_t &DutyCycleHighLimit; ///< Limits the lowers PWM duty cycle when the switch is on.
+  uint8_t &DutyCycleLowLimit;  ///< Limits the lowest PWM duty cycle when the switch is on.
+  uint8_t &DutyCycleHighLimit; ///< Limits the highest PWM duty cycle when the switch is on.
 };

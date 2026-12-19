@@ -1,29 +1,44 @@
+/*! \file
+ *  \brief     Electronic switch like a Relay or MOSFET
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
-///< Represents and electronic switch like a Relay or MOSFET
-
 #include "420Common.h"
-#include "420Module.h"
-#include "Sound.h"
 
+/**
+  \brief Represents an electronic switch like a Relay or MOSFET
+  \details Supports positive logic (HIGH turns the switch on) and negative logic (LOW turns the switch on).
+  The switch is not subscribed to any queue, the component that owns it calls its functions.
+*/
 class Switch : public Common
 {
 public:
+  /** \brief Constructor: sets the pin to the OFF level first, then enables the output (avoids a relay glitch at startup)
+   *  \param Name          Name of the instance, stored in flash: F("..")
+   *  \param Pin           Pin connected to the switch
+   *  \param NegativeLogic true - a LOW signal turns the switch on, false (default) - a HIGH signal turns it on
+   *  \param FlipDelay     (ms) How long it takes for the switch to flip over physically, used by the _Wait functions */
   Switch(const __FlashStringHelper *Name, uint8_t Pin, bool NegativeLogic = false, uint16_t FlipDelay = 0);
-  // Switch(const __FlashStringHelper *Name);
-  void report(bool FriendlyFormat = false);
-  void turnOn();                                   ///< Turn the switch on: Sends the signal, but does not wait for the switch to flip over physically
-  void turnOn_Wait();                              ///< Turn the switch on and wait for the switch to flip over physically. USES Delay() !!!
-  void turnOff();                                  ///< Turn the switch off and wait for the switch to flip over physically. USES Delay() !!!
-  void turnOff_Wait();                             ///< Turn the switch off and wait for the switch to flip over physically. USES Delay() !!!
-  void flip();                                     ///< invert the current state
-  bool getState();                                 ///< Pump ON(1)/OFF(0)
-  char *getStateText(bool FriendlyFormat = false); ///< Text representation of the current state: DISABLED/IDLE/RUNNING...
 
-private:
+  void report() override; ///< Log the state of the switch in JSON format
+
+  virtual void turnOn();  ///< Turn the switch on: Sends the signal, but does not wait for the switch to flip over physically
+  virtual void turnOff(); ///< Turn the switch off: Sends the signal, but does not wait for the switch to flip over physically
+  void turnOn_Wait();     ///< Turn the switch on and wait for the switch to flip over physically. USES delay() !!!
+  void turnOff_Wait();    ///< Turn the switch off and wait for the switch to flip over physically. USES delay() !!!
+  void flip();            ///< Invert the current state
+  bool getState();        ///< Returns true if the switch is on
+
+  /** \brief Text representation of the current state
+   *  \param FriendlyFormat true - "ON" / "OFF", false (default) - "1" / "0"
+   *  \return Pointer to a shared text buffer */
+  char *getStateText(bool FriendlyFormat = false);
+
 protected:
   uint8_t Pin = 0;            ///< Switch pin
   bool State = false;         ///< true turns the Switch on
   bool NegativeLogic = false; ///< Use Negative logic where LOW signal turns on the Switch.
-  uint16_t FlipDelay = 0;     ///< How long it takes for the switch to flip
+  uint16_t FlipDelay = 0;     ///< How long it takes for the switch to flip (ms)
 };

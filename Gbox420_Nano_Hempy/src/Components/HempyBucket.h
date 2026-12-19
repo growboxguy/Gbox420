@@ -1,69 +1,105 @@
+/*! \file
+ *  \brief     Hempy bucket watering logic
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
+
 #include "420Common.h"
 #include "420Module.h"
 #include "Sound.h"
 #include "WeightSensor.h"
 #include "WaterPump.h"
 
+/**
+  \brief Waters a Hempy bucket based on its weight
+  \details State machine (HempyStates):
+  - DISABLED: the watering logic is off
+  - IDLE: waits until the bucket weight drops to DryWeight
+  - WATERING: runs the pump until WateringIncrement of water was added
+  - DRAINING: waits DrainWaitTime for the water to drain. When DrainTargetWeight has drained the watering is done
+    (the wet weight is measured and the next DryWeight is WetWeight - EvaporationTarget), otherwise it waters again
+  - DRY: watering failed (pump timeout or failure), tries again when the bucket was refilled manually
+
+  The pump runtime is limited by WateringTimeLimit (cumulative over one watering) and the bucket weight by MaxWeight.
+  The settings are references to the stored settings: changes are saved to the EEPROM.
+*/
 class HempyBucket : virtual public Common
 {
 public:
+  /** \brief Constructor: sets up the state machine and subscribes to the report, one second and five second queues
+   *  \param Name               Name of the instance, stored in flash: F("..")
+   *  \param Parent             The module this component belongs to
+   *  \param DefaultSettings    Stored settings of the bucket
+   *  \param BucketWeightSensor The weight sensor under the bucket
+   *  \param BucketPump         The pump watering the bucket */
   HempyBucket(const __FlashStringHelper *Name, Module *Parent, Settings::HempyBucketSettings &DefaultSettings, WeightSensor &BucketWeightSensor, WaterPump &BucketPump);
-  void refresh_Sec();
-  void refresh_FiveSec();
-  void report(bool FriendlyFormat = false);
+
+  void refresh_Sec() override;     ///< Runs the watering logic while watering and applies the requested disable / start / stop
+  void refresh_FiveSec() override; ///< Runs the watering logic
+  void report() override;          ///< Log the state, weights and settings in JSON format
+
+  /** \brief Runs the state machine
+   *  \details Reads the bucket weight once, then follows the state transitions until the state is stable
+   *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(HempyStates NewState);
-  HempyStates getState();
-  char *getStateText(bool FriendlyFormat = false); ///< Retuns the numerical or text state of the Hempy bucket
-  void disable();                                  ///< Disable watering logic  - Takes time to apply
+
+  HempyStates getState();                          ///< Returns the current state
+  char *getStateText(bool FriendlyFormat = false); ///< Returns the number or the name (FriendlyFormat) of the current state
+  void disable();                                  ///< Disable watering logic - Takes time to apply
   void disableRequest();                           ///< Signals to disable the watering logic at the next refresh - Runs fast
-  void startWatering();                            ///< Turn on water pump, run until StopWeight is reached
-  void startWateringRequest();                     ///< Turn on water pump, run until StopWeight is reached - Runs fast
-  void stopWatering();                             ///< Turn off water pump
-  void stopWateringRequest();                      ///< Turn off water pump - Runs fast
-  void setEvaporationTarget(float Weight);         ///< Weight decrease between waterings
+  void startWatering();                            ///< Turn on the water pump, run until the target weight is reached
+  void startWateringRequest();                     ///< Signals to start watering at the next refresh - Runs fast
+  void stopWatering();                             ///< Turn off the water pump. Also re-enables a disabled bucket
+  void stopWateringRequest();                      ///< Signals to stop watering at the next refresh - Runs fast
+
+  void setEvaporationTarget(float Weight); ///< Weight decrease between waterings. Recalculates the dry weight
   char *getEvaporationTargetText(bool FriendlyFormat = false);
-  void setMaxWeight(float Weight);
-  void setDrainTargetWeight(float Weight);
+  void setMaxWeight(float Weight); ///< Maximum bucket weight: the watering stops above it
+  void setDrainTargetWeight(float Weight); ///< Amount of water that should drain out of the bucket after a watering
   char *getDrainTargetWeightText(bool FriendlyFormat = false);
-  void setDrainWaitTime(uint16_t Seconds);
+  void setDrainWaitTime(uint16_t Seconds); ///< How long to wait after watering for the water to drain
   uint16_t getDrainWaitTime();
   char *getDrainWaitTimeText(bool FriendlyFormat = false);
-  float getDryWeight();
+  float getDryWeight(); ///< Bucket weight at which the next watering starts
   char *getDryWeightText(bool FriendlyFormat = false);
-  void setStartWeight(float Weight);
-  float getWetWeight();
+  void setStartWeight(float Weight); ///< Lowest allowed dry weight. Also resets the current dry weight to it
+  float getWetWeight();              ///< Bucket weight measured after the last watering
   char *getWetWeightText(bool FriendlyFormat = false);
   char *getMaxWeightText(bool FriendlyFormat = false);
-  void setWateringIncrement(float Weight);
+  void setWateringIncrement(float Weight); ///< Amount of water to add in one watering cycle
   float getWateringIncrement();
   char *getWateringIncrementText(bool FriendlyFormat = false);
-  void tareDryWetWeight();
+  void tareDryWetWeight(); ///< Resets the dry weight to StartWeight, the wet weight is measured again at the next watering
 
 private:
-  uint16_t WateringTimer = 0;          ///< Tracks total watering time (From Dry to Wet)
+  uint32_t WateringTimer = 0;          ///< Tracks total watering time in ms (From Dry to Wet)
   uint32_t StateTimer = millis();      ///< Measures how much time is spent in a state
-  float StateWeight = 0.0;             ///< Store the bucket start weight at each watering cycle
+  float StateWeight = 0.0;             ///< Bucket weight read at the latest state update
   float DrainTracker = 0.0;            ///< Store how much water has drained during watering (multiple watering cycles)
   bool DisableRequested = false;       ///< Signals to disable the watering logic
   bool StartWateringRequested = false; ///< Signals to start watering
   bool StopWateringRequested = false;  ///< Signals to stop watering
-  bool &DisabledState;                 ///< Reference to the disabled state
+  bool &DisabledState;                 ///< Reference to the stored disabled state
   float &EvaporationTarget;            ///< Reference to the evaporation target
-  float &DrainTargetWeight;            ///< Reference to the overflow target
-  float &WateringIncrement;            ///< Reference to the overflow target
+  float &DrainTargetWeight;            ///< Reference to the drain target
+  float &WateringIncrement;            ///< Reference to the amount of water added in one watering cycle
   float &StartWeight;                  ///< Reference to the initial dry weight
   float &MaxWeight;                    ///< Reference to the maximum weight -> Disable watering logic above it
-  uint16_t &DrainWaitTime;             ///< Reference to the drain wait time
-  uint16_t &WateringTimeLimit;         ///< Reference to the watering time limit
+  uint16_t &DrainWaitTime;             ///< Reference to the drain wait time (sec)
+  uint16_t &WateringTimeLimit;         ///< Reference to the watering time limit (sec)
   float DrainStartWeight = 0.0;        ///< Store the bucket weight at the start of the draining cycle, used to detect when the water has been drained
   float WateringTargetWeight = 0.0;    ///< Store the weight at the start of the watering cycle, used to track how much water is being added
   float DryWeight = 0.0;               ///< Bucket dry weight
   float WetWeight = 0.0;               ///< Bucket wet weight
 
 protected:
-  Module *Parent;
+  Module *Parent;                   ///< The module this component belongs to
   WeightSensor &BucketWeightSensor; ///< Reference to the weight sensor
   WaterPump &BucketPump;            ///< Reference to the water pump
-  HempyStates State = HempyStates::IDLE;
+  HempyStates State = HempyStates::IDLE; ///< Current state of the watering logic
+
+  /** \brief Plays the on or off sound, if the module has a Sound component
+   *  \param On true - on sound, false - off sound */
+  void playSound(bool On);
 };

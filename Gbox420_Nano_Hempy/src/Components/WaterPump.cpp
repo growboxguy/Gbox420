@@ -1,3 +1,8 @@
+/*! \file
+ *  \brief     Implementation of the WaterPump class, documented in WaterPump.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "WaterPump.h"
 
 WaterPump::WaterPump(const __FlashStringHelper *Name, Module *Parent, Settings::WaterPumpSettings *DefaultSettings)
@@ -23,57 +28,55 @@ WaterPump::WaterPump(const __FlashStringHelper *Name, Module *Parent, Settings::
   logToSerials(F("WaterPump ready"), true, 3);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void WaterPump::report(bool FriendlyFormat)
+void WaterPump::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"T\":\""));
-  strcat(LongMessage, getTimeOutText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, getStateText());
+  appendField(F("T"), getTimeOutText());
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
 }
 
 void WaterPump::refresh_Sec()
 {
-  Common::refresh_Sec();
-  updateState(State);
+  updateState();
 
   if (StartPumpRequested)
   {
     StartPumpRequested = false;
     startPump(true);
-    Parent->addToLog(getName(F("started")));
+    logToSerials(getName(F("started")), true, 1);
   }
   if (StopPumpRequested)
   {
     StopPumpRequested = false;
     stopPump(true);
-    Parent->addToLog(getName(F("stopped")));
+    logToSerials(getName(F("stopped")), true, 1);
   }
   if (DisablePumpRequested)
   {
     DisablePumpRequested = false;
     disablePump();
-    Parent->addToLog(getName(F("disabled")));
+    logToSerials(getName(F("disabled")), true, 1);
   }
 }
 
-void WaterPump::updateState(WaterPumpStates NewState) ///< When NewState parameter is passed it overwrites State
+void WaterPump::updateState()
+{
+  updateState(State);
+}
+
+void WaterPump::updateState(WaterPumpStates NewState)
 {
   if (State != NewState)
   {
-    memset(&LongMessage[0], 0, LongMessageLength); // reset variable to store the Publish to path
-    strcpy_P(LongMessage, (PGM_P)Name);
-    strcat_P(LongMessage, (PGM_P)F(" state: "));
-    strcat(LongMessage, toText_waterPumpState(State));
-    strcat_P(LongMessage, (PGM_P)F(" -> "));
-    strcat(LongMessage, toText_waterPumpState(NewState));
-    logToSerials(&LongMessage, true, 3);
+    strlcpy_P(LongMessage, (PGM_P)Name, LongMessageLength); // Example: Pump1 state: IDLE -> RUNNING
+    strlcat_P(LongMessage, PSTR(" state: "), LongMessageLength);
+    strlcat(LongMessage, toText_waterPumpState(State), LongMessageLength); // Each state name is copied before the next one is converted
+    strlcat_P(LongMessage, PSTR(" -> "), LongMessageLength);
+    strlcat(LongMessage, toText_waterPumpState(NewState), LongMessageLength);
+    logToSerials(LongMessage, true, 3);
     State = NewState;
-    StateTimer = millis(); ///< Start measuring the time spent in the new State
+    StateTimer = millis(); // Start measuring the time spent in the new State
   }
 
   switch (NewState)
@@ -89,9 +92,9 @@ void WaterPump::updateState(WaterPumpStates NewState) ///< When NewState paramet
   case WaterPumpStates::RUNNING:
     PumpSwitch->turnOn();
     PumpEnabled = true;
-    if (millis() - StateTimer > ((uint32_t)PumpTimeOut * 1000)) ///< Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
+    if (millis() - StateTimer > ((uint32_t)PumpTimeOut * 1000)) // Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
     {
-      Parent->addToLog(getName(F("timeout")));
+      logToSerials(getName(F("timeout")), true, 1);
       updateState(WaterPumpStates::DISABLED);
     }
     break;
@@ -105,14 +108,14 @@ void WaterPump::startPumpRequest() // Stores the request only, will apply the ne
 
 void WaterPump::startPump(bool ResetState)
 {
-  Parent->getSoundObject()->playOnSound();
   if (PumpEnabled || ResetState)
   {
+    playSound(true);
     updateState(WaterPumpStates::RUNNING);
   }
   else
   {
-    logToSerials(getName(F("timeout")), true, 1);
+    logToSerials(getName(F("disabled, not starting")), true, 1);
   }
 }
 
@@ -125,7 +128,7 @@ void WaterPump::stopPump(bool ResetState)
 {
   if ((State != WaterPumpStates::IDLE && State != WaterPumpStates::DISABLED) || (State == WaterPumpStates::DISABLED && ResetState))
   {
-    Parent->getSoundObject()->playOffSound();
+    playSound(false);
     if (PumpEnabled || ResetState)
     {
       updateState(WaterPumpStates::IDLE);
@@ -146,7 +149,7 @@ void WaterPump::disablePump()
 {
   if (State != WaterPumpStates::DISABLED)
   {
-    Parent->getSoundObject()->playOffSound();
+    playSound(false);
     updateState(WaterPumpStates::DISABLED);
   }
 }
@@ -194,7 +197,7 @@ void WaterPump::setTimeOut(uint16_t TimeOut)
   {
     PumpTimeOut = TimeOut;
     logToSerials(getName(F("timeout updated")), true, 1);
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -209,4 +212,10 @@ char *WaterPump::getTimeOutText(bool FriendlyFormat)
     return toText_second(PumpTimeOut);
   else
     return toText(PumpTimeOut);
+}
+
+void WaterPump::playSound(bool On)
+{
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }

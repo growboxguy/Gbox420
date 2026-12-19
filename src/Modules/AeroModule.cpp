@@ -2,12 +2,12 @@
 ///< Supports monitoring an Aeroponics tote - With a pressure tank
 ///< Runs autonomously on an Arduino Nano RF and communicates wirelessly with the main module
 
-#include "AeroModule_Tank.h"
+#include "AeroModule.h"
 //#include "../Components/DHTSensor.h"
 #include "../Components/Sound.h"
 #include "../Components/PressureSensor.h"
 #include "../Components/PressurePump.h"
-#include "../Components/Aeroponics_Tank.h"
+#include "../Components/Aeroponics.h"
 #include "../Components/WeightSensor.h"
 
 ///< Variables used during wireless communication
@@ -31,7 +31,7 @@ AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModu
   Pres1 = new PressureSensor(F("Pres1"), this, &ModuleSettings->Pres1);
   Pump1 = new PressurePump(F("Pump1"), this, &ModuleSettings->AeroPump1);
   Weight1 = new WeightSensor(F("Weight1"), this, &ModuleSettings->Weight1);
-  AeroT1 = new Aeroponics_Tank(F("AeroT1"), this, &ModuleSettings->AeroT1, Pump1, Pres1); ///< Use this with a pressure tank
+  Aero1 = new Aeroponics(F("Aero1"), this, &ModuleSettings->Aero1, Pump1, Pres1); ///< Use this with a pressure tank
   Aero1Response1ToSend.PressureTankPresent = true;
 
   addToRefreshQueue_Sec(this);
@@ -66,7 +66,7 @@ void AeroModule::refresh_FiveSec()
 
 void AeroModule::processTimeCriticalStuff()
 {
-  AeroT1->processTimeCriticalStuff();
+  Aero1->processTimeCriticalStuff();
 }
 
 bool AeroModule::processCommand(void *ReceivedCommand)
@@ -127,39 +127,39 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     }
     if (((AeroCommand_P1 *)ReceivedCommand)->SprayEnabled && !Aero1Response1ToSend.ConfirmSprayEnabled)
     {
-      AeroT1->setSprayOnOff(true);
+      Aero1->setSprayOnOff(true);
       Aero1Response1ToSend.ConfirmSprayEnabled = true;
     }
     else
       Aero1Response1ToSend.ConfirmSprayEnabled = false;
     if (((AeroCommand_P1 *)ReceivedCommand)->SprayDisabled && !Aero1Response1ToSend.ConfirmSprayDisabled)
     {
-      AeroT1->setSprayOnOff(false);
+      Aero1->setSprayOnOff(false);
       Aero1Response1ToSend.ConfirmSprayDisabled = true;
     }
     else
       Aero1Response1ToSend.ConfirmSprayDisabled = false;
     if (((AeroCommand_P1 *)ReceivedCommand)->SprayNow && !Aero1Response1ToSend.ConfirmSprayNow)
     {
-      AeroT1->sprayNow(true);
+      Aero1->sprayNow(true);
       Aero1Response1ToSend.ConfirmSprayNow = true;
     }
     else
       Aero1Response1ToSend.ConfirmSprayNow = false;
     if (((AeroCommand_P1 *)ReceivedCommand)->SprayOff && !Aero1Response1ToSend.ConfirmSprayOff)
     {
-      AeroT1->sprayOff();
+      Aero1->sprayOff();
       Aero1Response1ToSend.ConfirmSprayOff = true;
     }
     else
       Aero1Response1ToSend.ConfirmSprayOff = false;
 
-    AeroT1->setDayMode(((AeroCommand_P1 *)ReceivedCommand)->DayMode);
-    AeroT1->setDuration(((AeroCommand_P1 *)ReceivedCommand)->Duration);
-    AeroT1->setDayInterval(((AeroCommand_P1 *)ReceivedCommand)->DayInterval);
-    AeroT1->setNightInterval(((AeroCommand_P1 *)ReceivedCommand)->NightInterval);
-    AeroT1->setMinPressure(((AeroCommand_P1 *)ReceivedCommand)->MinPressure);
-    AeroT1->setMaxPressure(((AeroCommand_P1 *)ReceivedCommand)->MaxPressure);
+    Aero1->setDayMode(((AeroCommand_P1 *)ReceivedCommand)->DayMode);
+    Aero1->setDuration(((AeroCommand_P1 *)ReceivedCommand)->Duration);
+    Aero1->setDayInterval(((AeroCommand_P1 *)ReceivedCommand)->DayInterval);
+    Aero1->setNightInterval(((AeroCommand_P1 *)ReceivedCommand)->NightInterval);
+    Aero1->setMinPressure(((AeroCommand_P1 *)ReceivedCommand)->MinPressure);
+    Aero1->setMaxPressure(((AeroCommand_P1 *)ReceivedCommand)->MaxPressure);
     break;
   case AeroMessages::AeroCommand2:
     updateAckData(AeroMessages::AeroModuleResponse1); // update the next Message that will be copied to the buffer
@@ -178,21 +178,21 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     }
     if (((AeroCommand_P2 *)ReceivedCommand)->MixReservoir && !Aero1Response2ToSend.ConfirmMixReservoir)
     {
-      AeroT1->startMixing();
+      Aero1->startMixing();
       Aero1Response2ToSend.ConfirmMixReservoir = true;
     }
     else
       Aero1Response2ToSend.ConfirmMixReservoir = false;
     if (((AeroCommand_P2 *)ReceivedCommand)->RefillPressureTank && !Aero1Response2ToSend.ConfirmRefillPressureTank)
     {
-      AeroT1->refillTank();
+      Aero1->refillTank();
       Aero1Response2ToSend.ConfirmRefillPressureTank = true;
     }
     else
       Aero1Response2ToSend.ConfirmRefillPressureTank = false;
     if (((AeroCommand_P2 *)ReceivedCommand)->DrainPressureTank && !Aero1Response2ToSend.ConfirmDrainPressureTank)
     {
-      AeroT1->drainTank();
+      Aero1->drainTank();
       Aero1Response2ToSend.ConfirmDrainPressureTank = true;
     }
     else
@@ -206,29 +206,29 @@ bool AeroModule::processCommand(void *ReceivedCommand)
       Aero1Response2ToSend.ConfirmTareWeight = false;
     if (((AeroCommand_P2 *)ReceivedCommand)->PumpOn && !Aero1Response2ToSend.ConfirmPumpOn)
     {
-      AeroT1->refillTank();
+      Aero1->refillTank();
       Aero1Response2ToSend.ConfirmPumpOn = true;
     }
     else
       Aero1Response2ToSend.ConfirmPumpOn = false;
     if (((AeroCommand_P2 *)ReceivedCommand)->PumpOff && !Aero1Response2ToSend.ConfirmPumpOff)
     {
-      AeroT1->Pump->stopPump(true);
+      Aero1->Pump->stopPump(true);
       Aero1Response2ToSend.ConfirmPumpOff = true;
     }
     else
       Aero1Response2ToSend.ConfirmPumpOff = false;
     if (((AeroCommand_P2 *)ReceivedCommand)->PumpDisable && !Aero1Response2ToSend.ConfirmPumpDisable)
     {
-      AeroT1->Pump->disablePump();
+      Aero1->Pump->disablePump();
       Aero1Response2ToSend.ConfirmPumpDisable = true;
     }
     else
       Aero1Response2ToSend.ConfirmPumpDisable = false;
 
-    AeroT1->Pump->setSpeed(((AeroCommand_P2 *)ReceivedCommand)->PumpSpeed);
-    AeroT1->Pump->setTimeOut(((AeroCommand_P2 *)ReceivedCommand)->PumpTimeOut);
-    AeroT1->Pump->setPrimingTime(((AeroCommand_P2 *)ReceivedCommand)->PumpPrimingTime);
+    Aero1->Pump->setSpeed(((AeroCommand_P2 *)ReceivedCommand)->PumpSpeed);
+    Aero1->Pump->setTimeOut(((AeroCommand_P2 *)ReceivedCommand)->PumpTimeOut);
+    Aero1->Pump->setPrimingTime(((AeroCommand_P2 *)ReceivedCommand)->PumpPrimingTime);
     break;
   case AeroMessages::AeroReset:                       ///< Used to get all Responses that do not have a corresponding Command
     updateAckData(AeroMessages::AeroModuleResponse1); ///< Load the first response for the next message exchange
@@ -252,11 +252,11 @@ bool AeroModule::processCommand(void *ReceivedCommand)
 
 void AeroModule::updateResponse()
 {
-  Aero1Response1ToSend.AeroState = (int)AeroT1->getState();
-  Aero1Response1ToSend.SprayEnabled = AeroT1->getSprayEnabled();
-  Aero1Response1ToSend.Pressure = AeroT1->FeedbackPressureSensor->getPressure();
-  Aero1Response1ToSend.PumpState = AeroT1->Pump->getState();
-  Aero1Response1ToSend.LastSprayPressure = AeroT1->getLastSprayPressure();
+  Aero1Response1ToSend.AeroState = (int)Aero1->getState();
+  Aero1Response1ToSend.SprayEnabled = Aero1->getSprayEnabled();
+  Aero1Response1ToSend.Pressure = Aero1->FeedbackPressureSensor->getPressure();
+  Aero1Response1ToSend.PumpState = Aero1->Pump->getState();
+  Aero1Response1ToSend.LastSprayPressure = Aero1->getLastSprayPressure();
   Aero1Response1ToSend.Weight = Weight1->getWeight();
 }
 

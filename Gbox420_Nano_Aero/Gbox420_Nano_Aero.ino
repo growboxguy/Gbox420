@@ -21,18 +21,19 @@
 #include "src/WirelessCommands_Aero.h" // Structs for wireless communication via the nRF24L01 chip, defines the messages exchanged with the main modul
 
 // Global variable initialization
-bool &Debug = *new bool;   
-bool &Metric = *new bool;
 char LongMessage[LongMessageLength] = "";            // Temp storage for assembling long messages (REST API - Google Sheets reporting)
 char ShortMessage[ShortMessageLength] = "";           // Temp storage for assembling short messages (Log entries, Error messages)
-char CurrentTime[WordLength] = "";                // Buffer for storing current time in text format
+
 void *ReceivedMessage = malloc(WirelessPayloadSize); // Stores a pointer to the latest received data. A void pointer is a pointer that has no associated data type with it. A void pointer can hold address of any type and can be typcasted to any type. Malloc allocates a fixed size memory section and returns the address of it.
 uint32_t ReceivedMessageTimestamp = millis();        // Stores the timestamp when the last wireless package was received
 
 ///< Component initialization
 HardwareSerial &ArduinoSerial = Serial;       // Reference to the Arduino Serial
-Settings *ModuleSettings;                     // settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
 AeroModule *AeroMod1;                         ///< Represents a Aeroponics tote with solenoid,pressure pump..etc
+Settings *ModuleSettings = loadSettings();;                     // settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
+bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
+
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Initialize the NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 
 ///< Thread initialization
@@ -55,11 +56,6 @@ void setup()
   memcpy(ReceivedMessage, &BlankCommand, sizeof(struct AeroModuleCommand)); ///< Copy a blank command to the memory block pointed ReceivedMessage. Without this ReceivedMessage would contain random data
   setSyncProvider(updateTime);
   setSyncInterval(3600); //Sync time every hour with the main module
-
-  ///< Loading settings from EEPROM
-  ModuleSettings = loadSettings();
-  Debug = ModuleSettings->Debug;
-  Metric = &ModuleSettings->Metric;
 
   ///< Setting up wireless module
   InitializeWireless();
