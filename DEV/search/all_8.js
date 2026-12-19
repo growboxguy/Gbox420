@@ -40,6 +40,8 @@ var searchData=
   ['hempyresettosend_37',['HempyResetToSend',['../HempyModule__Web_8cpp.html#a59103555968a94b5a3a9c5c947f9351a',1,'HempyModule_Web.cpp']]],
   ['hempystate_38',['HempyState',['../structHempyBucketResponse1.html#a166c1fddcb19002d24235d29eb3a278d',1,'HempyBucketResponse1']]],
   ['hempystates_39',['HempyStates',['../Helpers_8h.html#ada64bffba9424339b0cb2f4e80f97008',1,'Helpers.h']]],
-  ['highspeed_40',['HighSpeed',['../structSettings_1_1FanSettings.html#ae3579c0670e2048e1a6b9d09777adc7f',1,'Settings::FanSettings::HighSpeed'],['../classFan.html#ac92de6a09570efc22e98d57fca9e4542',1,'Fan::HighSpeed']]],
-  ['humidity_41',['Humidity',['../classDHTSensor.html#adbc1814cd61b71c6d8f6341f1daf9137',1,'DHTSensor::Humidity'],['../structReservoirResponse.html#ab733752f122ef2b270656d24ec9eb916',1,'ReservoirResponse::Humidity']]]
+  ['highlights_40',['Highlights',['../index.html#autotoc_md2',1,'']]],
+  ['highspeed_41',['HighSpeed',['../structSettings_1_1FanSettings.html#ae3579c0670e2048e1a6b9d09777adc7f',1,'Settings::FanSettings::HighSpeed'],['../classFan.html#ac92de6a09570efc22e98d57fca9e4542',1,'Fan::HighSpeed']]],
+  ['how_20it_20works_42',['How it works',['../index.html#autotoc_md6',1,'']]],
+  ['humidity_43',['Humidity',['../classDHTSensor.html#adbc1814cd61b71c6d8f6341f1daf9137',1,'DHTSensor::Humidity'],['../structReservoirResponse.html#ab733752f122ef2b270656d24ec9eb916',1,'ReservoirResponse::Humidity']]]
 ];

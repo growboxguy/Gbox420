@@ -25,6 +25,7 @@ var searchData=
   ['mixreservoir_22',['MixReservoir',['../structAeroCommand__P2.html#a37754a3a07dc6ff2947c2c19a8dd8d7f',1,'AeroCommand_P2']]],
   ['module_23',['Module',['../classModule.html',1,'Module'],['../classModule.html#adf4a084034c267a6c916dbc6cb36adbf',1,'Module::Module()']]],
   ['module_5fweb_24',['Module_Web',['../classModule__Web.html',1,'Module_Web'],['../classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2',1,'Module_Web::Module_Web()']]],
-  ['modulesettings_25',['ModuleSettings',['../Gbox420__Mega__Main__ESPHome_8ino.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../420Common_8h.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../Helpers_8h.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino']]],
-  ['movingaveragedepth_26',['MovingAverageDepth',['../Settings_8h.html#ae6162c25893f247215e1ce32006d9619',1,'Settings.h']]]
+  ['modules_25',['The modules',['../index.html#autotoc_md4',1,'']]],
+  ['modulesettings_26',['ModuleSettings',['../Gbox420__Mega__Main__ESPHome_8ino.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../420Common_8h.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../Helpers_8h.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e',1,'ModuleSettings:&#160;Gbox420_Mega_Main_ESPHome.ino']]],
+  ['movingaveragedepth_27',['MovingAverageDepth',['../Settings_8h.html#ae6162c25893f247215e1ce32006d9619',1,'Settings.h']]]
 ];

@@ -45,10 +45,11 @@ var searchData=
   ['airpumpsettings_42',['AirPumpSettings',['../structSettings_1_1AirPumpSettings.html',1,'Settings']]],
   ['airtemperature_43',['AirTemperature',['../structReservoirResponse.html#ad0885f038772e64f176777b717b414ad',1,'ReservoirResponse']]],
   ['analogpin_44',['AnalogPin',['../structSettings_1_1LightSensorSettings.html#af3096c7e90d342a4860b901c84def760',1,'Settings::LightSensorSettings::AnalogPin'],['../classLightSensor.html#a4faf4e220b7ccaf52a65eed195fb6eb3',1,'LightSensor::AnalogPin']]],
-  ['ap1_45',['Ap1',['../structSettings.html#a1cb9dab01816e68ef7fa0534169a6ec3',1,'Settings::Ap1'],['../classMainModule.html#accadc0070ec7d28a8df2a9dcf6877812',1,'MainModule::Ap1']]],
-  ['appendfield_46',['appendField',['../Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5',1,'appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix):&#160;Helpers.cpp'],['../Helpers_8h.html#a33792867a74a4bf87d51f389d0ef6293',1,'appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix=&quot;&quot;):&#160;Helpers.cpp']]],
-  ['appendformat_5fp_47',['appendFormat_P',['../Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad',1,'appendFormat_P(PGM_P Format,...):&#160;Helpers.cpp'],['../Helpers_8h.html#a5409a50738e2ca0197d1a04e52b604ad',1,'appendFormat_P(PGM_P Format,...):&#160;Helpers.cpp']]],
-  ['appendname_48',['appendName',['../classCommon.html#a5212464667108abdac7897df5c4ed944',1,'Common']]],
-  ['appendtext_49',['appendText',['../Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3',1,'appendText(const char *Text):&#160;Helpers.cpp'],['../Helpers_8h.html#a286a97aafbb368ed3cf593e455c494a3',1,'appendText(const char *Text):&#160;Helpers.cpp']]],
-  ['arduinoserial_50',['ArduinoSerial',['../Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db',1,'ArduinoSerial:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../SerialLog_8h.html#aaa89c80a04f1a6b0b5f2e425a9d045db',1,'ArduinoSerial:&#160;Gbox420_Mega_Main_ESPHome.ino']]]
+  ['and_20community_45',['Support and community',['../index.html#autotoc_md9',1,'']]],
+  ['ap1_46',['Ap1',['../structSettings.html#a1cb9dab01816e68ef7fa0534169a6ec3',1,'Settings::Ap1'],['../classMainModule.html#accadc0070ec7d28a8df2a9dcf6877812',1,'MainModule::Ap1']]],
+  ['appendfield_47',['appendField',['../Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5',1,'appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix):&#160;Helpers.cpp'],['../Helpers_8h.html#a33792867a74a4bf87d51f389d0ef6293',1,'appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix=&quot;&quot;):&#160;Helpers.cpp']]],
+  ['appendformat_5fp_48',['appendFormat_P',['../Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad',1,'appendFormat_P(PGM_P Format,...):&#160;Helpers.cpp'],['../Helpers_8h.html#a5409a50738e2ca0197d1a04e52b604ad',1,'appendFormat_P(PGM_P Format,...):&#160;Helpers.cpp']]],
+  ['appendname_49',['appendName',['../classCommon.html#a5212464667108abdac7897df5c4ed944',1,'Common']]],
+  ['appendtext_50',['appendText',['../Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3',1,'appendText(const char *Text):&#160;Helpers.cpp'],['../Helpers_8h.html#a286a97aafbb368ed3cf593e455c494a3',1,'appendText(const char *Text):&#160;Helpers.cpp']]],
+  ['arduinoserial_51',['ArduinoSerial',['../Gbox420__Mega__Main__ESPHome_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db',1,'ArduinoSerial:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../SerialLog_8h.html#aaa89c80a04f1a6b0b5f2e425a9d045db',1,'ArduinoSerial:&#160;Gbox420_Mega_Main_ESPHome.ino']]]
 ];

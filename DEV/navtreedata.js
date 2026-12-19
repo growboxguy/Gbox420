@@ -25,7 +25,17 @@
 var NAVTREE =
 [
   [ "Gbox", "index.html", [
-    [ "Gbox420", "index.html", null ],
+    [ "Gbox420", "index.html#autotoc_md0", [
+      [ "What is Gbox420?", "index.html#autotoc_md1", null ],
+      [ "Highlights", "index.html#autotoc_md2", null ],
+      [ "Screenshots", "index.html#autotoc_md3", null ],
+      [ "The modules", "index.html#autotoc_md4", null ],
+      [ "Components", "index.html#autotoc_md5", null ],
+      [ "How it works", "index.html#autotoc_md6", null ],
+      [ "Source code", "index.html#autotoc_md7", null ],
+      [ "Code documentation", "index.html#autotoc_md8", null ],
+      [ "Support and community", "index.html#autotoc_md9", null ]
+    ] ],
     [ "Todo List", "todo.html", null ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -55,7 +65,7 @@ var NAVTREEINDEX =
 "420Common_8cpp.html",
 "LightSensor_8h.html",
 "classLights.html#a83c1fec96df3b40433def8dd17834b83",
-"structAeroCommand__P2.html#ad79a8201c24d914daa1dcef57db968d6"
+"structAeroCommand__P2.html#a07c426dacd3fdadcf6a864b0fcd90d55"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
