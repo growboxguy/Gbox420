@@ -1,58 +1,217 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/growboxguy/Gbox420/master/Gbox420.png" alt="Gbox420 logo" width="140">
+
 # Gbox420
-<div>
-<div><img width="48" height="48" src="https://lh3.googleusercontent.com/GAoRKaB09BobBln1BQgRHL0qmbfyTmnMn6_6JBmCVZ3gvUuCOzhRep7HkBYL4_bWqa5Vk70W7dgq_t5vgwisNYon5yXiM0hbBoUauYdnv9ujxtkVrn5hB4SXhT2X-nWb7BS4Bo_-fL-Pj2TLdzMcbJN4597KkEvYGrqv6CtPy_wf06wc9t1WN2jL5lbhWHdvkleKIU6Hpp1AXPjOI_3c9lY0jpIdEtcjbOZ3fYIgrEvm1HO7JrAbyllYIgpSpZlMr6uUQh2h6PuA9tDSb8-V3NmMuvRtOQi5qfH6rJKrOBv5oNN4_t-C-V3BLKjXqx82oAmP65RAnH1Y3EXG8FbuEsQvqYcWiEp9iaNeuYbjokQoVM8h61Gh1cPr717j0D1GjEYhYzba32UvVZ3iXiVr1zmonOw810HP5oTWhc-o0mNdW211dhs80tvOyaggxKGX_I7r5kcak9nK7PSP3ppAi-wjrsqhW0UBiRvsyHwpHRfIu-A0lbnQ4ukwWiw28dnBPQMZUu8rLAXVNRnBjoAPU5udjLwyCUyCeU6YjUlC9TTe7QpbTZCrVueTaytD3GOqtP2dKg2wZse3CCGPrnNq2vg5DpRV4Qb0sOBv8oyJzKfdWLCMgYJYTw9rpYg6Y3zgUjJWqmLdX3upj8an069FddUa33Sgb6YhQe6NSz1sdW7cq_-8zYosD0RmeavL4t3sfpNDXw95OOmQJ0LEFKRZSa3PBApRvl2GIOpNmLI2Li_QSw-y=s671-no" style="display:inline;float:left" >
-<a href="https://www.patreon.com/growboxguy"><img width="48" height="48" src="https://lh3.googleusercontent.com/GHPlhe8VfY4Bwtg0xPO2Z0vdj1QjcInJd8pSQlZHVNmcEry7a44A8c9n4vJENgvMfwfqiuSF5-r8Jt324yv1LbDqJ70KtNvuH1LoRdnB03zqYryHgyazXlNNcXEric6bc6L2oDBFgkgaf5dDMw-yN1bpwUH2LBxXsRCNcRxFIv3X0RPMYpVVGpNxss1nHn4kXa1q_pHEY2DuX0cZa5UWsUTAJ0Sywxg4UOgeBF-W1ZZULQcJz-mLp3WHEQY7uKLyYW31IElYZgV0jVBFeOdBG_w6gb1WPegvAbF-GiNVdd1Bxr9pqU6B2B34mKVFVamCzhs49XfDpKFr80euXu31na0A5opoYt5pyiChodO-5RCTP6b6FLv1tikkEf2eV22nXxo0JAz3zZcfq4FnF8VLcnh5mKUJ5cHvluSjSYYztooej6YrHeTTSXIxTtJqLp-2shRKQCEAFYzxIvmkTPB4_tWFQStGqzyG4IbH8mPU68BoMtlkfXCLv3o-_vAp86OZXyM4x1VxFHaaGXBtuHVuSbKMJMXoCVulSgnLzfI_t0o1KUTnL4NppO7IcP1fddVruJCdZkALn6Hzs8kN7DzwtfgXmBJmOkGCRsUZmoTHBO7pKHsYEA4XX9GrWFUOqjRIPyxH_z6dPWhFuSowl97T5kQHSwiHQ6x8cOgiMEtS2zEcRVVjdI0eLPYvJrhRiFj72L5KxXAYpuDWV2k7o5fwmHZTv9eYXbva3h5UlbKqeqYSvI9-=s64-no" style="border:none;margin:0;padding:0px"></a>
-<a href="https://www.facebook.com/Gbox420-1495966037151416/"><img width="48" height="48" src="https://lh3.googleusercontent.com/5-3WUctaz5bM6p4FSrgZQOfbUv3bAzDI8SWXO59JCJnmWB9B_Glvn-n3gxj9Esj9BA0plBv4zxPY-eI24YjOWGm67z6dhr8vD7csTTz3V5hBxeL8aOWbfHyV3vmcA_e2lZBaFWYqDWRJqRVfW6qgXg4AspXGp9aF6S5R9HkcXcbgJ0M7teV127_Mq9bCYkjYV1cTtTojFKk7pv-igxHvr0ZPQoiLX-xBQm8sowRyhOBm4iUukEkzzCHnc3fmMGAxDCaqWzLi04rKWY9uVQ8ys4GuPjTs-m-iaoiCcLG7GloROhuBsPgx_Zq274eretllISsepyI9N2Pb-2AO4yXvYB88Cfc_R7a69w85Bq3fZUs-qtNFgtJ01mvIDs6nHdkpfZGeHoCxhuml-RX8JTXdBC3fogBeb9G_QNxo1ocSAVdPyG4BtaQyhcr0hsYLG1hvhWF_ekPFm-7dn-PLI7l3jTiRzQDW7BlRgdepMcGV-Ao0WwwWVHFombqSlHJ9wLjFaZo9Mmb8dtoUdd5zFgC-qzHYq3XfBhwDRscFpnFtpPJVAEN2d-d7szO3htVqKaEU1UTwcSZ4bN_y5AosItWk4z_0MIe_YxH--LxXohAxvkiaDyFwrvQwiGnYRqkPb3LVn8_4IqAY0UALYkBF8wssVInql86ErRgtW_CS0eIbKHbVa2byRQAybqPC-FEi5AWfb0SOkiyyAa7B32lyWdRVn_Kog-pbOxijBZA2la6GusXsAl9Q=s64-no" style="border:none;margin:0;padding:0px"></a>
-<a href="https://github.com/growboxguy/Gbox420"><img width="48" height="48" src="https://lh3.googleusercontent.com/SyX8-29ti5GHL0sm2ADuliHQr11MeGtYXDV_UVuw5WjS0NhrwZcMq4bupWRK30-Plc9hVYbr8rHQpononX3ufMIXvEyluHYWm0d-htsAYiO_Jw5SpGrM5VmcB9AMqecvDSJhX_jLwtWDqbHz9Q68DstgrvxsqU3Ld6fP57TRhC6pLilAnSSj8bOfODG9aCOfk5xrCvEKZ2wQkvLCPZcqrsIBF1VsKdw2OqPr16oIdlu7aGozoHm7saAEDCewUyhWHAPDhyoig2dK1dl1LIYwzL6s9_oFY6TINAfVyPdF261XCNTy3uu7vfrg-zxVPm5xLznIruv0obiel9VOD_5mcAIyMVnhb4f_zfJL3VG_bxw7YEkC0TugtW0YRbOFnPdZyL2lqhbz1E4RbDWwKIdlXmKhUGM6u0QIJQ4V-_UWMK3j9QitWTf0Sxc8xF1hcYh74S3n5hLycv_BZiU6Iy8qCCbdD63x0FmpGnGI58bx77GIxLDAQvyS7JOVtzV0zKApj5nQT70HwAL8Sgb96-WYsOKzsdPVJ0iPQNommV1BBGMQRDVYlQclK7_VL8TxgLsozycrRn2uIxWfTfdkYSAHFmWXT-56PjF1C9IIVgwuNzLoSzEe5fLYsFzRqPxHMqPbvx0IGh0XeVvQRQQQqTbnVnzGSWlhhzuY96DvX8J8Kx-PKfpyFQn2c4j7tMBGSsTQD6dveFSmcDc9MtcdN1p7oiX5Ehq2vhPY2NvPHRRLUcZwWZbl=s64-no" style="border:none;margin:0;padding:0px"></a>
-<a href="https://www.tumblr.com/blog/growboxguy"><img width="48" height="48" src="https://lh3.googleusercontent.com/iAo64-k09uJ70KcPngaxSGVpRWL9BRklB6V4trYxchPlYAjdGEKmnkuh5Oa_TFBK42KSfmpL2DN9nAo13WtSXOKDlV_W1YH3CZSYcm6yR1i-p4ePzG6D_lGn3RvtBUR0I8OjH8_jMVctwc5kf7t1uM6vau3J_Qp0uekfz7HaShgWVqCMmLalSC-4iZ7Kcf16p_GTYcClD7KFMUdecmQIsC1gwYT5C0P1WPJU-vvWUIHdhGsicnHtIVovT8bGGDDGQNmZmZycdMw6z0PoDHQxuv7SL3u7HMQ7RC7EIW2AOtPXTtPQ-NdTMEhhc2nlNjI9CzIClWPWVOEZxHF5N8YOQcjx-eqpuaEvSQ67z4aWWo28U95U3MoReCoxUi5HLSjaTv85ZkTvFy2DxNM-CCgnNelp_JpYEEu3qi9CHC8T4Rv6zwi9QR0FQ0ajLXkrwJeaNKwtEXPBel-zqZ8olwwrGyoMyL0tKDQagVf_7desHQ8vbRoas7hClbxD9yeMGf1C4Y2SAKAruaCrbGVXY3KWSXie5rWt5jXCiN_AqU3unGLEPeJl34ztyYDOPXz4cRtMfGYe3lEvKEuyrcncxa4imoiYFJScw7x6o_WQ9AvgsMD2XzvkOQQGakSO3V0-tjaBnhNB3izXdv0nPt76v4l9UYdlFj1fjZO6372_8SId69SNI0InHX4q03j0w8jFZYC_CZsVAvPo6g8ER_L5ZjSjKaKjH5O9UYjTjv3Csv5MB0rLiQZr=s64-no" style="border:none;margin:0;padding:0px"></a>
-<a href="https://twitter.com/growboxguy"><img width="48" height="48" src="https://lh3.googleusercontent.com/FqZZp565u6acGUU7-9IZXllx4RPhKOupR5QjdJQZUzfbgL3K14abRlFmJqhfF8opA9w-I47YFG8pPPlgTuYjk1PceR_YBTzh6DrBGZuwGZmbi4PMdCvlT4lLNPtqFG9v1MC7GlOddLrnOObPhT3UgHC4ipO-VjAO_rHxVuWG4WmqRoN45qvNP4BFBh1pdSHYMPu5At-DuWrxZpDhRl-TdWEXIgLD_WJUuKVITvkVhVkgqG9NcRPzA5AwUl3q0aqreSVlpILWaFgxbIAYsw-wt-X4Vj6dudbW0mvXDrI8S-al1GPHg4TKbdWykkcM81TaXxR9sZUEYA8ZICgBBPnN1wmNk-BAN0HyJkxE4XdLnSkx0WXJCIrxvjHcF2y4U4HEviFVfoNS1wK-piI6n60oYa0oNFtOZUUkQ0k0h3jVjCA1KmF4yNcFay4GOW84I20lYRgKuNPEmmmwRhZiT2UC5gyTY_6WDxSrKglP9qgaLhVGXrhQlRBvoi7YiLbZVrSHzHvLwDXVwBFf4dv-RLDLuxRyDtRTsNCNArUdDXUCaIyhouZ-Gbvr5sYT4Jhg1vTlUppfmCmECvYUIL4GGS9Rra84Xmi2v46q4djWgVmcSm_PzIZnhq0JPI5ORgtajv-2n3HGdCbl0lkNOTKZ__89eEt2Aw3uzipnq4yp-_GO_qKeTCVVGK11idmQ__OUCThVUFv03uoBQowH0gsfvS-bxzOa_4_MVq_f9E_7QhL_z2iosnA9=s64-no" style="border:none;margin:0;padding:0px"></a>
-<a href="mailto:GrowBoxGuy@gmail.com"><img width="48" height="48" src="https://lh3.googleusercontent.com/5ZNZaVhanhR6XGvxz_7A9Fr5JU8QtaAgMLWZJX41U7UxSgR4u2pR0TNjR0K2Ntv-Bad_jndUaDW65695nIy4lpMDAa4ssEJ6EX24Qp4BQXv1dYKRp84udEAt7G-UC8yZr054mNNyvCKq0hpnm0KDIJ-bDRBRxfK6DtqnI2YxG7N1PYniKXhsJYUlQSvGPwhRphoS_St9yrLDqIg8sYPGoIoLqXBfgHW5f4oYBa3OMIhKKwzB4bMYH1JgD_HfLiGwXSuR1qvqSRj9b-qjdmgVa_uNRH-wlIJcQ4QsSF2CAknddJtwURm64mNwlodvnSFkpnvimWbHUoQMM77GP48xdGygIr0jBJgbyYsQOvUcJDUF_Un_tWNkF-x2W9Gw-KXxHFAPP7fuczenGsQL2gmNCAR15R2JLJwt1CTpwfgBhbzTYoyW00PpLfkTWrfowSkFXnVuvhMa9ADsYZzq1uvp_Wz6KWrEa1iOi7CbRtFNY3Sg01maUeArYDd_DM0xFG3q43V9vKb0Bld3U7nyDoZ_R9hGfiQ8ZdD8BhXNoberDuuTl-SPRFrUeKjmFmtPuP7WdidQb6Gw5nFElBvBMCZX1kjplIluK8Y5VffxHBZRCrYTRyVyolvcNlpQtVWdOW-jxSjVP0qRrpARJIGjjU1KUUeVIxBEFUxefbP3UhOr2FvUGNh5BeIJVi5rCuaImxp1lL2zy2Mf4z9fZoVMp-ukaJMsiRQ1ACzJn89b-QybW67whYw2=s64-no" style="border:none;margin:0;padding:0px"></a>
-</div><br>
-<div style="display:inline!important">
-<b style="font-size:16px">Project made by GrowBoxGuy</font><br>		
-&nbsp;<a href="http://sites.google.com/site/growboxguy/">sites.google.com/site/growboxguy/</a>
-</b>
-</div><br>
 
-<div>
-This guide was made for indoor gardeners would like to build an Arduino based automated grow box complete with LED lights, ventilation with a carbon filter, logging to Google Sheets and email alerting. As the growing medium there are two options: A coco soil based Hempy buckets or a soilless Aeroponics tote. The information presented here was gathered from forums, articles and videos, combined with personal experience and feedback from the growing community. Hope to hear from you too!
+**An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a web interface.**
+
+[![Doxygen](https://github.com/growboxguy/Gbox420/actions/workflows/doxygen.yml/badge.svg)](https://github.com/growboxguy/Gbox420/actions/workflows/doxygen.yml)
+
+[Assembly guide](https://sites.google.com/site/growboxguy/) |
+[Code documentation](https://growboxguy.github.io/Gbox420/) |
+[DEV branch docs](https://growboxguy.github.io/Gbox420/DEV/) |
+[Patreon](https://www.patreon.com/growboxguy)
+
 </div>
 
-<div>
-<h2>Assembly guide:<br> https://sites.google.com/site/growboxguy/ </h2>
-<h2>Doxygen documentation: https://growboxguy.github.io/Gbox420/files.html </h2>
-</div>
+## What is Gbox420?
+
+Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, dual speed ventilation with a carbon filter, power monitoring, logging to Google Sheets and email alerting.
+
+For the growing medium there are two options: coco soil based **Hempy buckets** or a soilless **Aeroponics tote**. A **Reservoir module** keeps an eye on the nutrient solution.
+
+The information presented here was gathered from forums, articles and videos, combined with personal experience and feedback from the growing community. Hope to hear from you too!
 
 ![Logical overview](https://docs.google.com/drawings/d/e/2PACX-1vQsxO7OZ90bM3eCMFq2eOzFzVyCqzIKtckicU_njHFmHmpo_ga3UDpZ9YaGFs83qkIe2RCCsTgEfDv6/pub?w=1018&h=865)
 
-<b>Gbox420 user interface</b>: The ESP-link firmware's built in webserver hosts the control interface for the grow box. This is available on the local WiFi from a mobile, tablet or desktop PC.<br>
-![alt text](https://lh3.googleusercontent.com/pw/ACtC-3c-2j05-O9FE06BzfPP4TTC43UszOYteR3BX9x--eIgj4tKfLv5644zgGQKqnPrwW5-We4JG8LeEcxlS0f5Qtcsk1gxCsro-M2Rjb2eQisdS9UC6X39Kk1rIY10MSCHQdlWemWFNJNV7nkhgG0ROlZD=w898-h1092-no?authuser=0)
+## Highlights
 
-<b>Serial output relayed to the web interface</b>: There is no need to connect a USB cable to monitor the Arduino's serial output, it is relayed to the grow box control website.<br>
+* **Lights**: relay switching, PWM dimming, an on/off timer (also works over midnight) and a temporary dimming mode for working on the plants
+* **Ventilation**: internal and exhaust fans, each with off / low / high speed
+* **Wireless modules**: Hempy, Aeroponics and Reservoir modules report to the Main module over an nRF24L01+ radio link
+* **Sensors**: temperature and humidity (DHT11 / DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), reservoir pH, TDS, weight and temperatures
+* **Control interface**: a web interface for phones, tablets and PCs, with the Arduino serial output relayed to it
+* **Logging and alerts**: Google Sheets logging and email alerts with charts attached
+* **Metric and imperial units**: switchable at runtime
+* **Documented code**: the complete source is documented with Doxygen and published automatically
+
+## Screenshots
+
+**Control interface**: the Main module hosts the control interface for the grow box. It is available on the local WiFi from a mobile, tablet or desktop PC.
+
+![Gbox420 user interface](https://lh3.googleusercontent.com/pw/ACtC-3c-2j05-O9FE06BzfPP4TTC43UszOYteR3BX9x--eIgj4tKfLv5644zgGQKqnPrwW5-We4JG8LeEcxlS0f5Qtcsk1gxCsro-M2Rjb2eQisdS9UC6X39Kk1rIY10MSCHQdlWemWFNJNV7nkhgG0ROlZD=w898-h1092-no?authuser=0)
+
+**Serial output on the web interface**: there is no need to connect a USB cable to monitor the Arduino's serial output, it is relayed to the grow box control website.
+
 ![Gbox420 - Web interface](https://lh3.googleusercontent.com/pw/ACtC-3dYHgQPSjFgytEfSkKt7SaMcD6PDtLsX1UcmKIsaYqmRTEyt_ZOahGe9ConQdW6uZ8q9GsIHTxhk76tvRcf5KmEgwWlppEihKlWP8yPwhm2WBIhajls76n8Gb3FLSu_x1BF6vPWWBwSeE_V--VujShi=w657-h1140-no?authuser=0)
 
-<b>Email alert example</b>: TWhen a new alert triggers, or an existing alert is resolved a summary email is triggered. Several charts are attached to the email for a quick overview.<br>
-![alt text](https://lh3.googleusercontent.com/pw/ACtC-3euTh98iZcKUGZrIvDGN68GyGxAaRiwtes9e8expmese2jSrZ2UlPHhyBx_I8x5lAi4E6bpkLIdRolshcr8tI9a_B-3VDKSQUHNiFwWzL1VibNYVCNSS-1827h37dabDf49rOdkTgyjTwAYJFi7S8Go=w741-h1289-no?authuser=0)
+**Email alert**: when a new alert triggers, or an existing alert is resolved, a summary email is sent. Several charts are attached to the email for a quick overview.
 
-The complete automation kit, including the Main, Aeroponics, Hempy bucket and Reservoir modules, two LED drivers and AC outlets for dual speed Internal and Exhaust fans.<br>
+![Email alert example](https://lh3.googleusercontent.com/pw/ACtC-3euTh98iZcKUGZrIvDGN68GyGxAaRiwtes9e8expmese2jSrZ2UlPHhyBx_I8x5lAi4E6bpkLIdRolshcr8tI9a_B-3VDKSQUHNiFwWzL1VibNYVCNSS-1827h37dabDf49rOdkTgyjTwAYJFi7S8Go=w741-h1289-no?authuser=0)
+
+## The modules
+
+The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modules, two LED drivers and AC outlets for the dual speed Internal and Exhaust fans.
+
 ![Physical overview](https://lh3.googleusercontent.com/pw/ACtC-3eaGQD-ZrbG_jQPcvH0MqhBifQFIfGyrfq49SbDHr_pT9wdi1mHTIPFNX3RU0QFcKM0DrfoZFnSleH4EOVYjvL7UsD7UDHblcxxBvI66pMtYg7XcAaEw7cnCFCLLJ_hl-cDsuFJ-PE8V-_AuW5IAfA-=w1200-h855-no?authuser=0)
 
-<b>[Main module](https://sites.google.com/site/growboxguy/modules/main-module)</b>: Based on the Arduino Mega2560 and ESP8266 chips. Measures and controls AC power to the two PWM dimmed LED drivers, the dual speed Internal and Exhaust fans and to the 12V DC power brick powering all modules.Collects sensor readings from the other modules wirelessly and reports them to Google Sheets.
-Placed outside the grow box.<br>
+| Module | Based on | What it does | Placement |
+|---|---|---|---|
+| [Main module](https://sites.google.com/site/growboxguy/modules/main-module) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, the dual speed fans and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and reports them to Google Sheets | Outside the grow box |
+| Main module extension | Sensors on a UTP cable | Temperature, humidity and light sensors | Inside the grow box |
+| [Reservoir module](https://sites.google.com/site/growboxguy/modules/reservoir-module) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, and the air temperature and humidity around the reservoir | At the reservoir |
+| [Hempy module](https://sites.google.com/site/growboxguy/modules/hempy-module) | Arduino Nano RF | Weighs the Hempy buckets and controls watering | At the buckets |
+| [Aeroponics module](https://sites.google.com/site/growboxguy/modules/aero-module) | Arduino Nano RF | Measures the pressure and controls the high pressure pump, bypass solenoid and spray solenoids | At the aeroponics tote |
+
+### Main module
+
 ![Main module](https://lh3.googleusercontent.com/pw/ACtC-3f9mNWcEYjtU5f1tdHX-KMrAYjO2jOn3d1OxBzmNKc2Ks3GEG6k4sIKgxc0RuagOZo2bk1hZBxS4kohtNuJ7_UDDagushsACgsxv-13qPD7kYhtlzTT3KzXf8dS6np45RzBocGLAsESsg74DEi4yTlV=w1200-h801-no?authuser=0)
 ![Main module circuit](https://docs.google.com/drawings/d/e/2PACX-1vRC9YnKQyRT-BbdW2CJempLox1jY8OYQcGt8fqEfR0KcsUc03bmKwdV0i7CHmldAey-ZC_nQ66AJLzg/pub?w=1221&h=896)
 
-<b>Main module extension</b>: Temperature, humidity and light sensors connected to the main module via UTP cable. Placed inside the grow box.<br>
-![alt text](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
+### Main module extension
 
-<b>[Reservoir module](https://sites.google.com/site/growboxguy/modules/reservoir-module)</b>: ased on an Arduino Nano RF. Measures the reservoir weight, temperature, pH and the air temperature and humidity around the reservoir.<br>
+Temperature, humidity and light sensors connected to the Main module via UTP cable. Placed inside the grow box.
+
+![Main module extension](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
+
+### Reservoir module
+
 ![Reservoir module](https://lh3.googleusercontent.com/pw/ACtC-3f2VaMcisIGxvBNdvfefVLztVS8ZZoiRN75YegEpFTWzUvLPIjvvQJEbDnwNDv7SrEL5GUPgjhy8asU0VALJWJWtYywP_0PrXSf4Sbr8mNe1UWMq12Ejylk7H2nVonGVy5qJL29gRUssHa5AtaVk5Xe=w1200-h801-no?authuser=0)
 ![Reservoir module circuit](https://docs.google.com/drawings/d/e/2PACX-1vSfzr-Qo707T3XRYzlI7oIvKwaRDy8id4djM5NCXVZ2nAKsX4DpJgrSdjnDUEpDk1D_JwWLpNoyjh_m/pub?w=1134&h=1025)
 
-<b>[Hempy module](https://sites.google.com/site/growboxguy/modules/hempy-module)</b>: Based on an Arduino Nano RF. Measures the weight of the Hempy buckets and controls watering.<br>
+### Hempy module
+
+The module controls two Hempy buckets: it weighs each bucket and waters it when the bucket dries out.
+
 ![Hempy module](https://lh3.googleusercontent.com/pw/ACtC-3dudHmGC8n4Kcgwcb-83gjC90rDndVKHWDJVZBVMnE6PNbyAThh4SHS5ZNTrKT6reoeZtoBUqaVVOZ6g1n4gIZ5182V9bFkOo8Whkh0aAA8t2sMvJTbO-WKcAyJIwn-IEUC7KWZ5bfSq27Xfs6glVSD=w1200-h801-no?authuser=0)
 ![Hempy module circuit](https://docs.google.com/drawings/d/e/2PACX-1vTWVrmTSdWCOkS6FvIopGMlXBbXineVb2dVuMd0gzMYfiOSRRxonShToh1yVhzlUk7z0l_m_4dmdzXK/pub?w=1402&h=1280)
 
-<b>[Aeroponics module](https://sites.google.com/site/growboxguy/modules/aero-module)</b>: Based on an Arduino Nano RF. Measures the pressure and controls the high pressure pump, bypass solenoid and spray solenoids. <br>
+### Aeroponics module
+
+Works with or without a pressure tank: with a tank it refills and releases the pressure, without one it sprays straight from the pump.
+
 ![Aeroponics module](https://lh3.googleusercontent.com/pw/ACtC-3eiagyhv_J80jMzoPd-cynOjpfpJTxiGapRe3wNWmgyJnsxzGZbGnULGq9hxq6lds4vKPzBIYIhXW7J4ivQXb3hWxPlNT90PDObBekW19Pd2uMQFC2vSQevob1vP_xZd7tKOi5Ae9vfTJLv8udcrCRk=w1200-h801-no?authuser=0)
 ![Aeroponics module circuit](https://docs.google.com/drawings/d/e/2PACX-1vR9k1PyaGxHF96g6h5N584SenhRAB8ujhQGUOG13SG0zChlUi3Za6yuk8ebTwrvOvEnb6CUAJRhlvD3/pub?w=1082&h=1062)
+
+## Components
+
+Every part of the grow box is a C++ class in `Gbox420_Mega_Main_ESPHome`.
+
+| Component | Hardware | Notes |
+|---|---|---|
+| `Lights` | AC relay (active LOW) and a PWM output driving a dimming optocoupler | Brightness 0-100%, ON/OFF timer, temporary dimming for 1-255 minutes |
+| `Fan` | Two relays: power and speed | Speed 0 (off), 1 (low) or 2 (high) |
+| `AirPump` | Relay (active LOW) | On / off |
+| `DHTSensor` | DHT11 or DHT22 | Temperature and humidity, read every 5 seconds |
+| `LightSensor` | LM393 module | Analog light level (0-1023) and a digital dark / light output |
+| `PowerSensorV3` | PZEM004T V3.0 on a hardware serial port | Power, energy, voltage, current, frequency and power factor |
+| `Sound` | Piezo buzzer | Queued on / off beeps as feedback, plus an easter egg melody |
+
+## How it works
+
+### Scheduling and reports
+
+Components subscribe to queues in their constructor and the module calls them on a timer:
+
+| Queue | Called | Used for |
+|---|---|---|
+| Refresh, 1 second | every second | Timers, dimming timeout, queued sounds, wireless sync requests |
+| Refresh, 5 seconds | every 5 seconds | Sensor readings, wireless message exchange |
+| Refresh, 1 minute | every minute | Re-applying relay states |
+| Report | every 5 seconds on the Main module | A short JSON report of each component to the serial output |
+
+Reports are compact JSON, for example `{"Lt1":{"S":"1","B":"80", ...}}`.
+
+### Wireless link
+
+The Main module talks to the Hempy, Aeroponics and Reservoir modules with nRF24L01+ radios:
+
+* The Main module is always the transmitter. The module answers in the pre-cached acknowledgement (ACK) payload.
+* A message is at most 32 bytes. The message structs are shared between the Main and the module in the `WirelessCommands_*.h` headers, so both sides always agree on the layout.
+* An exchange starts with a Reset message, followed by a module command and the command packages. It stops early when a message is not acknowledged and is retried at the next refresh.
+* Request flags (start watering, tare, spray now...) stay set until the module confirms them in its response.
+* Commands are dropped while a module is offline, so they never fire hours later when it comes back.
+* A change made on the website triggers an exchange within a second, otherwise the modules are polled every 5 seconds.
+* The wireless address of each module is its name (`Hemp1`, `Aero1`, `Res1`).
+
+### Remote commands
+
+Components that can be controlled remotely handle commands named `Name_Command`, with an optional value. For example `Lt1_B` with the value `50` sets the brightness of the first light to 50%. Boolean values accept `1`, `on`, `true` or `yes`.
+
+<details>
+<summary>Command reference</summary>
+
+| Component | Commands |
+|---|---|
+| Main module | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now, `RD` restore the default settings and restart |
+| `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (minutes) |
+| `Fan` (`FanI`, `FanE`) | `O` off, `L` low speed, `H` high speed |
+| `AirPump` (`Ap1`) | `On`, `Of`, `S` (0/1) |
+| `Sound` (`Sound1`) | `E` (0/1, no value toggles), `EE` easter egg |
+| Reservoir module (`Res1`) | `T` tare the reservoir scale, `TW` tare the waste reservoir scale |
+| Aeroponics module (`Aero1`) | `SprayEn`, `SprayDis`, `SprayNow`, `SprayOff`, `PumpOn`, `PumpOff`, `PumpDis`, `Mix`, `T` tare, `Refill`, `Drain`; settings: `Dur`, `PMn`, `PMx`, `DI`, `NI`, `PS`, `PT`, `PP` |
+| Hempy module (`Hemp1`) | Per bucket (`B1...` or `B2...`): `On`, `Off`, `Dis`, `TareB`, `TareDW`; settings: `WI`, `SW`, `MW`, `DT`, `ET`, `PS`, `T`, `D`. Example: `Hemp1_B1On` |
+
+</details>
+
+## Source code
+
+The firmware is in `Gbox420_Mega_Main_ESPHome`. Everything derives from one small base class:
+
+```
+Common                       name, report(), refresh_Sec/FiveSec/Minute()
+ |- Module                   queues of components, runs their report and refresh functions
+ |   '- Module_Web           adds the command queue for remote commands
+ |       '- MainModule       owns every component and the wireless transmitter
+ |- Common_Web               interface: commandEvent() handles a remote command
+ |   |- AeroModule_Web, HempyModule_Web, ReservoirModule_Web    wireless module proxies
+ |   '- Lights_Web, Fan_Web, AirPump_Web, Sound_Web             components with remote commands
+ '- Lights, Fan, AirPump, DHTSensor, LightSensor, PowerSensorV3, Sound    the components
+```
+
+Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`.
+
+### Libraries
+
+* RF24 (nRF24L01+ radio)
+* Time (TimeLib)
+* DHT sensor library
+* Bonezegei_PZEM004T (PZEM004T V3.0 power sensor)
+
+## Code documentation
+
+The code documentation is generated with [Doxygen](https://www.doxygen.nl/) by a GitHub Action (`.github/workflows/doxygen.yml`) on every push to the `master` or `DEV` branch:
+
+* `master` is published to the [site root](https://growboxguy.github.io/Gbox420/)
+* `DEV` is published to the [DEV subfolder](https://growboxguy.github.io/Gbox420/DEV/)
+* The Doxygen warnings log is attached to every run as the `doxygen-warnings` artifact
+
+To build it locally install Doxygen and Graphviz, then run this in the repository root:
+
+```
+doxygen Doxyfile
+```
+
+The result is in the `html` folder. This README is the main page.
+
+### Documenting new code
+
+* Start every file with a `\file` block (`\brief`, `\author`)
+* Document classes and functions in the header, with `\brief`, `\param` and `\return` where they matter
+* Use `///<` after a member to document it in one line
+* Every text conversion function returns a shared buffer: say so in its documentation, with `\attention` where it can bite
+
+## Support and community
+
+Questions, ideas and build photos are welcome:
+
+* [Assembly guide](https://sites.google.com/site/growboxguy/)
+* [GitHub](https://github.com/growboxguy/Gbox420)
+* [Facebook](https://www.facebook.com/Gbox420-1495966037151416/)
+* [Tumblr](https://www.tumblr.com/blog/growboxguy)
+* [Twitter](https://twitter.com/growboxguy)
+* [Patreon](https://www.patreon.com/growboxguy)
+* [GrowBoxGuy@gmail.com](mailto:GrowBoxGuy@gmail.com)
+
+Project made by [GrowBoxGuy](https://sites.google.com/site/growboxguy/).
