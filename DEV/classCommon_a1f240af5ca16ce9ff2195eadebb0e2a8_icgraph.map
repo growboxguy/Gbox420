@@ -1,72 +1,80 @@
 <map id="Common::Common" name="Common::Common">
-<area shape="rect" id="Node000001" title="Only child classes can construct it." alt="" coords="1115,545,1262,573"/>
-<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="529,156,784,184"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1182,529,1173,472,1153,398,1137,359,1118,321,1094,287,1065,257,1025,245,940,226,737,187,736,182,941,221,1027,240,1068,253,1098,283,1123,319,1142,357,1158,396,1178,471,1187,531"/>
-<area shape="rect" id="Node000003" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="888,64,1028,92"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1180,529,1165,435,1140,310,1106,190,1086,143,1065,112,1047,99,1029,90,1028,85,1050,94,1069,108,1091,141,1111,188,1145,309,1170,434,1185,531"/>
-<area shape="rect" id="Node000004" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="552,52,761,80"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="1182,529,1171,423,1149,278,1133,205,1114,140,1091,88,1078,68,1065,55,1021,28,972,14,920,8,867,11,816,18,769,29,694,54,691,49,767,24,815,13,867,5,920,3,973,8,1023,24,1068,50,1083,65,1096,85,1119,138,1138,204,1154,277,1176,422,1187,531"/>
-<area shape="rect" id="Node000005" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title="Constructor, only child classes can construct it." alt="" coords="849,267,1067,294"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1178,529,1165,483,1143,425,1110,365,1089,338,1065,315,1036,297,1036,292,1068,310,1093,335,1114,362,1147,423,1170,482,1183,531"/>
-<area shape="rect" id="Node000006" href="$classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" title="Constructor: creates the Fan and subscribes to the command queue of the module." alt="" coords="585,104,728,132"/>
-<area shape="poly" id="edge18_Node000001_Node000006" title=" " alt="" coords="1180,529,1165,443,1139,329,1124,273,1106,222,1086,182,1065,156,1041,143,1007,133,917,121,818,117,730,117,728,112,818,111,918,115,1008,127,1043,138,1068,152,1091,179,1111,220,1129,271,1145,328,1170,442,1185,531"/>
-<area shape="rect" id="Node000007" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="512,308,801,336"/>
-<area shape="poly" id="edge19_Node000001_Node000007" title=" " alt="" coords="1175,529,1160,494,1136,450,1105,408,1065,373,1003,343,936,325,867,315,803,313,801,307,868,310,937,320,1005,338,1068,369,1109,404,1141,447,1164,492,1180,531"/>
-<area shape="rect" id="Node000008" href="$classLights__Web.html#acaf75aed6b86ca10828c967049c59383" title="Constructor: creates the Lights and subscribes to the command queue of the module." alt="" coords="568,529,745,557"/>
-<area shape="poly" id="edge22_Node000001_Node000008" title=" " alt="" coords="1097,562,981,565,849,562,746,555,745,549,849,556,981,559,1102,560"/>
-<area shape="rect" id="Node000009" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="570,359,744,404"/>
-<area shape="poly" id="edge28_Node000001_Node000009" title=" " alt="" coords="1171,531,1153,504,1130,471,1100,440,1065,416,1026,399,985,386,900,372,817,369,745,372,743,367,817,363,900,367,986,381,1028,394,1068,411,1104,436,1134,468,1158,501,1176,532"/>
-<area shape="rect" id="Node000010" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,343,185,370"/>
-<area shape="poly" id="edge31_Node000001_Node000010" title=" " alt="" coords="1154,536,1114,512,1066,490,985,465,915,449,853,441,793,437,669,433,597,428,512,419,186,372,184,367,512,414,597,423,670,428,794,431,853,435,916,444,986,460,1068,485,1117,507,1159,536"/>
-<area shape="rect" id="Node000012" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="262,723,435,750"/>
-<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="1143,581,1067,614,968,635,796,666,436,725,435,720,795,660,967,630,1066,609,1148,579"/>
-<area shape="rect" id="Node000013" href="$classFan.html#a2bf10abddbcad94045ad7e3d567f17b8" title="Constructor: sets the relay pins and subscribes to the report and one minute refresh queues." alt="" coords="921,165,995,193"/>
-<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="1183,529,1175,465,1156,379,1141,334,1121,290,1096,249,1065,213,1049,202,1031,193,995,184,994,179,1033,188,1052,197,1068,209,1100,246,1126,288,1146,332,1162,378,1181,464,1188,531"/>
-<area shape="rect" id="Node000014" href="$classLights.html#a48acde7f45e4b9b22969e52fea689040" title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and..." alt="" coords="904,520,1012,548"/>
-<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="1097,550,1013,542,1012,537,1102,549"/>
-<area shape="rect" id="Node000015" href="$classLightSensor.html#a8ae5d9137bb15edf26c5c1129f612094" title="Constructor: sets the input pins and subscribes to the report and five second refresh queues." alt="" coords="867,976,1049,1004"/>
-<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="1189,587,1185,663,1168,762,1153,815,1132,868,1104,917,1068,960,1041,978,1039,973,1065,956,1100,914,1127,865,1148,814,1163,761,1180,662,1185,591"/>
-<area shape="rect" id="Node000016" href="$classModule.html#adf4a084034c267a6c916dbc6cb36adbf" title=" " alt="" coords="895,1077,1021,1105"/>
-<area shape="poly" id="edge24_Node000001_Node000016" title=" " alt="" coords="1186,587,1173,694,1148,835,1132,906,1114,971,1093,1024,1069,1061,1047,1077,1022,1087,1020,1082,1044,1072,1065,1057,1088,1022,1109,969,1127,905,1143,834,1167,693,1182,591"/>
-<area shape="rect" id="Node000017" href="$classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2" title="Constructor." alt="" coords="559,1052,754,1080"/>
-<area shape="poly" id="edge26_Node000001_Node000017" title=" " alt="" coords="1185,586,1172,686,1148,815,1132,880,1114,938,1092,985,1068,1017,1046,1031,1014,1042,934,1057,842,1065,755,1069,754,1063,842,1060,933,1052,1013,1037,1044,1026,1065,1013,1088,983,1109,936,1127,878,1143,814,1167,685,1182,590"/>
-<area shape="rect" id="Node000018" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="233,783,464,810"/>
-<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="1189,586,1184,656,1167,743,1152,788,1131,831,1103,870,1068,903,1038,907,973,910,784,912,511,910,465,890,423,864,364,814,365,808,426,859,468,885,513,905,784,906,973,904,1038,902,1066,898,1099,867,1126,829,1147,786,1162,741,1179,655,1185,591"/>
-<area shape="rect" id="Node000019" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="294,549,403,577"/>
-<area shape="poly" id="edge29_Node000001_Node000019" title=" " alt="" coords="1145,538,1108,524,1066,511,957,506,778,509,512,520,448,534,392,551,389,546,447,529,512,515,778,504,957,501,1067,506,1110,519,1151,538"/>
-<area shape="rect" id="Node000020" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title="Adds a component to a queue." alt="" coords="879,773,1037,801"/>
-<area shape="poly" id="edge32_Node000001_Node000020" title=" " alt="" coords="1179,585,1164,626,1140,672,1108,718,1068,757,1035,775,1033,770,1065,753,1104,714,1135,669,1159,624,1175,589"/>
-<area shape="rect" id="Node000021" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribe to refresh_FiveSec() calls." alt="" coords="553,774,760,819"/>
-<area shape="poly" id="edge43_Node000001_Node000021" title=" " alt="" coords="1185,586,1175,640,1154,703,1138,735,1119,766,1096,793,1068,815,1044,825,1013,830,934,833,845,827,761,816,761,811,846,821,934,828,1013,825,1043,819,1065,810,1092,789,1115,762,1134,733,1149,701,1170,639,1181,590"/>
-<area shape="rect" id="Node000022" href="$classModule.html#a20d1125116f9a8c71339fde4626c5adb" title="Subscribe to refresh_Minute() calls." alt="" coords="553,850,760,895"/>
-<area shape="poly" id="edge44_Node000001_Node000022" title=" " alt="" coords="1186,586,1177,644,1156,712,1141,748,1121,782,1097,813,1068,839,1033,860,995,876,955,887,914,894,834,898,761,893,761,888,834,893,914,889,954,882,993,871,1031,855,1065,834,1093,809,1117,779,1136,746,1151,711,1172,642,1182,590"/>
-<area shape="rect" id="Node000023" href="$classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" title="Subscribe to refresh_Sec() calls." alt="" coords="538,621,775,649"/>
-<area shape="poly" id="edge45_Node000001_Node000023" title=" " alt="" coords="1096,573,759,623,758,618,1101,571"/>
-<area shape="rect" id="Node000024" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribe to report() calls." alt="" coords="556,723,757,750"/>
-<area shape="poly" id="edge46_Node000001_Node000024" title=" " alt="" coords="1175,585,1158,617,1134,650,1104,682,1068,707,1030,724,990,736,909,751,829,755,758,752,757,747,828,750,908,746,989,731,1028,719,1065,702,1100,678,1130,647,1153,614,1171,588"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="871,76,763,72,761,68,875,73"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="873,261,848,251,833,239,823,226,814,215,800,204,757,187,756,182,803,199,818,211,828,223,837,235,851,246,878,260"/>
-<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="913,259,879,237,847,206,837,190,831,175,826,146,819,119,812,107,800,95,781,83,762,75,761,70,784,78,803,90,816,104,824,117,831,145,836,173,842,188,851,203,882,233,918,258"/>
-<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="917,258,883,236,847,206,833,189,825,174,816,160,800,147,765,132,730,124,728,118,767,127,803,142,820,156,829,171,838,186,851,203,886,232,923,258"/>
-<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="835,298,764,310,761,305,839,296"/>
-<area shape="poly" id="edge10_Node000005_Node000008" title=" " alt="" coords="931,303,676,531,673,527,927,307"/>
-<area shape="poly" id="edge11_Node000005_Node000009" title=" " alt="" coords="912,303,862,327,802,350,746,366,743,361,800,345,860,322,916,300"/>
-<area shape="poly" id="edge12_Node000005_Node000010" title=" " alt="" coords="832,283,680,288,512,299,333,321,180,344,177,340,332,315,512,294,680,283,836,280"/>
-<area shape="rect" id="Node000011" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="240,189,457,233"/>
-<area shape="poly" id="edge13_Node000005_Node000011" title=" " alt="" coords="866,264,801,255,620,235,459,221,457,216,620,229,802,250,871,262"/>
-<area shape="poly" id="edge14_Node000011_Node000010" title=" " alt="" coords="258,242,234,255,165,301,114,344,109,341,162,297,231,250,262,237"/>
-<area shape="poly" id="edge17_Node000013_Node000006" title=" " alt="" coords="904,168,801,147,730,133,728,128,802,142,908,166"/>
-<area shape="poly" id="edge21_Node000014_Node000008" title=" " alt="" coords="886,537,747,543,745,538,891,535"/>
-<area shape="poly" id="edge25_Node000016_Node000017" title=" " alt="" coords="877,1085,754,1077,755,1071,882,1085"/>
-<area shape="poly" id="edge30_Node000019_Node000010" title=" " alt="" coords="316,541,114,373,114,368,321,538"/>
-<area shape="poly" id="edge33_Node000020_Node000021" title=" " alt="" coords="861,791,761,796,760,791,866,789"/>
-<area shape="poly" id="edge36_Node000020_Node000022" title=" " alt="" coords="889,807,739,852,737,847,894,805"/>
-<area shape="poly" id="edge37_Node000020_Node000023" title=" " alt="" coords="913,767,686,652,687,647,918,765"/>
-<area shape="poly" id="edge39_Node000020_Node000024" title=" " alt="" coords="861,772,743,754,743,748,867,771"/>
-<area shape="poly" id="edge34_Node000021_Node000012" title=" " alt="" coords="536,774,424,754,423,748,541,773"/>
-<area shape="poly" id="edge35_Node000021_Node000018" title=" " alt="" coords="535,797,465,799,464,794,540,796"/>
-<area shape="poly" id="edge38_Node000023_Node000019" title=" " alt="" coords="577,618,404,578,403,573,581,616"/>
-<area shape="poly" id="edge40_Node000024_Node000012" title=" " alt="" coords="538,738,436,739,435,734,543,735"/>
-<area shape="poly" id="edge41_Node000024_Node000018" title=" " alt="" coords="554,755,513,764,416,785,414,780,511,759,559,753"/>
-<area shape="poly" id="edge42_Node000024_Node000019" title=" " alt="" coords="611,716,511,663,373,580,373,575,513,658,616,714"/>
+<area shape="rect" id="Node000001" title="Only child classes can construct it." alt="" coords="1115,601,1262,629"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="529,157,784,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1180,585,1165,499,1140,384,1124,327,1106,276,1086,236,1065,209,1026,184,983,166,937,154,890,149,799,149,723,159,720,154,799,144,891,143,938,149,985,161,1029,179,1068,205,1091,233,1111,274,1129,326,1145,383,1170,498,1185,587"/>
+<area shape="rect" id="Node000003" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="888,5,1028,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1182,585,1170,470,1147,310,1131,229,1112,155,1090,94,1065,53,1047,39,1028,31,1027,25,1050,35,1069,49,1095,92,1118,153,1137,228,1153,309,1175,469,1187,587"/>
+<area shape="rect" id="Node000004" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="552,56,761,84"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="1182,585,1170,478,1148,332,1132,258,1113,192,1091,138,1078,118,1065,104,1044,92,1015,82,937,70,848,66,763,67,761,62,848,61,938,65,1016,77,1046,87,1068,100,1082,115,1095,136,1118,190,1137,257,1153,331,1176,478,1187,587"/>
+<area shape="rect" id="Node000005" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title="Constructor, only child classes can construct it." alt="" coords="849,339,1067,366"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1176,586,1161,545,1138,494,1106,442,1065,396,1043,381,1019,370,1018,364,1045,376,1068,392,1110,438,1142,492,1166,543,1181,588"/>
+<area shape="rect" id="Node000006" href="$classFan__Web.html#a54f9ab383ef943d6b7ffc770b2220024" title="Constructor: creates the Fan and subscribes to the command queue of the module." alt="" coords="585,209,728,237"/>
+<area shape="poly" id="edge20_Node000001_Node000006" title=" " alt="" coords="1181,585,1169,531,1148,462,1114,390,1092,358,1065,329,1043,315,1013,302,939,280,801,251,729,237,728,231,802,246,940,275,1015,297,1046,310,1068,325,1096,354,1119,388,1153,460,1175,530,1186,587"/>
+<area shape="rect" id="Node000007" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="512,431,801,458"/>
+<area shape="poly" id="edge21_Node000001_Node000007" title=" " alt="" coords="1174,586,1159,553,1135,513,1104,476,1065,447,1021,428,973,417,924,411,876,410,784,418,711,432,709,428,783,413,875,405,925,406,974,412,1022,423,1068,442,1108,472,1140,510,1163,551,1179,588"/>
+<area shape="rect" id="Node000008" href="$classLights__Web.html#acaf75aed6b86ca10828c967049c59383" title="Constructor: creates the Lights and subscribes to the command queue of the module." alt="" coords="568,601,745,629"/>
+<area shape="poly" id="edge24_Node000001_Node000008" title=" " alt="" coords="1096,616,746,618,745,613,1101,614"/>
+<area shape="rect" id="Node000009" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="254,652,443,680"/>
+<area shape="poly" id="edge26_Node000001_Node000009" title=" " alt="" coords="1164,589,1122,548,1095,529,1066,514,1028,507,962,504,785,503,610,511,547,517,513,523,463,551,420,587,385,624,362,653,358,650,381,620,416,583,460,546,511,518,546,511,610,506,785,498,962,498,1028,502,1067,509,1098,524,1126,544,1169,589"/>
+<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="570,533,744,578"/>
+<area shape="poly" id="edge33_Node000001_Node000010" title=" " alt="" coords="1157,591,1116,565,1066,542,1025,532,982,526,897,523,815,529,745,539,743,534,815,523,897,518,983,521,1026,527,1068,537,1119,560,1162,591"/>
+<area shape="rect" id="Node000011" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,300,185,328"/>
+<area shape="poly" id="edge36_Node000001_Node000011" title=" " alt="" coords="1181,585,1168,488,1144,358,1128,293,1110,235,1089,188,1065,158,1045,146,1019,135,956,122,881,116,799,116,637,129,513,148,454,162,395,180,284,223,189,267,124,301,120,298,187,262,281,218,394,175,453,157,511,143,636,124,799,111,881,110,957,116,1021,130,1047,141,1068,155,1093,186,1115,233,1134,292,1150,357,1173,488,1186,587"/>
+<area shape="rect" id="Node000013" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="262,813,435,841"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="1170,640,1127,690,1099,714,1068,732,989,764,920,781,857,788,797,788,670,783,597,785,512,795,411,815,409,810,512,790,597,780,670,778,797,783,857,783,919,776,988,758,1065,727,1096,709,1123,686,1166,643"/>
+<area shape="rect" id="Node000014" href="$classFan.html#a2bf10abddbcad94045ad7e3d567f17b8" title="Constructor: sets the relay pins and subscribes to the report and one minute refresh queues." alt="" coords="921,219,995,246"/>
+<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="1182,585,1173,523,1154,440,1138,396,1119,353,1094,312,1065,276,1049,263,1031,253,996,241,994,236,1033,248,1052,259,1069,272,1099,309,1123,350,1143,394,1159,439,1179,522,1187,587"/>
+<area shape="rect" id="Node000015" href="$classLights.html#a48acde7f45e4b9b22969e52fea689040" title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and..." alt="" coords="904,551,1012,578"/>
+<area shape="poly" id="edge22_Node000001_Node000015" title=" " alt="" coords="1105,598,1013,579,1012,574,1110,597"/>
+<area shape="rect" id="Node000016" href="$classLightSensor.html#a8ae5d9137bb15edf26c5c1129f612094" title="Constructor: sets the input pins and subscribes to the report and five second refresh queues." alt="" coords="867,1159,1049,1186"/>
+<area shape="poly" id="edge25_Node000001_Node000016" title=" " alt="" coords="1186,642,1174,754,1150,902,1134,978,1115,1047,1094,1103,1069,1142,1042,1161,1041,1156,1065,1139,1089,1101,1110,1045,1129,977,1145,901,1169,753,1182,646"/>
+<area shape="rect" id="Node000017" href="$classModule.html#adf4a084034c267a6c916dbc6cb36adbf" title=" " alt="" coords="895,652,1021,680"/>
+<area shape="poly" id="edge27_Node000001_Node000017" title=" " alt="" coords="1105,634,1022,655,1020,650,1110,632"/>
+<area shape="rect" id="Node000018" href="$classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2" title="Constructor." alt="" coords="559,703,754,730"/>
+<area shape="poly" id="edge31_Node000001_Node000018" title=" " alt="" coords="1161,637,1118,670,1068,694,987,713,904,724,825,727,755,726,754,721,825,722,904,719,986,708,1066,689,1116,665,1157,640"/>
+<area shape="rect" id="Node000019" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="233,873,464,901"/>
+<area shape="poly" id="edge32_Node000001_Node000019" title=" " alt="" coords="1186,642,1176,699,1156,767,1140,803,1121,836,1097,866,1068,892,1046,904,1020,914,955,928,880,934,798,934,636,926,512,915,427,904,426,899,512,910,637,920,798,929,879,928,955,922,1018,909,1044,900,1065,888,1093,863,1117,833,1136,800,1151,766,1171,698,1182,646"/>
+<area shape="rect" id="Node000020" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="294,949,403,977"/>
+<area shape="poly" id="edge34_Node000001_Node000020" title=" " alt="" coords="1186,643,1174,747,1151,882,1135,950,1116,1011,1094,1060,1068,1092,1047,1105,1020,1116,956,1130,879,1136,796,1136,713,1130,634,1120,565,1107,511,1092,463,1069,420,1038,384,1006,361,980,362,975,388,1002,423,1034,466,1064,513,1087,566,1102,635,1115,713,1125,797,1131,879,1131,955,1125,1019,1111,1044,1100,1065,1088,1090,1057,1111,1009,1130,949,1146,881,1169,746,1182,647"/>
+<area shape="rect" id="Node000021" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title="Adds a component to a queue." alt="" coords="879,956,1037,984"/>
+<area shape="poly" id="edge37_Node000001_Node000021" title=" " alt="" coords="1186,643,1178,706,1158,785,1143,827,1123,868,1098,906,1068,940,1038,959,1036,954,1065,936,1094,903,1118,865,1138,825,1153,784,1173,705,1183,647"/>
+<area shape="rect" id="Node000022" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribe to refresh_FiveSec() calls." alt="" coords="553,805,760,850"/>
+<area shape="poly" id="edge50_Node000001_Node000022" title=" " alt="" coords="1178,641,1162,679,1138,719,1107,757,1068,788,1031,806,993,820,912,838,833,844,761,842,760,837,832,838,911,832,991,815,1029,802,1065,784,1103,753,1134,715,1157,676,1174,645"/>
+<area shape="rect" id="Node000023" href="$classModule.html#a20d1125116f9a8c71339fde4626c5adb" title="Subscribe to refresh_Minute() calls." alt="" coords="553,1033,760,1078"/>
+<area shape="poly" id="edge51_Node000001_Node000023" title=" " alt="" coords="1185,642,1170,733,1145,848,1129,905,1111,956,1091,998,1068,1025,1034,1048,997,1065,957,1076,916,1083,835,1086,761,1080,761,1074,835,1081,916,1078,956,1071,995,1060,1032,1043,1065,1021,1086,995,1106,954,1124,903,1140,846,1165,732,1181,646"/>
+<area shape="rect" id="Node000024" href="$classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" title="Subscribe to refresh_Sec() calls." alt="" coords="538,975,775,1002"/>
+<area shape="poly" id="edge52_Node000001_Node000024" title=" " alt="" coords="1190,642,1188,719,1183,766,1173,817,1158,868,1136,917,1107,961,1068,997,1045,1009,1013,1016,932,1020,840,1015,754,1006,754,1000,841,1010,932,1015,1012,1010,1043,1004,1065,993,1103,957,1132,914,1153,866,1168,815,1178,765,1183,718,1187,647"/>
+<area shape="rect" id="Node000025" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribe to report() calls." alt="" coords="556,873,757,901"/>
+<area shape="poly" id="edge53_Node000001_Node000025" title=" " alt="" coords="1183,642,1171,691,1149,747,1115,803,1093,827,1068,848,1045,860,1013,869,933,881,843,888,758,890,757,885,843,883,933,876,1012,864,1043,855,1065,844,1090,824,1111,800,1144,745,1166,689,1179,646"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="871,35,744,58,742,53,875,32"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="925,329,847,260,834,242,825,227,816,213,800,200,776,188,775,183,803,196,820,209,830,224,838,239,851,256,930,329"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="920,329,883,299,847,259,831,228,825,201,817,175,799,148,777,128,752,111,702,87,701,82,754,106,780,123,803,144,822,173,830,200,836,227,852,256,887,296,926,329"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="886,333,848,313,832,297,824,280,815,265,800,251,765,236,730,228,728,223,767,231,803,246,820,261,828,278,836,294,851,309,891,332"/>
+<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="903,374,850,396,802,415,734,432,732,428,801,410,848,391,907,371"/>
+<area shape="poly" id="edge10_Node000005_Node000008" title=" " alt="" coords="944,378,878,497,838,555,803,592,776,606,747,614,744,609,774,601,800,588,834,552,874,495,941,382"/>
+<area shape="poly" id="edge11_Node000005_Node000009" title=" " alt="" coords="832,361,744,371,651,383,569,400,537,410,513,421,481,446,453,476,428,509,407,542,375,606,357,653,352,650,370,604,402,540,424,506,449,472,478,442,511,417,535,405,568,395,650,378,743,365,836,358"/>
+<area shape="poly" id="edge12_Node000005_Node000010" title=" " alt="" coords="925,378,803,472,700,535,697,530,800,468,929,375"/>
+<area shape="poly" id="edge13_Node000005_Node000011" title=" " alt="" coords="833,349,186,320,185,315,835,345"/>
+<area shape="rect" id="Node000012" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribing to commands from external systems (MQTT, HTTP): Calls the commandEvent() method." alt="" coords="548,261,765,306"/>
+<area shape="poly" id="edge14_Node000005_Node000012" title=" " alt="" coords="877,336,757,309,756,303,882,334"/>
+<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="593,315,553,343,514,377,484,413,456,451,410,531,377,603,357,653,352,650,372,601,406,529,452,448,480,409,510,373,550,339,596,311"/>
+<area shape="poly" id="edge16_Node000012_Node000011" title=" " alt="" coords="531,292,186,311,184,307,534,288"/>
+<area shape="poly" id="edge19_Node000014_Node000006" title=" " alt="" coords="904,232,729,228,728,223,909,230"/>
+<area shape="poly" id="edge23_Node000015_Node000008" title=" " alt="" coords="887,577,744,603,742,598,892,575"/>
+<area shape="poly" id="edge28_Node000017_Node000009" title=" " alt="" coords="878,668,444,668,443,663,882,664"/>
+<area shape="poly" id="edge29_Node000017_Node000018" title=" " alt="" coords="877,680,744,705,742,700,882,678"/>
+<area shape="poly" id="edge30_Node000018_Node000009" title=" " alt="" coords="551,701,438,683,436,678,556,698"/>
+<area shape="poly" id="edge35_Node000020_Node000011" title=" " alt="" coords="277,946,252,934,231,914,202,865,177,794,156,708,137,616,109,441,98,331,98,326,114,440,142,615,161,707,183,792,207,862,235,911,256,929,282,945"/>
+<area shape="poly" id="edge38_Node000021_Node000022" title=" " alt="" coords="927,946,871,905,836,883,800,864,761,850,761,844,802,859,839,878,874,901,932,946"/>
+<area shape="poly" id="edge42_Node000021_Node000023" title=" " alt="" coords="894,988,739,1035,738,1030,889,989"/>
+<area shape="poly" id="edge43_Node000021_Node000024" title=" " alt="" coords="861,976,776,984,775,978,866,975"/>
+<area shape="poly" id="edge45_Node000021_Node000025" title=" " alt="" coords="887,952,710,904,710,899,892,951"/>
+<area shape="poly" id="edge40_Node000022_Node000009" title=" " alt="" coords="596,798,377,683,377,677,601,796"/>
+<area shape="poly" id="edge39_Node000022_Node000013" title=" " alt="" coords="535,828,436,830,435,825,540,826"/>
+<area shape="poly" id="edge41_Node000022_Node000019" title=" " alt="" coords="536,851,424,875,423,870,540,849"/>
+<area shape="poly" id="edge44_Node000024_Node000020" title=" " alt="" coords="520,978,404,970,403,965,525,977"/>
+<area shape="poly" id="edge47_Node000025_Node000009" title=" " alt="" coords="539,875,511,864,493,851,483,837,462,803,361,683,362,677,466,800,487,834,497,847,513,860,544,875"/>
+<area shape="poly" id="edge46_Node000025_Node000013" title=" " alt="" coords="553,871,511,864,415,844,414,839,513,859,559,870"/>
+<area shape="poly" id="edge48_Node000025_Node000019" title=" " alt="" coords="538,888,465,890,464,885,543,886"/>
+<area shape="poly" id="edge49_Node000025_Node000020" title=" " alt="" coords="580,907,404,952,403,947,585,904"/>
 </map>

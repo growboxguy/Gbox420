@@ -4,6 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,61,154,100,150,95,210,57"/>
 <area shape="rect" id="Node000003" href="$Fan__Web_8h.html" title="Two speed fan controller with remote commands from ESPHome." alt="" coords="260,98,499,143"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="294,56,351,97,346,98,293,61"/>
-<area shape="rect" id="Node000004" href="$Fan__Web_8cpp.html" title="Implementation of the Fan_Web class, documented in Fan_Web.h." alt="" coords="264,191,495,252"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="381,156,382,192,378,189,378,160"/>
+<area shape="rect" id="Node000004" href="$Fan__Web_8cpp.html" title="Implementation of the Fan_Web class, documented in Fan_Web.h." alt="" coords="136,191,367,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="342,151,292,193,289,188,337,153"/>
+<area shape="rect" id="Node000005" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="392,191,623,252"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="420,150,471,191,466,190,419,155"/>
 </map>

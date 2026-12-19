@@ -1,17 +1,22 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h">
-<area shape="rect" id="Node000001" title="Complete Main module with all of its components." alt="" coords="438,5,707,50"/>
+<area shape="rect" id="Node000001" title="Complete Main module with all of its components." alt="" coords="459,5,728,50"/>
 <area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html" title="Grow tent monitoring and controlling sketch." alt="" coords="5,98,265,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="451,56,241,100,239,95,455,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="467,55,246,100,244,95,471,52"/>
 <area shape="rect" id="Node000003" href="$AeroModule__Web_8h.html" title="Website component of an Aeroponics module." alt="" coords="289,98,557,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="526,57,460,100,457,95,521,59"/>
-<area shape="rect" id="Node000005" href="$HempyModule__Web_8h.html" title="Website component of a Hempy module." alt="" coords="581,98,865,143"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="622,56,690,98,685,97,621,61"/>
-<area shape="rect" id="Node000007" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="889,98,1189,143"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="699,51,930,97,924,98,699,56"/>
-<area shape="rect" id="Node000004" href="$AeroModule__Web_8cpp.html" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="307,191,539,252"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,156,425,192,421,189,421,160"/>
-<area shape="rect" id="Node000006" href="$HempyModule__Web_8cpp.html" title="Implementation of the HempyModule_Web class, documented in HempyModule_Web.h." alt="" coords="604,191,842,252"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="725,156,725,192,721,189,721,160"/>
-<area shape="rect" id="Node000008" href="$ReservoirModule__Web_8cpp.html" title="Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web...." alt="" coords="913,191,1165,252"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1041,156,1041,192,1037,188,1037,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="542,57,465,100,462,95,537,59"/>
+<area shape="rect" id="Node000005" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="478,191,709,252"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="596,64,596,192,591,189,592,68"/>
+<area shape="rect" id="Node000006" href="$HempyModule__Web_8h.html" title="Website component of a Hempy module." alt="" coords="632,98,916,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="651,55,734,98,728,98,650,60"/>
+<area shape="rect" id="Node000008" href="$ReservoirModule__Web_8h.html" title="Website component for the Reservoir Module." alt="" coords="940,98,1239,143"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="727,51,973,97,968,98,727,56"/>
+<area shape="rect" id="Node000004" href="$AeroModule__Web_8cpp.html" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="222,191,453,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="397,153,365,192,362,188,392,156"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="474,148,544,190,539,190,473,153"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="724,150,650,193,648,187,719,151"/>
+<area shape="rect" id="Node000007" href="$HempyModule__Web_8cpp.html" title="Implementation of the HempyModule_Web class, documented in HempyModule_Web.h." alt="" coords="734,191,971,252"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="801,152,831,191,826,189,799,157"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="955,146,722,193,710,196,709,191,721,188,950,146"/>
+<area shape="rect" id="Node000009" href="$ReservoirModule__Web_8cpp.html" title="Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web...." alt="" coords="996,191,1248,252"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="1103,155,1114,192,1110,189,1100,160"/>
 </map>

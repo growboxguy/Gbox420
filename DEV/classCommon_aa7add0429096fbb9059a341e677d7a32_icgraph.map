@@ -1,5 +1,9 @@
 <map id="Common::refresh_Sec" name="Common::refresh_Sec">
-<area shape="rect" id="Node000001" title="Called every second." alt="" coords="182,5,346,33"/>
-<area shape="rect" id="Node000002" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="5,5,134,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,19,134,22,134,17,169,19"/>
+<area shape="rect" id="Node000001" title="Called every second." alt="" coords="636,5,801,33"/>
+<area shape="rect" id="Node000002" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="460,5,588,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="618,19,589,22,589,17,623,19"/>
+<area shape="rect" id="Node000003" href="$classMainModule.html#a2854b076b632e6e26a6ea3258d3ecd8a" title="Refreshes all components and sends their status to the Serial output." alt="" coords="265,5,412,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="442,19,412,22,412,17,447,19"/>
+<area shape="rect" id="Node000004" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,217,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,19,217,22,217,17,252,19"/>
 </map>

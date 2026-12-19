@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 1247;
+var viewWidth = 1343;
 var viewHeight = 193;
 var sectionId = 'dynsection-1';
 </script>
@@ -183,10 +183,10 @@ var sectionId = 'dynsection-1';
 <g id="Node000008" class="node">
 <title>Node8</title>
 <g id="a_Node000008"><a xlink:href="Sound__Web_8cpp.html" target="_top" xlink:title="Implementation of the Sound_Web class, documented in Sound_Web.h.">
-<polygon fill="white" stroke="#666666" points="1047.25,-46.25 873.75,-46.25 873.75,0 1047.25,0 1047.25,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="881.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
-<text xml:space="preserve" text-anchor="start" x="881.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components_Web/Sound</text>
-<text xml:space="preserve" text-anchor="middle" x="960.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.cpp</text>
+<polygon fill="white" stroke="#666666" points="951.25,-46.25 777.75,-46.25 777.75,0 951.25,0 951.25,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="785.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
+<text xml:space="preserve" text-anchor="start" x="785.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Components_Web/Sound</text>
+<text xml:space="preserve" text-anchor="middle" x="864.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.cpp</text>
 </a>
 </g>
 </g>
@@ -194,8 +194,8 @@ var sectionId = 'dynsection-1';
 <g id="edge7_Node000007_Node000008" class="edge">
 <title>Node7&#45;&gt;Node8</title>
 <g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1026.65,-75.03C1014.87,-65.97 1001.38,-55.58 989.67,-46.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1024.41,-77.72 1034.47,-81.05 1028.68,-72.17 1024.41,-77.72"/>
+<path fill="none" stroke="#63b8ff" d="M1003.65,-77.67C978.73,-68.08 948.92,-56.61 923.29,-46.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1002.36,-80.92 1012.95,-81.24 1004.88,-74.39 1002.36,-80.92"/>
 </a>
 </g>
 </g>
@@ -203,10 +203,10 @@ var sectionId = 'dynsection-1';
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="420Module__Web_8cpp.html" target="_top" xlink:title="Implementation of the Module_Web class, documented in 420Module_Web.h.">
-<polygon fill="white" stroke="#666666" points="1239.25,-46.25 1065.75,-46.25 1065.75,0 1239.25,0 1239.25,-46.25"/>
-<text xml:space="preserve" text-anchor="start" x="1073.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
-<text xml:space="preserve" text-anchor="start" x="1073.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/420Module</text>
-<text xml:space="preserve" text-anchor="middle" x="1152.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.cpp</text>
+<polygon fill="white" stroke="#666666" points="1143.25,-46.25 969.75,-46.25 969.75,0 1143.25,0 1143.25,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="977.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
+<text xml:space="preserve" text-anchor="start" x="977.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/420Module</text>
+<text xml:space="preserve" text-anchor="middle" x="1056.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.cpp</text>
 </a>
 </g>
 </g>
@@ -214,8 +214,28 @@ var sectionId = 'dynsection-1';
 <g id="edge8_Node000007_Node000009" class="edge">
 <title>Node7&#45;&gt;Node9</title>
 <g id="a_edge8_Node000007_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1086.35,-75.03C1098.13,-65.97 1111.62,-55.58 1123.33,-46.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1084.32,-72.17 1078.53,-81.05 1088.59,-77.72 1084.32,-72.17"/>
+<path fill="none" stroke="#63b8ff" d="M1056.5,-70.64C1056.5,-62.71 1056.5,-54.16 1056.5,-46.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1053,-70.46 1056.5,-80.46 1060,-70.46 1053,-70.46"/>
+</a>
+</g>
+</g>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="MainModule__Web_8cpp.html" target="_top" xlink:title="Implementation of the MainModule class, documented in MainModule_Web.h.">
+<polygon fill="white" stroke="#666666" points="1335.25,-46.25 1161.75,-46.25 1161.75,0 1335.25,0 1335.25,-46.25"/>
+<text xml:space="preserve" text-anchor="start" x="1169.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">Gbox420_Mega_Main_ESPHome</text>
+<text xml:space="preserve" text-anchor="start" x="1169.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Modules_Web/MainModule</text>
+<text xml:space="preserve" text-anchor="middle" x="1248.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_Web.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node10 -->
+<g id="edge9_Node000007_Node000010" class="edge">
+<title>Node7&#45;&gt;Node10</title>
+<g id="a_edge9_Node000007_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1109.35,-77.67C1134.27,-68.08 1164.08,-56.61 1189.71,-46.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1108.12,-74.39 1100.05,-81.24 1110.64,-80.92 1108.12,-74.39"/>
 </a>
 </g>
 </g>

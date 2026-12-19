@@ -7,7 +7,7 @@ var searchData=
   ['logdepth_4',['LogDepth',['../Settings_8h.html#a702e05e3d82f823f6319dbbd85fa834f',1,'Settings.h']]],
   ['longmessage_5',['LongMessage',['../Gbox420__Mega__Main__ESPHome_8ino.html#ad60b6e9d831fa83acd3a31e6171d760f',1,'LongMessage:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../Settings_8h.html#ad60b6e9d831fa83acd3a31e6171d760f',1,'LongMessage:&#160;Gbox420_Mega_Main_ESPHome.ino'],['../420Common_8h.html#ad60b6e9d831fa83acd3a31e6171d760f',1,'LongMessage:&#160;Gbox420_Mega_Main_ESPHome.ino']]],
   ['longmessagelength_6',['LongMessageLength',['../Settings_8h.html#aed31a1a7bcca5eef4a295f2ef21591bd',1,'Settings.h']]],
-  ['ls1_7',['Ls1',['../structSettings.html#a21c64523571f77ea253f03d263816224',1,'Settings::Ls1'],['../classMainModule.html#a0f0eb2feca96960c9d25b6fd6285f43d',1,'MainModule::Ls1']]],
-  ['lt1_8',['Lt1',['../structSettings.html#a09771e5b5bdc58f62c2f38db6648b9ff',1,'Settings::Lt1'],['../classMainModule.html#aba6186c4730d886f990b85107a72d4b0',1,'MainModule::Lt1']]],
-  ['lt2_9',['Lt2',['../structSettings.html#a5d7c18bf01bb1f3443e73c7416d44c06',1,'Settings::Lt2'],['../classMainModule.html#a07e002c58563029f0a2d156c9e6229a1',1,'MainModule::Lt2']]]
+  ['ls1_7',['Ls1',['../structSettings.html#a21c64523571f77ea253f03d263816224',1,'Settings::Ls1'],['../classMainModule.html#a3b3955a048959e0cef236537243f6160',1,'MainModule::Ls1']]],
+  ['lt1_8',['Lt1',['../structSettings.html#a09771e5b5bdc58f62c2f38db6648b9ff',1,'Settings::Lt1'],['../classMainModule.html#a39c571104dd7a035c0161c053763dbd1',1,'MainModule::Lt1']]],
+  ['lt2_9',['Lt2',['../structSettings.html#a5d7c18bf01bb1f3443e73c7416d44c06',1,'Settings::Lt2'],['../classMainModule.html#a9a93edbd74ba407228cb64c81b1c524c',1,'MainModule::Lt2']]]
 ];

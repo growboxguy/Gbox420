@@ -4,6 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,60,155,100,152,95,215,57"/>
 <area shape="rect" id="Node000003" href="$AirPump__Web_8h.html" title="AirPump controller with remote commands from ESPHome." alt="" coords="261,98,533,143"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="304,56,367,97,361,98,304,61"/>
-<area shape="rect" id="Node000004" href="$AirPump__Web_8cpp.html" title="Implementation of the AirPump_Web class, documented in AirPump_Web.h." alt="" coords="281,191,513,252"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,156,399,192,395,189,395,160"/>
+<area shape="rect" id="Node000004" href="$AirPump__Web_8cpp.html" title="Implementation of the AirPump_Web class, documented in AirPump_Web.h." alt="" coords="153,191,385,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="360,151,309,193,307,188,355,153"/>
+<area shape="rect" id="Node000005" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="409,191,641,252"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="438,150,489,191,483,190,436,155"/>
 </map>

@@ -1,5 +1,7 @@
 <map id="Gbox420_Mega_Main_ESPHome/src/Components/DHTSensor.h" name="Gbox420_Mega_Main_ESPHome/src/Components/DHTSensor.h">
-<area shape="rect" id="Node000001" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="6,5,237,50"/>
-<area shape="rect" id="Node000002" href="$DHTSensor_8cpp.html" title="Implementation of the DHTSensor class, documented in DHTSensor.h." alt="" coords="5,98,238,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,64,124,99,119,97,120,68"/>
+<area shape="rect" id="Node000001" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="134,5,365,50"/>
+<area shape="rect" id="Node000002" href="$DHTSensor_8cpp.html" title="Implementation of the DHTSensor class, documented in DHTSensor.h." alt="" coords="5,106,238,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,58,151,108,148,104,208,60"/>
+<area shape="rect" id="Node000003" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="262,98,493,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="290,57,341,98,336,97,289,62"/>
 </map>

@@ -117,21 +117,7 @@ Collaboration diagram for MainModule:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a3a918c8c080f2a810b64e297cf1ce994" id="r_a3a918c8c080f2a810b64e297cf1ce994"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="structSettings_1_1MainModuleSettings.html">Settings::MainModuleSettings</a> *DefaultSettings, RF24 *<a class="el" href="#a6cdc80caf281d7b216a7c102ac9e7078">Wireless</a>)</td></tr>
-<tr class="memdesc:a3a918c8c080f2a810b64e297cf1ce994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: creates the components, loads the stored settings and subscribes to the report, refresh and command queues.  <br /></td></tr>
-<tr class="memitem:a68d6e68702023cd48811586d26f572fe" id="r_a68d6e68702023cd48811586d26f572fe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68d6e68702023cd48811586d26f572fe">commandEvent</a> (char *Command, char *Data) override</td></tr>
-<tr class="memdesc:a68d6e68702023cd48811586d26f572fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes the commands received from the MQTT subscription or from the ESP-link website.  <br /></td></tr>
-<tr class="memitem:a528ccd8fd2c1be65424d1ae529c7430d" id="r_a528ccd8fd2c1be65424d1ae529c7430d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a528ccd8fd2c1be65424d1ae529c7430d">report</a> () override</td></tr>
-<tr class="memdesc:a528ccd8fd2c1be65424d1ae529c7430d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current state in JSON format to the serial output.  <br /></td></tr>
-<tr class="memitem:ae0b9ebcc9015f37993766a3a39c4e710" id="r_ae0b9ebcc9015f37993766a3a39c4e710"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0b9ebcc9015f37993766a3a39c4e710">getDayMode</a> ()</td></tr>
-<tr class="memdesc:ae0b9ebcc9015f37993766a3a39c4e710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the lights are on or daylight is detected.  <br /></td></tr>
-<tr class="memitem:ad88dd3a588fb3eff60349967a111b82d" id="r_ad88dd3a588fb3eff60349967a111b82d"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad88dd3a588fb3eff60349967a111b82d">getDayModeText</a> ()</td></tr>
-<tr class="memdesc:ad88dd3a588fb3eff60349967a111b82d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Day mode as text (uses ShortMessage).  <br /></td></tr>
-<tr class="memitem:a2854b076b632e6e26a6ea3258d3ecd8a" id="r_a2854b076b632e6e26a6ea3258d3ecd8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2854b076b632e6e26a6ea3258d3ecd8a">runAll</a> ()</td></tr>
-<tr class="memdesc:a2854b076b632e6e26a6ea3258d3ecd8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refreshes all components and sends their status to the Serial output.  <br /></td></tr>
-<tr class="memitem:a4172300d50b96683d639bf9404ebcd59" id="r_a4172300d50b96683d639bf9404ebcd59"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4172300d50b96683d639bf9404ebcd59">waitForAckPayload</a> (uint8_t TimeoutMs=50)</td></tr>
-<tr class="memdesc:a4172300d50b96683d639bf9404ebcd59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for the acknowledgement payload of the last wireless write().  <br /></td></tr>
-<tr class="memitem:a3a918c8c080f2a810b64e297cf1ce994" id="r_a3a918c8c080f2a810b64e297cf1ce994"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="structSettings_1_1MainModuleSettings.html">Settings::MainModuleSettings</a> *DefaultSettings, RF24 *<a class="el" href="#a6cdc80caf281d7b216a7c102ac9e7078">Wireless</a>)</td></tr>
+<tr class="memitem:a3a918c8c080f2a810b64e297cf1ce994" id="r_a3a918c8c080f2a810b64e297cf1ce994"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule</a> (const __FlashStringHelper *<a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a>, <a class="el" href="structSettings_1_1MainModuleSettings.html">Settings::MainModuleSettings</a> *DefaultSettings, RF24 *<a class="el" href="#a085675a7f3ac9217095e298dc4851414">Wireless</a>)</td></tr>
 <tr class="memdesc:a3a918c8c080f2a810b64e297cf1ce994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: creates the components, loads the stored settings and subscribes to the report, refresh and command queues.  <br /></td></tr>
 <tr class="memitem:a68d6e68702023cd48811586d26f572fe" id="r_a68d6e68702023cd48811586d26f572fe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68d6e68702023cd48811586d26f572fe">commandEvent</a> (char *Command, char *Data) override</td></tr>
 <tr class="memdesc:a68d6e68702023cd48811586d26f572fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes the commands received from the MQTT subscription or from the ESP-link website.  <br /></td></tr>
@@ -190,32 +176,32 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a6cdc80caf281d7b216a7c102ac9e7078" id="r_a6cdc80caf281d7b216a7c102ac9e7078"><td class="memItemLeft" align="right" valign="top">RF24 *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cdc80caf281d7b216a7c102ac9e7078">Wireless</a> = nullptr</td></tr>
-<tr class="memdesc:a6cdc80caf281d7b216a7c102ac9e7078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to NRF24L01 wireless transmitter.  <br /></td></tr>
-<tr class="memitem:aed6844efc7187fb1f35a8b6afd632175" id="r_aed6844efc7187fb1f35a8b6afd632175"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSound__Web.html">Sound_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed6844efc7187fb1f35a8b6afd632175">Sound1</a> = nullptr</td></tr>
-<tr class="memdesc:aed6844efc7187fb1f35a8b6afd632175"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Piezo speaker - sound feedback.  <br /></td></tr>
-<tr class="memitem:ad44495ddc8bbe12624f2fedbc023a285" id="r_ad44495ddc8bbe12624f2fedbc023a285"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFan__Web.html">Fan_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad44495ddc8bbe12624f2fedbc023a285">FanI</a> = nullptr</td></tr>
-<tr class="memdesc:ad44495ddc8bbe12624f2fedbc023a285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal fan.  <br /></td></tr>
-<tr class="memitem:a72c3ecf8d44369a0e4680eb30f13d3a7" id="r_a72c3ecf8d44369a0e4680eb30f13d3a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFan__Web.html">Fan_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72c3ecf8d44369a0e4680eb30f13d3a7">FanE</a> = nullptr</td></tr>
-<tr class="memdesc:a72c3ecf8d44369a0e4680eb30f13d3a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exhaust fan.  <br /></td></tr>
-<tr class="memitem:accadc0070ec7d28a8df2a9dcf6877812" id="r_accadc0070ec7d28a8df2a9dcf6877812"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classAirPump__Web.html">AirPump_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accadc0070ec7d28a8df2a9dcf6877812">Ap1</a> = nullptr</td></tr>
-<tr class="memdesc:accadc0070ec7d28a8df2a9dcf6877812"><td class="mdescLeft">&#160;</td><td class="mdescRight">Air pump.  <br /></td></tr>
-<tr class="memitem:aba6186c4730d886f990b85107a72d4b0" id="r_aba6186c4730d886f990b85107a72d4b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLights__Web.html">Lights_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba6186c4730d886f990b85107a72d4b0">Lt1</a> = nullptr</td></tr>
-<tr class="memdesc:aba6186c4730d886f990b85107a72d4b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light assembly No1.  <br /></td></tr>
-<tr class="memitem:a07e002c58563029f0a2d156c9e6229a1" id="r_a07e002c58563029f0a2d156c9e6229a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLights__Web.html">Lights_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07e002c58563029f0a2d156c9e6229a1">Lt2</a> = nullptr</td></tr>
-<tr class="memdesc:a07e002c58563029f0a2d156c9e6229a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light assembly No2.  <br /></td></tr>
-<tr class="memitem:a0f0eb2feca96960c9d25b6fd6285f43d" id="r_a0f0eb2feca96960c9d25b6fd6285f43d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLightSensor.html">LightSensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f0eb2feca96960c9d25b6fd6285f43d">Ls1</a> = nullptr</td></tr>
-<tr class="memdesc:a0f0eb2feca96960c9d25b6fd6285f43d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light Sensor object measuring light intensity in the grow box.  <br /></td></tr>
-<tr class="memitem:a7ff3dc46e1564fe31d3229645601a399" id="r_a7ff3dc46e1564fe31d3229645601a399"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classPowerSensorV3.html">PowerSensorV3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ff3dc46e1564fe31d3229645601a399">Pow1</a> = nullptr</td></tr>
-<tr class="memdesc:a7ff3dc46e1564fe31d3229645601a399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only for PZEM004T V3.0.  <br /></td></tr>
-<tr class="memitem:ac302fbb1769912d04e73fb04b258a769" id="r_ac302fbb1769912d04e73fb04b258a769"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classDHTSensor.html">DHTSensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac302fbb1769912d04e73fb04b258a769">DHT1</a> = nullptr</td></tr>
-<tr class="memdesc:ac302fbb1769912d04e73fb04b258a769"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box.  <br /></td></tr>
-<tr class="memitem:a8023156a33bc066f816e37c1a764f3fe" id="r_a8023156a33bc066f816e37c1a764f3fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classAeroModule__Web.html">AeroModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8023156a33bc066f816e37c1a764f3fe">AeroModule1</a> = nullptr</td></tr>
-<tr class="memdesc:a8023156a33bc066f816e37c1a764f3fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a AeroModule.  <br /></td></tr>
-<tr class="memitem:a79f9ec5bec075203aee9b3aeb4adeb45" id="r_a79f9ec5bec075203aee9b3aeb4adeb45"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classReservoirModule__Web.html">ReservoirModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79f9ec5bec075203aee9b3aeb4adeb45">ReservoirModule1</a> = nullptr</td></tr>
-<tr class="memdesc:a79f9ec5bec075203aee9b3aeb4adeb45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a ReservoirModule.  <br /></td></tr>
-<tr class="memitem:ab7989056d7fada067577917bdbeb1f2f" id="r_ab7989056d7fada067577917bdbeb1f2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classHempyModule__Web.html">HempyModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7989056d7fada067577917bdbeb1f2f">HempyModule1</a> = nullptr</td></tr>
-<tr class="memdesc:ab7989056d7fada067577917bdbeb1f2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a HempyModule.  <br /></td></tr>
+<tr class="memitem:a085675a7f3ac9217095e298dc4851414" id="r_a085675a7f3ac9217095e298dc4851414"><td class="memItemLeft" align="right" valign="top">RF24 *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a085675a7f3ac9217095e298dc4851414">Wireless</a> = nullptr</td></tr>
+<tr class="memdesc:a085675a7f3ac9217095e298dc4851414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to NRF24L01 wireless transmitter.  <br /></td></tr>
+<tr class="memitem:a8ae8e3f694a475d4c460d7bcc62df417" id="r_a8ae8e3f694a475d4c460d7bcc62df417"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSound__Web.html">Sound_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ae8e3f694a475d4c460d7bcc62df417">Sound1</a> = nullptr</td></tr>
+<tr class="memdesc:a8ae8e3f694a475d4c460d7bcc62df417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Piezo speaker - sound feedback.  <br /></td></tr>
+<tr class="memitem:a4bd47fb62b68c5b26b4a7078ddd440bb" id="r_a4bd47fb62b68c5b26b4a7078ddd440bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFan__Web.html">Fan_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bd47fb62b68c5b26b4a7078ddd440bb">FanI</a> = nullptr</td></tr>
+<tr class="memdesc:a4bd47fb62b68c5b26b4a7078ddd440bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal fan.  <br /></td></tr>
+<tr class="memitem:abc6e0d194045cb4b7cc48b8ef70b15da" id="r_abc6e0d194045cb4b7cc48b8ef70b15da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classFan__Web.html">Fan_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6e0d194045cb4b7cc48b8ef70b15da">FanE</a> = nullptr</td></tr>
+<tr class="memdesc:abc6e0d194045cb4b7cc48b8ef70b15da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exhaust fan.  <br /></td></tr>
+<tr class="memitem:a791a2e00c34c74b511b0bde7602d64bb" id="r_a791a2e00c34c74b511b0bde7602d64bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classAirPump__Web.html">AirPump_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a791a2e00c34c74b511b0bde7602d64bb">Ap1</a> = nullptr</td></tr>
+<tr class="memdesc:a791a2e00c34c74b511b0bde7602d64bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Air pump.  <br /></td></tr>
+<tr class="memitem:a39c571104dd7a035c0161c053763dbd1" id="r_a39c571104dd7a035c0161c053763dbd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLights__Web.html">Lights_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39c571104dd7a035c0161c053763dbd1">Lt1</a> = nullptr</td></tr>
+<tr class="memdesc:a39c571104dd7a035c0161c053763dbd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light assembly No1.  <br /></td></tr>
+<tr class="memitem:a9a93edbd74ba407228cb64c81b1c524c" id="r_a9a93edbd74ba407228cb64c81b1c524c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLights__Web.html">Lights_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a93edbd74ba407228cb64c81b1c524c">Lt2</a> = nullptr</td></tr>
+<tr class="memdesc:a9a93edbd74ba407228cb64c81b1c524c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light assembly No2.  <br /></td></tr>
+<tr class="memitem:a3b3955a048959e0cef236537243f6160" id="r_a3b3955a048959e0cef236537243f6160"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLightSensor.html">LightSensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b3955a048959e0cef236537243f6160">Ls1</a> = nullptr</td></tr>
+<tr class="memdesc:a3b3955a048959e0cef236537243f6160"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Light Sensor object measuring light intensity in the grow box.  <br /></td></tr>
+<tr class="memitem:a3adb1c9ae420b6151bd54c91caae7ef0" id="r_a3adb1c9ae420b6151bd54c91caae7ef0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classPowerSensorV3.html">PowerSensorV3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3adb1c9ae420b6151bd54c91caae7ef0">Pow1</a> = nullptr</td></tr>
+<tr class="memdesc:a3adb1c9ae420b6151bd54c91caae7ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only for PZEM004T V3.0.  <br /></td></tr>
+<tr class="memitem:aeef4469ef4affaa6b48dc74b55ab572c" id="r_aeef4469ef4affaa6b48dc74b55ab572c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classDHTSensor.html">DHTSensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeef4469ef4affaa6b48dc74b55ab572c">DHT1</a> = nullptr</td></tr>
+<tr class="memdesc:aeef4469ef4affaa6b48dc74b55ab572c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box.  <br /></td></tr>
+<tr class="memitem:ab783f2355e789ab3f69f420a7ae1f3da" id="r_ab783f2355e789ab3f69f420a7ae1f3da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classAeroModule__Web.html">AeroModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab783f2355e789ab3f69f420a7ae1f3da">AeroModule1</a> = nullptr</td></tr>
+<tr class="memdesc:ab783f2355e789ab3f69f420a7ae1f3da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a AeroModule.  <br /></td></tr>
+<tr class="memitem:a5fb195babadf65de0507dcf761c52140" id="r_a5fb195babadf65de0507dcf761c52140"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classReservoirModule__Web.html">ReservoirModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fb195babadf65de0507dcf761c52140">ReservoirModule1</a> = nullptr</td></tr>
+<tr class="memdesc:a5fb195babadf65de0507dcf761c52140"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a ReservoirModule.  <br /></td></tr>
+<tr class="memitem:a0c7db2f18baf4561ad690349c66bab6b" id="r_a0c7db2f18baf4561ad690349c66bab6b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classHempyModule__Web.html">HempyModule_Web</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c7db2f18baf4561ad690349c66bab6b">HempyModule1</a> = nullptr</td></tr>
+<tr class="memdesc:a0c7db2f18baf4561ad690349c66bab6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the website controls and feedback for a HempyModule.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_classCommon"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_classCommon')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="classCommon.html">Common</a></td></tr>
 <tr class="memitem:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon" id="r_a277438e39ecc4c0536b499e127894cd5"><td class="memItemLeft" align="right" valign="top">const __FlashStringHelper *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCommon.html#a277438e39ecc4c0536b499e127894cd5">Name</a></td></tr>
 <tr class="memdesc:a277438e39ecc4c0536b499e127894cd5 inherit pub_attribs_classCommon"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the instance, stored in flash.  <br /></td></tr>
@@ -286,10 +272,10 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>This class represents a complete <a class="el" href="classMainModule.html" title="This class represents a complete MainModule with all of its components.">MainModule</a> with all of its components. </p>
 <p>Responsible for setting up each module, updating their statuses and reporting it. Website commands: D (toggle Debug), U (toggle Metric units), R (report everything now), RD (restore the default settings and restart) </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00030">30</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00030">30</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a3a918c8c080f2a810b64e297cf1ce994" name="a3a918c8c080f2a810b64e297cf1ce994"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a918c8c080f2a810b64e297cf1ce994">&#9670;&#160;</a></span>MainModule() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a918c8c080f2a810b64e297cf1ce994">&#9670;&#160;</a></span>MainModule()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -322,51 +308,20 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">References <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00039">Wireless</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00019">19</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
 
+<p class="reference">References <a class="el" href="420Common_8cpp_source.html#l00008">Common::Common()</a>, <a class="el" href="420Common__Web_8h_source.html#l00027">Common_Web::Common_Web()</a>, <a class="el" href="420Module_8cpp_source.html#l00009">Module::Module()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00009">Module_Web::Module_Web()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00013">Module_Web::addToCommandQueue()</a>, <a class="el" href="420Module_8cpp_source.html#l00057">Module::addToRefreshQueue_FiveSec()</a>, <a class="el" href="420Module_8cpp_source.html#l00047">Module::addToReportQueue()</a>, <a class="el" href="MainModule__Web_8h_source.html#l00050">AeroModule1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00043">Ap1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00049">DHT1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00042">FanE</a>, <a class="el" href="MainModule__Web_8h_source.html#l00041">FanI</a>, <a class="el" href="MainModule__Web_8h_source.html#l00052">HempyModule1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00046">Ls1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00044">Lt1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00045">Lt2</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00032">ModuleSettings</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="MainModule__Web_8h_source.html#l00048">Pow1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00051">ReservoirModule1</a>, <a class="el" href="420Module_8h_source.html#l00044">Module::SerialReportDate</a>, <a class="el" href="Settings_8h_source.html#l00133">Settings::MainModuleSettings::SerialReportDate</a>, <a class="el" href="420Module_8h_source.html#l00045">Module::SerialReportMemory</a>, <a class="el" href="Settings_8h_source.html#l00134">Settings::MainModuleSettings::SerialReportMemory</a>, <a class="el" href="MainModule__Web_8h_source.html#l00040">Sound1</a>, and <a class="el" href="MainModule__Web_8h_source.html#l00039">Wireless</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_a3a918c8c080f2a810b64e297cf1ce994_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-</div>
-<a id="a3a918c8c080f2a810b64e297cf1ce994" name="a3a918c8c080f2a810b64e297cf1ce994"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a918c8c080f2a810b64e297cf1ce994">&#9670;&#160;</a></span>MainModule() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">MainModule::MainModule </td>
-          <td>(</td>
-          <td class="paramtype">const __FlashStringHelper *</td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structSettings_1_1MainModuleSettings.html">Settings::MainModuleSettings</a> *</td>          <td class="paramname"><span class="paramname"><em>DefaultSettings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">RF24 *</td>          <td class="paramname"><span class="paramname"><em>Wireless</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Constructor: creates the components, loads the stored settings and subscribes to the report, refresh and command queues. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Name</td><td>Name of the instance, stored in flash: F("..") </td></tr>
-    <tr><td class="paramname">DefaultSettings</td><td>Stored settings of the Main module </td></tr>
-    <tr><td class="paramname">Wireless</td><td>Pointer to the NRF24L01 wireless transmitter </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="reference">References <a class="el" href="MainModule__Web_8cpp_source.html#l00050">AeroModule1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00043">Ap1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00049">DHT1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00042">FanE</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00041">FanI</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00052">HempyModule1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00046">Ls1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00044">Lt1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00045">Lt2</a>, <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00048">Pow1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00051">ReservoirModule1</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00040">Sound1</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00039">Wireless</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a68d6e68702023cd48811586d26f572fe" name="a68d6e68702023cd48811586d26f572fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68d6e68702023cd48811586d26f572fe">&#9670;&#160;</a></span>commandEvent() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a68d6e68702023cd48811586d26f572fe">&#9670;&#160;</a></span>commandEvent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -404,10 +359,19 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
 
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00061">61</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="420Common_8cpp_source.html#l00049">Common::getName()</a>, <a class="el" href="420Common__Web_8h_source.html#l00032">Common_Web::isCmd()</a>, <a class="el" href="420Common_8cpp_source.html#l00023">Common::isThisMine()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, <a class="el" href="Settings_8cpp_source.html#l00036">restoreDefaults()</a>, <a class="el" href="MainModule__Web_8cpp_source.html#l00044">runAll()</a>, <a class="el" href="420Module__Web_8cpp_source.html#l00090">Module_Web::setDebug()</a>, and <a class="el" href="420Module__Web_8cpp_source.html#l00106">Module_Web::setMetric()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_a68d6e68702023cd48811586d26f572fe_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
 </div>
 </div>
 <a id="a528ccd8fd2c1be65424d1ae529c7430d" name="a528ccd8fd2c1be65424d1ae529c7430d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a528ccd8fd2c1be65424d1ae529c7430d">&#9670;&#160;</a></span>report() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a528ccd8fd2c1be65424d1ae529c7430d">&#9670;&#160;</a></span>report()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -434,10 +398,19 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
 
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00051">51</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00033">Debug</a>, <a class="el" href="Helpers_8cpp_source.html#l00010">getFreeMemory()</a>, <a class="el" href="SerialLog_8cpp_source.html#l00016">logToSerials()</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00026">LongMessage</a>, <a class="el" href="Settings_8h_source.html#l00030">LongMessageLength</a>, <a class="el" href="Gbox420__Mega__Main__ESPHome_8ino_source.html#l00034">Metric</a>, and <a class="el" href="420Common_8h_source.html#l00033">Common::Name</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_a528ccd8fd2c1be65424d1ae529c7430d_cgraph.svg" width="472" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
 </div>
 </div>
 <a id="ae0b9ebcc9015f37993766a3a39c4e710" name="ae0b9ebcc9015f37993766a3a39c4e710"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0b9ebcc9015f37993766a3a39c4e710">&#9670;&#160;</a></span>getDayMode() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b9ebcc9015f37993766a3a39c4e710">&#9670;&#160;</a></span>getDayMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -453,10 +426,21 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Returns true if the lights are on or daylight is detected. </p>
 
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00091">91</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="MainModule__Web_8h_source.html#l00046">Ls1</a>, <a class="el" href="MainModule__Web_8h_source.html#l00044">Lt1</a>, and <a class="el" href="MainModule__Web_8h_source.html#l00045">Lt2</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00096">getDayModeText()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_ae0b9ebcc9015f37993766a3a39c4e710_icgraph.svg" width="471" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
 </div>
 </div>
 <a id="ad88dd3a588fb3eff60349967a111b82d" name="ad88dd3a588fb3eff60349967a111b82d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad88dd3a588fb3eff60349967a111b82d">&#9670;&#160;</a></span>getDayModeText() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad88dd3a588fb3eff60349967a111b82d">&#9670;&#160;</a></span>getDayModeText()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -472,10 +456,19 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Day mode as text (uses ShortMessage). </p>
 
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00096">96</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="MainModule__Web_8cpp_source.html#l00091">getDayMode()</a>, and <a class="el" href="Helpers_8cpp_source.html#l00120">toText()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_ad88dd3a588fb3eff60349967a111b82d_cgraph.svg" width="471" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
 </div>
 </div>
 <a id="a2854b076b632e6e26a6ea3258d3ecd8a" name="a2854b076b632e6e26a6ea3258d3ecd8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2854b076b632e6e26a6ea3258d3ecd8a">&#9670;&#160;</a></span>runAll() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2854b076b632e6e26a6ea3258d3ecd8a">&#9670;&#160;</a></span>runAll()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -491,10 +484,26 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Refreshes all components and sends their status to the Serial output. </p>
 
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00044">44</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="420Module_8cpp_source.html#l00031">Module::run1min()</a>, <a class="el" href="420Module_8cpp_source.html#l00019">Module::run1sec()</a>, and <a class="el" href="420Module_8cpp_source.html#l00025">Module::run5sec()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00061">commandEvent()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_a2854b076b632e6e26a6ea3258d3ecd8a_cgraph.svg" width="578" height="143"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classMainModule_a2854b076b632e6e26a6ea3258d3ecd8a_icgraph.svg" width="418" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
 </div>
 </div>
 <a id="a4172300d50b96683d639bf9404ebcd59" name="a4172300d50b96683d639bf9404ebcd59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4172300d50b96683d639bf9404ebcd59">&#9670;&#160;</a></span>waitForAckPayload() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4172300d50b96683d639bf9404ebcd59">&#9670;&#160;</a></span>waitForAckPayload()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -517,426 +526,276 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the ack payload can be read, false on timeout </dd></dl>
 
-</div>
-</div>
-<a id="a68d6e68702023cd48811586d26f572fe" name="a68d6e68702023cd48811586d26f572fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68d6e68702023cd48811586d26f572fe">&#9670;&#160;</a></span>commandEvent() <span class="overload">[2/2]</span></h2>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00101">101</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
 
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool MainModule::commandEvent </td>
-          <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>Command</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>Data</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Processes the commands received from the MQTT subscription or from the ESP-link website. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Command</td><td>Command text in the form Name_Command </td></tr>
-    <tr><td class="paramname">Data</td><td>Value sent with the command, not used </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the command was handled, false otherwise </dd></dl>
-
-<p>Implements <a class="el" href="classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2">Common_Web</a>.</p>
-
-</div>
-</div>
-<a id="a528ccd8fd2c1be65424d1ae529c7430d" name="a528ccd8fd2c1be65424d1ae529c7430d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a528ccd8fd2c1be65424d1ae529c7430d">&#9670;&#160;</a></span>report() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MainModule::report </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Reports the current state in JSON format to the serial output. </p>
-<p>Reported fields: Metric, Debug, current date and time, free memory </p>
-
-<p>Implements <a class="el" href="classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2">Common</a>.</p>
-
-</div>
-</div>
-<a id="ae0b9ebcc9015f37993766a3a39c4e710" name="ae0b9ebcc9015f37993766a3a39c4e710"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0b9ebcc9015f37993766a3a39c4e710">&#9670;&#160;</a></span>getDayMode() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool MainModule::getDayMode </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Returns true if the lights are on or daylight is detected. </p>
-
-</div>
-</div>
-<a id="ad88dd3a588fb3eff60349967a111b82d" name="ad88dd3a588fb3eff60349967a111b82d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad88dd3a588fb3eff60349967a111b82d">&#9670;&#160;</a></span>getDayModeText() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">char * MainModule::getDayModeText </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Day mode as text (uses ShortMessage). </p>
-
-</div>
-</div>
-<a id="a2854b076b632e6e26a6ea3258d3ecd8a" name="a2854b076b632e6e26a6ea3258d3ecd8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2854b076b632e6e26a6ea3258d3ecd8a">&#9670;&#160;</a></span>runAll() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MainModule::runAll </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Refreshes all components and sends their status to the Serial output. </p>
-
-</div>
-</div>
-<a id="a4172300d50b96683d639bf9404ebcd59" name="a4172300d50b96683d639bf9404ebcd59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4172300d50b96683d639bf9404ebcd59">&#9670;&#160;</a></span>waitForAckPayload() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool MainModule::waitForAckPayload </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>TimeoutMs</em></span><span class="paramdefsep"> = </span><span class="paramdefval">50</span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Waits for the acknowledgement payload of the last wireless write(). </p>
-<p>Replaces a fixed 50 ms delay: usually returns within a millisecond </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">TimeoutMs</td><td>Longest time to wait in milliseconds (default: 50) </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the ack payload can be read, false on timeout </dd></dl>
+<p class="reference">References <a class="el" href="MainModule__Web_8h_source.html#l00039">Wireless</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a6cdc80caf281d7b216a7c102ac9e7078" name="a6cdc80caf281d7b216a7c102ac9e7078"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6cdc80caf281d7b216a7c102ac9e7078">&#9670;&#160;</a></span>Wireless</h2>
+<a id="a085675a7f3ac9217095e298dc4851414" name="a085675a7f3ac9217095e298dc4851414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a085675a7f3ac9217095e298dc4851414">&#9670;&#160;</a></span>Wireless</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">RF24 * MainModule::Wireless = nullptr</td>
+          <td class="memname">RF24* MainModule::Wireless = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to NRF24L01 wireless transmitter. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00039">39</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00039">39</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00101">waitForAckPayload()</a>.</p>
 
 </div>
 </div>
-<a id="aed6844efc7187fb1f35a8b6afd632175" name="aed6844efc7187fb1f35a8b6afd632175"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aed6844efc7187fb1f35a8b6afd632175">&#9670;&#160;</a></span>Sound1</h2>
+<a id="a8ae8e3f694a475d4c460d7bcc62df417" name="a8ae8e3f694a475d4c460d7bcc62df417"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ae8e3f694a475d4c460d7bcc62df417">&#9670;&#160;</a></span>Sound1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classSound__Web.html">Sound_Web</a> * MainModule::Sound1 = nullptr</td>
+          <td class="memname"><a class="el" href="classSound__Web.html">Sound_Web</a>* MainModule::Sound1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to a Piezo speaker - sound feedback. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00040">40</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00040">40</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="ad44495ddc8bbe12624f2fedbc023a285" name="ad44495ddc8bbe12624f2fedbc023a285"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad44495ddc8bbe12624f2fedbc023a285">&#9670;&#160;</a></span>FanI</h2>
+<a id="a4bd47fb62b68c5b26b4a7078ddd440bb" name="a4bd47fb62b68c5b26b4a7078ddd440bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bd47fb62b68c5b26b4a7078ddd440bb">&#9670;&#160;</a></span>FanI</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classFan__Web.html">Fan_Web</a> * MainModule::FanI = nullptr</td>
+          <td class="memname"><a class="el" href="classFan__Web.html">Fan_Web</a>* MainModule::FanI = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Internal fan. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00041">41</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00041">41</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="a72c3ecf8d44369a0e4680eb30f13d3a7" name="a72c3ecf8d44369a0e4680eb30f13d3a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72c3ecf8d44369a0e4680eb30f13d3a7">&#9670;&#160;</a></span>FanE</h2>
+<a id="abc6e0d194045cb4b7cc48b8ef70b15da" name="abc6e0d194045cb4b7cc48b8ef70b15da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc6e0d194045cb4b7cc48b8ef70b15da">&#9670;&#160;</a></span>FanE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classFan__Web.html">Fan_Web</a> * MainModule::FanE = nullptr</td>
+          <td class="memname"><a class="el" href="classFan__Web.html">Fan_Web</a>* MainModule::FanE = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Exhaust fan. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00042">42</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00042">42</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="accadc0070ec7d28a8df2a9dcf6877812" name="accadc0070ec7d28a8df2a9dcf6877812"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accadc0070ec7d28a8df2a9dcf6877812">&#9670;&#160;</a></span>Ap1</h2>
+<a id="a791a2e00c34c74b511b0bde7602d64bb" name="a791a2e00c34c74b511b0bde7602d64bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a791a2e00c34c74b511b0bde7602d64bb">&#9670;&#160;</a></span>Ap1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classAirPump__Web.html">AirPump_Web</a> * MainModule::Ap1 = nullptr</td>
+          <td class="memname"><a class="el" href="classAirPump__Web.html">AirPump_Web</a>* MainModule::Ap1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Air pump. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00043">43</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00043">43</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="aba6186c4730d886f990b85107a72d4b0" name="aba6186c4730d886f990b85107a72d4b0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba6186c4730d886f990b85107a72d4b0">&#9670;&#160;</a></span>Lt1</h2>
+<a id="a39c571104dd7a035c0161c053763dbd1" name="a39c571104dd7a035c0161c053763dbd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39c571104dd7a035c0161c053763dbd1">&#9670;&#160;</a></span>Lt1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classLights__Web.html">Lights_Web</a> * MainModule::Lt1 = nullptr</td>
+          <td class="memname"><a class="el" href="classLights__Web.html">Lights_Web</a>* MainModule::Lt1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to a Light assembly No1. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00044">44</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00044">44</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00091">getDayMode()</a>.</p>
 
 </div>
 </div>
-<a id="a07e002c58563029f0a2d156c9e6229a1" name="a07e002c58563029f0a2d156c9e6229a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07e002c58563029f0a2d156c9e6229a1">&#9670;&#160;</a></span>Lt2</h2>
+<a id="a9a93edbd74ba407228cb64c81b1c524c" name="a9a93edbd74ba407228cb64c81b1c524c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a93edbd74ba407228cb64c81b1c524c">&#9670;&#160;</a></span>Lt2</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classLights__Web.html">Lights_Web</a> * MainModule::Lt2 = nullptr</td>
+          <td class="memname"><a class="el" href="classLights__Web.html">Lights_Web</a>* MainModule::Lt2 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to a Light assembly No2. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00045">45</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00045">45</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00091">getDayMode()</a>.</p>
 
 </div>
 </div>
-<a id="a0f0eb2feca96960c9d25b6fd6285f43d" name="a0f0eb2feca96960c9d25b6fd6285f43d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f0eb2feca96960c9d25b6fd6285f43d">&#9670;&#160;</a></span>Ls1</h2>
+<a id="a3b3955a048959e0cef236537243f6160" name="a3b3955a048959e0cef236537243f6160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b3955a048959e0cef236537243f6160">&#9670;&#160;</a></span>Ls1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classLightSensor.html">LightSensor</a> * MainModule::Ls1 = nullptr</td>
+          <td class="memname"><a class="el" href="classLightSensor.html">LightSensor</a>* MainModule::Ls1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to a Light Sensor object measuring light intensity in the grow box. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00046">46</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00046">46</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>, and <a class="el" href="MainModule__Web_8cpp_source.html#l00091">getDayMode()</a>.</p>
 
 </div>
 </div>
-<a id="a7ff3dc46e1564fe31d3229645601a399" name="a7ff3dc46e1564fe31d3229645601a399"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7ff3dc46e1564fe31d3229645601a399">&#9670;&#160;</a></span>Pow1</h2>
+<a id="a3adb1c9ae420b6151bd54c91caae7ef0" name="a3adb1c9ae420b6151bd54c91caae7ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3adb1c9ae420b6151bd54c91caae7ef0">&#9670;&#160;</a></span>Pow1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classPowerSensorV3.html">PowerSensorV3</a> * MainModule::Pow1 = nullptr</td>
+          <td class="memname"><a class="el" href="classPowerSensorV3.html">PowerSensorV3</a>* MainModule::Pow1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Only for PZEM004T V3.0. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00048">48</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00048">48</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="ac302fbb1769912d04e73fb04b258a769" name="ac302fbb1769912d04e73fb04b258a769"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac302fbb1769912d04e73fb04b258a769">&#9670;&#160;</a></span>DHT1</h2>
+<a id="aeef4469ef4affaa6b48dc74b55ab572c" name="aeef4469ef4affaa6b48dc74b55ab572c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeef4469ef4affaa6b48dc74b55ab572c">&#9670;&#160;</a></span>DHT1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classDHTSensor.html">DHTSensor</a> * MainModule::DHT1 = nullptr</td>
+          <td class="memname"><a class="el" href="classDHTSensor.html">DHTSensor</a>* MainModule::DHT1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00049">49</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00049">49</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="a8023156a33bc066f816e37c1a764f3fe" name="a8023156a33bc066f816e37c1a764f3fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8023156a33bc066f816e37c1a764f3fe">&#9670;&#160;</a></span>AeroModule1</h2>
+<a id="ab783f2355e789ab3f69f420a7ae1f3da" name="ab783f2355e789ab3f69f420a7ae1f3da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab783f2355e789ab3f69f420a7ae1f3da">&#9670;&#160;</a></span>AeroModule1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classAeroModule__Web.html">AeroModule_Web</a> * MainModule::AeroModule1 = nullptr</td>
+          <td class="memname"><a class="el" href="classAeroModule__Web.html">AeroModule_Web</a>* MainModule::AeroModule1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Represents the website controls and feedback for a AeroModule. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00050">50</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00050">50</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="a79f9ec5bec075203aee9b3aeb4adeb45" name="a79f9ec5bec075203aee9b3aeb4adeb45"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79f9ec5bec075203aee9b3aeb4adeb45">&#9670;&#160;</a></span>ReservoirModule1</h2>
+<a id="a5fb195babadf65de0507dcf761c52140" name="a5fb195babadf65de0507dcf761c52140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fb195babadf65de0507dcf761c52140">&#9670;&#160;</a></span>ReservoirModule1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classReservoirModule__Web.html">ReservoirModule_Web</a> * MainModule::ReservoirModule1 = nullptr</td>
+          <td class="memname"><a class="el" href="classReservoirModule__Web.html">ReservoirModule_Web</a>* MainModule::ReservoirModule1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Represents the website controls and feedback for a ReservoirModule. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00051">51</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00051">51</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
-<a id="ab7989056d7fada067577917bdbeb1f2f" name="ab7989056d7fada067577917bdbeb1f2f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab7989056d7fada067577917bdbeb1f2f">&#9670;&#160;</a></span>HempyModule1</h2>
+<a id="a0c7db2f18baf4561ad690349c66bab6b" name="a0c7db2f18baf4561ad690349c66bab6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c7db2f18baf4561ad690349c66bab6b">&#9670;&#160;</a></span>HempyModule1</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classHempyModule__Web.html">HempyModule_Web</a> * MainModule::HempyModule1 = nullptr</td>
+          <td class="memname"><a class="el" href="classHempyModule__Web.html">HempyModule_Web</a>* MainModule::HempyModule1 = nullptr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Represents the website controls and feedback for a HempyModule. </p>
 
-<p class="definition">Definition at line <a class="el" href="MainModule__Web_8cpp_source.html#l00052">52</a> of file <a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainModule__Web_8h_source.html#l00052">52</a> of file <a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="#a3a918c8c080f2a810b64e297cf1ce994">MainModule()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MainModule__Web_8cpp_source.html#l00019">MainModule()</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>Gbox420_Mega_Main_ESPHome/src/Modules_Web/<a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a></li>
 <li>Gbox420_Mega_Main_ESPHome/src/Modules_Web/<a class="el" href="MainModule__Web_8h_source.html">MainModule_Web.h</a></li>
+<li>Gbox420_Mega_Main_ESPHome/src/Modules_Web/<a class="el" href="MainModule__Web_8cpp_source.html">MainModule_Web.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

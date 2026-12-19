@@ -13,7 +13,7 @@ var searchData=
   ['playonsound_10',['PlayOnSound',['../classSound.html#a2e4c00d9fc63a08a193a741fffe896ca',1,'Sound']]],
   ['playonsound_11',['playOnSound',['../classSound.html#a038f9173934d27db8004ded6db667df6',1,'Sound']]],
   ['playsound_12',['playSound',['../classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584',1,'Lights']]],
-  ['pow1_13',['Pow1',['../classMainModule.html#a7ff3dc46e1564fe31d3229645601a399',1,'MainModule']]],
+  ['pow1_13',['Pow1',['../classMainModule.html#a3adb1c9ae420b6151bd54c91caae7ef0',1,'MainModule']]],
   ['power_14',['Power',['../classPowerSensorV3.html#a3a571056e0a0cf3183a311cbdd99faf6',1,'PowerSensorV3']]],
   ['powerfactor_15',['PowerFactor',['../classPowerSensorV3.html#a5b77eae83c3621788ed45dc531227670',1,'PowerSensorV3']]],
   ['powersensor_16',['PowerSensor',['../classPowerSensorV3.html#a4a7e2dab4a36ac7b033289d2bb8f5788',1,'PowerSensorV3']]],

@@ -1,0 +1,48 @@
+<map id="MainModule::commandEvent" name="MainModule::commandEvent">
+<area shape="rect" id="Node000001" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,185,217,213"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="278,5,426,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,184,176,117,217,78,263,44,279,37,275,41,266,48,220,82,180,120,125,186"/>
+<area shape="rect" id="Node000003" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="270,57,434,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,183,187,140,263,95,283,89,279,93,266,100,190,145,132,187"/>
+<area shape="rect" id="Node000004" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="273,211,431,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,208,259,213,255,216,218,213"/>
+<area shape="rect" id="Node000005" href="$SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="526,185,625,213"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="217,197,512,197,509,201,218,202"/>
+<area shape="rect" id="Node000007" href="$Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" title="Store the sketch default settings in the EEPROM and restart the sketch." alt="" coords="291,109,413,137"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="156,182,292,140,289,144,159,187"/>
+<area shape="rect" id="Node000009" href="$classMainModule.html#a2854b076b632e6e26a6ea3258d3ecd8a" title="Refreshes all components and sends their status to the Serial output." alt="" coords="278,419,426,446"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="127,211,267,352,326,408,320,408,263,356,125,216"/>
+<area shape="rect" id="Node000016" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="265,263,439,290"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="155,211,265,247,292,257,287,258,264,252,155,216"/>
+<area shape="rect" id="Node000020" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="265,315,438,342"/>
+<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="130,211,189,254,266,299,284,308,279,309,263,304,187,259,130,216"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="430,213,513,205,509,207,432,218"/>
+<area shape="rect" id="Node000006" href="$SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="762,185,854,213"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="625,197,749,198,744,200,626,202"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="395,135,521,179,516,181,395,140"/>
+<area shape="rect" id="Node000008" href="$Settings_8cpp.html#ac0ce9cbac65602e667e78fe16e0d51fe" title="Store the settings in the EEPROM." alt="" coords="523,109,628,137"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="413,121,510,122,505,124,414,126"/>
+<area shape="rect" id="Node000010" href="$classModule.html#a4919fab3f319c503da8423c144d30b43" title="Calls refresh_Minute() on every subscribed component." alt="" coords="510,393,641,421"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="425,422,497,416,492,417,426,427"/>
+<area shape="rect" id="Node000012" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="512,445,640,473"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="426,439,499,450,494,450,426,444"/>
+<area shape="rect" id="Node000014" href="$classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component." alt="" coords="512,497,640,525"/>
+<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="389,444,488,482,513,493,508,492,486,487,388,450"/>
+<area shape="rect" id="Node000011" href="$classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1" title="Called every minute." alt="" coords="715,393,901,421"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="641,405,702,407,697,407,642,410"/>
+<area shape="rect" id="Node000013" href="$classCommon.html#aa7add0429096fbb9059a341e677d7a32" title="Called every second." alt="" coords="726,445,890,473"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="640,457,713,459,707,459,640,462"/>
+<area shape="rect" id="Node000015" href="$classCommon.html#adeb42683b28c16201527f5e2f4083922" title="Called every five seconds." alt="" coords="712,497,904,525"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="640,509,699,511,694,511,640,514"/>
+<area shape="poly" id="edge18_Node000016_Node000005" title=" " alt="" coords="403,260,438,247,486,223,514,216,509,218,488,228,440,252,406,264"/>
+<area shape="rect" id="Node000017" href="$classModule.html#a968e188d99c28e44f18adee34fd3b70a" title="Changes the Debug setting, plays an on/off sound when it changed." alt="" coords="506,237,645,265"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="439,264,493,260,488,262,440,269"/>
+<area shape="rect" id="Node000018" href="$Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="&quot;ENABLED&quot; or &quot;DISABLED&quot;" alt="" coords="487,289,664,317"/>
+<area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="439,284,474,290,469,291,440,290"/>
+<area shape="rect" id="Node000019" href="$Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="773,289,843,317"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="664,301,760,303,755,304,665,306"/>
+<area shape="poly" id="edge23_Node000020_Node000005" title=" " alt="" coords="416,312,437,300,453,282,460,263,468,243,485,224,514,211,509,214,489,228,473,246,465,265,458,284,441,304,419,316"/>
+<area shape="poly" id="edge25_Node000020_Node000018" title=" " alt="" coords="438,316,474,314,469,316,439,321"/>
+<area shape="rect" id="Node000021" href="$classModule.html#a966279a6ac1ac3f0dcd17859a94e18c9" title="Changes the Metric setting, plays an on/off sound when it changed." alt="" coords="506,341,645,369"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="438,336,494,345,489,346,439,341"/>
+</map>

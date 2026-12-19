@@ -1,11 +1,13 @@
 <map id="saveSettings" name="saveSettings">
-<area shape="rect" id="Node000001" title="Store the settings in the EEPROM." alt="" coords="281,57,386,85"/>
-<area shape="rect" id="Node000002" href="$Settings_8cpp.html#acf8f5a3ec22c99bc4ee6a767fc5c2ac3" title="Load the settings from the EEPROM." alt="" coords="121,5,223,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,52,217,36,217,31,276,51"/>
-<area shape="rect" id="Node000003" href="$Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" title="Store the sketch default settings in the EEPROM and restart the sketch." alt="" coords="111,57,233,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,72,234,74,233,69,268,71"/>
-<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute." alt="" coords="134,109,210,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="276,90,210,114,209,109,271,91"/>
-<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="5,109,63,137"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="116,125,63,126,63,121,120,121"/>
+<area shape="rect" id="Node000001" title="Store the settings in the EEPROM." alt="" coords="435,57,540,85"/>
+<area shape="rect" id="Node000002" href="$Settings_8cpp.html#acf8f5a3ec22c99bc4ee6a767fc5c2ac3" title="Load the settings from the EEPROM." alt="" coords="275,5,377,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="425,52,371,36,372,31,430,52"/>
+<area shape="rect" id="Node000003" href="$Settings_8cpp.html#a1e64e2a81ba79fa159ec927aa0e538d8" title="Store the sketch default settings in the EEPROM and restart the sketch." alt="" coords="265,57,387,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="417,71,388,74,387,69,422,71"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute." alt="" coords="288,109,364,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="430,90,364,114,363,109,425,91"/>
+<area shape="rect" id="Node000004" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,57,217,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,72,218,74,217,69,252,71"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="82,109,140,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="270,125,140,126,140,121,274,121"/>
 </map>

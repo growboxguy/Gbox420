@@ -42,7 +42,7 @@ var searchData=
   ['sound_39',['Sound',['../classSound.html',1,'Sound'],['../classSound.html#a9432356bb1ba946460c33f286d2b325b',1,'Sound::Sound()']]],
   ['sound_2ecpp_40',['Sound.cpp',['../Sound_8cpp.html',1,'']]],
   ['sound_2eh_41',['Sound.h',['../Sound_8h.html',1,'']]],
-  ['sound1_42',['Sound1',['../structSettings.html#a8a8e8440de1c81b9a0db84cc701c47e8',1,'Settings::Sound1'],['../classMainModule.html#aed6844efc7187fb1f35a8b6afd632175',1,'MainModule::Sound1']]],
+  ['sound1_42',['Sound1',['../structSettings.html#a8a8e8440de1c81b9a0db84cc701c47e8',1,'Settings::Sound1'],['../classMainModule.html#a8ae8e3f694a475d4c460d7bcc62df417',1,'MainModule::Sound1']]],
   ['sound_5fweb_43',['Sound_Web',['../classSound__Web.html',1,'Sound_Web'],['../classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235',1,'Sound_Web::Sound_Web()']]],
   ['sound_5fweb_2ecpp_44',['Sound_Web.cpp',['../Sound__Web_8cpp.html',1,'']]],
   ['sound_5fweb_2eh_45',['Sound_Web.h',['../Sound__Web_8h.html',1,'']]],

@@ -1,10 +1,9 @@
 <map id="Module" name="Module">
 <area shape="rect" id="Node000001" title="Forward declaration, avoids a circular include." alt="" coords="5,304,229,1058"/>
 <area shape="rect" id="Node000003" href="$classModule__Web.html" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="25,1106,209,1380"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,1071,120,1107,115,1107,117,1076"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="118,1071,120,1107,115,1107,117,1076"/>
 <area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="47,5,187,256"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,269,120,305,115,304,117,274"/>
-<area shape="rect" id="Node000004" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="37,1428,197,2058"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="109,1392,111,1428,106,1428,109,1397"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="126,1392,129,1428,123,1428,125,1397"/>
+<area shape="rect" id="Node000004" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="37,1428,197,1902"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="118,1392,120,1428,115,1428,117,1397"/>
 </map>

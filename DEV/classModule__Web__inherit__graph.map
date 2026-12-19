@@ -1,8 +1,7 @@
 <map id="Module_Web" name="Module_Web">
 <area shape="rect" id="Node000001" title="Extends the Module class with functions to interact with an HTTP / HTML based user interface hosted b..." alt="" coords="86,1106,270,1380"/>
-<area shape="rect" id="Node000005" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="98,1428,258,2058"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="170,1392,171,1428,166,1428,169,1397"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="186,1392,189,1428,184,1428,185,1397"/>
+<area shape="rect" id="Node000005" href="$classMainModule.html" title="This class represents a complete MainModule with all of its components." alt="" coords="98,1428,258,1902"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="178,1392,180,1428,175,1427,177,1397"/>
 <area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="5,623,144,740"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,751,155,1106,150,1107,88,757"/>
 <area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="108,5,248,256"/>

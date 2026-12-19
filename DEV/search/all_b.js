@@ -1,7 +1,7 @@
 var searchData=
 [
   ['main1_0',['Main1',['../structSettings.html#acf1b55c13b029f141c830fc43b6f795e',1,'Settings::Main1'],['../Gbox420__Mega__Main__ESPHome_8ino.html#a986f5751f967fdb64a3563042cedbbce',1,'Main1:&#160;Gbox420_Mega_Main_ESPHome.ino']]],
-  ['mainmodule_1',['MainModule',['../classMainModule.html',1,'MainModule'],['../classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994',1,'MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSettings *DefaultSettings, RF24 *Wireless)'],['../classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994',1,'MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSettings *DefaultSettings, RF24 *Wireless)']]],
+  ['mainmodule_1',['MainModule',['../classMainModule.html',1,'MainModule'],['../classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994',1,'MainModule::MainModule()']]],
   ['mainmodule_5fweb_2ecpp_2',['MainModule_Web.cpp',['../MainModule__Web_8cpp.html',1,'']]],
   ['mainmodule_5fweb_2eh_3',['MainModule_Web.h',['../MainModule__Web_8h.html',1,'']]],
   ['mainmodulesettings_4',['MainModuleSettings',['../structSettings_1_1MainModuleSettings.html',1,'Settings']]],

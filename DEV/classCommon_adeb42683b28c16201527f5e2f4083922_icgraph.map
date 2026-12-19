@@ -1,5 +1,9 @@
 <map id="Common::refresh_FiveSec" name="Common::refresh_FiveSec">
-<area shape="rect" id="Node000001" title="Called every five seconds." alt="" coords="182,5,373,33"/>
-<area shape="rect" id="Node000002" href="$classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component." alt="" coords="5,5,134,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,19,134,22,134,17,169,19"/>
+<area shape="rect" id="Node000001" title="Called every five seconds." alt="" coords="636,5,828,33"/>
+<area shape="rect" id="Node000002" href="$classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component." alt="" coords="460,5,588,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="618,19,589,22,589,17,624,19"/>
+<area shape="rect" id="Node000003" href="$classMainModule.html#a2854b076b632e6e26a6ea3258d3ecd8a" title="Refreshes all components and sends their status to the Serial output." alt="" coords="265,5,412,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="442,19,412,22,412,17,447,19"/>
+<area shape="rect" id="Node000004" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes the commands received from the MQTT subscription or from the ESP&#45;link website." alt="" coords="5,5,217,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,19,217,22,217,17,252,19"/>
 </map>
