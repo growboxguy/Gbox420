@@ -1,5 +1,5 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
-//Sketch for testing: Sending a control message from an Arduino Mega and nRF24L01+, then reading the Acknowledgement response message
+//Sketch for testing: Sending a control message from an Arduino Nano (or Mega) and nRF24L01+, then reading the Acknowledgement response message
 //Based on: https://forum.arduino.cc/index.php?topic=421081.0
 
 #include <SPI.h>
@@ -30,7 +30,7 @@ struct commandTemplate //Max 32bytes. Template of the command sent by the Transm
 {
     time_t Time;
 
-    bool DisablePump1_B1;
+    bool DisablePump_B1;
     bool TurnOnPump_B1;
     bool TurnOffPump_B1;
     int TimeOutPump_B1;
@@ -66,10 +66,10 @@ void setup()
     Serial.begin(115200);
     Serial.println(F("Setting up the wireless transmitter..."));
     if (!Wireless.begin()) {
-     Serial.println(F("radio hardware is not responding!!"));
+     Serial.println(F("Wireless hardware is not responding!!"));
      while (1) {} // hold in infinite loop
     }
-    Wireless.setPALevel(RF24_PA_LOW); 
+    Wireless.setPALevel(RF24_PA_LOW);
     Wireless.setDataRate(RF24_250KBPS);
     Wireless.enableDynamicPayloads();
     Wireless.enableAckPayload(); ///< Enable custom payloads on the acknowledge packets. Ack payloads are a handy way to return data back to senders without manually changing the radio modes on both units.
@@ -91,7 +91,7 @@ void loop()
 
 void updateCommand()
 { // so you can see that new data is being sent
-    //Command.TurnOnPump_B1 = random(0,2);  //Generate random bool: 0 or 1. The max limit is exlusive!
+    //Command.TurnOnPump_B1 = random(0,2);  //Generate random bool: 0 or 1. The max limit is exclusive!
     //Command.TurnOnPump_B2 = random(0,2);
     Command.StopWeightBucket_B1 = random(400, 500) / 100.0;
     Command.StopWeightBucket_B2 = random(400, 500) / 100.0;

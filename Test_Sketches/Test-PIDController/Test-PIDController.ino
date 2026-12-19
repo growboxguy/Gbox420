@@ -1,7 +1,7 @@
-/********************************************************
- * PID Basic Example
- * Reading analog input 0 to control analog PWM output 3
- ********************************************************/
+//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//Sketch for testing: PID controller
+//Target (A1) and feedback (A2) are read from potentiometers, the PID output is sent as PWM on pin 9
+//Serial commands for tuning: q/a: Kp +/-, w/s: Ki +/-, e/d: Kd +/-
 
 #include <PID_v1.h>
 

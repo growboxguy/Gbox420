@@ -43,7 +43,12 @@ void setup()
     Serial.println();
     Serial.println();
     Serial.println(F("Setting up the wireless receiver..."));
-    Wireless.begin();
+    if (!Wireless.begin())
+    {
+        Serial.println(F("Wireless hardware is not responding!!"));
+        while (true)
+            ; // hold in infinite loop
+    }
     Wireless.setDataRate(RF24_250KBPS);
     Wireless.setCRCLength(RF24_CRC_16);   ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
     Wireless.setPALevel(RF24_PA_MAX);     ///< RF24_PA_MIN=-18dBm, RF24_PA_LOW=-12dBm, RF24_PA_HIGH=-6dBm, and RF24_PA_MAX=0dBm.
@@ -145,10 +150,10 @@ void loop()
         NextSequenceID = HempyMessage::Module1Response; ///< Reset back to the first response
         if (Debug)
         {
-            logToSerials(F("Message timeout"), true, 0);
+            Serial.println(F("Message timeout"));
         }
         Wireless.flush_tx(); ///< Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
-        updateAckData()
+        updateAckData();
     }
 }
 
@@ -168,7 +173,7 @@ void updateAckData()
     }
     Wireless.flush_tx(); ///< Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
 
-    switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
+    switch (NextSequenceID) // based on the NextSequenceID load the next response into the Acknowledgement buffer
     {
     case HempyMessage::Module1Response:
         Wireless.writeAckPayload(1, &Module1ResponseToSend, PayloadSize);

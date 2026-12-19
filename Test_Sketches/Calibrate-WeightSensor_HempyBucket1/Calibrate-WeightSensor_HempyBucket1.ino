@@ -1,5 +1,5 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
-//Sketch for calibrating the weight sensors for the Hempy module - Hempy Bucket 1 and Waste Reservoir 1 
+//Sketch for calibrating the weight sensors for the Hempy module - Hempy Bucket 1 and Waste Reservoir 1
 
 #include "HX711.h"
 
@@ -13,7 +13,7 @@ const byte WeightWR1_SCK = A1; //Waste Reservoir 1 - HX711 weight sensor SCK pin
 const float WeightB1_CalibrationWeight = 10.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 const float WeightWR1_CalibrationWeight = 10.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 
-//Initial calibration values, once the calibration you can update these values and change CalibrationComplete to true
+//Initial calibration values, once the calibration is done you can update these values and change CalibrationComplete to true
 bool CalibrationComplete = false; //Set this to true to skip the calibration and use the Offset and Scale values defined in the sketch
 long WeightB1_Offset = 378161;
 float WeightB1_Scale = -21484.20;

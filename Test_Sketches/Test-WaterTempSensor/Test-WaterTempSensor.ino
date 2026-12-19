@@ -25,11 +25,17 @@ void setup()
 }
 
 void loop()
-{ //Read data and store it to variables hum and temp
+{ //Read the water temperature
   TempSensor.requestTemperatures();
   TempC = TempSensor.getTempCByIndex(0);
   TempF = TempSensor.getTempFByIndex(0);
-  //Print temp and humidity values to serial monitor
+  if (TempC == DEVICE_DISCONNECTED_C)
+  {
+    Serial.println(F("Failed to read from the DS18B20 sensor, check wiring"));
+    delay(2000);
+    return;
+  }
+  //Print the temperature values to the serial monitor
   Serial.print(F("Temp(°C): "));
   Serial.print(TempC);
   Serial.print(F(", Temp(°F): "));

@@ -6,12 +6,12 @@ const byte Relay1OutPin = 52; //Power relay Port 1 - Aeroponics solenoid
 const byte Relay2OutPin = 53; //Power relay Port 2 - Aeroponics high pressure pump
 
 //Global variables
-byte AeroInterval = 1;              //Aeroponics - Spray every minutes
+byte AeroInterval = 1;              //Aeroponics - Spray every X minutes
 byte AeroDuration = 10;             //Aeroponics - Spray time in seconds
 uint32_t AeroPumpTimeout = 5;       // Aeroponics - Self priming time in seconds
 uint32_t AeroSprayTimer = millis(); //Aeroponics - Spray cycle timer - https://www.arduino.cc/reference/en/language/functions/time/millis/
 uint32_t AeroPumpTimer = millis();  //Aeroponics - Pump cycle timer
-bool AeroSolenoidOn = false;        //Aeroponics - Spray state, set to true to spay at power on
+bool AeroSolenoidOn = false;        //Aeroponics - Spray state, set to true to spray at power on
 bool AeroPumpOn = false;            //Aeroponics - High pressure pump state
 
 void setup()
@@ -26,7 +26,7 @@ void setup()
 
   logToSerials(F("Starting aero cycle. Spraying every "), false);
   logToSerials(AeroInterval, false);
-  logToSerials(F(" minutes, for  "), false);
+  logToSerials(F(" minutes, for "), false);
   logToSerials(AeroDuration, false);
   logToSerials(F(" seconds."), true);
 }
@@ -34,7 +34,7 @@ void setup()
 void loop()
 { // put your main code here, to run repeatedly:
   checkAero();
-  delay(500); //delay 15 seconds
+  delay(500); //check the timers twice a second
 }
 
 void checkAero()
@@ -89,7 +89,7 @@ void checkRelays()
     digitalWrite(Relay2OutPin, HIGH);
 }
 
-template <class logLine> //fuction template: logToSerials can take any parameter type (int,float,bool,char..) https://en.cppreference.com/w/cpp/language/function_template
+template <class logLine> //function template: logToSerials can take any parameter type (int,float,bool,char..) https://en.cppreference.com/w/cpp/language/function_template
 void logToSerials(logLine ToPrint, bool breakLine)
 {
   if (breakLine)

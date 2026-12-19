@@ -45,7 +45,7 @@ void loop()
 
 time_t getNtpTime()
 {
-  long LastRefresh = millis();
+  unsigned long LastRefresh = millis();
   time_t NTPResponse = 0;
   Serial.print(F("Waiting for NTP time (30sec timeout)..."));
   while (NTPResponse == 0 && millis() - LastRefresh < 30000)

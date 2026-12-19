@@ -39,11 +39,11 @@ void setup()
   Serial.print(F("WebServer starting.."));
   while (!ESPLink.Sync())
   {
-    Serial.print(".");
-    Serial3.print(".");
+    Serial.print(F("."));
+    Serial3.print(F("."));
     delay(500);
   };
-  Serial.println("ready");
+  Serial.println(F("ready"));
 
   Mqtt.connectedCb.attach(mqttConnected);
   Mqtt.disconnectedCb.attach(mqttDisconnected);
@@ -54,7 +54,7 @@ void setup()
   Mqtt.lwt(MqttPath, MqttLwtMessage, 0, 1); //(topic,message,QoS[only 0 supported],retain)
   Mqtt.setup();
   Serial.println(F("MQTT initializing.."));
-  delay(5000); //gie 5seconds for MQTT to connect
+  delay(5000); //give 5 seconds for MQTT to connect
 }
 
 void loop()
@@ -89,7 +89,7 @@ void mqttPublish()
   memset(&MqttPath[0], 0, sizeof(MqttPath)); //reset variable to store the Publish to path
   strcat(MqttPath, MqttTopic);
   Serial.print(PublishedCounter);
-  Serial.print(". publish to: ");
+  Serial.print(F(". publish to: "));
   Serial.print(MqttPath);
   Serial.print(" - ");
   Serial.println(WebMessage);
@@ -139,7 +139,7 @@ void mqttReceived(void *response)
   } //expects float parameter
   else if (strstr(topic, MqttString) != NULL)
   {
-    setMqttSting(data);
+    setMqttString(data);
   } //expects char array parameter
 }
 
@@ -177,11 +177,11 @@ void setAeroMaxPressure(float MaxPressure)
   Serial.println(MaxPressure);
 }
 
-void setBrightness(int brigtness)
+void setBrightness(int brightness)
 {
-  LightBrightness = brigtness;
+  LightBrightness = brightness;
   Serial.print(F("Brightness: "));
-  Serial.println(brigtness);
+  Serial.println(brightness);
 }
 
 void setLightOnOff(bool isLightOn)
@@ -193,11 +193,11 @@ void setLightOnOff(bool isLightOn)
     Serial.println(F("Fake light turned OFF"));
 }
 
-void setMqttSting(char *StringToSet)
+void setMqttString(char *StringToSet)
 {
   memset(&TestString[0], 0, sizeof(TestString));
   strcpy(TestString, StringToSet);
-  Serial.print("Word of the day is: ");
+  Serial.print(F("Word of the day is: "));
   Serial.println(StringToSet);
 }
 
@@ -210,10 +210,10 @@ void setFanSpeed(int FanSpeed)
   }
   else if (FanSpeed == 1)
   {
-    Serial.println(F("Fake Internal fan Medium"));
+    Serial.println(F("Fake Internal fan Low"));
   }
   else if (FanSpeed == 0)
   {
-    Serial.println(F("Fake Internal fan Low"));
+    Serial.println(F("Fake Internal fan Off"));
   }
 }

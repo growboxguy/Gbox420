@@ -5,26 +5,26 @@
 const int BuzzerOutPin = 2;      ///< Port connecting the + side of the buzzer, over a minimum 200ohm resistor
 const int BuiltInLEDOutPin = 13; ///< LED feedback when a sound note is played
 
-//Global constants
-const int c = 261;
-const int d = 294;
-const int e = 329;
-const int f = 349;
-const int g = 391;
-const int gS = 415;
-const int a = 440;
-const int aS = 455;
-const int b = 466;
-const int cH = 523;
-const int cSH = 554;
-const int dH = 587;
-const int dSH = 622;
-const int eH = 659;
-const int fH = 698;
-const int fSH = 740;
-const int gH = 784;
-const int gSH = 830;
-const int aH = 880;
+//Global constants - note frequencies (Hz)
+const int Note_c = 261;
+const int Note_d = 294;
+const int Note_e = 329;
+const int Note_f = 349;
+const int Note_g = 391;
+const int Note_gS = 415;
+const int Note_a = 440;
+const int Note_aS = 455;
+const int Note_b = 466;
+const int Note_cH = 523;
+const int Note_cSH = 554;
+const int Note_dH = 587;
+const int Note_dSH = 622;
+const int Note_eH = 659;
+const int Note_fH = 698;
+const int Note_fSH = 740;
+const int Note_gH = 784;
+const int Note_gSH = 830;
+const int Note_aH = 880;
 
 void setup()
 {
@@ -45,14 +45,14 @@ void loop()
   secondSection();
 
   //Variant 1
-  beep(f, 250);
-  beep(gS, 500);
-  beep(f, 350);
-  beep(a, 125);
-  beep(cH, 500);
-  beep(a, 375);
-  beep(cH, 125);
-  beep(eH, 650);
+  beep(Note_f, 250);
+  beep(Note_gS, 500);
+  beep(Note_f, 350);
+  beep(Note_a, 125);
+  beep(Note_cH, 500);
+  beep(Note_a, 375);
+  beep(Note_cH, 125);
+  beep(Note_eH, 650);
 
   delay(500);
 
@@ -60,14 +60,14 @@ void loop()
   secondSection();
 
   //Variant 2
-  beep(f, 250);
-  beep(gS, 500);
-  beep(f, 375);
-  beep(cH, 125);
-  beep(a, 500);
-  beep(f, 375);
-  beep(cH, 125);
-  beep(a, 650);
+  beep(Note_f, 250);
+  beep(Note_gS, 500);
+  beep(Note_f, 375);
+  beep(Note_cH, 125);
+  beep(Note_a, 500);
+  beep(Note_f, 375);
+  beep(Note_cH, 125);
+  beep(Note_a, 650);
 
   Serial.println(F("Wait a minute before replaying the song..."));
   delay(60000);
@@ -85,52 +85,52 @@ void beep(int note, int duration)
 
 void firstSection()
 {
-  beep(a, 500);
-  beep(a, 500);
-  beep(a, 500);
-  beep(f, 350);
-  beep(cH, 150);
-  beep(a, 500);
-  beep(f, 350);
-  beep(cH, 150);
-  beep(a, 650);
+  beep(Note_a, 500);
+  beep(Note_a, 500);
+  beep(Note_a, 500);
+  beep(Note_f, 350);
+  beep(Note_cH, 150);
+  beep(Note_a, 500);
+  beep(Note_f, 350);
+  beep(Note_cH, 150);
+  beep(Note_a, 650);
 
   delay(500);
 
-  beep(eH, 500);
-  beep(eH, 500);
-  beep(eH, 500);
-  beep(fH, 350);
-  beep(cH, 150);
-  beep(gS, 500);
-  beep(f, 350);
-  beep(cH, 150);
-  beep(a, 650);
+  beep(Note_eH, 500);
+  beep(Note_eH, 500);
+  beep(Note_eH, 500);
+  beep(Note_fH, 350);
+  beep(Note_cH, 150);
+  beep(Note_gS, 500);
+  beep(Note_f, 350);
+  beep(Note_cH, 150);
+  beep(Note_a, 650);
 
   delay(500);
 }
 
 void secondSection()
 {
-  beep(aH, 500);
-  beep(a, 300);
-  beep(a, 150);
-  beep(aH, 500);
-  beep(gSH, 325);
-  beep(gH, 175);
-  beep(fSH, 125);
-  beep(fH, 125);
-  beep(fSH, 250);
+  beep(Note_aH, 500);
+  beep(Note_a, 300);
+  beep(Note_a, 150);
+  beep(Note_aH, 500);
+  beep(Note_gSH, 325);
+  beep(Note_gH, 175);
+  beep(Note_fSH, 125);
+  beep(Note_fH, 125);
+  beep(Note_fSH, 250);
 
   delay(325);
 
-  beep(aS, 250);
-  beep(dSH, 500);
-  beep(dH, 325);
-  beep(cSH, 175);
-  beep(cH, 125);
-  beep(b, 125);
-  beep(cH, 250);
+  beep(Note_aS, 250);
+  beep(Note_dSH, 500);
+  beep(Note_dH, 325);
+  beep(Note_cSH, 175);
+  beep(Note_cH, 125);
+  beep(Note_b, 125);
+  beep(Note_cH, 250);
 
   delay(350);
 }

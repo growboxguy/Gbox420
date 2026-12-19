@@ -13,7 +13,7 @@ const byte WeightSensor2_SCK = 8;
 const float WeightSensor1_CalibrationWeight = 7.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 const float WeightSensor2_CalibrationWeight = 7.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 
-//Initial calibration values, once the calibration you can update these values and change CalibrationComplete to true
+//Initial calibration values, once the calibration is done you can update these values and change CalibrationComplete to true
 bool CalibrationComplete = false; //Set this to true to skip the calibration and use the Offset and Scale values defined in the sketch
 long WeightSensor1_Offset = 378161;
 float WeightSensor1_Scale = -21484.20;

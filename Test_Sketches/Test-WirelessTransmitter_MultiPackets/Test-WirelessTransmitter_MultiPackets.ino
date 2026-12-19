@@ -1,5 +1,5 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
-//Sketch for testing: Sending a control message from an Arduino Mega and nRF24L01+, then reading the Acknowledgement response message
+//Sketch for testing: Sending a control message from an Arduino Nano (or Mega) and nRF24L01+, then reading the Acknowledgement response message
 //Based on: https://forum.arduino.cc/index.php?topic=421081.0
 
 #include <SPI.h>
@@ -45,7 +45,12 @@ void setup()
     Serial.println();
     Serial.println();
     Serial.println(F("Setting up the wireless transmitter..."));
-    Wireless.begin();
+    if (!Wireless.begin())
+    {
+        Serial.println(F("Wireless hardware is not responding!!"));
+        while (true)
+            ; // hold in infinite loop
+    }
     Wireless.setDataRate(RF24_250KBPS);
     Wireless.setCRCLength(RF24_CRC_16);           ///< RF24_CRC_8 for 8-bit or RF24_CRC_16 for 16-bit
     Wireless.setPALevel(RF24_PA_MAX);             ///< RF24_PA_MIN=-18dBm, RF24_PA_LOW=-12dBm, RF24_PA_HIGH=-6dBm, and RF24_PA_MAX=0dBm.
@@ -87,7 +92,7 @@ void updateFakeData()
 HempyMessage sendCommand(void *CommandToSend)
 {
     HempyMessage SequenceIDToSend = ((CommonTemplate *)CommandToSend)->SequenceID;
-    HempyMessage ReceivedSequenceID = NULL;
+    HempyMessage ReceivedSequenceID = static_cast<HempyMessage>(0); //0: no response received. NULL cannot be assigned to an enum
     if (Debug)
     {
         Serial.print(F("Sending SequenceID: "));

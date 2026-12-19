@@ -15,7 +15,7 @@ void setup()
 
 void loop()
 {
-  bool isLightOn = !digitalRead(DigitalPin); // read the input pin: 1- light detected , light detected. Had to invert(!) signal from the sensor to make more sense.
+  bool isLightOn = !digitalRead(DigitalPin); // read the input pin. The sensor output is inverted, flipped with ! so that true = light detected
   if (isLightOn)
     Serial.println(F("Light detected"));
   else

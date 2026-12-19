@@ -7,6 +7,7 @@
 #include <RF24.h>
 #include <printf.h>
 
+//The SPI pins (MOSI, MISO, SCK) are fixed in hardware, they are only listed here for reference
 const byte CSN_PIN = 9;
 const byte CE_PIN = 10;
 const byte MOSI_PIN = 11;
@@ -28,7 +29,10 @@ void setup()
     Serial.println(F("  If the numbers are mostly 0x00 or 0xff it means that the Arduino is not"));
     Serial.println(F("  communicating with the nRF24"));
     Serial.println();
-    radio.begin();
+    if (!radio.begin())
+    {
+        Serial.println(F("nRF24 hardware is not responding, check the wiring!"));
+    }
     radio.printDetails();
     Serial.println();
     Serial.println();

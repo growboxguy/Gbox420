@@ -8,7 +8,7 @@
 char WebMessage[512];
 
 //Global constants
-const char PushingBoxEmailAlertID[] = "vC5244859A2453AA"; //UPDATE THIS to your PushingBox email alert scenario`s DeviceID
+const char PushingBoxEmailAlertID[] = "YOUR_PUSHINGBOX_DEVICE_ID"; //UPDATE THIS to your PushingBox email alert scenario`s DeviceID
 
 // Component initialization
 ELClient ESPLink(&Serial3);     //ESP-link. Both SLIP and debug messages are sent to ESP over Serial3
@@ -38,7 +38,7 @@ void ResetWebServer(void)
     Serial3.print(".");
     delay(500);
   };
-  RestAPI.begin("api.pushingbox.com"); //Pre-setup relay to Google Sheets
+  RestAPI.begin("api.pushingbox.com"); //Connect to the PushingBox API
   Serial.println("WebServer started");
 }
 
