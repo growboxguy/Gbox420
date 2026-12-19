@@ -7,11 +7,11 @@
 #include "PressurePump.h"
 
 ///< Aeroponics tote with pressure tank
-class Aeroponics_Tank : public Common
+class Aeroponics : public Common
 {
 public:
   // Constructor with SpraySolenoidClosingDelay as a reference
-  Aeroponics_Tank(const __FlashStringHelper *Name,
+  Aeroponics(const __FlashStringHelper *Name,
                   Module *Parent,
                   Settings::AeroponicsSettings *DefaultSettings, ///< Pointer to settings
                   PressurePump *Pump,                            ///< Reference to PressurePump

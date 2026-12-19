@@ -1,18 +1,23 @@
+/*! \file
+ *  \brief     Implementation of the HempyBucket class, documented in HempyBucket.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "HempyBucket.h"
 
 HempyBucket::HempyBucket(const __FlashStringHelper *Name, Module *Parent, Settings::HempyBucketSettings &DefaultSettings, WeightSensor &BucketWeightSensor, WaterPump &BucketPump)
     : Common(Name),
-      Parent(Parent),
-      BucketWeightSensor(BucketWeightSensor),
-      BucketPump(BucketPump),
       DisabledState(DefaultSettings.DisabledState),
       EvaporationTarget(DefaultSettings.EvaporationTarget),
       DrainTargetWeight(DefaultSettings.DrainTargetWeight),
       WateringIncrement(DefaultSettings.WateringIncrement),
       StartWeight(DefaultSettings.StartWeight),
       MaxWeight(DefaultSettings.MaxWeight),
+      DrainWaitTime(DefaultSettings.DrainWaitTime),
       WateringTimeLimit(DefaultSettings.WateringTimeLimit),
-      DrainWaitTime(DefaultSettings.DrainWaitTime)
+      Parent(Parent),
+      BucketWeightSensor(BucketWeightSensor),
+      BucketPump(BucketPump)
 {
   DryWeight = DefaultSettings.StartWeight; // Until first watering use StartWeight. After watering DryWeight is calculated from WetWeight - EvaporationTarget
   WetWeight = DryWeight + DefaultSettings.EvaporationTarget;
@@ -30,34 +35,22 @@ HempyBucket::HempyBucket(const __FlashStringHelper *Name, Module *Parent, Settin
   logToSerials(F("Hempy bucket ready"), true, 3);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void HempyBucket::report(bool FriendlyFormat)
+void HempyBucket::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"D\":\""));
-  strcat(LongMessage, getDryWeightText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"W\":\""));
-  strcat(LongMessage, getWetWeightText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"M\":\""));
-  strcat(LongMessage, getMaxWeightText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"WI\":\""));
-  strcat(LongMessage, getWateringIncrementText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"ET\":\""));
-  strcat(LongMessage, getEvaporationTargetText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"DT\":\""));
-  strcat(LongMessage, getDrainTargetWeightText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"DW\":\""));
-  strcat(LongMessage, getDrainWaitTimeText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, getStateText());
+  appendField(F("D"), getDryWeightText());
+  appendField(F("W"), getWetWeightText());
+  appendField(F("M"), getMaxWeightText());
+  appendField(F("WI"), getWateringIncrementText());
+  appendField(F("ET"), getEvaporationTargetText());
+  appendField(F("DT"), getDrainTargetWeightText());
+  appendField(F("DW"), getDrainWaitTimeText());
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
 }
 
 void HempyBucket::refresh_Sec()
 {
-  Common::refresh_Sec();
   if (State == HempyStates::WATERING || State == HempyStates::DRAINING)
   {
     updateState(State);
@@ -81,7 +74,6 @@ void HempyBucket::refresh_Sec()
 
 void HempyBucket::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   updateState(State);
 }
 
@@ -89,25 +81,29 @@ void HempyBucket::updateState(HempyStates NewState)
 {
   HempyStates TargetState = NewState;
   bool ProcessUpdate = true;
+  StateWeight = BucketWeightSensor.readWeight(); // Read the bucket weight once, used for the state transitions and reporting. A missing sensor would block 500 ms on every read
 
   while (ProcessUpdate)
   {
-    ProcessUpdate = false;                         ///< Ensure update is processed once, unless the state changes again during the function execution
-    bool ChangeDetected = (State != TargetState);  ///< Detect if the state is changing
-    StateWeight = BucketWeightSensor.readWeight(); // Store the bucket weight before processing the state logic, used for state transitions and reporting
+    ProcessUpdate = false;                        // Ensure update is processed once, unless the state changes again during the function execution
+    bool ChangeDetected = (State != TargetState); // Detect if the state is changing
 
     if (ChangeDetected)
     {
-      memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable,  then print exaple Bucket1 state: DRAINING -> IDLE
-      strcat(LongMessage, getName(F("state: ")));
-      strcat(LongMessage, toText_hempyState(State));
-      strcat_P(LongMessage, (PGM_P)F(" -> "));
-      strcat(LongMessage, toText_hempyState(TargetState));
-      logToSerials(&LongMessage, true, 3);
+      strlcpy(LongMessage, getName(F("state: ")), LongMessageLength); // Example: Bucket1 state: DRAINING -> IDLE
+      strlcat(LongMessage, toText_hempyState(State), LongMessageLength);
+      strlcat_P(LongMessage, PSTR(" -> "), LongMessageLength);
+      strlcat(LongMessage, toText_hempyState(TargetState), LongMessageLength);
+      logToSerials(LongMessage, true, 3);
 
       State = TargetState;
       StateTimer = millis();
       DisabledState = (State == HempyStates::DISABLED);
+      if (State == HempyStates::IDLE || State == HempyStates::DISABLED || State == HempyStates::DRY)
+      {
+        DrainTracker = 0.0; // A watering that ended or was interrupted must not leave its partial results for the next one
+        WateringTimer = 0;
+      }
     }
 
     switch (State)
@@ -119,7 +115,7 @@ void HempyBucket::updateState(HempyStates NewState)
     case HempyStates::DRY:
       if (ChangeDetected)
         BucketPump.stopPump(true);
-      if (StateWeight >= WetWeight) ///< If the bucket has been refilled manually, go back to IDLE
+      if (StateWeight >= WetWeight) // If the bucket has been refilled manually, go back to IDLE
       {
         TargetState = HempyStates::IDLE;
         ProcessUpdate = true;
@@ -144,24 +140,22 @@ void HempyBucket::updateState(HempyStates NewState)
       }
 
       // 1. Check for Target Weight Increment Reached
-      if (StateWeight >= WateringTargetWeight) ///< Target overflow's worth of water was added, wait for it to drain
+      if (StateWeight >= WateringTargetWeight) // Target overflow's worth of water was added, wait for it to drain
       {
         WateringTimer = WateringTimer + (millis() - StateTimer);
         TargetState = HempyStates::DRAINING;
         ProcessUpdate = true;
       }
       // 2. Check for Timeout or Pump Failure
-      else if ((WateringTimer + (millis() - StateTimer) > ((uint32_t)WateringTimeLimit * 1000) || BucketPump.getState() == WaterPumpStates::DISABLED)) ///< Watering failed if: Timeout or pump failed
+      else if ((WateringTimer + (millis() - StateTimer) > ((uint32_t)WateringTimeLimit * 1000) || BucketPump.getState() == WaterPumpStates::DISABLED)) // Watering failed if: Timeout or pump failed
       {
         TargetState = HempyStates::DRY;
-        WateringTimer = 0; // Reset watering timer
         ProcessUpdate = true;
       }
       // 3. Check for Max Weight safety limit
-      else if (StateWeight >= MaxWeight) // the maximum weight was reached without reaching drain target
+      else if (StateWeight >= MaxWeight) // The maximum weight was reached without reaching drain target
       {
         TargetState = HempyStates::IDLE;
-        WateringTimer = 0; // Reset watering time
         ProcessUpdate = true;
       }
       break;
@@ -171,29 +165,27 @@ void HempyBucket::updateState(HempyStates NewState)
         BucketPump.stopPump();
         DrainStartWeight = StateWeight; // Store the bucket weight at the start of the draining cycle, used to detect when the water has been drained
       }
-      if (millis() - StateTimer > ((uint32_t)DrainWaitTime * 1000)) ///< Waiting for the water to drain
+      if (millis() - StateTimer > ((uint32_t)DrainWaitTime * 1000)) // Waiting for the water to drain
       {
-        if(Debug)
+        DrainTracker += DrainStartWeight - StateWeight; // Store the weight change
+        if (Debug)
         {
           logToSerials(F("Drained:"), false, 3);
-          logToSerials(DrainTracker,false, 1);
+          logToSerials(toText(DrainTracker), false, 1);
           logToSerials(F("/"), false, 0);
-          logToSerials(DrainTargetWeight,true, 0);
-        }        
-        DrainTracker += DrainStartWeight - StateWeight;  ///< Store the weight change
+          logToSerials(toText(DrainTargetWeight), true, 0);
+        }
         if (DrainTracker >= DrainTargetWeight) // Check if target overflow weight is reached -> Watering completed
         {
-          WetWeight = BucketWeightSensor.getWeight(); ///< Measure the current weight of the bucket (wet weight)
-          DryWeight = WetWeight - EvaporationTarget;  ///< Calculate the next watering weight
-          if (DryWeight < StartWeight)                ///< Ensure the calculated DryWeight is not less than the user-configured StartWeight
-            DryWeight = StartWeight;                  ///< Use the StartWeight from the UI as the minimum threshold
-          DrainTracker = 0.0;                     ///< Reset the drain start weight for the next cycle
-          WateringTimer = 0;                          ///< Reset the watering time for the next cycle
-          TargetState = HempyStates::IDLE;
+          WetWeight = BucketWeightSensor.getWeight(); // Measure the current weight of the bucket (wet weight)
+          DryWeight = WetWeight - EvaporationTarget;  // Calculate the next watering weight
+          if (DryWeight < StartWeight)                // Ensure the calculated DryWeight is not less than the user-configured StartWeight
+            DryWeight = StartWeight;                  // Use the StartWeight from the UI as the minimum threshold
+          TargetState = HempyStates::IDLE;            // DrainTracker and WateringTimer are reset when the IDLE state starts
         }
         else
         {
-          TargetState = HempyStates::WATERING; ///< Continue watering
+          TargetState = HempyStates::WATERING; // Continue watering
         }
         ProcessUpdate = true;
       }
@@ -202,13 +194,13 @@ void HempyBucket::updateState(HempyStates NewState)
   }
 }
 
-void HempyBucket::disable() ///< Takes time, do not call directly from an interrupt (ESP-link website would timeout)
+void HempyBucket::disable() // Takes time: applying the state reads the weight sensor and switches the pump
 {
   if (State != HempyStates::DISABLED)
   {
     updateState(HempyStates::DISABLED);
-    Parent->addToLog(getName(getStateText(true)));
-    Parent->getSoundObject()->playOffSound();
+    logToSerials(getName(getStateText(true)), true, 1);
+    playSound(false);
   }
 }
 
@@ -221,9 +213,9 @@ void HempyBucket::startWatering()
 {
   if (State != HempyStates::WATERING && State != HempyStates::DRAINING)
   {
-    Parent->addToLog(getName(F("watering")));
+    logToSerials(getName(F("watering")), true, 1);
     updateState(HempyStates::WATERING);
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -237,8 +229,8 @@ void HempyBucket::stopWatering()
   if (State != HempyStates::IDLE)
   {
     updateState(HempyStates::IDLE);
-    Parent->addToLog(getName(F("stopped")));
-    Parent->getSoundObject()->playOnSound();
+    logToSerials(getName(F("stopped")), true, 1);
+    playSound(true);
   }
 }
 
@@ -252,7 +244,7 @@ void HempyBucket::setMaxWeight(float Weight)
   if (MaxWeight != Weight)
   {
     MaxWeight = Weight;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -262,7 +254,7 @@ void HempyBucket::setEvaporationTarget(float newEvaporationTarget)
   {
     DryWeight = max(StartWeight, WetWeight - newEvaporationTarget);
     EvaporationTarget = newEvaporationTarget;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -283,7 +275,7 @@ void HempyBucket::setDrainTargetWeight(float Weight)
   if (DrainTargetWeight != Weight)
   {
     DrainTargetWeight = Weight;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -304,7 +296,7 @@ void HempyBucket::setDrainWaitTime(uint16_t Seconds)
   if (DrainWaitTime != Seconds)
   {
     DrainWaitTime = Seconds;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -347,8 +339,8 @@ void HempyBucket::setStartWeight(float Weight)
   if (StartWeight != Weight)
   {
     DryWeight = Weight;   // Reset dry weight - next watering will re-calculate it (WetWeight-EvaporationTarget)
-    StartWeight = Weight; // Store the value in EEPROM
-    Parent->getSoundObject()->playOnSound();
+    StartWeight = Weight; // Stored setting, saved to the EEPROM
+    playSound(true);
   }
 }
 
@@ -403,7 +395,7 @@ void HempyBucket::setWateringIncrement(float Weight)
   if (WateringIncrement != Weight)
   {
     WateringIncrement = Weight;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -427,7 +419,13 @@ char *HempyBucket::getWateringIncrementText(bool FriendlyFormat)
 void HempyBucket::tareDryWetWeight()
 {
   DryWeight = StartWeight;
-  WetWeight = MaxWeight; // Actual wet weighht will be measured at the next watering
+  WetWeight = MaxWeight; // Actual wet weight will be measured at the next watering
   logToSerials(getName(F("Dry/Wet tared")), true, 3);
-  Parent->getSoundObject()->playOnSound();
+  playSound(true);
+}
+
+void HempyBucket::playSound(bool On)
+{
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }

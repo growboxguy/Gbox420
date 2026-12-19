@@ -1,48 +1,79 @@
+/*! \file
+ *  \brief     Hempy module: an autonomous module with an Arduino Nano that supports two Hempy buckets
+ *  \details   Responsible for setting up the components attached to the module (weight sensors, pumps),
+ *             updating their statuses and reporting it to the Main module wirelessly.
+ *             Listens and reacts to wireless commands from the Main module.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
-///< This class represents an autonomous module with an Arduino Nano, like the Aeroponics or Hempy bucket modules
-///< Responsible for setting the components attached to the module (Temp, weight, ph...sensors),
-///< updating their statuses and reporting it to the Main module wirelessly
-///< Listens and reacts to wireless commands from the main module
-
-#include <RF24.h>  // https://github.com/maniacbug/RF24
+#include <RF24.h> // https://github.com/nRF24/RF24
 #include "../Components/420Common.h"
 #include "../Components/420Module.h"
 #include "../WirelessCommands_Hempy.h"
 
-///< forward declaration
-
+// forward declaration
 class Sound;
 class WeightSensor;
 class WaterPump;
 class HempyBucket;
-extern RF24 Wireless;
+extern RF24 Wireless; ///< The nRF24L01+ wireless transceiver, defined in the sketch
 
+/**
+  \brief Autonomous module supporting two Hempy buckets, controlled wirelessly by the Main module
+  \details The Main module is always the Transmitter. Every command is answered with a response that was pre-loaded
+  into the Acknowledgement (ACK) payload before the command arrived, so the response to a command is always the one
+  prepared after the previous command. The exchange starts and ends with a HempyReset message.
+*/
 class HempyModule : public Module
 {
 public:
-  ///< @param Name Pointer to the Name of the object, stored in Flash
-  ///< @param DefaultSettings A pointer to the default settings stuct loaded from EEPROM. Defined in Settings.h
+  /** \brief Constructor: creates the components, loads the stored settings and subscribes to the one and five second refresh queues
+   *  \param Name            Name of the object, stored in flash: F("..")
+   *  \param DefaultSettings Stored settings of the module, loaded from the EEPROM. Defined in Settings.h */
+  HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleSettings &DefaultSettings);
 
-  HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleSettings &DefaultSettings); ///< constructor
-  Sound *Sound1 = NULL;                                                                         ///< Pointer to a Piezo speaker - sound feedback
-  //DHTSensor *DHT1;          ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
-  WeightSensor *WeightB1 = NULL;
-  WeightSensor *WeightB2 = NULL;
-  HempyBucket *Bucket1 = NULL;
-  HempyBucket *Bucket2 = NULL;
-  WaterPump *Pump1 = NULL;
-  WaterPump *Pump2 = NULL;
-  void report(__attribute__((unused)) bool FriendlyFormat = false){};
-  void refresh_Sec();
-  void refresh_FiveSec();
-  //void refresh_Minute();
+  Sound *Sound1 = nullptr;           ///< Pointer to a Piezo speaker - sound feedback
+  WeightSensor *WeightB1 = nullptr;  ///< Weight sensor under Bucket 1
+  WeightSensor *WeightB2 = nullptr;  ///< Weight sensor under Bucket 2
+  HempyBucket *Bucket1 = nullptr;    ///< Watering logic of Bucket 1
+  HempyBucket *Bucket2 = nullptr;    ///< Watering logic of Bucket 2
+  WaterPump *Pump1 = nullptr;        ///< Pump watering Bucket 1
+  WaterPump *Pump2 = nullptr;        ///< Pump watering Bucket 2
+
+  void report() override {}                ///< Nothing to report: the components report themselves
+  void refresh_Sec() override;             ///< Drops a message exchange that stalled and reloads the first response
+  void refresh_FiveSec() override;         ///< Reports every component and updates the response sent to the Main module
+
+  /** \brief Processes a command received from the Main module
+   *  \param Command Pointer to the received message, the first byte is its SequenceID
+   *  \return true when the last command of the exchange was received, false otherwise */
   bool processCommand(void *Command);
-  void updateResponse();
+
+  void updateResponse(); ///< Updates the status values in the responses sent to the Main module
+
+  /** \brief Loads the response that is sent back to the next command into the ACK buffer of the radio
+   *  \param NewSequenceID SequenceID of the response to load */
   void updateAckData(HempyMessages NewSequenceID);
 
 private:
-  uint32_t LastMessageReceived = 0; //When was the last wireless message received
+  uint32_t LastMessageReceived = 0; ///< When was the last wireless message received
 
-protected:
+  /** \brief Processes the first command package of a bucket: requests, pump settings
+   *  \param Command  The received command
+   *  \param Bucket   The bucket the command is for
+   *  \param Weight   The weight sensor of the bucket
+   *  \param Pump     The pump of the bucket
+   *  \param Response The response with the confirmation flags, sent to the Main module */
+  void processBucketCommand1(const HempyBucketCommand1 *Command, HempyBucket *Bucket, WeightSensor *Weight, WaterPump *Pump, HempyBucketResponse1 &Response);
+
+  /** \brief Processes the second command package of a bucket: watering targets
+   *  \param Command The received command
+   *  \param Bucket  The bucket the command is for */
+  void processBucketCommand2(const HempyBucketCommand2 *Command, HempyBucket *Bucket);
+
+  void logModuleCommand(const HempyModuleCommand *Command);   ///< Logs the content of a module command to the serial output
+  void logBucketCommand1(const HempyBucketCommand1 *Command); ///< Logs the content of the first bucket command to the serial output
+  void logBucketCommand2(const HempyBucketCommand2 *Command); ///< Logs the content of the second bucket command to the serial output
 };

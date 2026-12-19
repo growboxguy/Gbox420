@@ -23,7 +23,6 @@ static const uint8_t MovingAverageDepth = 10;  ///< Number of historical reading
 ///< Global variables
 extern char LongMessage[LongMessageLength];  // Temporary storage array for assembling long messages (REST API - Google Sheets reporting)
 extern char ShortMessage[ShortMessageLength]; // Temporary storage array for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[WordLength];      // Buffer for storing the current time string in text format
 
 ///< nRF24L01+ wireless receiver
 static const uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano

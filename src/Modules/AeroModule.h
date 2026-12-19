@@ -12,7 +12,7 @@
 
 ///< forward declaration
 class Sound;
-class Aeroponics_Tank;
+class Aeroponics;
 class PressureSensor;
 class PressurePump;
 class WeightSensor;
@@ -28,9 +28,9 @@ public:
   Sound *Sound1 = NULL;                                                                             ///< Piezo speaker - sound feedback
   PressureSensor *Pres1 = NULL;                                                                     ///< Pressure sensor
   PressurePump *Pump1 = NULL;                                                                       ///< High pressure pump
-  Aeroponics_Tank *AeroT1 = NULL;                                                                   ///< Logic to control the Aeroponics system with a pressure tank
+  Aeroponics *Aero1 = NULL;                                                                   ///< Logic to control the Aeroponics system with a pressure tank
   WeightSensor *Weight1;                                                                            ///< Tote weight sensor
-  void report(__attribute__((unused)) bool FriendlyFormat = false){};
+  void report(){};
   void refresh_Sec();
   void refresh_FiveSec();
   //void refresh_Minute();
