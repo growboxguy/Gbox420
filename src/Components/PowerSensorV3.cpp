@@ -1,120 +1,55 @@
+/*! \file
+ *  \brief     Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "PowerSensorV3.h"
 
-PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort) : Common(Name), Parent(Parent)
+PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort)
+    : Common(Name),
+      PowerSensor(*SerialPort)
 {
-  Sensor = new Bonezegei_PZEM004T(*SerialPort);
+  SerialPort->begin(9600);
+  SerialPort->setTimeout(150);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
-  logToSerials(F("PowerSensorV3 ready"), true, 3);
 }
 
 void PowerSensorV3::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
-  Voltage = Sensor->getVoltage();     ///< AC Voltage (V)
-  Current = Sensor->getCurrent();     ///< Current (A)
-  Power = Sensor->getPower();         ///< Actual power usage (W)
-  Energy = Sensor->getEnergy();       ///< Total power consumption (kWh)
-  Frequency = Sensor->getFrequency(); ///< Frequency (hz)
-  PowerFactor = Sensor->getPowerFactor();      ///< Power factor
-}
-
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void PowerSensorV3::report(bool FriendlyFormat)
-{
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"P\":\""));
-  strcat(LongMessage, getPowerText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"E\":\""));
-  strcat(LongMessage, getEnergyText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"V\":\""));
-  strcat(LongMessage, getVoltageText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"C\":\""));
-  strcat(LongMessage, getCurrentText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"F\":\""));
-  strcat(LongMessage, getFrequencyText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"PF\":\""));
-  strcat(LongMessage, getPowerFactorText());
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
-}
-
-char *PowerSensorV3::getPowerText(bool FriendlyFormat)
-{
-  if (FriendlyFormat)
+  // Probe with a single read. The PZEM is powered by the mains it measures, so no voltage means
+  // no answer (or nothing to measure) and the other five reads would only wait for timeouts.
+  float NewVoltage = PowerSensor.getVoltage();
+  if (isnan(NewVoltage) || NewVoltage <= 0.0f)
   {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Power));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("W"));
-    return ReturnChar;
+    Voltage = Current = Power = Frequency = PowerFactor = NAN; // Reported as -1, Energy keeps its last total
+    return;
   }
-  else
-    return toText(Power);
+  Voltage = NewVoltage;
+  Current = PowerSensor.getCurrent();
+  Power = PowerSensor.getPower();
+  Energy = PowerSensor.getEnergy();
+  Frequency = PowerSensor.getFrequency();
+  PowerFactor = PowerSensor.getPowerFactor();
 }
 
-char *PowerSensorV3::getEnergyText(bool FriendlyFormat)
+void PowerSensorV3::report()
 {
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Energy));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("kWh"));
-    return ReturnChar;
-  }
-  else
-    return toText(Energy);
+  // The get...Text() functions all return ShortMessage: passing several of them to one snprintf() would print the
+  // last value six times. Each value is converted and copied into LongMessage before the next conversion.
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"P\":\"%s\""), (PGM_P)Name, getPowerText());
+  appendField(F("E"), getEnergyText());
+  appendField(F("V"), getVoltageText());
+  appendField(F("C"), getCurrentText());
+  appendField(F("F"), getFrequencyText());
+  appendField(F("PF"), getPowerFactorText());
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
 }
 
-char *PowerSensorV3::getVoltageText(bool FriendlyFormat)
-{
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Voltage));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("V"));
-    return ReturnChar;
-  }
-  else
-    return toText(Voltage);
-}
-
-char *PowerSensorV3::getCurrentText(bool FriendlyFormat)
-{
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Current));
-    if (FriendlyFormat)
-      strcat_P(ReturnChar, (PGM_P)F("A"));
-    return ReturnChar;
-  }
-  else
-    return toText(Current);
-}
-
-char *PowerSensorV3::getFrequencyText(bool FriendlyFormat)
-{
-  if (FriendlyFormat)
-  {
-    static char ReturnChar[MaxWordLength] = ""; ///< each call will overwrite the same variable
-    memset(&ReturnChar[0], 0, MaxWordLength);   ///< clear variable
-    strcat(ReturnChar, toText(Frequency));
-    strcat_P(ReturnChar, (PGM_P)F("Hz"));
-    return ReturnChar;
-  }
-  else
-    return toText(Frequency);
-}
-
-char *PowerSensorV3::getPowerFactorText()
-{
-  return toText(PowerFactor);
-}
+char *PowerSensorV3::getPowerText() { return toText(Power); }
+char *PowerSensorV3::getEnergyText() { return toText(Energy); }
+char *PowerSensorV3::getVoltageText() { return toText(Voltage); }
+char *PowerSensorV3::getCurrentText() { return toText(Current); }
+char *PowerSensorV3::getFrequencyText() { return toText(Frequency); }
+char *PowerSensorV3::getPowerFactorText() { return toText(PowerFactor); }

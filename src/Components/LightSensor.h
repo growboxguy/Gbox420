@@ -1,39 +1,45 @@
+/*! \file
+ *  \brief     LM393 light sensor with analog and digital output
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #pragma once
 
 #include "420Common.h"
 #include "420Module.h"
 #include "Lights.h"
 
-///< LM393 Light sensor
-
+/**
+  \brief LM393 light sensor with analog and digital output
+  \details Read every five seconds
+*/
 class LightSensor : virtual public Common
 {
 public:
-  LightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::LightSensorSettings *DefaultSettings, Lights *LightSource);
-  void refresh_FiveSec();
-  void report(bool FriendlyFormat = false);
-  void triggerCalibration();                 ///< Website signals to calibrate the Dark/Min/Max readings at the next refresh trigger
-  void getCalibrationReadings();             ///< Light reading at dark,0,10,20...100%
-  int getReading();                          ///< Light sensor analog feedback: 0(darkest) to 1023 (brightest)
-  char *getReadingText(bool FriendlyFormat); ///< returns the current light sensor reading
-  bool getDark();                            ///< Light sensor digital feedback: True(Dark) or False(Bright)
+  /** \brief Constructor: sets the input pins and subscribes to the report and five second refresh queues
+   *  \param Name            Name of the instance, stored in flash: F("..")
+   *  \param Parent          The module this component belongs to
+   *  \param DefaultSettings Stored settings of the sensor (digital and analog pins) */
+  LightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::LightSensorSettings *DefaultSettings);
+
+  void report() override;          ///< Log the last readings in JSON format
+  void refresh_FiveSec() override; ///< Takes a new reading
+  int getReading();                ///< Latest analog reading: 0 (darkest) to 1023 (brightest)
+  char *getReadingText();          ///< Latest analog reading as text (uses ShortMessage)
+  bool getDark();                  ///< Digital output: true = dark
+
+  /** \brief Digital output as text
+   *  \param UseWords true - "YES" / "NO", false - "1" / "0"
+   *  \return Pointer to a shared text buffer */
   char *getDarkText(bool UseWords);
 
-private:
-  Lights *LightSource;                     ///< The light used during calibration
-  uint8_t &DigitalPin;                     ///< D0 - LM393 light sensor digital in
-  uint8_t &AnalogPin;                      ///< A0 - LM393 light sensor analog in
-  int LightReading = 0;                    ///< keeps an average of previous readings: Smoothens sensor readings
-  static const int DelaySec = 250;         ///< how many milliseconds to wait after changing brightness for the driver to adjust
-  static const int ReadingArrayDepth = 12; ///< How many readings to take during a calibration (Do not change)
-  void calibrate(bool AddToLog = true);
-  bool Dark;
-  bool CalibrateRequested = false;
-  int MaxReading = 0;              ///< Analog reading with maximum brightness
-  int MinReading = 0;              ///< Analog reading with minimum brightness
-  int DarkReading = 0;             ///< Analog reading with lights off
-  int Readings[ReadingArrayDepth]; ///< Stores the calibration readings for every 10% increment. [0] is darkness
-
 protected:
-  Module *Parent;
+  Module *Parent; ///< The module this component belongs to
+
+private:
+  uint8_t &DigitalPin; ///< D0 - LM393 digital output
+  uint8_t &AnalogPin;  ///< A0 - LM393 analog output
+  int LightReading = 0; ///< Latest analog reading
+  bool Dark = false;    ///< Latest digital reading: true = dark
+  int readLight();      ///< Analog reading, inverted so that higher = brighter
 };

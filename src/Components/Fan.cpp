@@ -1,118 +1,76 @@
+/*! \file
+ *  \brief     Implementation of the Fan class, documented in Fan.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Fan.h"
 #include "Sound.h"
 
-///< Fan controller (2 speed)
-
-Fan::Fan(const __FlashStringHelper *Name,
-         Module *Parent,
-         Settings::FanSettings *DefaultSettings) ///< Original constructor
+Fan::Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings *DefaultSettings)
     : Common(Name),
-      Parent(Parent),                        ///< Initialize Parent in the constructor
-      State(DefaultSettings->State),         ///< Initialize reference to DefaultSettings->State
-      HighSpeed(DefaultSettings->HighSpeed), ///< Initialize reference to DefaultSettings->HighSpeed
-      OnOffPin(DefaultSettings->OnOffPin),   ///< Initialize reference to DefaultSettings->OnOffPin
-      SpeedPin(DefaultSettings->SpeedPin)    ///< Initialize reference to DefaultSettings->SpeedPin
+      Parent(Parent),
+      State(DefaultSettings->State),
+      HighSpeed(DefaultSettings->HighSpeed),
+      OnOffPin(DefaultSettings->OnOffPin),
+      SpeedPin(DefaultSettings->SpeedPin)
 {
+  checkFanStatus(); // Set the levels before enabling the outputs, avoids a relay glitch
   pinMode(OnOffPin, OUTPUT);
-  digitalWrite(OnOffPin, HIGH); ///< Turn relay off initially
   pinMode(SpeedPin, OUTPUT);
-  digitalWrite(SpeedPin, HIGH); ///< Turn relay off initially
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
-  logToSerials(F("Fan ready"), true, 3);
+}
+
+void Fan::report()
+{
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%d\"}}"), (PGM_P)Name, fanSpeed());
+  logToSerials(LongMessage, true, 0);
 }
 
 void Fan::refresh_Minute()
 {
-  Common::refresh_Minute();
   checkFanStatus();
-}
-
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void Fan::report(bool FriendlyFormat)
-{
-  Common::report(true); ///< Adds "NAME":{  to the LongMessage buffer. The curly bracket { needs to be closed at the end
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, fanSpeedText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
 }
 
 void Fan::checkFanStatus()
 {
-  if (State) ///< True turns relay ON (LOW signal activates the Relay)
-    digitalWrite(OnOffPin, LOW);
-  else
-    digitalWrite(OnOffPin, HIGH);
-  if (HighSpeed)
-    digitalWrite(SpeedPin, LOW);
-  else
-    digitalWrite(SpeedPin, HIGH);
+  digitalWrite(OnOffPin, State ? LOW : HIGH); // LOW activates the relay
+  digitalWrite(SpeedPin, HighSpeed ? LOW : HIGH);
+}
+
+void Fan::setSpeed(bool NewState, bool NewHighSpeed)
+{
+  State = NewState;
+  HighSpeed = NewHighSpeed;
+  checkFanStatus();
+  logToSerials(getName(F("speed updated")), true, 1);
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(State);
 }
 
 void Fan::TurnOff()
 {
-  State = false;
-  HighSpeed = false;
-  checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
-  Parent->getSoundObject()->playOffSound();
+  setSpeed(false, false);
 }
 
 void Fan::SetLowSpeed()
 {
-  State = true;
-  HighSpeed = false;
-  checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
-  Parent->getSoundObject()->playOnSound();
+  setSpeed(true, false);
 }
 
 void Fan::SetHighSpeed()
 {
-  State = true;
-  HighSpeed = true;
-  checkFanStatus();
-  Parent->addToLog(getName(fanSpeedText(true)));
-  Parent->getSoundObject()->playOnSound();
+  setSpeed(true, true);
 }
 
 uint8_t Fan::fanSpeed()
 {
   if (!State)
     return 0;
-  else if (HighSpeed)
-    return 2;
-  else
-    return 1;
+  return HighSpeed ? 2 : 1;
 }
 
-char *Fan::fanSpeedText(bool FriendlyFormat)
+char *Fan::fanSpeedText()
 {
-  if (FriendlyFormat)
-  {
-    if (!State)
-      return (char *)"OFF";
-    else if (HighSpeed)
-      return (char *)"HIGH";
-    else
-      return (char *)"LOW";
-  }
-  else
-  {
-    if (!State)
-      return (char *)"0";
-    else if (HighSpeed)
-      return (char *)"2";
-    else
-      return (char *)"1";
-  }
+  return toText(fanSpeed()); // Uses ShortMessage instead of a private buffer
 }
-
-// WebServer.setArgBoolean(F("AutoIFan"),GBox -> ModuleSettings -> AutomaticIFan);
-// WebServer.setArgString(F("IFanSwitchTemp"), toText(GBox -> ModuleSettings -> IFanSwitchTemp));
-// WebServer.setArgBoolean(F("AutoEFan"), GBox -> ModuleSettings -> AutomaticEFan);
-// WebServer.setArgString(F("EFanHighHumid"), toText(GBox -> ModuleSettings -> EFanHighHumid));
-// WebServer.setArgString(F("EFanLowHumid"), toText(GBox -> ModuleSettings -> EFanLowHumid));
-// WebServer.setArgString(F("EFanOffHumid"), toText(GBox -> ModuleSettings -> EFanOffHumid));

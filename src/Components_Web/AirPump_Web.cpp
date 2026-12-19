@@ -1,36 +1,29 @@
+/*! \file
+ *  \brief     Implementation of the AirPump_Web class, documented in AirPump_Web.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "AirPump_Web.h"
 
-AirPump_Web::AirPump_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::AirPumpSettings *DefaultSettings) : Common(Name), Common_Web(Name), AirPump(Name, Parent, DefaultSettings), Parent(Parent)
+AirPump_Web::AirPump_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settings::AirPumpSettings *DefaultSettings)
+    : Common(Name), Common_Web(Name), AirPump(Name, Parent, DefaultSettings)
 {
-  Parent->addToWebsiteQueue_Refresh(this);
   Parent->addToCommandQueue(this);
 }
 
-void AirPump_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url)
-{
-  WebServer.setArgString(getName(F("S"), true), getStateText(true));
-}
-
-bool AirPump_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
+bool AirPump_Web::commandEvent(char *Command, char *Data)
 {
   if (!isThisMine(Command))
-  {
     return false;
-  }
+
+  if (isCmd(PSTR("On")))
+    TurnOn();
+  else if (isCmd(PSTR("Of")))
+    TurnOff();
+  else if (isCmd(PSTR("S")))
+    setState(toBool(Data));
   else
-  {
-    if (strcmp_P(ShortMessage, (PGM_P)F("On")) == 0)
-    {
-      TurnOn();
-    }
-    else if (strcmp_P(ShortMessage, (PGM_P)F("Of")) == 0)
-    {
-      TurnOff();
-    }
-    else if (strcmp_P(ShortMessage, (PGM_P)F("S")) == 0)
-    {
-      setState(toBool(Data));
-    }
-    return true;
-  }
+    return false;
+
+  return true;
 }

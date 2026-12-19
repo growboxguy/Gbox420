@@ -1,31 +1,47 @@
+/*! \file
+ *  \brief     Two speed fan controlled by two relays
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+ 
 #pragma once
-
+ 
 #include "420Common.h"
 #include "420Module.h"
-
-///< Fan controller (2 speed)
-
+ 
+/**
+  \brief Two speed fan controlled by two relays
+  \details One relay switches the fan on/off, the other selects the speed. Both are active LOW.
+  Speed: 0 = off, 1 = low, 2 = high
+*/
 class Fan : virtual public Common
 {
 public:
-  Fan(const __FlashStringHelper *Name,
-      Module *Parent,
-      Settings::FanSettings *DefaultSettings); ///< Keep original constructor signature
-
-  void refresh_Minute();
-  void report(bool FriendlyFormat = false);
-  uint8_t fanSpeed();
-  char *fanSpeedText(bool FriendlyFormat = false);
-  void TurnOff();
-  void SetLowSpeed();
-  void SetHighSpeed();
-
-private:
+  /** \brief Constructor: sets the relay pins and subscribes to the report and one minute refresh queues
+   *  \param Name            Name of the instance, stored in flash: F("..")
+   *  \param Parent          The module this component belongs to
+   *  \param DefaultSettings Stored settings of the fan (state, speed and relay pins) */
+  Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings *DefaultSettings);
+ 
+  void report() override;         ///< Log the current speed in JSON format
+  void refresh_Minute() override; ///< Re-applies the state to the relays
+  uint8_t fanSpeed();             ///< Returns 0, 1 or 2
+  char *fanSpeedText();           ///< Returns "0", "1" or "2" (uses ShortMessage)
+  void TurnOff();                 ///< Turns the fan off
+  void SetLowSpeed();             ///< Turns the fan on at low speed
+  void SetHighSpeed();            ///< Turns the fan on at high speed
+ 
 protected:
-  Module *Parent;
-  bool &State;
-  bool &HighSpeed;
-  uint8_t &OnOffPin;
-  uint8_t &SpeedPin;
-  void checkFanStatus();
+  Module *Parent;        ///< The module this component belongs to
+  bool &State;           ///< Reference to the stored setting: true = On
+  bool &HighSpeed;       ///< Reference to the stored setting: true = High speed
+  uint8_t &OnOffPin;     ///< Relay pin: power
+  uint8_t &SpeedPin;     ///< Relay pin: speed
+  void checkFanStatus(); ///< Sets the relays according to State and HighSpeed
+ 
+private:
+  /** \brief Stores the new state, applies it to the relays, logs it and plays a sound
+   *  \param NewState     true - On, false - Off
+   *  \param NewHighSpeed true - High speed, false - Low speed */
+  void setSpeed(bool NewState, bool NewHighSpeed);
 };
+ 

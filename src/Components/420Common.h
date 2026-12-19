@@ -1,38 +1,67 @@
-#pragma once ///< header guard, same as the ifndef/define guard  https://en.wikipedia.org/wiki/Pragma_once
+/*! \file
+ *  \brief     Abstract base class of every component and module
+ *  \details   Gives every object a name, a report function and periodic refresh functions.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
 
-///< This is a virtual class from which all other classes inherit from (GrowBox, PH reader, Lights, DHTSensor..)
-///< Enforces a set of Common functions shared by the components
+#pragma once
 
-#include "Arduino.h"
-#include "TimeLib.h"         // Keeping track of time
-#include "../../Settings.h"  ///< for loading defaults and storing/reading user settings
-#include "../../SerialLog.h" ///< global functions
-#include "../Helpers.h"      ///< global functions
+#include <Arduino.h>
+#include <TimeLib.h>         // Keeping track of time
+#include "../../Settings.h"  // Loading defaults and storing/reading user settings
+#include "../../SerialLog.h" // Global logging functions
+#include "../Helpers.h"      // Global helper functions
 
-///< forward declaration
-extern char LongMessage[MaxLongTextLength];
-extern char ShortMessage[MaxShortTextLength];
-extern char CurrentTime[MaxWordLength];
-extern Settings *ModuleSettings;
-extern bool &Debug;
-extern bool &Metric;
+/** \name Global variables, defined elsewhere
+ *  \{
+ */
+extern char LongMessage[LongMessageLength];   ///< Shared buffer for long texts (reports, JSON messages)
+extern char ShortMessage[ShortMessageLength]; ///< Shared buffer for short texts (names, converted numbers)
+extern Settings *ModuleSettings;              ///< Pointer to the settings of the current module
+extern bool &Debug;                           ///< Reference to the Debug setting: enables extra log messages
+extern bool &Metric;                          ///< Reference to the Metric setting: true - metric units, false - imperial units
+/** \} */
 
+/**
+  \brief Abstract base class of all components and modules (Lights, Fan, DHT sensor..)
+  \details Gives every object a name, a report and periodic refresh functions.
+  A child class overrides only the refresh functions it needs.
+*/
 class Common
 {
 public:
-  const __FlashStringHelper *Name;         ///< Name of the instance
-  bool isThisMine(char const *lookupName); ///< Checks if lookupName starts with the Name of the instance followed by _
-  char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
-  char *getName(char *AppendToEnd, bool UnderscoreSeparator = false);
-  void appendName(bool ClearBuffer = true);                                                                               //< Adds the component name to the ShortMessage Buffor. If Clear=true flush the cache before adding the name
-  virtual void report(__attribute__((unused)) bool FriendlyFormat = false) = 0;                                           // Pure virtual function with body, must be implemented in child classes  https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/
-  virtual void refresh_Sec();                                                                                             ///< Called every second
-  virtual void refresh_FiveSec();                                                                                         ///< Called every five seconds
-  virtual void refresh_Minute();                                                                                          ///< Called every minute
-  virtual bool commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data) { return false; }; // Called then an external command arrives (From MQTT or User Interface)
+  const __FlashStringHelper *Name; ///< Name of the instance, stored in flash
 
-private:
+  /** \brief Checks if lookupName has the form Name_Command
+      \param lookupName Text to check, for example "Lights1_On". Has to start with the component name followed by an underscore
+      \return True on a match. The Command part is copied to ShortMessage (lookupName may safely point into ShortMessage) */
+  bool isThisMine(const char *lookupName);
+
+  /** \brief Returns "Name text", or "Name_text" with UnderscoreSeparator
+      \param AppendToEnd Text stored in flash, appended after the Name
+      \param UnderscoreSeparator true - separate the Name and AppendToEnd with an underscore, false (default) - use a space
+      \return Pointer to ShortMessage
+      \attention Overwrites ShortMessage: never pass the result into a snprintf() that writes to ShortMessage, and the AppendToEnd text must not point into it */
+  char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
+
+  /** \brief Same as above, but the appended text is stored in RAM
+      \param AppendToEnd Text stored in RAM, appended after the Name
+      \param UnderscoreSeparator true - separate the Name and AppendToEnd with an underscore, false (default) - use a space
+      \return Pointer to ShortMessage */
+  char *getName(const char *AppendToEnd, bool UnderscoreSeparator = false);
+
+  void appendName(); ///< Replaces the content of ShortMessage with "Name "
+
+  /** \brief Reports the current state
+      \details The base implementation logs only the start of the JSON report: {"Name":{
+      \attention Child classes usually replace this with their complete report, every child must implement it */
+  virtual void report() = 0;
+  virtual void refresh_Sec() {}     ///< Called every second
+  virtual void refresh_FiveSec() {} ///< Called every five seconds
+  virtual void refresh_Minute() {}  ///< Called every minute
+
 protected:
-  Common(const __FlashStringHelper *Name); ///< Constructor
-  // Common();
+  /** \brief Only child classes can construct it
+      \param Name Name of the instance, stored in flash: F("..") */
+  Common(const __FlashStringHelper *Name);
 };

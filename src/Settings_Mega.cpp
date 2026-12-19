@@ -1,51 +1,44 @@
-#include "Arduino.h"
+/*! \file
+ *  \brief     Saving and loading the settings to/from the EEPROM
+ *  \details   The functions are documented in Settings.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
+ */
+
+#include <avr/eeprom.h>
+#include <stddef.h>
 #include "Settings.h"
 #include "SerialLog.h"
 
-/**
-  \brief Store settings in EEPROM - Only updates changed bits
-  \attention Use cautiously, EEPROM has a write limit of 100.000 cycles
-*/
-
 void saveSettings(Settings *ToSave)
 {
-  eeprom_update_block((const void *)ToSave, (void *)0, sizeof(Settings)); // update_block only writes the bytes that changed
+  eeprom_update_block(ToSave, (void *)0, sizeof(Settings)); // Only writes the bytes that changed
 }
 
 /**
-  \brief Load settings from EEPROM
-  \param ResetEEPROM - Force loading the defaults from the sketch and overwriting the EEPROM with it
-  \return Reference to Settings object
-*/
-Settings *loadSettings(bool ResetEEPROM) ///< if the function contains arguments with default values, they must be declared strictly before they are called, otherwise there is a compilation error: '<function name> was not declared in this scope. https://forum.arduino.cc/index.php?topic=606678.0
+ * \details Implementation note: The stored version is read from the position where CompatibilityVersion is located in the current Settings struct.
+ *          Since it is the last member, a change in the size of the struct moves it, so the check fails and the defaults are loaded.
+ *          A change that keeps the size the same (reordered members, a different type of the same size) is only detected by increasing Version.
+ */
+Settings *loadSettings(bool ResetEEPROM)
 {
-  Settings *DefaultSettings = new Settings();                              // This is where settings are stored, first it takes the sketch default settings defined in Settings.h
-  Settings EEPROMSettings;                                                 // temporary storage with "Settings" type
-  eeprom_read_block((void *)&EEPROMSettings, (void *)0, sizeof(Settings)); // Load EEPROM stored settings into EEPROMSettings
-  if (DefaultSettings->CompatibilityVersion != EEPROMSettings.CompatibilityVersion || ResetEEPROM)
-  { // Making sure the EEPROM loaded settings are compatible with the sketch
-    logToSerials(F("Updating EEPROM"), false, 1);
-    saveSettings(DefaultSettings); // overwrites EEPROM stored settings with defaults from this sketch
-  }
+  Settings *LoadedSettings = new Settings(); // Starts with the sketch defaults from Settings.h
+  uint8_t StoredVersion = eeprom_read_byte((const uint8_t *)offsetof(Settings, CompatibilityVersion));
+  bool UseDefaults = ResetEEPROM || StoredVersion != Version;
+
+  if (UseDefaults)
+    saveSettings(LoadedSettings); // Overwrite EEPROM with the defaults
   else
-  {
-    logToSerials(F("Applying EEPROM settings"), false, 1);
-    // DefaultSettings = EEPROMSettings; // overwrite sketch defaults with loaded settings
-    memcpy(DefaultSettings, &EEPROMSettings, sizeof(Settings));
-  }
-  logToSerials(F("Version"), false, 3);
-  logToSerials(DefaultSettings->CompatibilityVersion, true, 1);
-  return DefaultSettings;
+    eeprom_read_block(LoadedSettings, (const void *)0, sizeof(Settings)); // Apply the stored settings
+  return LoadedSettings;
 }
 
-/**
-  \brief Load sketch default settings into EEPROM
-  \attention Restarts the Arduino sketch!
-*/
 void restoreDefaults()
 {
-  logToSerials(F("Forcing settings update at next restart"), true, 0);
-  loadSettings(true);
-  logToSerials(F("Reseting the sketch"), true, 1);
+  logToSerials(F("Restoring default settings"), true, 0);
+  Settings DefaultSettings;
+  saveSettings(&DefaultSettings);
+  logToSerials(F("Restarting the sketch"), true, 1);
+  ArduinoSerial.flush(); // Let the log finish sending
   __asm__ __volatile__("jmp 0x0000");
 }
