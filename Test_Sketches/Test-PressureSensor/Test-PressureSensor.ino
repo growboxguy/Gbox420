@@ -1,5 +1,5 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
-//Sketch for getting Pressure sensor offset
+//Sketch for testing: Pressure sensor (measures the 0 pressure offset at startup)
 
 //Pins
 const byte PressureSensorInPin = A7; //analog port - Pressure sensor yellow cable
@@ -13,7 +13,7 @@ float PressurePSI;
 void setup()
 {
   Serial.begin(115200);
-  Serial.println(F("Sketch for getting Pressure sensor offset"));
+  Serial.println(F("Sketch for testing: Pressure sensor"));
   pinMode(PressureSensorInPin, INPUT);
   getOffset();
   Serial.print(F("Ratio: "));

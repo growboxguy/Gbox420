@@ -21,7 +21,7 @@ void setup()
 
   Serial.println(F("Turning on the lights..."));
   pinMode(LightRelayPin, OUTPUT);
-  digitalWrite(LightRelayPin, LOW); ///< True turns relay ON (LOW signal activates Relay)
+  digitalWrite(LightRelayPin, LOW); ///< Negative logic: LOW turns the relay ON
 }
 
 void loop()
@@ -42,6 +42,6 @@ void loop()
   Serial.print(PowerSensor.energy(PowerSensorIP));
   Serial.println(F("Wh"));
 
-  Serial.println(F(""));
+  Serial.println();
   delay(2000);
 }

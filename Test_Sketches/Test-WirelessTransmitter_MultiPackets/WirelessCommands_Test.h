@@ -1,3 +1,6 @@
+//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//Message definitions shared by the Test-WirelessTransmitter_MultiPackets and Test-WirelessReceiver_MultiPackets sketches. The two copies must be identical.
+
 #pragma once
 
 #include "TimeLib.h" // Keeping track of time
@@ -51,7 +54,7 @@ const __FlashStringHelper *sequenceIDToText(uint8_t SequenceID)
    }
 }
 ///< Reset should always be the last element
-struct CommonTemplate ///< Shared between Command and Respone packages
+struct CommonTemplate ///< Shared between Command and Response packages
 {
    HempyMessage SequenceID; ///< Commands and Responses can span across multiple 32byte packages. Packages with 0 SequenceID represent the initial attempt to exchange data
 
@@ -67,7 +70,7 @@ struct CommonTemplate ///< Shared between Command and Respone packages
 struct ModuleCommand : CommonTemplate //Max 32bytes. Module command sent by the Main module
 {
    ModuleCommand(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
-   ModuleCommand(HempyMessage SequenceID, time_t Time, bool Debug, bool Metric) : CommonTemplate(SequenceID) {}
+   ModuleCommand(HempyMessage SequenceID, time_t Time, bool Debug, bool Metric) : CommonTemplate(SequenceID), Time(Time), Debug(Debug), Metric(Metric) {}
    time_t Time = 0;
    bool Debug = true;
    bool Metric = true;
@@ -76,7 +79,7 @@ struct ModuleCommand : CommonTemplate //Max 32bytes. Module command sent by the 
 struct BucketCommand : CommonTemplate //Max 32bytes. Command to control one hempy bucket
 {
    BucketCommand(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
-   BucketCommand(HempyMessage SequenceID, bool DisablePump, bool TurnOnPump, bool TurnOffPump, int TimeOutPump, float StartWeight, float StopWeight) : CommonTemplate(SequenceID) {}
+   BucketCommand(HempyMessage SequenceID, bool DisablePump, bool TurnOnPump, bool TurnOffPump, int TimeOutPump, float StartWeight, float StopWeight) : CommonTemplate(SequenceID), DisablePump(DisablePump), TurnOnPump(TurnOnPump), TurnOffPump(TurnOffPump), TimeOutPump(TimeOutPump), StartWeight(StartWeight), StopWeight(StopWeight) {}
    bool DisablePump = false;
    bool TurnOnPump = false;
    bool TurnOffPump = false;
@@ -90,14 +93,14 @@ struct BucketCommand : CommonTemplate //Max 32bytes. Command to control one hemp
 struct ModuleResponse : CommonTemplate //Max 32bytes. Module response sent back to the Main module
 {
    ModuleResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
-   ModuleResponse(HempyMessage SequenceID, bool Status) : CommonTemplate(SequenceID) {}
+   ModuleResponse(HempyMessage SequenceID, bool Status) : CommonTemplate(SequenceID), Status(Status) {}
    bool Status = true;
 };
 
 struct BucketResponse : CommonTemplate //Max 32bytes. Response from one hempy bucket
 {
    BucketResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
-   BucketResponse(HempyMessage SequenceID, bool PumpOn, bool PumpEnabled, float Weight) : CommonTemplate(SequenceID) {}
+   BucketResponse(HempyMessage SequenceID, bool PumpOn, bool PumpEnabled, float Weight) : CommonTemplate(SequenceID), PumpOn(PumpOn), PumpEnabled(PumpEnabled), Weight(Weight) {}
    bool PumpOn = false;
    bool PumpEnabled = false;
    float Weight = 0.0;
@@ -106,7 +109,7 @@ struct BucketResponse : CommonTemplate //Max 32bytes. Response from one hempy bu
 struct DHTResponse : CommonTemplate //Max 32bytes. Response from a DHT sensor
 {
    DHTResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
-   DHTResponse(HempyMessage SequenceID, float Temp, float Humidity) : CommonTemplate(SequenceID) {}
+   DHTResponse(HempyMessage SequenceID, float Temp, float Humidity) : CommonTemplate(SequenceID), Temp(Temp), Humidity(Humidity) {}
    float Temp = 0.0;
    float Humidity = 0.0;
 };

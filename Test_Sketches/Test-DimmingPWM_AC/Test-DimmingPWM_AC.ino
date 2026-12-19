@@ -6,7 +6,7 @@
 #include "RBDdimmer.h"
 
 //Pins
-//const byte ZC_Pin = 2;   //Zero Cross detection pin - This pin is FIXED to D2 digital pin due to Interroupt handling (Mega2560 and Nano)
+//const byte ZC_Pin = 2;   //Zero Cross detection pin - This pin is FIXED to D2 digital pin due to Interrupt handling (Mega2560 and Nano)
 const byte PWM_Pin = 5;  //PWM signal that sets the Output (Mega2560: D2-D13 supported, Nano: D3,D5,D6,D9-D12 supported)
 const byte MinOutput = 30;
 const byte MaxOutput = 100;
@@ -17,13 +17,11 @@ dimmerLamp PWMDimmer(PWM_Pin);   //Any device that can be controlled using AC PW
 
 void setup()
 {
-  PWMDimmer.begin(NORMAL_MODE, OFF); //dimmer initialisation: name.begin(Mode: NORMAL_MODE/TOGGLE_MODE, State:ON/OFF) 
   Serial.begin(115200);
+  PWMDimmer.begin(NORMAL_MODE, OFF); //dimmer initialisation: name.begin(Mode: NORMAL_MODE/TOGGLE_MODE, State:ON/OFF)
   Serial.println(F("Sketch for testing AC PWM Output/controlling"));
   Serial.println();
 
-  
-  
   Serial.println(F("Turning on device in 5 sec..."));
   delay(5000); //Wait 5 seconds
   PWMDimmer.setPower(Output);
@@ -39,8 +37,8 @@ void loop()
 {
  while (MinOutput <= Output && Output <= MaxOutput)
   {
-    PWMDimmer.setPower(Output); 
-    
+    PWMDimmer.setPower(Output);
+
     if (Output % 2 == 0)   //modulo division, https://www.arduino.cc/reference/en/language/structure/arithmetic-operators/modulo/
     {
       Serial.print(Output);
@@ -50,10 +48,10 @@ void loop()
       Output++;
     else
       Output--;
-    delay(1000); //Wait 1seconds between 1% change
+    delay(1000); //Wait 1 second between 1% changes
   }
 
-  //When the while loop above breaks the Output is out of the 0 to 100 bounds
+  //When the while loop above breaks the Output is out of the MinOutput to MaxOutput bounds
   if (isGettingHigh)
   {
     Serial.println("MAX Output reached");

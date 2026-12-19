@@ -18,7 +18,7 @@ struct commandTemplate //Max 32bytes. Template of the command sent by the Transm
 {
     time_t Time;
 
-    bool DisablePump1_B1;
+    bool DisablePump_B1;
     bool TurnOnPump_B1;
     bool TurnOffPump_B1;
     int TimeOutPump_B1;
@@ -57,9 +57,9 @@ void setup()
      Serial.println(F("Wireless hardware is not responding!!"));
      while (1) {} // hold in infinite loop
     }
-    Wireless.setPALevel(RF24_PA_LOW); 
+    Wireless.setPALevel(RF24_PA_LOW);
     Wireless.setDataRate(RF24_250KBPS);
-    Wireless.enableDynamicPayloads();        
+    Wireless.enableDynamicPayloads();
     Wireless.enableAckPayload();
     Wireless.openReadingPipe(1, WirelessChannel);
     updateReplyData();
@@ -78,7 +78,7 @@ void loop()
         Serial.print(sizeof(ReceivedCommand));
         Serial.println(F(" bytes]"));
         Serial.print(F("  Bucket1: "));
-        Serial.print(ReceivedCommand.DisablePump1_B1);
+        Serial.print(ReceivedCommand.DisablePump_B1);
         Serial.print(F(", "));
         Serial.print(ReceivedCommand.TurnOnPump_B1);
         Serial.print(F(", "));
@@ -111,6 +111,6 @@ void updateReplyData()
 { // so you can see that new data is being sent
     Response.Weight_B1 = random(400, 500) / 100.0;
     Response.Weight_B2 = random(400, 500) / 100.0;
-    Response.Humidity = random(0, 10000) / 100;
+    Response.Humidity = random(0, 10000) / 100.0;
     Wireless.writeAckPayload(1, &Response, sizeof(Response)); // load the payload to get sent out when the next control message is received
 }

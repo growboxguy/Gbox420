@@ -1,10 +1,10 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/arduino
+//GrowBoxGuy - http://sites.google.com/site/growboxguy/
 //Sketch for testing: EEPROM - Writing and reading back values
 
 //Libraries
 #include "avr/eeprom.h"
 
-byte Version = 6;        //increment this when you update the test values or stucture to invalidate the EEPROM stored settings
+byte Version = 6;        //increment this when you update the test values or structure to invalidate the EEPROM stored settings
 struct SettingsStructure //when Version is changed these values get stored in EEPROM, else EEPROM content is loaded
 {
   int TestInt = 420;
@@ -13,7 +13,7 @@ struct SettingsStructure //when Version is changed these values get stored in EE
   char TestText[21] = "Gbox420";   //max 20 chars plus null terminator
   byte StructureVersion = Version; //do not update this value inside the loop
 };
-typedef struct SettingsStructure settings; //create the "settings" type using the stucture
+typedef struct SettingsStructure settings; //create the "settings" type using the structure
 settings MySettings;                       //create a variable of type "settings"  with default values from SettingsStructure
 
 void setup()

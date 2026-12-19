@@ -16,11 +16,11 @@ void setup()
 {
   Serial.begin(115200);
   Serial.println(F("Sketch for testing: Power sensor v3.0"));
-  //PowerSensor.resetEnergy(); //ResetS COUNTER!!!!!!
+  //PowerSensor.resetEnergy(); //Resets the total energy counter!
 
   Serial.println(F("Turning on the lights..."));
   pinMode(LightRelayPin, OUTPUT);
-  digitalWrite(LightRelayPin, LOW); ///< True turns relay ON (LOW signal activates Relay)
+  digitalWrite(LightRelayPin, LOW); ///< Negative logic: LOW turns the relay ON
 }
 
 void loop()
@@ -48,6 +48,6 @@ void loop()
   Serial.print(F("Power factor: "));
   Serial.println(PowerSensor.getPowerFactor());
 
-  Serial.println(F(""));
+  Serial.println();
   delay(2000);
 }

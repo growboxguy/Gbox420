@@ -19,7 +19,7 @@ void loop()
     Serial.println(F("  Turning Relay1 ON"));
     digitalWrite(Relay1OutPin, HIGH);
     delay(10000);
-    Serial.println(F("  Turning Relay2 OFF"));
+    Serial.println(F("  Turning Relay1 OFF"));
     digitalWrite(Relay1OutPin, LOW);
     Serial.println(F("The Cycle is complete, restarting in 10 sec..."));
     delay(10000);

@@ -3,8 +3,8 @@
 
 //Pins
 const byte Pin = 5;                //Transistor relay Port S
-const byte DutyCycleLowLimit = 30; //Limit the lowest speed to 20%, below this point the motor might not turn
-byte DutyCycle = 0;                //Speed between 0 and 100%
+const byte DutyCycleLowLimit = 30; //Limit the lowest speed to 30%, below this point the motor might not turn
+int DutyCycle = 0;                 //Speed between 0 and 100%. Signed int, so the loop can step below 0 and exit
 bool isGettingHigh = true;         //Direction to increase or decrease speed during the test
 
 void setup()
@@ -30,18 +30,18 @@ void loop()
       DutyCycle++;
     else
       DutyCycle--;
-    delay(200); //Wait 0.2seconds between 1% change
+    delay(200); //Wait 0.2 seconds between 1% changes
   }
 
   if (isGettingHigh)
   {
     Serial.println("MAX speed reached");
-    DutyCycle = 100; //Set Brightness back within bounds
+    DutyCycle = 100; //Set DutyCycle back within bounds
   }
   else
   {
     Serial.println("MIN speed reached");
-    DutyCycle = 0; //Set Brightness back within bounds
+    DutyCycle = 0; //Set DutyCycle back within bounds
   }
   isGettingHigh = !isGettingHigh; // flip the direction
   delay(5000);                    //Wait 5 seconds

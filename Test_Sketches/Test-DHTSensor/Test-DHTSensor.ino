@@ -2,7 +2,7 @@
 //Sketch for testing: DHT sensor (Humidity and temperature sensor)
 
 //Libraries
-#include "DHT.h";
+#include "DHT.h"
 
 //Pins
 const int TempSensorInPin = 3; // DAT digital input - DHT22 sensor
@@ -26,6 +26,12 @@ void loop()
 { //Read data and store it to variables hum and temp
   Humidity = TempSensor.readHumidity();
   Temperature = TempSensor.readTemperature();
+  if (isnan(Humidity) || isnan(Temperature))
+  {
+    Serial.println(F("Failed to read from the DHT sensor, check wiring"));
+    delay(5000);
+    return;
+  }
   //Print temp and humidity values to serial monitor
   Serial.print(F("Humidity: "));
   Serial.print(Humidity);

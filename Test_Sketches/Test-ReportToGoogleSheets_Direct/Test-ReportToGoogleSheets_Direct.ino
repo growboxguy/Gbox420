@@ -42,7 +42,7 @@ void ResetWebServer(void)
     Serial3.print(".");
     delay(500);
   };
-  int response = RestAPI.begin("script.google.com", 443, true); //Pre-setup relay to Google Sheets
+  RestAPI.begin("script.google.com", 443, true); //Connect to the Google Apps Script web app over HTTPS
   Serial.println("WebServer started");
 }
 
@@ -50,7 +50,7 @@ void reportToGoogleSheets()
 {
   Serial.println("Reporting to Google Sheets");
   memset(&WebMessage[0], 0, sizeof(WebMessage)); //clear variable
-  strcat(WebMessage, "/macros/s/AKfycbygH61NfcLMt0mGBlDK9XoDQyHQ1kn0jSGotmp-Pht0cKTMX9Q/exec");
+  strcat(WebMessage, "/macros/s/YOUR_SCRIPT_ID/exec");
   strcat_P(WebMessage, (PGM_P)F("?BoxData="));
   strcat_P(WebMessage, (PGM_P)F("{\"Humidity\":\""));
   strcat(WebMessage, floatToChar(Humidity));
@@ -65,11 +65,11 @@ void reportToGoogleSheets()
   RestAPI.post(WebMessage, "");
 }
 //The message that gets sent out on port 443:
-//script.google.com/macros/s/AKfycbygH61NfcLMt0mGBlDK9XoDQyHQ1kn0jSGotmp-Pht0cKTMX9Q/exec?BoxData={"Humidity":"4.20","isLightOn":"1","Brightness":"80","Message":"GrowBoxGuy"}
+//script.google.com/macros/s/YOUR_SCRIPT_ID/exec?BoxData={"Humidity":"4.20","isLightOn":"1","Brightness":"80","Message":"GrowBoxGuy"}
 //Using Postman you can test the above POST request and it will NOT work
 
 //The message that should be sent out:
-//https://script.google.com/macros/s/AKfycbygH61NfcLMt0mGBlDK9XoDQyHQ1kn0jSGotmp-Pht0cKTMX9Q/exec?BoxData={"Humidity":"4.20","isLightOn":"1","Brightness":"80","Message":"GrowBoxGuy"}
+//https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec?BoxData={"Humidity":"4.20","isLightOn":"1","Brightness":"80","Message":"GrowBoxGuy"}
 //Using Postman you can test the above POST request and it will work
 
 char *intToChar(int Number)

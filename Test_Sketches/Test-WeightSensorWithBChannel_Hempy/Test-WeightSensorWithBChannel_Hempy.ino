@@ -12,7 +12,7 @@ const byte WeightSensor_SCK = 6;
 const float WeightSensor_A_CalibrationWeight = 2.0; //SET THIS TO the number of weight units (kg or lbs) that will be used during the calibration
 const float WeightSensor_B_CalibrationWeight = 2.0; //SET THIS TO the number of weight units (kg or lbs) that will be used during the calibration
 
-//Initial calibration values, once the calibration you can update these values and change CalibrationComplete to true
+//Initial calibration values, once the calibration is done you can update these values and change CalibrationComplete to true
 bool CalibrationComplete = false; //Set this to true to skip the calibration and use the Offset and Scale values defined in the sketch
 long WeightSensor_A_Offset = -115149;
 float WeightSensor_A_Scale = -25084.50;
@@ -92,7 +92,7 @@ void loop()
 
     Serial.println(F("Channel B calibration complete:"));
     Serial.print(F("  .Offset = "));
-    Serial.println(WeightSensor_B_Offset);
+    Serial.print(WeightSensor_B_Offset);
     Serial.print(F(", .Scale = "));
     Serial.println(WeightSensor_B_Scale);
     Serial.println();
@@ -123,7 +123,8 @@ void loop()
   }
   else //When sensors are under calibration
   {
-    WeightSensor.set_gain(128); //Change to Channel A
+    WeightSensor.set_gain(128);                     //Change to Channel A
+    WeightSensor.set_offset(WeightSensor_A_Offset); //Each channel needs its own offset, tare() left the Channel B offset active
     WeightSensor.wait_ready(100);
     WeightSensor_A_Scale = WeightSensor.get_value(10) / WeightSensor_A_CalibrationWeight;
     WeightSensor.set_scale(WeightSensor_A_Scale);
@@ -134,7 +135,8 @@ void loop()
     Serial.print(F(" , Reading: "));
     Serial.println(WeightSensor_A_Weight);
 
-    WeightSensor.set_gain(32); //Change to Channel B
+    WeightSensor.set_gain(32);                      //Change to Channel B
+    WeightSensor.set_offset(WeightSensor_B_Offset); //Each channel needs its own offset
     WeightSensor.wait_ready(100);
     WeightSensor_B_Scale = WeightSensor.get_value(10) / WeightSensor_B_CalibrationWeight;
     WeightSensor.set_scale(WeightSensor_B_Scale);

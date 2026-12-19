@@ -13,7 +13,7 @@ const byte WeightSensor2_SCK = A3;
 const float WeightSensor1_CalibrationWeight = 10.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 const float WeightSensor2_CalibrationWeight = 10.0; //SET THIS TO the reference weight units (kg or lbs) that will be used during the calibration
 
-//Initial calibration values, once the calibration you can update these values and change CalibrationComplete to true
+//Initial calibration values, once the calibration is done you can update these values and change CalibrationComplete to true
 bool CalibrationComplete = false; //Set this to true to skip the calibration and use the Offset and Scale values defined in the sketch
 long WeightSensor1_Offset = -76382;
 float WeightSensor1_Scale = -22697.10;
@@ -28,7 +28,7 @@ float WeightSensor2_Weight = 0;
 void setup()
 {
   Serial.begin(115200);
-  Serial.println(F("Sketch for calibrating the hempy bucket weight sensors"));
+  Serial.println(F("Sketch for calibrating the waste reservoir weight sensors"));
   Serial.println();
 
   WeightSensor1.begin(WeightSensor1_DT, WeightSensor1_SCK);

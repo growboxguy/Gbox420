@@ -1,4 +1,5 @@
-
+//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//Sketch for testing: C++ multiple and virtual inheritance (Bar inherits Common only once through Common2 and Fan)
 
 class Common
 {
@@ -37,7 +38,6 @@ Bar *d;
 
 void setup()
 {
-  // put your setup code here, to run once:
   Serial.begin(115200);
   a = new Common();
   b = new Dht();

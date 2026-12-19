@@ -1,8 +1,8 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
-//Sketch for calibrating PH sensor
+//Sketch for testing and calibrating: PH sensor
 
 //Pins
-int PHMeterInPin = A0; //Po analog port - PH meter
+const byte PHMeterInPin = A0; //Po analog port - PH meter
 
 float Slope = -0.031332;     //Update this to your own calibration values
 float Intercept = 22.637144; //Update this to your own calibration values
@@ -21,7 +21,7 @@ char ShortMessage[32] = "";
 void setup()
 {
   Serial.begin(115200);
-  Serial.println(F("Sketch for calibrating PH sensor"));
+  Serial.println(F("Sketch for testing and calibrating: PH sensor"));
   Serial.println();
   if (!OffsetCalibrationComplete)
   {
@@ -83,8 +83,8 @@ void loop()
       Serial.println(TestSolution2Reading);
       Serial.println();
 
-      float Slope = (TestSolution2PH - TestSolution1PH) / (TestSolution2Reading - TestSolution1Reading);
-      float Intercept = Slope * -1 * TestSolution1Reading + TestSolution1PH;
+      Slope = (TestSolution2PH - TestSolution1PH) / (TestSolution2Reading - TestSolution1Reading);
+      Intercept = Slope * -1 * TestSolution1Reading + TestSolution1PH;
       Serial.println(F("Calibration complete:"));
       Serial.print(F("  Slope: "));
       Serial.println(toText_floatDecimals(Slope));

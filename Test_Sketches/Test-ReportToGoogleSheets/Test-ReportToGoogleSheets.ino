@@ -1,13 +1,13 @@
 //GrowBoxGuy - http://sites.google.com/site/growboxguy/
 //Sketch for testing: Reporting to Google Sheets using ESP-Link REST API
 //More details: https://sites.google.com/site/growboxguy/arduino/logging
-//Update the SheetsRelayDeviceID constant before uploading!
+//Update the PushingBoxLogRelayID constant before uploading!
 
 //Libraries
 #include "ELClientRest.h" // ESP-link - REST API
 
 //Global constants
-const char PushingBoxLogRelayID[] = "v755877CF53383E1"; //UPDATE THIS to your PushingBox logging scenario`s DeviceID
+const char PushingBoxLogRelayID[] = "YOUR_PUSHINGBOX_DEVICE_ID"; //UPDATE THIS to your PushingBox logging scenario`s DeviceID
 
 //Global variables - fake data to report
 char WebMessage[512]; //buffer for GoogleSheets report
@@ -42,7 +42,7 @@ void ResetWebServer(void)
     Serial3.print(F("."));
     delay(500);
   };
-  RestAPI.begin("api.pushingbox.com"); //Pre-setup relay to Google Sheets
+  RestAPI.begin("api.pushingbox.com"); //Connect to the PushingBox API
   Serial.println(F("WebServer started"));
 }
 
@@ -58,4 +58,4 @@ void reportToGoogleSheets()
   RestAPI.get(WebMessage);
 }
 
-//URL called by the script: http://api.pushingbox.com/pushingbox?devid=v755877CF53383E1&BoxData={"Log":{"IFan":{"S":"1"},"EFan":{"S":"2"},"Lt1":{"S":"1","B":"42","T":"1","On":"04:20","Of":"16:20"}}}
+//URL called by the script: http://api.pushingbox.com/pushingbox?devid=YOUR_PUSHINGBOX_DEVICE_ID&BoxData={"Log":{"IFan":{"S":"1"},"EFan":{"S":"2"},"Lt1":{"S":"1","B":"42","T":"1","On":"04:20","Of":"16:20"}}}
