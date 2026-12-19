@@ -29,6 +29,7 @@ void AeroModule_Web::report()
 {
   const AeroResponse_P1 &R = AeroResponse1Received;
   snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, toText(OnlineStatus));
+  appendField(F("TP"), toText(R.PressureTankPresent));
   appendField(F("P"), toText(R.Pressure));
   appendField(F("W"), toText(R.Weight));
   appendField(F("Ma"), toText(AeroCommand1ToSend.MaxPressure));
@@ -151,6 +152,31 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
     }
     else
       logToSerials(F("Max pressure must be above min pressure"), true, 1);
+  }
+  else if (isCmd(PSTR("DI")))
+  {
+    DefaultSettings->DayInterval = toInt(Data, 1, 1440); // Minutes
+    logToSerials(F("Day interval updated"), true, 1);
+  }
+  else if (isCmd(PSTR("NI")))
+  {
+    DefaultSettings->NightInterval = toInt(Data, 1, 1440);
+    logToSerials(F("Night interval updated"), true, 1);
+  }
+  else if (isCmd(PSTR("PS")))
+  {
+    DefaultSettings->PumpSpeed = toInt(Data, 0, 100);
+    logToSerials(F("Aero pump speed updated"), true, 1);
+  }
+  else if (isCmd(PSTR("PT")))
+  {
+    DefaultSettings->PumpTimeOut = toInt(Data, 0, MaxPumpTimeOut);
+    logToSerials(F("Aero pump timeout updated"), true, 1);
+  }
+  else if (isCmd(PSTR("PP")))
+  {
+    DefaultSettings->PrimingTime = toInt(Data, 0, 600);
+    logToSerials(F("Aero pump priming time updated"), true, 1);
   }
   else
   {
