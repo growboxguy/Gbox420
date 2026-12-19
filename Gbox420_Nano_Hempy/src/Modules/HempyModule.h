@@ -33,7 +33,7 @@ public:
   HempyBucket *Bucket2 = NULL;
   WaterPump *Pump1 = NULL;
   WaterPump *Pump2 = NULL;
-  void report(__attribute__((unused)) bool FriendlyFormat = false){};
+  void report(){};
   void refresh_Sec();
   void refresh_FiveSec();
   //void refresh_Minute();

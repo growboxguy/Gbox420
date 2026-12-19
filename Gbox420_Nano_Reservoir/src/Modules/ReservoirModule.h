@@ -41,7 +41,7 @@ public:
   WaterTempSensor *WTemp1;
   WeightSensor *Weight1;  ///< Reservoir weight sensor
   WeightSensor *WeightWR; ///< Waste reservoir weight sensor
-  void report(__attribute__((unused)) bool FriendlyFormat = false) {};
+  void report() bool FriendlyFormat = false) {};
   void refresh_Sec();
   void refresh_FiveSec();
   // void refresh_Minute();

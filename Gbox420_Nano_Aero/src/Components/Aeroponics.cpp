@@ -1,8 +1,8 @@
-#include "Aeroponics_Tank.h"
+#include "Aeroponics.h"
 
 ///< TODO: Spray solenoid timeout, SprayTimer review
 
-Aeroponics_Tank::Aeroponics_Tank(const __FlashStringHelper *Name,
+Aeroponics::Aeroponics(const __FlashStringHelper *Name,
                                  Module *Parent,
                                  Settings::AeroponicsSettings *DefaultSettings, ///< Pointer to settings
                                  PressurePump *Pump,                            ///< Reference to PressurePump
@@ -25,7 +25,7 @@ Aeroponics_Tank::Aeroponics_Tank(const __FlashStringHelper *Name,
   SpraySwitch = new Switch(F("SpraySolenoid"), DefaultSettings->SpraySolenoidPin, DefaultSettings->SpraySolenoidNegativeLogic);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Sec(this);
-  logToSerials(F("Aeroponics_Tank ready"), true, 3);
+  logToSerials(F("Aeroponics ready"), true, 3);
   if (SprayEnabled)
   {
     State = AeroTankStates::IDLE;
@@ -40,7 +40,7 @@ Aeroponics_Tank::Aeroponics_Tank(const __FlashStringHelper *Name,
 /**
  * @brief Report current state in a JSON format to the LongMessage buffer
  */
-void Aeroponics_Tank::report(bool FriendlyFormat)
+void Aeroponics::report(bool FriendlyFormat)
 {
   Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
   strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
@@ -64,24 +64,24 @@ void Aeroponics_Tank::report(bool FriendlyFormat)
   strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
 }
 
-void Aeroponics_Tank::refresh_Sec()
+void Aeroponics::refresh_Sec()
 {
   Common::refresh_Sec();
   updateState(State);
 }
 
-void Aeroponics_Tank::processTimeCriticalStuff() ///< Called every 0.1sec
+void Aeroponics::processTimeCriticalStuff() ///< Called every 0.1sec
 {
   if (State == AeroTankStates::SPRAY || State == AeroTankStates::STOPSPRAY)
     updateState(State);
 }
 
-void Aeroponics_Tank::updateState(AeroTankStates NewState) ///< Without a parameter actualize the current State. When NewState parameter is passed it overwrites State
+void Aeroponics::updateState(AeroTankStates NewState) ///< Without a parameter actualize the current State. When NewState parameter is passed it overwrites State
 {
   bool BlockOverWritingState = false; // Used when a state transitions to a new state
   if (State != NewState)
   {
-    memset(&LongMessage[0], 0, MaxLongTextLength); ///< clear variable
+    memset(&LongMessage[0], 0, LongMessageLength); ///< clear variable
     strcat_P(LongMessage, (PGM_P)Name);
     strcat_P(LongMessage, (PGM_P)F(" state: "));
     strcat(LongMessage, toText_aeroTankState(State));
@@ -135,7 +135,7 @@ void Aeroponics_Tank::updateState(AeroTankStates NewState) ///< Without a parame
     }
     if (millis() - SprayTimer >= Duration * 1000)
     { ///< if time to stop spraying
-      LastSprayPressure = Aeroponics_Tank::FeedbackPressureSensor->getPressure();
+      LastSprayPressure = Aeroponics::FeedbackPressureSensor->getPressure();
       updateState(AeroTankStates::STOPSPRAY);
       BlockOverWritingState = true;
     }
@@ -222,12 +222,12 @@ void Aeroponics_Tank::updateState(AeroTankStates NewState) ///< Without a parame
   }
 }
 
-AeroTankStates Aeroponics_Tank::getState()
+AeroTankStates Aeroponics::getState()
 {
   return State;
 }
 
-char *Aeroponics_Tank::getStateText(bool FriendlyFormat)
+char *Aeroponics::getStateText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -239,7 +239,7 @@ char *Aeroponics_Tank::getStateText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::sprayNow(bool UserRequest)
+void Aeroponics::sprayNow(bool UserRequest)
 {
   if (UserRequest)
   {
@@ -251,7 +251,7 @@ void Aeroponics_Tank::sprayNow(bool UserRequest)
   }
 }
 
-void Aeroponics_Tank::sprayOff(bool UserRequest)
+void Aeroponics::sprayOff(bool UserRequest)
 {
   if (UserRequest)
   {
@@ -267,7 +267,7 @@ void Aeroponics_Tank::sprayOff(bool UserRequest)
   }
 }
 
-void Aeroponics_Tank::refillTank()
+void Aeroponics::refillTank()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
@@ -276,7 +276,7 @@ void Aeroponics_Tank::refillTank()
   }
 }
 
-void Aeroponics_Tank::drainTank()
+void Aeroponics::drainTank()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
@@ -285,7 +285,7 @@ void Aeroponics_Tank::drainTank()
   }
 }
 
-void Aeroponics_Tank::startMixing()
+void Aeroponics::startMixing()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
@@ -294,7 +294,7 @@ void Aeroponics_Tank::startMixing()
   }
 }
 
-void Aeroponics_Tank::setDayMode(bool State)
+void Aeroponics::setDayMode(bool State)
 {
   if (DayMode != State)
   {
@@ -303,7 +303,7 @@ void Aeroponics_Tank::setDayMode(bool State)
   }
 }
 
-char *Aeroponics_Tank::getDayModeText(bool FriendlyFormat)
+char *Aeroponics::getDayModeText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -315,7 +315,7 @@ char *Aeroponics_Tank::getDayModeText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::setDayInterval(uint16_t Interval)
+void Aeroponics::setDayInterval(uint16_t Interval)
 {
   if (DayInterval != Interval && Interval > 0)
   {
@@ -324,7 +324,7 @@ void Aeroponics_Tank::setDayInterval(uint16_t Interval)
   }
 }
 
-char *Aeroponics_Tank::getDayIntervalText(bool FriendlyFormat)
+char *Aeroponics::getDayIntervalText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -336,7 +336,7 @@ char *Aeroponics_Tank::getDayIntervalText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::setNightInterval(uint16_t Interval)
+void Aeroponics::setNightInterval(uint16_t Interval)
 {
   if (NightInterval != Interval && Interval > 0)
   {
@@ -345,7 +345,7 @@ void Aeroponics_Tank::setNightInterval(uint16_t Interval)
   }
 }
 
-char *Aeroponics_Tank::getNightIntervalText(bool FriendlyFormat)
+char *Aeroponics::getNightIntervalText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -357,7 +357,7 @@ char *Aeroponics_Tank::getNightIntervalText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::setDuration(float duration)
+void Aeroponics::setDuration(float duration)
 {
   if (Duration != duration && duration > 0)
   {
@@ -366,7 +366,7 @@ void Aeroponics_Tank::setDuration(float duration)
   }
 }
 
-char *Aeroponics_Tank::getDurationText(bool FriendlyFormat)
+char *Aeroponics::getDurationText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -378,7 +378,7 @@ char *Aeroponics_Tank::getDurationText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::setSprayOnOff(bool State)
+void Aeroponics::setSprayOnOff(bool State)
 {
   if (State)
   {
@@ -392,12 +392,12 @@ void Aeroponics_Tank::setSprayOnOff(bool State)
   }
 }
 
-char *Aeroponics_Tank::sprayStateToText()
+char *Aeroponics::sprayStateToText()
 {
   return toText_onOff(SprayEnabled);
 }
 
-void Aeroponics_Tank::setMinPressure(float Pressure)
+void Aeroponics::setMinPressure(float Pressure)
 {
   if (MinPressure != Pressure && Pressure > 0)
   {
@@ -405,7 +405,7 @@ void Aeroponics_Tank::setMinPressure(float Pressure)
   }
 }
 
-char *Aeroponics_Tank::getMinPressureText(bool FriendlyFormat)
+char *Aeroponics::getMinPressureText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -417,7 +417,7 @@ char *Aeroponics_Tank::getMinPressureText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics_Tank::setMaxPressure(float Pressure)
+void Aeroponics::setMaxPressure(float Pressure)
 {
   if (MaxPressure != Pressure && Pressure > 0)
   {
@@ -426,7 +426,7 @@ void Aeroponics_Tank::setMaxPressure(float Pressure)
   }
 }
 
-char *Aeroponics_Tank::getMaxPressureText(bool FriendlyFormat)
+char *Aeroponics::getMaxPressureText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -438,12 +438,12 @@ char *Aeroponics_Tank::getMaxPressureText(bool FriendlyFormat)
   }
 }
 
-bool Aeroponics_Tank::getSprayEnabled()
+bool Aeroponics::getSprayEnabled()
 {
   return SprayEnabled;
 }
 
-char *Aeroponics_Tank::getSprayEnabledText(bool FriendlyFormat)
+char *Aeroponics::getSprayEnabledText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {
@@ -455,12 +455,12 @@ char *Aeroponics_Tank::getSprayEnabledText(bool FriendlyFormat)
   }
 }
 
-float Aeroponics_Tank::getLastSprayPressure()
+float Aeroponics::getLastSprayPressure()
 {
   return LastSprayPressure;
 }
 
-char *Aeroponics_Tank::getLastSprayPressureText(bool FriendlyFormat)
+char *Aeroponics::getLastSprayPressureText(bool FriendlyFormat)
 {
   if (FriendlyFormat)
   {

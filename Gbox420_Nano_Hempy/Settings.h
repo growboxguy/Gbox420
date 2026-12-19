@@ -14,15 +14,15 @@ constexpr uint8_t Version = 20; ///< Increment this after changing the stucture 
 ///< NOT SAVED TO EEPROM
 
 ///< Global constants
-constexpr uint8_t MaxWordLength = 32;       ///< Default char * buffer length for storing a word + null terminator. Memory intense!
-constexpr uint8_t MaxShortTextLength = 64;  ///< Default char * buffer length for storing mutiple words. Memory intense!
-constexpr uint16_t MaxLongTextLength = 168; ///< Default char * buffer length for storing a long text. Memory intense!
+constexpr uint8_t WordLength = 32;       ///< Default char * buffer length for storing a word + null terminator. Memory intense!
+constexpr uint8_t ShortMessageLength = 64;  ///< Default char * buffer length for storing mutiple words. Memory intense!
+constexpr uint16_t LongMessageLength = 168; ///< Default char * buffer length for storing a long text. Memory intense!
 constexpr uint8_t QueueDepth = 6;           ///< Limits the maximum number of active modules. Memory intense!
 
 ///< Global variables
-extern char LongMessage[MaxLongTextLength];   // Temp storage for assembling long messages (REST API - Google Sheets reporting)
-extern char ShortMessage[MaxShortTextLength]; // Temp storage for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[MaxWordLength];       // Buffer for storing current time in text format
+extern char LongMessage[LongMessageLength];   // Temp storage for assembling long messages (REST API - Google Sheets reporting)
+extern char ShortMessage[ShortMessageLength]; // Temp storage for assembling short messages (Log entries, Error messages)
+extern char CurrentTime[WordLength];       // Buffer for storing current time in text format
 
 ///< nRF24L01+ wireless receiver
 constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano

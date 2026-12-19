@@ -23,17 +23,17 @@
 // Global variable initialization
 bool &Debug = *new bool;                      // Placeholder reference, to be initialized in setup()
 bool &Metric = *new bool;                     // Placeholder reference, to be initialized in setup()
-char LongMessage[MaxLongTextLength] = "";     // Temp storage for assembling long messages (REST API - Google Sheets reporting)
-char ShortMessage[MaxShortTextLength] = "";    // Temp storage for assembling short messages (Log entries, Error messages)
-char CurrentTime[MaxWordLength] = "";         // Buffer for storing current time in text format
+char LongMessage[LongMessageLength] = "";     // Temp storage for assembling long messages (REST API - Google Sheets reporting)
+char ShortMessage[ShortMessageLength] = "";    // Temp storage for assembling short messages (Log entries, Error messages)
+char CurrentTime[WordLength] = "";         // Buffer for storing current time in text format
 uint8_t ReceivedMessage[WirelessPayloadSize]; // Stores a pointer to the latest received data. A void pointer is a pointer that has no associated data type with it. A void pointer can hold address of any type and can be typcasted to any type. Malloc allocates a fixed size memory section and returns the address of it.
 uint32_t ReceivedMessageTimestamp = millis(); // Stores the timestamp when the last wireless package was received
 
-char MqttPubTopic[MaxShortTextLength] = "Gbox420/Hempy/";
-char MqttSubTopic[MaxShortTextLength] = "Gbox420CMD/Hempy/#";
-char MqttLwtTopic[MaxShortTextLength] = "Gbox420LWT/Hempy/";
-char PushingBoxLogRelayID[MaxWordLength] = "v755877CF53383E1";
-char MqttLwtMessage[MaxWordLength] = "Hempy Offline";
+char MqttPubTopic[ShortMessageLength] = "Gbox420/Hempy/";
+char MqttSubTopic[ShortMessageLength] = "Gbox420CMD/Hempy/#";
+char MqttLwtTopic[ShortMessageLength] = "Gbox420LWT/Hempy/";
+char PushingBoxLogRelayID[WordLength] = "v755877CF53383E1";
+char MqttLwtMessage[WordLength] = "Hempy Offline";
 
 ///< Component initialization
 HardwareSerial &ArduinoSerial = Serial;       // Reference to the Arduino Serial
