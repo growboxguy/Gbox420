@@ -1,3 +1,9 @@
+/*! \file
+ *  \brief     Implementation of the common helper functions declared in Helpers.h
+ *  \details   The public functions are documented in Helpers.h, this file documents the file-local helpers and the implementation details.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Helpers.h"
 #include <stdarg.h>
 
@@ -11,7 +17,7 @@ int getFreeMemory()
 void appendField(const __FlashStringHelper *Key, const char *Value, const char *Suffix)
 {
   size_t len = strlen(LongMessage);
-  if (len + 1 >= LongMessageLength) ///< Buffer already full, (LongMessageLength - len) would be 0 or underflow
+  if (len + 1 >= LongMessageLength) // Buffer already full, (LongMessageLength - len) would be 0 or underflow
     return;
   snprintf_P(LongMessage + len, LongMessageLength - len, PSTR(",\"%S%s\":\"%s\""), (PGM_P)Key, Suffix, Value);
 }
@@ -22,11 +28,11 @@ void appendText(const char *Text)
   strlcat(LongMessage, Text, LongMessageLength);
 }
 
-/** printf style append to LongMessage. Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
+/** Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
 void appendFormat_P(PGM_P Format, ...)
 {
   size_t len = strlen(LongMessage);
-  if (len + 1 >= LongMessageLength) ///< Buffer already full
+  if (len + 1 >= LongMessageLength) // Buffer already full
     return;
   va_list Arguments;
   va_start(Arguments, Format);
@@ -34,54 +40,76 @@ void appendFormat_P(PGM_P Format, ...)
   va_end(Arguments);
 }
 
-///< Conversions
+// Conversions
 
 float convertBetweenTempUnits(float Value)
 {
   if (Metric)
-    return round((Value - 32.0f) * 55.555555f) / 100.0f; ///< °F to °C, 2 decimals
-  return round(Value * 180.0f + 3200.0f) / 100.0f;       ///< °C to °F, 2 decimals
+    return round((Value - 32.0f) * 55.555555f) / 100.0f; // °F to °C, 2 decimals
+  return round(Value * 180.0f + 3200.0f) / 100.0f;       // °C to °F, 2 decimals
 }
 
 float convertBetweenPressureUnits(float Value)
 {
   if (Metric)
-    return round(Value / 0.145038f) / 100.0f; ///< psi to bar, 2 decimals
-  return round(Value * 1450.38f) / 100.0f;    ///< bar to psi, 2 decimals
+    return round(Value / 0.145038f) / 100.0f; // psi to bar, 2 decimals
+  return round(Value * 1450.38f) / 100.0f;    // bar to psi, 2 decimals
 }
 
 float convertBetweenWeightUnits(float Value)
 {
   if (Metric)
-    return round(Value * 45.3592f) / 100.0f; ///< lbs to kg, 2 decimals
-  return round(Value * 220.462f) / 100.0f;   ///< kg to lbs, 2 decimals
+    return round(Value * 45.3592f) / 100.0f; // lbs to kg, 2 decimals
+  return round(Value * 220.462f) / 100.0f;   // kg to lbs, 2 decimals
 }
 
+/** \brief Upper limit of the weight settings
+ *  \return MaxWeightMetric (kg) or MaxWeightImperial (lbs), depending on the Metric setting
+ */
 float weightLimit() { return Metric ? MaxWeightMetric : MaxWeightImperial; }
+
+/** \brief Upper limit of the watering increment, evaporation and drain targets
+ *  \return MaxSmallWeightMetric (kg) or MaxSmallWeightImperial (lbs), depending on the Metric setting
+ */
 float smallWeightLimit() { return Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial; }
+
+/** \brief Upper limit of the pressure settings
+ *  \return MaxPressureMetric (bar) or MaxPressureImperial (psi), depending on the Metric setting
+ */
 float pressureLimit() { return Metric ? MaxPressureMetric : MaxPressureImperial; }
 
-///< Text formatting
+// Text formatting
 
-/** Copies a state name from Flash into its own buffer, leaving ShortMessage untouched */
+/** \brief Copies a state name from Flash into its own buffer, leaving ShortMessage untouched
+ *  \param FlashText Text stored in flash: F("..")
+ *  \return Pointer to a static 16 byte label buffer, overwritten by the next call. Longest label: BYPASSCLOSE (11 characters)
+ */
 static char *toLabel(const __FlashStringHelper *FlashText)
 {
-  static char Label[16]; ///< Longest label: BYPASSCLOSE (11 characters)
+  static char Label[16]; // Longest label: BYPASSCLOSE (11 characters)
   strlcpy_P(Label, (PGM_P)FlashText, sizeof(Label));
   return Label;
 }
 
-/** Writes a float with two decimals and a unit into ShortMessage */
+/** \brief Writes a float with two decimals and a unit into ShortMessage
+ *  \param Number Number to write, an invalid (NaN) number is reported as -1
+ *  \param Unit   Unit appended after the number, stored in flash: F("..")
+ *  \return Pointer to ShortMessage
+ */
 static char *withUnit(float Number, const __FlashStringHelper *Unit)
 {
   if (isnan(Number))
-    Number = -1.0f; ///< Same as toText(float): an invalid reading is reported as -1 instead of "nan"
+    Number = -1.0f; // Same as toText(float): an invalid reading is reported as -1 instead of "nan"
   dtostrf(Number, 4, 2, ShortMessage);
   strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;
 }
 
-/** Writes an integer and a unit into ShortMessage */
+/** \brief Writes an integer and a unit into ShortMessage
+ *  \param Number Number to write
+ *  \param Unit   Unit appended after the number, stored in flash: F("..")
+ *  \return Pointer to ShortMessage
+ */
 static char *withUnit(int Number, const __FlashStringHelper *Unit)
 {
   itoa(Number, ShortMessage, 10);
@@ -90,7 +118,7 @@ static char *withUnit(int Number, const __FlashStringHelper *Unit)
 }
 
 char *toText(const __FlashStringHelper *FlashText)
-{ ///< Not every external library supports __FlashStringHelper, this converts it to a RAM stored char *
+{ // Not every external library supports __FlashStringHelper, this converts it to a RAM stored char *
   strlcpy_P(ShortMessage, (PGM_P)FlashText, ShortMessageLength);
   return ShortMessage;
 }
@@ -123,7 +151,7 @@ char *toText(float Number)
 {
   if (isnan(Number))
     Number = -1.0f;
-  dtostrf(Number, 4, 2, ShortMessage); ///< Minimum 4 characters, 2 decimals
+  dtostrf(Number, 4, 2, ShortMessage); // Minimum 4 characters, 2 decimals
   return ShortMessage;
 }
 
@@ -136,7 +164,7 @@ char *toText_floatDecimals(float Number)
 {
   if (isnan(Number))
     Number = -1.0f;
-  dtostrf(Number, 8, 6, ShortMessage); ///< Minimum 8 characters, 6 decimals
+  dtostrf(Number, 8, 6, ShortMessage); // Minimum 8 characters, 6 decimals
   return ShortMessage;
 }
 
@@ -156,7 +184,6 @@ char *toText(float Number1, const char *Separator, float Number2)
   return ShortMessage;
 }
 
-/** Parses "hhmm" (example: 0420). Returns false and leaves Hour and Minute untouched on invalid input */
 bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
 {
   if (Text == nullptr || strlen(Text) != 4)
@@ -220,7 +247,7 @@ char *toText_minute(int Minute) { return withUnit(Minute, F("min")); }
 char *toText_second(int Second) { return withUnit(Second, F("sec")); }
 char *toText_milisecond(int MiliSecond) { return withUnit(MiliSecond, F("ms")); }
 
-///< Status and state names
+// Status and state names
 
 char *toText_yesNo(bool Status) { return toLabel(Status ? F("YES") : F("NO")); }
 char *toText_enabledDisabled(bool Status) { return toLabel(Status ? F("ENABLED") : F("DISABLED")); }
@@ -371,7 +398,7 @@ char *toText_lightState(LightStates State)
   }
 }
 
-///< Converting text to value
+// Converting text to value
 
 bool toBool(const char *Boolean)
 {
@@ -405,9 +432,8 @@ float toFloat(const char *Float, float Min, float Max)
   return Value;
 }
 
-///< Rounding numbers
+// Rounding numbers
 
-/** Rounds to the nearest multiple of 10, a tie (5) rounds towards zero: 5 -> 0, 6 -> 10, -5 -> 0, -6 -> -10 */
 int roundToTenth(int Number)
 {
   if (Number < 0)
