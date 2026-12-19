@@ -1,7 +1,7 @@
 #pragma once
 
 #define PZEM004_NO_SWSERIAL ///< Singals to the PZEM004Tv30 module to use HardwareSerial instead of SoftwareSerial
-#include <PZEM004Tv30.h>    ///< 3rd party module for the PZEM004T V3.0 power sensor
+#include <Bonezegei_PZEM004T.h>    ///< 3rd party module for the PZEM004T V3.0 power sensor
 #include "420Common.h"
 #include "420Module.h"
 
@@ -19,7 +19,7 @@ public:
   char *getPowerFactorText();
 
 private:
-  PZEM004Tv30 *Sensor; ///< for PZEM004T V3.0 model
+  Bonezegei_PZEM004T *Sensor; ///< for PZEM004T V3.0 model
   float Power;         ///< Power sensor - W
   float Energy;        ///< Power sensor - Wh Total consumption
   float Voltage;       ///< Power sensor - V

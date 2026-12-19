@@ -427,7 +427,7 @@ char *HempyBucket::getWateringIncrementText(bool FriendlyFormat)
 void HempyBucket::tareDryWetWeight()
 {
   DryWeight = StartWeight;
-  WetWeight = 0.0; // Will be measured at the next watering
+  WetWeight = MaxWeight; // Actual wet weighht will be measured at the next watering
   logToSerials(getName(F("Dry/Wet tared")), true, 3);
   Parent->getSoundObject()->playOnSound();
 }
