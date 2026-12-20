@@ -1,0 +1,110 @@
+# Reservoir module
+
+**Arduino Nano RF: keeps an eye on the nutrient solution.**
+
+Measures the pH, TDS (nutrient concentration) and temperature of the reservoir, the weight of the reservoir and of the waste reservoir, and the air temperature and humidity around it. It is read-only apart from the scale tare. It exchanges data with the [Main module](README_Main.md) over an nRF24L01+ radio.
+
+[Assembly guide](https://sites.google.com/site/growboxguy/modules/reservoir-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+
+## Hardware
+
+* Arduino Nano RF (or a Nano with an external nRF24L01+)
+* Analog pH sensor
+* Analog TDS sensor
+* DS18B20 waterproof temperature sensor
+* DHT22 (air temperature and humidity)
+* 2x HX711 + load cell (reservoir and waste reservoir)
+* Piezo buzzer
+
+### Pins (`Settings.h`)
+
+| Device | Pin |
+|---|---|
+| nRF24L01+ | CSN 9, CE 10 (pipe address `Res1`) |
+| pH sensor (Po) | A0 |
+| TDS sensor (A) | A1 |
+| TDS sensor power (+) | A2 (powered only while reading) |
+| DS18B20 data | 4 |
+| DHT22 data | 3 |
+| Reservoir scale (HX711) | DT 5, SCK 6 |
+| Waste reservoir scale (HX711) | DT A3, SCK A4 |
+| Buzzer (+) | 2 |
+
+## Installation
+
+Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Clone Nanos with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (pinned in `sketch.yaml`):
+
+* RF24 1.4.10
+* ArduinoThread 2.1.1
+* Time 1.6.1
+* HX711 Arduino Library 0.7.5
+* DHT sensor library 1.4.6 and Adafruit Unified Sensor 1.1.15
+* OneWire 2.3.8
+* DallasTemperature 3.9.0
+
+Open `Gbox420_Nano_Reservoir.ino` and upload. The serial monitor (115200 baud) shows the module log.
+
+## Measurements
+
+| Sensor | Read | Notes |
+|---|---|---|
+| pH | every 5 s | Average of 10 analog readings. `pH = Slope * reading + Intercept`, limited to -9.99..9.99 |
+| TDS | every 1 min | The sensor is powered only for the reading (it disturbs the pH sensor otherwise). Compensated for the water temperature. Limited to +/-9999.99 ppm |
+| Water temperature | every 5 s | DS18B20, non-blocking. A disconnected sensor is reported as -1 |
+| Air temperature, humidity | every 5 s | DHT22 |
+| Weights | every 5 s | Keeps the last value when an HX711 does not answer |
+
+The temperature unit follows the Metric setting. An invalid reading is reported as `-1.00`.
+
+### Calibration
+
+* **pH:** update `Slope` and `Intercept` in `Settings.h` for your own probe (calibrate with pH 4.0 and 7.0 buffer solutions).
+* **Scales:** put the `Offset` and `Scale` values into `Settings.h` (the link is in the comment next to each sensor). The tare commands below re-zero a scale.
+
+## Settings and EEPROM
+
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `14`) so the stored values are replaced with the new defaults.
+
+## Wireless protocol
+
+The Main module sends three messages per exchange and the module answers each one in the pre-loaded ACK payload (see `WirelessCommands_Reservoir.h`):
+
+| Message | Short name | Content |
+|---|---|---|
+| Reset | `RR` | Starts the exchange |
+| Module command | `RMC1` | Time, Debug, Metric, serial log flags |
+| Command | `RC1` | Tare requests for the two scales |
+
+The response carries all readings (pH, TDS, both weights, water and air temperature, humidity) in one 31 byte message. Request flags stay set until the module confirms them. A clock received before 2020 is ignored. If no exchange completes within 65 s, the radio is re-initialized.
+
+## Commands
+
+Send them to `Res1_<command>`:
+
+| Command | Does |
+|---|---|
+| `T` | Tare the reservoir scale (empty the reservoir first) |
+| `TW` | Tare the waste reservoir scale (empty it first) |
+
+## JSON report (every 5 s, `Res1`)
+
+| Key | Meaning |
+|---|---|
+| `S` | Module online (1) / offline (0) |
+| `P` | pH |
+| `T` | TDS in ppm |
+| `W` | Reservoir weight |
+| `WR` | Waste reservoir weight |
+| `WT` | Water temperature |
+| `AT` | Air temperature around the reservoir |
+| `H` | Air humidity around the reservoir |
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| pH jumps around | Keep the pH and TDS probes apart, check the probe calibration |
+| TDS reads 0 | Power pin A2 and signal pin A1 wiring |
+| Water temperature -1 | DS18B20 wiring and the 4.7 kOhm pull-up on the data line |
+| Module stays OFFLINE | Pipe address `Res1` must match the Main module, radio range |
+| Scale reads wrong | Re-calibrate `Offset` and `Scale`, then `T` / `TW` |

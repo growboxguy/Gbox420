@@ -1,0 +1,146 @@
+# Main module
+
+**Arduino Mega 2560 + ESP8266 (ESPHome): the brain of the grow box.**
+
+The Main module switches the lights and fans, reads the grow box sensors and polls the wireless Hempy, Aeroponics and Reservoir modules. Everything it knows is printed to the serial port as one JSON line per component. An ESP8266 running ESPHome forwards those lines to Home Assistant and relays Home Assistant commands back.
+
+[Assembly guide](https://sites.google.com/site/growboxguy/modules/main-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+
+## What it controls
+
+| Component | Class | Notes |
+|---|---|---|
+| 2x LED lights (`Lt1`, `Lt2`) | `Lights` | Relay + PWM dimming, ON/OFF timer (works over midnight), temporary dimming |
+| Internal and exhaust fan (`FanI`, `FanE`) | `Fan` | Two relays each: power and speed. Off / low / high |
+| Air pump (`Ap1`) | `AirPump` | Relay |
+| Temperature and humidity (`DHT1`) | `DHTSensor` | DHT22 by default (DHT11/12/21 selectable in `Settings.h`) |
+| Light sensor (`Ls1`) | `LightSensor` | LM393, analog level and a digital dark/light output |
+| Power meter (`Pow1`) | `PowerSensorV3` | PZEM004T **V3.0** on Serial2 |
+| Buzzer (`Sound1`) | `Sound` | Feedback beeps and an easter egg |
+| Hempy, Aeroponics, Reservoir | `HempyModule_Web`, `AeroModule_Web`, `ReservoirModule_Web` | Wireless proxies, see the module READMEs |
+
+## Wiring
+
+All pins are defined in `Settings.h`. Relays are **active LOW**.
+
+| Device | Pin(s) |
+|---|---|
+| nRF24L01+ | CSN 49, CE 53, plus the Mega SPI pins (SCK 52, MOSI 51, MISO 50) |
+| ESP8266 (ESPHome) | Serial0: Mega RX0 (0) / TX0 (1) |
+| PZEM004T V3.0 | Serial2: RX2 (17) / TX2 (16), 9600 baud |
+| DHT1 | 3 |
+| Light sensor | D0 on 4, A0 on A0 |
+| Buzzer (+) | 2 |
+| Light 1 | relay 29, dimming PWM 11 |
+| Light 2 (optional) | relay 24, dimming PWM 12 |
+| Internal fan | power 25, speed 26 |
+| Exhaust fan | power 27, speed 28 |
+| Air pump | 23 |
+
+> **Serial0 is shared with the USB port.** Disconnect the ESP8266 from RX0/TX0 while uploading the sketch.
+> The Mega TX is 5 V and the ESP8266 RX is 3.3 V: use a level shifter or a voltage divider.
+
+## Installation
+
+1. **ESP8266:** copy `ESPHome_MainESP.yaml` into ESPHome. Create these secrets: `mainesp_encryption_key`, `mainesp_wifi_ssid`, `mainesp_wifi_password`. Adjust the static IP block (or remove it) and flash.
+2. **Mega:** open `Gbox420_Mega_Main_ESPHome.ino`, board *Arduino Mega or Mega 2560* (`arduino:avr:mega:cpu=atmega2560`). Libraries (pinned in `sketch.yaml`):
+   * RF24 1.4.10
+   * ArduinoThread 2.1.1
+   * Time 1.6.1
+   * DHT sensor library 1.4.6
+   * Adafruit Unified Sensor 1.1.15
+   * Bonezegei_PZEM004T 1.0.0
+3. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml` and add `template: !include configuration_gbox420_main.yaml`. Import `HomeAssistant_Dashboard.yaml` as a dashboard. It needs these HACS cards: multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod.
+
+## Startup sequence
+
+1. Disables the watchdog, starts Serial0 at **115200 baud** (must match the ESPHome UART).
+2. Sets up the 1 s / 5 s / 1 min threads and the nRF24L01+ radio.
+3. Creates the Main module and all components.
+4. Asks ESPHome for the time (`Syncing time`) and waits up to 30 s, retrying every 5 s.
+5. Enables the 8 s watchdog, logs `Main module running` and runs every refresh once.
+
+| Thread | Does |
+|---|---|
+| every 1 s | Heartbeat LED, timers, dimming timeout, queued sounds, urgent wireless syncs |
+| every 5 s | Sensor readings, **wireless exchange with all modules**, JSON reports |
+| every 1 min | Re-applies relay states, checks the radio, requests the time if unset, saves changed settings to the EEPROM |
+
+## Serial protocol (Mega <-> ESPHome)
+
+One message per line, printable ASCII only, 115200 baud.
+
+| Direction | Line | Meaning |
+|---|---|---|
+| Mega -> ESP | `{...}` | A JSON report. ESPHome fires the Home Assistant event `esphome.gbox_main_json` |
+| Mega -> ESP | any other text | A log message, event `esphome.gbox_main_message` |
+| Mega -> ESP | `Syncing time` | Asks ESPHome to send the time |
+| ESP -> Mega | `TIME:yyyy:mm:dd:hh:mm:ss` | Sets the clock (year must be 2020 or later) |
+| ESP -> Mega | `CMD:<command>` or `CMD:<command>:<value>` | Runs a command, for example `CMD:Lt1_B:75` |
+
+Incoming lines longer than 127 characters, or containing control characters, are dropped. ESPHome resends the time every 24 hours.
+
+From Home Assistant call the action `esphome.mainesp_send_command` with `command` and `data`.
+
+## Commands
+
+Commands are named `Name_Command`. Boolean values accept `1`, `on`, `true` or `yes`. An unknown command is always logged as `Unknown command: ...`.
+
+| Target | Commands |
+|---|---|
+| `Main1` | `D` toggle debug, `U` toggle metric/imperial, `R` report everything now, `RD` restore the default settings and restart |
+| `Lt1`, `Lt2` | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
+| `FanI`, `FanE` | `O` off, `L` low, `H` high |
+| `Ap1` | `On`, `Of`, `S` (0/1) |
+| `Sound1` | `E` (0/1, no value toggles), `EE` easter egg |
+| `Hemp1`, `Aero1`, `Res1` | See the module READMEs |
+
+## JSON reports
+
+Every component reports every 5 seconds, for example:
+
+```json
+{"Main1":{"M":"1","D":"0","T":"2026/12/20-14:30:05","R":"3180"}}
+{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
+{"FanI":{"S":"2"}}
+{"DHT1":{"T":"24.50","H":"55.00"}}
+{"Pow1":{"P":"180.00","E":"12.30","V":"230.00","C":"0.80","F":"50.00","PF":"0.99"}}
+```
+
+| Report | Fields |
+|---|---|
+| `Main1` | `M` metric (1) / imperial (0), `D` debug, `T` clock, `R` free RAM in bytes |
+| `Lt1`/`Lt2` | `S` on/off, `CB` current brightness, `B` target brightness, `T` timer, `On`/`Of` timer times, `DD` dim duration |
+| `FanI`/`FanE` | `S` speed: 0 off, 1 low, 2 high |
+| `Ap1`, `Sound1` | `S` state |
+| `DHT1` | `T` temperature, `H` humidity |
+| `Ls1` | `R` analog reading (0-1023), `D` dark (1) / bright (0) |
+| `Pow1` | `P` W, `E` kWh, `V` V, `C` A, `F` Hz, `PF` power factor |
+
+An invalid sensor reading is reported as `-1.00`.
+
+## Settings and EEPROM
+
+* Defaults are in `Settings.h` and are stored in the EEPROM.
+* Changing a default in the file does **not** change the stored value. Increase `Version` after changing the `Settings` struct, or send `Main1_RD`.
+* A command marks the settings as changed and they are saved within a minute (only the changed bytes are written).
+* `Metric` and `Debug` are stored too.
+
+### Units
+
+`Main1_U` flips the Metric flag, and the flag is also sent to the modules. Readings then come in °F / psi / lbs, but **stored setpoints are not converted**. A 7 bar max pressure becomes 7 psi. Re-enter the setpoints after switching.
+
+## Wireless
+
+The Main module is always the transmitter (250 kbps, 16 bit CRC, max power, ACK payloads). Each module has a pipe address that equals its name: `Hemp1`, `Aero1`, `Res1`. These must match `WirelessChannel` in the module sketches. A module is shown as OFFLINE after 65 s without a response, and commands for an offline module are dropped. Every minute the radio is checked and re-initialized if it stopped responding.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Clock shows `NOT SET` / `NOT SYNCED` | ESPHome has no time from Home Assistant yet. The Mega retries every minute |
+| `Wireless transceiver not detected` | nRF24L01+ wiring, 3.3 V supply (add a 10 uF capacitor across the radio power pins) |
+| Module `OFFLINE` | Pipe address mismatch, radio range, module power |
+| No data in Home Assistant | UART wiring (TX/RX crossed), 115200 baud on both sides, `esphome.gbox_main_json` events in Developer Tools |
+| `Unknown command` in the log | The command name or the module prefix is wrong |
+| Upload fails | Disconnect the ESP8266 from RX0/TX0 |
