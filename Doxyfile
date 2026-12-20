@@ -51,7 +51,10 @@ WARN_FORMAT              = "$file:$line: $text"
 WARN_LOGFILE             = doxygen_warnings.log
 
 INPUT                    = README.md \
-                           Gbox420_Mega_Main_ESPHome
+                           Gbox420_Mega_Main_ESPHome \
+                           Gbox420_Nano_Aero \
+                           Gbox420_Nano_Hempy \
+                           Gbox420_Nano_Reservoir
 INPUT_ENCODING           = UTF-8
 FILE_PATTERNS            = *.ino *.cpp *.c *.h *.hpp *.md
 RECURSIVE                = YES
