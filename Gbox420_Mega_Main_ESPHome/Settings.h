@@ -61,7 +61,7 @@ static const float MaxWeightImperial = 130.0f;    ///< (lbs) Same limit in Imper
 static const float MaxSmallWeightMetric = 1.0f;   ///< (kg) Upper limit of the watering increment, evaporation target and drain target
 static const float MaxSmallWeightImperial = 2.2f; ///< (lbs) Same limit in Imperial
 static const float MaxPressureMetric = 8.0f;      ///< (bar) Upper limit of the Aero min/max pressure: set it to your pump/tank rating
-static const float MaxPressureImperial = 14.5f;   ///< (psi) Same limit in Imperial
+static const float MaxPressureImperial = 116.0f;  ///< (psi) Same limit in Imperial
 static const float MaxSprayDuration = 10.0f;      ///< (Sec) Upper limit of the Aero spray duration
 static const uint16_t MaxPumpTimeOut = 600;       ///< (Sec) Upper limit of the Hempy pump timeout
 ///@}
@@ -180,7 +180,7 @@ struct __attribute__((packed)) Settings
     bool Status;             ///< true: ON, false: OFF
     bool TimerEnabled;       ///< Follow the On/Off schedule
   };
-  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true};  ///< Light 1 defaults
+  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true}; ///< Light 1 defaults
   struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false}; ///< Light 2 defaults (optional)
 
   /** \brief ReservoirModule default settings (nothing is stored yet) */

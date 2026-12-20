@@ -1,5 +1,8 @@
 #pragma once
 
+#include <Arduino.h> // Defines the analog pin names (A0, A1..) and the integer types used below, so this header works no matter what is included before it
+
+
 /*!
  *  \brief     Default Settings for each component within the module. Loaded when the Arduino starts.
  *  \details   Settings are stored in EEPROM and kept between reboots. Stored values are updated by the website controls on user interaction.

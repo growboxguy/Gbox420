@@ -30,6 +30,8 @@ char ShortMessage[ShortMessageLength] = ""; ///< Temp storage for assembling sho
 HardwareSerial &ArduinoSerial = Serial;    ///< Reference to the Arduino Serial output. Mega 2560 Rev3: Serial0 = 0(RX) 1(TX), also shown on USB. Serial1 = 19(RX1) 18(TX1), Serial2 = 17(RX2) 16(TX2), Serial3 = 15(RX3) 14(TX3)
 MainModule *Main1;                         ///< Represents a Grow Box with all components (Lights, DHT sensors, Power sensor, Aero/Hempy/Reservoir wireless modules,..etc). Created in setup()
 Settings *ModuleSettings = loadSettings(); ///< Loads the settings from the EEPROM before setup() runs. If the EEPROM is empty it is initialized with the defaults from Settings.h
+bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 static bool SettingsChanged = false;       ///< Set after a command, saved to EEPROM within a minute
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+

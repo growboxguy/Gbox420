@@ -22,7 +22,6 @@ constexpr uint8_t WordLength = 32;          ///< Default char* buffer length for
 constexpr uint8_t ShortMessageLength = 64;  ///< Default char* buffer length for storing multiple words. Memory intense!
 constexpr uint16_t LongMessageLength = 256; ///< Default char* buffer length for storing long text strings. Memory intense!
 constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Reservoir module reports 7 components (Sound, DHT, water temp, pH, TDS, 2 weight sensors). Memory intense!
-
 /** \} */
 
 /** \name Global variables

@@ -23,8 +23,6 @@
 /** \name Global variable initialization
  *  \{
  */
-bool &Debug = *new bool(false);               ///< Placeholder reference, the value is loaded from the settings in setup()
-bool &Metric = *new bool(true);               ///< Placeholder reference, the value is loaded from the settings in setup()
 char LongMessage[LongMessageLength] = "";     ///< Temp storage for assembling long messages (JSON reports)
 char ShortMessage[ShortMessageLength] = "";   ///< Temp storage for assembling short messages (Log entries, Error messages)
 char CurrentTime[WordLength] = "";            ///< Buffer for storing current time in text format
@@ -36,7 +34,9 @@ uint32_t ReceivedMessageTimestamp = millis(); ///< Stores the timestamp when the
  *  \{
  */
 HardwareSerial &ArduinoSerial = Serial;       ///< Reference to the Arduino Serial
-Settings *ModuleSettings;                     ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
+Settings *ModuleSettings = loadSettings();                     ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
+bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 ReservoirModule *ReservoirMod1;               ///< Represents a Reservoir tote with temp, PH, TDS and weight sensors
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 /** \} */
@@ -63,11 +63,6 @@ void setup()
   memcpy(ReceivedMessage, &BlankCommand, sizeof(struct ReservoirModuleCommand)); // Copy a blank command to the ReceivedMessage buffer. Without this ReceivedMessage would contain random data
   setSyncProvider(updateTime);
   setSyncInterval(3600); // Sync time every hour with the main module
-
-  // Loading settings from EEPROM
-  ModuleSettings = loadSettings();
-  Debug = ModuleSettings->Debug;
-  Metric = ModuleSettings->Metric;
 
   // Setting up wireless module
   InitializeWireless();
