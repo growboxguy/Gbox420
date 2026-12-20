@@ -176,23 +176,23 @@ void updateAckData()
     switch (NextSequenceID) // based on the NextSequenceID load the next response into the Acknowledgement buffer
     {
     case HempyMessage::Module1Response:
-        Wireless.writeAckPayload(1, &Module1ResponseToSend, PayloadSize);
+        Wireless.writeAckPayload(1, &Module1ResponseToSend, sizeof(Module1ResponseToSend));
         break;
     case HempyMessage::Bucket1Response:
-        Wireless.writeAckPayload(1, &Bucket1ResponseToSend, PayloadSize);
+        Wireless.writeAckPayload(1, &Bucket1ResponseToSend, sizeof(Bucket1ResponseToSend));
         break;
     case HempyMessage::Bucket2Response:
-        Wireless.writeAckPayload(1, &Bucket2ResponseToSend, PayloadSize);
+        Wireless.writeAckPayload(1, &Bucket2ResponseToSend, sizeof(Bucket2ResponseToSend));
         break;
     case HempyMessage::DHT1Response:
-        Wireless.writeAckPayload(1, &DHT1ResponseToSend, PayloadSize);
+        Wireless.writeAckPayload(1, &DHT1ResponseToSend, sizeof(DHT1ResponseToSend));
         break;
     case HempyMessage::Reset: ///< Reset should always be the last element in the HempyMessage enum: Signals to stop the message exchange
-        Wireless.writeAckPayload(1, &LastResponseToSend, PayloadSize);
+        Wireless.writeAckPayload(1, &LastResponseToSend, sizeof(LastResponseToSend));
         break;
     default:
         Serial.println(F("   Unknown next Sequence number, Ack defaults loaded"));
-        Wireless.writeAckPayload(1, &Module1ResponseToSend, PayloadSize); // load the first Response into the buffer
+        Wireless.writeAckPayload(1, &Module1ResponseToSend, sizeof(Module1ResponseToSend)); // load the first Response into the buffer
         break;
     }
 }

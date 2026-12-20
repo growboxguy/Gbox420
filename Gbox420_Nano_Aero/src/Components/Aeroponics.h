@@ -51,11 +51,21 @@ public:
    *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(AeroTankStates NewState);
 
-  void sprayNow(bool UserRequest = false); ///< Start spraying right away. Ignored while refilling, draining or mixing
-  void sprayOff(bool UserRequest = false); ///< Stop spraying. Does nothing when the spraying is disabled
-  void refillTank();                       ///< Recharge the pressure tank
-  void drainTank();                        ///< Release pressure from the tank
-  void startMixing();                      ///< Mix the reservoir with the pump
+  /** \brief Start spraying right away
+   *  \details Only accepted in the IDLE and DISABLED states (ignored while refilling, draining or mixing).
+   *           Re-enables spray cycle when pressed while DISABLED
+   *  \param UserRequest true - play a sound */
+  void sprayNow(bool UserRequest = false);
+
+  /** \brief Stop spraying
+   *  \details Closes the spray solenoid when spraying, otherwise cancels the current refill/drain/mix/release and returns to IDLE.
+   *           Re-enables spray cycle when pressed while DISABLED
+   *  \param UserRequest true - play a sound */
+  void sprayOff(bool UserRequest = false);
+
+  void refillTank();  ///< Recharge the pressure tank
+  void drainTank();   ///< Release pressure from the tank
+  void startMixing(); ///< Mix the reservoir with the pump
 
   /** \brief Enables or disables the spray cycle
    *  \param SprayOn true - enable (IDLE state), false - disable (DISABLED state, plants die within hours!) */
@@ -67,29 +77,29 @@ public:
    *  \param Day true - day interval (lights on), false - night interval */
   void setDayMode(bool Day);
 
-  char *getDayModeText(bool FriendlyFormat = false);
+  char *getDayModeText(bool FriendlyFormat = false); ///< Day mode as text: "1"/"0", or "ON"/"OFF" (FriendlyFormat)
 
   /** \brief Sets the spray time
    *  \param NewDuration Spray time in seconds, 0 and below is ignored */
   void setDuration(float NewDuration);
 
-  float getDuration(); ///< Returns the spray time in seconds
-  char *getDurationText(bool FriendlyFormat = false);
+  float getDuration();                                ///< Returns the spray time in seconds
+  char *getDurationText(bool FriendlyFormat = false); ///< Spray time as text, with the "sec" unit when FriendlyFormat is true
 
-  void setDayInterval(uint16_t Interval);   ///< Spray every X minutes during the day. 0 is ignored
-  void setNightInterval(uint16_t Interval); ///< Spray every X minutes during the night. 0 is ignored
-  char *getDayIntervalText(bool FriendlyFormat = false);
-  char *getNightIntervalText(bool FriendlyFormat = false);
-  bool getSprayEnabled();                   ///< Returns true if the spray cycle is enabled
-  char *getSprayEnabledText(bool FriendlyFormat = false);
-  AeroTankStates getState();                ///< Returns the current state
-  char *getStateText(bool FriendlyFormat = false);
-  float getLastSprayPressure();             ///< Tank pressure at the end of the last spray
-  char *getLastSprayPressureText(bool FriendlyFormat = false);
-  void setMinPressure(float Pressure);      ///< Turn on the pump below this pressure. 0 and below is ignored
-  char *getMinPressureText(bool FriendlyFormat = false);
-  void setMaxPressure(float Pressure);      ///< Turn off the pump above this pressure. 0 and below is ignored
-  char *getMaxPressureText(bool FriendlyFormat = false);
+  void setDayInterval(uint16_t Interval);                      ///< Spray every X minutes during the day. 0 is ignored
+  void setNightInterval(uint16_t Interval);                    ///< Spray every X minutes during the night. 0 is ignored
+  char *getDayIntervalText(bool FriendlyFormat = false);       ///< Day interval as text, with the "min" unit when FriendlyFormat is true
+  char *getNightIntervalText(bool FriendlyFormat = false);     ///< Night interval as text, with the "min" unit when FriendlyFormat is true
+  bool getSprayEnabled();                                      ///< Returns true if the spray cycle is enabled
+  char *getSprayEnabledText(bool FriendlyFormat = false);      ///< Spray enabled state as text: "1"/"0", or "ENABLED"/"DISABLED" (FriendlyFormat)
+  AeroTankStates getState();                                   ///< Returns the current state
+  char *getStateText(bool FriendlyFormat = false);             ///< State as a number, or as a name (FriendlyFormat)
+  float getLastSprayPressure();                                ///< Tank pressure at the end of the last spray
+  char *getLastSprayPressureText(bool FriendlyFormat = false); ///< Last spray pressure as text, with a unit when FriendlyFormat is true
+  void setMinPressure(float Pressure);                         ///< Turn on the pump below this pressure. 0 and below is ignored
+  char *getMinPressureText(bool FriendlyFormat = false);       ///< Minimum pressure as text, with a unit when FriendlyFormat is true
+  void setMaxPressure(float Pressure);                         ///< Turn off the pump above this pressure. 0 and below is ignored
+  char *getMaxPressureText(bool FriendlyFormat = false);       ///< Maximum pressure as text, with a unit when FriendlyFormat is true
 
   PressurePump *Pump;                     ///< The high pressure pump
   PressureSensor *FeedbackPressureSensor; ///< Pressure sensor that will monitor the spray pressure

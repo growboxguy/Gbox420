@@ -741,7 +741,7 @@
             3: 'RUNNING',
             4: 'BLOWOFF',
             5: 'MIX',
-            6: 'BYPASSCLOSING',
+            6: 'BYPASSCLOSE',
             7: 'BYPASSOPEN'
           }.get(s | int(-1), 'UNKNOWN') }}
         {% else %}
