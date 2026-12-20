@@ -154,7 +154,7 @@ typedef struct __attribute__((packed))
     uint8_t PumpSpeed_B1;       ///< PWM duty cycle of the Bucket 1 pump
     uint8_t PumpSpeed_B2;       ///< PWM duty cycle of the Bucket 2 pump
   };
-  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 16, .WateringIncrement_B1 = 0.3, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 60, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 60, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 35, .PumpSpeed_B2 = 35}; ///< Hempy module defaults
+  struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 18, .WateringIncrement_B1 = 0.1, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 30, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 30, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 40, .PumpSpeed_B2 = 40}; ///< Hempy module defaults
 
   /** \brief LightSensor default settings */
   struct LightSensorSettings
