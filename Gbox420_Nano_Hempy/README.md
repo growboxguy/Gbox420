@@ -55,19 +55,6 @@ Until the first watering the dry weight is `StartWeight`. No waste scale is need
 
 Safety: a pump stops after its timeout, and the total pump time of one watering is limited by `WateringTimeLimit` (module setting, not changeable remotely).
 
-### Defaults
-
-| Setting | Module default | Main module default (wins once the link is up) |
-|---|---|---|
-| Start weight | 18 kg | 16 kg |
-| Watering increment | 0.1 kg | 0.3 kg |
-| Evaporation target | 0.4 kg | 0.4 kg |
-| Drain target | 0.1 kg | 0.1 kg |
-| Max weight | 20 kg | 20 kg |
-| Drain wait | 180 s | 300 s |
-| Pump timeout | 30 s | 60 s |
-| Pump speed | 100 % (limits 30-100 %) | 35 % |
-
 ## Settings and EEPROM
 
 Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `20`) so the stored values are replaced with the new defaults. The Main module pushes its own copy of the settings at every exchange.
