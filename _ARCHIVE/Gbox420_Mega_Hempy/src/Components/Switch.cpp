@@ -1,24 +1,24 @@
+/*! \file
+ *  \brief     Implementation of the Switch class, documented in Switch.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Switch.h"
 
-Switch::Switch(const __FlashStringHelper *Name, uint8_t Pin, bool NegativeLogic, uint16_t FlipDelay) : Common(Name)
+Switch::Switch(const __FlashStringHelper *Name, uint8_t Pin, bool NegativeLogic, uint16_t FlipDelay)
+    : Common(Name),
+      Pin(Pin),
+      NegativeLogic(NegativeLogic),
+      FlipDelay(FlipDelay)
 {
-  this->Pin = Pin;
-  this->NegativeLogic = NegativeLogic;
-  this->FlipDelay = FlipDelay;
+  turnOff(); // Set the OFF level before enabling the output, avoids a relay glitch. Calls Switch::turnOff() even in a child class: the child is not constructed yet
   pinMode(Pin, OUTPUT);
-  turnOff(); ///< initialize in OFF state
-  logToSerials(F("Switch ready"), true, 3);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void Switch::report(bool FriendlyFormat)
+void Switch::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\"}}"), (PGM_P)Name, getStateText());
+  logToSerials(LongMessage, true, 0);
 }
 
 void Switch::flip()
@@ -32,15 +32,7 @@ void Switch::flip()
 void Switch::turnOn()
 {
   State = true;
-
-  if (NegativeLogic)
-  {
-    digitalWrite(Pin, LOW); ///< with negative logic switches
-  }
-  else
-  {
-    digitalWrite(Pin, HIGH); ///< with positive logic switches
-  }
+  digitalWrite(Pin, NegativeLogic ? LOW : HIGH);
 }
 
 void Switch::turnOn_Wait()
@@ -52,15 +44,7 @@ void Switch::turnOn_Wait()
 void Switch::turnOff()
 {
   State = false;
-
-  if (NegativeLogic)
-  {
-    digitalWrite(Pin, HIGH); ///< with negative logic switches
-  }
-  else
-  {
-    digitalWrite(Pin, LOW); ///< with positive logic switches
-  }
+  digitalWrite(Pin, NegativeLogic ? HIGH : LOW);
 }
 
 void Switch::turnOff_Wait()

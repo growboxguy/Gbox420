@@ -1,35 +1,33 @@
+/*! \file
+ *  \brief     Implementation of the WeightSensor class, documented in WeightSensor.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "WeightSensor.h"
 
 WeightSensor::WeightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::WeightSensorSettings *DefaultSettings)
     : Common(Name),
-      Parent(Parent),
       Scale(DefaultSettings->Scale),
-      Offset(DefaultSettings->Offset)
+      Offset(DefaultSettings->Offset),
+      Parent(Parent)
 {
-  Sensor = new HX711();
-  Sensor->begin(DefaultSettings->DTPin, DefaultSettings->SCKPin);
-  Sensor->set_scale(Scale);
-  Sensor->set_offset(Offset);
+  Sensor.begin(DefaultSettings->DTPin, DefaultSettings->SCKPin);
+  Sensor.set_scale(Scale);
+  Sensor.set_offset(Offset);
   Parent->addToReportQueue(this);
   readWeight();
   Parent->addToRefreshQueue_FiveSec(this);
   logToSerials(F("WeightSensor ready"), true, 3);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void WeightSensor::report(bool FriendlyFormat)
+void WeightSensor::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"W\":\""));
-  strcat(LongMessage, getWeightText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"W\":\"%s\"}}"), (PGM_P)Name, getWeightText());
+  logToSerials(LongMessage, true, 0);
 }
 
 void WeightSensor::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   if (TareRequested)
   {
     tare();
@@ -44,13 +42,10 @@ void WeightSensor::refresh_FiveSec()
 
 float WeightSensor::readWeight()
 {
-  if (Sensor->wait_ready_timeout(500))
+  if (Sensor.wait_ready_timeout(500))
   {
-    Weight = Sensor->get_units();
-    if (Weight > 999.99)
-      Weight = 999.99; // Maximum limit for positive values
-    else if (Weight < -999.99)
-      Weight = -999.99; // Maximum limit for negative values
+    float NewWeight = Sensor.get_units(); // constrain() is a macro that evaluates its first argument several times: read the sensor only once
+    Weight = constrain(NewWeight, -999.99f, 999.99f);
   }
   return Weight;
 }
@@ -75,38 +70,57 @@ char *WeightSensor::getWeightText(bool FriendlyFormat)
 void WeightSensor::tareRequest()
 {
   TareRequested = true;
-  Parent->getSoundObject()->playOnSound();
+  playSound(true);
 }
 
-void WeightSensor::tare() ///< Time intense, cannot be called straight from the website. Response would time out.
+void WeightSensor::tare()
 {
-  TareRequested = false; ///< Clear the flag requesting a tare
-  Sensor->tare();
-  Offset = Sensor->get_offset();
-  strcpy(ShortMessage, getName(F("offset ")));
-  sprintf(ShortMessage + strlen(ShortMessage), "%ld", Offset);
-  Parent->addToLog(ShortMessage);
+  TareRequested = false; // Clear the flag requesting a tare
+  if (!Sensor.wait_ready_timeout(1000)) // tare() would wait forever for a missing HX711 and the watchdog would reset the Arduino
+  {
+    logToSerials(getName(F("tare timeout")), true, 1);
+    return;
+  }
+  Sensor.tare();
+  Offset = Sensor.get_offset();
+  snprintf_P(LongMessage, LongMessageLength, PSTR("%S offset %ld"), (PGM_P)Name, Offset);
+  logToSerials(LongMessage, true, 1);
 }
 
-void WeightSensor::triggerCalibration(float KnownWeight)
+void WeightSensor::triggerCalibration(float NewKnownWeight)
 {
-  this->KnownWeight = KnownWeight;
+  KnownWeight = NewKnownWeight;
   CalibrateRequested = true;
-  Parent->getSoundObject()->playOnSound();
+  playSound(true);
 }
 
-void WeightSensor::calibrate() ///< Time intense, cannot be called straight from the website. Response would time out.
+void WeightSensor::calibrate()
 {
-  char LogEntry[MaxShortTextLength] = "";
-  Scale = Sensor->get_value() / KnownWeight;
-  Sensor->set_scale(Scale);
-  strcpy(LogEntry, getName(F("scale ")));
-  strcat(LogEntry, toText(Scale));
-  Parent->addToLog(LogEntry);
+  if (KnownWeight <= 0.0f) // Would divide by zero
+  {
+    logToSerials(getName(F("calibration needs a known weight above 0")), true, 1);
+    return;
+  }
+  if (!Sensor.wait_ready_timeout(1000))
+  {
+    logToSerials(getName(F("calibration timeout")), true, 1);
+    return;
+  }
+  Scale = Sensor.get_value(10) / KnownWeight; // Average of 10 readings, a single reading is too noisy for a calibration
+  Sensor.set_scale(Scale);
+  strlcpy(LongMessage, getName(F("scale ")), LongMessageLength); // getName() writes ShortMessage, toText() below overwrites it: the name is copied first
+  strlcat(LongMessage, toText(Scale), LongMessageLength);
+  logToSerials(LongMessage, true, 1);
 }
 
 void WeightSensor::setScale(float NewScale)
 {
   Scale = NewScale;
-  Sensor->set_scale(Scale);
+  Sensor.set_scale(Scale);
+}
+
+void WeightSensor::playSound(bool On)
+{
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }
