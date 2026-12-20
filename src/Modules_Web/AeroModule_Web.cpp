@@ -129,7 +129,7 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("PMn")))
   {
-    float NewMin = toFloat(Data, 0.0f, pressureLimit()); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
+    float NewMin = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial);  // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
     if (NewMin < DefaultSettings->MaxPressure)
     {
       DefaultSettings->MinPressure = NewMin;
@@ -140,7 +140,7 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("PMx")))
   {
-    float NewMax = toFloat(Data, 0.0f, pressureLimit()); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
+     float NewMax = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
     if (NewMax > DefaultSettings->MinPressure)
     {
       DefaultSettings->MaxPressure = NewMax;

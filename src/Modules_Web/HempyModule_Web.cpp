@@ -90,27 +90,27 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B1WI")))
   {
-    DefaultSettings->WateringIncrement_B1 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->WateringIncrement_B1 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B1 watering increment set"), true, 1);
   }
   else if (isCmd(PSTR("B1SW")))
   {
-    DefaultSettings->StartWeight_B1 = toFloat(Data, 0.0f, weightLimit());
+    DefaultSettings->StartWeight_B1 = toFloat(Data, 0.0f, Metric ? MaxWeightMetric : MaxWeightImperial);
     logToSerials(F("B1 start weight set"), true, 1);
   }
   else if (isCmd(PSTR("B1MW")))
   {
-    DefaultSettings->MaxWeight_B1 = toFloat(Data, 0.0f, weightLimit());
+    DefaultSettings->MaxWeight_B1 = toFloat(Data, 0.0f, Metric ? MaxWeightMetric : MaxWeightImperial);
     logToSerials(F("B1 weight limits set"), true, 1);
   }
   else if (isCmd(PSTR("B1DT")))
   {
-    DefaultSettings->DrainTargetWeight_B1 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->DrainTargetWeight_B1 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B1 drain target weight set"), true, 1);
   }
   else if (isCmd(PSTR("B1ET")))
   {
-    DefaultSettings->EvaporationTarget_B1 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->EvaporationTarget_B1 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B1 targets updated"), true, 1);
   }
   else if (isCmd(PSTR("B1PS")))
@@ -156,27 +156,27 @@ bool HempyModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("B2WI")))
   {
-    DefaultSettings->WateringIncrement_B2 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->WateringIncrement_B2 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B2 watering increment set"), true, 1);
   }
   else if (isCmd(PSTR("B2SW")))
   {
-    DefaultSettings->StartWeight_B2 = toFloat(Data, 0.0f, weightLimit());
+    DefaultSettings->StartWeight_B2 = toFloat(Data, 0.0f, Metric ? MaxWeightMetric : MaxWeightImperial);
     logToSerials(F("B2 start weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2MW")))
   {
-    DefaultSettings->MaxWeight_B2 = toFloat(Data, 0.0f, weightLimit());
+    DefaultSettings->MaxWeight_B2 = toFloat(Data, 0.0f, Metric ? MaxWeightMetric : MaxWeightImperial);
     logToSerials(F("B2 max weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2DT")))
   {
-    DefaultSettings->DrainTargetWeight_B2 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->DrainTargetWeight_B2 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B2 drain target weight set"), true, 1);
   }
   else if (isCmd(PSTR("B2ET")))
   {
-    DefaultSettings->EvaporationTarget_B2 = toFloat(Data, 0.0f, smallWeightLimit());
+    DefaultSettings->EvaporationTarget_B2 = toFloat(Data, 0.0f, Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial);
     logToSerials(F("B2 evaporation target set"), true, 1);
   }
   else if (isCmd(PSTR("B2PS")))

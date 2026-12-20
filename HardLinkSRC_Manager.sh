@@ -44,9 +44,9 @@ link_hcpp() { link_same "$1.h"; link_same "$1.cpp"; }        # header + source
 # --------------------------------------------------------- project lists ---
 
 links_Gbox420_Mega_Main_ESPHome() {
-  link_as SerialLog_Mega.cpp SerialLog.cpp
-  link_as SerialLog_Mega.h   SerialLog.h
-  link_as Settings_Mega.cpp  Settings.cpp
+  link_as SerialLog.cpp SerialLog.cpp
+  link_as SerialLog.h   SerialLog.h
+  link_as Settings.cpp  Settings.cpp
 
   link_same Helpers.h
   link_same Helpers.cpp
@@ -80,9 +80,9 @@ links_Gbox420_Mega_Main_ESPHome() {
 }
 
 links_Gbox420_Nano_Aero() {
-  link_as SerialLog_Nano.cpp SerialLog.cpp
-  link_as SerialLog_Nano.h   SerialLog.h
-  link_as Settings_Nano.cpp  Settings.cpp
+  link_as SerialLog.cpp SerialLog.cpp
+  link_as SerialLog.h   SerialLog.h
+  link_as Settings.cpp  Settings.cpp
   link_hcpp Modules/AeroModule
 
   link_same Helpers.h
@@ -101,9 +101,9 @@ links_Gbox420_Nano_Aero() {
 }
 
 links_Gbox420_Nano_Hempy() {
-  link_as SerialLog_Nano.h   SerialLog.h
-  link_as SerialLog_Nano.cpp SerialLog.cpp
-  link_as Settings_Nano.cpp  Settings.cpp
+  link_as SerialLog.h   SerialLog.h
+  link_as SerialLog.cpp SerialLog.cpp
+  link_as Settings.cpp  Settings.cpp
   link_hcpp Modules/HempyModule
 
   link_same Helpers.h
@@ -121,9 +121,9 @@ links_Gbox420_Nano_Hempy() {
 }
 
 links_Gbox420_Nano_Reservoir() {
-  link_as SerialLog_Nano.cpp SerialLog.cpp
-  link_as SerialLog_Nano.h   SerialLog.h
-  link_as Settings_Nano.cpp  Settings.cpp
+  link_as SerialLog.cpp SerialLog.cpp
+  link_as SerialLog.h   SerialLog.h
+  link_as Settings.cpp  Settings.cpp
   link_hcpp Modules/ReservoirModule
 
   link_same Helpers.h
