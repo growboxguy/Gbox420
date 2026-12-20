@@ -1,24 +1,29 @@
+/*! \file
+ *  \brief     Implementation of the Aeroponics class, documented in Aeroponics.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "Aeroponics.h"
 
-///< TODO: Spray solenoid timeout, SprayTimer review
+// TODO: Spray solenoid timeout, SprayTimer review
 
 Aeroponics::Aeroponics(const __FlashStringHelper *Name,
-                                 Module *Parent,
-                                 Settings::AeroponicsSettings *DefaultSettings, ///< Pointer to settings
-                                 PressurePump *Pump,                            ///< Reference to PressurePump
-                                 PressureSensor *FeedbackPressureSensor)        ///< Reference to PressureSensor
+                       Module *Parent,
+                       Settings::AeroponicsSettings *DefaultSettings,
+                       PressurePump *Pump,
+                       PressureSensor *FeedbackPressureSensor)
 
-    : Common(Name), ///< initialize Common class (base class)
-      Parent(Parent),
-      FeedbackPressureSensor(FeedbackPressureSensor),
+    : Common(Name), // initialize Common class (base class)
       Pump(Pump),
-      Duration(DefaultSettings->Duration),                                  
-      DayInterval(DefaultSettings->DayInterval),                            
-      NightInterval(DefaultSettings->NightInterval),                   
-      MinPressure(DefaultSettings->MinPressure),                           
-      MaxPressure(DefaultSettings->MaxPressure),  
-      SprayEnabled(DefaultSettings->SprayEnabled),                         
-      SpraySolenoidClosingDelay(DefaultSettings->SpraySolenoidClosingDelay)
+      FeedbackPressureSensor(FeedbackPressureSensor),
+      Parent(Parent),
+      SpraySolenoidClosingDelay(DefaultSettings->SpraySolenoidClosingDelay),
+      SprayEnabled(DefaultSettings->SprayEnabled),
+      Duration(DefaultSettings->Duration),
+      DayInterval(DefaultSettings->DayInterval),
+      NightInterval(DefaultSettings->NightInterval),
+      MinPressure(DefaultSettings->MinPressure),
+      MaxPressure(DefaultSettings->MaxPressure)
 {
   logToSerials(F(""), true, 0);  // New line
   logToSerials(F(""), false, 1); // Extra indentation
@@ -29,7 +34,7 @@ Aeroponics::Aeroponics(const __FlashStringHelper *Name,
   if (SprayEnabled)
   {
     State = AeroTankStates::IDLE;
-    sprayNow(false); ///< Safety feature: Start with a spray after a reset if enabled
+    sprayNow(false); // Safety feature: Start with a spray after a reset if enabled
   }
   else
   {
@@ -37,62 +42,48 @@ Aeroponics::Aeroponics(const __FlashStringHelper *Name,
   }
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void Aeroponics::report(bool FriendlyFormat)
+void Aeroponics::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"LS\":\""));
-  strcat(LongMessage, getLastSprayPressureText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"Mn\":\""));
-  strcat(LongMessage, getMinPressureText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"Mx\":\""));
-  strcat(LongMessage, getMaxPressureText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"SE\":\""));
-  strcat(LongMessage, getSprayEnabledText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"DM\":\""));
-  strcat(LongMessage, getDayModeText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"D\":\""));
-  strcat(LongMessage, getDurationText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"DI\":\""));
-  strcat(LongMessage, getDayIntervalText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"NI\":\""));
-  strcat(LongMessage, getNightIntervalText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, getStateText());
+  appendField(F("LS"), getLastSprayPressureText());
+  appendField(F("Mn"), getMinPressureText());
+  appendField(F("Mx"), getMaxPressureText());
+  appendField(F("SE"), getSprayEnabledText());
+  appendField(F("DM"), getDayModeText());
+  appendField(F("D"), getDurationText());
+  appendField(F("DI"), getDayIntervalText());
+  appendField(F("NI"), getNightIntervalText());
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
 }
 
 void Aeroponics::refresh_Sec()
 {
-  Common::refresh_Sec();
   updateState(State);
 }
 
-void Aeroponics::processTimeCriticalStuff() ///< Called every 0.1sec
+void Aeroponics::processTimeCriticalStuff() // Called every 0.1sec
 {
   if (State == AeroTankStates::SPRAY || State == AeroTankStates::STOPSPRAY)
     updateState(State);
 }
 
-void Aeroponics::updateState(AeroTankStates NewState) ///< Without a parameter actualize the current State. When NewState parameter is passed it overwrites State
+void Aeroponics::updateState(AeroTankStates NewState) // When the current State is passed it only refreshes it
 {
   bool BlockOverWritingState = false; // Used when a state transitions to a new state
   if (State != NewState)
   {
-    memset(&LongMessage[0], 0, LongMessageLength); ///< clear variable
-    strcat_P(LongMessage, (PGM_P)Name);
-    strcat_P(LongMessage, (PGM_P)F(" state: "));
-    strcat(LongMessage, toText_aeroTankState(State));
-    strcat_P(LongMessage, (PGM_P)F(" -> "));
-    strcat(LongMessage, toText_aeroTankState(NewState));
-    logToSerials(&LongMessage, true, 3);
+    strlcpy_P(LongMessage, (PGM_P)Name, LongMessageLength); // Example: Aero1 state: IDLE -> SPRAY
+    strlcat_P(LongMessage, PSTR(" state: "), LongMessageLength);
+    strlcat(LongMessage, toText_aeroTankState(State), LongMessageLength); // Each state name is copied before the next one is converted
+    strlcat_P(LongMessage, PSTR(" -> "), LongMessageLength);
+    strlcat(LongMessage, toText_aeroTankState(NewState), LongMessageLength);
+    logToSerials(LongMessage, true, 3);
   }
 
   switch (NewState)
   {
-  case AeroTankStates::DISABLED: ///< Turns off spray cycle and tank pressure monitoring, plants die within hours in this state!!
+  case AeroTankStates::DISABLED: // Turns off spray cycle and tank pressure monitoring, plants die within hours in this state!!
     if (State != NewState)
     {
       SprayEnabled = false;
@@ -100,7 +91,7 @@ void Aeroponics::updateState(AeroTankStates NewState) ///< Without a parameter a
       Pump->stopPump();
     }
     break;
-  case AeroTankStates::IDLE: ///< Spray cycle and tank pressure monitoring active
+  case AeroTankStates::IDLE: // Spray cycle and tank pressure monitoring active
     if (State != NewState)
     {
       SprayEnabled = true;
@@ -108,25 +99,21 @@ void Aeroponics::updateState(AeroTankStates NewState) ///< Without a parameter a
       Pump->stopPump();
     }
     if (Pump->getState() == PressurePumpStates::IDLE || Pump->getState() == PressurePumpStates::DISABLED)
-    { /// Start spraying only when the pump is not busy
-      uint32_t Interval;
-      if (DayMode)
-        Interval = DayInterval * 60000; ///< Interval is in minutes
-      else
-        Interval = NightInterval * 60000; ///< Interval is in minutes
+    { // Start spraying only when the pump is not busy
+      uint32_t Interval = (DayMode ? DayInterval : NightInterval) * 60000UL; // Interval is in minutes
       if (millis() - SprayTimer >= Interval)
-      { ///< Time to start spraying
+      { // Time to start spraying
         updateState(AeroTankStates::SPRAY);
         BlockOverWritingState = true;
       }
     }
-    if (Pump->getState() == PressurePumpStates::IDLE && FeedbackPressureSensor->getPressure() <= MinPressure)
-    { ///< Refill tank: When the pump is idle AND the pressure is below the minimum
+    if (!BlockOverWritingState && Pump->getState() == PressurePumpStates::IDLE && FeedbackPressureSensor->getPressure() <= MinPressure)
+    { // Refill tank: When the pump is idle AND the pressure is below the minimum. Not when a spray just started: the spray solenoid would stay open during the refill
       updateState(AeroTankStates::REFILL);
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::SPRAY: ///< Turns on spray solenoid
+  case AeroTankStates::SPRAY: // Turns on spray solenoid
     if (State != NewState)
     {
       SprayEnabled = true;
@@ -134,82 +121,81 @@ void Aeroponics::updateState(AeroTankStates NewState) ///< Without a parameter a
       SprayTimer = millis();
     }
     if (millis() - SprayTimer >= Duration * 1000)
-    { ///< if time to stop spraying
-      LastSprayPressure = Aeroponics::FeedbackPressureSensor->getPressure();
+    { // if time to stop spraying
+      LastSprayPressure = FeedbackPressureSensor->getPressure();
       updateState(AeroTankStates::STOPSPRAY);
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::STOPSPRAY: //< Closes the spray solenoid (Takes around ~0.5sec, check solenoid specification and adjust SpraySolenoidClosingDelay in Settings.h)
+  case AeroTankStates::STOPSPRAY: // Closes the spray solenoid (Takes around ~0.5sec, check solenoid specification and adjust SpraySolenoidClosingDelay in Settings.h)
     if (State != NewState)
     {
       SpraySwitch->turnOff();
       SprayTimer = millis();
     }
     if (millis() - SprayTimer >= SpraySolenoidClosingDelay)
-    {                        ///< Closing a solenoid takes time, wait for the spray solenoid to close before opening bypass solenoid to release pressure
-      SprayTimer = millis(); ///< Start measuring the time since the last spray
+    {                        // Closing a solenoid takes time, wait for the spray solenoid to close before opening bypass solenoid to release pressure
+      SprayTimer = millis(); // Start measuring the time since the last spray
       updateState(AeroTankStates::RELEASE);
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::RELEASE: //< Release remaining pressure from the misting loop AND pump output side
+  case AeroTankStates::RELEASE: // Release remaining pressure from the misting loop AND pump output side
     if (State != NewState)
     {
       Pump->startBlowOff();
     }
     if (Pump->getState() != PressurePumpStates::BLOWOFF && Pump->getState() != PressurePumpStates::BYPASSCLOSE)
-    { ///< Wait until pump finishes blowing off and closes the bypass solenoid
+    { // Wait until pump finishes blowing off and closes the bypass solenoid
       updateState(AeroTankStates::IDLE);
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::REFILL: ///< Refills the pressure tank. Re-enables the Spray cycle once finished.
+  case AeroTankStates::REFILL: // Refills the pressure tank. Re-enables the Spray cycle once finished.
     if (State != NewState)
     {
       Pump->startPump(true);
     }
     if (FeedbackPressureSensor->readPressure(false) >= MaxPressure)
-    { ///< refill complete, target pressure reached
+    { // refill complete, target pressure reached
       updateState(AeroTankStates::RELEASE);
       BlockOverWritingState = true;
     }
     if (Pump->getState() == PressurePumpStates::IDLE || Pump->getState() == PressurePumpStates::DISABLED)
-    { ///< refill failed, target pressure was not reached before the pump timeout
-      // logToSerials(F("Recharge failed"), true, 3);
+    { // refill failed, target pressure was not reached before the pump timeout
       updateState(AeroTankStates::IDLE);
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::DRAIN: ///< Drains the pressure tank. Will NOT re-enable the Spray cycle if it was disabled before draining.
+  case AeroTankStates::DRAIN: // Drains the pressure tank. Will NOT re-enable the Spray cycle if it was disabled before draining.
     if (State != NewState)
     {
       Pump->turnBypassOn(true);
       SpraySwitch->turnOn();
     }
     if (FeedbackPressureSensor->readPressure(false) <= 0.1 || (Pump->getState() == PressurePumpStates::IDLE || Pump->getState() == PressurePumpStates::DISABLED))
-    { ///< Pressure close to zero OR the pump's bypass solenoid reached it's maximum open time and closed itself
+    { // Pressure close to zero OR the pump's bypass solenoid reached it's maximum open time and closed itself
       if (Pump->getState() == PressurePumpStates::BYPASSOPEN)
         Pump->turnBypassOff();
       SpraySwitch->turnOff();
       if (SprayEnabled)
       {
-        updateState(AeroTankStates::IDLE); /// If spray cycle was enabled before draining: Return to IDLE (will trigger a refill)
+        updateState(AeroTankStates::IDLE); // If spray cycle was enabled before draining: Return to IDLE (will trigger a refill)
       }
       else
       {
-        updateState(AeroTankStates::DISABLED); /// If spray cycle was disabled before draining: Return to DISABLED (plants will die)
+        updateState(AeroTankStates::DISABLED); // If spray cycle was disabled before draining: Return to DISABLED (plants will die)
       }
       BlockOverWritingState = true;
     }
     break;
-  case AeroTankStates::MIX: ///< Opens bypass valve and turns on the pump to mix the reservoir. Re-enables the Spray cycle once finished.
+  case AeroTankStates::MIX: // Opens bypass valve and turns on the pump to mix the reservoir. Re-enables the Spray cycle once finished.
     if (State != NewState)
     {
       Pump->startMixing();
     }
     if (Pump->getState() != PressurePumpStates::MIX)
-    { /// When mixing finished (Mixing runs till pump timeout)
+    { // When mixing finished (Mixing runs till pump timeout)
       updateState(AeroTankStates::IDLE);
       BlockOverWritingState = true;
     }
@@ -243,7 +229,7 @@ void Aeroponics::sprayNow(bool UserRequest)
 {
   if (UserRequest)
   {
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
@@ -255,7 +241,7 @@ void Aeroponics::sprayOff(bool UserRequest)
 {
   if (UserRequest)
   {
-    Parent->getSoundObject()->playOffSound();
+    playSound(false);
   }
   if (State == AeroTankStates::SPRAY)
   {
@@ -263,7 +249,7 @@ void Aeroponics::sprayOff(bool UserRequest)
   }
   else
   {
-    updateState(AeroTankStates::IDLE); /// If spray cycle was enabled before: Return to IDLE
+    updateState(AeroTankStates::IDLE); // If spray cycle was enabled before: Return to IDLE
   }
 }
 
@@ -271,7 +257,7 @@ void Aeroponics::refillTank()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
     updateState(AeroTankStates::REFILL);
   }
 }
@@ -280,7 +266,7 @@ void Aeroponics::drainTank()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
     updateState(AeroTankStates::DRAIN);
   }
 }
@@ -289,17 +275,17 @@ void Aeroponics::startMixing()
 {
   if (State == AeroTankStates::IDLE || State == AeroTankStates::DISABLED)
   {
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
     updateState(AeroTankStates::MIX);
   }
 }
 
-void Aeroponics::setDayMode(bool State)
+void Aeroponics::setDayMode(bool Day)
 {
-  if (DayMode != State)
+  if (DayMode != Day)
   {
-    DayMode = State;
-    Parent->getSoundObject()->playOnOffSound(DayMode);
+    DayMode = Day;
+    playSound(DayMode);
   }
 }
 
@@ -320,7 +306,7 @@ void Aeroponics::setDayInterval(uint16_t Interval)
   if (DayInterval != Interval && Interval > 0)
   {
     DayInterval = Interval;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -341,7 +327,7 @@ void Aeroponics::setNightInterval(uint16_t Interval)
   if (NightInterval != Interval && Interval > 0)
   {
     NightInterval = Interval;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -362,8 +348,13 @@ void Aeroponics::setDuration(float duration)
   if (Duration != duration && duration > 0)
   {
     Duration = duration;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
+}
+
+float Aeroponics::getDuration()
+{
+  return Duration;
 }
 
 char *Aeroponics::getDurationText(bool FriendlyFormat)
@@ -378,17 +369,17 @@ char *Aeroponics::getDurationText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics::setSprayOnOff(bool State)
+void Aeroponics::setSprayOnOff(bool SprayOn)
 {
-  if (State)
+  if (SprayOn)
   {
     updateState(AeroTankStates::IDLE);
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
   else
   {
     updateState(AeroTankStates::DISABLED);
-    Parent->getSoundObject()->playOffSound();
+    playSound(false);
   }
 }
 
@@ -422,7 +413,7 @@ void Aeroponics::setMaxPressure(float Pressure)
   if (MaxPressure != Pressure && Pressure > 0)
   {
     MaxPressure = Pressure;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -470,4 +461,10 @@ char *Aeroponics::getLastSprayPressureText(bool FriendlyFormat)
   {
     return toText(LastSprayPressure);
   }
+}
+
+void Aeroponics::playSound(bool On)
+{
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }
