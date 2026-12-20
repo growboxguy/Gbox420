@@ -63,21 +63,6 @@ float convertBetweenWeightUnits(float Value)
   return round(Value * 220.462f) / 100.0f;   // kg to lbs, 2 decimals
 }
 
-/** \brief Upper limit of the weight settings
- *  \return MaxWeightMetric (kg) or MaxWeightImperial (lbs), depending on the Metric setting
- */
-float weightLimit() { return Metric ? MaxWeightMetric : MaxWeightImperial; }
-
-/** \brief Upper limit of the watering increment, evaporation and drain targets
- *  \return MaxSmallWeightMetric (kg) or MaxSmallWeightImperial (lbs), depending on the Metric setting
- */
-float smallWeightLimit() { return Metric ? MaxSmallWeightMetric : MaxSmallWeightImperial; }
-
-/** \brief Upper limit of the pressure settings
- *  \return MaxPressureMetric (bar) or MaxPressureImperial (psi), depending on the Metric setting
- */
-float pressureLimit() { return Metric ? MaxPressureMetric : MaxPressureImperial; }
-
 // Text formatting
 
 /** \brief Copies a state name from Flash into its own buffer, leaving ShortMessage untouched

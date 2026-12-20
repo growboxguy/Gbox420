@@ -23,8 +23,6 @@
 /** \name Global variable initialization
  *  \{
  */
-bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
-bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 char LongMessage[LongMessageLength] = "";     ///< Temp storage for assembling long messages (JSON reports)
 char ShortMessage[ShortMessageLength] = "";   ///< Temp storage for assembling short messages (Log entries, Error messages)
 uint8_t ReceivedMessage[WirelessPayloadSize]; ///< Stores the latest received wireless package. Starts with a blank module command, the rest is zero filled
@@ -36,6 +34,8 @@ uint32_t ReceivedMessageTimestamp = millis(); ///< Stores the timestamp when the
  */
 HardwareSerial &ArduinoSerial = Serial;       ///< Reference to the Arduino Serial
 Settings *ModuleSettings;                     ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
+bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 HempyModule *HempyMod1;                       ///< Represents a Hempy bucket with weight sensors and pumps
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 /** \} */
