@@ -32,7 +32,6 @@ AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModu
   Pump1 = new PressurePump(F("Pump1"), this, &ModuleSettings->AeroPump1);
   Weight1 = new WeightSensor(F("Weight1"), this, &ModuleSettings->Weight1);
   Aero1 = new Aeroponics(F("Aero1"), this, &ModuleSettings->Aero1, Pump1, Pres1); // Use this with a pressure tank
-  Aero1Response1ToSend.PressureTankPresent = true;
 
   addToRefreshQueue_Sec(this);
   addToRefreshQueue_FiveSec(this);

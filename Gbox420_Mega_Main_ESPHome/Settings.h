@@ -96,9 +96,8 @@ typedef struct __attribute__((packed))
     uint16_t PumpTimeOut;     ///< (Sec) Maximum continuous run time of a single pump cycle
     uint16_t PrimingTime;     ///< (Sec) How long the bypass solenoid opens at startup to bleed air pockets
     uint8_t PumpSpeed;        ///< PWM duty cycle of the pump motor
-    bool PressureTankPresent; ///< Is a pressure tank part of the piping?
   };
-  struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100, .PressureTankPresent = true}; ///< Aeroponics module defaults
+  struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100}; ///< Aeroponics module defaults
 
   /** \brief AirPump default settings */
   struct AirPumpSettings
