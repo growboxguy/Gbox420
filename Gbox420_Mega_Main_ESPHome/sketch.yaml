@@ -1,7 +1,7 @@
 name: Gbox420_Main_ESPHome
 version: 1.0.0
 profiles:
-  Gbox420_Main:
+  Gbox420_Main_ESPHome:
     name: Gbox420_Main_ESPHome
     notes: >
       Gbox420 Main ESPHome Module for Arduino Mega 2560.  Documentation:

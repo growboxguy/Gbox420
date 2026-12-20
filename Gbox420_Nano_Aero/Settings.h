@@ -137,6 +137,7 @@ typedef struct __attribute__((packed))
 
   uint8_t CompatibilityVersion = Version; ///< Structural layout validation indicator. This must strictly remain the terminal variable definition located inside the struct memory footprint.
 } Settings;
+static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
   \brief Store settings in EEPROM - Only updates changed bits

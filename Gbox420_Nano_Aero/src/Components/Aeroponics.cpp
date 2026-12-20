@@ -99,7 +99,7 @@ void Aeroponics::updateState(AeroTankStates NewState) // When the current State 
       Pump->stopPump();
     }
     if (Pump->getState() == PressurePumpStates::IDLE || Pump->getState() == PressurePumpStates::DISABLED)
-    { // Start spraying only when the pump is not busy
+    {                                                                        // Start spraying only when the pump is not busy
       uint32_t Interval = (DayMode ? DayInterval : NightInterval) * 60000UL; // Interval is in minutes
       if (millis() - SprayTimer >= Interval)
       { // Time to start spraying

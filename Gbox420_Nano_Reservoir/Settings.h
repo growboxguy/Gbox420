@@ -29,7 +29,6 @@ constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in
  */
 extern char LongMessage[LongMessageLength];   ///< Temporary storage array for assembling long messages (JSON reports)
 extern char ShortMessage[ShortMessageLength]; ///< Temporary storage array for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[WordLength];          ///< Buffer for storing the current time string in text format
 /** \} */
 
 /** \name nRF24L01+ wireless receiver
@@ -119,6 +118,7 @@ typedef struct __attribute__((packed))
 
   uint8_t CompatibilityVersion = Version; ///< Structural layout validation indicator. This must strictly remain the terminal variable definition located inside the struct memory footprint.
 } Settings;
+static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
   \brief Store settings in EEPROM - Only updates changed bits

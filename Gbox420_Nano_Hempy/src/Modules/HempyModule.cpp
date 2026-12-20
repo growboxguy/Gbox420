@@ -247,26 +247,26 @@ void HempyModule::updateAckData(HempyMessages NewSequenceID)
   switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
   {
   case HempyMessages::HempyModuleResponse1:
-    Wireless.writeAckPayload(1, &HempyModuleResponse1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyModuleResponse1ToSend, sizeof(HempyModuleResponse1ToSend));
     break;
   case HempyMessages::HempyBucket1Response1:
-    Wireless.writeAckPayload(1, &HempyBucket1Response1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyBucket1Response1ToSend, sizeof(HempyBucket1Response1ToSend));
     break;
   case HempyMessages::HempyBucket1Response2:
-    Wireless.writeAckPayload(1, &HempyBucket1Response2ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyBucket1Response2ToSend, sizeof(HempyBucket1Response2ToSend));
     break;
   case HempyMessages::HempyBucket2Response1:
-    Wireless.writeAckPayload(1, &HempyBucket2Response1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyBucket2Response1ToSend, sizeof(HempyBucket2Response1ToSend));
     break;
   case HempyMessages::HempyBucket2Response2:
-    Wireless.writeAckPayload(1, &HempyBucket2Response2ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyBucket2Response2ToSend, sizeof(HempyBucket2Response2ToSend));
     break;
   case HempyMessages::HempyReset: // HempyReset should always be the last element in the enum: Signals to stop the message exchange
     Wireless.flush_tx();          // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
-    Wireless.writeAckPayload(1, &HempyResetToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &HempyResetToSend, sizeof(HempyResetToSend));
     break;
   default:
-    Wireless.writeAckPayload(1, &HempyModuleResponse1ToSend, WirelessPayloadSize); // load the first Response into the buffer
+    Wireless.writeAckPayload(1, &HempyModuleResponse1ToSend, sizeof(HempyModuleResponse1ToSend)); // load the first Response into the buffer
     break;
   }
 }

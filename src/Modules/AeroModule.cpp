@@ -247,19 +247,19 @@ void AeroModule::updateAckData(AeroMessages NewSequenceID)
   switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
   {
   case AeroMessages::AeroModuleResponse1:
-    Wireless.writeAckPayload(1, &AeroModule1ResponseToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &AeroModule1ResponseToSend, sizeof(AeroModule1ResponseToSend));
     break;
   case AeroMessages::AeroResponse1:
-    Wireless.writeAckPayload(1, &Aero1Response1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &Aero1Response1ToSend, sizeof(Aero1Response1ToSend));
     break;
   case AeroMessages::AeroResponse2:
-    Wireless.writeAckPayload(1, &Aero1Response2ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &Aero1Response2ToSend, sizeof(Aero1Response2ToSend));
     break;
   case AeroMessages::AeroReset: // AeroReset should always be the last element in the enum: Signals to stop the message exchange
-    Wireless.writeAckPayload(1, &AeroResetToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &AeroResetToSend, sizeof(AeroResetToSend));
     break;
   default:
-    Wireless.writeAckPayload(1, &AeroModule1ResponseToSend, WirelessPayloadSize); // load the first Response into the buffer
+    Wireless.writeAckPayload(1, &AeroModule1ResponseToSend, sizeof(AeroModule1ResponseToSend)); // load the first Response into the buffer
     break;
   }
 }

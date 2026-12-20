@@ -7,7 +7,6 @@
 
 #include "420Common.h"
 #include "420Module.h"
-#include "Lights.h"
 
 /**
   \brief LM393 light sensor with analog and digital output

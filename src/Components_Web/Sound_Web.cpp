@@ -143,7 +143,7 @@ const PROGMEM uint8_t Sound_Web::tempo[] = {
 
 void Sound_Web::EE()
 {
-  logToSerials(getName(F("♬Easter egg♬")), true, 1);
+  logToSerials(getName(F("Easter egg")), true, 1);
   for (uint8_t thisNote = 0; thisNote < sizeof(tempo); thisNote++)
   {
     int noteDuration = 1000 / pgm_read_byte(&tempo[thisNote]); // tempo is stored in PROGMEM (Flash), cannot read from it as RAM array (temp[thisNote] would not work) // https://forum.arduino.cc/index.php?topic=106603.0

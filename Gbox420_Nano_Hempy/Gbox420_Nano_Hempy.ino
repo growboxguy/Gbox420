@@ -8,8 +8,8 @@
  */
 
 #include "Arduino.h"
-#include "avr/wdt.h"
-#include "avr/boot.h"
+#include "avr/wdt.h"  // Watchdog timer for detecting a crash and automatically resetting the board
+#include "avr/boot.h" // Watchdog timer related bug fix
 #include <SPI.h>
 #include <RF24.h>
 #include <printf.h>
@@ -27,15 +27,16 @@ char LongMessage[LongMessageLength] = "";     ///< Temp storage for assembling l
 char ShortMessage[ShortMessageLength] = "";   ///< Temp storage for assembling short messages (Log entries, Error messages)
 uint8_t ReceivedMessage[WirelessPayloadSize]; ///< Stores the latest received wireless package. Starts with a blank module command, the rest is zero filled
 uint32_t ReceivedMessageTimestamp = millis(); ///< Stores the timestamp when the last wireless exchange was completed
-
+static const time_t MinValidTime = 1776702000UL; ///< 2026-04-20: a received time before this means the Main module's clock is not set yet
+/** \} */
 
 /** \name Component initialization
  *  \{
  */
 HardwareSerial &ArduinoSerial = Serial;       ///< Reference to the Arduino Serial
-Settings *ModuleSettings;                     ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
-bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
-bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
+Settings *ModuleSettings = loadSettings();    ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h. Must be loaded BEFORE the references below are bound
+bool &Debug = ModuleSettings->Debug;          ///< Global Debug variable, bound to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
+bool &Metric = ModuleSettings->Metric;        ///< Global Metric variable, bound to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
 HempyModule *HempyMod1;                       ///< Represents a Hempy bucket with weight sensors and pumps
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 /** \} */
@@ -43,13 +44,13 @@ RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (C
 /** \name Thread initialization
  *  \{
  */
-Thread OneSecThread = Thread();    ///< Triggers run1sec()
-Thread FiveSecThread = Thread();   ///< Triggers run5sec()
-Thread MinuteThread = Thread();    ///< Triggers run1min()
+Thread OneSecThread = Thread();                                                        ///< Triggers run1sec()
+Thread FiveSecThread = Thread();                                                       ///< Triggers run5sec()
+Thread MinuteThread = Thread();                                                        ///< Triggers run1min()
 StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteThread); ///< Checks every thread in loop()
 /** \} */
 
-/** \brief Runs once at startup: loads the settings, sets up the wireless link and creates the Hempy module */
+/** \brief Runs once at startup: sets up the wireless link and creates the Hempy module */
 void setup()
 {
   ArduinoSerial.begin(115200); // Nano console output
@@ -62,17 +63,17 @@ void setup()
   struct HempyModuleCommand BlankCommand = {HempyMessages::HempyModuleCommand1};
   memcpy(ReceivedMessage, &BlankCommand, sizeof(struct HempyModuleCommand)); // Copy a blank command to the ReceivedMessage buffer. Without this ReceivedMessage would contain random data
   setSyncProvider(updateTime);
-  setSyncInterval(3600);           // Sync time every hour with the main module
-  ModuleSettings = loadSettings(); // Loading settings from EEPROM
-  Debug = ModuleSettings->Debug;
-  Metric = ModuleSettings->Metric;
-  InitializeWireless();           // Setting up wireless module
+  setSyncInterval(3600); // Sync time every hour with the main module
+
+  InitializeWireless(); // Setting up wireless module
+
   OneSecThread.setInterval(1000); // 1000ms - Setting up how often threads should be triggered and what functions to call when the trigger fires
   OneSecThread.onRun(run1sec);
   FiveSecThread.setInterval(5000);
   FiveSecThread.onRun(run5sec);
   MinuteThread.setInterval(60000);
   MinuteThread.onRun(run1min);
+
   HempyMod1 = new HempyModule(F("Hempy1"), ModuleSettings->Hemp1); // This Module contains the watering logic, weight sensors, pump controllers
   if (Debug)
   {
@@ -200,18 +201,21 @@ void getWirelessStatus()
 
 /** \brief Syncs the clock with the time sent by the Main module
  *  \details Also the time sync provider of the Time library, called when a new sync is due.
- *  \return The received time, 0 when the latest message is not a module command (no time to sync from) */
+ *           A time before 2020-01-01 is ignored: it means the Main module has not synced its own clock yet.
+ *  \return The received time, 0 when the latest message is not a module command or the received time is not valid */
 time_t updateTime()
 {
   if (((HempyCommonTemplate *)ReceivedMessage)->SequenceID != HempyMessages::HempyModuleCommand1)
     return 0; // The buffer holds a different message: reading its bytes as a time would set a random date
   time_t ReceivedTime = ((HempyModuleCommand *)ReceivedMessage)->Time;
-  if (ReceivedTime > 0)
+  if (ReceivedTime >= MinValidTime)
   {
     setTime(ReceivedTime);
     logToSerials(F("Clock synced"), true, 0);
+    return ReceivedTime;
   }
-  return ReceivedTime;
+  logToSerials(F("Clock out of sync"), true, 0);
+  return 0;
 }
 
 /** \} */

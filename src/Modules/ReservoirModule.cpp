@@ -180,16 +180,16 @@ void ReservoirModule::updateAckData(ReservoirMessages NewSequenceID)
   switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
   {
   case ReservoirMessages::ReservoirModuleResponse1:
-    Wireless.writeAckPayload(1, &ReservoirModuleResponse1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &ReservoirModuleResponse1ToSend, sizeof(ReservoirModuleResponse1ToSend));
     break;
   case ReservoirMessages::ReservoirResponse1:
-    Wireless.writeAckPayload(1, &ReservoirResponse1ToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &ReservoirResponse1ToSend, sizeof(ReservoirResponse1ToSend));
     break;
   case ReservoirMessages::ReservoirReset: // ReservoirReset should always be the last element in the enum: Signals to stop the message exchange
-    Wireless.writeAckPayload(1, &ReservoirResetToSend, WirelessPayloadSize);
+    Wireless.writeAckPayload(1, &ReservoirResetToSend, sizeof(ReservoirResetToSend));
     break;
   default:
-    Wireless.writeAckPayload(1, &ReservoirModuleResponse1ToSend, WirelessPayloadSize); // load the first Response into the buffer
+    Wireless.writeAckPayload(1, &ReservoirModuleResponse1ToSend, sizeof(ReservoirModuleResponse1ToSend)); // load the first Response into the buffer
     break;
   }
 }

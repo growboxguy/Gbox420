@@ -81,20 +81,22 @@ wifi:
     subnet: 255.255.255.0
 
 globals:
-  # All messages received from Arduino.
+  # All plain-text messages received from Arduino.
   - id: message_queue
     type: std::vector<std::string>
     restore_value: false
 
-  # JSON messages only, for backward compatibility.
+  # JSON messages only.
   - id: json_queue
     type: std::vector<std::string>
     restore_value: false
 
+  # Line currently being received from the Arduino.
   - id: rx_line_buf
     type: std::string
     restore_value: false
 
+  # true: the current line is invalid or too long, drop it up to the next newline.
   - id: rx_overflow
     type: bool
     restore_value: false
@@ -178,14 +180,18 @@ interval:
                 id(rx_overflow) = false;
                 id(rx_line_buf).clear();
 
-                ESP_LOGW("Arduino", "UART: Overlong line dropped");
+                ESP_LOGW("Arduino", "UART: Invalid or overlong line dropped");
                 continue;
               }
 
               std::string line = id(rx_line_buf);
               id(rx_line_buf).clear();
 
-              // Trim trailing spaces.
+              // Trim leading spaces (the Mega indents its log lines) and trailing spaces.
+              size_t first = line.find_first_not_of(' ');
+              if (first == std::string::npos)
+                continue;
+              line.erase(0, first);
               while (!line.empty() && line.back() == ' ') {
                 line.pop_back();
               }
@@ -197,14 +203,14 @@ interval:
                 id(send_time_to_mega).execute();
 
               // Separate JSON reports from plain-text messages.
-              if (line.front() == '{' && line.back() == '}') {              
+              if (line.front() == '{' && line.back() == '}') {
                 // JSON goes only to the JSON event.
-                id(json_queue).push_back(line);              
-              } else {              
+                id(json_queue).push_back(line);
+              } else {
                 // Plain-text messages go to the message event.
                 ESP_LOGD("Arduino", "%s", line.c_str());
                 id(message_queue).push_back(line);
-                }
+              }
               continue;
             }
 
@@ -224,8 +230,9 @@ interval:
               }
 
             } else {
+              // Non-ASCII or control character: drop the whole line, not just the partial text received so far
+              id(rx_overflow) = true;
               id(rx_line_buf).clear();
-              id(rx_overflow) = false;
             }
           }
 
@@ -261,8 +268,8 @@ interval:
                     id(json_queue).erase(
                       id(json_queue).begin()
                     );
-                    return next;                   
-  
+                    return next;
+
   # DAILY TIME RESYNCHRONIZATION
   - interval: 24h
     then:

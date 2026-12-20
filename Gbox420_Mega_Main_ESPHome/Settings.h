@@ -78,7 +78,7 @@ static const uint16_t MaxPumpTimeOut = 600;       ///< (Sec) Upper limit of the 
  * \attention If you change anything in this struct increase Version.
  *            CompatibilityVersion has to stay the last member: loadSettings() reads it to check if the stored layout matches.
  */
-struct __attribute__((packed)) Settings
+typedef struct __attribute__((packed))
 {
   bool Debug = false; ///< Logs debug messages to serial and web outputs
   bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default temperature and pressure values below.
@@ -198,8 +198,7 @@ struct __attribute__((packed)) Settings
   struct SoundSettings Sound1 = {.Pin = 2, .Enabled = true}; ///< Sound feedback defaults
 
   uint8_t CompatibilityVersion = Version; ///< Layout validation. Must remain the last variable in the struct.
-};
-
+} Settings;
 static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**

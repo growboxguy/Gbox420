@@ -27,6 +27,7 @@ char LongMessage[LongMessageLength] = "";     ///< Temp storage for assembling l
 char ShortMessage[ShortMessageLength] = "";   ///< Temp storage for assembling short messages (Log entries, Error messages)
 uint8_t ReceivedMessage[WirelessPayloadSize]; ///< Stores the latest received wireless package. A fixed array instead of malloc(): no heap allocation (and no unchecked NULL pointer) on the small Nano memory
 uint32_t ReceivedMessageTimestamp = millis(); ///< Stores the timestamp when the last wireless exchange was completed
+static const time_t MinValidTime = 1776702000UL; ///< 2026-04-20: a received time before this means the Main module's clock is not set yet
 /** \} */
 
 /** \name Component initialization
@@ -208,16 +209,14 @@ time_t updateTime()
   if (((AeroCommonTemplate *)ReceivedMessage)->SequenceID != AeroMessages::AeroModuleCommand1)
     return 0; // The buffer holds a different message: reading its bytes as a time would set a random date
   time_t ReceivedTime = ((AeroModuleCommand *)ReceivedMessage)->Time;
-  if (ReceivedTime > 0)
+  if (ReceivedTime >= MinValidTime)
   {
     setTime(ReceivedTime);
     logToSerials(F("Clock synced"), true, 0);
+    return ReceivedTime;
   }
-  else
-  {
-    logToSerials(F("Clock out of sync"), true, 0);
-  }
-  return ReceivedTime;
+  logToSerials(F("Clock out of sync"), true, 0);
+  return 0;
 }
 
 /** \} */

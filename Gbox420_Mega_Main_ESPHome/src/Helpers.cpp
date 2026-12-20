@@ -221,7 +221,7 @@ char *toText_time(uint8_t Hour, uint8_t Minute)
   return ShortMessage;
 }
 
-char *toText_temp(float Temp) { return withUnit(Temp, Metric ? F("°C") : F("°F")); }
+char *toText_temp(float Temp) { return withUnit(Temp, Metric ? F("C") : F("F")); }
 char *toText_pressure(float Pressure) { return withUnit(Pressure, Metric ? F("bar") : F("psi")); }
 char *toText_weight(float Weight) { return withUnit(Weight, Metric ? F("kg") : F("lbs")); }
 char *toText_distance(float Distance) { return withUnit(Distance, Metric ? F("cm") : F("inch")); }

@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <Arduino.h> // Defines the analog pin names (A0, A1..) and the integer types used below, so this header works no matter what is included before it
+
 constexpr uint8_t Version = 20; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
 
 // NOT SAVED TO EEPROM
@@ -34,7 +36,6 @@ constexpr float MaxPressureImperial = 174.0f;  ///< (psi) Upper limit of the pre
  */
 extern char LongMessage[LongMessageLength];   ///< Temp storage for assembling long messages (JSON reports)
 extern char ShortMessage[ShortMessageLength]; ///< Temp storage for assembling short messages (Log entries, Error messages)
-extern char CurrentTime[WordLength];          ///< Buffer for storing current time in text format
 /** \} */
 
 /** \name nRF24L01+ wireless receiver
@@ -135,6 +136,7 @@ typedef struct __attribute__((packed))
 
   uint8_t CompatibilityVersion = Version; ///< Should always be the last value stored.
 } Settings;
+static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
   \brief Store settings in EEPROM - Only updates changed bits
