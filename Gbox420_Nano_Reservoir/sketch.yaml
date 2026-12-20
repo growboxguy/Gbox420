@@ -14,10 +14,8 @@ profiles:
       - ArduinoThread (2.1.1)
       - Time (1.6.1)
       - HX711 Arduino Library (0.7.5)
-      - Adafruit ADXL343 (1.6.4)
-      - Adafruit BusIO (1.17.0)
-      - Adafruit Unified Sensor (1.1.15)
       - DHT sensor library (1.4.6)
+      - Adafruit Unified Sensor (1.1.15) # Required by the DHT sensor library
       - OneWire (2.3.8)
       - DallasTemperature (3.9.0)
     protocol: serial

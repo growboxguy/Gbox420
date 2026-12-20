@@ -22,9 +22,16 @@ void Module_Web::commandEventTrigger(char *Command, char *Data)
 {
   if (Command == nullptr || Command[0] == '\0')
     return;
+
+  const bool hasData = (Data != nullptr) && (Data[0] != '\0');
   if (Debug)
   {
-    snprintf_P(LongMessage, LongMessageLength, PSTR("Command: %s = %s"), Command, Data ? Data : "");
+    snprintf_P(
+        LongMessage,
+        LongMessageLength,
+        hasData ? PSTR("Command: %s = %s") : PSTR("Command: %s"),
+        Command,
+        hasData ? Data : "");
     logToSerials(LongMessage, true, 0);
   }
   for (uint8_t i = 0; i < CommandQueue_Count; i++)
@@ -36,7 +43,12 @@ void Module_Web::commandEventTrigger(char *Command, char *Data)
     }
   }
   // Command not processed: Always logged, even without Debug: the full original text, including the component prefix
-  snprintf_P(LongMessage, LongMessageLength, PSTR("Unknown command: %s = %s"), Command, Data ? Data : "");
+  snprintf_P(
+      LongMessage,
+      LongMessageLength,
+      hasData ? PSTR("Unknown command: %s = %s") : PSTR("Unknown command: %s"),
+      Command,
+      hasData ? Data : "");
   logToSerials(LongMessage, true, 0);
 }
 

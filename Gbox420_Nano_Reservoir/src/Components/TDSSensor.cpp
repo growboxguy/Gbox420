@@ -1,36 +1,37 @@
+/*! \file
+ *  \brief     Implementation of the TDSSensor class, documented in TDSSensor.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "TDSSensor.h"
 
-TDSSensor::TDSSensor(const __FlashStringHelper *Name, Module *Parent, Settings::TDSSensorSettings *DefaultSettings) : Common(Name), Pin(DefaultSettings->Pin), PowerPin(DefaultSettings->PowerPin), Parent(Parent)
+TDSSensor::TDSSensor(const __FlashStringHelper *Name, Module *Parent, Settings::TDSSensorSettings *DefaultSettings)
+    : Common(Name),
+      Parent(Parent),
+      Pin(DefaultSettings->Pin),
+      PowerPin(DefaultSettings->PowerPin)
 {
-  pinMode(Pin, INPUT);
+  digitalWrite(PowerPin, LOW); // The sensor is only powered while taking a reading: set the level before enabling the output
   pinMode(PowerPin, OUTPUT);
-  digitalWrite(PowerPin, HIGH); // Turn on power
-  delay(50);
+  pinMode(Pin, INPUT);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
   logToSerials(F("TDSSensor ready"), true, 3);
-  digitalWrite(PowerPin, LOW); // Turn off power
-}
-
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void TDSSensor::report(bool FriendlyFormat)
-{
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"T\":\""));
-  strcat(LongMessage, getTDSText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
 }
 
 TDSSensor::TDSSensor(const __FlashStringHelper *Name, Module *Parent, Settings::TDSSensorSettings *DefaultSettings, WaterTempSensor *WaterTempSensor1) : TDSSensor(Name, Parent, DefaultSettings)
-{ ///< constructor with an extra WaterTemperature object
+{ // constructor with an extra WaterTemperature object
   this->WaterTempSensor1 = WaterTempSensor1;
+}
+
+void TDSSensor::report()
+{
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"T\":\"%s\"}}"), (PGM_P)Name, getTDSText());
+  logToSerials(LongMessage, true, 0);
 }
 
 void TDSSensor::refresh_Minute()
 {
-  Common::refresh_Minute();
   updateTDS(false);
 }
 
@@ -39,16 +40,15 @@ void TDSSensor::updateTDS(bool ShowRaw)
   digitalWrite(PowerPin, HIGH); // Turn on power
   delay(50);
   int TDSRaw = analogRead(Pin);
+  digitalWrite(PowerPin, LOW); // Turn off power
   if (ShowRaw)
   {
-    appendName(true);
-    strcat_P(ShortMessage, (PGM_P)F("TDS reading: "));
-    strcat(ShortMessage, toText(TDSRaw));
-    Parent->addToLog(ShortMessage);
+    snprintf_P(LongMessage, LongMessageLength, PSTR("%S TDS reading: %d"), (PGM_P)Name, TDSRaw);
+    logToSerials(LongMessage, true, 1);
   }
 
   float Voltage = ((float)TDSRaw) * 5 / 1024;
-  if (WaterTempSensor1) // if a Water Temperature is available
+  if (WaterTempSensor1 && !isnan(WaterTempSensor1->getTemp())) // if a valid Water Temperature is available
   {
     if (Metric)
     {
@@ -59,12 +59,13 @@ void TDSSensor::updateTDS(bool ShowRaw)
       Voltage = Voltage / (1.0 + 0.02 * ((WaterTempSensor1->getTemp() - 32) * 0.55555 - 25.0)); // Compensate TDS reading with temperature
     }
   }
-  TDS = (int)((133.42 * Voltage * Voltage * Voltage - 255.86 * Voltage * Voltage + 857.39 * Voltage) * 50 + 0.5) / 100.0;
+  // The result is rounded to 2 decimals as a long: an int is only 16 bit on the Arduino and overflowed above about 327 ppm
+  float Scaled = (133.42 * Voltage * Voltage * Voltage - 255.86 * Voltage * Voltage + 857.39 * Voltage) * 50;
+  TDS = (long)(Scaled + 0.5) / 100.0;
   if (TDS > 9999.99)
     TDS = 9999.99; // Maximum limit for positive values
   else if (TDS < -9999.99)
     TDS = -9999.99; // Maximum limit for negative values
-  digitalWrite(PowerPin, LOW); // Turn off power
 }
 
 float TDSSensor::getTDS()
