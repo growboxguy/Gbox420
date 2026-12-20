@@ -1,54 +1,46 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/growboxguy/Gbox420/master/Gbox420.png" alt="Gbox420 logo" width="140">
-
 # Gbox420
 
-**An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a web interface.**
-
-[![Doxygen](https://github.com/growboxguy/Gbox420/actions/workflows/doxygen.yml/badge.svg)](https://github.com/growboxguy/Gbox420/actions/workflows/doxygen.yml)
+**An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a Home Assistant dashboard.**
 
 [Assembly guide](https://sites.google.com/site/growboxguy/) |
 [Code documentation](https://growboxguy.github.io/Gbox420/) |
 [DEV branch docs](https://growboxguy.github.io/Gbox420/DEV/) |
 [Patreon](https://www.patreon.com/growboxguy)
 
-</div>
-
 ## What is Gbox420?
 
-Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, dual speed ventilation with a carbon filter, power monitoring, logging to Google Sheets and email alerting.
+Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, dual speed ventilation with a carbon filter and power monitoring. It is controlled and monitored from Home Assistant.
 
-For the growing medium there are two options: coco soil based **Hempy buckets** or a soilless **Aeroponics tote**. A **Reservoir module** keeps an eye on the nutrient solution.
+For the growing medium there are two options: coco soil based **Hempy buckets** or a soilless **Aeroponics tote** (with a pressure tank). A **Reservoir module** keeps an eye on the nutrient solution.
 
 The information presented here was gathered from forums, articles and videos, combined with personal experience and feedback from the growing community. Hope to hear from you too!
-
-![Logical overview](https://docs.google.com/drawings/d/e/2PACX-1vQsxO7OZ90bM3eCMFq2eOzFzVyCqzIKtckicU_njHFmHmpo_ga3UDpZ9YaGFs83qkIe2RCCsTgEfDv6/pub?w=1018&h=865)
 
 ## Highlights
 
 * **Lights**: relay switching, PWM dimming, an on/off timer (also works over midnight) and a temporary dimming mode for working on the plants
 * **Ventilation**: internal and exhaust fans, each with off / low / high speed
-* **Wireless modules**: Hempy, Aeroponics and Reservoir modules report to the Main module over an nRF24L01+ radio link
+* **Wireless modules**: Hempy, Aeroponics and Reservoir modules run on their own and report to the Main module over an nRF24L01+ radio link
 * **Sensors**: temperature and humidity (DHT11 / DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), reservoir pH, TDS, weight and temperatures
-* **Control interface**: a web interface for phones, tablets and PCs, with the Arduino serial output relayed to it
-* **Logging and alerts**: Google Sheets logging and email alerts with charts attached
+* **Home Assistant**: an ESP8266 running ESPHome relays the Main module to Home Assistant, which provides sensors, controls, graphs and a ready made dashboard
+* **Safe by design**: watchdog on every module, pump timeouts, request flags that are only cleared when a module confirms them, and commands that are dropped for offline modules
 * **Metric and imperial units**: switchable at runtime
 * **Documented code**: the complete source is documented with Doxygen and published automatically
 
-## Screenshots
+## Architecture
 
-**Control interface**: the Main module hosts the control interface for the grow box. It is available on the local WiFi from a mobile, tablet or desktop PC.
+```
+ Home Assistant  <--- Wi-Fi --->  ESP8266 (ESPHome)  <--- serial, 115200 baud --->  Main module (Mega 2560)
+                                                                                         |
+                                                                                   nRF24L01+ radio
+                                                                          ______________|______________
+                                                                         |              |              |
+                                                                   Hempy module   Aero module   Reservoir module
+                                                                     (Nano RF)     (Nano RF)       (Nano RF)
+```
 
-![Gbox420 user interface](https://lh3.googleusercontent.com/pw/ACtC-3c-2j05-O9FE06BzfPP4TTC43UszOYteR3BX9x--eIgj4tKfLv5644zgGQKqnPrwW5-We4JG8LeEcxlS0f5Qtcsk1gxCsro-M2Rjb2eQisdS9UC6X39Kk1rIY10MSCHQdlWemWFNJNV7nkhgG0ROlZD=w898-h1092-no?authuser=0)
-
-**Serial output on the web interface**: there is no need to connect a USB cable to monitor the Arduino's serial output, it is relayed to the grow box control website.
-
-![Gbox420 - Web interface](https://lh3.googleusercontent.com/pw/ACtC-3dYHgQPSjFgytEfSkKt7SaMcD6PDtLsX1UcmKIsaYqmRTEyt_ZOahGe9ConQdW6uZ8q9GsIHTxhk76tvRcf5KmEgwWlppEihKlWP8yPwhm2WBIhajls76n8Gb3FLSu_x1BF6vPWWBwSeE_V--VujShi=w657-h1140-no?authuser=0)
-
-**Email alert**: when a new alert triggers, or an existing alert is resolved, a summary email is sent. Several charts are attached to the email for a quick overview.
-
-![Email alert example](https://lh3.googleusercontent.com/pw/ACtC-3euTh98iZcKUGZrIvDGN68GyGxAaRiwtes9e8expmese2jSrZ2UlPHhyBx_I8x5lAi4E6bpkLIdRolshcr8tI9a_B-3VDKSQUHNiFwWzL1VibNYVCNSS-1827h37dabDf49rOdkTgyjTwAYJFi7S8Go=w741-h1289-no?authuser=0)
+* The **Main module** switches the lights and fans, reads the grow box sensors, polls the three wireless modules and prints one JSON line per component to its serial port.
+* The **ESP8266** forwards those lines to Home Assistant as events and sends Home Assistant commands back to the Main module.
+* The **Nano modules** control their own hardware (pumps, solenoids, scales) and keep working if the radio link is lost.
 
 ## The modules
 
@@ -58,11 +50,13 @@ The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modul
 
 | Module | Based on | What it does | Placement |
 |---|---|---|---|
-| [Main module](https://sites.google.com/site/growboxguy/modules/main-module) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, the dual speed fans and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and reports them to Google Sheets | Outside the grow box |
+| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, the dual speed fans and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and relays everything to Home Assistant | Outside the grow box |
 | Main module extension | Sensors on a UTP cable | Temperature, humidity and light sensors | Inside the grow box |
-| [Reservoir module](https://sites.google.com/site/growboxguy/modules/reservoir-module) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, and the air temperature and humidity around the reservoir | At the reservoir |
-| [Hempy module](https://sites.google.com/site/growboxguy/modules/hempy-module) | Arduino Nano RF | Weighs the Hempy buckets and controls watering | At the buckets |
-| [Aeroponics module](https://sites.google.com/site/growboxguy/modules/aero-module) | Arduino Nano RF | Measures the pressure and controls the high pressure pump, bypass solenoid and spray solenoids | At the aeroponics tote |
+| [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, waste reservoir weight, and the air temperature and humidity around the reservoir | At the reservoir |
+| [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
+| [Aeroponics module](Gbox420_Nano_Aero/README.md) | Arduino Nano RF | Measures the tank pressure and controls the high pressure pump, bypass solenoid and spray solenoid | At the aeroponics tote |
+
+Assembly guides: [Main](https://sites.google.com/site/growboxguy/modules/main-module), [Reservoir](https://sites.google.com/site/growboxguy/modules/reservoir-module), [Hempy](https://sites.google.com/site/growboxguy/modules/hempy-module), [Aeroponics](https://sites.google.com/site/growboxguy/modules/aero-module).
 
 ### Main module
 
@@ -89,24 +83,20 @@ The module controls two Hempy buckets: it weighs each bucket and waters it when 
 
 ### Aeroponics module
 
-Works with or without a pressure tank: with a tank it refills and releases the pressure, without one it sprays straight from the pump.
+Sprays the roots on a timer and keeps the pressure tank between a minimum and maximum pressure: the pump refills the tank, a bypass solenoid releases the pressure after every spray.
 
 ![Aeroponics module](https://lh3.googleusercontent.com/pw/ACtC-3eiagyhv_J80jMzoPd-cynOjpfpJTxiGapRe3wNWmgyJnsxzGZbGnULGq9hxq6lds4vKPzBIYIhXW7J4ivQXb3hWxPlNT90PDObBekW19Pd2uMQFC2vSQevob1vP_xZd7tKOi5Ae9vfTJLv8udcrCRk=w1200-h801-no?authuser=0)
 ![Aeroponics module circuit](https://docs.google.com/drawings/d/e/2PACX-1vR9k1PyaGxHF96g6h5N584SenhRAB8ujhQGUOG13SG0zChlUi3Za6yuk8ebTwrvOvEnb6CUAJRhlvD3/pub?w=1082&h=1062)
 
-## Components
+## Getting started
 
-Every part of the grow box is a C++ class in `Gbox420_Mega_Main_ESPHome`.
+1. **ESP8266:** flash `ESPHome_MainESP.yaml` with ESPHome. Create the secrets `mainesp_encryption_key`, `mainesp_wifi_ssid` and `mainesp_wifi_password`.
+2. **Main module:** upload `Gbox420_Mega_Main_ESPHome.ino` to the Mega 2560. Disconnect the ESP8266 from the Mega's RX0/TX0 pins during the upload (Serial0 is shared with USB).
+3. **Wireless modules:** upload the Aero, Hempy and Reservoir sketches to the Nanos. The wireless address of each module must match the name used by the Main module (`Aero1`, `Hemp1`, `Res1`).
+4. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml`, add `template: !include configuration_gbox420_main.yaml` and import `HomeAssistant_Dashboard.yaml` as a dashboard. The dashboard uses the HACS cards multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod. Its optional extra tabs show Node-RED, Grafana and Google Sheets pages.
+5. Check the pins and defaults in each sketch's `Settings.h`, calibrate the scales and the pH sensor, and open the dashboard.
 
-| Component | Hardware | Notes |
-|---|---|---|
-| `Lights` | AC relay (active LOW) and a PWM output driving a dimming optocoupler | Brightness 0-100%, ON/OFF timer, temporary dimming for 1-255 minutes |
-| `Fan` | Two relays: power and speed | Speed 0 (off), 1 (low) or 2 (high) |
-| `AirPump` | Relay (active LOW) | On / off |
-| `DHTSensor` | DHT11 or DHT22 | Temperature and humidity, read every 5 seconds |
-| `LightSensor` | LM393 module | Analog light level (0-1023) and a digital dark / light output |
-| `PowerSensorV3` | PZEM004T V3.0 on a hardware serial port | Power, energy, voltage, current, frequency and power factor |
-| `Sound` | Piezo buzzer | Queued on / off beeps as feedback, plus an easter egg melody |
+> **Safety:** the lights, fans and air pump switch mains voltage, and the aeroponics pump holds pressure. Build and wire the AC side only if you are qualified to, and test the pump timeouts before leaving the system unattended. Plants in an aeroponics tote dry out within hours if spraying stops.
 
 ## How it works
 
@@ -116,36 +106,64 @@ Components subscribe to queues in their constructor and the module calls them on
 
 | Queue | Called | Used for |
 |---|---|---|
-| Refresh, 1 second | every second | Timers, dimming timeout, queued sounds, wireless sync requests |
+| Refresh, 1 second | every second | Timers, dimming timeout, queued sounds, pump and state machine timers, wireless sync requests |
 | Refresh, 5 seconds | every 5 seconds | Sensor readings, wireless message exchange |
-| Refresh, 1 minute | every minute | Re-applying relay states |
-| Report | every 5 seconds on the Main module | A short JSON report of each component to the serial output |
+| Refresh, 1 minute | every minute | Re-applying relay states, TDS reading |
+| Report | every 5 seconds | A short JSON report of each component to the serial output |
 
-Reports are compact JSON, for example `{"Lt1":{"S":"1","B":"80", ...}}`.
+Reports are compact JSON, one line per component, for example `{"Lt1":{"S":"1","B":"80", ...}}`. The Aeroponics module also runs a 100 ms thread for the precise timing of the spray.
+
+### Serial link (Main module <-> ESPHome)
+
+One message per line at 115200 baud:
+
+| Direction | Line | Meaning |
+|---|---|---|
+| Main -> ESPHome | `{...}` | JSON report, fired in Home Assistant as the event `esphome.gbox_main_json` |
+| Main -> ESPHome | other text | Log message, event `esphome.gbox_main_message` |
+| ESPHome -> Main | `CMD:<command>:<value>` | Runs a command, for example `CMD:Lt1_B:75` |
+| ESPHome -> Main | `TIME:yyyy:mm:dd:hh:mm:ss` | Sets the clock |
+
+From Home Assistant call the action `esphome.mainesp_send_command` with the fields `command` and `data`.
 
 ### Wireless link
 
 The Main module talks to the Hempy, Aeroponics and Reservoir modules with nRF24L01+ radios:
 
 * The Main module is always the transmitter. The module answers in the pre-cached acknowledgement (ACK) payload.
-* A message is at most 32 bytes. The message structs are shared between the Main and the module in the `WirelessCommands_*.h` headers, so both sides always agree on the layout.
+* A message is at most 32 bytes. The message structs are shared between the Main module and the modules in the `WirelessCommands_*.h` headers, so both sides always agree on the layout.
 * An exchange starts with a Reset message, followed by a module command and the command packages. It stops early when a message is not acknowledged and is retried at the next refresh.
 * Request flags (start watering, tare, spray now...) stay set until the module confirms them in its response.
 * Commands are dropped while a module is offline, so they never fire hours later when it comes back.
-* A change made on the website triggers an exchange within a second, otherwise the modules are polled every 5 seconds.
+* A command triggers an exchange within a second, otherwise the modules are polled every 5 seconds. A module is shown as offline after about a minute without a response.
 * The wireless address of each module is its name (`Hemp1`, `Aero1`, `Res1`).
+
+### Settings
+
+Every module keeps its settings in the EEPROM. The defaults are in the `Settings.h` of each sketch. Changing a default in the file does **not** change the stored value: increase `Version` after changing the settings struct, or send the `Main1_RD` command to restore the Main module defaults.
+
+| Module | `Version` |
+|---|---|
+| Main | 1 |
+| Aeroponics | 10 |
+| Hempy | 20 |
+| Reservoir | 14 |
+
+The Main module also stores the setpoints of the wireless modules and pushes them at every exchange, so the Main values win once a module is online.
+
+**Units:** the `Main1_U` command switches between metric and imperial. Readings change units right away, but **stored setpoints are not converted** (a 7 bar maximum pressure becomes 7 psi). Re-enter the setpoints after switching.
 
 ### Remote commands
 
-Components that can be controlled remotely handle commands named `Name_Command`, with an optional value. For example `Lt1_B` with the value `50` sets the brightness of the first light to 50%. Boolean values accept `1`, `on`, `true` or `yes`.
+Components that can be controlled remotely handle commands named `Name_Command`, with an optional value. For example `Lt1_B` with the value `50` sets the brightness of the first light to 50%. Boolean values accept `1`, `on`, `true` or `yes`. An unknown command is always logged as `Unknown command`.
 
 <details>
 <summary>Command reference</summary>
 
-| Component | Commands |
+| Target | Commands |
 |---|---|
-| Main module | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now, `RD` restore the default settings and restart |
-| `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (minutes) |
+| Main module (`Main1`) | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now, `RD` restore the default settings and restart |
+| `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
 | `Fan` (`FanI`, `FanE`) | `O` off, `L` low speed, `H` high speed |
 | `AirPump` (`Ap1`) | `On`, `Of`, `S` (0/1) |
 | `Sound` (`Sound1`) | `E` (0/1, no value toggles), `EE` easter egg |
@@ -155,29 +173,71 @@ Components that can be controlled remotely handle commands named `Name_Command`,
 
 </details>
 
+## Components
+
+Every part of the grow box is a C++ class.
+
+| Where | Component | Hardware |
+|---|---|---|
+| Main | `Lights` | AC relay (active LOW) and a PWM output driving a dimming optocoupler. Brightness 0-100%, ON/OFF timer, temporary dimming for 1-255 minutes |
+| Main | `Fan` | Two relays: power and speed. Speed 0 (off), 1 (low) or 2 (high) |
+| Main | `AirPump` | Relay (active LOW) |
+| Main | `DHTSensor` | DHT11 / DHT22, read every 5 seconds |
+| Main | `LightSensor` | LM393 module: analog light level (0-1023) and a digital dark / light output |
+| Main | `PowerSensorV3` | PZEM004T V3.0 on a hardware serial port: power, energy, voltage, current, frequency, power factor |
+| Main | `Sound` | Piezo buzzer: queued on / off beeps as feedback, plus an easter egg melody |
+| Hempy | `HempyBucket` | Watering state machine of one bucket (weight based) |
+| Hempy, Aero, Reservoir | `WeightSensor` | HX711 load cell amplifier, with remote tare |
+| Hempy | `WaterPump` | PWM pump with a safety timeout |
+| Aeroponics | `Aeroponics` | Spray, refill, drain and mix state machine of the pressure tank |
+| Aeroponics | `PressurePump` | PWM high pressure pump with a bypass solenoid |
+| Aeroponics | `PressureSensor` | Analog pressure sensor with a moving average |
+| Reservoir | `PHSensor`, `TDSSensor` | Analog pH and TDS sensors (TDS is temperature compensated) |
+| Reservoir | `WaterTempSensor` | DS18B20 waterproof temperature sensor |
+| All wireless modules | `DHTSensor` (Reservoir only), `Sound` | Air temperature and humidity, buzzer |
+
 ## Source code
 
-The firmware is in `Gbox420_Mega_Main_ESPHome`. Everything derives from one small base class:
+Everything derives from one small base class:
 
 ```
 Common                       name, report(), refresh_Sec/FiveSec/Minute()
  |- Module                   queues of components, runs their report and refresh functions
- |   '- Module_Web           adds the command queue for remote commands
- |       '- MainModule       owns every component and the wireless transmitter
+ |   |- Module_Web           adds the command queue for remote commands
+ |   |   '- MainModule       owns every component and the wireless transmitter
+ |   '- HempyModule, AeroModule, ReservoirModule    the wireless modules (run on the Nanos)
  |- Common_Web               interface: commandEvent() handles a remote command
- |   |- AeroModule_Web, HempyModule_Web, ReservoirModule_Web    wireless module proxies
- |   '- Lights_Web, Fan_Web, AirPump_Web, Sound_Web             components with remote commands
- '- Lights, Fan, AirPump, DHTSensor, LightSensor, PowerSensorV3, Sound    the components
+ |   |- AeroModule_Web, HempyModule_Web, ReservoirModule_Web    wireless module proxies (Main side)
+ |   '- Lights_Web, Fan_Web, AirPump_Web, Sound_Web             Main components with remote commands
+ '- Lights, Fan, AirPump, DHTSensor, LightSensor, PowerSensorV3, Sound,
+    WeightSensor, WaterPump, HempyBucket, PressureSensor, PressurePump, Aeroponics,
+    PHSensor, TDSSensor, WaterTempSensor                  the components
 ```
 
-Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`.
+Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`. The wireless message layouts are in `WirelessCommands_Aero.h`, `WirelessCommands_Hempy.h` and `WirelessCommands_Reservoir.h`, included by both sides of the link.
+
+### Repository layout
+
+```
+Gbox420_Mega_Main_ESPHome/     Main module sketch, ESPHome and Home Assistant files
+Gbox420_Nano_Aero/             Aeroponics module sketch
+Gbox420_Nano_Hempy/            Hempy module sketch
+Gbox420_Nano_Reservoir/        Reservoir module sketch
+Test_Sketches/                 Calibration sketches (weight sensors..)
+```
+
+Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (board and pinned libraries) and a `src` folder with the classes above.
 
 ### Libraries
 
-* RF24 (nRF24L01+ radio)
-* Time (TimeLib)
-* DHT sensor library
-* Bonezegei_PZEM004T (PZEM004T V3.0 power sensor)
+| Module | Libraries |
+|---|---|
+| Main | RF24, ArduinoThread, Time, DHT sensor library, Adafruit Unified Sensor, Bonezegei_PZEM004T |
+| Aeroponics | RF24, ArduinoThread, Time, HX711 Arduino Library, movingAvg |
+| Hempy | RF24, ArduinoThread, Time, HX711 Arduino Library |
+| Reservoir | RF24, ArduinoThread, Time, HX711 Arduino Library, DHT sensor library, Adafruit Unified Sensor, OneWire, DallasTemperature |
+
+The exact versions are pinned in each `sketch.yaml`.
 
 ## Code documentation
 
