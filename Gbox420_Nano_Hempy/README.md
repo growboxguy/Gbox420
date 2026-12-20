@@ -57,7 +57,7 @@ Safety: a pump stops after its timeout, and the total pump time of one watering 
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `20`) so the stored values are replaced with the new defaults. The Main module pushes its own copy of the settings at every exchange.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` so the stored values are replaced with the new defaults. The Main module pushes its own copy of the settings at every exchange.
 
 ## Wireless protocol
 
