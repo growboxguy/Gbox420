@@ -87,9 +87,9 @@ exit /b 0
 rem --------------------------------------------------------- project lists ---
 
 :links_Gbox420_Mega_Main_ESPHome
-call :link_as SerialLog_Mega.cpp SerialLog.cpp
-call :link_as SerialLog_Mega.h   SerialLog.h
-call :link_as Settings_Mega.cpp  Settings.cpp
+call :link_as SerialLog.cpp SerialLog.cpp
+call :link_as SerialLog.h   SerialLog.h
+call :link_as Settings.cpp  Settings.cpp
 
 call :link_same Helpers.h
 call :link_same Helpers.cpp
@@ -123,9 +123,9 @@ call :link_hcpp Components\Sound
 exit /b 0
 
 :links_Gbox420_Nano_Aero
-call :link_as SerialLog_Nano.cpp SerialLog.cpp
-call :link_as SerialLog_Nano.h   SerialLog.h
-call :link_as Settings_Nano.cpp  Settings.cpp
+call :link_as SerialLog.cpp SerialLog.cpp
+call :link_as SerialLog.h   SerialLog.h
+call :link_as Settings.cpp  Settings.cpp
 call :link_hcpp Modules\AeroModule
 
 call :link_same Helpers.h
@@ -144,9 +144,9 @@ call :link_hcpp Components\WeightSensor
 exit /b 0
 
 :links_Gbox420_Nano_Hempy
-call :link_as SerialLog_Nano.cpp SerialLog.cpp
-call :link_as SerialLog_Nano.h   SerialLog.h
-call :link_as Settings_Nano.cpp  Settings.cpp
+call :link_as SerialLog.cpp SerialLog.cpp
+call :link_as SerialLog.h   SerialLog.h
+call :link_as Settings.cpp  Settings.cpp
 call :link_hcpp Modules\HempyModule
 
 call :link_same Helpers.h
@@ -164,9 +164,9 @@ call :link_hcpp Components\WeightSensor
 exit /b 0
 
 :links_Gbox420_Nano_Reservoir
-call :link_as SerialLog_Nano.cpp SerialLog.cpp
-call :link_as SerialLog_Nano.h   SerialLog.h
-call :link_as Settings_Nano.cpp  Settings.cpp
+call :link_as SerialLog.cpp SerialLog.cpp
+call :link_as SerialLog.h   SerialLog.h
+call :link_as Settings.cpp  Settings.cpp
 call :link_hcpp Modules\ReservoirModule
 
 call :link_same Helpers.h

@@ -131,10 +131,6 @@ float convertBetweenWeightUnits(float Value);
 
 /** \} */
 
-float weightLimit();      ///< Upper limit of the weight settings in the current unit (kg / lbs)
-float smallWeightLimit(); ///< Upper limit of the watering increment, evaporation and drain targets in the current unit (kg / lbs)
-float pressureLimit();    ///< Upper limit of the pressure settings in the current unit (bar / psi)
-
 /** \brief Appends a JSON key-value pair to LongMessage
  *  \details Adds `,"<Key><Suffix>":"<Value>"` at the end of LongMessage. Nothing is added when the buffer is full.
  *  \param Key    Name of the field, stored in flash: F("..")

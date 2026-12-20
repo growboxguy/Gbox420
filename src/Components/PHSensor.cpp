@@ -1,11 +1,18 @@
+/*! \file
+ *  \brief     Implementation of the PHSensor class, documented in PHSensor.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "PHSensor.h"
+
+static const uint8_t PHSamples = 10; ///< Number of analog readings averaged into one pH reading. 10 x 1023 still fits into a uint16_t
 
 PHSensor::PHSensor(const __FlashStringHelper *Name, Module *Parent, Settings::PHSensorSettings *DefaultSettings)
     : Common(Name),
       Parent(Parent),
-      Pin(DefaultSettings->Pin),             ///< Initialize directly in the initializer list
-      Intercept(DefaultSettings->Intercept), ///< Reference initialization
-      Slope(DefaultSettings->Slope)          ///< Reference initialization
+      Pin(DefaultSettings->Pin),             // Reference to the stored setting
+      Intercept(DefaultSettings->Intercept), // Reference to the stored setting
+      Slope(DefaultSettings->Slope)          // Reference to the stored setting
 {
   pinMode(Pin, INPUT);
   Parent->addToReportQueue(this);
@@ -15,38 +22,37 @@ PHSensor::PHSensor(const __FlashStringHelper *Name, Module *Parent, Settings::PH
 
 void PHSensor::refresh_FiveSec()
 {
-  Common::refresh_FiveSec();
   updatePH(false);
 }
 
-/**
- * @brief Report current state in a JSON format to the LongMessage buffer
- */
-void PHSensor::report(bool FriendlyFormat)
+void PHSensor::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"P\":\""));
-  strcat(LongMessage, getPHText(true));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"P\":\"%s\"}}"), (PGM_P)Name, getPHText());
+  logToSerials(LongMessage, true, 0);
 }
 
 void PHSensor::updatePH(bool ShowRaw)
 {
-  int PHRaw = analogRead(Pin);
+  analogRead(Pin); // The first reading after the multiplexer switched to this pin can be off: discard it
+  uint16_t Sum = 0;
+  for (uint8_t i = 0; i < PHSamples; i++)
+  {
+    Sum += analogRead(Pin);
+  }
+  float PHRaw = Sum / (float)PHSamples;
   if (ShowRaw)
   {
-    strncpy_P(LongMessage, (PGM_P)F("PH analog read: "), WordLength);
-    strcat(LongMessage, toText(PHRaw));
-    Parent->addToLog(LongMessage);
+    snprintf_P(LongMessage, LongMessageLength, PSTR("%S analog read: %s"), (PGM_P)Name, toText(PHRaw));
+    logToSerials(LongMessage, true, 1);
   }
-  PH = (Slope)*PHRaw + (Intercept);
+  PH = Slope * PHRaw + Intercept;
   if (PH > 9.99)
     PH = 9.99; // Maximum limit for positive values
   else if (PH < -9.99)
     PH = -9.99; // Maximum limit for negative values
 }
 
-float PHSensor::getPH(bool ReturnAverage)
+float PHSensor::getPH(bool /*ReturnAverage*/)
 {
   return PH;
 }
@@ -59,13 +65,11 @@ char *PHSensor::getPHText(bool ReturnAverage)
 void PHSensor::setSlope(float Value)
 {
   Slope = Value;
-  Parent->addToLog(getName(F("slope updated")));
-  Parent->addToLog(ShortMessage);
+  logToSerials(getName(F("slope updated")), true, 1);
 }
 
 void PHSensor::setIntercept(float Value)
 {
   Intercept = Value;
-  Parent->addToLog(getName(F("intercept updated")));
-  Parent->addToLog(ShortMessage);
+  logToSerials(getName(F("intercept updated")), true, 1);
 }
