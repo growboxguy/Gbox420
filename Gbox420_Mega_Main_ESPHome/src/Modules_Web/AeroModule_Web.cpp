@@ -28,12 +28,10 @@ void AeroModule_Web::report()
 {
   const AeroResponse_P1 &R = AeroResponse1Received;
   snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, toText(OnlineStatus));
-  appendField(F("TP"), toText(R.PressureTankPresent));
   appendField(F("P"), toText(R.Pressure));
   appendField(F("W"), toText(R.Weight));
   appendField(F("Ma"), toText(AeroCommand1ToSend.MaxPressure));
-  if (R.PressureTankPresent)
-    appendField(F("Mi"), toText(AeroCommand1ToSend.MinPressure));
+  appendField(F("Mi"), toText(AeroCommand1ToSend.MinPressure));
   appendField(F("AS"), toText(R.AeroState));
   appendField(F("LS"), toText(R.LastSprayPressure));
   appendField(F("PSt"), toText((int)R.PumpState));
@@ -100,27 +98,13 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("Refill")))
   {
-    if (AeroResponse1Received.PressureTankPresent)
-    {
-      AeroCommand2ToSend.RefillPressureTank = true;
-      logToSerials(F("Refilling tank"), true, 1);
-    }
-    else
-    {
-      logToSerials(F("Pressure tank not available"), true, 1);
-    }
+    AeroCommand2ToSend.RefillPressureTank = true;
+    logToSerials(F("Refilling tank"), true, 1);
   }
   else if (isCmd(PSTR("Drain")))
   {
-    if (AeroResponse1Received.PressureTankPresent)
-    {
-      AeroCommand2ToSend.DrainPressureTank = true;
-      logToSerials(F("Draining tank"), true, 1);
-    }
-    else
-    {
-      logToSerials(F("Pressure tank not available"), true, 1);
-    }
+    AeroCommand2ToSend.DrainPressureTank = true;
+    logToSerials(F("Draining tank"), true, 1);
   }
   else if (isCmd(PSTR("Dur")))
   {
@@ -129,7 +113,7 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("PMn")))
   {
-    float NewMin = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial);  // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
+    float NewMin = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
     if (NewMin < DefaultSettings->MaxPressure)
     {
       DefaultSettings->MinPressure = NewMin;
@@ -140,7 +124,7 @@ bool AeroModule_Web::commandEvent(char *Command, char *Data)
   }
   else if (isCmd(PSTR("PMx")))
   {
-     float NewMax = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
+    float NewMax = toFloat(Data, 0.0f, Metric ? MaxPressureMetric : MaxPressureImperial); // Max pressure in settings as MaxPressureMetric/MaxPressureImperial
     if (NewMax > DefaultSettings->MinPressure)
     {
       DefaultSettings->MaxPressure = NewMax;
@@ -258,7 +242,7 @@ AeroMessages AeroModule_Web::sendCommand(void *CommandToSend, size_t CommandSize
           const AeroResponse_P1 &R = AeroResponse1Received;
           appendFormat_P(PSTR(" ; Response: %s ; Data: %d %d %d %d %d %d %d"),
                          ShortMessage, R.ConfirmSprayEnabled, R.ConfirmSprayDisabled, R.ConfirmSprayNow,
-                         R.ConfirmSprayOff, R.AeroState, R.PressureTankPresent, R.SprayEnabled);
+                         R.ConfirmSprayOff, R.AeroState, R.SprayEnabled);
           appendText(toText(R.Pressure));
           appendText(toText((int)R.PumpState));
           appendText(toText(R.LastSprayPressure));
