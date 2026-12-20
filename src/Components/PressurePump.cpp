@@ -1,14 +1,24 @@
+/*! \file
+ *  \brief     Implementation of the PressurePump class, documented in PressurePump.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ */
+
 #include "PressurePump.h"
 
 PressurePump::PressurePump(const __FlashStringHelper *Name, Module *Parent, Settings::PressurePumpSettings *DefaultSettings)
-    : Common(Name), Parent(Parent), PumpEnabled(DefaultSettings->PumpEnabled),
-      PumpTimeOut(DefaultSettings->PumpTimeOut), BypassSolenoidMaxOpenTime(DefaultSettings->BypassSolenoidMaxOpenTime),
-      BypassSolenoidClosingDelay(DefaultSettings->BypassSolenoidClosingDelay), PrimingTime(DefaultSettings->PrimingTime),
-      BlowOffTime(DefaultSettings->BlowOffTime),Speed(DefaultSettings->Speed)
+    : Common(Name),
+      Parent(Parent),
+      PumpEnabled(DefaultSettings->PumpEnabled),
+      Speed(DefaultSettings->Speed),
+      PumpTimeOut(DefaultSettings->PumpTimeOut),
+      BypassSolenoidMaxOpenTime(DefaultSettings->BypassSolenoidMaxOpenTime),
+      BypassSolenoidClosingDelay(DefaultSettings->BypassSolenoidClosingDelay),
+      PrimingTime(DefaultSettings->PrimingTime),
+      BlowOffTime(DefaultSettings->BlowOffTime)
 {
   logToSerials(F(""), true, 0);  // New line
-  logToSerials(F(""), false, 1); // Extra indentation  
-  PumpSwitch = new Switch_PWM(F("SpraySolenoid"), DefaultSettings->PumpPin, DefaultSettings->Speed, DefaultSettings->SpeedLimitLow, DefaultSettings->SpeedLimitHigh, DefaultSettings->PumpPinNegativeLogic);
+  logToSerials(F(""), false, 1); // Extra indentation
+  PumpSwitch = new Switch_PWM(F("PumpPWM"), DefaultSettings->PumpPin, DefaultSettings->Speed, DefaultSettings->SpeedLimitLow, DefaultSettings->SpeedLimitHigh, DefaultSettings->PumpPinNegativeLogic);
   logToSerials(F(""), false, 1); // Extra indentation
   BypassSwitch = new Switch(F("BypassSolenoid"), DefaultSettings->BypassSolenoidPin, DefaultSettings->BypassSolenoidNegativeLogic);
   if (PumpEnabled)
@@ -24,41 +34,38 @@ PressurePump::PressurePump(const __FlashStringHelper *Name, Module *Parent, Sett
   logToSerials(F("PressurePump ready"), true, 3);
 }
 
-/**
-* @brief Report current state in a JSON format to the LongMessage buffer
-*/
-void PressurePump::report(bool FriendlyFormat)
+void PressurePump::report()
 {
-  Common::report(FriendlyFormat); //< Load the objects name to the LongMessage buffer a the beginning of a JSON :  "Name":{
-  strcat_P(LongMessage, (PGM_P)F("\"S\":\""));
-  strcat(LongMessage, getStateText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"T\":\""));
-  strcat(LongMessage, getTimeOutText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\",\"P\":\""));
-  strcat(LongMessage, getPrimingTimeText(FriendlyFormat));
-  strcat_P(LongMessage, (PGM_P)F("\"}")); ///< closing the curly bracket at the end of the JSON
+  snprintf_P(LongMessage, LongMessageLength, PSTR("{\"%S\":{\"S\":\"%s\""), (PGM_P)Name, getStateText());
+  appendField(F("T"), getTimeOutText());
+  appendField(F("P"), getPrimingTimeText());
+  strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
+  logToSerials(LongMessage, true, 0);
 }
 
 void PressurePump::refresh_Sec()
 {
-  Common::refresh_Sec();
+  updateState();
+}
+
+void PressurePump::updateState()
+{
   updateState(State);
 }
 
-void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the current State
+void PressurePump::updateState(PressurePumpStates NewState)
 {
-  bool BlockOverWritingState = false; //Used when a state transitions to a new state
+  bool BlockOverWritingState = false; // Used when a state transitions to a new state
   if (State != NewState)
   {
-    memset(&LongMessage[0], 0, LongMessageLength); ///< clear variable
-    strcat_P(LongMessage, (PGM_P)Name);
-    strcat_P(LongMessage, (PGM_P)F(" state: "));
-    strcat(LongMessage, toText_pressurePumpState(State));
-    strcat_P(LongMessage, (PGM_P)F(" -> "));
-    strcat(LongMessage, toText_pressurePumpState(NewState));
-    logToSerials(&LongMessage, true, 3);
+    strlcpy_P(LongMessage, (PGM_P)Name, LongMessageLength); // Example: Pump1 state: IDLE -> PRIMING
+    strlcat_P(LongMessage, PSTR(" state: "), LongMessageLength);
+    strlcat(LongMessage, toText_pressurePumpState(State), LongMessageLength); // Each state name is copied before the next one is converted
+    strlcat_P(LongMessage, PSTR(" -> "), LongMessageLength);
+    strlcat(LongMessage, toText_pressurePumpState(NewState), LongMessageLength);
+    logToSerials(LongMessage, true, 3);
 
-    PumpTimer = millis(); ///< Start measuring the time spent in the new State
+    PumpTimer = millis(); // Start measuring the time spent in the new State
   }
 
   switch (NewState)
@@ -77,7 +84,7 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the c
       PumpSwitch->turnOn();
       BypassSwitch->turnOn();
     }
-    if (millis() - PumpTimer > ((uint32_t)PrimingTime * 1000)) ///< Is it time to disable the Bypass solenoid
+    if (millis() - PumpTimer > ((uint32_t)PrimingTime * 1000)) // Is it time to disable the Bypass solenoid
     {
       updateState(PressurePumpStates::RUNNING);
       BlockOverWritingState = true;
@@ -90,9 +97,9 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the c
       BypassSwitch->turnOff();
       PumpEnabled = true;
     }
-    if (millis() - PumpTimer > ((uint32_t)PumpTimeOut * 1000)) ///< Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
+    if (millis() - PumpTimer > ((uint32_t)PumpTimeOut * 1000)) // Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
     {
-      Parent->addToLog(getName(F("timeout")));
+      logToSerials(getName(F("timeout")), true, 1);
       PumpEnabled = false;
       updateState(PressurePumpStates::BLOWOFF);
       BlockOverWritingState = true;
@@ -104,7 +111,7 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the c
       PumpSwitch->turnOff();
       BypassSwitch->turnOn();
     }
-    if (millis() - PumpTimer > ((uint32_t)BlowOffTime * 1000)) ///< Is it time to disable the Bypass solenoid
+    if (millis() - PumpTimer > ((uint32_t)BlowOffTime * 1000)) // Is it time to disable the Bypass solenoid
     {
       updateState(PressurePumpStates::BYPASSCLOSE);
       BlockOverWritingState = true;
@@ -116,7 +123,7 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the c
       PumpSwitch->turnOff();
       BypassSwitch->turnOn();
     }
-    if (millis() - PumpTimer > ((uint32_t)BypassSolenoidMaxOpenTime * 1000)) ///< Is it time to disable the Bypass solenoid
+    if (millis() - PumpTimer > ((uint32_t)BypassSolenoidMaxOpenTime * 1000)) // Is it time to disable the Bypass solenoid
     {
       updateState(PressurePumpStates::BYPASSCLOSE);
       BlockOverWritingState = true;
@@ -128,7 +135,7 @@ void PressurePump::updateState(PressurePumpStates NewState) ///< Actualize the c
       PumpSwitch->turnOff();
       BypassSwitch->turnOff();
     }
-    if (millis() - PumpTimer > ((uint32_t)BypassSolenoidClosingDelay)) ///< Bypass is fully closed
+    if (millis() - PumpTimer > ((uint32_t)BypassSolenoidClosingDelay)) // Bypass is fully closed
     {
       if (PumpEnabled)
         updateState(PressurePumpStates::IDLE);
@@ -174,7 +181,7 @@ void PressurePump::startPump(bool ResetState)
   }
   if (PumpEnabled)
   {
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
     updateState(PressurePumpStates::PRIMING);
   }
 }
@@ -185,22 +192,24 @@ void PressurePump::stopPump(bool ResetState)
   {
     PumpEnabled = true;
   }
-  Parent->getSoundObject()->playOffSound();
   if (State == PressurePumpStates::RUNNING)
   {
+    playSound(false);
     updateState(PressurePumpStates::BLOWOFF);
   }
-  else
+  else if ((State != PressurePumpStates::IDLE && State != PressurePumpStates::DISABLED) || (State == PressurePumpStates::DISABLED && ResetState))
   {
-    if ((State != PressurePumpStates::IDLE && State != PressurePumpStates::DISABLED) || (State == PressurePumpStates::DISABLED && ResetState))
-      updateState(PressurePumpStates::BYPASSCLOSE);
+    playSound(false); // Only beep when there was something to stop: the Aeroponics logic calls this at the start of every IDLE state
+    updateState(PressurePumpStates::BYPASSCLOSE);
   }
 }
 
 void PressurePump::disablePump()
 {
-  Parent->getSoundObject()->playOffSound();
   PumpEnabled = false;
+  if (State == PressurePumpStates::DISABLED) // Already disabled
+    return;
+  playSound(false);
   if (State == PressurePumpStates::RUNNING)
   {
     updateState(PressurePumpStates::BLOWOFF);
@@ -216,21 +225,20 @@ void PressurePump::startBlowOff()
   updateState(PressurePumpStates::BLOWOFF);
 }
 
-void PressurePump::setSpeed(uint8_t DutyCycle) //Set PWM duty cycle
+void PressurePump::setSpeed(uint8_t DutyCycle) // Set PWM duty cycle
 {
   PumpSwitch->setDutyCycle(DutyCycle);
 }
 
-void PressurePump::startMixing() ///< Mix the nutrient reservoir by turning on the bypass solenoid and the pump. Runs till the TimeOutSec parameter or the pump timeout
+void PressurePump::startMixing() // Mix the nutrient reservoir by turning on the bypass solenoid and the pump. Runs till the pump timeout
 {
-
-  Parent->getSoundObject()->playOnSound();
+  playSound(true);
   updateState(PressurePumpStates::MIX);
 }
 
 void PressurePump::turnBypassOn(bool KeepOpen)
 {
-  Parent->getSoundObject()->playOnSound();
+  playSound(true);
   if (KeepOpen)
     updateState(PressurePumpStates::BYPASSOPEN);
   else
@@ -239,7 +247,7 @@ void PressurePump::turnBypassOn(bool KeepOpen)
 
 void PressurePump::turnBypassOff()
 {
-  Parent->getSoundObject()->playOffSound();
+  playSound(false);
   updateState(PressurePumpStates::BYPASSCLOSE);
 }
 
@@ -270,7 +278,7 @@ void PressurePump::setTimeOut(int TimeOut)
   if (PumpTimeOut != TimeOut && TimeOut > 0)
   {
     PumpTimeOut = TimeOut;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -292,7 +300,7 @@ void PressurePump::setPrimingTime(int Timing)
   if (PrimingTime != Timing && Timing > 0)
   {
     PrimingTime = Timing;
-    Parent->getSoundObject()->playOnSound();
+    playSound(true);
   }
 }
 
@@ -307,4 +315,10 @@ char *PressurePump::getPrimingTimeText(bool FriendlyFormat)
     return toText_second(PrimingTime);
   else
     return toText(PrimingTime);
+}
+
+void PressurePump::playSound(bool On)
+{
+  if (Parent->SoundFeedback)
+    Parent->SoundFeedback->playOnOffSound(On);
 }
