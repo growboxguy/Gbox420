@@ -9,7 +9,9 @@ rem
 rem  HOW TO EDIT
 rem    - Add/remove a project:  edit PROJECTS below + add a :links_<Name> block.
 rem    - Add/remove a file:     add/remove a line inside that project's block.
-rem    The same list is used for ON and OFF, so they can never get out of sync.
+rem    The lists only control what gets CREATED. OFF removes every hard link
+rem    it finds in the project (see :sweep_links), so stale links from older
+rem    versions of the lists get cleaned up too.
 rem
 rem  Helper commands (paths are relative to .\src, use backslashes):
 rem    call :link_hcpp Components\AirPump     links AirPump.h AND AirPump.cpp
@@ -54,8 +56,19 @@ if not exist "%PROJ%\" (
   exit /b 0
 )
 echo [%MODE%] %~1
+if "%MODE%"=="OFF" call :sweep_links
 call :links_%~1
 if "%MODE%"=="OFF" call :remove_empty_dirs
+exit /b 0
+
+rem Deletes EVERY hard link (file with more than one name) under <project>\src
+rem and <project>\Webpages, plus loose hard links directly in the project root.
+rem Only the link name in the project is deleted, the file in .\src is never
+rem touched. Regular files (not hard linked) are left alone.
+rem Uses PowerShell's LinkType, which works without admin rights.
+:sweep_links
+for %%D in ("%PROJ%\src" "%PROJ%\Webpages") do if exist "%%~D\" powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%%~D' -Recurse -File -Force | Where-Object { $_.LinkType -eq 'HardLink' } | Remove-Item -Force"
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%PROJ%' -File -Force | Where-Object { $_.LinkType -eq 'HardLink' } | Remove-Item -Force"
 exit /b 0
 
 rem Removes folders left empty (rd only works on empty folders, others stay)
@@ -72,7 +85,7 @@ set "DEST=%PROJ%\%~2"
 del "%DEST%" >nul 2>&1
 if "%MODE%"=="OFF" exit /b 0
 for %%F in ("%DEST%") do if not exist "%%~dpF" mkdir "%%~dpF"
-mklink /h "%DEST%" "%SRC%\%~1" >nul
+mklink /h "%DEST%" "%SRC%\%~1"
 exit /b 0
 
 :link_same
@@ -106,7 +119,6 @@ call :link_hcpp Modules_Web\ReservoirModule_Web
 call :link_same Components_Web\420Common_Web.h
 call :link_hcpp Components_Web\AirPump_Web
 call :link_hcpp Components_Web\Fan_Web
-rem call :link_hcpp Components_Web\Fan_PWM_Web
 call :link_hcpp Components_Web\Lights_Web
 call :link_hcpp Components_Web\Sound_Web
 

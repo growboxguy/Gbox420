@@ -30,9 +30,15 @@ public:
    *  \param NewDutyCycle 0-100%, higher values are limited to 100 */
   void setDutyCycle(uint8_t NewDutyCycle);
 
-  void turnOn() override;  ///< Turn the switch on using the stored duty cycle
-  void turnOff() override; ///< Turn the switch off (also stops the PWM signal)
-  uint8_t getDutyCycle();  ///< Returns the duty cycle (0-100%)
+  /** \brief Turns the switch on using the stored duty cycle */
+  void turnOn() override;
+
+  /** \brief Turns the switch off and stops the PWM signal */
+  void turnOff() override;
+
+  /** \brief Returns the duty cycle
+   *  \return Duty cycle in percent (0-100) */
+  uint8_t getDutyCycle();
 
   /** \brief Text representation of the duty cycle
    *  \param FriendlyFormat true - with a % sign, false (default) - number only

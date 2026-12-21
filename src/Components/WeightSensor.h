@@ -33,22 +33,26 @@ public:
    *  \return The weight in kg or lbs, limited to -999.99 .. 999.99 */
   float readWeight();
 
-  float getWeight(); ///< Returns the latest reading without reading the sensor
+  /** \brief Returns the latest reading without reading the sensor
+   *  \return Weight in kg or lbs */
+  float getWeight();
 
   /** \brief Latest weight as text
    *  \param FriendlyFormat true - with a unit (kg / lbs), false (default) - number only
    *  \return Pointer to a shared text buffer */
   char *getWeightText(bool FriendlyFormat = false);
 
-  void tareRequest(); ///< Request to set the current weight as zero, applied at the next five second refresh
+  /** \brief Requests a tare at the next five-second refresh
+   *  \details Sets the current weight as zero. */
+  void tareRequest();
 
   /** \brief Request to calibrate the scale with a known weight on it, applied at the next five second refresh
    *  \param NewKnownWeight The weight placed on the scale, has to be above 0 */
   void triggerCalibration(float NewKnownWeight);
 
   /** \brief Sets the calibration value
-   *  \param Scale Raw reading of one unit of weight */
-  void setScale(float Scale);
+   *  \param NewScale Raw reading of one unit of weight */
+  void setScale(float NewScale);
 
   float &Scale; ///< Calibration value: Raw reading of one unit
   long &Offset; ///< Read value at no weight on the scale
@@ -58,8 +62,14 @@ protected:
   HX711 Sensor;   ///< The HX711 library object
 
   float Weight = 0.0; ///< Latest reading
-  void tare();        ///< Time intense (about a second), cannot be called straight from a command handler: the response could time out
-  void calibrate();   ///< Time intense (about a second), cannot be called straight from a command handler: the response could time out
+
+  /** \brief Tares the scale
+   *  \details Takes about a second; cannot be called directly from a command handler because the response could time out. */
+  void tare();
+
+  /** \brief Calibrates the scale using KnownWeight
+   *  \details Takes about a second; cannot be called directly from a command handler because the response could time out. */
+  void calibrate();
 
   float KnownWeight = 1.0;           ///< Weight used for the requested calibration
   bool TareRequested = false;        ///< Signals to tare the scale

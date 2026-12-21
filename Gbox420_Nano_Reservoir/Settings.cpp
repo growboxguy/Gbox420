@@ -10,15 +10,23 @@
 #include "Settings.h"
 #include "SerialLog.h"
 
+/**
+ * \brief Store settings in EEPROM - Only updates changed bits
+ * \param ToSave The settings to store
+ * \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
+ */
 void saveSettings(Settings *ToSave)
 {
   eeprom_update_block(ToSave, (void *)0, sizeof(Settings)); // Only writes the bytes that changed
 }
 
 /**
+ * \brief Load settings from EEPROM
  * \details Implementation note: The stored version is read from the position where CompatibilityVersion is located in the current Settings struct.
  *          Since it is the last member, a change in the size of the struct moves it, so the check fails and the defaults are loaded.
  *          A change that keeps the size the same (reordered members, a different type of the same size) is only detected by increasing Version.
+ * \param ResetEEPROM Force loading the defaults from the sketch and overwriting the EEPROM with it
+ * \return Pointer to the Settings object
  */
 Settings *loadSettings(bool ResetEEPROM)
 {
@@ -33,6 +41,10 @@ Settings *loadSettings(bool ResetEEPROM)
   return LoadedSettings;
 }
 
+/**
+ * \brief Writes the sketch defaults to the EEPROM and restarts the Arduino
+ * \details Does not return: jumps to address 0x0000 after flushing the serial output
+ */
 void restoreDefaults()
 {
   logToSerials(F("Restoring default settings"), true, 0);
