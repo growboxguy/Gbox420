@@ -63,43 +63,110 @@ public:
    *  \param UserRequest true - play a sound */
   void sprayOff(bool UserRequest = false);
 
-  void refillTank();  ///< Recharge the pressure tank
-  void drainTank();   ///< Release pressure from the tank
-  void startMixing(); ///< Mix the reservoir with the pump
+  /** \brief Recharge the pressure tank
+   *  \details Accepted only in the IDLE and DISABLED states. */
+  void refillTank();
+
+  /** \brief Release pressure from the tank
+   *  \details Accepted only in the IDLE and DISABLED states. */
+  void drainTank();
+
+  /** \brief Mix the reservoir with the pump
+   *  \details Accepted only in the IDLE and DISABLED states. */
+  void startMixing();
 
   /** \brief Enables or disables the spray cycle
    *  \param SprayOn true - enable (IDLE state), false - disable (DISABLED state, plants die within hours!) */
   void setSprayOnOff(bool SprayOn);
 
-  char *sprayStateToText(); ///< "ON" / "OFF"
+  /** \brief Returns the spray enabled state as text
+   *  \return "ON" or "OFF", stored in a shared label buffer */
+  char *sprayStateToText();
 
   /** \brief Switches between the day and night spray interval
    *  \param Day true - day interval (lights on), false - night interval */
   void setDayMode(bool Day);
 
-  char *getDayModeText(bool FriendlyFormat = false); ///< Day mode as text: "1"/"0", or "ON"/"OFF" (FriendlyFormat)
+  /** \brief Returns the day mode as text
+   *  \param FriendlyFormat true - "ON"/"OFF", false - "1"/"0"
+   *  \return Pointer to a shared text buffer */
+  char *getDayModeText(bool FriendlyFormat = false);
 
   /** \brief Sets the spray time
    *  \param NewDuration Spray time in seconds, 0 and below is ignored */
   void setDuration(float NewDuration);
 
-  float getDuration();                                ///< Returns the spray time in seconds
-  char *getDurationText(bool FriendlyFormat = false); ///< Spray time as text, with the "sec" unit when FriendlyFormat is true
+  /** \brief Returns the spray time
+   *  \return Spray time in seconds */
+  float getDuration();
 
-  void setDayInterval(uint16_t Interval);                      ///< Spray every X minutes during the day. 0 is ignored
-  void setNightInterval(uint16_t Interval);                    ///< Spray every X minutes during the night. 0 is ignored
-  char *getDayIntervalText(bool FriendlyFormat = false);       ///< Day interval as text, with the "min" unit when FriendlyFormat is true
-  char *getNightIntervalText(bool FriendlyFormat = false);     ///< Night interval as text, with the "min" unit when FriendlyFormat is true
-  bool getSprayEnabled();                                      ///< Returns true if the spray cycle is enabled
-  char *getSprayEnabledText(bool FriendlyFormat = false);      ///< Spray enabled state as text: "1"/"0", or "ENABLED"/"DISABLED" (FriendlyFormat)
-  AeroTankStates getState();                                   ///< Returns the current state
-  char *getStateText(bool FriendlyFormat = false);             ///< State as a number, or as a name (FriendlyFormat)
-  float getLastSprayPressure();                                ///< Tank pressure at the end of the last spray
-  char *getLastSprayPressureText(bool FriendlyFormat = false); ///< Last spray pressure as text, with a unit when FriendlyFormat is true
-  void setMinPressure(float Pressure);                         ///< Turn on the pump below this pressure. 0 and below is ignored
-  char *getMinPressureText(bool FriendlyFormat = false);       ///< Minimum pressure as text, with a unit when FriendlyFormat is true
-  void setMaxPressure(float Pressure);                         ///< Turn off the pump above this pressure. 0 and below is ignored
-  char *getMaxPressureText(bool FriendlyFormat = false);       ///< Maximum pressure as text, with a unit when FriendlyFormat is true
+  /** \brief Returns the spray time as text
+   *  \param FriendlyFormat true - with the "sec" unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getDurationText(bool FriendlyFormat = false);
+
+  /** \brief Sets the day spray interval
+   *  \param Interval Spray interval in minutes; 0 is ignored */
+  void setDayInterval(uint16_t Interval);
+
+  /** \brief Sets the night spray interval
+   *  \param Interval Spray interval in minutes; 0 is ignored */
+  void setNightInterval(uint16_t Interval);
+
+  /** \brief Returns the day interval as text
+   *  \param FriendlyFormat true - with the "min" unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getDayIntervalText(bool FriendlyFormat = false);
+
+  /** \brief Returns the night interval as text
+   *  \param FriendlyFormat true - with the "min" unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getNightIntervalText(bool FriendlyFormat = false);
+
+  /** \brief Returns whether the spray cycle is enabled
+   *  \return true if spraying is enabled */
+  bool getSprayEnabled();
+
+  /** \brief Returns the spray enabled state as text
+   *  \param FriendlyFormat true - "ENABLED"/"DISABLED", false - "1"/"0"
+   *  \return Pointer to a shared text buffer */
+  char *getSprayEnabledText(bool FriendlyFormat = false);
+
+  /** \brief Returns the current controller state
+   *  \return Current AeroTankStates value */
+  AeroTankStates getState();
+
+  /** \brief Returns the controller state as text
+   *  \param FriendlyFormat true - state name, false - state number
+   *  \return Pointer to a shared text buffer */
+  char *getStateText(bool FriendlyFormat = false);
+
+  /** \brief Returns the tank pressure at the end of the last spray
+   *  \return Pressure in bar (Metric) or psi */
+  float getLastSprayPressure();
+
+  /** \brief Returns the last spray pressure as text
+   *  \param FriendlyFormat true - with a pressure unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getLastSprayPressureText(bool FriendlyFormat = false);
+
+  /** \brief Sets the pressure below which the pump refills the tank
+   *  \param Pressure Minimum pressure; 0 and below is ignored */
+  void setMinPressure(float Pressure);
+
+  /** \brief Returns the minimum pressure as text
+   *  \param FriendlyFormat true - with a pressure unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getMinPressureText(bool FriendlyFormat = false);
+
+  /** \brief Sets the pressure at which the pump stops refilling the tank
+   *  \param Pressure Maximum pressure; 0 and below is ignored */
+  void setMaxPressure(float Pressure);
+
+  /** \brief Returns the maximum pressure as text
+   *  \param FriendlyFormat true - with a pressure unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getMaxPressureText(bool FriendlyFormat = false);
 
   PressurePump *Pump;                     ///< The high pressure pump
   PressureSensor *FeedbackPressureSensor; ///< Pressure sensor that will monitor the spray pressure

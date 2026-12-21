@@ -2,7 +2,7 @@
  *  \brief     Set of common functions any class can use
  *  \details   Number conversions are written into the ShortMessage global char array.
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
- *  \attention Every function returns a pointer to a shared buffer: the result is overwritten by the next call
+ *  \attention Functions that return text use shared buffers: the result is overwritten by the next call
  *             of the same kind. Do not use two results of the same kind in one snprintf() call.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20

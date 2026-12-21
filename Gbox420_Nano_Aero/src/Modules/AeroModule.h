@@ -45,14 +45,17 @@ public:
   void refresh_Sec() override;     ///< Drops a message exchange that stalled and reloads the first response
   void refresh_FiveSec() override; ///< Reports every component and updates the response sent to the Main module
 
-  void processTimeCriticalStuff(); ///< Process things that cannot wait or need precise timing: called every 0.1 sec
+  /** \brief Processes time-critical module work
+   *  \details Called every 0.1 seconds. */
+  void processTimeCriticalStuff();
 
   /** \brief Processes a command received from the Main module
-   *  \param Command Pointer to the received message, the first byte is its SequenceID
+   *  \param ReceivedCommand Pointer to the received message, the first byte is its SequenceID
    *  \return true when the last command of the exchange was received, false otherwise */
-  bool processCommand(void *Command);
+  bool processCommand(void *ReceivedCommand);
 
-  void updateResponse(); ///< Updates the status values in the responses sent to the Main module
+  /** \brief Updates the status values in the responses sent to the Main module */
+  void updateResponse();
 
   /** \brief Loads the response that is sent back to the next command into the ACK buffer of the radio
    *  \param NewSequenceID SequenceID of the response to load */
@@ -61,7 +64,15 @@ public:
 private:
   unsigned long LastMessageReceived = 0; ///< Timestamp of the last received wireless message
 
-  void logModuleCommand(const AeroModuleCommand *Command); ///< Logs the content of a module command to the serial output
-  void logCommand1(const AeroCommand_P1 *Command);         ///< Logs the content of the first Aeroponics command to the serial output
-  void logCommand2(const AeroCommand_P2 *Command);         ///< Logs the content of the second Aeroponics command to the serial output
+  /** \brief Logs a module command to the serial output
+   *  \param Command Command to log */
+  void logModuleCommand(const AeroModuleCommand *Command);
+
+  /** \brief Logs the first Aeroponics command to the serial output
+   *  \param Command Command to log */
+  void logCommand1(const AeroCommand_P1 *Command);
+
+  /** \brief Logs the second Aeroponics command to the serial output
+   *  \param Command Command to log */
+  void logCommand2(const AeroCommand_P2 *Command);
 };

@@ -35,8 +35,13 @@ public:
    *  \param State true - Enabled, false - Disabled */
   void setSoundOnOff(bool State);
 
-  bool getEnabledState();      ///< Returns true if the sounds are enabled
-  char *getEnabledStateText(); ///< Enabled state as text (uses ShortMessage)
+  /** \brief Returns whether sounds are enabled
+   *  \return true if sounds are enabled */
+  bool getEnabledState();
+
+  /** \brief Returns the enabled state as text
+   *  \return Pointer to ShortMessage */
+  char *getEnabledStateText();
 
 protected:
   uint8_t &Pin;            ///< Piezo positive (+) pin, through a 330Ω resistor

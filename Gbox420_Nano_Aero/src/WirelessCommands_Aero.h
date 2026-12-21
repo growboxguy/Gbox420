@@ -113,7 +113,7 @@ struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
    bool SprayEnabled = false;         ///< Current spray enabled setting of the Aero module
    float Pressure = 0.0;              ///< Current pressure
    PressurePumpStates PumpState = PressurePumpStates::DISABLED; ///< Current state of the pressure pump
-   float LastSprayPressure = 0.0;     ///< Used only without a pressure tank
+   float LastSprayPressure = 0.0;     ///< Tank pressure at the end of the last spray
    float Weight = 0.0;                ///< Weight of the reservoir
 };
 

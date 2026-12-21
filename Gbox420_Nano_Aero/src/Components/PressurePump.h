@@ -41,9 +41,12 @@ public:
    *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(PressurePumpStates NewState);
 
-  void updateState(); ///< Refreshes the current state (checks its timer)
+  /** \brief Refreshes the current state and checks its timer */
+  void updateState();
 
-  void setSpeed(uint8_t DutyCycle); ///< Set the motor speed: PWM duty cycle in % (0-100). Needs a MOSFET based relay!
+  /** \brief Sets the motor speed
+   *  \param DutyCycle PWM duty cycle in percent (0-100). Needs a MOSFET based relay! */
+  void setSpeed(uint8_t DutyCycle);
 
   /** \brief Turn the pump ON: starts with PRIMING, then RUNNING
    *  \param ResetState true - re-enable the pump if it was disabled (for example after a timeout) */
@@ -53,33 +56,62 @@ public:
    *  \param ResetState true - also re-enables a disabled pump */
   void stopPump(bool ResetState = false);
 
-  void disablePump();  ///< Disable the pump: stops it and keeps it off until it is re-enabled
-  void startMixing();  ///< Mix the nutrient reservoir by turning on the bypass solenoid and the pump. Runs until the pump timeout
+  /** \brief Disables the pump and keeps it off until it is re-enabled */
+  void disablePump();
+
+  /** \brief Mixes the nutrient reservoir with the pump and bypass solenoid
+   *  \details Runs until the pump timeout. */
+  void startMixing();
 
   /** \brief Opens the bypass solenoid
    *  \param KeepOpen false - opens the bypass for a short period to blow off the pressure, true - keeps it open up to BypassSolenoidMaxOpenTime */
   void turnBypassOn(bool KeepOpen = false);
 
-  void turnBypassOff(); ///< Closes the bypass solenoid
-  void startBlowOff();  ///< Opens the bypass for BlowOffTime to release the pressure from the pump discharge side
+  /** \brief Closes the bypass solenoid */
+  void turnBypassOff();
 
-  PressurePumpStates getState();                   ///< Returns the current pump state
-  char *getStateText(bool FriendlyFormat = false); ///< Text representation of the current state: DISABLED/IDLE/RUNNING... (FriendlyFormat), or the number of the state
-  bool getEnabledState();                          ///< Pump ENABLED(1)/DISABLED(0)
+  /** \brief Releases pressure from the pump discharge side
+   *  \details Opens the bypass for BlowOffTime. */
+  void startBlowOff();
+
+  /** \brief Returns the current pump state
+   *  \return Current PressurePumpStates value */
+  PressurePumpStates getState();
+
+  /** \brief Returns the pump state as text
+   *  \param FriendlyFormat true - state name, false - state number
+   *  \return Pointer to a shared text buffer */
+  char *getStateText(bool FriendlyFormat = false);
+
+  /** \brief Returns whether the pump is enabled
+   *  \return true when enabled, false when disabled */
+  bool getEnabledState();
 
   /** \brief Sets the maximum time the pump is allowed to run
    *  \param NewTime Timeout in seconds, 0 is ignored */
   void setTimeOut(int NewTime);
 
-  int getTimeOut();                                  ///< Returns the pump timeout in seconds
-  char *getTimeOutText(bool FriendlyFormat = false); ///< Timeout as text, with the "sec" unit when FriendlyFormat is true
+  /** \brief Returns the pump timeout
+   *  \return Timeout in seconds */
+  int getTimeOut();
+
+  /** \brief Returns the pump timeout as text
+   *  \param FriendlyFormat true - with the "sec" unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getTimeOutText(bool FriendlyFormat = false);
 
   /** \brief Sets how long the bypass stays open when the pump starts
    *  \param NewTime Priming time in seconds, 0 is ignored */
   void setPrimingTime(int NewTime);
 
-  int getPrimingTime();                                  ///< Returns the priming time in seconds
-  char *getPrimingTimeText(bool FriendlyFormat = false); ///< Priming time as text, with the "sec" unit when FriendlyFormat is true
+  /** \brief Returns the priming time
+   *  \return Priming time in seconds */
+  int getPrimingTime();
+
+  /** \brief Returns the priming time as text
+   *  \param FriendlyFormat true - with the "sec" unit, false - number only
+   *  \return Pointer to a shared text buffer */
+  char *getPrimingTimeText(bool FriendlyFormat = false);
 
   uint32_t PumpTimer = millis(); ///< Time the current state started, used for state runtime tracking - https://www.arduino.cc/reference/en/language/functions/time/millis/
 

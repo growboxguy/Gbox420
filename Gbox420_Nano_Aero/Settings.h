@@ -24,12 +24,12 @@ constexpr uint16_t LongMessageLength = 256; ///< Default char* buffer length for
 constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Aeroponics module reports 5 components (Sound, pressure sensor, pump, weight sensor, Aeroponics). Memory intense!
 constexpr uint8_t MovingAverageDepth = 10;  ///< Number of historical readings retained for calculating moving averages. Memory intense!
 
-constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Upper limit of the weight settings. Used by weightLimit(). Keep it the same as in the Main module
-constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Upper limit of the weight settings. Used by weightLimit()
-constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Upper limit of the small weight settings. Used by smallWeightLimit()
-constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the small weight settings. Used by smallWeightLimit()
-constexpr float MaxPressureMetric = 12.0f;      ///< (bar) Upper limit of the pressure settings. Used by pressureLimit(). Keep it the same as in the Main module
-constexpr float MaxPressureImperial = 174.0f;   ///< (psi) Upper limit of the pressure settings. Used by pressureLimit()
+constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Upper limit of the weight settings. Keep it the same as in the Main module
+constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Upper limit of the weight settings
+constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Upper limit of the small weight settings
+constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the small weight settings
+constexpr float MaxPressureMetric = 12.0f;      ///< (bar) Upper limit of the pressure settings. Keep it the same as in the Main module
+constexpr float MaxPressureImperial = 174.0f;   ///< (psi) Upper limit of the pressure settings
 /** \} */
 
 /** \name Global variables

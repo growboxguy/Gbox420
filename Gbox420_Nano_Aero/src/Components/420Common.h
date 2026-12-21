@@ -53,8 +53,8 @@ public:
   void appendName(); ///< Replaces the content of ShortMessage with "Name "
 
   /** \brief Reports the current state
-      \details The base implementation logs only the start of the JSON report: {"Name":{
-      \attention Child classes usually replace this with their complete report, every child must implement it */
+      \details Logs the start of the JSON report: {"Name":{
+      \attention This pure virtual function must be implemented by every child class with its complete report. */
   virtual void report() = 0;
   virtual void refresh_Sec() {}     ///< Called every second
   virtual void refresh_FiveSec() {} ///< Called every five seconds

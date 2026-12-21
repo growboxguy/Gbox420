@@ -50,7 +50,15 @@ protected:
   float &Offset;                ///< Reference to the stored calibration value: voltage reading at 0 pressure
   float &Ratio;                 ///< Reference to the stored calibration value: voltage to pressure ratio
 
-  void readOffset();            ///< Logs the voltage at the moment: used to find the Offset, should only be called when there is 0 pressure
-  void setOffset(float Value);  ///< Sets the calibration Offset, clears the moving average and logs the change
-  void setRatio(float Value);   ///< Sets the calibration Ratio, clears the moving average and logs the change
+  /** \brief Logs the current voltage for Offset calibration
+   *  \details Should only be called when there is zero pressure. */
+  void readOffset();
+
+  /** \brief Sets the calibration Offset and clears the moving average
+   *  \param Value Voltage reading at zero pressure */
+  void setOffset(float Value);
+
+  /** \brief Sets the calibration Ratio and clears the moving average
+   *  \param Value Pressure sensor voltage-to-pressure ratio */
+  void setRatio(float Value);
 };

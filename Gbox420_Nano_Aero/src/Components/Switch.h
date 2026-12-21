@@ -26,10 +26,20 @@ public:
 
   virtual void turnOn();  ///< Turn the switch on: Sends the signal, but does not wait for the switch to flip over physically
   virtual void turnOff(); ///< Turn the switch off: Sends the signal, but does not wait for the switch to flip over physically
-  void turnOn_Wait();     ///< Turn the switch on and wait for the switch to flip over physically. USES delay() !!!
-  void turnOff_Wait();    ///< Turn the switch off and wait for the switch to flip over physically. USES delay() !!!
-  void flip();            ///< Invert the current state
-  bool getState();        ///< Returns true if the switch is on
+  /** \brief Turns the switch on and waits for it to flip
+   *  \details Uses delay(FlipDelay). */
+  void turnOn_Wait();
+
+  /** \brief Turns the switch off and waits for it to flip
+   *  \details Uses delay(FlipDelay). */
+  void turnOff_Wait();
+
+  /** \brief Inverts the current switch state */
+  void flip();
+
+  /** \brief Returns the current switch state
+   *  \return true if the switch is on */
+  bool getState();
 
   /** \brief Text representation of the current state
    *  \param FriendlyFormat true - "ON" / "OFF", false (default) - "1" / "0"
