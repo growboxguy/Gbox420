@@ -18,10 +18,10 @@ void Module_Web::addToCommandQueue(Common_Web *Subscriber)
     logToSerials(F("CommandQueue overflow!"), true, 0);
 }
 
-void Module_Web::commandEventTrigger(char *Command, char *Data)
+bool Module_Web::commandEventTrigger(char *Command, char *Data)
 {
   if (Command == nullptr || Command[0] == '\0')
-    return;
+    return false;
 
   const bool hasData = (Data != nullptr) && (Data[0] != '\0');
   if (Debug)
@@ -39,7 +39,7 @@ void Module_Web::commandEventTrigger(char *Command, char *Data)
     if (CommandQueue[i]->commandEvent(Command, Data)) // True: the component recognized the command
     {
       CommandQueue[i]->report(); // Report the new state
-      return;
+      return true;
     }
   }
   // Command not processed: Always logged, even without Debug: the full original text, including the component prefix
@@ -50,6 +50,7 @@ void Module_Web::commandEventTrigger(char *Command, char *Data)
       Command,
       hasData ? Data : "");
   logToSerials(LongMessage, true, 0);
+  return false;
 }
 
 void Module_Web::refresh_FiveSec()
@@ -121,7 +122,6 @@ void Module_Web::setMetric(bool MetricEnabled)
     return;
 
   Module::setMetric(MetricEnabled); // Sets Metric and plays the sound
-  RefreshAllRequested = true;
   snprintf_P(ShortMessage, ShortMessageLength, PSTR("%S Metric %s"),
              (PGM_P)Name, toText_enabledDisabled(Metric));
   logToSerials(ShortMessage, true, 1);

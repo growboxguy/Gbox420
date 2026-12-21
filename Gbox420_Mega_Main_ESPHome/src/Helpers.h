@@ -168,7 +168,8 @@ bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
 bool parseTimeCommand(const char *Text, int Values[6]);
 
 /** \name Numbers to text
- *  The result is written into the shared ShortMessage buffer, it is overwritten by the next call.
+ *  Each function writes its result to the shared ShortMessage buffer.
+ *  The buffer is overwritten by the next conversion.
  *  \{
  */
 
@@ -199,7 +200,12 @@ char *toText_floatDecimals(float Number);
  *  \return Pointer to ShortMessage, example: "04:20"
  */
 char *toText_time(uint8_t Hour, uint8_t Minute);
+/** \} */
 
+/** \name Values with units
+ *  Each function writes its result to ShortMessage and returns a pointer to that buffer.
+ *  \{
+ */
 char *toText_temp(float Temp);               ///< Temperature with a unit: °C or °F, depending on the Metric setting
 char *toText_pressure(float Pressure);       ///< Pressure with a unit: bar or psi, depending on the Metric setting
 char *toText_weight(float Weight);           ///< Weight with a unit: kg or lbs, depending on the Metric setting
@@ -210,7 +216,6 @@ char *toText_second(int Second);             ///< Integer with the "sec" unit
 char *toText_milisecond(int MiliSecond);     ///< Integer with the "ms" unit
 char *toText_distance(float Distance);       ///< Distance with a unit: cm or inch, depending on the Metric setting
 char *toText_TDS(float TDS);                 ///< Total dissolved solids with the "ppm" unit
-
 /** \} */
 
 /** \name Status and state names
@@ -243,8 +248,17 @@ char *toText_lightState(LightStates State);                       ///< Name of a
  */
 bool toBool(const char *Boolean);
 
-int toInt(const char *Integer);     ///< Text to int, 0 if the text is nullptr
-float toFloat(const char *Float);   ///< Text to float, 0.0 if the text is nullptr
+/** \brief Converts text to an integer
+ *  \param Integer Text to convert, can be nullptr
+ *  \return The converted integer, or 0 if the text is nullptr
+ */
+int toInt(const char *Integer);
+
+/** \brief Converts text to a float
+ *  \param Float Text to convert, can be nullptr
+ *  \return The converted float, or 0.0 if the text is nullptr
+ */
+float toFloat(const char *Float);
 
 /** \brief Text to int, limited to Min..Max (safe to store in a smaller integer type)
  *  \param Integer Text to convert, can be nullptr (treated as 0)

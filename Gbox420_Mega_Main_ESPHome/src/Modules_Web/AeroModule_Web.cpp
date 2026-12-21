@@ -47,7 +47,7 @@ void AeroModule_Web::report()
 }
 
 bool AeroModule_Web::commandEvent(char *Command, char *Data)
-{ // When a button is pressed on the website
+{ // Handles a command received from ESPHome or Home Assistant
   if (!isThisMine(Command))
     return false;
 

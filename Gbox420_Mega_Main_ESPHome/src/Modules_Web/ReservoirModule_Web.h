@@ -1,12 +1,8 @@
-/**
- * @file ReservoirModule_Web.h
- * @author GrowBoxGuy (growboxguy@gmail.com)
- * @brief Website component for the Reservoir Module
- * @details Allows controlling the Reservoir module wirelessly and receiving a status report from it
- * @version 4.20
- *
- * @copyright https://sites.google.com/site/growboxguy
- *
+/*! \file
+ *  \brief     ESPHome/Home Assistant command interface for the Reservoir Module
+ *  \details   Allows controlling the Reservoir module wirelessly and receiving a status report from it
+ *  \author    GrowBoxGuy - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
  */
 
 #pragma once
@@ -18,10 +14,10 @@
 #include "../WirelessCommands_Reservoir.h"
 
 /**
-  \brief This class represents the website component of a ReservoirModule
-  \details Relays Website/MQTT commands to the Reservoir module over the nRF24L01+ wireless link and receives its sensor readings.
+  \brief ESPHome/Home Assistant command interface for a ReservoirModule
+  \details Relays commands to the Reservoir module over the nRF24L01+ wireless link and receives its sensor readings.
   The commands are described in WirelessCommands_Reservoir.h. A request flag stays set until the module confirms it in its response.
-  Website commands: T (tare the reservoir scale), TW (tare the waste reservoir scale)
+  Commands: T (tare the reservoir scale), TW (tare the waste reservoir scale)
 */
 class ReservoirModule_Web : public Common_Web
 {
@@ -32,7 +28,7 @@ public:
    *  \param DefaultSettings Stored settings of the Reservoir module */
   ReservoirModule_Web(const __FlashStringHelper *Name, MainModule *Parent, Settings::ReservoirModuleSettings *DefaultSettings);
 
-  /** \brief Processes the commands received from the MQTT subscription or from the ESP-link website
+  /** \brief Processes a command received from ESPHome or Home Assistant
    *  \param Command Command text in the form Name_Command
    *  \param Data    Value sent with the command, not used
    *  \return true if the command was handled, false otherwise */

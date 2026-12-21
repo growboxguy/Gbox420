@@ -16,9 +16,9 @@
 #include <avr/boot.h>                       // Watchdog timer related bug fix
 #include <Thread.h>                         // Logic threading for function timing
 #include <StaticThreadController.h>         // Grouping multiple threads
-#include "SerialLog.h"                      // Logging to Serial and ESP-link console
+#include "SerialLog.h"                      // Logging to Serial and the ESPHome UART
 #include "Settings.h"                       // EEPROM settings management
-#include "src/Modules_Web/MainModule_Web.h" // Main box features and web module
+#include "src/Modules_Web/MainModule_Web.h" // Main box features and ESPHome command interface
 #include <SPI.h>                            // Hardware SPI communication
 #include <RF24.h>                           // nRF24L01 wireless radio driver - https://github.com/maniacbug/RF24
 
@@ -349,14 +349,18 @@ void readEspSerial()
         char *cmdVal = colon + 1;
         if (*cmdName == '\0')
           continue;
-        Main1->commandEventTrigger(cmdName, cmdVal); // If data was passed along command, like Lt1_B:75
-        SettingsChanged = true;
+        if (Main1->commandEventTrigger(cmdName, cmdVal)) // If data was passed along command, like Lt1_B:75
+        {
+          SettingsChanged = true;
+        }
       }
       else
       {
         char emptyVal[1] = "";
-        Main1->commandEventTrigger(cmdName, emptyVal); // No data passed, just a command like Lt1_On
-        SettingsChanged = true;
+        if (Main1->commandEventTrigger(cmdName, emptyVal)) // No data passed, just a command like Lt1_On
+        {
+          SettingsChanged = true;
+        }
       }
       continue;
     }

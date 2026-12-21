@@ -25,10 +25,22 @@ public:
   void report() override;          ///< Log the last readings in JSON format
   void refresh_FiveSec() override; ///< Takes a new reading
   void readSensor();               ///< Updates Temp and Humidity
-  float getTemp();                 ///< Celsius if Metric, otherwise Fahrenheit
-  char *getTempText();             ///< Temperature as text (uses ShortMessage)
-  float getHumidity();             ///< Relative humidity in %
-  char *getHumidityText();         ///< Relative humidity as text (uses ShortMessage)
+
+  /** \brief Gets the last temperature reading
+   *  \return Temperature in °C if Metric, otherwise °F */
+  float getTemp();
+
+  /** \brief Gets the last temperature reading as text
+   *  \return Temperature with its unit, stored in ShortMessage */
+  char *getTempText();
+
+  /** \brief Gets the last humidity reading
+   *  \return Relative humidity in % */
+  float getHumidity();
+
+  /** \brief Gets the last humidity reading as text
+   *  \return Relative humidity with a % sign, stored in ShortMessage */
+  char *getHumidityText();
 
 protected:
   DHT Sensor;            ///< The DHT library object

@@ -23,9 +23,9 @@ class AeroModule_Web;
 class ReservoirModule_Web;
 
 /**
-  \brief This class represents a complete MainModule with all of its components
+  \brief Complete MainModule with all of its components
   \details Responsible for setting up each module, updating their statuses and reporting it.
-  Website commands: D (toggle Debug), U (toggle Metric units), R (report everything now), RD (restore the default settings and restart)
+  Commands: D (toggle Debug), U (toggle Metric units), R (report everything now), RD (restore the default settings and restart)
 */
 class MainModule : virtual public Common_Web, virtual public Module_Web
 {
@@ -47,11 +47,11 @@ public:
   // PowerSensor_Web *Pow1 = nullptr;              // For PZEM004T V1.0 or PZEM004T V2.0
   PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
   DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
-  AeroModule_Web *AeroModule1 = nullptr;           ///< Represents the website controls and feedback for a AeroModule
-  ReservoirModule_Web *ReservoirModule1 = nullptr; ///< Represents the website controls and feedback for a ReservoirModule
-  HempyModule_Web *HempyModule1 = nullptr;         ///< Represents the website controls and feedback for a HempyModule
+  AeroModule_Web *AeroModule1 = nullptr;           ///< ESPHome/Home Assistant command interface for an AeroModule
+  ReservoirModule_Web *ReservoirModule1 = nullptr; ///< ESPHome/Home Assistant command interface for a ReservoirModule
+  HempyModule_Web *HempyModule1 = nullptr;         ///< ESPHome/Home Assistant command interface for a HempyModule
 
-  /** \brief Processes the commands received from the MQTT subscription or from the ESP-link website
+  /** \brief Processes a command received from ESPHome or Home Assistant
    *  \param Command Command text in the form Name_Command
    *  \param Data    Value sent with the command, not used
    *  \return true if the command was handled, false otherwise */
@@ -61,9 +61,15 @@ public:
    *  \details Reported fields: Metric, Debug, current date and time, free memory */
   void report() override;
 
-  bool getDayMode();        ///< Returns true if the lights are on or daylight is detected
-  char *getDayModeText();   ///< Day mode as text (uses ShortMessage)
-  void runAll();            ///< Refreshes all components and sends their status to the Serial output
+  /** \brief Checks whether it is daytime
+   *  \return true if a light is on or the light sensor detects daylight, false otherwise */
+  bool getDayMode();
+
+  /** \brief Gets the day mode as text
+   *  \return "1" or "0", stored in ShortMessage */
+  char *getDayModeText();
+
+  void runAll(); ///< Refreshes all components and sends their status to the Serial output
 
   /** \brief Waits for the acknowledgement payload of the last wireless write()
    *  \details Replaces a fixed 50 ms delay: usually returns within a millisecond

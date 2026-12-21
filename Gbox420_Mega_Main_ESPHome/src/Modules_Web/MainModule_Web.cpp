@@ -33,10 +33,10 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); // For PZEM004T V1.0 or PZEM004T V2.0
   Pow1 = new PowerSensorV3(F("Pow1"), this, &Serial2);                                         // Only for PZEM004T V3.0)
-  HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Module used to relay Settings/MQTT/Website commands to the Hempy module and receive sensor readings
-  AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            // Module used to relay Settings/MQTT/Website commands to the Aeroponics module and receive sensor readings
-  ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); // Module used to relay Settings/MQTT/Website commands to the Reservoir module and receive sensor readings
-  addToReportQueue(this);                                                                      //< Attach to the report event: When triggered the module reports to the Serial Console or to MQTT
+  HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Relays ESPHome/Home Assistant commands to the Hempy module and receives sensor readings
+  AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            // Relays ESPHome/Home Assistant commands to the Aeroponics module and receives sensor readings
+  ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); // Relays ESPHome/Home Assistant commands to the Reservoir module and receives sensor readings
+  addToReportQueue(this);                                                                      //< Attach to the report event: When triggered the module reports to the serial output
   addToRefreshQueue_FiveSec(this);                                                             //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToCommandQueue(this);
 }

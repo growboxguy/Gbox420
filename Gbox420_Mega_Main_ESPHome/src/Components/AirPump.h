@@ -30,8 +30,13 @@ public:
    *  \param NewState true - On, false - Off */
   void setState(bool NewState);
 
-  bool getState();       ///< Returns true if the pump is on
-  char *getStateText();  ///< Returns the state as text (uses ShortMessage)
+  /** \brief Gets the pump state
+   *  \return true if the pump is on, false otherwise */
+  bool getState();
+
+  /** \brief Gets the pump state as text
+   *  \return "ON" or "OFF", stored in ShortMessage */
+  char *getStateText();
 
 protected:
   Module *Parent;     ///< The module this component belongs to

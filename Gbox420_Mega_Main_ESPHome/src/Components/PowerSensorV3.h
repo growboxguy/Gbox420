@@ -24,12 +24,35 @@ public:
 
   void report() override;          ///< Log the last readings in JSON format
   void refresh_FiveSec() override; ///< Takes new readings
-  char *getPowerText();            ///< Power in W as text (uses ShortMessage)
-  char *getEnergyText();           ///< Total consumption in kWh as text (uses ShortMessage)
-  char *getVoltageText();          ///< Voltage in V as text (uses ShortMessage)
-  char *getCurrentText();          ///< Current in A as text (uses ShortMessage)
-  char *getFrequencyText();        ///< Frequency in Hz as text (uses ShortMessage)
-  char *getPowerFactorText();      ///< Power factor as text (uses ShortMessage)
+
+  /** \name Power sensor text values
+   *  Each function writes its result to ShortMessage and returns a pointer to that buffer.
+   *  \{
+   */
+  /** \brief Gets the power reading as text
+   *  \return Power in W, stored in ShortMessage */
+  char *getPowerText();
+
+  /** \brief Gets the total energy consumption as text
+   *  \return Total consumption in kWh, stored in ShortMessage */
+  char *getEnergyText();
+
+  /** \brief Gets the voltage reading as text
+   *  \return Voltage in V, stored in ShortMessage */
+  char *getVoltageText();
+
+  /** \brief Gets the current reading as text
+   *  \return Current in A, stored in ShortMessage */
+  char *getCurrentText();
+
+  /** \brief Gets the frequency reading as text
+   *  \return Frequency in Hz, stored in ShortMessage */
+  char *getFrequencyText();
+
+  /** \brief Gets the power factor as text
+   *  \return Power factor, stored in ShortMessage */
+  char *getPowerFactorText();
+  /** \} */
 
 private:
   Bonezegei_PZEM004T PowerSensor; ///< The PZEM004T library object
