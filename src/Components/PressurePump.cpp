@@ -273,11 +273,11 @@ bool PressurePump::getEnabledState()
   return PumpEnabled;
 }
 
-void PressurePump::setTimeOut(int TimeOut)
+void PressurePump::setTimeOut(int NewTime)
 {
-  if (PumpTimeOut != TimeOut && TimeOut > 0)
+  if (PumpTimeOut != NewTime && NewTime > 0)
   {
-    PumpTimeOut = TimeOut;
+    PumpTimeOut = NewTime;
     playSound(true);
   }
 }
@@ -295,11 +295,11 @@ char *PressurePump::getTimeOutText(bool FriendlyFormat)
     return toText(PumpTimeOut);
 }
 
-void PressurePump::setPrimingTime(int Timing)
+void PressurePump::setPrimingTime(int NewTime)
 {
-  if (PrimingTime != Timing && Timing > 0)
+  if (PrimingTime != NewTime && NewTime > 0)
   {
-    PrimingTime = Timing;
+    PrimingTime = NewTime;
     playSound(true);
   }
 }

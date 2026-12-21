@@ -343,11 +343,11 @@ char *Aeroponics::getNightIntervalText(bool FriendlyFormat)
   }
 }
 
-void Aeroponics::setDuration(float duration)
+void Aeroponics::setDuration(float NewDuration)
 {
-  if (Duration != duration && duration > 0)
+  if (Duration != NewDuration && NewDuration > 0)
   {
-    Duration = duration;
+    Duration = NewDuration;
     playSound(true);
   }
 }
@@ -393,6 +393,7 @@ void Aeroponics::setMinPressure(float Pressure)
   if (MinPressure != Pressure && Pressure > 0)
   {
     MinPressure = Pressure;
+    playSound(true);
   }
 }
 
