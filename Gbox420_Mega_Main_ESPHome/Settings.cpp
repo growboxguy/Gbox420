@@ -11,7 +11,7 @@
 #include "SerialLog.h"
 
 /**
- * \brief Store settings in EEPROM - Only updates changed bits
+ * \brief Store settings in EEPROM - Only updates changed bytes
  * \param ToSave The settings to store
  * \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
  */

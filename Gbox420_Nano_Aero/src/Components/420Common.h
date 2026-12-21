@@ -45,9 +45,10 @@ public:
   char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
 
   /** \brief Same as above, but the appended text is stored in RAM
-      \param AppendToEnd Text stored in RAM, appended after the Name
+      \param AppendToEnd Text stored in RAM, appended after the Name; must not point into ShortMessage
       \param UnderscoreSeparator true - separate the Name and AppendToEnd with an underscore, false (default) - use a space
-      \return Pointer to ShortMessage containing the combined name */
+      \return Pointer to ShortMessage containing the combined name
+      \attention Overwrites ShortMessage, so the result must be consumed before the next call */
   char *getName(const char *AppendToEnd, bool UnderscoreSeparator = false);
 
   void appendName(); ///< Replaces the content of ShortMessage with "Name "

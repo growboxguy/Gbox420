@@ -31,7 +31,7 @@ public:
   float getTemp();
 
   /** \brief Gets the last temperature reading as text
-   *  \return Temperature with its unit, stored in ShortMessage */
+   *  \return Temperature with two decimals and no unit, stored in ShortMessage */
   char *getTempText();
 
   /** \brief Gets the last humidity reading
@@ -39,7 +39,7 @@ public:
   float getHumidity();
 
   /** \brief Gets the last humidity reading as text
-   *  \return Relative humidity with a % sign, stored in ShortMessage */
+   *  \return Relative humidity with two decimals and no % sign, stored in ShortMessage */
   char *getHumidityText();
 
 protected:
