@@ -2,20 +2,20 @@ name: Doxygen
 
 on:
   push:
-    branches: [master, DEV]
+    branches: [master]
     paths:
       - 'Gbox420_Mega_Main_ESPHome/**'
       - 'Doxyfile'
       - 'README.md'
       - 'Gbox420.png'
-      - '.github/workflows/doxygen.yml'
+      - '.github/workflows/Doxygen.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: doxygen-${{ github.ref_name }}
+  group: doxygen-pages
   cancel-in-progress: true
 
 jobs:
@@ -40,18 +40,10 @@ jobs:
           path: doxygen_warnings.log
           if-no-files-found: ignore
 
-      - name: Publish master to the site root
-        if: github.ref == 'refs/heads/master'
+      - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./html
-          keep_files: true
-
-      - name: Publish DEV to the DEV subfolder
-        if: github.ref == 'refs/heads/DEV'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./html
-          destination_dir: DEV
+          publish_branch: gh-pages
+          force_orphan: true
