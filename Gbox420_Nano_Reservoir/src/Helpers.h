@@ -1,9 +1,10 @@
 /*! \file
  *  \brief     Set of common functions any class can use
- *  \details   Number conversions are written into the ShortMessage global char array.
+ *  \details   Number conversions and values with units are written into the ShortMessage global char array.
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
- *  \attention Every function returns a pointer to a shared buffer: the result is overwritten by the next call
- *             of the same kind. Do not use two results of the same kind in one snprintf() call.
+ *  \attention Functions returning ShortMessage overwrite it on the next such call. Do not use two results
+ *             in one snprintf() call. Functions returning the label buffer overwrite it on the next label call.
+ *             The append functions modify LongMessage instead and return no pointer.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
@@ -132,7 +133,8 @@ float convertBetweenWeightUnits(float Value);
 /** \} */
 
 /** \brief Appends a JSON key-value pair to LongMessage
- *  \details Adds `,"<Key><Suffix>":"<Value>"` at the end of LongMessage. Nothing is added when the buffer is full.
+ *  \details Adds `,"<Key><Suffix>":"<Value>"` at the end of LongMessage. Nothing is added when the buffer is full;
+ *           otherwise the field is truncated if it does not fit.
  *  \param Key    Name of the field, stored in flash: F("..")
  *  \param Value  Value of the field
  *  \param Suffix Optional text appended to the key (for example a module or channel number)
@@ -145,7 +147,7 @@ void appendField(const __FlashStringHelper *Key, const char *Value, const char *
 void appendText(const char *Text);
 
 /** \brief printf style append to LongMessage
- *  \details Never overflows LongMessage, the output is truncated instead.
+ *  \details Never overflows LongMessage, the output is truncated instead. Nothing is appended when the buffer is full.
  *  \param Format printf format string, has to be stored in flash: PSTR("..")
  *  \param ...    Values referenced by the format string
  */
@@ -160,9 +162,11 @@ void appendFormat_P(PGM_P Format, ...);
 bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
 
 /** \brief Parses a time sync command: "TIME:" followed by 6 numbers separated by colons
- *  \details Format: TIME:yyyy:mm:dd:hh:mm:ss (24h)
+ *  \details Format: TIME:yyyy:mm:dd:hh:mm:ss (24h). Trailing text after the sixth number is ignored;
+ *           calendar and clock ranges are not validated.
  *  \param Text   Null terminated command text, for example "TIME:2026:12:19:14:30:05"
- *  \param Values [out] The 6 parsed numbers: Values[0] year, [1] month, [2] day, [3] hour, [4] minute, [5] second. Each number can have up to 4 digits
+ *  \param Values [out] The 6 parsed numbers: Values[0] year, [1] month, [2] day, [3] hour, [4] minute, [5] second.
+ *           Each field must contain at least one digit.
  *  \return true if the command was valid, false otherwise. Values may be partially written when false is returned
  */
 bool parseTimeCommand(const char *Text, int Values[6]);
@@ -189,7 +193,7 @@ char *toText(int Number1, const char *Separator, int Number2);     ///< Two inte
 char *toText(float Number1, const char *Separator, float Number2); ///< Two floats (2 decimals) joined by a separator
 
 /** \brief Float to text with 6 decimals
- *  \param Number Number to convert, an invalid (NaN) number is reported as -1
+ *  \param Number Number to convert, an invalid (NaN) number is reported as -1.000000
  *  \return Pointer to ShortMessage
  */
 char *toText_floatDecimals(float Number);
@@ -206,7 +210,7 @@ char *toText_time(uint8_t Hour, uint8_t Minute);
  *  Each function writes its result to ShortMessage and returns a pointer to that buffer.
  *  \{
  */
-char *toText_temp(float Temp);               ///< Temperature with a unit: °C or °F, depending on the Metric setting
+char *toText_temp(float Temp);               ///< Temperature with a unit: C or F, depending on the Metric setting
 char *toText_pressure(float Pressure);       ///< Pressure with a unit: bar or psi, depending on the Metric setting
 char *toText_weight(float Weight);           ///< Weight with a unit: kg or lbs, depending on the Metric setting
 char *toText_percentage(float Number);       ///< Float with a % sign
@@ -272,7 +276,7 @@ int toInt(const char *Integer, int Min, int Max);
  *  \param Float Text to convert, can be nullptr (treated as 0.0)
  *  \param Min   Lowest value returned (also returned for an invalid number)
  *  \param Max   Highest value returned
- *  \return The converted number, limited to Min..Max
+ *  \return The converted number, limited to Min..Max; NaN input returns Min
  */
 float toFloat(const char *Float, float Min, float Max = 1.0e9f);
 

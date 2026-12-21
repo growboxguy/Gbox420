@@ -32,7 +32,7 @@ public:
 
   /** \brief Latest pH as text
    *  \param ReturnAverage Not used, kept for compatibility
-   *  \return Pointer to a shared text buffer */
+   *  \return Pointer to ShortMessage containing the pH with two decimals and no unit */
   char *getPHText(bool ReturnAverage = true);
 
 protected:

@@ -32,7 +32,7 @@ extern RF24 Wireless; ///< The nRF24L01+ wireless transceiver, defined in the sk
 class ReservoirModule : public Module
 {
 public:
-  /** \brief Constructor: creates the components, loads the stored settings and subscribes to the one and five second refresh queues
+  /** \brief Constructor: creates the components and subscribes this module to the one and five second refresh queues
    *  \param Name            Name of the object, stored in flash: F("..")
    *  \param DefaultSettings Pointer to the stored settings of the module, loaded from the EEPROM. Defined in Settings.h */
   ReservoirModule(const __FlashStringHelper *Name, Settings::ReservoirModuleSettings *DefaultSettings);
@@ -51,7 +51,8 @@ public:
 
   /** \brief Processes a command received from the Main module
    *  \param Command Pointer to the received message, the first byte is its SequenceID
-   *  \return true when the last command of the exchange was received, false otherwise */
+   *  \return true only for a ReservoirCommand1 received when the sensor response is the next ACK payload,
+   *          false for other commands and unknown sequence IDs */
   bool processCommand(void *Command);
 
   void updateResponse(); ///< Updates the sensor readings in the response sent to the Main module
@@ -61,7 +62,7 @@ public:
   void updateAckData(ReservoirMessages NewSequenceID);
 
 private:
-  unsigned long LastMessageReceived = 0; ///< When was the last wireless message received
+  unsigned long LastMessageReceived = 0; ///< Timestamp of the last wireless message received
 
   void logModuleCommand(const ReservoirModuleCommand *Command); ///< Logs the content of a module command to the serial output
   void logCommand(const ReservoirCommand *Command);             ///< Logs the content of a reservoir command to the serial output

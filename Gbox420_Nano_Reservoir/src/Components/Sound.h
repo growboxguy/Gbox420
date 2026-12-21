@@ -10,7 +10,8 @@
 
 /**
   \brief Sound feedback using a piezo buzzer
-  \details Sounds are queued with a flag and played at the next one second refresh.
+  \details Sounds are queued with a flag and played at the next one second refresh when sound is enabled.
+  The constructor also checks the initial flags immediately.
 */
 class Sound : virtual public Common
 {
@@ -31,7 +32,8 @@ public:
    *  \param State true - rising (on) sound, false - falling (off) sound */
   void playOnOffSound(bool State);
 
-  /** \brief Enables or disables the sounds, plays the matching sound and logs the change
+  /** \brief Enables or disables the sounds, queues the matching sound flag and logs the change
+   *  \details Sounds play only while enabled.
    *  \param State true - Enabled, false - Disabled */
   void setSoundOnOff(bool State);
 

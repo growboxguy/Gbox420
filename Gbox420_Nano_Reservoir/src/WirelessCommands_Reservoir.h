@@ -104,8 +104,8 @@ struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate
    float WaterTemperature = 0.0;      ///< Temperature of the nutrient solution
    float AirTemperature = 0.0;        ///< Air temperature around the reservoir
    float Humidity = 0.0;              ///< Relative humidity of the air around the reservoir
-   bool ConfirmTareWeight = false;    ///< The TareWeight request was received
-   bool ConfirmTareWeightWR = false;  ///< The TareWeightWR request was received
+   bool ConfirmTareWeight = false;    ///< The TareWeight request was accepted and queued
+   bool ConfirmTareWeightWR = false;  ///< The TareWeightWR request was accepted and queued
 };
 
 static_assert(sizeof(ReservoirModuleCommand) <= 32 && sizeof(ReservoirResponse) <= 32, "Reservoir message exceeds 32 bytes");

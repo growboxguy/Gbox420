@@ -1,6 +1,7 @@
 /*! \file
- *  \brief     Default Settings for each component within the Reservoir module. Loaded when the Arduino starts.
- *  \details   Settings are stored in EEPROM and kept between reboots. Stored values are updated by the website controls on user interaction.
+ *  \brief     Default settings for each component within the Reservoir module, loaded when the Arduino starts.
+ *  \details   Settings are stored in EEPROM and kept between reboots. Changes to referenced settings update the
+ *             in-memory values but are not automatically saved to the EEPROM.
  *  \warning   EEPROM has a write limit of 100,000 cycles. Constantly updating variables inside a loop will wear out the EEPROM memory!
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
@@ -34,12 +35,12 @@ extern char ShortMessage[ShortMessageLength]; ///< Temporary storage array for a
 /** \name nRF24L01+ wireless receiver
  *  \{
  */
-constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessCEPin = 10;              ///< nRF24l01+ wireless transmitter CE pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessChannel[6] = {"Res1"};   ///< Unique channel name matching the corresponding ReservoirModule_Web object definition inside MainModule_Web.cpp
+constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24L01+ wireless transceiver CSN pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessCEPin = 10;              ///< nRF24L01+ wireless transceiver CE pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessChannel[6] = {"Res1"};   ///< Unique pipe address matching the corresponding ReservoirModule_Web object definition inside MainModule_Web.cpp
 constexpr uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
-constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) Complete single package exchange cycle time limit window (including retries and delays).
-constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no wireless packages arrive from the Main module within this limit, trigger an nRF24L01+ receiver reset sequence.
+constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) If a follow-up command is not received within this limit, drop the stalled exchange and reload the first response.
+constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no complete message exchange finishes within this limit, trigger an nRF24L01+ receiver reset sequence.
 /** \} */
 
 // SAVED TO EEPROM - Settings struct
@@ -51,8 +52,8 @@ constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no wireless pack
  */
 typedef struct __attribute__((packed))
 {
-  bool Debug = true;  ///< Logs debug messages to serial and web outputs
-  bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default temperature and pressure values below.
+  bool Debug = true;  ///< Enables extra debug log messages
+  bool Metric = true; ///< Switch between Imperial and Metric units
 
   /** \brief Reservoir module default settings */
   struct ReservoirModuleSettings
@@ -116,12 +117,12 @@ typedef struct __attribute__((packed))
   struct WeightSensorSettings Weight1 = {.Offset = 252769, .Scale = -21033.98, .DTPin = 5, .SCKPin = 6};    ///< Reservoir weight sensor. Update the calibration values here
   struct WeightSensorSettings WeightWR = {.Offset = 260682, .Scale = -22084.60, .DTPin = A3, .SCKPin = A4}; ///< Waste Reservoir Weight Sensor - Generate the calibration values using: https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WeightSensor_HempyWastePlatforms/Test-WeightSensor_HempyWastePlatforms.ino
 
-  uint8_t CompatibilityVersion = Version; ///< Structural layout validation indicator. This must strictly remain the terminal variable definition located inside the struct memory footprint.
+  uint8_t CompatibilityVersion = Version; ///< Must remain the last member; loadSettings() reads the stored version at this member's offset
 } Settings;
 static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
-  \brief Store settings in EEPROM - Only updates changed bits
+  \brief Store settings in EEPROM - Only updates changed bytes
   \param ToSave The settings to store
   \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
 */
@@ -129,7 +130,7 @@ void saveSettings(Settings *ToSave);
 
 /**
   \brief Load settings from EEPROM
-  \param ResetEEPROM - Force loading the defaults from the sketch and overwriting the EEPROM with it
+  \param ResetEEPROM Force loading the defaults from the sketch and overwriting the EEPROM with it
   \return Pointer to the Settings object
 */
 Settings *loadSettings(bool ResetEEPROM = false);

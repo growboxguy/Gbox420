@@ -50,7 +50,8 @@ Thread MinuteThread = Thread();  ///< Triggers run1min()
 StaticThreadController<3> ThreadControl(&OneSecThread, &FiveSecThread, &MinuteThread); ///< Checks every thread in loop()
 /** \} */
 
-/** \brief Runs once at startup: loads the settings, sets up the wireless link and creates the Reservoir module */
+/** \brief Runs once at startup: sets up the wireless link and creates the Reservoir module.
+ *         Settings are loaded by the global ModuleSettings initialization before setup() runs. */
 void setup()
 {
   ArduinoSerial.begin(115200); // Nano console output
@@ -149,7 +150,8 @@ void run1min()
  */
 
 /** \brief Checks for a message from the Main module and processes it
- *  \details Resets the nRF24L01+ when no complete message exchange was finished within WirelessReceiveTimeout */
+ *  \details Resets the nRF24L01+ when no complete message exchange was finished within WirelessReceiveTimeout.
+ *           A stalled exchange is also dropped by ReservoirModule::refresh_Sec() after WirelessMessageTimeout. */
 void getWirelessData()
 {
   if (Wireless.available())
@@ -183,7 +185,7 @@ void getWirelessStatus()
 
 /** \brief Syncs the clock with the time sent by the Main module
  *  \details Also the time sync provider of the Time library, called when a new sync is due.
- *  \return The received time, 0 when the latest message is not a module command (no time to sync from) */
+ *  \return The received time, or 0 when the latest message is not a module command or its time is invalid */
 time_t updateTime()
 {
   if (((ReservoirCommonTemplate *)ReceivedMessage)->SequenceID != ReservoirMessages::ReservoirModuleCommand1)

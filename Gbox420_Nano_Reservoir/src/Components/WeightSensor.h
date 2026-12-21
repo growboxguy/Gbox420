@@ -14,7 +14,8 @@
   \brief Weight sensor load cell with an HX711 amplifier
   \details Read every five seconds. Taring and calibration take a second, so they are requested with a flag
   (tareRequest(), triggerCalibration()) and run at the next five second refresh.
-  The scale and offset are references to the stored settings, changes are saved to the EEPROM.
+  The scale and offset are references to the stored settings. Changes update the in-memory settings but are not
+  automatically saved to the EEPROM.
 */
 class WeightSensor : virtual public Common
 {
@@ -39,11 +40,11 @@ public:
 
   /** \brief Latest weight as text
    *  \param FriendlyFormat true - with a unit (kg / lbs), false (default) - number only
-   *  \return Pointer to a shared text buffer */
+   *  \return Pointer to ShortMessage containing the weight with two decimals */
   char *getWeightText(bool FriendlyFormat = false);
 
   /** \brief Requests a tare at the next five-second refresh
-   *  \details Sets the current weight as zero. */
+   *  \details The current weight is set as zero when the requested tare runs. */
   void tareRequest();
 
   /** \brief Request to calibrate the scale with a known weight on it, applied at the next five second refresh

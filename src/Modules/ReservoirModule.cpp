@@ -151,7 +151,7 @@ bool ReservoirModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  //saveSettings(ModuleSettings); // Store changes in EEPROM
+  // saveSettings(ModuleSettings); // Store changes in EEPROM when explicitly requested
   return LastMessageReached;
 }
 
@@ -177,7 +177,7 @@ void ReservoirModule::updateAckData(ReservoirMessages NewSequenceID)
 {
   NextSequenceID = NewSequenceID; // update the next Message that will be copied to the buffer
 
-  switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
+  switch (NextSequenceID) // based on the NextSequenceID load the next response into the Acknowledgement buffer
   {
   case ReservoirMessages::ReservoirModuleResponse1:
     Wireless.writeAckPayload(1, &ReservoirModuleResponse1ToSend, sizeof(ReservoirModuleResponse1ToSend));

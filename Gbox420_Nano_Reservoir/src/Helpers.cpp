@@ -28,7 +28,7 @@ void appendText(const char *Text)
   strlcat(LongMessage, Text, LongMessageLength);
 }
 
-/** Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
+/** Uses the remaining buffer size so the output is truncated instead of overflowing */
 void appendFormat_P(PGM_P Format, ...)
 {
   size_t len = strlen(LongMessage);
@@ -77,14 +77,14 @@ static char *toLabel(const __FlashStringHelper *FlashText)
 }
 
 /** \brief Writes a float with two decimals and a unit into ShortMessage
- *  \param Number Number to write, an invalid (NaN) number is reported as -1
+ *  \param Number Number to write, an invalid (NaN) number is reported as -1.00
  *  \param Unit   Unit appended after the number, stored in flash: F("..")
  *  \return Pointer to ShortMessage
  */
 static char *withUnit(float Number, const __FlashStringHelper *Unit)
 {
   if (isnan(Number))
-    Number = -1.0f; // Same as toText(float): an invalid reading is reported as -1 instead of "nan"
+    Number = -1.0f; // Same as toText(float): an invalid reading is reported as -1.00 instead of "nan"
   dtostrf(Number, 4, 2, ShortMessage);
   strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;
@@ -188,7 +188,7 @@ bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
 }
 
 // Parses "TIME:<n>:<n>:<n>:<n>:<n>:<n>" into six integers.
-// Returns true on success, false if the format is wrong.
+// Returns true on success, false if the format is wrong. Trailing text is ignored.
 bool parseTimeCommand(const char *commandText, int parsedNumbers[6])
 {
   const uint8_t NumberCount = 6;

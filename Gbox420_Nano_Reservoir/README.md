@@ -55,11 +55,11 @@ Open `Gbox420_Nano_Reservoir.ino` and upload. The serial monitor (115200 baud) s
 |---|---|---|
 | pH | every 5 s | Average of 10 analog readings. `pH = Slope * reading + Intercept`, limited to -9.99..9.99 |
 | TDS | every 1 min | The sensor is powered only for the reading (it disturbs the pH sensor otherwise). Compensated for the water temperature. Limited to +/-9999.99 ppm |
-| Water temperature | every 5 s | DS18B20, non-blocking. A disconnected sensor is reported as -1 |
+| Water temperature | every 5 s | DS18B20, non-blocking. A disconnected sensor is reported as NaN |
 | Air temperature, humidity | every 5 s | DHT22 |
 | Weights | every 5 s | Keeps the last value when an HX711 does not answer |
 
-The temperature unit follows the Metric setting. An invalid reading is reported as `-1.00`.
+The temperature unit follows the Metric setting. Text formatting reports an invalid reading as `-1.00`; the wireless response contains the raw `NaN` value.
 
 ### Calibration
 
@@ -68,7 +68,7 @@ The temperature unit follows the Metric setting. An invalid reading is reported 
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `14`) so the stored values are replaced with the new defaults.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `1`) so the stored values are replaced with the new defaults. Changes to referenced settings update the in-memory values but are not automatically saved to the EEPROM; call `saveSettings(ModuleSettings)` explicitly when persistence is required.
 
 ## Wireless protocol
 
@@ -80,7 +80,7 @@ The Main module sends three messages per exchange and the module answers each on
 | Module command | `RMC1` | Time, Debug, Metric, serial log flags |
 | Command | `RC1` | Tare requests for the two scales |
 
-The response carries all readings (pH, TDS, both weights, water and air temperature, humidity) in one 31 byte message. Request flags stay set until the module confirms them. A clock received before 2020 is ignored. If no exchange completes within 65 s, the radio is re-initialized.
+The response carries all readings (pH, TDS, both weights, water and air temperature, humidity) in one 31 byte message. Request flags stay set until the module confirms them. A clock received before 2026-04-20 is ignored. If no exchange completes within 60 s, the radio is re-initialized.
 
 ## Commands
 
@@ -104,12 +104,14 @@ Send them to `Res1_<command>`:
 | `AT` | Air temperature around the reservoir |
 | `H` | Air humidity around the reservoir |
 
+The response uses the temperature unit selected by `Metric`.
+
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
 | pH jumps around | Keep the pH and TDS probes apart, check the probe calibration |
 | TDS reads 0 | Power pin A2 and signal pin A1 wiring |
-| Water temperature -1 | DS18B20 wiring and the 4.7 kOhm pull-up on the data line |
+| Water temperature NaN or -1.00 | DS18B20 wiring and the 4.7 kOhm pull-up on the data line |
 | Module stays OFFLINE | Pipe address `Res1` must match the Main module, radio range |
-| Scale reads wrong | Re-calibrate `Offset` and `Scale`, then `T` / `TW` |
+| Scale reads wrong | Re-calibrate `Offset` and `Scale`, then `T` / `TW`; call `saveSettings(ModuleSettings)` explicitly if they should survive a reboot |

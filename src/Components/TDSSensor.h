@@ -36,7 +36,7 @@ public:
 
   /** \brief Latest TDS as text
    *  \param FriendlyFormat true - with the "ppm" unit, false (default) - number only
-   *  \return Pointer to a shared text buffer */
+   *  \return Pointer to ShortMessage containing the TDS with two decimals */
   char *getTDSText(bool FriendlyFormat = false);
 
 protected:
