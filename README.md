@@ -1,10 +1,19 @@
+> **Warning: breaking change, ESP-link replaced by Home Assistant (ESPHome).**
+> The Main module no longer uses an ESP8266 running ESP-link firmware as a serial to Wi-Fi bridge. The ESP8266 now runs [ESPHome](https://esphome.io/) and connects the Main module to [Home Assistant](https://www.home-assistant.io/), which provides the sensors, controls, graphs and the dashboard.
+>
+> What changed if you built the old version:
+> * **ESP8266:** flash `ESPHome_MainESP.yaml` with ESPHome instead of ESP-link.
+> * **Main module sketch:** upload `Gbox420_Mega_Main_ESPHome.ino`. The old `Gbox420_Mega_Main` sketch is no longer maintained, it is only available in the git history.
+> * **Serial link:** the Main module now prints one JSON line per component and accepts `CMD:` and `TIME:` lines (see [Serial link](#serial-link-main-module---espho-me)).
+> * **Home Assistant is now required** for remote monitoring and control, follow the [Getting started](#getting-started) steps.
+> * The wireless modules (Aero, Hempy, Reservoir) keep working on their own.
+
 # Gbox420
 
 **An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a Home Assistant dashboard.**
 
 [Assembly guide](https://sites.google.com/site/growboxguy/) |
 [Code documentation](https://growboxguy.github.io/Gbox420/) |
-[DEV branch docs](https://growboxguy.github.io/Gbox420/DEV/) |
 [Patreon](https://www.patreon.com/growboxguy)
 
 ## What is Gbox420?
