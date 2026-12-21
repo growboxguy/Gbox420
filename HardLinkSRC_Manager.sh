@@ -11,7 +11,8 @@
 #  HOW TO EDIT
 #    - Add/remove a project:  edit PROJECTS below + its links_<Name> function.
 #    - Add/remove a file:     add/remove a line inside that project's function.
-#    The same list is used for ON and OFF, so they can never get out of sync.
+#    The lists only control what gets CREATED. OFF removes every hard link
+#    it finds in the project, so stale links from older lists get cleaned up.
 #
 #  Helper commands (paths are relative to ./src):
 #    link_hcpp  Components/AirPump        links AirPump.h AND AirPump.cpp
@@ -36,7 +37,7 @@ link_as() {   # $1 = file under ./src   $2 = destination path inside project
   rm -f "$dest"                              # always clear old link first
   if [ "$MODE" = "OFF" ]; then return; fi
   mkdir -p "$(dirname "$dest")"
-  ln "$SRC/$1" "$dest"
+  ln -v "$SRC/$1" "$dest"
 }
 link_same() { link_as "$1" "src/$1"; }                       # same relative path
 link_hcpp() { link_same "$1.h"; link_same "$1.cpp"; }        # header + source
@@ -148,6 +149,10 @@ run_all() {   # $1 = ON or OFF
     PROJ="$ROOT/$name"
     if [ ! -d "$PROJ" ]; then echo "[skip] $name (folder not found)"; continue; fi
     echo "[$MODE] $name"
+    if [ "$MODE" = "OFF" ]; then   # remove ANY hard-linked file, not just the listed ones
+      find "$PROJ/src" "$PROJ/Webpages" -type f -links +1 -print -delete 2>/dev/null
+      find "$PROJ" -maxdepth 1 -type f -links +1 -print -delete
+    fi
     "links_$name"
     if [ "$MODE" = "OFF" ]; then   # remove folders left empty (non-empty ones stay)
       find "$PROJ/src" "$PROJ/Webpages" -type d -empty -delete 2>/dev/null

@@ -1,5 +1,3 @@
-#pragma once
-
 /*! \file
  *  \brief     Logging to the Arduino Serial output
  *  \details   The overloaded logToSerials() functions print Flash strings (F("text")), RAM strings and any other printable value (int, float, bool, String..).
@@ -11,6 +9,8 @@
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
+
+#pragma once
 
 #include "Arduino.h"
 

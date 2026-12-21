@@ -49,14 +49,16 @@ __attribute__((unused)) static const __FlashStringHelper *toText_reservoirSequen
 struct __attribute__((packed)) ReservoirCommonTemplate
 {
    ReservoirMessages SequenceID; ///< Identifies the message type
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructor
+    *  \param SequenceID Identifies the message type */
    ReservoirCommonTemplate(ReservoirMessages SequenceID) : SequenceID(SequenceID) {}
 };
 
 /** \brief Module-level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1) */
 struct __attribute__((packed)) ReservoirModuleCommand : ReservoirCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructor
+    *  \param SequenceID Identifies the message type */
    ReservoirModuleCommand(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
    time_t Time = 0;                         ///< Current time of the Main module
    bool Debug = true;                       ///< Enable extra log messages
@@ -71,7 +73,8 @@ struct __attribute__((packed)) ReservoirModuleCommand : ReservoirCommonTemplate
 /** \brief Module-level response (sequence ID: ReservoirModuleResponse1) */
 struct __attribute__((packed)) ReservoirModuleResponse : ReservoirCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructor
+    *  \param SequenceID Identifies the message type */
    ReservoirModuleResponse(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
    bool Status = false; ///< Module status reported back to the Main module
 };
@@ -79,7 +82,8 @@ struct __attribute__((packed)) ReservoirModuleResponse : ReservoirCommonTemplate
 /** \brief Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1) */
 struct __attribute__((packed)) ReservoirCommand : ReservoirCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructor
+    *  \param SequenceID Identifies the message type */
    ReservoirCommand(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
    bool TareWeight = false;   ///< Request: tare the reservoir weight scale
    bool TareWeightWR = false; ///< Request: tare the waste reservoir weight scale
@@ -90,7 +94,8 @@ struct __attribute__((packed)) ReservoirCommand : ReservoirCommonTemplate
  */
 struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructor
+    *  \param SequenceID Identifies the message type */
    ReservoirResponse(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
    float PH = 0.0;                    ///< pH of the nutrient solution
    float TDS = 0.0;                   ///< Total dissolved solids of the nutrient solution

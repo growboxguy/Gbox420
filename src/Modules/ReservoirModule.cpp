@@ -1,7 +1,7 @@
-/**
- * @file ReservoirModule.cpp
- * @brief Implementation of the ReservoirModule class, documented in ReservoirModule.h
- * @author GrowBoxGuy (growboxguy@gmail.com)
+/*! \file
+ *  \brief     Implementation of the ReservoirModule class, documented in ReservoirModule.h
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
  */
 
 #include "ReservoirModule.h"

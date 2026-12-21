@@ -1,14 +1,10 @@
-/**
- * @file ReservoirModule.h
- * @author GrowBoxGuy (growboxguy@gmail.com)
- * @brief Module for monitoring a nutrient reservoir. Measures PH, TDS, Water/Air temperature, humidity and the weight of the reservoir and the waste reservoir
- * @version 4.20
- *
- * Responsible for setting up the components attached to the Reservoir module (Temperature/Weight/pH sensors..),
- * and reporting the sensor readings to the Main module wirelessly.
- *
- * @copyright https://sites.google.com/site/growboxguy
- *
+/*! \file
+ *  \brief     Module for monitoring a nutrient reservoir
+ *  \details   Measures pH, TDS, water/air temperature, humidity and the weight of the reservoir and the waste reservoir.
+ *             Responsible for setting up the components attached to the Reservoir module (Temperature/Weight/pH sensors..),
+ *             and reporting the sensor readings to the Main module wirelessly.
+ *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \version   4.20
  */
 
 #pragma once
