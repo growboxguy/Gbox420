@@ -23,9 +23,18 @@ public:
 
   void report() override;          ///< Log the last readings in JSON format
   void refresh_FiveSec() override; ///< Takes a new reading
-  int getReading();                ///< Latest analog reading: 0 (darkest) to 1023 (brightest)
-  char *getReadingText();          ///< Latest analog reading as text (uses ShortMessage)
-  bool getDark();                  ///< Digital output: true = dark
+
+  /** \brief Gets the latest analog reading
+   *  \return Reading from 0 (darkest) to 1023 (brightest) */
+  int getReading();
+
+  /** \brief Gets the latest analog reading as text
+   *  \return Reading as text, stored in ShortMessage */
+  char *getReadingText();
+
+  /** \brief Gets the latest digital reading
+   *  \return true if dark, false if bright */
+  bool getDark();
 
   /** \brief Digital output as text
    *  \param UseWords true - "YES" / "NO", false - "1" / "0"
@@ -40,5 +49,8 @@ private:
   uint8_t &AnalogPin;  ///< A0 - LM393 analog output
   int LightReading = 0; ///< Latest analog reading
   bool Dark = false;    ///< Latest digital reading: true = dark
-  int readLight();      ///< Analog reading, inverted so that higher = brighter
+
+  /** \brief Reads and inverts the analog light sensor value
+   *  \return Reading where higher values mean brighter light */
+  int readLight();
 };

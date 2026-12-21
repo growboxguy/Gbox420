@@ -24,12 +24,19 @@ public:
  
   void report() override;         ///< Log the current speed in JSON format
   void refresh_Minute() override; ///< Re-applies the state to the relays
-  uint8_t fanSpeed();             ///< Returns 0, 1 or 2
-  char *fanSpeedText();           ///< Returns "0", "1" or "2" (uses ShortMessage)
-  void TurnOff();                 ///< Turns the fan off
-  void SetLowSpeed();             ///< Turns the fan on at low speed
-  void SetHighSpeed();            ///< Turns the fan on at high speed
- 
+
+  /** \brief Gets the current fan speed
+   *  \return 0 for off, 1 for low speed, 2 for high speed */
+  uint8_t fanSpeed();
+
+  /** \brief Gets the current fan speed as text
+   *  \return "0", "1" or "2", stored in ShortMessage */
+  char *fanSpeedText();
+
+  void TurnOff();      ///< Turns the fan off
+  void SetLowSpeed();  ///< Turns the fan on at low speed
+  void SetHighSpeed(); ///< Turns the fan on at high speed
+
 protected:
   Module *Parent;        ///< The module this component belongs to
   bool &State;           ///< Reference to the stored setting: true = On

@@ -49,16 +49,50 @@ public:
   void setOffHour(int NewHour);         ///< Limited to 0-23
   void setOffMinute(int NewMinute);     ///< Limited to 0-59
 
-  bool getStatus();                 ///< Returns true if the light is on
-  bool getDimmed();                 ///< Returns true if the temporary dimming is active
-  int getBrightness();              ///< Returns the target brightness, 0-100%
-  char *getBrightnessText();        ///< Target brightness as text (uses ShortMessage)
-  char *getCurrentBrightnessText(); ///< Current brightness as text, 0 when the light is off
-  char *getTimerOnOffText();        ///< Timer state as text (uses ShortMessage)
-  char *getStatusText();            ///< Light status as text (uses ShortMessage)
-  char *getStateText();             ///< Light state as text: ON, OFF or DIMMED (uses the label buffer)
-  char *getOnTimeText();            ///< Timer ON time as hh:mm text
-  char *getOffTimeText();           ///< Timer OFF time as hh:mm text
+  /** \brief Gets the light status
+   *  \return true if the light is on, false otherwise */
+  bool getStatus();
+
+  /** \brief Gets the temporary dimming state
+   *  \return true if temporary dimming is active, false otherwise */
+  bool getDimmed();
+
+  /** \brief Gets the target brightness
+   *  \return Target brightness from 0 to 100% */
+  int getBrightness();
+
+  /** \name Light state text
+   *  Each function returns a pointer to a shared text buffer.
+   *  \{
+   */
+  /** \brief Gets the target brightness as text
+   *  \return Target brightness, stored in ShortMessage */
+  char *getBrightnessText();
+
+  /** \brief Gets the current brightness as text
+   *  \return Current brightness, or 0 when the light is off, stored in ShortMessage */
+  char *getCurrentBrightnessText();
+
+  /** \brief Gets the timer state as text
+   *  \return Timer state, stored in ShortMessage */
+  char *getTimerOnOffText();
+
+  /** \brief Gets the light status as text
+   *  \return Light status, stored in ShortMessage */
+  char *getStatusText();
+
+  /** \brief Gets the light state as text
+   *  \return "ON", "OFF" or "DIMMED", stored in the label buffer */
+  char *getStateText();
+
+  /** \brief Gets the timer ON time as text
+   *  \return ON time in hh:mm format, stored in ShortMessage */
+  char *getOnTimeText();
+
+  /** \brief Gets the timer OFF time as text
+   *  \return OFF time in hh:mm format, stored in ShortMessage */
+  char *getOffTimeText();
+  /** \} */
 
   uint8_t &OnHour;     ///< Timer: ON hour
   uint8_t &OnMinute;   ///< Timer: ON minute

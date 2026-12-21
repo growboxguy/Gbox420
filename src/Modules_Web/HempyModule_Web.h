@@ -1,5 +1,5 @@
 /*! \file
- *  \brief     Website component of a Hempy module
+ *  \brief     ESPHome/Home Assistant command interface for a Hempy module
  *  \details   Allows controlling the HempyModule wirelessly and receiving a status report from it
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  */
@@ -13,11 +13,11 @@
 #include "../WirelessCommands_Hempy.h"
 
 /**
-  \brief This class represents the website component of a HempyModule
-  \details Relays Settings/MQTT/Website commands to the Hempy module over the nRF24L01+ wireless link and receives its sensor readings.
+  \brief ESPHome/Home Assistant command interface for a HempyModule
+  \details Relays commands to the Hempy module over the nRF24L01+ wireless link and receives its sensor readings.
   The module controls two buckets. The commands are described in WirelessCommands_Hempy.h.
   A request flag stays set until the module confirms it in its response.
-  Website commands (B1.. for Bucket 1, B2.. for Bucket 2): On, Off, Dis, TareB, TareDW,
+  Commands (B1.. for Bucket 1, B2.. for Bucket 2): On, Off, Dis, TareB, TareDW,
   WI, SW, MW, DT, ET, PS, T, D (settings, value sent as data). Example: B1On, B2TareB, B1WI
 */
 class HempyModule_Web : public Common_Web
@@ -29,7 +29,7 @@ public:
    *  \param DefaultSettings Stored settings of the Hempy module */
   HempyModule_Web(const __FlashStringHelper *Name, MainModule *Parent, Settings::HempyModuleSettings *DefaultSettings);
 
-  /** \brief Processes the commands received from the MQTT subscription or from the ESP-link website
+  /** \brief Processes a command received from ESPHome or Home Assistant
    *  \param Command Command text in the form Name_Command
    *  \param Data    Value sent with the command (used by the settings commands)
    *  \return true if the command was handled, false otherwise */

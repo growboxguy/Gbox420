@@ -1,5 +1,5 @@
 /*! \file
- *  \brief     Website component of an Aeroponics module
+ *  \brief     ESPHome/Home Assistant command interface for an Aeroponics module
  *  \details   Allows controlling the AeroModule wirelessly and receiving a status report from it
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  */
@@ -13,10 +13,10 @@
 #include "../WirelessCommands_Aero.h"
 
 /**
-  \brief This class represents the website component of an AeroModule
-  \details Relays Settings/MQTT/Website commands to the Aeroponics module over the nRF24L01+ wireless link and receives its sensor readings.
+  \brief ESPHome/Home Assistant command interface for an AeroModule
+  \details Relays commands to the Aeroponics module over the nRF24L01+ wireless link and receives its sensor readings.
   The commands are described in WirelessCommands_Aero.h. A request flag stays set until the module confirms it in its response.
-  Website commands: SprayEn, SprayDis, SprayNow, SprayOff, PumpOn, PumpOff, PumpDis, Mix, T (tare), Refill, Drain,
+  Commands: SprayEn, SprayDis, SprayNow, SprayOff, PumpOn, PumpOff, PumpDis, Mix, T (tare), Refill, Drain,
   Dur, PMn, PMx, DI, NI, PS, PT, PP (settings, value sent as data)
 */
 class AeroModule_Web : public Common_Web
@@ -28,7 +28,7 @@ public:
    *  \param DefaultSettings Stored settings of the Aeroponics module */
   AeroModule_Web(const __FlashStringHelper *Name, MainModule *Parent, Settings::AeroModuleSettings *DefaultSettings);
 
-  /** \brief Processes the commands received from the MQTT subscription or from the ESP-link website
+  /** \brief Processes a command received from ESPHome or Home Assistant
    *  \param Command Command text in the form Name_Command
    *  \param Data    Value sent with the command (used by the settings commands)
    *  \return true if the command was handled, false otherwise */

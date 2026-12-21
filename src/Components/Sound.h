@@ -35,13 +35,18 @@ public:
    *  \param State true - Enabled, false - Disabled */
   void setSoundOnOff(bool State);
 
-  bool getEnabledState();      ///< Returns true if the sounds are enabled
-  char *getEnabledStateText(); ///< Enabled state as text (uses ShortMessage)
+  /** \brief Gets the sound enabled state
+   *  \return true if sounds are enabled, false otherwise */
+  bool getEnabledState();
+
+  /** \brief Gets the sound enabled state as text
+   *  \return "1" or "0", stored in ShortMessage */
+  char *getEnabledStateText();
 
 protected:
-  uint8_t &Pin;            ///< Piezo positive (+) pin, through a 330Ω resistor
-  bool &Enabled;           ///< Sound ON or OFF
-  bool PlayOnSound = true; ///< Queued on sound, true at startup to play both
+  uint8_t &Pin;             ///< Piezo positive (+) pin, through a 330Ω resistor
+  bool &Enabled;            ///< Sound ON or OFF
+  bool PlayOnSound = true;  ///< Queued on sound, true at startup to play both
   bool PlayOffSound = true; ///< Queued off sound, true at startup to play both
 
   void OnSound();  ///< Rising two tone beep

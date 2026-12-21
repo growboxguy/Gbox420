@@ -39,7 +39,11 @@ public:
   /** \} */
 
   Sound *SoundFeedback = nullptr; ///< Set by the Sound component, stays nullptr without one
-  Sound *getSoundObject();        ///< Returns the Sound component, nullptr without one
+
+  /** \brief Gets the Sound component
+   *  \return Pointer to the Sound component, nullptr if no Sound component is present
+   */
+  Sound *getSoundObject();
 
   bool *SerialReportDate = nullptr;         ///< Report the current time to the Serial output
   bool *SerialReportMemory = nullptr;       ///< Report the remaining free memory to the Serial output
