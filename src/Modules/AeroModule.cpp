@@ -185,7 +185,7 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  saveSettings(ModuleSettings); // Store changes in EEPROM
+  //saveSettings(ModuleSettings); // Store changes in EEPROM
   return LastMessageReached;
 }
 

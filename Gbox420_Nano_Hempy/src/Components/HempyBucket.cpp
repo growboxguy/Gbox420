@@ -177,7 +177,7 @@ void HempyBucket::updateState(HempyStates NewState)
         }
         if (DrainTracker >= DrainTargetWeight) // Check if target overflow weight is reached -> Watering completed
         {
-          WetWeight = BucketWeightSensor.getWeight(); // Measure the current weight of the bucket (wet weight)
+          WetWeight = BucketWeightSensor.getWeight(); // Get the current weight of the bucket (wet weight)
           DryWeight = WetWeight - EvaporationTarget;  // Calculate the next watering weight
           if (DryWeight < StartWeight)                // Ensure the calculated DryWeight is not less than the user-configured StartWeight
             DryWeight = StartWeight;                  // Use the StartWeight from the UI as the minimum threshold

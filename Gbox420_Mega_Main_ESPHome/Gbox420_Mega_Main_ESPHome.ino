@@ -386,21 +386,3 @@ void readEspSerial()
     }
   }
 }
-
-/*
-  Unused, kept for reference: handler for a button press on the old web interface.
-
-void buttonCallback(char *Button)
-{
-  logToSerials(F("ESP button:"), false, 0);
-  if (strcmp_P(Button, (PGM_P)F("RestoreDef")) == 0)
-  {
-    restoreDefaults();
-  }
-  else
-  {
-    Main1->commandEventTrigger(Button, NULL);
-  }
-  saveSettings(ModuleSettings);
-}
-  */

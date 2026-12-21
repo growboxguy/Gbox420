@@ -2,7 +2,7 @@
  *  \brief     Set of common functions any class can use
  *  \details   Number conversions are written into the ShortMessage global char array.
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
- *  \attention Every function returns a pointer to a shared buffer: the result is overwritten by the next call
+ *  \attention Functions documented as returning a shared buffer overwrite that buffer on the next call
  *             of the same kind. Do not use two results of the same kind in one snprintf() call.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
@@ -200,7 +200,7 @@ char *toText_floatDecimals(float Number);
  */
 char *toText_time(uint8_t Hour, uint8_t Minute);
 
-char *toText_temp(float Temp);               ///< Temperature with a unit: °C or °F, depending on the Metric setting
+char *toText_temp(float Temp);               ///< Temperature with a unit: C or F, depending on the Metric setting
 char *toText_pressure(float Pressure);       ///< Pressure with a unit: bar or psi, depending on the Metric setting
 char *toText_weight(float Weight);           ///< Weight with a unit: kg or lbs, depending on the Metric setting
 char *toText_percentage(float Number);       ///< Float with a % sign

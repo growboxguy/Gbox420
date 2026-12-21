@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Default Settings for each component within the Hempy module. Loaded when the Arduino starts.
- *  \details   Settings are stored in EEPROM and kept between reboots. Stored values are updated by the website controls on user interaction.
- *  \warning   EEPROM has a write limit of 100.000 cycles, constantly updating the variables inside a loop would wear out the EEPROM memory!
+ *  \details   Settings are stored in EEPROM and kept between reboots. The Main module can update them through wireless commands.
+ *  \warning   EEPROM has a write limit of 100.000 cycles. Call saveSettings() only when settings actually change.
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
  *  \version   4.20
@@ -18,10 +18,10 @@ constexpr uint8_t Version = 1; ///< Increment this after changing the structure 
 /** \name Global constants
  *  \{
  */
-constexpr uint8_t WordLength = 32;          ///< Default char * buffer length for storing a word + null terminator. Memory intense!
-constexpr uint8_t ShortMessageLength = 64;  ///< Default char * buffer length for storing multiple words. Memory intense!
-constexpr uint16_t LongMessageLength = 168; ///< Default char * buffer length for storing a long text. Memory intense!
-constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Hempy module reports 7 components (Sound, 2 weight sensors, 2 pumps, 2 buckets). Memory intense!
+constexpr uint8_t WordLength = 32;          ///< Default char * buffer length for storing a word + null terminator. Uses RAM!
+constexpr uint8_t ShortMessageLength = 64;  ///< Default char * buffer length for storing multiple words. Uses RAM!
+constexpr uint16_t LongMessageLength = 168; ///< Default char * buffer length for storing a long text. Uses RAM!
+constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Hempy module reports 7 components (Sound, 2 weight sensors, 2 pumps, 2 buckets). Uses RAM!
 
 constexpr float MaxWeightMetric = 100.0f;      ///< (kg) Upper limit of the weight settings. Used by weightLimit(). Keep it the same as in the Main module
 constexpr float MaxWeightImperial = 220.0f;    ///< (lbs) Upper limit of the weight settings. Used by weightLimit()
@@ -46,7 +46,7 @@ constexpr uint8_t WirelessCEPin = 10;              ///< nRF24l01+ wireless trans
 constexpr uint8_t WirelessChannel[6] = {"Hemp1"};  ///< This needs to be unique and match with the Name of the HempyModule_Web object in the MainModule_Web.cpp
 constexpr uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
 constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) One package should be exchanged within this timeout (Including retries and delays)
-constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no packages are received from the Main module over this limit, try reseting the nRF24L01+ wireless receiver
+constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no packages are received from the Main module over this limit, try resetting the nRF24L01+ wireless receiver
 /** \} */
 
 // SAVED TO EEPROM - Settings struct
@@ -77,11 +77,11 @@ typedef struct __attribute__((packed))
   /** \brief Hempy bucket default settings */
   struct HempyBucketSettings
   {
-    float EvaporationTarget;    ///< (kg/lbs) Amount of water that should evaporate before starting the watering cycles
-    float MaxWeight;            ///< (kg/lbs) Maximum bucket weight -> The watering stops if reached
-    float StartWeight;          ///< (kg/lbs) When the module starts up start watering if Bucket weight is below this. Set to 0 to instantly start watering until DrainTargetWeight is reached.
-    float WateringIncrement;    ///< (kg/lbs) How much water to pump in one cycle, then wait for DrainWaitTime seconds before either starting a new pump cycle (DrainTargetWeight not reached) or considering the watering done (DrainTargetWeight reached)
-    float DrainTargetWeight;    ///< (kg/lbs) Amount of water that should go to the waste reservoir after a watering cycle
+    float EvaporationTarget;    ///< (kg/lbs) Weight decrease between waterings; the next dry weight is WetWeight - EvaporationTarget
+    float MaxWeight;            ///< (kg/lbs) Maximum bucket weight; watering stops when this weight is reached
+    float StartWeight;          ///< (kg/lbs) Initial dry weight and minimum calculated dry weight; watering starts at or below the dry weight
+    float WateringIncrement;    ///< (kg/lbs) Target weight increase per watering cycle, followed by DrainWaitTime seconds of draining
+    float DrainTargetWeight;    ///< (kg/lbs) Minimum cumulative weight loss required to finish watering after draining
     uint16_t DrainWaitTime;     ///< (sec) How long to wait after watering for the water to drain
     uint16_t WateringTimeLimit; ///< (sec) Limit for maximum Pump ON time during watering, cumulative during a watering cycle (multiple WATERING/DRAINING cycles)
     bool DisabledState;         ///< Store if the watering logic is disabled
@@ -96,7 +96,7 @@ typedef struct __attribute__((packed))
   /** \brief Water pump default settings */
   struct WaterPumpSettings
   {
-    uint16_t PumpTimeOut;      ///< (sec) Max pump ON time (one WATERING cycle)
+    uint16_t PumpTimeOut;      ///< (sec) Maximum continuous pump run time before the pump is disabled
     uint8_t PumpPin;           ///< Pump PWM pin
     uint8_t Speed;             ///< Duty cycle of the PWM Motor speed
     uint8_t SpeedLimitLow;     ///< Duty cycle limit, does not allow lowering the speed too much. Avoids stalling the motor
@@ -139,7 +139,7 @@ typedef struct __attribute__((packed))
 static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
-  \brief Store settings in EEPROM - Only updates changed bits
+  \brief Store settings in EEPROM, writing only bytes that changed
   \param ToSave The settings to store
   \attention Use cautiously, EEPROM has a write limit of 100.000 cycles
 */

@@ -37,7 +37,7 @@ HardwareSerial &ArduinoSerial = Serial;       ///< Reference to the Arduino Seri
 Settings *ModuleSettings = loadSettings();    ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h. Must be loaded BEFORE the references below are bound
 bool &Debug = ModuleSettings->Debug;          ///< Global Debug variable, bound to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
 bool &Metric = ModuleSettings->Metric;        ///< Global Metric variable, bound to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-HempyModule *HempyMod1;                       ///< Represents a Hempy bucket with weight sensors and pumps
+HempyModule *HempyMod1;                       ///< Represents the module with two Hempy buckets, weight sensors and pumps
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 /** \} */
 
@@ -201,7 +201,7 @@ void getWirelessStatus()
 
 /** \brief Syncs the clock with the time sent by the Main module
  *  \details Also the time sync provider of the Time library, called when a new sync is due.
- *           A time before 2020-01-01 is ignored: it means the Main module has not synced its own clock yet.
+ *           A time before 2026-04-20 is ignored: it means the Main module has not synced its own clock yet.
  *  \return The received time, 0 when the latest message is not a module command or the received time is not valid */
 time_t updateTime()
 {
