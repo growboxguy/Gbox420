@@ -5,6 +5,9 @@ on:
     branches: [master]
     paths:
       - 'Gbox420_Mega_Main_ESPHome/**'
+      - 'Gbox420_Nano_Aero/**'
+      - 'Gbox420_Nano_Hempy/**'
+      - 'Gbox420_Nano_Reservoir/**'
       - 'Doxyfile'
       - 'README.md'
       - 'Gbox420.png'
