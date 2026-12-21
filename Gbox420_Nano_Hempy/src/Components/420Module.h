@@ -19,7 +19,8 @@ class Sound; ///< Forward declaration, avoids a circular include
 class Module : virtual public Common
 {
 public:
-  /** \param Name Name of the module, stored in flash: F("..") */
+  /** \brief Constructs a module
+   *  \param Name Name of the module, stored in flash: F("..") */
   Module(const __FlashStringHelper *Name);
 
   void runReport(); ///< Calls report() on every subscribed component
@@ -29,13 +30,23 @@ public:
 
   /** \name Queue subscriptions
    *  A component can be added to every queue it needs. When a queue is full an error is logged and the component is not added.
-   *  \param Component The component to call
    *  \{
    */
-  void addToReportQueue(Common *Component);            ///< Subscribe to report() calls
-  void addToRefreshQueue_Sec(Common *Component);       ///< Subscribe to refresh_Sec() calls
-  void addToRefreshQueue_FiveSec(Common *Component);   ///< Subscribe to refresh_FiveSec() calls
-  void addToRefreshQueue_Minute(Common *Component);    ///< Subscribe to refresh_Minute() calls
+  /** \brief Subscribes a component to report() calls
+   *  \param Component The component to add */
+  void addToReportQueue(Common *Component);
+
+  /** \brief Subscribes a component to refresh_Sec() calls
+   *  \param Component The component to add */
+  void addToRefreshQueue_Sec(Common *Component);
+
+  /** \brief Subscribes a component to refresh_FiveSec() calls
+   *  \param Component The component to add */
+  void addToRefreshQueue_FiveSec(Common *Component);
+
+  /** \brief Subscribes a component to refresh_Minute() calls
+   *  \param Component The component to add */
+  void addToRefreshQueue_Minute(Common *Component);
   /** \} */
 
   Sound *SoundFeedback = nullptr; ///< Set by the Sound component, stays nullptr without one

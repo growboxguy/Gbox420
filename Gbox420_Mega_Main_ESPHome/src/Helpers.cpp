@@ -187,29 +187,35 @@ bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute)
   return true;
 }
 
-bool parseTimeCommand(const char *Text, int Values[6])
+// Parses "TIME:<n>:<n>:<n>:<n>:<n>:<n>" into six integers.
+// Returns true on success, false if the format is wrong.
+bool parseTimeCommand(const char *commandText, int parsedNumbers[6])
 {
-  if (Text == nullptr || strncmp_P(Text, PSTR("TIME:"), 5) != 0) // Checks the prefix and the length (stops at the null terminator)
+  const uint8_t NumberCount = 6;
+  // Must start with "TIME:" (compared against flash-stored string)
+  if (commandText == nullptr || strncmp_P(commandText, PSTR("TIME:"), 5) != 0)
     return false;
-  const char *p = Text + 5; // Skip "TIME:"
-  for (uint8_t i = 0; i < 6; i++)
+  const char *cursor = commandText + 5; // Move past "TIME:"
+  for (uint8_t numberIndex = 0; numberIndex < NumberCount; numberIndex++)
   {
-    if (*p < '0' || *p > '9')
+    // Every field must start with at least one digit
+    if (*cursor < '0' || *cursor > '9')
       return false;
-    int Value = 0;
-    while (*p >= '0' && *p <= '9')
+    int number = 0;
+    while (*cursor >= '0' && *cursor <= '9')
     {
-      if (Value > 999) // Would overflow an int
+      if (number > 999) // Too many digits
         return false;
-      Value = Value * 10 + (*p - '0');
-      p++;
+      number = number * 10 + (*cursor - '0');
+      cursor++;
     }
-    Values[i] = Value;
-    if (i < 5)
+    parsedNumbers[numberIndex] = number;
+    // Numbers must be separated by ':' (none needed after the last one)
+    if (numberIndex < NumberCount - 1)
     {
-      if (*p != ':')
+      if (*cursor != ':')
         return false;
-      p++;
+      cursor++;
     }
   }
   return true;

@@ -40,21 +40,21 @@ public:
   /** \brief Returns "Name text", or "Name_text" with UnderscoreSeparator
       \param AppendToEnd Text stored in flash, appended after the Name
       \param UnderscoreSeparator true - separate the Name and AppendToEnd with an underscore, false (default) - use a space
-      \return Pointer to ShortMessage
+      \return Pointer to ShortMessage containing the combined name
       \attention Overwrites ShortMessage: never pass the result into a snprintf() that writes to ShortMessage, and the AppendToEnd text must not point into it */
   char *getName(const __FlashStringHelper *AppendToEnd, bool UnderscoreSeparator = false);
 
   /** \brief Same as above, but the appended text is stored in RAM
       \param AppendToEnd Text stored in RAM, appended after the Name
       \param UnderscoreSeparator true - separate the Name and AppendToEnd with an underscore, false (default) - use a space
-      \return Pointer to ShortMessage */
+      \return Pointer to ShortMessage containing the combined name */
   char *getName(const char *AppendToEnd, bool UnderscoreSeparator = false);
 
   void appendName(); ///< Replaces the content of ShortMessage with "Name "
 
   /** \brief Reports the current state
-      \details Logs the start of the JSON report: {"Name":{
-      \attention This pure virtual function must be implemented by every child class with its complete report. */
+      \details The base implementation logs only the start of the JSON report: {"Name":{
+      \attention Child classes usually replace this with their complete report, every child must implement it */
   virtual void report() = 0;
   virtual void refresh_Sec() {}     ///< Called every second
   virtual void refresh_FiveSec() {} ///< Called every five seconds

@@ -3,8 +3,11 @@
 /*! \file
  *  \brief     Logging to the Arduino Serial output
  *  \details   The overloaded logToSerials() functions print Flash strings (F("text")), RAM strings and any other printable value (int, float, bool, String..).
- *             Output is written to ArduinoSerial (Serial0), which is connected to the USB port and ESPHome.
- *             ESPHome can classify JSON-shaped lines as reports and other lines as plain text messages.
+ *             Every log line is sent to ESPHome over Serial0, where it is classified by its shape:
+ *              - A line that starts with { and ends with } is a JSON report and is forwarded to the Home Assistant sensors
+ *              - Any other line is a plain text message and is forwarded to the message log
+ *
+ *             Plain text log lines should therefore never start with { and end with }.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
