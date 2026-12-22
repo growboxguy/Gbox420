@@ -4,7 +4,7 @@
 
 The Main module switches the lights and fans, reads the grow box sensors and polls the wireless Hempy, Aeroponics and Reservoir modules. Everything it knows is printed to the serial port as one JSON line per component. An ESP8266 running ESPHome forwards those lines to Home Assistant and relays Home Assistant commands back.
 
-[Assembly guide](https://sites.google.com/site/growboxguy/modules/main-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+[Assembly guide](https://sites.google.com/site/growboxguy/arduino/main-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
 ## What it controls
 
@@ -16,7 +16,7 @@ The Main module switches the lights and fans, reads the grow box sensors and pol
 | Temperature and humidity (`DHT1`) | `DHTSensor` | DHT22 by default (DHT11/12/21 selectable in `Settings.h`) |
 | Light sensor (`Ls1`) | `LightSensor` | LM393, analog level and a digital dark/light output |
 | Power meter (`Pow1`) | `PowerSensorV3` | PZEM004T **V3.0** on Serial2 |
-| Buzzer (`Sound1`) | `Sound` | Feedback beeps and an easter egg |
+| Buzzer (`Sound1`) | `Sound` | Feedback beeps |
 | Hempy, Aeroponics, Reservoir | `HempyModule_Web`, `AeroModule_Web`, `ReservoirModule_Web` | Wireless proxies, see the module READMEs |
 
 ## Wiring
@@ -103,7 +103,7 @@ Commands are named `Name_Command`. Boolean values accept `1`, `on`, `true` or `y
 | `Lt1`, `Lt2` | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
 | `FanI`, `FanE` | `O` off, `L` low, `H` high |
 | `Ap1` | `On`, `Of`, `S` (0/1) |
-| `Sound1` | `E` (0/1, no value toggles), `EE` easter egg |
+| `Sound1` | `E` (0/1, no value toggles) |
 | `Hemp1`, `Aero1`, `Res1` | See the module READMEs |
 
 ## JSON reports

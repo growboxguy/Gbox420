@@ -4,7 +4,7 @@
 
 Each bucket sits on a load cell. The module waters a bucket when its weight falls to the *dry weight*, waits for the runoff to drain, and only stops watering when enough water has actually drained out of the bucket. It runs on its own and exchanges data with the [Main module](README_Main.md) over an nRF24L01+ radio.
 
-[Assembly guide](https://sites.google.com/site/growboxguy/modules/hempy-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+[Assembly guide](https://sites.google.com/site/growboxguy/hempy-bucket | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
 ## Hardware
 
