@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - MQTT</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #58a6ff;
+        --text-color: #c9d1d9;
+        --border-color: #30363d;
+        --bg-color: #0d1117;
+        --sidebar-bg: #161b22;
+        --code-bg: #161b22;
+    }
+    .sidebar nav a:hover {
+        background-color: #30363d;
+    }
+    .main-content blockquote,
+    .footer {
+        color: #8b949e;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js"></script>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../index.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="logging.html" class="nav-link">Logging</a></li><li><a href="mqtt.html" class="nav-link active">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li><li><a href="../docs/index.html" class="nav-link">Documentation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>MQTT</h1>
+            </div>
+            <section id="h.65eccd5ec9349e1d_327">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_324">
+        <div>
+         <div>
+          <p>
+           This chapter was replaced by
+           <a href="../home-assistant/add-ons.html#h.k758vaye3ct5">
+            Home Assistant - Mosquitto broker add-on
+           </a>
+           .
+           <br/>
+           I'll leave this chapter here in case you would like to connect to a public MQTT server.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_75">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_78">
+        <div>
+         <div>
+          <div id="h.23xeh1e2z9w5">
+          </div>
+          <h1 id="h.23xeh1e2z9w5_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.23xeh1e2z9w5">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            MQTT messaging
+           </div>
+          </h1>
+          <p>
+           Message Queuing Telemetry Transport is a publish-subscribe based messaging protocol designed for machine-to-machine (M2M) communication and it is widely used among Internet of Things (IoT) devices. ESP-link supports both publish and subscribe methods, the Gbox420 sketch currently uses the publish method to push sensor readings to an MQTT broker. The broker can be a public MQTT broker like
+           <a href="https://www.hivemq.com/public-mqtt-broker/">
+            HiveMQ
+           </a>
+           or a locally installed
+           <a href="https://mosquitto.org/">
+            Eclipse Mosquitto
+           </a>
+           running on a PC/
+           <a href="https://appcodelabs.com/introduction-to-iot-build-an-mqtt-server-using-raspberry-pi">
+            Raspberry Pi
+           </a>
+           .
+          </p>
+          <p>
+           Testing with a public MQTT Broker
+          </p>
+          <p>
+           To test the MQTT functionality we are going to publish fake sensor readings to a public MQTT broker and allow incoming control messages to modify their values. In this example, I`m going to use
+           <a href="https://www.hivemq.com">
+            HiveMQ
+           </a>
+           , but you can use any available MQTT broker, even
+           <a href="mqtt.html#h.8owq1gegcjwv">
+            your own server
+           </a>
+           . Due to the low bandwidth requirement and reporting frequency, the free packages of most Cloud MQTT providers will do just fine. In the below test we just need to make sure MQTT messages can be sent to and received from a Public MQTT broker by the Arduino sketch.
+           <br/>
+           <br/>
+          </p>
+          <p>
+           The first thing we need to do is configure the MQTT client on the ESP-Link website under the REST/MQTT tab. Tick the Enable MQTT client and Enable SLIP on serial port check-boxes and fill in the following details:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_85">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_88">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/01-mqtt-messaging-ccbfb814.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_91">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             Server hostname or IP: Name or IP of the MQTT broker, in this example broker.hivehq.com
+            </p>
+           </li>
+           <li>
+            <p>
+             Server port: The default un-encrypted MQTT port is 1883, some servers also offer port 8883 for SSL encrypted message transfer, but Arduino and ESP-Link cannot handle encryption. Use port 1883
+            </p>
+           </li>
+           <li>
+            <p>
+             Client ID: Unique ID that identifies the device, it can be anything. You can have multiple devices registered under the same username, the Client ID helps to figure out where the message came from.
+            </p>
+           </li>
+           <li>
+            <p>
+             Client Timeout (seconds): Length of time the MQTT client waits for a response from the MQTT broker when initiating the connection. Leave it on default for 50 seconds.
+            </p>
+           </li>
+           <li>
+            <p>
+             Keep Alive Interval (seconds): Maximum time that can pass between two communications, if the MQTT broker does not receive a packet within this interval it considers the client “dead” and sends out the client's Last Will and Testament (LWT) message to all subscribers. We`ll talk about setting an LWT later. Leave it on default 60 seconds unless the MQTT broker guide specifies otherwise.
+            </p>
+           </li>
+           <li>
+            <p>
+             Username: Your account name on the MQTT broker. HiveHQ does not require registration, you can enter anything here for this test.
+            </p>
+           </li>
+           <li>
+            <p>
+             Password: Your account password on the MQTT broker. HiveHQ does not require registration, you can enter anything here for this test.
+            </p>
+           </li>
+          </ul>
+          <br/>
+          <p>
+           After entering all details press the Update server settings! button and reset the ESP-link either by pressing the physical reset button on the board or from the Debug log tab - Reset esp-link button. After this go back to the REST/MQTT tab where the MQTT client state should now display connected state. If it still displays disconnected double-check the server details, make sure SLIP and MQTT are enabled, and verify that the ESP-Link is connected to a WiFi network that has internet access.
+          </p>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_92">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_97">
+        <div>
+         <div>
+          <div id="h.phkao1ldvpip">
+          </div>
+          <h3 id="h.phkao1ldvpip_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.phkao1ldvpip">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-MQTT/Test-MQTT.ino">
+             Test-MQTT sketch
+            </a>
+           </div>
+          </h3>
+          <p>
+           The test sketch will publish fake data with the type of char array, bool, int, and float to the MQTT broker in
+           <a href="https://en.wikipedia.org/wiki/JSON">
+            JSON format
+           </a>
+           under the GrowBoxGuy/Gbox420/ topic. Before you upload the sketch locate the MqttTopic variable and update it to point to your unique topic. The topic can be anything, just make sure it is unique. Once the sketch is uploaded it will start publishing the fake sensor readings every 10 seconds while listening for control messages. The sketch subscribes to all sub-topics of the MqttTopic using the # wildcard character, this allows it to capture any incoming command over MQTT. On the serial log, you will see an MQTT disconnect message during initialization followed by an MQTT connected message, this is normal when the connection builds up:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_156">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/02-test-mqtt-sketch-733c712b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_101">
+        <div>
+         <div>
+          <p>
+           This is how the JSON formatted published data looks like:
+          </p>
+          <p>
+           {
+          </p>
+          <p>
+           "Counter":"1",
+          </p>
+          <p>
+           "InternalFan":"0",
+          </p>
+          <p>
+           "Brightness":"50",
+          </p>
+          <p>
+           "LightOn":"0",
+          </p>
+          <p>
+           "AeroPressureHigh":"7.10",
+          </p>
+          <p>
+           "MqttString":"Gbox420"
+          </p>
+          <p>
+           }
+          </p>
+          <br/>
+          <p>
+           Below are the MQTT topics the test sketch uses for reporting and controlling the grow box. Control messages are just examples of handling different data types. They update the corresponding variables and print the result on the serial output.
+          </p>
+          <ul>
+           <li>
+            <p>
+             Publishing messages:
+            </p>
+            <ul>
+             <li>
+              <p>
+               MqttTopic/Gbox420 - Fake sensor readings in JSON format
+              </p>
+             </li>
+             <li>
+              <p>
+               MqttTopic/LWT - Message the MQTT broker should send out to all subscribers in case the device goes offline. Set to a fixed “Gbox420 offline” message
+              </p>
+             </li>
+            </ul>
+           </li>
+           <li>
+            <p>
+             Subscribed to control messages:
+            </p>
+            <ul>
+             <li>
+              <p>
+               MqttTopic/InternalFan - Expects an integer with values 0, 1 or 2. Adjusts fake internal fan speed (OFF, LOW, HIGH)
+              </p>
+             </li>
+             <li>
+              <p>
+               MqttTopic/Brightness - Expects an integer between 0-100. Adjusts fake brightness.
+              </p>
+             </li>
+             <li>
+              <p>
+               MqttTopic/LightOn - Expects a bool value of 0 or 1. Turns fake lights ON/OFF
+              </p>
+             </li>
+             <li>
+              <p>
+               MqttTopic/AeroPressureHigh - Expects a float value like 7.1. Adjusts fake maximum pressure for the Aeroponics setup
+              </p>
+             </li>
+             <li>
+              <p>
+               MqttTopic/MqttString - Expects a string (char array) like “Mary Jane”
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <br/>
+          <p>
+           Finally, it is time to see the MQTT messages in action, for this you will need an MQTT client that can subscribe to the Gbox420 messages and send control messages. HiveHQ provides a
+           <a href="http://hivemq.com/demos/websocket-client/">
+            web-based test client
+           </a>
+           that is perfect for this. Open the site and click Connect on the top right corner, once connected select the Add New Topic Subscription button. The topic you need to subscribe to is your MqttTopic/# ( For example GrowBoxGuy/Gbox420/# )  notice the # at the end, this tells the broker you are interested in every subtopic of the topic:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_103">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/03-test-mqtt-sketch-edf3dbc3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_141">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/04-test-mqtt-sketch-cb115974.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_107">
+        <div>
+         <div>
+          <p>
+           After you subscribed to the messages from the test sketch should start coming in every 10 seconds. Time to send a test control message! Under Publish section type in your MqttTopic/ControlCommand and specify the value you would like to set in the message box, hit Publish to send the message.
+          </p>
+          <p>
+           <br/>
+           Two things should happen now:
+          </p>
+          <ul>
+           <li>
+            <p>
+             On the website the control message should appear as we subscribed to the root topic:
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_146">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/05-test-mqtt-sketch-36071533.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_113">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             On the serial output, the received control message and the triggered function`s output will be displayed. Notice that the next MQTT publish already contains the updated value for InternalFan
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_151">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/06-test-mqtt-sketch-87097513.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6203c6117035c933_174">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6203c6117035c933_171">
+        <div>
+         <div>
+          <p>
+           This is how the Main module's MQTT report looks like if sent to HiveMQ under the GrowBoxGuy/Gbox420/ topic, the arriving message is a valid JSON object:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_165">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/07-test-mqtt-sketch-a8436b9a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_27">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_30">
+        <div>
+         <div>
+          <div id="h.8owq1gegcjwv">
+          </div>
+          <h1 id="h.8owq1gegcjwv_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.8owq1gegcjwv">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Mosquitto MQTT Broker
+           </div>
+          </h1>
+          <p>
+           In this section, we are going to set up an MQTT broker on a local server to receive messages from the Gbox420 sketch. The server can be based on Windows, Linux (Debian, Raspberri Pi, Ubuntu), or Mac, you can find the installers at
+           <a href="https://mosquitto.org/download/">
+            https://mosquitto.org/download
+           </a>
+           . In this guide, I'm going to set up the MQTT Broker on a PC running Linux Mint 20.1. It is recommended to use a DHCP reservation or Static IP address for the server hosting the MQTT broker.
+           <br/>
+           <br/>
+           In the example we will have two devices with DHCP reserved IP addresses:
+          </p>
+          <ul>
+           <li>
+            <p>
+             192.168.1.228: Linux Mint PC running the Mosquito MQTT broker
+            </p>
+           </li>
+           <li>
+            <p>
+             192.168.1.131: The ESP8266 SoC running the ESP-link firmware and relaying the sensor readings from the Main module.
+            </p>
+           </li>
+          </ul>
+          <p>
+           On the PC open a terminal window and add the Mosquitto repository, then install the Mosquitto MQTT Broker and MQTT Client:
+          </p>
+          <p>
+           sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
+          </p>
+          <p>
+           sudo apt-get update
+          </p>
+          <p>
+           sudo apt-get install mosquitto
+          </p>
+          <p>
+           sudo apt-get install mosquitto-clients
+          </p>
+          <p>
+           At this point, the Mosquitto MQTT Broker is installed and should be running. If you would like to make sure it's running or restart it, try:
+          </p>
+          <p>
+           sudo pkill mosquitto
+          </p>
+          <p>
+           mosquitto -v
+          </p>
+          <p>
+           <br/>
+           Set to automatically start-up:
+          </p>
+          <p>
+           sudo systemctl enable mosquitto.service
+          </p>
+          <p>
+           Check current status:
+          </p>
+          <p>
+           sudo systemctl status mosquitto.service
+          </p>
+          <div id="h.kbflrpjc4r1z">
+          </div>
+          <h3 id="h.kbflrpjc4r1z_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.kbflrpjc4r1z">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Testing locally
+           </div>
+          </h3>
+          <p>
+           Once the Mosquitto broker is installed test subscribing to a topic from a command prompt window, and publishing a message from another terminal window on the same machine the broker is installed on.
+          </p>
+          <p>
+           Subscribe to a topic in Terminal 1:
+          </p>
+          <p>
+           mosquitto_sub -t "RootTopic/SubTopic"
+          </p>
+          <p>
+           Publish a message to a topic in Terminal 2 --&gt; Shows up on Terminal 1:
+          </p>
+          <p>
+           mosquitto_pub -m "Hello, World!" -t "RootTopic/SubTopic"
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_32">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/08-testing-locally-4cee5316.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_33">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_36">
+        <div>
+         <div>
+          <div id="h.hgvsznujay4">
+          </div>
+          <h3 id="h.hgvsznujay4_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.hgvsznujay4">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Generate user + password
+           </div>
+          </h3>
+          <p>
+           Next, we will generate user credentials for connecting to the MQTT broker. In the below example I'm generating a user called GrowBoxGuy, the script will ask for a password twice and store the encrypted credentials in the /etc/mosquitto/passwd file:
+          </p>
+          <p>
+           sudo mosquitto_passwd -c /etc/mosquitto/passwd GrowBoxGuy
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_38">
+        <div>
+         <div>
+          <div id="h.hdnepj8yxgxa">
+          </div>
+          <h3 id="h.hdnepj8yxgxa_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.hdnepj8yxgxa">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Creating config file
+           </div>
+          </h3>
+          <p>
+           Create the default.conf file under /etc/mosquitto/conf.d with the following content:
+          </p>
+          <p>
+           sudo touch /etc/mosquitto/conf.d/default.conf
+          </p>
+          <p>
+           sudo chown -R $USER:$USER /etc/mosquitto/conf.d/default.conf
+          </p>
+          <p>
+           sudo echo "allow_anonymous false" &gt;&gt; /etc/mosquitto/conf.d/default.conf
+          </p>
+          <p>
+           sudo echo "password_file /etc/mosquitto/passwd" &gt;&gt; /etc/mosquitto/conf.d/default.conf
+          </p>
+          <p>
+           sudo echo "listener 1883" &gt;&gt; /etc/mosquitto/conf.d/default.conf
+          </p>
+          <p>
+           The config file will disable connecting to the MQTT server without a username and password and set up listening for incoming connections on port 1883. To apply the changes stop the existing mosquitto service and start it with the new config file:
+          </p>
+          <p>
+           pkill mosquitto
+          </p>
+          <p>
+           mosquitto -c /etc/mosquitto/conf.d/default.conf
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_40">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/09-creating-config-file-f795c366.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_42">
+        <div>
+         <div>
+          <p>
+           Now open a new terminal window and subscribe with the new username and password:
+           <br/>
+           mosquitto_sub -t 'GrowBoxGuy/Gbox420' -u "GrowBoxGuy" -P "SuperSecretPassword"
+          </p>
+          <p>
+           Then from a new terminal window publish a test message:
+           <br/>
+           mosquitto_pub -m "Hello, World!" -t "GrowBoxGuy/Gbox420" -u "GrowBoxGuy" -P "SuperSecretPassword"
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_44">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/10-creating-config-file-3ab532d6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_46">
+        <div>
+         <div>
+          <p>
+           In case the service is not running you will get an "Error: Connection refused" message when subscribing or publishing messages:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_48">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/11-creating-config-file-b1a33346.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_50">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/12-creating-config-file-76b2b477.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_51">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_54">
+        <div>
+         <div>
+          <div id="h.husari7hwrb6">
+          </div>
+          <h3 id="h.husari7hwrb6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.husari7hwrb6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Opening the firewall
+           </div>
+          </h3>
+          <p>
+           To receive messages from other devices we need to allow incoming TCP connections on port 1883 in the MQTT Broker's firewall:
+          </p>
+          <p>
+           Non-persistent temporary rule (Removed at reboot):
+           <br/>
+           sudo iptables -I INPUT -p tcp --dport 1883 --syn -j ACCEPT
+          </p>
+          <p>
+           You can verify the rule by running: sudo iptables -L
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_56">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/13-opening-the-firewall-169505d3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_58">
+        <div>
+         <div>
+          <p>
+           Store as persistent firewall rule (
+           <a href="https://www.cyberciti.biz/faq/how-to-save-iptables-firewall-rules-permanently-on-linux/">
+            Based on nixCraft Guide
+           </a>
+           ) :
+          </p>
+          <p>
+           sudo mkdir /etc/iptables/
+          </p>
+          <p>
+           sudo chown -R $USER:$USER /etc/iptables
+          </p>
+          <p>
+           sudo iptables -I INPUT -p tcp --dport 1883 --syn -j ACCEPT
+          </p>
+          <p>
+           sudo iptables-save &gt; /etc/iptables/rules.v4
+          </p>
+          <p>
+           sudo ip6tables-save &gt; /etc/iptables/rules.v6
+          </p>
+          <p>
+           sudo iptables-restore &lt; /etc/iptables/rules.v4
+          </p>
+          <p>
+           sudo ip6tables-restore &lt; /etc/iptables/rules.v6
+          </p>
+          <p>
+           sudo apt install iptables-persistent
+          </p>
+          <p>
+           sudo systemctl status netfilter-persistent.service
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1cb08ea7d4f2c0d0_59">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_62">
+        <div>
+         <div>
+          <div id="h.m9pzj1x78yo">
+          </div>
+          <h3 id="h.m9pzj1x78yo_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.m9pzj1x78yo">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Reporting from Gbox420
+           </div>
+          </h3>
+          <p>
+           Now that the MQTT Broker is configured and running we need to connect the ESP-Link's MQTT client to it. On the ESP-Link's website navigate to the REST/MQTT tab and change the Server IP and Port number to point to the MQTT Broker, and set the Username and Password fields. When ready click the Update server settings! button and restart the ESP-link firmware from the Debug log tab using the Reset esp-link button.  Wait a few seconds for the ESP-link firmware to reload, then restart the Arduino board using the: μC Console tab - Reset μC button. After this go back to the REST/MQTT tab where the MQTT client state should now display connected state:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_64">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/14-reporting-from-gbox420-3c7fa6c0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_68">
+        <div>
+         <div>
+          <p>
+           The last step is setting up the publish - subscribe topics and LWT (
+           <a href="https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/">
+            Last Will and Testament
+           </a>
+           ) message in the Gbox420 sketch. This can be done in two ways:
+          </p>
+          <ol>
+           <li>
+            <p>
+             From the Main module's
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main/Settings.h">
+              Setting.h file
+             </a>
+             by editing the following variables:
+            </p>
+           </li>
+          </ol>
+          <ul>
+           <li>
+            <p>
+             MqttPubTopic: Topic to send reports to
+            </p>
+           </li>
+           <li>
+            <p>
+             MqttSubTopic: Listen for commands under this topic
+            </p>
+           </li>
+           <li>
+            <p>
+             MqttLwtTopic: When the Gbox420 sketch goes offline unexpectedly the MQTT broker will send out a message in this topic to notify all subscribers of this event.
+            </p>
+           </li>
+           <li>
+            <p>
+             MqttLwtMessage: The content of the LWT message
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ddd65c9fdc66ddd_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/15-reporting-from-gbox420-7f5b7cc3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6203c6117035c933_121">
+        <div>
+         <div>
+          <p>
+           2. From the Settings tab. These changes are stored to the EEPROM and kept between reboots, however, they get lost if the sketch defaults are restored from Settings.h.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ddd65c9fdc66ddd_5">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/16-reporting-from-gbox420-e9aaa2ea.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1cb08ea7d4f2c0d0_72">
+        <div>
+         <div>
+          <div id="h.qxmwtkjh29pa">
+          </div>
+          <h3 id="h.qxmwtkjh29pa_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.qxmwtkjh29pa">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Sending a test report
+           </div>
+          </h3>
+          <p>
+           Before pressing the Report to: MQTT button highlighted on the previous screenshot, create a subscription to the Topic (MqttTopic variable) on the MQTT broker server to see the JSON log getting relayed from through ESP-link:
+          </p>
+          <p>
+           mosquitto_sub -t 'Gbox420/' -u "GrowBoxGuy" -P "SuperSecretPassword"
+          </p>
+          <p>
+           When pressing the MQTT button, you should see two JSON formatted reports arriving at the subscribers of the MQTT Topic:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Event log:  {"EventLog":["Refilling tank","Refresh triggered","Mixing reservoir","Aero pump IDLE"]}
+            </p>
+           </li>
+           <li>
+            <p>
+             Sensor readings Log: {"Log":{"IFan":{"S":"1"},"EFan":{"S":"1"},"APump1":{"S":"1"},"Lt1":{"S":"1","CB":"82","B":"82","T":"1","On":"14:20","Of":"02:20"},"Lt2":{"S":"1","CB":"91","B":"91","T":"1","On":"10:20","Of":"02:20"},"LtSen1":{"R":"939","D":"0"},"DHT1":{"T":"24.80","H":"40.80"},"Pow1":{"P":"560.20","E":"732.74","V":"231.80","C":"2.54","F":"50.00","PF":"0.95"},"Hemp1":{"S":"1","H1":"1","P1":"1","PS1":"100","PT1":"120","DT1":"300","WB1":"19.23","WR1":"6.73","DW1":"19.00","WW1":"0.00","ET1":"2.00","OT1":"0.20","WL1":"13.00","H2":"1","P2":"1","PS2":"100","PT2":"120","DT2":"300","WB2":"19.95","WR2":"7.60","DW2":"18.57","WW2":"20.57","ET2":"2.00","OT2":"0.20","WL2":"13.00"},"Aero1":{"S":"1","P":"5.94","W":"4.52","Ma":"7.00","Mi":"5.00","AS":"1","LS":"6.04","PSt":"1","PS":"100","PT":"420","PP":"10","SE":"1","D":"3.00","DI":"6","NI":"13"},"Res1":{"S":"1","P":"1.13","T":"1200.00","W":"39.93","WT":"16.75","AT":"24.20","H":"36.50"},"Main1":{"M":"1","D":"0"}}}
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ddd65c9fdc66ddd_15">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/17-sending-a-test-report-dc498d30.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ddd65c9fdc66ddd_20">
+        <div>
+         <div>
+          <p>
+           You can use
+           <a href="https://jsonlint.com/">
+            JSON Lint
+           </a>
+           or
+           <a href="https://jsonformatter.curiousconcept.com/">
+            JSON Formatter
+           </a>
+           to check the validity of these messages and format them:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ddd65c9fdc66ddd_24">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/mqtt/18-sending-a-test-report-ee1e82d8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/esp-link/mqtt/19-sending-a-test-report-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/esp-link/mqtt/20-sending-a-test-report-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/mqtt/21-sending-a-test-report-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/mqtt/22-sending-a-test-report-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/esp-link/mqtt/23-sending-a-test-report-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/esp-link/mqtt/24-sending-a-test-report-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../index.html">
+           <div>
+            <img src="../images/esp-link/mqtt/25-sending-a-test-report-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../index.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
