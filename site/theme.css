@@ -1,0 +1,77 @@
+:root {
+    --primary-color: #1a7f37;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+    --hover-bg: #e1e4e8;
+    --muted-color: #6a737d;
+    --active-text-color: #ffffff;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --primary-color: #3fb950;
+    --text-color: #c9d1d9;
+    --border-color: #30363d;
+    --bg-color: #0d1117;
+    --sidebar-bg: #161b22;
+    --code-bg: #161b22;
+    --hover-bg: #30363d;
+    --muted-color: #8b949e;
+    --active-text-color: #0d1117;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --primary-color: #3fb950;
+        --text-color: #c9d1d9;
+        --border-color: #30363d;
+        --bg-color: #0d1117;
+        --sidebar-bg: #161b22;
+        --code-bg: #161b22;
+        --hover-bg: #30363d;
+        --muted-color: #8b949e;
+        --active-text-color: #0d1117;
+        color-scheme: dark;
+    }
+}
+
+/* These selectors are intentionally more specific than the inline page CSS. */
+body .sidebar nav a:hover {
+    background-color: var(--hover-bg);
+}
+
+body .sidebar nav a.active {
+    color: var(--active-text-color);
+}
+
+body .main-content blockquote,
+body .footer {
+    color: var(--muted-color);
+}
+
+.theme-toggle {
+    display: block;
+    width: 100%;
+    margin: 0 0 15px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background-color: var(--hover-bg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}

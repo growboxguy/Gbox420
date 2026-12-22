@@ -14,6 +14,24 @@
     --code-bg: #f6f8fa;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #58a6ff;
+        --text-color: #c9d1d9;
+        --border-color: #30363d;
+        --bg-color: #0d1117;
+        --sidebar-bg: #161b22;
+        --code-bg: #161b22;
+    }
+    .sidebar nav a:hover {
+        background-color: #30363d;
+    }
+    .main-content blockquote,
+    .footer {
+        color: #8b949e;
+    }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -248,6 +266,8 @@ body {
     }
 }
 </style>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js"></script>
 </head>
 <body>
     <div class="container">
