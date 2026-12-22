@@ -1,0 +1,51 @@
+name: Deploy guide and Doxygen to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ["Doxygen"]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the published Doxygen documentation
+        uses: actions/checkout@v4
+        with:
+          ref: Doxygen
+          path: doxygen
+
+      - name: Combine the guide and documentation
+        run: |
+          mkdir -p _site/docs
+          git archive HEAD:site | tar -x -C _site
+          git -C doxygen archive HEAD | tar -x -C _site/docs
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
