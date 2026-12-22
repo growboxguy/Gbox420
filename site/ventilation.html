@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Ventilation</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link active">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Ventilation</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_5743">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5746">
+        <div>
+         <div>
+          <div id="h.1ji4zj3h8ywc">
+          </div>
+          <h1 id="h.1ji4zj3h8ywc_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1ji4zj3h8ywc">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Ventilation
+           </div>
+          </h1>
+          <p>
+           In this chapter, we deal with air circulation and exchange within the grow tent while taking special care of dust and smell filtering.
+          </p>
+          <p>
+           When we talk about ventilation, we need to mention:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Internal fan: Moving air within the tent to help plants evaporate water and grow stronger stalks
+            </p>
+           </li>
+           <li>
+            <p>
+             Extractor fan: Removing hot, humid air and filtering smell
+            </p>
+           </li>
+           <li>
+            <p>
+             Air Intakes: Allowing fresh, cool, and dust-free air to flow into the tent
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5747">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_33">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/01-ventilation-c85644e9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5757">
+        <div>
+         <div>
+          <div id="h.p_PgBL-oFlXKtV">
+          </div>
+          <h2 id="h.p_PgBL-oFlXKtV_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_PgBL-oFlXKtV">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Internal fan
+           </div>
+          </h2>
+          <small>
+           14" Twin speed internal fan, Arduino controlled
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_403">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/02-internal-fan-80d2163a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5762">
+        <div>
+         <div>
+          <div id="h.p_29kGsWUqXKtX">
+          </div>
+          <h2 id="h.p_29kGsWUqXKtX_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_29kGsWUqXKtX">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Extractor fan
+           </div>
+          </h2>
+          <small>
+           Twin speed inline fan,  Arduino controlled
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_27">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/03-extractor-fan-6fa5e2ba.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5752">
+        <div>
+         <div>
+          <div id="h.p_bh828tINXKtT">
+          </div>
+          <h2 id="h.p_bh828tINXKtT_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_bh828tINXKtT">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Air intakes
+           </div>
+          </h2>
+          <small>
+           With dust filtering
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5763">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5766">
+        <div>
+         <div>
+          <div id="h.p_ID_81">
+          </div>
+          <h2 id="h.p_ID_81_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_81">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Internal fan
+           </div>
+          </h2>
+          <p>
+           Internal air circulation is usually achieved by mounting one or two small 15-20cm / 6-8" oscillating fan called monkey fans. The name comes from their ability to cling to the tent frame using a rubberized clip. The air movement generated by these fans helps the plants to evaporate water and improve their water and nutrient uptake. Constant swaying motion also makes the stalks grow stronger. Do not use a too powerful fan (above 30W) as strong winds can cause
+           <a href="https://www.growweedeasy.com/cannabis-plant-problems/wind-burn">
+            windburn
+           </a>
+           .
+          </p>
+          <p>
+           My choice: Instead of using a monkey fan I went with a 30cm desk fan that I disassembled and kept only the head unit.  I mounted it from the top of the grow tent using a shoestring and  51mm binder clip, directing the airflow on the
+           <a href="lights/led-strips.html">
+            LED light
+           </a>
+           below the fan. Running the fan at its lowest setting is enough to cool the lights while also provide sufficient air movement to the plants below the lights.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.755481579cfd4e8a_26">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_420">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/04-internal-fan-20a57413.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_423">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/05-internal-fan-99fc69e1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5774">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5777">
+        <div>
+         <div>
+          <div id="h.p_ID_187">
+          </div>
+          <h2 id="h.p_ID_187_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_187">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Extractor fan
+           </div>
+          </h2>
+          <p>
+           Hot and humid air is pulled out from the top of the tent through an active carbon filter to remove the smell. Having passive intakes and an active extractor fan creates negative pressure inside the tent, forcing air to get sucked into the tent through any openings. This ensures that air can only leave the grow area through the carbon filter. When sizing the exhaust fan try to get one that can exchange the air volume of the grow area in ~1 minute. When sizing the extractor fan calculate with extra airflow requirements:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Carbon filter(+30%)
+              </p>
+             </li>
+             <li>
+              <p>
+               Ducting  (each feet +1%,  each meter +3.3%)
+              </p>
+             </li>
+             <li>
+              <p>
+               90-degree bend in tubing (+10% per bend)
+              </p>
+             </li>
+             <li>
+              <p>
+               External temperature (Compared to the ideal 68-78°F / 20-26°C range:  hot environments +20%,  cold environments -15%)
+              </p>
+             </li>
+             <li>
+              <p>
+               The wattage of the lights (+1% every 100W)
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           You can use the below Google Sheets spreadsheet to calculate a rule of thumb fan rating. Copy the spreadsheet using the File - Make a copy option and fill the cells marked green. Try to find an extractor fan that matches the results close enough, preferably by overachieving the calculated rating.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5778">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5781">
+        <div>
+         <div>
+          <div>
+           <div>
+            <a href="https://drive.google.com/open?id=1zG17_8D1WU4kAwlJBO1sxVWSqbN2r2V4RO02b7ipnIg" title="Open Spreadsheet, Gbox420 - Air exchange rate in new window">
+            </a>
+            <iframe allowfullscreen="">
+            </iframe>
+            <div>
+            </div>
+            <div>
+             <div>
+              <div>
+              </div>
+             </div>
+             <div>
+              <div>
+               <img src="images/ventilation/06-extractor-fan-a14c5090.png"/>
+               Gbox420 - Air exchange rate
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f20d05b2eab5b30_336">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_19">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/07-extractor-fan-4703cd49.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_341">
+        <div>
+         <div>
+          <div id="h.dkq4z9rvjcre">
+          </div>
+          <h2 id="h.dkq4z9rvjcre_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dkq4z9rvjcre">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Flexible ducting leaving the grow tent
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_11">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/08-flexible-ducting-leaving-the-grow-tent-361b1a6c.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_348">
+        <div>
+         <div>
+          <div id="h.i3pvofbv4zwt">
+          </div>
+          <h2 id="h.i3pvofbv4zwt_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.i3pvofbv4zwt">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            In-line extractor fan + ducting
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f2a52160258506_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f2a52160258506_3">
+        <div>
+         <div>
+          <div id="h.e0kzy0fogoqk">
+          </div>
+          <h3 id="h.e0kzy0fogoqk_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.e0kzy0fogoqk">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino - Speed control
+           </div>
+          </h3>
+          <p>
+           As a practical example, we are going to check out how to control a 2-speed inline fan using Arduino. Out of the factory, the fan has a power cable with three wires: ACL, ACN, and Ground. The fan has a 3 state switch (Off/Low/High) directing the power between the 2 input wires of the motor. We are going to remove the switch and the power cable and replace it with a 4 wire power cable. This way we can power the two motor ACL inputs straight from the relay module controlled by the Arduino. We`ll need to take special care not to accidentally power both ACL lines at the same time. The same method shown below was used to automate the internal fan too.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f2a52160258506_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f2a52160258506_7">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/09-arduino-speed-control-e6990733.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f2a52160258506_10">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/10-arduino-speed-control-cfaf90dc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f2a52160258506_15">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f2a52160258506_14">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/11-arduino-speed-control-a7b4514d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5912">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5915">
+        <div>
+         <div>
+          <div id="h.36axp1jc1na6">
+          </div>
+          <h2 id="h.36axp1jc1na6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.36axp1jc1na6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Carbon filter
+           </div>
+          </h2>
+          <p>
+           The industrial carbon filter used for this build is rated up to 500 m³/hour - 300 CFM. The 5 cm / 2" thick filter layer is made from crushed carbon and comes with a dust cover. The filter is connected to the in-line extractor fan with a PVC coupling, this piece can be replaced using thick duct tape. I chose the PVC coupling as it is easier to disassemble. The filter and the in-line fan assembly is mounted on the grow tent rails using a couple of carabiner ratchets.
+          </p>
+          <p>
+           Note: During vegetative growth, the filter is not needed and can be disconnected from the exhaust fan. This will prolong the filter’s lifetime (typically 1 year).
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f20d05b2eab5b30_351">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_4">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/12-carbon-filter-5778da25.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_356">
+        <div>
+         <div>
+          <div id="h.c4dg5lalwahf">
+          </div>
+          <h2 id="h.c4dg5lalwahf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.c4dg5lalwahf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Carbon filter with PVC coupling
+           </div>
+          </h2>
+          <p>
+           The coupling is only needed if the filter does not fit directly in the extractor fan
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_8">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/13-carbon-filter-with-pvc-coupling-48aa44d2.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_361">
+        <div>
+         <div>
+          <div id="h.iwxzjbiwyg4d">
+          </div>
+          <h2 id="h.iwxzjbiwyg4d_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.iwxzjbiwyg4d">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Dust cover textile and coupling installed
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f20d05b2eab5b30_368">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_405">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/14-dust-cover-textile-and-coupling-installed-5116c43e.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_373">
+        <div>
+         <div>
+          <div id="h.82kcjh8spi4r">
+          </div>
+          <h2 id="h.82kcjh8spi4r_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.82kcjh8spi4r">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Strap mounted carbon filter + in-line extractor fan
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5786">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_385">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/15-strap-mounted-carbon-filter-in-line-extractor-fan-0fe81be8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5791">
+        <div>
+         <div>
+          <div id="h.p_4pRzUawUxId2">
+          </div>
+          <h2 id="h.p_4pRzUawUxId2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_4pRzUawUxId2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Inline fan + Filter
+           </div>
+          </h2>
+          <small>
+           4” / 100mm connector
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5793">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/VIVOSUN-Inline-Control-Australia-Charcoal/dp/B07B3RNW35/ref=as_li_ss_tl?keywords=4+inch+inline+fan&amp;qid=1580766613&amp;sr=8-37&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=5cb96615ec3c93fd80502034ee50e44f&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/GrowPRO-Aktivkohlefilter-L%C3%BCftungsset-Rohrventilator-Bel%C3%BCftungsset/dp/B015QBM6EA/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B015QBM6EA&amp;pd_rd_r=df27cf5b-8917-4724-91af-ce7211929220&amp;pd_rd_w=oirba&amp;pd_rd_wg=mbNgU&amp;pf_rd_p=b82fdab5-714d-44f8-bd2d-596f98bc21e4&amp;pf_rd_r=2YW4KRA6T2CSYZGNFH57&amp;psc=1&amp;refRID=2YW4KRA6T2CSYZGNFH57&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=2de2bf97cbab07bc59c2e9cc43d71372&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_390">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/16-inline-fan-filter-837a5408.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5798">
+        <div>
+         <div>
+          <div id="h.p_mD4DX6QGxId9">
+          </div>
+          <h2 id="h.p_mD4DX6QGxId9_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_mD4DX6QGxId9">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Heavy-duty ducting
+           </div>
+          </h2>
+          <small>
+           7m / 25ft, 100mm / 4" diameter
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5800">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/AC-Infinity-Heavy-Duty-Four-Layer-Ventilation/dp/B071LHCFZ8/ref=as_li_ss_tl?dchild=1&amp;keywords=4+inch+ducting&amp;qid=1609108958&amp;sr=8-6&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=16b14defeff9de95643f9e12b0017a9a&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/product/B072K5C6HK//ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=5770226ca047619bd4e88fe1756eef22">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_398">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/17-heavy-duty-ducting-a94cc89a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_400">
+        <div>
+         <div>
+          <div id="h.dvrqcx8xhcnn">
+          </div>
+          <h2 id="h.dvrqcx8xhcnn_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dvrqcx8xhcnn">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Carabiner ratchets
+           </div>
+          </h2>
+          <small id="h.se7izntgo56">
+           2 pairs (Grow tent might include a pair)
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_402">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=b6120622ae15af15c94d7c9a3f83c0e8&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=grow%20light%20hangers%20adjustable">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=255106f640c4d8fcb05f9ce46e48bad4&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=Aufh%C3%A4ngen%20von%20Grow%20Lampe">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_415">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/18-carabiner-ratchets-18689313.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_412">
+        <div>
+         <div>
+          <div id="h.ikqiht2qdm0b">
+          </div>
+          <h2 id="h.ikqiht2qdm0b_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ikqiht2qdm0b">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            PVC coupling
+           </div>
+          </h2>
+          <small id="h.6vz52ra7na3r">
+           4” / 100mm connector
+           <br/>
+           Optional
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f20d05b2eab5b30_414">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Spears-Fitting-Coupling-Schedule-Socket/dp/B008FMN19M/ref=as_li_ss_tl?dchild=1&amp;keywords=4%22+coupling&amp;qid=1609113059&amp;sr=8-53&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=c29621922d0f9d3dd85c48a3d426adaa&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Marley-Rundrohrsystem-100-Rohrverbinder-060453/dp/B00XYNYLRS/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=Abluftschlauch+100&amp;qid=1609112230&amp;sr=8-249&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=a37c65aea197d7bf28815358b7ab53c3&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_5948">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_5951">
+        <div>
+         <div>
+          <div id="h.6ipxqseqmfkt">
+          </div>
+          <h2 id="h.6ipxqseqmfkt_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.6ipxqseqmfkt">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Air Intakes
+           </div>
+          </h2>
+          <p>
+           Grow tents come with air intakes located at the bottom of the tent with a Velcro flap. Select a grow tent that has at least two intakes with dust filtering mesh screens on them.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f20d05b2eab5b30_299">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.755481579cfd4e8a_23">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/19-air-intakes-2f10fa55.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f20d05b2eab5b30_303">
+        <div>
+         <div>
+          <div>
+           <img src="images/ventilation/20-air-intakes-9f0efb57.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/ventilation/21-air-intakes-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/ventilation/22-air-intakes-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/ventilation/23-air-intakes-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/ventilation/24-air-intakes-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/ventilation/25-air-intakes-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/ventilation/26-air-intakes-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/ventilation/27-air-intakes-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

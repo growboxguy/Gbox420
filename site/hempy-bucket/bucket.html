@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Bucket</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="bucket.html" class="nav-link active">Bucket</a></li><li><a href="grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="irrigation.html" class="nav-link">Irrigation</a></li><li><a href="weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Bucket</h1>
+            </div>
+            <section id="h.5852d999c2052672_1">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_4">
+        <div>
+         <div>
+          <div id="h.mju1c6pfmddl">
+          </div>
+          <h1 id="h.mju1c6pfmddl_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.mju1c6pfmddl">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy bucket
+           </div>
+          </h1>
+          <p>
+           In this chapter, we are going to prepare a single Hempy bucket. A Hempy bucket is a simple non-transparent bucket with a hole in its side, filled with perlite and coconut coir soil mix. It functions as a passive hydroponics setup by retaining water at the bottom 5 cm / 2 inch section containing pure perlite.  We are essentially tricking our plant into thinking it found a natural water pocket at the bottom of the bucket.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.4f2f1444b212540c_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4f2f1444b212540c_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/01-hempy-bucket-5663bbe6.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4f2f1444b212540c_7">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/02-hempy-bucket-b06de9b1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_9">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_12">
+        <div>
+         <div>
+          <div id="h.1p626jmrbxlp">
+          </div>
+          <h2 id="h.1p626jmrbxlp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1p626jmrbxlp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Preparing the bucket
+           </div>
+          </h2>
+          <p>
+           The best thing about a Hempy bucket is its simplicity. You only need a bucket, a barrel connector, a strain to keep the perlite from flowing out the drain hole, and rubber tubing to route the overflow into a waste reservoir. Make sure to get a non-transparent 20L / 5 gallon bucket as light would induce algae growth in the water, leading to root rot.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_13">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_16">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/03-preparing-the-bucket-a43efc2d.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_18">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Bucket
+           </strong>
+          </p>
+          <small id="h.7chrtaj92i07">
+           1 pcs, 20 liter / 5 gallon
+          </small>
+          <small id="h.lvb7htw0n1q">
+           35 cm high, 25 cm diameter
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_20">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/dp/B000VBW17S/ref=as_li_ss_tl?pf_rd_m=ATVPDKIKX0DER&amp;pf_rd_p=3233965245922079678&amp;pd_rd_wg=xnH6r&amp;pf_rd_r=AEF7SNTD6RH3KEYNSTBS&amp;pf_rd_s=desktop-sx-bottom-slot&amp;pf_rd_t=301&amp;pd_rd_i=B000VBW17S&amp;pd_rd_w=dYmB9&amp;pf_rd_i=bucket&amp;pd_rd_r=49d60fe4-eae3-43d1-84a2-b2069be06931&amp;ie=UTF8&amp;qid=1530539768&amp;sr=2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=912822eb622b16ec8179f7f00c71ce1a">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Bergin-M%C3%B6rteleimer-Liter-mit-Liter-Skala/dp/B079ZWT28R/ref=as_li_ss_tl?ie=UTF8&amp;qid=1545870299&amp;sr=8-4&amp;keywords=M%C3%B6rteleimer+20&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=cc68c065c7871f939c2d2dedba71d624&amp;language=de_DE">
+            Amazon.de
+           </a>
+           ,
+           <a href="https://www.amazon.co.uk/Garden-Flexible-Storage-Container-Polyethylene/dp/B072MRR8TH/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy02-21&amp;linkId=4376bc5129fe4262f275de7eeee609c9&amp;language=en_GB">
+            Amazon.uk
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_23">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/04-preparing-the-bucket-052b86f5.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_25">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Barrel connector
+           </strong>
+          </p>
+          <small id="h.azjk1ybxtsq9">
+           1 pcs, 3/4" male external thread
+          </small>
+          <small id="h.edcd0sah266u">
+           1/2" female internal thread, 2 rubber seals
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_27">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Joywayus-Connector-Theaded-Bulkhead-Stablizing/dp/B07GPP23K9/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07GPP23K9&amp;pd_rd_r=bbc026d1-52af-47b8-81c8-9256d1c0e447&amp;pd_rd_w=evL6C&amp;pd_rd_wg=ei8qU&amp;pf_rd_p=592dc715-8438-4207-b7fa-4c7afdeb6112&amp;pf_rd_r=SFHM5M0W24WAGH937VEW&amp;refRID=SFHM5M0W24WAGH937VEW&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=e55118d433bf77fb655e22f38eff3110&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Regentonnenverschraubung-Fa%C3%9Fverschraubung-Aufnahme-Zapfhahn-Fa%C3%9F01/dp/B01AAXAHY0/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=Regentonnendurchf%C3%BChrung+3/4+1/2&amp;qid=1580159261&amp;sr=8-7&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=fed1b0dccd7e28d20ec122300b4b7979&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_30">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/05-preparing-the-bucket-8b52a248.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_32">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Overflow strainer
+           </strong>
+          </p>
+          <small id="h.ij3qrfrif3xo">
+           1 pcs, 1/2" male thread
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_34">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Lifegard-Aquatics-Threaded-Overflow-Strainer/dp/B0002Z7TYI/ref=as_li_ss_tl?keywords=1/2+Strainer+threaded&amp;qid=1580158534&amp;sr=8-2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=4721a47645357ebf53bf70a960ecaab1&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/WITTKOWARE-Edelstahl-Saugkorb-mit-Kunststoffgewinde/dp/B075VBC81P/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B075VBC81P&amp;pd_rd_r=e6a6c194-d431-478d-8150-62ebbd456079&amp;pd_rd_w=Dyhg3&amp;pd_rd_wg=5eSeF&amp;pf_rd_p=ecf0cb80-06b1-4598-85b1-6d77c4f95871&amp;pf_rd_r=41YAN8HQ6CKJ8CB57AQP&amp;psc=1&amp;refRID=41YAN8HQ6CKJ8CB57AQP&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=cac01691e02a5a75311d95e349e5384b&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_35">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_38">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/06-preparing-the-bucket-a719ea34.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_40">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Washing machine hose
+           </strong>
+          </p>
+          <small id="h.yfeyw9603ibn">
+           1 pcs - 1 m / 3 feet
+           <br/>
+           With one 90degree connector
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_42">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Eastman-95451-Washing-Connector-90-Degree/dp/B07RJZ1T1G/ref=as_li_ss_tl?keywords=Washing+Machine+Hoses+90&amp;qid=1580234052&amp;sr=8-34&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=04ec124e4f3966eca3c4aa571e19f61a&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Zulaufschlauch-2-m-Waschmaschinen-Sp%C3%BClmaschinenschlauch/dp/B011URTNOK/ref=as_li_ss_tl?s=diy&amp;ie=UTF8&amp;qid=1530291066&amp;sr=1-30&amp;keywords=waschmaschinenschlauch+2&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4cea9ba8157f7b8d10b6c277769566cf&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_45">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/07-preparing-the-bucket-ba0a0c61.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_47">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Step cone drill bit
+           </strong>
+          </p>
+          <small id="h.uzls4e47v7fs">
+           1pcs, 4 - 32 mm holes
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_49">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Iuhan-Speed-Steel-Titanium-Cutter/dp/B078P4X858/ref=as_li_ss_tl?keywords=Step+Drill+Bit&amp;qid=1562432564&amp;s=gateway&amp;sr=8-2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=4b2e6d589ca11f3a961f4698b0bf06ae&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_52">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/08-preparing-the-bucket-14d8a713.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_54">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Silicon sealant caulk
+           </strong>
+          </p>
+          <small id="h.9ac45tt24w09">
+           Optional, in case of leaks
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_56">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/GE-GE284-Silicone-Kitchen-Squeeze/dp/B000PSE46S/ref=as_li_ss_tl?keywords=silicon+sealer+squeeze&amp;qid=1580161183&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=3b779c8268aca4c01cd8e4df4314e1ca&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Pattex-Neue-Fuge-Fugenmasse-schmalere/dp/B01BJWFGLA/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=silicone+caulk&amp;qid=1580161398&amp;sr=8-12&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=260b338b1b3527a074efc5141cca1a7d&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_57">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_60">
+        <div>
+         <div>
+          <p>
+           First, install the barrel connector by drilling a drain hole on the bucket 5 cm / 2 inches from the bottom. The hole should be 26 mm / 1 -1/16” diameter to fit a 3/4" male thread. After drilling the hole install the barrel connector with the 3/4" thread facing outwards, placing a rubber seal both on the outside and inside. Tighten the lock nut until the rubber seals press firmly against the bucket sides.
+          </p>
+          <p>
+           <strong>
+            Note
+           </strong>
+           : The barrel connector on the photos is a bit different than the one in the item list above. It has a 3/4" male thread on the inside too and needs a converter to attach the 1/2" strainer. The item list contains a barrel connector where the strainer can be directly threaded in, without an extra converter.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_61">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_64">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/09-preparing-the-bucket-fa989c75.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_66">
+        <div>
+         <div>
+          <p>
+           <strong>
+            26mm / 1-1/6" hole for the 3/4" barrel connector, 5 cm / 2 inch from the bottom
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_69">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/10-preparing-the-bucket-8274abe5.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_71">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Barrel connector on the outside with 3/4" external  and 1/2" internal thread
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_72">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_75">
+        <div>
+         <div>
+          <p>
+           At this point, it's best to do a water leak test. It is better to find out the connection leaks now than when the soil is already added to the bucket. Install the washing machine hose on the bulkhead fitting facing upwards, so it will not allow water to flow out. Fill the bucket 10 cm / 4 inches high with water and leave it to sit for 10-15 minutes. There should be no sign of water leakage on the outside. In case of a leak tighten the lock nut more, or apply silicone sealant caulk under the rubber seals.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_76">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_79">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/11-preparing-the-bucket-3b01a735.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_81">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Washing machine hose attached, routed upwards to hold water
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_84">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/12-preparing-the-bucket-c71387db.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_86">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Fill the bucket with water well above the barrel connector, check for leaks
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_87">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_90">
+        <div>
+         <div>
+          <p>
+           If there are no leaks the Hempy bucket is ready. Thread the 1/2" strainer into the barrel connector from the inside and attach the washing machine hose with its 90-degree connector facing down.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_91">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_94">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/13-preparing-the-bucket-7428f9cf.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_96">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Installed strainer to keep the perlite from flowing out
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_99">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/14-preparing-the-bucket-94ae20e3.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_101">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Strainer at the bottom of the bucket
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_102">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_105">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/15-preparing-the-bucket-b06de9b1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_107">
+        <div>
+         <div>
+          <div id="h.ql53ge9m7nud">
+          </div>
+          <h2 id="h.ql53ge9m7nud_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ql53ge9m7nud">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy bucket ready for action
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_92">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_89">
+        <div>
+         <div>
+          <div id="h.dgl5fzlaz8sz">
+          </div>
+          <h2 id="h.dgl5fzlaz8sz_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dgl5fzlaz8sz">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Irrigation mounting points
+           </div>
+          </h2>
+          <p>
+           If you decide to install the automatic
+           <a href="irrigation.html">
+            irrigation
+           </a>
+           system as well, you will need to drill two additional holes at the top rim of the bucket. These holes will have zip-ties routed through them to secure the hose splitter for the drip stakes.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2f44bc29145fcc09_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2f44bc29145fcc09_4">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/bucket/16-irrigation-mounting-points-04e0083d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2f44bc29145fcc09_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2f44bc29145fcc09_3">
+        <div>
+         <div>
+          <p>
+           Move on to the
+           <a href="grow-medium.html">
+            Grow medium
+           </a>
+           chapter to prepare the coco coir - perlite mix that goes into the Hempy bucket.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/hempy-bucket/bucket/17-irrigation-mounting-points-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/hempy-bucket/bucket/18-irrigation-mounting-points-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/bucket/19-irrigation-mounting-points-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/bucket/20-irrigation-mounting-points-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/bucket/21-irrigation-mounting-points-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/hempy-bucket/bucket/22-irrigation-mounting-points-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/hempy-bucket/bucket/23-irrigation-mounting-points-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1752 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Dashboards</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="installation.html" class="nav-link">Installation</a></li><li><a href="add-ons.html" class="nav-link">Add-ons</a></li><li><a href="dashboards.html" class="nav-link active">Dashboards</a></li><li><a href="router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Dashboards</h1>
+            </div>
+            <section id="h.65eccd5ec9349e1d_262">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_258">
+        <div>
+         <div>
+          <div id="h.da3o1e1hn93d">
+          </div>
+          <h1 id="h.da3o1e1hn93d_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.da3o1e1hn93d">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Dashboards
+           </div>
+          </h1>
+          <p>
+           In this chapter, we are going to import the data processing logic and dashboards for the Gbox420 automation. This chapter assumes you already
+           <a href="installation.html">
+            installed Home Assistant OS
+           </a>
+           and the
+           <a href="add-ons.html">
+            required add-ons
+           </a>
+           .  You can download the latest dashboards from the
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/HomeAssistant">
+            HomeAssistant folder on GitHub
+           </a>
+           .
+          </p>
+          <p>
+           There are three main parts:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/Node-REDFlow.json">
+              Node-RED flow
+             </a>
+             : This contains the data processing logic and a control interface for the Gbox420 sketch. Communicates with the
+             <a href="../esp-link.html">
+              ESP-link firmware
+             </a>
+             over MQTT and is responsible for relaying sensor readings to Home Assistant.
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/GrafanaDashboard.json">
+              Grafana dashboard
+             </a>
+             : Displays the current status and a historical overview of sensor readings
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/HomeAssistantLovelaceDashboard">
+              Home Assistant Lovelace dashboard
+             </a>
+             : The main dashboard that ties all the components together in Home Assistant, a "dashboard for other dashboards"
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.4a8c100106058d5f_35">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4a8c100106058d5f_36">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.4a8c100106058d5f_8">
+        <div>
+         <div>
+          <div>
+           <a href="#h.h3odpqngf0yy">
+            Node-RED Flow
+           </a>
+          </div>
+          <div>
+           <a href="#h.r87fgserjgmg">
+            Connecting to MQTT broker
+           </a>
+          </div>
+          <div>
+           <a href="#h.uz5zn8py95ld">
+            Email authorization
+           </a>
+          </div>
+          <div>
+           <a href="#h.c9w59288d5c">
+            Deploying the Gbox420 flow
+           </a>
+          </div>
+          <div>
+           <a href="#h.m4lco1h1ji5w">
+            Database cleanup
+           </a>
+          </div>
+          <div>
+           <a href="#h.jalozxfa4jgf">
+            Grafana dashboard
+           </a>
+          </div>
+          <div>
+           <a href="#h.q9xqzmv8lvlc">
+            Home Assistant Lovelace Dashboard
+           </a>
+          </div>
+          <div>
+           <a href="#h.o3l5rb3dxrwo">
+            Interactive dashboard
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.4a8c100106058d5f_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4a8c100106058d5f_3">
+        <div>
+         <div>
+          <div id="h.h3odpqngf0yy">
+          </div>
+          <h1 id="h.h3odpqngf0yy_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.h3odpqngf0yy">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Node-RED Flow
+           </div>
+          </h1>
+          <p>
+           Node-RED is a visual programming interface for creating data processing logic called Flows. This is the "brain" of the automation that handles receiving and storing sensor readings in a database, checking alerts, and displaying interactive dashboards. ( The Gbox420 Arduino modules are still fully autonomous and do not need Node-RED to operate).
+           <br/>
+           Node-RED is installed as an
+           <a href="add-ons.html#h.pzcidd2epv8e">
+            Add-on to Home Assistant
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65eccd5ec9349e1d_243">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_263">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/01-node-red-flow-eb83c0db.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_255">
+        <div>
+         <div>
+          <div id="h.we7sgfnog4eu">
+          </div>
+          <h2 id="h.we7sgfnog4eu_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.we7sgfnog4eu">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Gbox420 Node-RED dashboard
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_257">
+        <div>
+         <div>
+          <p>
+           Interface for controlling the Gbox420 sketch
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_246">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/02-gbox420-node-red-dashboard-b0942f60.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_248">
+        <div>
+         <div>
+          <div id="h.9s8ez6tkzqtv">
+          </div>
+          <h2 id="h.9s8ez6tkzqtv_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.9s8ez6tkzqtv">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Gbox420 Flow
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_250">
+        <div>
+         <div>
+          <p>
+           Data processing logic, communicates with the Gbox420 sketch over MQTT
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1adf2b3cdab83442_91">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_141">
+        <div>
+         <div>
+          <p>
+           Node-RED has its own built-in Add-on store called Palette where you can install new Nodes. The Gbox420 flow requires the following nodes:
+          </p>
+          <ul>
+           <li>
+            <p>
+             node-red-contrib-deglitch
+            </p>
+           </li>
+           <li>
+            <p>
+             node-red-contrib-ui-level
+            </p>
+           </li>
+           <li>
+            <p>
+             node-red-contrib-tableify
+            </p>
+           </li>
+          </ul>
+          <p>
+           Install the nodes from Node-RED - Hamburger menu on the top right - Manage palette - Palette - Install tab:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_136">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/03-gbox420-flow-69bb8558.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_150">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/04-gbox420-flow-081bca4e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_116">
+        <div>
+         <div>
+          <p>
+           Once you installed all required add-ons it is best to restart Node-RED from Supervisor - Dashboard - Node-RED - RESTART.
+          </p>
+          <p>
+           Import the
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/Node-REDFlow.json">
+            Node-RED flow.json
+           </a>
+           from Node-RED - Hamburger menu on the top right - Import menu, by clicking the select a file to import button and importing to a new flow.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_121">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/05-gbox420-flow-d916ce10.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_126">
+        <div>
+         <div>
+          <p>
+           Navigate to the new tab called Gbox420.
+          </p>
+          <div id="h.r87fgserjgmg">
+          </div>
+          <h3 id="h.r87fgserjgmg_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.r87fgserjgmg">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Connecting to MQTT broker
+           </div>
+          </h3>
+          <p>
+           Double click the first node on the top left called Gbox420/ which is an mqtt in node that connects to the MQTT broker hosted by Home Assistant and subscribes to messages from the ESP-link on the Gbox420/ topic.
+          </p>
+          <p>
+           In the Edit menu modify the Local Mosquitto MQTT server settings:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_164">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/06-connecting-to-mqtt-broker-f599e155.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_173">
+        <div>
+         <div>
+          <p>
+           On the Security tab enter your
+           <a href="add-ons.html#h.qy4kqaep6p7m">
+            Home Assistant credentials
+           </a>
+           and click Update:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_169">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/07-connecting-to-mqtt-broker-f270f487.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_332">
+        <div>
+         <div>
+          <div id="h.uz5zn8py95ld">
+          </div>
+          <h3 id="h.uz5zn8py95ld_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.uz5zn8py95ld">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Email authorization
+           </div>
+          </h3>
+          <p>
+           Node-RED sends emails when a sensor reading is outside an acceptable range. You can use any SMTP server, in this example I'm going to use Google Gmail's SMTP function. For this you need to create an
+           <a href="https://myaccount.google.com/apppasswords">
+            App password in your Google Account
+           </a>
+           :
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_365">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/08-email-authorization-b8d13dcb.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_370">
+        <div>
+         <div>
+          <p>
+           Find the email node (top right of the Gbox420 flow) and update the To, UserID and Password fields to match your Google email address + App password.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_337">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/09-email-authorization-40284d55.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_180">
+        <div>
+         <div>
+          <div id="h.c9w59288d5c">
+          </div>
+          <h3 id="h.c9w59288d5c_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.c9w59288d5c">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Deploying the Gbox420 flow
+           </div>
+          </h3>
+          <p>
+           Enable the Debug output and Deploy the Flow:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_184">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/10-deploying-the-gbox420-flow-a77a3d5f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_191">
+        <div>
+         <div>
+          <p>
+           After deploying the changes the Gbox420/ mqtt in node should get connected to the
+           <a href="add-ons.html#h.k758vaye3ct5">
+            Mosquitto MQTT broker
+           </a>
+           . To verify incoming messages open the Debug log using the Bug icon on the top right side. It should capture two messages with a JSON payload every five seconds:
+          </p>
+          <ul>
+           <li>
+            <p>
+             EventLog: Text output of the last few events
+            </p>
+           </li>
+           <li>
+            <p>
+             Log:  Sensor readings grouped by the sensor name
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_206">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/11-deploying-the-gbox420-flow-23dbcafe.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1bc7af39b0ce3b57_36">
+        <div>
+         <div>
+          <div id="h.m4lco1h1ji5w">
+          </div>
+          <h2 id="h.m4lco1h1ji5w_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.m4lco1h1ji5w">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Database cleanup
+           </div>
+          </h2>
+          <p>
+           Add  to
+           <a href="https://www.home-assistant.io/docs/configuration/">
+            HA configuration.yaml
+           </a>
+           :
+           <br/>
+           <br/>
+           recorder:
+          </p>
+          <p>
+           commit_interval: 300  # Save to database every 5 minutes
+          </p>
+          <p>
+           purge_keep_days: 7  # Keep 7 days of data
+          </p>
+          <p>
+           auto_purge: true  # Purge old data automatically
+          </p>
+          <p>
+           include:
+          </p>
+          <p>
+           entity_globs:
+          </p>
+          <p>
+           - gbox420_*  # Only include entities starting with gbox420_b
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           The Main module reports its status every 5 seconds by default, to the Dashboard. Storing each report in the database would cause slowdowns where the Dashboard graphs take a long time to load.s This page has been taken down for viewing. This is due to its violation of the
+           <a href="https://support.google.com/drive/answer/2450387">
+            terms of service
+           </a>
+           or
+           <a href="https://support.google.com/docs/answer/148505?rd=1">
+            program policies
+           </a>
+           . The content is blocked from being served to users. page has been taken down for viewing. This is due to its violation of the
+           <a href="https://support.google.com/drive/answer/2450387">
+            terms of service
+           </a>
+           or
+           <a href="https://support.google.com/docs/answer/148505?rd=1">
+            program policies
+           </a>
+           . The content is blocked from being served to users.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65358e7cfd7a7f2e_123">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_120">
+        <div>
+         <div>
+          <div id="h.jalozxfa4jgf">
+          </div>
+          <h1 id="h.jalozxfa4jgf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.jalozxfa4jgf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Grafana dashboard
+           </div>
+          </h1>
+          <p>
+           Grafana is installed as an
+           <a href="add-ons.html#h.1l39kl3x5a68">
+            Add-on to Home Assistant
+           </a>
+           , during the installation we already connected Grafana to the InfluxDB data source, and Grafana allows anonymous access on a local network on port 3000. In this section, we will import the dashboard to display the data fetched from the database.
+          </p>
+          <p>
+           Navigate to Grafana - Dashboards - New, and click the Import button:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2b16b6f069a13735_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/12-grafana-dashboard-ed0b8a49.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7b86f4079ec71974_5">
+        <div>
+         <div>
+          <p>
+           Select the
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/GrafanaDashboard.json">
+            GrafanaDashboard.json file downloaded from GitHub
+           </a>
+           and import it as Gbox420:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7b86f4079ec71974_10">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/13-grafana-dashboard-ff6d8ade.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7b86f4079ec71974_15">
+        <div>
+         <div>
+          <p>
+           Once the dashboard is imported click the Share dashboard on panel icon:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2b16b6f069a13735_5">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/14-grafana-dashboard-4ed16565.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7b86f4079ec71974_30">
+        <div>
+         <div>
+          <p>
+           Copy the Link URL:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.531a2b626c21cbc0_174">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/15-grafana-dashboard-c29b4199.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7b86f4079ec71974_40">
+        <div>
+         <div>
+          <p>
+           We are going to make a few changes to the link:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Use the DuckDNS domain instead of an IP
+            </p>
+           </li>
+           <li>
+            <p>
+             Pass query parameters like Refresh frequency,  preferred dashboard layout, and a dynamic to-from range
+            </p>
+           </li>
+          </ul>
+          <p>
+           Original link:
+           <br/>
+           https://192.168.9.100:8123/api/hassio_ingress/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/d/x84g-i9Gz/gbox420?orgId=1&amp;refresh=5s&amp;from=1621428739106&amp;to=1622033539106
+          </p>
+          <p>
+           Updated link:
+          </p>
+          <p>
+           <a href="https://growboxguy.duckdns.org:8123/api/hassio_ingress/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/d/x84g-i9Gz/gbox420?orgId=1&amp;refresh=5s&amp;kiosk=tv&amp;from=now-7d&amp;to=now">
+            https://growboxguy.duckdns.org:8123/api/hassio_ingress/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/d/x84g-i9Gz/gbox420?orgId=1
+           </a>
+           &amp;refresh=5s&amp;from=now-7d&amp;to=now&amp;kiosk=tv&amp;theme=dark
+          </p>
+          <p>
+           For now, store the updated link, we will need it in the next step during the Lovelace Dashboard setup.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65358e7cfd7a7f2e_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_0">
+        <div>
+         <div>
+          <div id="h.q9xqzmv8lvlc">
+          </div>
+          <h1 id="h.q9xqzmv8lvlc_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.q9xqzmv8lvlc">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Home Assistant Lovelace Dashboard
+           </div>
+          </h1>
+          <p>
+           Home Assistant manages the default Overview
+           <a href="https://www.home-assistant.io/lovelace/">
+            Lovelace dashboard
+           </a>
+           that by default shows all entities grouped into types. Node-RED supports creating
+           <a href="https://www.home-assistant.io/integrations/sensor">
+            Sensor
+           </a>
+           ,
+           <a href="https://www.home-assistant.io/integrations/switch/">
+            Switch
+           </a>
+           , and
+           <a href="https://www.home-assistant.io/integrations/binary_sensor/">
+            Binary sensor
+           </a>
+           entity types, and as soon the Gbox420 Flow receives an MQTT message it will create/update entities starting with the Gbox420 prefix.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_18">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/16-home-assistant-lovelace-dashboard-24d6ef8f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_13">
+        <div>
+         <div>
+          <p>
+           The Gbox420 has its
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/HomeAssistantLovelaceDashboard">
+            own Lovelace dashboard
+           </a>
+           , add it from Settings - Dashboards using the Add dashboard button:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_23">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/17-home-assistant-lovelace-dashboard-2fb6afa0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65358e7cfd7a7f2e_36">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_32">
+        <div>
+         <div>
+          <p>
+           Create a New dashboard:
+          </p>
+          <p>
+           Title: Gbox420
+          </p>
+          <p>
+           Icon: mdi:leaf-maple
+          </p>
+          <p>
+           URL: lovelace-gbox420
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_46">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/18-home-assistant-lovelace-dashboard-daf4abb1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_56">
+        <div>
+         <div>
+          <p>
+           Switch to the new Gbox420 dashboard and select the ... menu - Edit Dashboard option. Check the Start with an empty dashboard option and take control of the dashboard:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_67">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/19-home-assistant-lovelace-dashboard-d03514be.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_77">
+        <div>
+         <div>
+          <p>
+           On the now editable blank dashboard select the ... menu and Raw configuration editor:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_72">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/20-home-assistant-lovelace-dashboard-e4c19350.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_84">
+        <div>
+         <div>
+          <p>
+           Paste in the content of the
+           <a href="https://raw.githubusercontent.com/growboxguy/Gbox420/master/HomeAssistant/HomeAssistantLovelaceDashboard">
+            Gbox420 Lovelace Dashboard
+           </a>
+           , overwriting everything in the original configuration. Replace the following entries:
+          </p>
+          <ul>
+           <li>
+            <p>
+             growboxguy.duckdns.org to &lt;YOURDOMAIN&gt;.duckdns.org
+            </p>
+           </li>
+           <li>
+            <p>
+             Enter your own spreadsheets ID (only if you are using the
+             <a href="../esp-link/logging.html">
+              Google App Script logging
+             </a>
+             along Home Assistant)
+            </p>
+           </li>
+          </ul>
+          <p>
+           Save and exit the dashboard editor:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2b16b6f069a13735_14">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/21-home-assistant-lovelace-dashboard-a19de06b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_104">
+        <div>
+         <div>
+          <p>
+           The Gbox420 dashboard should now display four tabs:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Grafana dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             Node-RED dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             Lovelace dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             Google Sheets Log (optional)
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65358e7cfd7a7f2e_115">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/22-home-assistant-lovelace-dashboard-313869e2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1bc7af39b0ce3b57_46">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1bc7af39b0ce3b57_43">
+        <div>
+         <div>
+          <div id="h.o3l5rb3dxrwo">
+          </div>
+          <h2 id="h.o3l5rb3dxrwo_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.o3l5rb3dxrwo">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Interactive dashboard
+           </div>
+          </h2>
+          <p>
+           You can make the dashboard interactive with the help of
+           <a href="https://www.hacs.xyz/docs/use/download/download/#to-download-hacs">
+            HACS
+           </a>
+           and the following repositories:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-card-mod">
+              card-mod
+             </a>
+             : Allows you to apply CSS styles to various elements of the Home Assistant Dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-slider-entity-row">
+              slider-entity-row
+             </a>
+             :  Add a slider to rows in lovelace
+             <a href="https://www.home-assistant.io/lovelace/entities/">
+              entities
+             </a>
+             cards.
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/benct/lovelace-multiple-entity-row">
+              multiple-entity-row
+             </a>
+             :  Show multiple entity states, attributes and icons on entity rows in Home Assistant's Dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-fold-entity-row">
+              fold-entity-row:
+             </a>
+             Fold away and hide rows in lovelace
+             <a href="https://www.home-assistant.io/lovelace/entities/">
+              entities
+             </a>
+             cards
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/custom-cards/stack-in-card">
+              stack-in-card
+             </a>
+             :   Allows to group multiple cards into one card
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/junkfix/numberbox-card">
+              numberbox-card
+             </a>
+             : NumberBox for input sliders and number entities
+            </p>
+           </li>
+          </ul>
+          <p>
+           <br/>
+           You'll also need to copy
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/HomeAssistant/automations_main.yaml">
+            automation_main.yaml
+           </a>
+           to Home Assistant's config folder, and include it in
+           <a href="https://www.home-assistant.io/docs/configuration/">
+            configuration.yaml
+           </a>
+           using:
+           <br/>
+           automation second: !include automations_main.yaml
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1bc7af39b0ce3b57_51">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1bc7af39b0ce3b57_48">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/23-interactive-dashboard-42324072.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1bc7af39b0ce3b57_52">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/24-interactive-dashboard-cfc38f0a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1bc7af39b0ce3b57_58">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1bc7af39b0ce3b57_38">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/dashboards/25-interactive-dashboard-f8c2bb02.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/home-assistant/dashboards/26-interactive-dashboard-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/home-assistant/dashboards/27-interactive-dashboard-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/home-assistant/dashboards/28-interactive-dashboard-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/home-assistant/dashboards/29-interactive-dashboard-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/home-assistant/dashboards/30-interactive-dashboard-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/home-assistant/dashboards/31-interactive-dashboard-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/home-assistant/dashboards/32-interactive-dashboard-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

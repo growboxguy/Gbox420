@@ -1,0 +1,1947 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Announcements</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link active">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Announcements</h1>
+            </div>
+            <section id="h.8408c30679758b9_27">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.8408c30679758b9_24">
+        <div>
+         <div>
+          <div id="h.cf60rdn6knpn">
+          </div>
+          <h1 id="h.cf60rdn6knpn_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.cf60rdn6knpn">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Ongoing changes
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1c71e801f6382bfc_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1c71e801f6382bfc_10">
+        <div>
+         <div>
+          <div id="h.oym6pfpwkvns">
+          </div>
+          <h2 id="h.oym6pfpwkvns_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.oym6pfpwkvns">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Gate opener using ESPHome on a Raspberry Pi Pico W
+           </div>
+          </h2>
+          <p>
+           Recently, I needed a way to open an automatic gate. I used a Raspberry Pi Pico W along with a relay to simulate a 1-second button press, which triggers the gate motor to start or stop. I'm documenting the setup here:
+           <a href="esphome/esphome_gate.html">
+            https://sites.google.com/site/growboxguy/esphome/esphome_gate
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c71e801f6382bfc_13">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/01-gate-opener-using-esphome-on-a-raspberry-pi-pico-w-1abe74a3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5736d57c4d09f00a_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5736d57c4d09f00a_3">
+        <div>
+         <div>
+          <div id="h.1fbzuv5xggsy">
+          </div>
+          <h2 id="h.1fbzuv5xggsy_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1fbzuv5xggsy">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            New Hempy module using ESPHome on a Raspberry Pi Pico W
+           </div>
+          </h2>
+          <p>
+           With the Pico W’s built-in WiFi, each module connects directly to Home Assistant, removing the need for the Main module
+          </p>
+          <p>
+           I'll keep track of the progress here:
+           <a href="esphome/esphome_hempy.html">
+            https://sites.google.com/site/growboxguy/esphome/esphome_hempy
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5736d57c4d09f00a_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/02-new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w-26e5e6ac.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6460cc1fa2bd1ff8_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6460cc1fa2bd1ff8_0">
+        <div>
+         <div>
+          <div id="h.fvkwdsi16hay">
+          </div>
+          <h1 id="h.fvkwdsi16hay_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.fvkwdsi16hay">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Recent changes
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.512c47e692181790_64">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.59defa2301dfdd16_3">
+        <div>
+         <div>
+          <div id="h.bid7li7iceh7">
+          </div>
+          <h2 id="h.bid7li7iceh7_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.bid7li7iceh7">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Interactive Home Assistant dashboard for the Main module
+           </div>
+          </h2>
+          <p>
+           Using HACS (
+           <a href="https://www.hacs.xyz/docs/use/">
+            Home Assistant Community Store
+           </a>
+           ) and the
+           <a href="https://github.com/benct/lovelace-multiple-entity-row">
+            multiple-entity-row
+           </a>
+           custom card, I'm developing a new native Home Assistant dashboard for the Main module. The dashboard features interactive buttons that directly trigger MQTT commands. Node-RED is still required to parse the JSON reports from the Main module into individual sensor readings.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.135fece83d9f22f3_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/03-interactive-home-assistant-dashboard-for-the-main-module-ba50f27f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1c71e801f6382bfc_18">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.135fece83d9f22f3_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/04-interactive-home-assistant-dashboard-for-the-main-module-be5468a2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.135fece83d9f22f3_18">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/05-interactive-home-assistant-dashboard-for-the-main-module-fdf69390.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.8408c30679758b9_12">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.8408c30679758b9_17">
+        <div>
+         <div>
+          <div id="h.1liiz524qm7b">
+          </div>
+          <h2 id="h.1liiz524qm7b_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1liiz524qm7b">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Moved waste reservoir weight sensor
+           </div>
+          </h2>
+          <p>
+           Due to memory limitations on the Hempy module, the waste reservoir weight sensor has been relocated to the Reservoir module. The Hempy module now features updated watering logic that exclusively relies on the bucket weight sensor to calculate the amount of water drained during watering.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.68330a9b401cc743_2">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.68330a9b401cc743_5">
+        <div>
+         <div>
+          <div id="h.x97slwr9d4ox">
+          </div>
+          <h2 id="h.x97slwr9d4ox_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.x97slwr9d4ox">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Aeroponics update
+           </div>
+          </h2>
+          <p>
+           I recently combined the Spray and Bypass solenoids to a single assembly and updated the misting loop to quick-connect fittings.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.18eba613cb7a16ce_64">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.18eba613cb7a16ce_60">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/06-aeroponics-update-6d023c76.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.18eba613cb7a16ce_49">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/07-aeroponics-update-28da87dd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_43">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/08-aeroponics-update-84d5a7bf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.18eba613cb7a16ce_80">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.18eba613cb7a16ce_81">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/09-aeroponics-update-13628a91.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_56">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/10-aeroponics-update-21335dfa.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.61efab153a86ba33_42">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.61efab153a86ba33_39">
+        <div>
+         <div>
+          <div id="h.56sbug7vi33g">
+          </div>
+          <h2 id="h.56sbug7vi33g_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.56sbug7vi33g">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="home-assistant.html">
+             Home Assistant
+            </a>
+           </div>
+          </h2>
+          <p>
+           This idea to use Home Assistant came from one of you guys and I love it. Home Assistant OS is designed to be the central system for smart homes with a focus on local control and privacy. It is a Linux server with a web interface running on your local network with Add-ons for services like Adblocking, hosting a Database/Web/DNS/MQTT/VPN server, displaying
+           <a href="https://grafana.com/">
+            Grafana
+           </a>
+           dashboards, and processing data using
+           <a href="https://nodered.org/">
+            Node-RED
+           </a>
+           .
+          </p>
+          <br/>
+          <p>
+           Home Assistant Supervised - Add-ons
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7cce3a70c23dcc5b_10">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/11-home-assistant-1d686e2c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_53">
+        <div>
+         <div>
+          <p>
+           Grafana dashboard
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7cce3a70c23dcc5b_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/12-home-assistant-8b9c44ec.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_48">
+        <div>
+         <div>
+          <p>
+           Node-RED flow: Logic that controls data processing / displaying the dashboard
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_103">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/13-home-assistant-f97cc836.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_98">
+        <div>
+         <div>
+          <p>
+           Node-RED dashboard For controlling the Gbox420 Arduino modules
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_77">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/14-home-assistant-6318a780.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_73">
+        <div>
+         <div>
+          <p>
+           Home Assistant entities Current status of each sensor entity reported by the Gbox420 Main module. Created and updated by Node-RED.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.61efab153a86ba33_83">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/15-home-assistant-8dc406a2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6460cc1fa2bd1ff8_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.8408c30679758b9_11">
+        <div>
+         <div>
+          <div id="h.75fwnfzgbs4t">
+          </div>
+          <h2 id="h.75fwnfzgbs4t_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.75fwnfzgbs4t">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            MQTT and Node-RED support
+           </div>
+          </h2>
+          <p>
+           The latest release of the Gbox420 sketch now supports publishing sensor readings to MQTT and reacting to commands received through an MQTT subscription. This allows IoT applications to interact with the grow box.
+          </p>
+          <p>
+           One example is a custom dashboard using Node-RED:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6e070fc726000186_6">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/16-mqtt-and-node-red-support-21bb019b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6bdf101a2d034ce9_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6bdf101a2d034ce9_3">
+        <div>
+         <div>
+          <div id="h.m3osi7rquy5n">
+          </div>
+          <h2 id="h.m3osi7rquy5n_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.m3osi7rquy5n">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Migrating to a grow tent
+           </div>
+          </h2>
+          <p>
+           After many years I'm letting go of the idea of using a wardrobe as the base of the grow operation and moving every component to a 100x100x200cm / 40x40x78inch grow tent.  You can find my virtual showroom for the migration in the SketchUp 3D Warehouse:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_18">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_21">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/17-migrating-to-a-grow-tent-d31b0cfe.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_24">
+        <div>
+         <div>
+          <div id="h.w0nk3yot6fhc">
+          </div>
+          <h3 id="h.w0nk3yot6fhc_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.w0nk3yot6fhc">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            SketchUp 3D Warehouse:
+            <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+             Gbox420 - ShowRoom
+            </a>
+           </div>
+          </h3>
+          <p>
+           Or visit the
+           <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+           </a>
+           page and download the entire project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_27">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3c4fa1fa23172c8c_60">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/18-sketchup-3d-warehouse-gbox420-showroom-908edd85.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3c4fa1fa23172c8c_55">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/19-sketchup-3d-warehouse-gbox420-showroom-a3084cdb.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6e070fc726000186_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6e070fc726000186_3">
+        <div>
+         <div>
+          <div id="h.mwfwf5x9y1k9">
+          </div>
+          <h2 id="h.mwfwf5x9y1k9_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.mwfwf5x9y1k9">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            New Hempy Bucket UI and watering logic
+           </div>
+          </h2>
+          <p>
+           Weight-based watering now displays the measured Wet weight and the calculated Dry Weight for the next watering. Check out the
+           <a href="hempy-bucket.html#h.ltz42s7x7p8">
+            Overview of the new watering logic here.
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6e070fc726000186_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/20-new-hempy-bucket-ui-and-watering-logic-1065bfcc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_586">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_45">
+        <div>
+         <div>
+          <div id="h.reoh4xtcs5sh">
+          </div>
+          <h2 id="h.reoh4xtcs5sh_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.reoh4xtcs5sh">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Migrated the Hempy and Aero modules to finite-state machine logic
+           </div>
+          </h2>
+          <p>
+           Instead of having a jungle of if-else conditions to track the state of each module, I'm now using the
+           <a href="https://en.wikipedia.org/wiki/Finite-state_machine">
+            Finite-state machine
+           </a>
+           concept where the modules have predefined states represented by
+           <a href="https://www.geeksforgeeks.org/enum-classes-in-c-and-their-advantage-over-enum-datatype/#:~:text=C%2B%2B11%20has%20introduced,class%20keyword%20after%20enum%20keyword.">
+            Enum classes
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.19f64274eca99f6c_16">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/21-migrated-the-hempy-and-aero-modules-to-finite-state-machine-62f0d779.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.19f64274eca99f6c_4">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/22-migrated-the-hempy-and-aero-modules-to-finite-state-machine-fc507110.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.19f64274eca99f6c_6">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/23-migrated-the-hempy-and-aero-modules-to-finite-state-machine-6291c51b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2585cfe9d006c561_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7c72ca6455f6f832_3">
+        <div>
+         <div>
+          <div id="h.oxl8b5tin1h0">
+          </div>
+          <h2 id="h.oxl8b5tin1h0_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.oxl8b5tin1h0">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="hempy-bucket/irrigation.html">
+             Hempy bucket - Irrigation update
+            </a>
+           </div>
+          </h2>
+          <p>
+           Replaced the drip lines with drip spikes and updated the pumps to 12V - 2A diaphragm pumps.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.26fafddb689129c6_17">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/24-hempy-bucket-irrigation-update-b9329c07.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7c72ca6455f6f832_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/25-hempy-bucket-irrigation-update-3e8ec1ac.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.77ce2b479c281a5e_17">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.77ce2b479c281a5e_14">
+        <div>
+         <div>
+          <div id="h.smenxssygquq">
+          </div>
+          <h2 id="h.smenxssygquq_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.smenxssygquq">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="power-and-ups.html">
+             Car battery UPS
+            </a>
+           </div>
+          </h2>
+          <p>
+           I finally installed an Uninterruptible Power Supply to power all DC equipment in the grow tent. I opted for an old 400VA UPS with broken batteries and hooked up a car battery to it. It should be able to power the Arduino automation, Aeroponics, and the Hempy pumps for 24 hours after losing AC power. This was especially crucial with Aeroponics where plants die in a matter of hours without regular watering. This also meant upgrading to a 180W - 12V DC power supply to power every DC component from the same source.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.77ce2b479c281a5e_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.77ce2b479c281a5e_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/26-car-battery-ups-695be8b8.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.77ce2b479c281a5e_7">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/27-car-battery-ups-e9b0640c.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.77ce2b479c281a5e_18">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.77ce2b479c281a5e_4">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/28-car-battery-ups-5e7a0635.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_582">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_585">
+        <div>
+         <div>
+          <div id="h.w3sa786cdkmg">
+          </div>
+          <h2 id="h.w3sa786cdkmg_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.w3sa786cdkmg">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Spray duration tweaks
+           </div>
+          </h2>
+          <p>
+           Added a new thread to the Aeroponics module that runs every 0.1 seconds to check if it is time to stop spraying. Before this tweak, the spraying could continue up to 1 second longer than scheduled. I captured several spray cycles using an oscilloscope to demonstrate this. Check out the difference of the spray solenoid ON time (HIGH signal) when the spray duration is set to 1 second. Notice that before the tweak the spray could run for up to 2 seconds:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_56">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_71">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/29-spray-duration-tweaks-0e6f55ab.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.26fafddb689129c6_61">
+        <div>
+         <div>
+          <div id="h.qz1mqb5topar">
+          </div>
+          <h2 id="h.qz1mqb5topar_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.qz1mqb5topar">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Before spray interval tweaks
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_72">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/30-before-spray-interval-tweaks-a60cc9a3.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.26fafddb689129c6_68">
+        <div>
+         <div>
+          <div id="h.pygi7f2u5j8u">
+          </div>
+          <h2 id="h.pygi7f2u5j8u_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.pygi7f2u5j8u">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            After spray interval tweaks
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_44">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_47">
+        <div>
+         <div>
+          <div id="h.hsi29pp34w48">
+          </div>
+          <h2 id="h.hsi29pp34w48_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.hsi29pp34w48">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            PWM pump speed control
+           </div>
+          </h2>
+          <p>
+           Adjusting the pump motor speed is now possible using the Hempy and Aeroponics modules using Transistor-based relays.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_39">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_36">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/31-pwm-pump-speed-control-d6f9f5e4.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.19f64274eca99f6c_18">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/32-pwm-pump-speed-control-35de5981.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.15622e514045ea28_26">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.15622e514045ea28_29">
+        <div>
+         <div>
+          <div id="h.ifvidmu7x2">
+          </div>
+          <h2 id="h.ifvidmu7x2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ifvidmu7x2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Aeroponics - Day and Night spray interval
+           </div>
+          </h2>
+          <p>
+           Now you can define different spray intervals for when the lights are ON and when they are OFF. The current state is determined by the state of the lights and the light sensor feedback. If any of the lights are on OR the light sensor detects light the Main module signals to the Aeroponics module to enable Day mode, in darkness the Night interval is applied.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_35">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_32">
+        <div>
+         <div>
+          <div>
+           <img src="images/announcements/33-aeroponics-day-and-night-spray-interval-a8bb820e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.63bed3286836e40_35">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.63bed3286836e40_38">
+        <div>
+         <div>
+          <div id="h.ok8yqksi61rh">
+          </div>
+          <h2 id="h.ok8yqksi61rh_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ok8yqksi61rh">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Lights - Fade in/out option when turning the lights ON/OFF
+           </div>
+          </h2>
+          <p>
+           With Fade in/out enabled the lights slowly transition from ON to OFF and from OFF to ON state using PWM dimming. On the Gbox420 interface now you can set the brightness increase/decrease rate in 1% increments, and how often to make a change in seconds.
+          </p>
+          <p>
+           PS: Pressing the ON or OFF button a second time instantly changes the light state and skips the fading part.
+          </p>
+          <p>
+           Feature removed, plants do not need a slow transition of light:
+           <a href="https://youtu.be/ID9rE5JewVg?t=1678">
+            https://youtu.be/ID9rE5JewVg?t=1678
+           </a>
+           <br/>
+           I highly recommend watching the entire video, but the key point regarding the unnecessary fade-in and out is at the 27:58 timestamp.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.26fafddb689129c6_43">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.26fafddb689129c6_40">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/ID9rE5JewVg?embed_config=%7B%22enc%22:%22AR6je-kDav2q7d4mEG1BNbS-llG2qyW9Vm6bMGlf6CaCfqvuH_HJGk0SNZex64nOmkmcmDXMpJNJKZYtCTLhPgOE8toHpSblNkhdbuuel5MDLNdxqWL-oI4oZbF_QBGgIjX3hoUBfe1OgIJjq92Yr732ZkUanu7lfttZOh4uxPW1gUhL73p3smvUbX5N-uQ1CtwC1p8FOa5ezhkeTO16dUvDY3lkIfVjc9D-70ra8v7KQQpjo54xnj65gyWkNLXV7WUj99QXtTKeHFc_jKD-eCX8ngchm9TZs60s-DImRVwrejVG7BGi2B7zKIe3uNi21oS02vXsoI0z1xc4oEvliMXgGh_kV7y63KJXNsbzMkIZPQ%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2a08e0d39d9bc061_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2a08e0d39d9bc061_4">
+        <div>
+         <div>
+          <p>
+           Another recommended video is:
+           <br/>
+           <a href="https://www.youtube.com/watch?v=JwtkHxv_3pU">
+            Maximizing Cannabis Yields with Dr. Bruce Bugbee
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/announcements/34-lights-fade-in-out-option-when-turning-the-lights-on-off-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/announcements/35-lights-fade-in-out-option-when-turning-the-lights-on-off-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/announcements/36-lights-fade-in-out-option-when-turning-the-lights-on-off-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/announcements/37-lights-fade-in-out-option-when-turning-the-lights-on-off-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/announcements/38-lights-fade-in-out-option-when-turning-the-lights-on-off-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/announcements/39-lights-fade-in-out-option-when-turning-the-lights-on-off-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/announcements/40-lights-fade-in-out-option-when-turning-the-lights-on-off-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

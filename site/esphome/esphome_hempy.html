@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Hempy</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome_hempy.html" class="nav-link active">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Hempy</h1>
+            </div>
+            <section id="h.212b936199558f37_13">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.212b936199558f37_16">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/01-esphome-esphome_hempy-dd3f0905.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.212b936199558f37_19">
+        <div>
+         <div>
+          <p>
+           This section is under development
+           <br/>
+           GitHub :
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
+            https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.59defa2301dfdd16_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.59defa2301dfdd16_8">
+        <div>
+         <div>
+          <div id="h.261n9kqm9378">
+          </div>
+          <h1 id="h.261n9kqm9378_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.261n9kqm9378">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Raspberry Pi Pico W - Hempy module
+           </div>
+          </h1>
+          <p>
+           The new generation of Gbox420 Hempy module, which runs on Pico Raspberry W with the help of
+           <a href="https://esphome.io/guides/getting_started_hassio.html">
+            Home Assistant and ESPHome
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.59defa2301dfdd16_10">
+        <div>
+         <div>
+          <p>
+           Goals:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Port the Hempy module to Raspberry Pi Pico W with
+               <a href="https://esphome.io/index.html">
+                ESPHome
+               </a>
+               and
+               <a href="https://www.home-assistant.io/">
+                Home Assistant OS
+               </a>
+               ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Develop an ESPHome component for
+               <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/components/hempy">
+                Hempy Bucket watering logic
+               </a>
+               ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Enable direct Wi-Fi communication with Home Assistant via ESPHome (no MQTT dependency) ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Utilize a single weight platform to monitor bucket weight and calculate water drainage into the waste reservoir ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Wireless updates, after the initial upload via USB (factory.uf2 ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Self hosted webpage for monitoring and controlling ESPHome's web_server is not supported on the PicoW (so far) ❌
+              </p>
+             </li>
+             <li>
+              <p>
+               Supports pumpless mode: a manual watering fallback when the pump fails. In DRY mode, the module emits three beeps to indicate a problem, followed by beeps corresponding to the bucket number. During manual watering the module beeps when the Wet weight is reached ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Testing ✅
+              </p>
+             </li>
+             <li>
+              <p>
+               Documentation (in progress)
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.be6c5fd9ca329a4_30">
+        <div>
+         <div>
+          <div id="h.fx9mgb4jcm7g">
+          </div>
+          <h3 id="h.fx9mgb4jcm7g_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.fx9mgb4jcm7g">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Home Assistant dashboard
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_130">
+        <div>
+         <div>
+          <div>
+           <img alt="Home assistant dashboard" src="../images/esphome/esphome_hempy/02-home-assistant-dashboard-a2f1220c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.23f09a0bd8aede72_5">
+        <div>
+         <div>
+          <div id="h.iohc15lf42g6">
+          </div>
+          <h3 id="h.iohc15lf42g6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.iohc15lf42g6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Circuit diagram
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.4de85eb0c265ace_2">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/03-circuit-diagram-9f108992.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.be6c5fd9ca329a4_35">
+        <div>
+         <div>
+          <div id="h.k79henuyset1">
+          </div>
+          <h3 id="h.k79henuyset1_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.k79henuyset1">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            States of Weigh based watering logic
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.be6c5fd9ca329a4_25">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/04-states-of-weigh-based-watering-logic-a8e0e5c5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.62742ec5c3bf863c_60">
+        <div>
+         <div>
+          <div id="h.dc53g2no69vi">
+          </div>
+          <h3 id="h.dc53g2no69vi_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dc53g2no69vi">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            ESPHome - Hempy module log output
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.62742ec5c3bf863c_55">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/05-esphome-hempy-module-log-output-1a7914f7.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.62742ec5c3bf863c_54">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.62742ec5c3bf863c_50">
+        <div>
+         <div>
+          <p>
+           Pico W vs Arduino Nano R3 main differences:
+          </p>
+          <ul>
+           <li>
+            <p>
+             132 times more SRAM (264KB vs 2KB)
+            </p>
+           </li>
+           <li>
+            <p>
+             Flash (2MB vs 32KB)
+            </p>
+           </li>
+           <li>
+            <p>
+             No EEPROM : ESPHome can use the built-in flash to store user-configurable values between reboots.
+            </p>
+           </li>
+           <li>
+            <p>
+             Lower I/O pin voltage (3.3V vs 5V) - Most components support 3.3V, the AC power sensor and relays could be problematic. Will need to use logic level shifters.
+            </p>
+           </li>
+           <li>
+            <p>
+             26 GPIO pins (16 PWM, 3 Analog) vs 22 GPIO  pins (6 PWM, 6 Analog)
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.59defa2301dfdd16_11">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.212b936199558f37_8">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/06-esphome-hempy-module-log-output-180d44fa.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.212b936199558f37_5">
+        <div>
+         <div>
+          <p>
+           Raspberry Pi Pico W
+          </p>
+          <small id="h.3oyd4wi52jrr">
+           2 Mb flash
+          </small>
+          <small id="h.738eo9gemegp">
+           26 × multi-function GPIO pins:
+          </small>
+          <small id="h.2nzj99gfty40">
+           3  x Analog pins,
+           <br/>
+           2× UART,
+          </small>
+          <small id="h.oeifv7f30zi7">
+           2× SPI controllers,
+          </small>
+          <small id="h.zawl9lp5d00c">
+           2× I2C controllers,
+          </small>
+          <small id="h.vcg18laitfu">
+           16× PWM channels
+          </small>
+          <br/>
+          <small id="h.jmb3dc86c6gh">
+           <a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">
+            Datasheet
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5353e75ce0dc367b_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5353e75ce0dc367b_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/07-esphome-hempy-module-log-output-896210e8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.44c3eb4639000198_99">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.44c3eb4639000198_96">
+        <div>
+         <div>
+          <div id="h.8lu7288km6za">
+          </div>
+          <h1 id="h.8lu7288km6za_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.8lu7288km6za">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Notifications for Hempy bucket
+           </div>
+          </h1>
+          <ol>
+           <li>
+            <p>
+             Go to Settings &gt; Automations &amp; Scenes in Home Assistant.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click + Add Automation, then choose Start with an Empty Automation.
+            </p>
+           </li>
+           <li>
+            <p>
+             Switch to YAML mode and paste the YAML code below:
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyAutomation.yaml">
+              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyAutomation.yaml
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             (optional) If you have the Home Assistant companion app install on your mobile device, locate the following line in the YAML automation:
+             <br/>
+             notify.mobile_app_MOBILENAME  #Update MOBILENAME to the device name that has HA Companion app installed
+            </p>
+           </li>
+          </ol>
+          <p>
+           and change the MOBILENAME part to the name of your phone as listed in Home Assistant\Settings\Devices &amp; Services\ Devices tab
+          </p>
+          <ol>
+           <li>
+            <p>
+             Save and activate the automation.
+            </p>
+           </li>
+          </ol>
+          <p>
+           Samples of Home Assistant companion app notification with action buttons, and Home Assistant system notification:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_149">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/08-notifications-for-hempy-bucket-b8ae0b1b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.44c3eb4639000198_103">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.44c3eb4639000198_100">
+        <div>
+         <div>
+          <div id="h.im3jk95ow6w0">
+          </div>
+          <h1 id="h.im3jk95ow6w0_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.im3jk95ow6w0">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy dashboard
+           </div>
+          </h1>
+          <p>
+           set up your Gbox420 dashboard in Home Assistant:
+          </p>
+          <ol>
+           <li>
+            <p>
+             Go to Settings in Home Assistant.
+            </p>
+           </li>
+           <li>
+            <p>
+             Select Dashboards.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click + ADD DASHBOARD.
+            </p>
+           </li>
+           <li>
+            <p>
+             Choose New dashboard from scratch.
+            </p>
+           </li>
+           <li>
+            <p>
+             Enter Gbox420 as the dashboard name.
+            </p>
+           </li>
+           <li>
+            <p>
+             Save and switch to the new dashboard
+            </p>
+           </li>
+           <li>
+            <p>
+             Click Edit Dashboard in the top-right corner.
+            </p>
+           </li>
+           <li>
+            <p>
+             Select the three dots menu and choose Raw configuration editor.
+            </p>
+           </li>
+           <li>
+            <p>
+             Paste the contents from
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyDashboard.yaml">
+              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyDashboard.yaml
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             Save your changes.
+            </p>
+           </li>
+          </ol>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.44c3eb4639000198_135">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.44c3eb4639000198_104">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/09-hempy-dashboard-1b36d934.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.44c3eb4639000198_114">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/10-hempy-dashboard-0d18e506.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.be6c5fd9ca329a4_14">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.be6c5fd9ca329a4_11">
+        <div>
+         <div>
+          <p>
+           Important Note
+          </p>
+          <p>
+           The dashboard relies on the following
+           <a href="https://www.hacs.xyz/docs/use/">
+            HACS
+           </a>
+           addons:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/custom-cards/button-card">
+              button-card
+             </a>
+             ​
+             <a href="https://github.com/custom-cards/button-card?utm_source=chatgpt.com">
+              GitHub+3GitHub+3GitHub+3
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-card-mod">
+              card-mod
+             </a>
+             ​
+             <a href="https://github.com/thomasloven/lovelace-card-mod?utm_source=chatgpt.com">
+              GitHub+8GitHub+8Home Assistant Community+8
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/benct/lovelace-multiple-entity-row">
+              Multiple Entity Row
+             </a>
+             ​
+             <a href="https://github.com/benct/lovelace-multiple-entity-row?utm_source=chatgpt.com">
+              Home Assistant Community+2GitHub+2GitHub+2
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-slider-entity-row">
+              slider-entity-row
+             </a>
+             ​
+             <a href="https://github.com/thomasloven/lovelace-slider-entity-row?utm_source=chatgpt.com">
+              Home Assistant Community+8GitHub+8GitHub+8
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-fold-entity-row">
+              fold-entity-row
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/iantrich/config-template-card">
+              Config Template Card
+             </a>
+             ​
+             <a href="https://github.com/iantrich/config-template-card?utm_source=chatgpt.com">
+              GitHub
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-state-switch">
+              state-switch
+             </a>
+             ​
+             <a href="https://github.com/thomasloven/lovelace-state-switch?utm_source=chatgpt.com">
+              Home Assistant Community+8GitHub+8GitHub+8
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/custom-cards/stack-in-card">
+              Stack In Card
+             </a>
+             ​
+             <a href="https://github.com/custom-cards/stack-in-card/blob/master/src/stack-in-card.ts?utm_source=chatgpt.com">
+              GitHub+3GitHub+3GitHub+3
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/junkfix/numberbox-card">
+              Number Box
+             </a>
+             ​
+             <a href="https://github.com/junkfix/numberbox-card?utm_source=chatgpt.com">
+              Home Assistant Community+2GitHub+2Home Assistant Community+2
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/thomasloven/lovelace-hui-element">
+              hui-element
+             </a>
+             ​
+             <a href="https://github.com/thomasloven/lovelace-hui-element?utm_source=chatgpt.com">
+              GitHub
+             </a>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Due to using these addons, whenever editing the dashboard or a card, use the SHOW CODE EDITOR button and edit the YAML file directly:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.be6c5fd9ca329a4_16">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/11-hempy-dashboard-5e6d76e6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1c11e66c7ee0f857_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_3">
+        <div>
+         <div>
+          <div id="h.h3ovvputqo8q">
+          </div>
+          <h1 id="h.h3ovvputqo8q_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.h3ovvputqo8q">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Bulding ESPHome image
+           </div>
+          </h1>
+          <p>
+           Install Python and ESPHome:
+          </p>
+          <ol>
+           <li>
+            <p>
+             Check if phyton is installed:
+            </p>
+           </li>
+          </ol>
+          <p>
+           python --version
+          </p>
+          <p>
+           if not: Install it from the
+           <a href="https://www.python.org/downloads/">
+            Python website
+           </a>
+           , select "Add Python to PATH" and "Run as admin" during the installation, and restart once done.
+          </p>
+          <ol>
+           <li>
+            <p>
+             Check if the Python package manager is installed:
+            </p>
+           </li>
+          </ol>
+          <p>
+           pip --version
+           <br/>
+           if not: Verify
+           <a href="https://www.computerhope.com/issues/ch000549.htm">
+            PATH variable
+           </a>
+           exists C:\Users\USERPROFILE\AppData\Local\Programs\Python\Python313\
+          </p>
+          <ol>
+           <li>
+            <p>
+             Install esphome:
+            </p>
+           </li>
+          </ol>
+          <p>
+           pip install esphome
+          </p>
+          <p>
+           Change passwords:
+          </p>
+          <p>
+           Rename
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/secrets_hempy.yaml">
+            secrets_hempy.yaml
+           </a>
+           to secrets.yaml (or merge into existing secrets.yaml) and update WiFi SSID,  WiFi password, Encryption key, and OTA passwords.
+          </p>
+          <p>
+           Build image:
+          </p>
+          <ol>
+           <li>
+            <p>
+             In a terminal open the folder where you have downloaded
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
+              https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             Compile the esphome image:
+             <br/>
+             esphome compile hempy.yaml
+            </p>
+           </li>
+          </ol>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_4">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/12-bulding-esphome-image-f3986626.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_14">
+        <div>
+         <div>
+          <p>
+           Note: By default, the compiler will download the hempy component from the
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/components/hempy">
+            Hempy GitHub repository
+           </a>
+           .
+          </p>
+          <p>
+           If you need to modify the watering logic inside __init__.py, hempy.cpp, or hempy.h, you must change the external_components section in hempy.yaml to load the component from a local components folder instead of GitHub.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/13-bulding-esphome-image-ac9b9bd3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_120">
+        <div>
+         <div>
+          <div id="h.idafbhut99fd">
+          </div>
+          <h1 id="h.idafbhut99fd_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.idafbhut99fd">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Uploading firmware image to Pico W
+           </div>
+          </h1>
+          <p>
+           The first time uploading you need to:
+          </p>
+          <ol>
+           <li>
+            <p>
+             Connect the Pico W to the PC while holding the Boot Select Button and verify it shows up as a storage device
+            </p>
+           </li>
+           <li>
+            <p>
+             Locate the
+             <a href="esphome_hempy.html#h.h3ovvputqo8q">
+              freshly compiled
+             </a>
+             firmware.uf2 image under the config\esphome\build\.pioenvs folder
+            </p>
+           </li>
+           <li>
+            <p>
+             Upload firmware.uf2 to the Pico W storage device
+            </p>
+           </li>
+          </ol>
+          <p>
+           Once the esphome firmware is running, you can upload new versions using:
+          </p>
+          <p>
+           esphome upload hempy.yaml
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_125">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/14-uploading-firmware-image-to-pico-w-52593154.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1c11e66c7ee0f857_138">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_135">
+        <div>
+         <div>
+          <div id="h.i1w6amz4rxch">
+          </div>
+          <h1 id="h.i1w6amz4rxch_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.i1w6amz4rxch">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Query logs
+           </div>
+          </h1>
+          <p>
+           You can verify the ESPHome firmware by accessing the logs generated by the Pico W by running the following command:
+          </p>
+          <p>
+           esphome logs hempy.yaml
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1c11e66c7ee0f857_139">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esphome/esphome_hempy/15-query-logs-96369a3c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/esphome/esphome_hempy/16-query-logs-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/esphome/esphome_hempy/17-query-logs-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/esphome/esphome_hempy/18-query-logs-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/esphome/esphome_hempy/19-query-logs-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/esphome/esphome_hempy/20-query-logs-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/esphome/esphome_hempy/21-query-logs-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/esphome/esphome_hempy/22-query-logs-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

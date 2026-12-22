@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - ESP-01S</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-01s.html" class="nav-link active">ESP-01S</a></li><li><a href="esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="logging.html" class="nav-link">Logging</a></li><li><a href="mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>ESP-01S</h1>
+            </div>
+            <section id="h.5e75f8b063857b3_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55808fa69fe4aa93_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/01-esp-link-esp-01s-629bf66e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_11">
+        <div>
+         <div>
+          <p>
+           This section is not part of the
+           <a href="../home.html">
+            Grow Tent
+           </a>
+           project.
+          </p>
+          <p>
+           Some parts of the grow tent project can be useful in other fields. In this case, wirelessly read and write the Serial port (3.3V or 5V TX/RX ) of any device using
+           <a href="esp-link-setup.html">
+            ESP-link
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5e75f8b063857b3_74">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_4">
+        <div>
+         <div>
+          <div id="h.messlhomado7">
+          </div>
+          <h1 id="h.messlhomado7_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.messlhomado7">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            ESP-01S
+           </div>
+          </h1>
+          <p>
+           The ESP-01S module adds WiFi access to an Arduino,  allowing it to send data using REST API, or send/receive MQTT messages with the help of the
+           <a href="https://github.com/jeelabs/esp-link">
+            ESP-link
+           </a>
+           firmware.
+          </p>
+          <p>
+           Note: Since ESP-01S only has 8Mbit (1MB) flash storage it cannot act as a web server and host a User Interface for the Arduino. You need to have a
+           <a href="../home-assistant.html">
+            Home Assistant server
+           </a>
+           on your local network to host the UI.  If you would like to host the UI straight from ESP-link check out the
+           <a href="esp8266.html">
+            Mega2560 WiFi
+           </a>
+           board or
+           <a href="https://tech.scargill.net/32mb-esp01/">
+            upgrade the ESP-01S flash chip to 32Mbit (4MB)
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.3ea1568517a40e8c_19">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3ea1568517a40e8c_20">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3ea1568517a40e8c_16">
+        <div>
+         <div>
+          <div>
+           <a href="#h.sv6b8f2j9eh1">
+            Wiring ESP-link to Arduino
+           </a>
+          </div>
+          <div>
+           <a href="#h.53e989s1qp3">
+            Confirming the connection
+           </a>
+          </div>
+          <div>
+           <a href="#h.u6juw6b1xu36">
+            Download process
+           </a>
+          </div>
+          <div>
+           <a href="#h.ma7tk5ta1t9p">
+            Verifying ESP-link serial output
+           </a>
+          </div>
+          <div>
+           <a href="#h.am05gufpklxx">
+            Disabling debug logging
+           </a>
+          </div>
+          <div>
+           <a href="#h.81ou0ws4yt81">
+            Arduino serial via Telnet
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5e75f8b063857b3_69">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_66">
+        <div>
+         <div>
+          <div id="h.sv6b8f2j9eh1">
+          </div>
+          <h2 id="h.sv6b8f2j9eh1_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.sv6b8f2j9eh1">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Wiring ESP-link to Arduino
+           </div>
+          </h2>
+          <p>
+           To upload the ESP-link firmware to the ESP8266 SoC we can use any Arduino board as a USB to Serial converter as long as the 5V logic level of the Arduino RX and TX pins are converted to 3.3V using a Logic level converter. Do not connect the TX and RX pins directly as the ESP chip does not tolerate 5V!
+           <br/>
+           Update: ESP8266 does tolerate 5V on its IO pins according to Teo Swee Ann, founder and CEO of Espressif Systems:
+           <br/>
+           "When we say 5 V tolerant, we are only referring to the IOs. So some users mistook this to make that they can power the chip entirely off the 5 V supply. The correct usage is to use 5V open for these 5V tolerant pins, and only via only drain configuration."
+          </p>
+          <p>
+           Based on Blinkmaker's
+           <a href="https://www.instructables.com/Flash-or-Upgrade-Firmware-on-ESP8266-ESP-01-Module/">
+            Restore or Upgrade Firmware on ESP8266 (ESP-01) Module Using Arduino UNO
+           </a>
+           guide.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.21316f3863b9f818_47">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/02-wiring-esp-link-to-arduino-9f670d72.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_76">
+        <div>
+         <div>
+          <p>
+           Correction:  The logic level converter in the above diagram is not needed, the bypass capacitors are optional.
+           <br/>
+           <br/>
+           There are a few special pins to highlight:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Arduino RESET: Connected to Ground during the entire flashing process. Disables the Arduino Mega2560 chip to prevent it from disrupting the USB-ESP communication
+            </p>
+           </li>
+           <li>
+            <p>
+             ESP RST: Normally not connected. Connect it to Ground for a few seconds to reset the ESP chip.
+            </p>
+           </li>
+           <li>
+            <p>
+             ESP IO0:  Enables Download mode if it is connected to Ground when to ESP chip starts/resets.  It can stay connected to Ground throughout the entire download process.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_81">
+        <div>
+         <div>
+          <p>
+           You also need to download three things:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/jeelabs/esp-link/releases">
+              ESP-link firmware
+             </a>
+             : Get the later release (
+             <a href="http://s3.voneicken.com/esp-link/esp-link-v3.2.47-g9c6530d.tgz">
+              esp-link-v3.2.47-g9c6530d.tgz
+             </a>
+             ).
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.espressif.com/en/support/download/at">
+              Last NonOS based AT firmware for ESP8266
+             </a>
+             :
+             <a href="https://www.espressif.com/sites/default/files/ap/ESP8266_NonOS_AT_Bin_V1.7.4.zip">
+              V1.7.4
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.espressif.com/en/support/download/other-tools">
+              Flash Download Tools (ESP8266 &amp; ESP32 &amp; ESP32-S2)
+             </a>
+             :
+             <a href="https://www.espressif.com/sites/default/files/tools/flash_download_tool_v3.8.8_0.zip">
+              V3.8.8
+             </a>
+             or later.
+            </p>
+           </li>
+          </ul>
+          <p>
+           The files are also available under the
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESP-link">
+            Gbox420 GitHub repository's ESP-link folder
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_88">
+        <div>
+         <div>
+          <div id="h.53e989s1qp3">
+          </div>
+          <h3 id="h.53e989s1qp3_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.53e989s1qp3">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Confirming the connection
+           </div>
+          </h3>
+          <p>
+           Reset the ESP chip by temporarily touching the ESP RST wire to Ground after making sure the Arduino Mega2560 is disabled, the wiring is correct, and the ESP IO0 pin is connected to Ground. This should boot the ESP chip into Download mode.
+          </p>
+          <p>
+           Start the ESP download tool as Administrator and select the Arduino's COM port. Click Start without any further changes, the tool should detect the ESP module and display its properties under the DETECTED INFO section:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5e75f8b063857b3_99">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_113">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/03-confirming-the-connection-4d3d2309.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_155">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/04-confirming-the-connection-7becaa45.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5e75f8b063857b3_105">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_101">
+        <div>
+         <div>
+          <div id="h.u6juw6b1xu36">
+          </div>
+          <h3 id="h.u6juw6b1xu36_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.u6juw6b1xu36">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Download process
+           </div>
+          </h3>
+          <p>
+           Load the
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESP-link/ESP-01S">
+            ESP-01S files
+           </a>
+           in the ESP8266 Download tool under the SPIDownload tab. Set the CrystalFreq and Flash size based on the DETECTED INFO. Set the SPI MODE to DOUT
+          </p>
+          <p>
+           Memory addresses for each file:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Boot_v1.7.bin @ 0x00000 - Bootloader
+              </p>
+             </li>
+             <li>
+              <p>
+               User1.bin @ 0x01000 - ESP link firmware
+              </p>
+             </li>
+             <li>
+              <p>
+               Esp_init_data_default_v08.bin @ 0xFC000
+              </p>
+             </li>
+             <li>
+              <p>
+               Blank.bin @ 0xFE000
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           Click the Start button and wait for the download process to finish:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.308331a1af49b30a_8">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.308331a1af49b30a_5">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/05-download-process-6ef032d7.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5e75f8b063857b3_134">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5e75f8b063857b3_135">
+        <div>
+         <div>
+          <div id="h.ma7tk5ta1t9p">
+          </div>
+          <h3 id="h.ma7tk5ta1t9p_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ma7tk5ta1t9p">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Verifying ESP-link serial output
+           </div>
+          </h3>
+          <p>
+           Once the download is finished disconnect the IO0 from Ground.  Open the Arduino IDE Serial Monitor and set the baud rate to 74880, then reset the ESP chip by connecting the RST pin to Ground for 1 second. The serial output should show the boot sequence of the ESP-link firmware:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.597a9a7ec0f86d31_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/06-verifying-esp-link-serial-output-83ac0c3d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_140">
+        <div>
+         <div>
+          <p>
+           After the initial boot the Serial output's baud rate will switch to 115200. Reset the ESP module after changing the baud rate in the serial monitor to view the rest of the ESP-link log output:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_150">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/07-verifying-esp-link-serial-output-a468fea2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5e75f8b063857b3_159">
+        <div>
+         <div>
+          <p>
+           At this point, the ESP chip should start broadcasting a WiFi network called ESP_XXXXXX for the initial configuration of ESP-link. If you see the WiFi hot spot, change the wiring to the final layout:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Connect the RX and TX pins to the Arduino Serial 3 (TX3, RX3). This will separate the serial output of the Arduino and the ESP chip. Both will be visible on the ESP-link webpage.
+            </p>
+           </li>
+           <li>
+            <p>
+             Connect the Arduino RESET pin to the ESP IO0 pin through the logic level converter. This way the Arduino can be reset from the ESP-link web page (µC Concole tab - Reset µC button)
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6d2c2b67f1df137d_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/08-verifying-esp-link-serial-output-c583db5a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.3ea1568517a40e8c_15">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3ea1568517a40e8c_12">
+        <div>
+         <div>
+          <p>
+           Proceed to the
+           <a href="esp-link-setup.html">
+            ESP-link setup
+           </a>
+           section to configure the ESP-link features required for the Gbox420 sketch. Once you make it to the ESP-link's Home page, change the pin assignment Presets to esp-01:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6d2c2b67f1df137d_3">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/09-verifying-esp-link-serial-output-00f65a86.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55808fa69fe4aa93_20">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55808fa69fe4aa93_23">
+        <div>
+         <div>
+          <div id="h.am05gufpklxx">
+          </div>
+          <h2 id="h.am05gufpklxx_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.am05gufpklxx">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Disabling debug logging
+           </div>
+          </h2>
+          <p>
+           On the Debug log tab make sure to disable the UART debug log by clicking the off button to free up resources. Only re-enable this feature if you need to debug REST API or MQTT messages and make sure to disable it once you finish working with it.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55808fa69fe4aa93_25">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/10-disabling-debug-logging-09edfa27.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55808fa69fe4aa93_26">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55808fa69fe4aa93_29">
+        <div>
+         <div>
+          <div id="h.81ou0ws4yt81">
+          </div>
+          <h2 id="h.81ou0ws4yt81_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.81ou0ws4yt81">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino serial via Telnet
+           </div>
+          </h2>
+          <p>
+           You can telnet to port 23 or 2323 of the ESP-link IP address and read the Arduino serial output:  telnet XXX.XXX.XXX.XXX 23
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55808fa69fe4aa93_31">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp-01s/11-arduino-serial-via-telnet-3f1db3f9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/esp-link/esp-01s/12-arduino-serial-via-telnet-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/esp-link/esp-01s/13-arduino-serial-via-telnet-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp-01s/14-arduino-serial-via-telnet-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp-01s/15-arduino-serial-via-telnet-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp-01s/16-arduino-serial-via-telnet-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/esp-link/esp-01s/17-arduino-serial-via-telnet-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/esp-link/esp-01s/18-arduino-serial-via-telnet-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

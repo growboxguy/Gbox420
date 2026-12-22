@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Lights</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link active">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Lights</h1>
+            </div>
+            <section id="h.15416033ff16ae07_46">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4442">
+        <div>
+         <div>
+          <p>
+           In this chapter you will find an overview of the basic LED properties, how to select between the different LED versions and how to find a matching LED driver. If you are looking for the DIY build steps check out the
+           <a href="lights/led-strips.html">
+            LED Strips
+           </a>
+           or
+           <a href="lights/simple-led-cob.html">
+            LED COB
+           </a>
+           pages.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4444">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/01-lights-71bc963f.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f57c3e88fbaffd7_15">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f57c3e88fbaffd7_12">
+        <div>
+         <div>
+          <div id="h.ec8a3u9mo3l5">
+          </div>
+          <h1 id="h.ec8a3u9mo3l5_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ec8a3u9mo3l5">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            LED properties
+           </div>
+          </h1>
+          <p>
+           Lights have a significant part in a plant’s life, when designing a grow light the goal is to provide a uniform light coverage with high PPFD values. But wait, what the heck is PPFD? It measures the amount of photons passing through a specific
+           <em>
+           </em>
+           PAR region every second...simple? Not really. Explaining all the parameters of horticulture lighting metrics is way beyond the scope of this guide. Read the below two articles and you will be up to speed in no time:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://fluence.science/science/par-ppf-ppfd-dli/">
+              <strong>
+               https://fluence.science/science/par-ppf-ppfd-dli/
+              </strong>
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://fluence.science/science/how-to-compare-grow-lights/">
+              <strong>
+               https://fluence.science/science/how-to-compare-grow-lights/
+              </strong>
+             </a>
+             <strong>
+             </strong>
+            </p>
+           </li>
+          </ul>
+          <p>
+           I highly recommend check out Dr. Bruce Bugbee's in-depth videos on cannabis grow lights:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.f57c3e88fbaffd7_23">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.f57c3e88fbaffd7_20">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/ID9rE5JewVg?embed_config=%7B%22enc%22:%22AR6je-lbcggCingAqfKcLxntwE5eTvsydyq3PRsfbkGy4zZED0a5bR30Ks0MUO5JJV02YIdsZ-9v6wZX3ptDtuvs9Zs03SsHpRlFdDPb_dXjWXD1IFplRLTkWMvDajUuwPf8WVVhqrXclpoN2-4wEdMqQZBYSndXtfk4DDdk0U2DGtZ4Ax-SyDTRAyK1gUCWrAYmWWS3T1CoOLrBdDz7t-kCmeAFUe3QRMvt-FOw0mX-lBRXTzGTX7DR207YeaH35lhOdO-l0n50lwhl8ELaZUTnseloP7q5Yr0GgUKR90wxQLPofGpmnWDTRUwAAOCOXE0cDaCqJbXpaGiwTO8Jvw22qaUhKapZgUF6EZi5dFZ2XQ%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.f57c3e88fbaffd7_16">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/dXkYPN3HD6A?embed_config=%7B%22enc%22:%22AR6je-kUL0DM5cuNw_xUc791x5fo7HpermPqY7n3lWYJQqsYKe5n7PcB14twGX3aDlCxmFvOpAnQOhPOX4hmDKLl-9wk-MPyyVClltrEiLKhs3tp2rWkAl2E7nqJFnj-2DvOx7ETSxYHsfNnYdXxkyp5uKy8pNvqYJVwnekWskYWKcq40bPw38bzGxUA67gcnbpHkbyh0dO7StXHTn6CRX1gDZsbvAM6mIQWSlPlSJZS8e4UcYR-CZIVKIinKbiCFZp9dY2nmBLWMEXDLmzeTcnBQntjBCGXFSscebVHe-qPv6MmS8mVNVf_lWdAZjieZ-Sj4_wOrQjNVyeVPE49c7JDMrkdfzL7E3AxcnpdGNWl0w%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4447">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4450">
+        <div>
+         <div>
+          <p>
+           So how do we compare lights and what are the typical parameters to look for?
+          </p>
+          <p>
+           <strong>
+            Color temperature:
+           </strong>
+           Different temperature LEDs provide different spectrum of light, their Kelvin temperature (K) helps us to categorize this. A lower K rating means the light is shifted towards the red (620 nm) color spectrum. As the K rating gets higher, the blue (450 nm) spectrum  is starting to get stronger. Have a look at the spectrum output of the different Kelvin temperature rated Bridgelux EB Gen3 LED strips. Notice the peaks at 450 nm and 620 nm:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4452">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/02-led-properties-a6766268.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4456">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/03-led-properties-a741b7a0.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4454">
+        <div>
+         <div>
+          <p>
+           The above graph shows how PAR (Photosynthetically Active Radiation) changes depending on the light wavelength. It is easy to see the peaks at Violet/Blue and Red, these are the spectral ranges where photosynthesis is most efficient. The different colors of light can have a powerful effect on plant photosynthesis and morphology, such as shape, height, etc. Check out Dr. Bruce Bugbee's
+           <a href="https://youtu.be/gHOJQmYFW1A?t=440">
+            video on how this effects cannabis growth
+           </a>
+           .  In summary:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Blue
+             </strong>
+             (380-430nm): Inhibits cell expansion and prevents stem elongation, results in shorter, bushier plants. This is especially important indoors where the available height is limited. In cannabis the blue photon fraction does not affect yield or cannabinoid (THC, CBD) concentration significantly. Absorbed by the top layer of the leafs.
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Green
+             </strong>
+             (480–560nm): Facilitate human vision, helps to diagnose plant problems. Green photons are also used in photosynthesis, penetrates deep into the canopy and leaf material, reaching leaves at lower branches.
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Red
+             </strong>
+             (620-750nm): Drives photosynthesis, very efficient (+15% better than blue photons). Absorbed by the top layer of the leafs.
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Far-red
+             </strong>
+             (700-750nm):  Enhances cell expansion, makes cannabis grow taller and increases flower weight. Not directly photosynthetic, has synergistic effect when combined with shorter wavelengths (More on this:
+             <a href="https://en.wikipedia.org/wiki/Emerson_effect">
+              Emerson effect
+             </a>
+             ,
+             <a href="https://youtu.be/sS7aAcacfgk">
+              Dr. Bruce Bugbee - Far-red: The Forgotten Photons
+             </a>
+             ). Penetrates deep into the leafs.
+            </p>
+           </li>
+          </ul>
+          <p>
+           As cannabis growing is more focused on the flowering phase and flower weight, its best to select full spectrum white LEDs in the temperature range of 3000-3500K that has a color shift to red but still provide enough blue light range (6-10% of total output) to limit height. Stay away from only blue and red LED lights, as the marginal efficiency benefit does not worth loosing the ability to visually diagnose nutrient deficiencies.
+          </p>
+          <p>
+           <strong>
+            Bonus eye candy
+           </strong>
+           : Check out the different absorption profiles of light on a leaf irradiated with direct and diffuse light:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.15416033ff16ae07_13">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.15416033ff16ae07_28">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/04-led-properties-9172445e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.15416033ff16ae07_18">
+        <div>
+         <div>
+          <div id="h.5h4y93e00yhj">
+          </div>
+          <h2 id="h.5h4y93e00yhj_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.5h4y93e00yhj">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Light absorption profiles
+           </div>
+          </h2>
+          <p>
+           650nm red, 532nm green, 488nm blue
+           <br/>
+           Image from:
+           <a href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.839.5572&amp;rep=rep1&amp;type=pdf">
+            Functional Plant Biology - 2010, Craig R. Brodersen and Thomas C. Vogelmann
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.15416033ff16ae07_29">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.15416033ff16ae07_40">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Forward voltage:
+           </strong>
+           LEDs require a certain amount of voltage to turn on. If you connect multiple LEDs in series the required forward voltage is multiplied by the number of LEDs connected in series. Most LEDs used for growing plants have a forward voltage within 20-72 Volt range depending on the internal wiring of the LED chip, quantum board or LED strip. Sometimes manufacturers make different voltage versions of the same chip, for example 72V and 36V versions of a chip. They will have the same light output only the current flowing through the chips varies. In general, it's better to go with the lower voltage versions of the same type LED as you will be less limited in the LED driver selection.
+          </p>
+          <p>
+           <strong>
+            Efficiency:
+           </strong>
+           To increase the output of an LED we need to increase the current flowing through the chip. In an ideal scenario doubling the current would give us twice as much luminous flux, but in the real world we get diminishing returns. The harder you drive an LED the less efficient it will be, this lost energy will be transformed into heat that requires heat sinks to dissipate. LED strips are most efficient an their nominal current, but some manufacturers specify an overdrive current where LEDs still operate reliably and provide more light with a slightly lower efficiency.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.15416033ff16ae07_42">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Physical dimensions:
+           </strong>
+           LED strips come in different length PCB boards, typical options are ~250 / ~500 / ~1000 mm long and 20-30mm wide. Based on the layout of the LEDs they can be single or double row. All strips have a positive and negative connector for DC power input. Driven at low current (700mA) they do not require additional cooling, however they still require a frame for physical support as the PCB board the LEDs are soldered on is flexible. Later on we will build an aluminium frame that doubles as a heat sink and can support strips up to 1400mA.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.15416033ff16ae07_44">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/05-light-absorption-profiles-2ff94475.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4463">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4466">
+        <div>
+         <div>
+          <div id="h.p_d3R65U13hdpU">
+          </div>
+          <h1 id="h.p_d3R65U13hdpU_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_d3R65U13hdpU">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Matching LEDs and drivers
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4467">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4473">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/06-matching-leds-and-drivers-2f0d8326.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4470">
+        <div>
+         <div>
+          <p>
+           LEDs require regulated current, so do not start hooking them up to a power supply you have lying around even if the output voltage matches. The LEDs would take all the current the power supply can provide, overheating and burning out in the process. This is why we need LED drivers, providing a predefined, regulated current and voltage to the chips. Depending on which parameter is regulated on a driver, they can be either constant current or constant voltage drivers.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4474">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4477">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Constant current
+           </strong>
+           : These drivers push a fixed current through the LEDs connected in series to them by varying the output voltage in a predefined range. To determine the maximum number of LEDs a driver can power you need to divide the driver’s maximum output voltage with the forward voltage of one LED. You can use less LEDs as long as the total forward voltage required is more then the driver’s minimum voltage output. The driver will adjust the output voltage to make sure it keeps pushing the pre-defined current through the circuit.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4479">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/07-matching-leds-and-drivers-571b3089.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4481">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Constant voltage
+           </strong>
+           : These drivers keep a fixed voltage between their positive and negative terminals and the current the driver can provide is split between the LEDs connected in parallel. This sounds good, but there are possible pitfalls. If one LED fails the rest will have to take up more current. If you are driving the LEDs around the maximum supported current this extra current could cause the remaining LEDs to overheat and fail. The second possible problem is called thermal runaway. As an LED chip heats up its resistance will decrease allowing more current to flow through heating the chip up even more and dropping the resistance further down. This means the worst cooled LED will get the most power and in case of an insufficient thermal contact or failed active cooler this can lead to uneven light output or even a burnt out LED.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4483">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/08-matching-leds-and-drivers-7a00c3b9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4485">
+        <div>
+         <div>
+          <p>
+           To sum it up: There are builds with constant voltage drivers, but using them requires protection circuits and higher technical knowledge. I would not recommend them to beginner DIYers. Selecting the right driver depends on the current you want to run through the LED strips and the total forward voltage required by the strips at the selected current.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4486">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4489">
+        <div>
+         <div>
+          <div id="h.p_ID_165">
+          </div>
+          <h3 id="h.p_ID_165_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_165">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Selecting an LED strip
+           </div>
+          </h3>
+          <p>
+           When selecting what strips to get the Samsung H / L / Q and Bridgelux EB series were among my options, the Bridgelux strips were chosen due to their price. Costing half as much as the Samsung strips while having a marginally lower efficiency was a trade-off I could easily live with.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4491">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/09-selecting-an-led-strip-ba1cf2ab.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4493">
+        <div>
+         <div>
+          <p>
+           When selecting the color temperature the usual options are 3000K (warm / fruiting) / 3500K / 4000K (cool white) / 5000K / 5700K (daylight / vegetative). You can mix any color temperature strips in a light, all other parameters of the strips are the same. I have selected a color temperature of 3500K and couple 5000K strips with a ratio of 4:1 in favor of the more fruiting focused 3500K lights, while still keeping some blue spectrum for the vegetative growth.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4494">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4497">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/10-selecting-an-led-strip-8b02edf7.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4499">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Bridgelux EB Gen 2 LED strips
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4502">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/11-selecting-an-led-strip-6d2f1678.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4504">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Different Kelvin temperature strips
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4505">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4508">
+        <div>
+         <div>
+          <p>
+           The below graphs show how the required forward voltage and light output changes in contrast to the current. The 100% light output is measured at 700mA nominal current, notice that at the 1400mA overdrive current the flux only changed to ~190%. This is due to decreased efficiency, the price we need to pay for overdriving the LEDs.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4510">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/12-selecting-an-led-strip-db8896f4.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4512">
+        <div>
+         <div>
+          <p>
+           Depending on the LED strip length the supported current and forward voltage can change. Before proceeding to select a LED driver you need to decide the strip length and current you would like to use. With a low number of strips its best to use the overdrive current to get the maximum out of a single strip. If efficiency is your goal you need more strips and drive them at the nominal current.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4514">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/13-selecting-an-led-strip-f0213db9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4516">
+        <div>
+         <div>
+          <p>
+           Forward voltage depends on the provided current, increasing the current also increases the forward voltage required to turn on the chip. For this build I have selected the 560mm
+           <a href="https://www.bridgelux.com/sites/default/files/resource_media/DS131%20Bridgelux%20EB%20Series%20Gen2%20Data%20Sheet%2020171020%20Rev%20A.pdf">
+            EB series
+           </a>
+           strips, and will be building two lights from them: One efficient using 14 strips running on nominal current and one 8 strip version running on overdrive.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4517">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4520">
+        <div>
+         <div>
+          <div id="h.p_ID_202">
+          </div>
+          <h3 id="h.p_ID_202_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_202">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Selecting a driver
+           </div>
+          </h3>
+          <p>
+           As one of my goals was high efficiency I already decided to skip the cheap Chinese LED drivers and go with the more expensive but better quality branded drivers. I knew I wanted a constant current version of the Meanwell HLG series due to their high 92-95% efficiency, good reviews and wide range of supported input voltages (US and EU). I just had to find the right one. In an effort to navigate through the different versions, I armed myself with the model encoding information of the HLG series and started digging
+           <a href="http://eu.mouser.com/Power/Power-Supplies/LED-Power-Supplies/_/N-axgjt/">
+            here
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4522">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/14-selecting-a-driver-ac10cb8f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4524">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/15-selecting-a-driver-206483b2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4525">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4528">
+        <div>
+         <div>
+          <p>
+           Below are some sample drivers with typical current ratings and the number of 560mm Bridgelug EB Gen2 strips they can run. Look up the same parameters for your selection of LED strip and LED driver in the manufacturer's specification and adjust the calculations accordingly.
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Required Voltage
+             </strong>
+             = [Number of Strips] x [Forward Voltage at selected current]
+            </p>
+           </li>
+           <li>
+            <p>
+             Driver minimum supported voltage &lt;
+             <strong>
+              Required Voltage
+             </strong>
+             &lt; Driver maximum supported voltage
+            </p>
+           </li>
+          </ul>
+          <p>
+           If the sum of the forward voltage exceeds the maximum supported voltage you need to find a higher wattage driver or one with a lower current. Optionally you can split the wiring into multiple circuits with individual drivers. Always connect at least as may strips in series that their total required forward voltage reaches the driver’s minimum supported voltage. If you connect less strips the over-voltage will destroy the strips (successfully tested that..).
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4530">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/16-selecting-a-driver-1f4594fc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4532">
+        <div>
+         <div>
+          <p>
+           Always check the manufacturer’s specifications to get voltage, temperature and overdrive current parameters. When overdriving make sure the strip case temperature never exceeds the specifications (In this case 85°C / 185 °F).
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4533">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4536">
+        <div>
+         <div>
+          <div id="h.p_ID_2345">
+          </div>
+          <h2 id="h.p_ID_2345_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2345">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Timer
+           </div>
+          </h2>
+          <p>
+           Lights need a timer where you can set when they should turn on and off. Both analog and digital timer versions are equally good solutions, but in my opinion, digital timers are better as they are more precise and tend to last longer. Digital timers can be adjusted down to the minute, while analog ones are usually adjustable by 30 minute increments. As long as they can provide a daily schedule adjustable by hours they are fine. Look for a timer that has a built in on-off switch, that way you don’t need to bother wiring a power switch to the light assembly.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4537">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4540">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/17-timer-9043b2b4.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4543">
+        <div>
+         <div>
+          <div>
+           <img src="images/lights/18-timer-f32476ca.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/lights/19-timer-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/lights/20-timer-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/lights/21-timer-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/lights/22-timer-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/lights/23-timer-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/lights/24-timer-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/lights/25-timer-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Mega2560 WiFi</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp8266.html" class="nav-link active">ESP8266</a></li><li><a href="esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="logging.html" class="nav-link">Logging</a></li><li><a href="mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Mega2560 WiFi</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_515">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_518">
+        <div>
+         <div>
+          <div id="h.p_ID_55">
+          </div>
+          <h1 id="h.p_ID_55_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_55">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino Mega 2560 + ESP8266 WiFi
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_520">
+        <div>
+         <div>
+          <br/>
+          <p>
+           As the brain of this project, I have selected an integrated board with ATmega2560 and ESP8266 chips. I chose the ESP8266 for its custom firmware support of ESP-link and the Arduino Mega 2560 due to its abundance of digital and analog pins, ram, and flash storage. I’ll cover the basic setup and installation process, but you can find a more detailed guide on
+           <a href="https://www.instructables.com/id/Arduino-MEGA-2560-With-WiFi-Built-in-ESP8266/">
+            Instructables
+           </a>
+           as well. Using separate Arduino and ESP boards is also an option, just be sure to use a logic level converter as the ESP chip uses 3.3V signals while the ATMega is on 5V logic level. For more details check out the
+           <a href="https://www.instructables.com/id/noobs-guide-to-ESP8266-with-Arduino-Mega-2560-or-U/">
+            Newbie's Guide on Instructables
+           </a>
+           on how to connect ESP8266 with Arduino. The particular choice of the board runs as many different brands, hosting the same physical layout with the ATmega 2560 and ESP8266 chips interconnected by an adjustable CH340G USB to serial adapter. The board can be powered straight from a Micro USB connector or from a 7-16V DC input.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_521">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_524">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/01-arduino-mega-2560-esp8266-wifi-9044b258.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_526">
+        <div>
+         <div>
+          <p>
+           Mega 2560 + ESP8266 Wifi R3
+          </p>
+          <small>
+           32 Mb flash
+          </small>
+          <small>
+           16 analog pins
+          </small>
+          <small>
+           54 digital pins
+          </small>
+          <small>
+           <a href="https://robotdyn.com/mega-wifi-r3-atmega2560-esp8266-flash-32mb-usb-ttl-ch340g-micro-usb.html">
+            Datasheet
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_528">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2e28c7be9d67292e52c08be9583cce1c&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=mega2560%20wifi%20r3">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=256e8364711fc00fda38e8b90f8eff37&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=mega2560%20wifi%20r3">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_529">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_532">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/02-arduino-mega-2560-esp8266-wifi-7aca6bb1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_533">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_539">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/03-arduino-mega-2560-esp8266-wifi-8bdcd321.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_536">
+        <div>
+         <div>
+          <p>
+           The board has a Serial port selector toggle switch that changes the Serial port number the ESP8266 and Mega2560 chips are communicating on, RXD3/TXD3 setting uses Serial3 port and RXD0/TXD0 uses Serial.
+          </p>
+          <p>
+           I recommend using RXD3/TXD3 setting to separate the ESP-Arduino communication from the Arduino’s Serial output. Make sure the Arduino's physical output pins of Serial3 on 15 (RX3) and 14 (TX3) are not connected to anything when using the RXD3/TXD3 option, else the Arduino, and ESP will have trouble getting into sync.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_540">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_543">
+        <div>
+         <div>
+          <p>
+           To communicate with the Arduino or ESP chips you need the
+           <a href="https://robotdyn.com/mega-wifi-r3-atmega2560-esp8266-flash-32mb-usb-ttl-ch340g-micro-usb.html">
+            CH340G USB driver
+           </a>
+           .
+          </p>
+          <p>
+           There are 8 DIP switches for the that control how the USB, Arduino and ESP components are interconnected:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_545">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/04-arduino-mega-2560-esp8266-wifi-cbc0a988.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_546">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_549">
+        <div>
+         <div>
+          <div id="h.p_ID_183">
+          </div>
+          <h3 id="h.p_ID_183_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_183">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            From the above options I would like to highlight the two states for this setup:
+           </div>
+          </h3>
+          <p>
+           1. USB to ESP8266 (upload firmware): This mode is used initially to flash the ESP-link firmware to the ESP chip. You need to press the Mode button on the board once before uploading new firmware. Future updates can be uploaded over the ESP-link web interface.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_551">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/05-from-the-above-options-i-would-like-to-highlight-the-two-sta-b0ac932f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_553">
+        <div>
+         <div>
+          <p>
+           4.USB to Mega2560 over Serial, Mega2560 to ESP8266 over Serial 0or3: This is the state the board is usually in. It allows sketches to be uploaded to the ATmega2560 over USB and also interconnects the Mega2560 with the ESP chip over Serial or Serial3 port depending on the Serial port selector toggle switch position.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_555">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/06-from-the-above-options-i-would-like-to-highlight-the-two-sta-34614948.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_556">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_559">
+        <div>
+         <div>
+          <div id="h.p_ID_237">
+          </div>
+          <h1 id="h.p_ID_237_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_237">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Installing ESP-link
+           </div>
+          </h1>
+          <p>
+           This step requires the USB selector DIP switches to be in position 1. USB to ESP8266 (upload firmware) and Mode button needs to be pressed once after the board is powered on.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_561">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/07-installing-esp-link-a8b47d2d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_563">
+        <div>
+         <div>
+          <p>
+           You also need to download three things:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/jeelabs/esp-link/releases">
+              ESP-link firmware
+             </a>
+             : Get the later release (
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESP-link/esp-link-v3.2.47-g9c6530d">
+              esp-link-v3.2.47-g9c6530d.tgz
+             </a>
+             ).
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.espressif.com/en/support/download/at">
+              Last NonOS based AT firmware for ESP8266
+             </a>
+             :
+             <a href="https://www.espressif.com/sites/default/files/ap/ESP8266_NonOS_AT_Bin_V1.7.4.zip">
+              V1.7.4
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.espressif.com/en/support/download/other-tools">
+              Flash Download Tools (ESP8266 &amp; ESP32 &amp; ESP32-S2)
+             </a>
+             :
+             <a href="https://www.espressif.com/sites/default/files/tools/flash_download_tool_v3.8.8_0.zip">
+              V3.8.8
+             </a>
+             or later.
+            </p>
+           </li>
+          </ul>
+          <p>
+           Once you download the ESP-link firmware in a tgz file, extract it using
+           <a href="https://www.7-zip.org/download.html">
+            7-Zip
+           </a>
+           . You should get a tar file after the extraction that needs to be further extracted. Finally, you should end up with some BIN files, we only need the user1.bin:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_565">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/08-installing-esp-link-a92e187a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_567">
+        <div>
+         <div>
+          <p>
+           The rest of the BINs will be taken from the last NonOS based AT firmware for the ESP8266:
+           <a href="https://www.espressif.com/sites/default/files/ap/ESP8266_NonOS_AT_Bin_V1.7.4.zip">
+            V1.7.4
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_569">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/09-installing-esp-link-35e175c6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_571">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/10-installing-esp-link-3a78562d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_573">
+        <div>
+         <div>
+          <p>
+           Extract the zip file and grab the following files:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Boot_v1.7.bin
+            </p>
+           </li>
+           <li>
+            <p>
+             Esp_init_data_default_v08.bin
+            </p>
+           </li>
+           <li>
+            <p>
+             blank.bin
+            </p>
+           </li>
+          </ul>
+          <p>
+           Time to get the latest
+           <a href="https://www.espressif.com/en/support/download/other-tools">
+            Flash Download Tools (ESP8266 &amp; ESP32 &amp; ESP32-S2)
+           </a>
+           : (V3.8.8 or later), extract it to the same location where the other bin files are.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3f089af7bb827920_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/11-installing-esp-link-f87c7875.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_577">
+        <div>
+         <div>
+          <p>
+           Now that we have all the files needed in one folder it should look something like this:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3f089af7bb827920_5">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/12-installing-esp-link-1b9a7c68.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_581">
+        <div>
+         <div>
+          <p>
+           Under flash_download_tools_v3.8.8 folder open flash_download_tools_v3.8.8.exe (Right-click - Run as administrator) and select the Developer Mode, then the ESP8266 DownloadTool option. The following window should greet you:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_582">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3f089af7bb827920_10">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/13-installing-esp-link-4d3d2309.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3f089af7bb827920_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/14-installing-esp-link-0f29abf1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_592">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_595">
+        <div>
+         <div>
+          <p>
+           On the SPIDownload tab load the following 5 files using the … buttons, then specify the memory block number after the @ sign. Make sure the checkboxes are ticked in front of the filenames you loaded. If you are updating the ESP-link firmware you only needed to re-flash the User1.bin file. Similarly, if you are updating the AT firmware of the ESP chip, you only need to flash the Boot_vX.X and Esp_init_dat_default.bin files. If you need to clear the WiFi settings flash the blank.bin file as well.
+          </p>
+          <p>
+           Memory addresses for each file:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Boot_v1.7.bin @ 0x00000
+              </p>
+             </li>
+             <li>
+              <p>
+               User1.bin @ 0x01000
+              </p>
+             </li>
+             <li>
+              <p>
+               Esp_init_data_default_v08.bin @ 0x3fc000
+              </p>
+             </li>
+             <li>
+              <p>
+               Blank.bin @ 0x3fe000
+              </p>
+             </li>
+             <li>
+              <p>
+               Blank.bin @ 0x7e000
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_597">
+        <div>
+         <div>
+          <p>
+           Make sure to select the correct CrystalFreq (26M), SPI speed (40Mhz), SPI Mode (QIO), flash size (32Mbit with the board shown above), Baud (115200), and SpiAutoSet checked and DoNotChgBin unchecked. COM port depends on the USB port used for connecting the board. In Windows you can check this under Control Panel - Device Manager - Ports(COM &amp; LPT) - USB-SERIAL CH340 (COM X). In this case, the board was connected to the COM4 port:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_598">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_601">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/15-installing-esp-link-e445ff21.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_602">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_605">
+        <div>
+         <div>
+          <p>
+           When moving to a new firmware it's best to first fully erase the flash content using the ERASE button. Once the erase is ready use the START button and wait for the flashing to finish:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_607">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/16-installing-esp-link-ccb9b8e9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_609">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/17-installing-esp-link-86dd54a9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_611">
+        <div>
+         <div>
+          <p>
+           If all goes well the tool should display green FINISH in the download panel. Flick the CH340 mode selecting DIP switches to mode 4.USB to Mega2560 on Serial, Mega to ESP8266 on Serial 0or3, and reset/power cycle the board.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_613">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/18-installing-esp-link-9130bc2e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_615">
+        <div>
+         <div>
+          <p>
+           Congratulations, you are now on the latest ESP bootloader running the ESP-link firmware! Got stuck? Check the official ESP-link guide’s
+           <a href="https://github.com/jeelabs/esp-link/blob/master/FLASHING.md#initial-serial-flashing">
+            Initial serial flashing
+           </a>
+           chapter for more details.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_616">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_619">
+        <div>
+         <div>
+          <div id="h.p_ID_656">
+          </div>
+          <h1 id="h.p_ID_656_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_656">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Clearing all settings
+           </div>
+          </h1>
+          <p>
+           If after all this the ESP link’s initial WiFi hotspot does not show up, or at any later point the board becomes inaccessible, try erasing the ESP-link configuration and the WiFi setting by flashing the following files:
+          </p>
+          <ul>
+           <li>
+            <p>
+             esp_init_data_default_v08.bin @ 0x3fc000
+            </p>
+           </li>
+           <li>
+            <p>
+             blank.bin @ 0x3fe000
+            </p>
+           </li>
+           <li>
+            <p>
+             blank.bin @ 0x7e000
+            </p>
+           </li>
+          </ul>
+          <p>
+           Make sure the DIP switches are in 1.USB to ESP8266 (upload firmware) mode:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_621">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/19-clearing-all-settings-c9d70dd6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_622">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_625">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/20-clearing-all-settings-a08ad757.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_626">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_629">
+        <div>
+         <div>
+          <p>
+           Once finished, flip the DIP switches back to:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_631">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/21-clearing-all-settings-87aa7474.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_633">
+        <div>
+         <div>
+          <p>
+           Reset the board and wait for the ESP_XXXXXX hotspot to appear.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_697">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_700">
+        <div>
+         <div>
+          <div id="h.p_ID_1148">
+          </div>
+          <h1 id="h.p_ID_1148_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1148">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Reset Arduino from ESP-link
+           </div>
+          </h1>
+          <p>
+           To be able to restart the Arduino using the Microcontroller Console`s  Reset μC button you need to interconnect the GPIO12 pin of the ESP chip with the ATMega`s Reset pin. For this, you only need a single male to female jumper wire (also called Dupont Cable). As we are going to need a bunch of these cables in different lengths (10/20cm - 4/8 inch) it is best to buy them in bulk at once, I keep finding myself ordering more.
+           <br/>
+           <br/>
+           The reset port is adjustable on the ESP-Link webpage Home page - Pin assignment section.
+           <br/>
+           <br/>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_701">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_704">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/22-reset-arduino-from-esp-link-8d06ec83.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_706">
+        <div>
+         <div>
+          <p>
+           Jumper wires
+          </p>
+          <small>
+           10/20cm - 4/8 inch
+          </small>
+          <small>
+           1 set / size (120cables/set):
+          </small>
+          <small>
+           Male to male
+          </small>
+          <small>
+           Male to female
+          </small>
+          <small>
+           Female to female
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_708">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=edf31a1822d8901a88624294018521cb&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=jumper%20cable%20male%20female%2010%2020%20120">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=2fa9202f0713001be2cb929343c493e5&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=jumper%20cable%20male%20female%2010%2020%20120">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_709">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_712">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/23-reset-arduino-from-esp-link-47e3011b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_714">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/24-reset-arduino-from-esp-link-7927db81.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7ca53a6c65ed965_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/25-reset-arduino-from-esp-link-ad65ffcd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.3ea1568517a40e8c_70">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3ea1568517a40e8c_73">
+        <div>
+         <div>
+          <p>
+           Proceed to the
+           <a href="esp-link-setup.html">
+            ESP-link setup
+           </a>
+           section to configure the ESP-link features required for the Gbox420 sketch.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.29b90fddba02d671_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.29b90fddba02d671_3">
+        <div>
+         <div>
+          <div id="h.bqfmq73vtjkq">
+          </div>
+          <h1 id="h.bqfmq73vtjkq_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.bqfmq73vtjkq">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            nodemcu-flasher
+           </div>
+          </h1>
+          <p>
+           <a href="https://github.com/nodemcu/nodemcu-flasher">
+            NodeMCU flasher
+           </a>
+           is a firmware programmer alternative to ESP8266 Download tool that you could use to upload the ESP-link firmware.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.29b90fddba02d671_14">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.29b90fddba02d671_4">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/26-nodemcu-flasher-51bd8390.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.29b90fddba02d671_24">
+        <div>
+         <div>
+          <p>
+           Advanced config :
+          </p>
+          <ul>
+           <li>
+            <p>
+             Baudrate 115200
+            </p>
+           </li>
+           <li>
+            <p>
+             Flash size: 4MByte
+            </p>
+           </li>
+           <li>
+            <p>
+             Flash speed: 40MHz
+            </p>
+           </li>
+           <li>
+            <p>
+             SPI Mode: QIO
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.29b90fddba02d671_9">
+        <div>
+         <div>
+          <div>
+           <img src="../images/esp-link/esp8266/27-nodemcu-flasher-83b8e50c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.29b90fddba02d671_19">
+        <div>
+         <div>
+          <p>
+           Memory addresses for each file:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Boot_v1.7.bin @ 0x00000
+              </p>
+             </li>
+             <li>
+              <p>
+               User1.bin @ 0x01000
+              </p>
+             </li>
+             <li>
+              <p>
+               Esp_init_data_default_v08.bin @ 0x3fc000
+              </p>
+             </li>
+             <li>
+              <p>
+               Blank.bin @ 0x3fe000
+              </p>
+             </li>
+             <li>
+              <p>
+               Blank.bin @ 0x7e000
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/esp-link/esp8266/28-nodemcu-flasher-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/esp-link/esp8266/29-nodemcu-flasher-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp8266/30-nodemcu-flasher-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp8266/31-nodemcu-flasher-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/esp-link/esp8266/32-nodemcu-flasher-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/esp-link/esp8266/33-nodemcu-flasher-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/esp-link/esp8266/34-nodemcu-flasher-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

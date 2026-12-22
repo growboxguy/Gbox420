@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Nutrients</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link active">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Nutrients</h1>
+            </div>
+            <section id="h.1f600942bb63deea_138">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1f600942bb63deea_135">
+        <div>
+         <div>
+          <div id="h.u0rqk84tmie4">
+          </div>
+          <h1 id="h.u0rqk84tmie4_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.u0rqk84tmie4">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <strong>
+             Nutrients
+            </strong>
+           </div>
+          </h1>
+          <p>
+           This chapter is based on
+           <a href="https://www.youtube.com/watch?v=MoeZsia507E">
+            Joel Williams's talk on Advanced Plant Nutrition
+           </a>
+           that touches on all key primary, secondary, and micronutrients that are essential for healthy plant development.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.4d4d36c403ff637a_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4d4d36c403ff637a_0">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Table of contents
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5cac7de5e88aecaa_24">
+        <div>
+         <div>
+          <div>
+           <a href="#h.7hoxplmn8w5k">
+            Primary nutrients
+           </a>
+          </div>
+          <div>
+           <a href="#h.q6r5w3l0v31">
+            Secondary nutrients
+           </a>
+          </div>
+          <div>
+           <a href="#h.rt6q8np2st4d">
+            Micronutrients (Tertiary/Trace)
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.560419f3cfbe6294_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1f600942bb63deea_139">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/MoeZsia507E?embed_config=%7B%22enc%22:%22AR6je-kFxOk5SBN5gnxTRYWfUeEYbjIhHkMYRkXPe35DcnQ4RxDIMpt0f56bchFszyA0flcwDsuR80u3iUYGgbbYMeDwfTy8sDpKFO-jp_21NTuiTv98Ns-aAZBHx_hkIZ8I3rSwhwlAHGK3ja4zJcA_QSRiH9OItD0ytCVghK5SvFKDGvp8VHgrpA8AFUyepsyeK33B5ImVSOUQdfyJrTO1RqOuYDXyUjGl1SJvMAi9D6MmkdlmgrvDgj6h1aSvb3g_2egyCD0-tQYxZDxn0ZP4wntUJWUrd1TahtJ0R-Id0RYmLJO-gHMihZSAlAgjGsH6vQUiS8VNI656NSizL2RLIlYDP9mHOhiFjvVTEDrAAg%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.560419f3cfbe6294_0">
+        <div>
+         <div>
+          <p>
+           Highlights of the video:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=94">
+              <strong>
+               Lecture overview
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=94">
+              (1:34)
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=410">
+              <strong>
+               Mulder's chart
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=410">
+              (6:50)
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=481">
+              <strong>
+               Foliar spraying
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=481">
+              (8:01)
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=1951">
+              <strong>
+               Plant nutrition overview
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=1951">
+              (32:31)
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=2183">
+              <strong>
+               Nutritions element-by-element
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=2183">
+              (36:23)
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://youtu.be/MoeZsia507E?t=3266">
+              <strong>
+               Summary
+              </strong>
+             </a>
+             <a href="https://youtu.be/MoeZsia507E?t=3266">
+              (54:26)
+             </a>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Creating your own nutrient solution from several chemicals and substances is
+           <strong>
+            recommended for advanced users only
+           </strong>
+           . Normally you buy a base-fertilizer that already contains all primary, secondary, and micronutrients (except for Calcium and Magnesium) in a balanced ratio.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6ce2202892f8937d_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6ce2202892f8937d_0">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/8Sis3zlHL5k?embed_config=%7B%22enc%22:%22AR6je-kZNnQBNHTBZLiMqV22YPleXg2gCRS_t-v2PGzv9e10dMfc_ltLkBZhQA12tAa6LmEueV8yriN4BvY7hLyYxY4HcBI8LaoFQoNIwaprHef_2Nm6EPKx6gUjBWE8fjMmO4a0ad4bxXZke5U5nV9-Cursegz9Aqd9Z1wOETabY9QUN78ZhdwrU3MG0_0mZ5pIuuZF2teuYwhtLmqtAhkKlk1bBRBnhIMeNjkrp8Em8zX7bTlJPZo0cJKTF1EO4SnC6RPAq8FwqFdgzCuE1fyXmmow48y0dVQuPi7OjKSe5O7reRWX-uePKzoL7fS9t5B_5qL1yCS-wvyztPitVGIA-1ZNOzhUL2LFedPrQiEkNA%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ce2202892f8937d_4">
+        <div>
+         <div>
+          <p>
+           For a practical quick overview check out
+           <a href="https://youtu.be/8Sis3zlHL5k">
+            Greens and Machines` video on Hydroponics nutrients
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6ce2202892f8937d_9">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/JoFVy1jfBN4?embed_config=%7B%22enc%22:%22AR6je-nmt2KFz10fF-zJUbiTfJggYsng5sQO5VmooUWLOw--Zc4eftSmISZeOyuqRzQl9sWTnYhoIw_bbD-Xk6t_N4pK_CZiA3Tl-IMJqxLBipSumTsu6snshbosbiVzMOgjALtrXQtfIe4uKaOKE6OvQLIIFFlciZdcSm5X0NuW6yB8IUPQRl-6q9FqUyUf4fClQIFG05rwvMD8V5iAm2ltqhrYYRNQ-MhIa08v2xMLJRINcF41_A0h_KB4WBMlczIc4b1R8jlm9_EcXUs8Oadv_S547unf2NU2m8caLuUr_SMBGwxr0kUCOu8LZf41uaRAIDYvx7fOmNvKw7GocEi5YK1gI3YrhICSh2IPa9npWA%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ce2202892f8937d_13">
+        <div>
+         <div>
+          <p>
+           For a detailed guide for mixing nutrient solutions check out
+           <a href="https://youtu.be/JoFVy1jfBN4">
+            Lorimer Campbell`s video on making hydroponics solutions
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1459d1362e749227_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1459d1362e749227_2">
+        <div>
+         <div>
+          <div id="h.s58yttwi9s5g">
+          </div>
+          <h3 id="h.s58yttwi9s5g_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s58yttwi9s5g">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Liebig’s Law of Minimum
+           </div>
+          </h3>
+          <p>
+           Before we get started it's important to understand that all nutrients (primary, secondary, and micro[tertiary/trace] ) are of equal importance. It is the ratio of these elements that matters.  Primary elements (Nitrogen [
+           <strong>
+            N
+           </strong>
+           ], Phosphorus [
+           <strong>
+            P
+           </strong>
+           ], Potassium [
+           <strong>
+            K
+           </strong>
+           ]), are required in greater quantities, but the trace elements at much lower quantities have an equal and significant impact on photosynthesis. If one of the essential plant nutrients is deficient, plant growth will be poor even when all other essential nutrients are abundant.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/nutrients/01-liebig-s-law-of-minimum-16a87429.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.37f20a1e0272fded_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.37f20a1e0272fded_0">
+        <div>
+         <div>
+          <div id="h.2yu5sq7b7rol">
+          </div>
+          <h3 id="h.2yu5sq7b7rol_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.2yu5sq7b7rol">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Mulder's chart
+           </div>
+          </h3>
+          <p>
+           Shows some of the interactions between plant nutrients and highlights the importance of finding a good balance.
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Antagonistic (red)
+             </strong>
+             : High levels of a particular nutrient can interfere with the availability and uptake of other nutrients.
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Synergistic (black)
+             </strong>
+             : High level of a particular nutrient increases the demand for another nutrient.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6ce2202892f8937d_18">
+        <div>
+         <div>
+          <div>
+           <img src="images/nutrients/02-mulder-s-chart-832e8084.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1459d1362e749227_10">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1459d1362e749227_7">
+        <div>
+         <div>
+          <div id="h.nbq6zpatv9di">
+          </div>
+          <h3 id="h.nbq6zpatv9di_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.nbq6zpatv9di">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <strong>
+             Chelation
+            </strong>
+           </div>
+          </h3>
+          <p>
+           <a href="https://en.wikipedia.org/wiki/Chelation">
+            Chelators
+           </a>
+           are carbon sources that help the absorption of nutrients by attaching to the nutrient element and neutralizing its negative charge, making them more available and easier to uptake by plants. This can be molasses,  seaweed, fish extract, humic acids, or fulvic acids. Fulvic acids are especially good for foliar feeding as it makes the leaves more permeable, making them more receptive of the nutrients applied along with fulvic acid.
+          </p>
+          <div id="h.f4cpjfng9s69">
+          </div>
+          <h3 id="h.f4cpjfng9s69_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.f4cpjfng9s69">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <strong>
+             Mobility
+            </strong>
+           </div>
+          </h3>
+          <p>
+           Once the plants have taken up the nutrients they need to utilize them by sending them to a part of the plant where they are required. Some elements are immobile and once they are absorbed they cannot be sent to other parts of the plant. Other elements are mobile and can be reallocated to new growth from old parts of the plant.
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Mobile elements
+             </strong>
+             (Deficiencies on old leaves) :
+             <strong>
+             </strong>
+             Nitrogen [
+             <strong>
+              N
+             </strong>
+             ],  Phosphorus [
+             <strong>
+              P
+             </strong>
+             ], Potassium [
+             <strong>
+              K
+             </strong>
+             ], Magnesium [
+             <strong>
+              Mg
+             </strong>
+             ], Chlorine [
+             <strong>
+              Cl
+             </strong>
+             ], Zinc [
+             <strong>
+              Zn
+             </strong>
+             ], Molybdenum [
+             <strong>
+              Mo
+             </strong>
+             ], and Nickel [
+             <strong>
+              Ni
+             </strong>
+             ]
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Immobile elements
+             </strong>
+             (Deficiencies on new leaves): Calcium [
+             <strong>
+              Ca
+             </strong>
+             ], Sulfur [
+             <strong>
+              S
+             </strong>
+             ], Boron [
+             <strong>
+              B
+             </strong>
+             ], Copper [
+             <strong>
+              Cu
+             </strong>
+             ], Iron [
+             <strong>
+              Fe
+             </strong>
+             ], and Manganese [
+             <strong>
+              Mn
+             </strong>
+             ]
+            </p>
+           </li>
+          </ul>
+          <div id="h.6wnvn7sg21ec">
+          </div>
+          <h3 id="h.6wnvn7sg21ec_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.6wnvn7sg21ec">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <strong>
+             Leaf sink-source dynamic
+            </strong>
+           </div>
+          </h3>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Young leaves
+             </strong>
+             (Sink): Exclusively import nutrients from older leaves until they are mature and become a source for newly developing leaves.
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Old Leaves
+             </strong>
+             (Source): Exclusively export nutrients to younger leaves and once mature cannot receive nutrients from younger leaves.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1459d1362e749227_6">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1f600942bb63deea_134">
+        <div>
+         <div>
+          <div id="h.7hoxplmn8w5k">
+          </div>
+          <h2 id="h.7hoxplmn8w5k_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.7hoxplmn8w5k">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Primary nutrients
+           </div>
+          </h2>
+          <div id="h.7am5rmbiw0uu">
+          </div>
+          <h3 id="h.7am5rmbiw0uu_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.7am5rmbiw0uu">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Nitrogen [N]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Mobile
+           </strong>
+           . Crucial for structural components like DNA, chlorophyll, and proteins. A big driver of yield, needed for photosynthesis, production of amino acids, and proteins for DNA.
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Molybdenum [
+           <strong>
+            Mo
+           </strong>
+           ], Nickel [
+           <strong>
+            Ni
+           </strong>
+           ], Sulfur [
+           <strong>
+            S
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Ammonium sulfate, Calcium nitrate, Amino acids,
+           <a href="https://en.wikipedia.org/wiki/Fish_hydrolysate">
+            Fish hydrolysate
+           </a>
+           , Urea (Foliar)
+          </p>
+          <div id="h.pzphbiexi8g3">
+          </div>
+          <h3 id="h.pzphbiexi8g3_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.pzphbiexi8g3">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Phosphorus [P]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Somewhat mobile
+           </strong>
+           . Part of the ATP molecule, stores energy in cells, driving all processes in plants. Important in root development, accelerates tissue maturity (pathogen, pest, and disease protection).
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Aluminium [
+           <strong>
+            Al
+           </strong>
+           ], Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Iron [
+           <strong>
+            Fe
+           </strong>
+           ], Zinc [
+           <strong>
+            Zn
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Magnesium [
+           <strong>
+            Mg
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Phosphorus acids (pH down solution), Monopotassium phosphate, Micronised rock phosphates
+          </p>
+          <div id="h.dbm9n9f2z86e">
+          </div>
+          <h3 id="h.dbm9n9f2z86e_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dbm9n9f2z86e">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Potassium [K]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Highly mobile
+           </strong>
+           . Catalyzes all sorts of reactions in the plant, part of many enzyme systems, important in Nitrogen utilization. Involved in the movement of sugars and carbohydrates to the fruit and seeds, important in fruit size, improves flavor and quality.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Magnesium [
+           <strong>
+            Mg
+           </strong>
+           ], Nitrogen [
+           <strong>
+            N
+           </strong>
+           ], Phosphorus [
+           <strong>
+            P
+           </strong>
+           ], Sodium [
+           <strong>
+            Na
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Manganese [
+           <strong>
+            Mn
+           </strong>
+           ], Silicon [
+           <strong>
+            Si
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Potassium sulfate, Potassium chloride, Potassium nitrate, Potassium silicate
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.7a39227279f0d966_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7a39227279f0d966_3">
+        <div>
+         <div>
+          <div id="h.q6r5w3l0v31">
+          </div>
+          <h2 id="h.q6r5w3l0v31_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.q6r5w3l0v31">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Secondary nutrients
+           </div>
+          </h2>
+          <div id="h.krzgpwb9huix">
+          </div>
+          <h3 id="h.krzgpwb9huix_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.krzgpwb9huix">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Calcium [
+            <strong>
+             Ca
+            </strong>
+            ]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Highly immobile
+           </strong>
+           . Deposited in cell walls, makes the plant more resilient against pest and disease by creating a barrier between the outside world and the plant itself. Helps to build strong, structural, rigid plant tissue that is resistant to mold, fungus, insects, and diseases.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Nitrogen [
+           <strong>
+            N
+           </strong>
+           ], Phosphorus [
+           <strong>
+            P
+           </strong>
+           ], Potassium [
+           <strong>
+            K
+           </strong>
+           ], Magnesium [
+           <strong>
+            Mg
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Boron [
+           <strong>
+            B
+           </strong>
+           ], Silicon [
+           <strong>
+            Si
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Calcium nitrate, Calcium chloride, Liquid lime/gypsum
+          </p>
+          <div id="h.gzlw53tjn5yw">
+          </div>
+          <h3 id="h.gzlw53tjn5yw_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.gzlw53tjn5yw">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Magnesium [
+            <strong>
+             Mg
+            </strong>
+            ]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Somewhat mobile
+           </strong>
+           . A structural building block of chlorophyll. Catalyzes protein synthesis and Nitrogen utilization. Needed for photosynthesis to produce sugars, carbohydrates, hormones, fats, oils, and protective compounds.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           :  Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Potassium [
+           <strong>
+            K
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Phosphorus [
+           <strong>
+            P
+           </strong>
+           ], Nitrogen [
+           <strong>
+            N
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Magnesium sulfate (Epsom salt), Magnesium nitrate, Micronised magnesite
+          </p>
+          <div id="h.fblfuxre333s">
+          </div>
+          <h3 id="h.fblfuxre333s_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.fblfuxre333s">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Sulfur [S]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Mobile
+           </strong>
+           . An important part of nitrogen utilization, helps to build amino acids and forming proteins, enzymes, and vitamins. Important for root development, nodule formation, and disease resistance.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           :  Zinc [
+           <strong>
+            Zn
+           </strong>
+           ], Molybdenum [
+           <strong>
+            Mo
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists:
+           </strong>
+           Selenium [
+           <strong>
+            Se
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Ammonium sulfate, Potassium sulfate, Magnesium sulfate (Epsom salt), trace mineral sulfates
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.7a39227279f0d966_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7a39227279f0d966_7">
+        <div>
+         <div>
+          <div id="h.rt6q8np2st4d">
+          </div>
+          <h2 id="h.rt6q8np2st4d_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.rt6q8np2st4d">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Micronutrients (Tertiary/Trace)
+           </div>
+          </h2>
+          <div id="h.7ku3urz0s7v3">
+          </div>
+          <h3 id="h.7ku3urz0s7v3_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.7ku3urz0s7v3">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Silicon [Si]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Highly immobile
+           </strong>
+           . Deposited in cell walls, makes the plant more resilient against pest and disease by creating a barrier between the outside world and the plant itself. Increases Calcium uptake, boosts the plant's immune system, improves frost, heat, drought, salinity, sodium, and heavy metal resistance.
+          </p>
+          <div id="h.16quffujwp7d">
+          </div>
+          <h3 id="h.16quffujwp7d_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.16quffujwp7d">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Boron [B]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Highly immobile
+           </strong>
+           . Deposited in cell walls, makes the plant more resilient against pest and disease by creating a barrier between the outside world and the plant itself. Responsible for sugar movement around the plant and synthesis of structural compounds (
+           <a href="https://en.wikipedia.org/wiki/Lignin">
+            lignin
+           </a>
+           ,
+           <a href="https://en.wikipedia.org/wiki/Polyphenol">
+            polyphenols
+           </a>
+           ). Required in growing tips and all parts of the reproductive processes (flowers, fruit-sets, seed-sets, pollen).
+          </p>
+          <p>
+           <strong>
+            Foliar
+           </strong>
+           : Recommended to apply  1 week before moving into flowering till going into flowering.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Calcium [
+           <strong>
+            Ca
+           </strong>
+           ] (if ratio is incorrect), Nitrogen [
+           <strong>
+            N
+           </strong>
+           ], Potassium [
+           <strong>
+            K
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Sodium borate, Boric acid
+          </p>
+          <div id="h.j4vklwnwonyi">
+          </div>
+          <h3 id="h.j4vklwnwonyi_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.j4vklwnwonyi">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Copper [Cu]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Immobile
+           </strong>
+           . Part of defense chemicals for disease resistance: Responsible for the synthesis of
+           <a href="https://en.wikipedia.org/wiki/Lignin">
+            lignin
+           </a>
+           for primary defense, and antimicrobial compounds for secondary defense. Toughens up the skin of the plant and helps respiration. Also, part of protein and carbohydrate metabolism.
+          </p>
+          <p>
+           <strong>
+            Foliar
+           </strong>
+           : Used to sterilize the leaf surface, protect against disease.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Nitrogen [
+           <strong>
+            N
+           </strong>
+           ], Phosphorus [
+           <strong>
+            P
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists
+           </strong>
+           : Molybdenum [
+           <strong>
+            Mo
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Copper sulfate
+          </p>
+          <div id="h.8l1dg1vz44aw">
+          </div>
+          <h3 id="h.8l1dg1vz44aw_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.8l1dg1vz44aw">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Zinc [
+            <strong>
+             Zn
+            </strong>
+            ]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Immobile
+           </strong>
+           . Plays a role in determining leaf size - area available to capture sunlight. , auxin production. Involved in the synthesis of chlorophyll,
+          </p>
+          <p>
+           <strong>
+            Foliar
+           </strong>
+           : Added as Zinc oxide.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Phosphorus [
+           <strong>
+            P
+           </strong>
+           ],  Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Magnesium [
+           <strong>
+            Mg
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Zinc sulfate, Zinc oxide (Foliar)
+          </p>
+          <div id="h.kyy8lhrphjif">
+          </div>
+          <h3 id="h.kyy8lhrphjif_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.kyy8lhrphjif">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Manganese [Mn]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Mobile
+           </strong>
+           . Reproductive processes: Germination and seed development. The key disease-fighting nutrient in both primary and secondary plant defenses (
+           <a href="https://en.wikipedia.org/wiki/Phytoalexin">
+            Phytoalexin
+           </a>
+           ). Important in
+           <a href="https://en.wikipedia.org/wiki/Lignin">
+            lignification
+           </a>
+           (Tissue becoming wood-like),
+           <a href="https://en.wikipedia.org/wiki/Callus_(cell_biology)">
+            callus formation
+           </a>
+           (soft tissue covering cuts/damage).
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Copper [
+           <strong>
+            Cu
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists
+           </strong>
+           : Potassium [
+           <strong>
+            K
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Manganese sulfate
+          </p>
+          <div id="h.bwci18i36ish">
+          </div>
+          <h3 id="h.bwci18i36ish_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.bwci18i36ish">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Iron [Fe]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Immobile
+           </strong>
+           . Involved in the synthesis of chlorophyll, brings the Nitrogen and Magnesium elements together to form the chlorophyll pigment.
+          </p>
+          <p>
+           <strong>
+            Antagonists
+           </strong>
+           : Calcium [
+           <strong>
+            Ca
+           </strong>
+           ], Copper [
+           <strong>
+            Cu
+           </strong>
+           ], Manganese [
+           <strong>
+            Mn
+           </strong>
+           ], Phosphorus [
+           <strong>
+            P
+           </strong>
+           ], Zinc [
+           <strong>
+            Zn
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Synergists
+           </strong>
+           : Potassium [
+           <strong>
+            K
+           </strong>
+           ]
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Iron sulfate, Iron chelate
+          </p>
+          <div id="h.5393963hff2o">
+          </div>
+          <h3 id="h.5393963hff2o_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.5393963hff2o">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <strong>
+             Molybdenum
+            </strong>
+            <strong>
+             [
+            </strong>
+            Mo
+            <strong>
+             ]
+            </strong>
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Mobile
+           </strong>
+           . Needed in protein synthesis and for Nitrogen utilization (converting nitrate into ammonia, before it is converted into amino acids). Helps in the absorption of Nitrogen gas from the air for the supporting bacteria/microbes.
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Sodium molybdate
+          </p>
+          <div id="h.1szuk9fmqg9h">
+          </div>
+          <h3 id="h.1szuk9fmqg9h_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1szuk9fmqg9h">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Cobalt [Co]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Immobile
+           </strong>
+           . Used in
+           <a href="https://en.wikipedia.org/wiki/Nitrogen_fixation">
+            Nitrogen fixation
+           </a>
+           , where Nitrogen and air are converted into ammonia. Part of vitamin B12 (involved in cell division).
+          </p>
+          <p>
+           <strong>
+            Available as:
+           </strong>
+           Cobalt sulfate
+          </p>
+          <div id="h.50cro0585epu">
+          </div>
+          <h3 id="h.50cro0585epu_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.50cro0585epu">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Nickel [Ni]
+           </div>
+          </h3>
+          <p>
+           <strong>
+            Mobile
+           </strong>
+           . Important in
+           <a href="https://en.wikipedia.org/wiki/Urea">
+            urea
+           </a>
+           <a href="https://en.wikipedia.org/wiki/Urea">
+            (
+           </a>
+           <a href="https://en.wikipedia.org/wiki/Urea">
+            carbamide)
+           </a>
+           utilization, turning it into amino acids and proteins.  Has a role in nitrogen metabolism.
+          </p>
+          <p>
+           <strong>
+            Foliar
+           </strong>
+           : Sprayed along with urea that builds into the plant as a "pre-amino acid" that is energy efficiently converted into proteins.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.37f20a1e0272fded_10">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.37f20a1e0272fded_11">
+        <div>
+         <div>
+          <div id="h.arn5jtbhb24q">
+          </div>
+          <h2 id="h.arn5jtbhb24q_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.arn5jtbhb24q">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Nutrient ratios
+           </div>
+          </h2>
+          <p>
+           To get a better understanding of the nutrient ratios I collected a few liquid and solid fertilizers and noted down their nutrient concentrations.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_7">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/e/2CAIWO3ekV_PC4NnxHTK09pMjw9KsYm7dN7FiCQlcXzkf-7PIrWKr3btYKnRaE957zBRW_RmTDpFuPYTL2yA/gviz/chartiframe?oid=376715886" title="Open Chart in new window">
+            </a>
+            <iframe allowfullscreen="" src="https://docs.google.com/spreadsheets/d/e/2CAIWO3ekV_PC4NnxHTK09pMjw9KsYm7dN7FiCQlcXzkf-7PIrWKr3btYKnRaE957zBRW_RmTDpFuPYTL2yA/gviz/chartiframe?autosize=true&amp;oid=376715886">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_15">
+        <div>
+         <div>
+          <div>
+           <div>
+            <a href="https://drive.google.com/open?id=1lRBoJDfv-OJFhd9I2CqqkTCLMdcIk63bHWL2iV-r4oE" title="Open Spreadsheet, Fertilizer Nutrient concentrations in new window">
+            </a>
+            <iframe allowfullscreen="">
+            </iframe>
+            <div>
+            </div>
+            <div>
+             <div>
+              <div>
+              </div>
+             </div>
+             <div>
+              <div>
+               <img src="images/nutrients/03-nutrient-ratios-a14c5090.png"/>
+               Fertilizer Nutrient concentrations
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_24">
+        <div>
+         <div>
+          <p>
+           When a fertilizer supplier specifies the concentration of a nutrient as a compound (For example, Nitrogen [
+           <strong>
+            N
+           </strong>
+           ] can be added to a fertilizer as Nitrate [
+           <strong>
+            NO3
+           </strong>
+           ], Ammonium [
+           <strong>
+            NH4
+           </strong>
+           ] or Urea [
+           <strong>
+            (NH2)2CO]
+           </strong>
+           form ) we need to calculate the weight of the raw nutrient based on the element's atomic weight divided by the molecular weight.
+          </p>
+          <p>
+           <strong>
+            Example
+           </strong>
+           : Nitrate [
+           <strong>
+            NO3
+           </strong>
+           ] only has a 22.5% Nitrogen
+           <strong>
+            [N]
+           </strong>
+           content: The nitrate molecule weighs 62 grams per mole: 3 x ~16 grams Oxygen + 14 grams Nitrogen. If a fertilizer contains 5% Nitrate, it  only contains 1,125% Nitrogen.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_29">
+        <div>
+         <div>
+          <div>
+           <img src="images/nutrients/04-nutrient-ratios-5b0c91e4.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.37f20a1e0272fded_34">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Online molar mass calculator
+           </strong>
+           :
+           <a href="https://www.webqc.org/mmcalc.php">
+            https://www.webqc.org/mmcalc.php
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5cac7de5e88aecaa_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5cac7de5e88aecaa_0">
+        <div>
+         <div>
+          <div id="h.39sk8asw7fad">
+          </div>
+          <h3 id="h.39sk8asw7fad_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.39sk8asw7fad">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            HydroBuddy nutrient solution calculator
+           </div>
+          </h3>
+          <p>
+           HydroBuddy is an open-source program for the calculation of nutrient solutions for hydroponics and general agriculture built by Daniel Fernandez based on his experience in hydroponics as a professional chemist. The program allows anyone to easily carry out calculations for the preparation of nutrient solutions.
+           <a href="https://scienceinhydroponics.com/2016/03/the-first-free-hydroponic-nutrient-calculator-program-o.html">
+            HydroBuddy binaries
+           </a>
+           are available for Windows, Linux, macOS, and Android.
+          </p>
+          <p>
+           On the
+           <strong>
+            Welcome
+           </strong>
+           page you will find a detailed guide on using the application:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5cac7de5e88aecaa_4">
+        <div>
+         <div>
+          <div>
+           <img src="images/nutrients/05-hydrobuddy-nutrient-solution-calculator-43821085.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5cac7de5e88aecaa_19">
+        <div>
+         <div>
+          <div>
+           <img src="images/nutrients/06-hydrobuddy-nutrient-solution-calculator-4c7fdf26.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/nutrients/07-hydrobuddy-nutrient-solution-calculator-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/nutrients/08-hydrobuddy-nutrient-solution-calculator-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/nutrients/09-hydrobuddy-nutrient-solution-calculator-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/nutrients/10-hydrobuddy-nutrient-solution-calculator-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/nutrients/11-hydrobuddy-nutrient-solution-calculator-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/nutrients/12-hydrobuddy-nutrient-solution-calculator-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/nutrients/13-hydrobuddy-nutrient-solution-calculator-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

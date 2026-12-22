@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Visual Studio Code</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="main-module.html" class="nav-link">Main module</a></li><li><a href="dc-side.html" class="nav-link">Main module extension</a></li><li><a href="reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="visual-studio-code.html" class="nav-link active">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Visual Studio Code</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_352">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_355">
+        <div>
+         <div>
+          <div id="h.p_ID_58">
+          </div>
+          <h1 id="h.p_ID_58_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_58">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Visual Studio Code
+           </div>
+          </h1>
+          <p>
+           In this chapter, we will install Visual Studio Code with the Arduino extension for writing C++ code to run on the Arduino board. This development environment is optimal for larger projects.  As a sketch grows larger and gets more complex it will be increasingly difficult to navigate and search the codebase without a proper code editor. This is where Microsoft’s free Visual Studio Code comes in handy. It supports Windows, Linux, and Mac and can handle many programming languages using Extensions. If you would like to customize the Gbox420 sketch from the
+           <a href="https://github.com/growboxguy/Gbox420">
+            GitHub Gbox420 library
+           </a>
+           , you should consider using this dev environment.
+          </p>
+          <p>
+           <strong>
+            Note
+           </strong>
+           : You still need the
+           <a href="arduinoIDE.html">
+            Arduino IDE
+           </a>
+           installed along with Visual Studio Code.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_357">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/01-visual-studio-code-9a590704.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_358">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_366">
+        <div>
+         <div>
+          <p>
+           The sample steps are based on a Linux operating system, but the basics apply in any environment be it Windows, Linux, or Mac. Throughout the setup I’m going to be assuming every component is installed under the User profile, inside the Apps folder:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :
+             <em>
+              $HOME/Apps/
+             </em>
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             :
+             <em>
+              %userprofile%\Apps\
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           <em>
+            Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the full path. This you can get by running:
+           </em>
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             <em>
+              : echo $HOME/Apps/
+             </em>
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             <em>
+              : echo %userprofile%\Apps\
+             </em>
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_361">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/02-visual-studio-code-44d29c97.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_363">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/03-visual-studio-code-cdd2f825.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_367">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_370">
+        <div>
+         <div>
+          <div id="h.p_ID_195">
+          </div>
+          <h1 id="h.p_ID_195_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_195">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Setup
+           </div>
+          </h1>
+          <p>
+           Visual Studio Code can be downloaded from:
+           <a href="https://code.visualstudio.com/download">
+            https://code.visualstudio.com/download
+           </a>
+          </p>
+          <p>
+           Platform-specific install guides:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <a href="https://code.visualstudio.com/docs/setup/mac">
+                https://code.visualstudio.com/docs/setup/mac
+               </a>
+              </p>
+             </li>
+             <li>
+              <p>
+               <a href="https://code.visualstudio.com/docs/setup/linux">
+                https://code.visualstudio.com/docs/setup/linux
+               </a>
+              </p>
+             </li>
+             <li>
+              <p>
+               <a href="https://code.visualstudio.com/docs/setup/windows">
+                https://code.visualstudio.com/docs/setup/windows
+               </a>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           Overview of the user interface:
+           <a href="https://code.visualstudio.com/docs/getstarted/userinterface">
+            https://code.visualstudio.com/docs/getstarted/userinterface
+           </a>
+          </p>
+          <p>
+           <strong>
+            Important note:
+           </strong>
+           You also need the Arduino IDE installed on the computer where Visual Studio Code is running. If you have not done this, please complete the Setup section in the
+           <a href="arduinoIDE.html">
+            Arduino IDE
+           </a>
+           chapter. Going forward I’ll assume the Arduino IDE environment is installed to:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                Linux
+               </strong>
+               :  $HOME/Apps/arduino-X.X.XX
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Windows
+               </strong>
+               : %userprofile%\Apps\arduino-X.X.XX
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_371">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_374">
+        <div>
+         <div>
+          <div id="h.p_ID_326">
+          </div>
+          <h2 id="h.p_ID_326_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_326">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino extension
+           </div>
+          </h2>
+          <p>
+           Visual Studio (VS) utilizes extensions to add support for different programming languages / platforms. To program an Arduino board you need to install the Arduino extension from Microsoft. Go to the
+           <strong>
+            Extensions icon
+           </strong>
+           (Ctrl + Shift + X) on the left side Activity Bar and search for the “
+           <em>
+            <strong>
+             arduino microsoft
+            </strong>
+           </em>
+           ”. I recommend reading the short guide displayed in the
+           <strong>
+            Details
+           </strong>
+           tab.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_376">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/04-arduino-extension-8fcf9e65.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_378">
+        <div>
+         <div>
+          <p>
+           Once the extension is installed open the
+           <strong>
+            Command Palette (Ctrl + Shift + P)
+           </strong>
+           and search for Arduino.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_380">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/05-arduino-extension-da8fc656.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_382">
+        <div>
+         <div>
+          <p>
+           A list of Arduino-specific commands should appear. Some frequently used options have keyboard combinations next to their name, like
+           <strong>
+            Verify (Ctrl + Alt + R
+           </strong>
+           ) and
+           <strong>
+            Upload (Ctrl + Alt + U)
+           </strong>
+           . Before we can use these commands first we must generate a few important configuration files that we will need to use in each Arduino sketch we build with Visual Studio.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_383">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_386">
+        <div>
+         <div>
+          <div id="h.p_ID_443">
+          </div>
+          <h2 id="h.p_ID_443_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_443">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Environment settings
+           </div>
+          </h2>
+          <p>
+           Create an empty folder under the Apps folder called
+           <strong>
+            Environment
+           </strong>
+           , then in Visual Studio code select
+           <strong>
+            File \ Open Folder
+           </strong>
+           and select the empty folder:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :  $HOME/Apps/Environment
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             : %userprofile%\Apps\Environment
+            </p>
+           </li>
+          </ul>
+          <p>
+           This should look something like this initially, a blank ENVIRONMENT folder:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_388">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/06-environment-settings-17b1a5be.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_390">
+        <div>
+         <div>
+          <p>
+           Bring up the Command Palette by pressing
+           <strong>
+            Ctrl + Shift + P
+           </strong>
+           , and search for the Arduino Initialize command:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_392">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/07-environment-settings-51e9c09a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_394">
+        <div>
+         <div>
+          <p>
+           Leave the default suggested app.ino sketch name and press enter to generate a sample Arduino sketch:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_396">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/08-environment-settings-38f19abb.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_398">
+        <div>
+         <div>
+          <p>
+           You should end up it the most basic
+           <strong>
+            app.ino
+           </strong>
+           sketch consisting of a setup() and main() functions:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_400">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/09-environment-settings-50ea8918.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_402">
+        <div>
+         <div>
+          <p>
+           We will be more interested in the
+           <strong>
+            .vscode
+           </strong>
+           folder that contains the Visual Studio specific settings.  As we proceed with the environment setup changes will be saved under this folder:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_404">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/10-environment-settings-c2463815.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_405">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_408">
+        <div>
+         <div>
+          <div id="h.p_ID_567">
+          </div>
+          <h2 id="h.p_ID_567_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_567">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Setting up the Arduino board
+           </div>
+          </h2>
+          <p>
+           Check out the Status bar at the bottom, you will see clickable
+           <strong>
+            &lt;Select&gt;
+           </strong>
+           options for setting up the board type, programmer, and the serial port:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_410">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/11-setting-up-the-arduino-board-b3700320.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_412">
+        <div>
+         <div>
+          <p>
+           Configure them by clicking each:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_414">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                Board
+               </strong>
+               : Arduino/Genuino Mega or Mega 2560
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Processor
+               </strong>
+               : ATmega2560 (Mega 2560)
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Programmer
+               </strong>
+               : AVRISP mkII
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Port
+               </strong>
+               : Depends on the USB port the Arduino board is connected to.  On Windows
+               <strong>
+                COM*,
+               </strong>
+               on Linux:  /
+               <strong>
+                dev/ttyUSB*
+               </strong>
+               or
+               <strong>
+                /dev/ttyACM*
+               </strong>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           <strong>
+            Finding the port on Linux:
+           </strong>
+           Run the below commands while the board is disconnected, and then when it is connected, look for the new entry that pops up:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <em>
+                ls -l /dev/ttyU*
+               </em>
+              </p>
+             </li>
+             <li>
+              <p>
+               <em>
+                ls -l /dev/ttyA*
+               </em>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_416">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/12-setting-up-the-arduino-board-abc5f294.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_418">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Finding the port on Windows:
+           </strong>
+           Open Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
+           <strong>
+            COM*
+           </strong>
+           )
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_420">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/13-setting-up-the-arduino-board-88991017.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_421">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_424">
+        <div>
+         <div>
+          <p>
+           Status bar on a configured Linux:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_426">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/14-setting-up-the-arduino-board-3b548c8d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_428">
+        <div>
+         <div>
+          <p>
+           Status bar on a configured Windows:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_430">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/15-setting-up-the-arduino-board-385b4649.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_432">
+        <div>
+         <div>
+          <p>
+           These settings will be stored under the
+           <strong>
+            .\vscode
+           </strong>
+           folder:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_434">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                arduino.json
+               </strong>
+               : Stores the Arduino board-specific settings, like board type, port, baud rate..etc
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_436">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/16-setting-up-the-arduino-board-e1b10954.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_438">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                c_cpp_properties.json
+               </strong>
+               : Stores compiler settings, most importantly the location of the Arduino libraries under “includepath”
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_440">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/17-setting-up-the-arduino-board-c0ca783a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_442">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               On Windows the path is different:
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_444">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/18-setting-up-the-arduino-board-1ba2b349.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_446">
+        <div>
+         <div>
+          <p>
+           We will get back to these files when uploading the Gbox420 sketch, for now just
+           <strong>
+            remember that these files are unique to your system and you will need them for compiling and uploading a sketch from Visual Studio Code.
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_447">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_450">
+        <div>
+         <div>
+          <div id="h.p_ID_854">
+          </div>
+          <h1 id="h.p_ID_854_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_854">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Uploading a sketch
+           </div>
+          </h1>
+          <p>
+           Once the Arduino extension is installed and configured click
+           <strong>
+            Files \ Open
+           </strong>
+           <strong>
+            file
+           </strong>
+           (Ctrl + O) and navigate to the location where you installed the Arduino IDE and select the
+           <em>
+            /examples/01.Basics/BareMinimum/BareMinimum.ino
+           </em>
+           (or any other sample sketch).
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :
+             <em>
+              $HOME/Apps/arduino-X.X.XX/examples/01.Basics/BareMinimum/BareMinimum.ino
+             </em>
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             :
+             <em>
+              %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\BareMinimum\BareMinimum.ino
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Now open the
+           <strong>
+            Explorer icon
+           </strong>
+           (Ctrl + Shift + E) icon on the left side Activity Bar, you should see a list of all example sketches that got loaded under ARDUINO EXAMPLES category:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_452">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/19-uploading-a-sketch-abd148c0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_454">
+        <div>
+         <div>
+          <p>
+           Open ARDUINO EXAMPLES\ Built-in Examples \ 01.Basics\ Blink:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_456">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/20-uploading-a-sketch-59db18fb.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_458">
+        <div>
+         <div>
+          <p>
+           You will probably notice on the bottom right status bar that Visual Studio forgot the board-specific settings as soon as a new sketch is opened:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_460">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/21-uploading-a-sketch-b3700320.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_462">
+        <div>
+         <div>
+          <p>
+           This is because VS stores these settings for each sketch under the
+           <strong>
+            .vscode\ arduino.json
+           </strong>
+           subfolder. Copy the content of the
+           <strong>
+            .vscode
+           </strong>
+           folder from the Environment folder created earlier into the example sketch from:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :  $HOME/Apps/Environment
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             : %userprofile%\Apps\Environment
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_464">
+        <div>
+         <div>
+          <p>
+           Now you just need to update the sketch name in the
+           <strong>
+            arduino.json
+           </strong>
+           file. Update the file to match the main sketch ino file and save it using
+           <strong>
+            File \ Save (Ctrl + S)
+           </strong>
+           :
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_466">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/22-uploading-a-sketch-601c6218.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_468">
+        <div>
+         <div>
+          <p>
+           Open the
+           <strong>
+            Command Palette (Ctrl + Shift + P)
+           </strong>
+           and try to upload the sketch by selecting
+           <strong>
+            Arduino: Upload
+           </strong>
+           or pressing
+           <strong>
+            Ctrl + Alt + U
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_470">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/23-uploading-a-sketch-b57a6642.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_472">
+        <div>
+         <div>
+          <p>
+           Output tab at the bottom you should see something like:
+           <em>
+            <strong>
+             [Done] Uploaded the sketch: SKETCHNAME.ino
+            </strong>
+           </em>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_474">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/24-uploading-a-sketch-958d8c93.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_475">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_478">
+        <div>
+         <div>
+          <div id="h.p_ID_1091">
+          </div>
+          <h2 id="h.p_ID_1091_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1091">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Serial monitor output
+           </div>
+          </h2>
+          <p>
+           Next, let’s try uploading a sketch that prints something on the Serial Monitor and check how we can view the output. From the Arduino Examples open the
+           <strong>
+            Built-in Examples \ 01.Basics \ ReadAnalogVoltage
+           </strong>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_480">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/25-serial-monitor-output-b76770f1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_482">
+        <div>
+         <div>
+          <p>
+           Once the sketch is open replace the Environment configuration files under the
+           <strong>
+            .vscode
+           </strong>
+           folder, and update the sketch file name, just like in the previous section.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_484">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/26-serial-monitor-output-6921e6a2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_486">
+        <div>
+         <div>
+          <p>
+           Next, we need to set the Serial port baud rate to match our board. Using the sample board this value is 115200. Set this in two places:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_488">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Inside the example sketch ReadAnalogVoltage.ino:
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_490">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/27-serial-monitor-output-e4e85dfc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_492">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               In the Arduino settings under Command Palette (Ctrl + Shift + P) -
+               <strong>
+                Arduino: Change Baud Rate
+               </strong>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_494">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/28-serial-monitor-output-1b336fa3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_496">
+        <div>
+         <div>
+          <p>
+           Select the board's baud rate, for the sample board this is 115200:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_498">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/29-serial-monitor-output-55be476b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_500">
+        <div>
+         <div>
+          <p>
+           With the
+           <strong>
+            arduino.json
+           </strong>
+           and the
+           <strong>
+            ReadAnalogVoltage.ino
+           </strong>
+           files updated and saved try uploading the sketch (
+           <strong>
+            Ctrl + Alt + U
+           </strong>
+           ):
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_502">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/30-serial-monitor-output-ead230d2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_504">
+        <div>
+         <div>
+          <p>
+           Now open the Serial Monitor by opening the
+           <strong>
+            Command Palette (Ctrl + Shift + P)
+           </strong>
+           and searching for
+           <strong>
+            Arduino: Open Serial Monitor
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_506">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/31-serial-monitor-output-3d0f58d0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_508">
+        <div>
+         <div>
+          <p>
+           You should now see the output of the Arduino board presented on the Serial monitor at the bottom of the screen:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_510">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/visual-studio-code/32-serial-monitor-output-c171458c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/arduino/visual-studio-code/33-serial-monitor-output-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/arduino/visual-studio-code/34-serial-monitor-output-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/arduino/visual-studio-code/35-serial-monitor-output-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/arduino/visual-studio-code/36-serial-monitor-output-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/arduino/visual-studio-code/37-serial-monitor-output-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/arduino/visual-studio-code/38-serial-monitor-output-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/arduino/visual-studio-code/39-serial-monitor-output-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

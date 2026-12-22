@@ -1,0 +1,1 @@
+python mirror_site.py --download-images

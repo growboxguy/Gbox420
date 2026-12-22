@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Misting loop</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aero-module.html" class="nav-link">Aero module</a></li><li><a href="maintenance.html" class="nav-link">Maintenance</a></li><li><a href="misting-loop.html" class="nav-link active">Misting loop</a></li><li><a href="pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="tank.html" class="nav-link">Tank</a></li><li><a href="tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Misting loop</h1>
+            </div>
+            <section id="h.50f73f01780023ed_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_3">
+        <div>
+         <div>
+          <div id="h.of3ggm6igm78">
+          </div>
+          <h2 id="h.of3ggm6igm78_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.of3ggm6igm78">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Misting loop
+           </div>
+          </h2>
+          <p>
+           Made from 1/4" diameter PE tubes, quick connect fittings (T and L shape + misting nozzle holder) with a 3/4" threaded intake.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_102">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_103">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_99">
+        <div>
+         <div>
+          <div>
+           <a href="#h.v4xqgyrwf79k">
+            Corners
+           </a>
+          </div>
+          <div>
+           <a href="#h.9iuu2vcf0843">
+            Intake
+           </a>
+          </div>
+          <div>
+           <a href="#h.vd8wsfb0eyo8">
+            Misting nozzles
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.18eba613cb7a16ce_31">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.18eba613cb7a16ce_30">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/01-misting-loop-00a792d8.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_158">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_161">
+        <div>
+         <div>
+          <div id="h.v4xqgyrwf79k">
+          </div>
+          <h3 id="h.v4xqgyrwf79k_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.v4xqgyrwf79k">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Corners
+           </div>
+          </h3>
+          <p>
+           Quick fitting elbows are mounted at the four corners of the aeroponics tote using 8 zip ties in total. Four of the zip ties are tied around the elbow piece:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_163">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/02-c-orners-434f7376.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.50f73f01780023ed_15">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_36">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/03-c-orners-cbfc625c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_54">
+        <div>
+         <div>
+          <p>
+           Quick fitting - Elbow
+          </p>
+          <small id="h.rlurgqumrrj5">
+           4 pcs
+          </small>
+          <small id="h.s6bqgb20v818">
+           For 1/4" diameter PE tube
+          </small>
+          <br/>
+          <small id="h.gghnh3o9b6et">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=9e0214cf9cdeda5b7884ca7d076c25a6&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Quick%20fitting%20Elbow%201%204">
+            Amazon.com
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_182">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/04-c-orners-7e7bc813.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_183">
+        <div>
+         <div>
+          <p>
+           Zip tie
+          </p>
+          <p>
+           8 pcs
+          </p>
+          <p>
+           15 cm long, 2 mm wide
+          </p>
+          <br/>
+          <small id="h.39vrz7rd3nkd">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ae1adaa568e031dd0d40ee6e123cb91c&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=zip%20tie%206%20inch">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=3f924fd1ba02b2b052fa755d8fee4bd1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=zip%20tie%20150">
+            Amazon.de
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.50f73f01780023ed_78">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_79">
+        <div>
+         <div>
+          <p>
+           Then the zip tie is routed through a small hole drilled at the outer edge of the tote. Route the zip tie under the rubber seal (the below photo has part of the seal removed)
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_46">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/05-c-orners-b63b0f6a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_84">
+        <div>
+         <div>
+          <p>
+           On the other side of the tote's edge place a second zip tie on the first one. At this point leave it loose.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_50">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/06-c-orners-a6120c89.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_89">
+        <div>
+         <div>
+          <p>
+           Elbow pieces mounted in the corners:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_44">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/07-c-orners-a3c3901a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_94">
+        <div>
+         <div>
+          <div id="h.9iuu2vcf0843">
+          </div>
+          <h3 id="h.9iuu2vcf0843_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.9iuu2vcf0843">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Intake
+           </div>
+          </h3>
+          <p>
+           The intake of the misting loop needs to attach to the incoming 3/4" male thread of the
+           <a href="spray-bypass.html">
+            Spray+Bypass assembly
+           </a>
+           and convert it to a Quick fitting.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_48">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/08-intake-0f659452.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_109">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_202">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/09-intake-76a55940.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_69">
+        <div>
+         <div>
+          <p>
+           3/4" male thread to Quick fitting adapter
+          </p>
+          <small id="h.crqoeqka9rex">
+           1 pcs
+          </small>
+          <small id="h.uogdngywtr8u">
+           For 1/4" diameter PE tube
+           <br/>
+           Converts a 3/4" Male Thread to 1/4" quick fitting
+          </small>
+          <br/>
+          <small id="h.hnakf0sr7k0h">
+           <a href="https://www.amazon.com/ZYAMY-Straight-Fittings-Purifier-Accessories/dp/B09P2ZRDTS?crid=3GF0GLEFRABST&amp;keywords=3%2F4%22+male+thread+to+Quick+fitting+adapter&amp;qid=1707778865&amp;sprefix=3%2F4+male+thread+to+quick+fitting+adapter%2Caps%2C389&amp;sr=8-2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=119360f5e6f67df8f7ce8866fbfb2e8d&amp;language=en_US&amp;ref_=as_li_ss_tl">
+            Amazon.com
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_147">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/10-intake-d9559071.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_151">
+        <div>
+         <div>
+          <p>
+           Quick fitting - Tee
+          </p>
+          <small id="h.pfde0g2p4uh">
+           1 pcs
+          </small>
+          <small id="h.v3g8k852s5oh">
+           For 1/4" diameter PE tube
+          </small>
+          <br/>
+          <small id="h.o8cho9u9h68p">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=729ddb3f986bdc1fe54cc1dd38af236f&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Quick%20fitting%20Tee%201%204">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=a8349d7594aa4b3d4bd72bb7ac64b031&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=Quick%20fitting%20Tee%201%204">
+            Amazon.de
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_197">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/11-intake-1eaf0e43.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_191">
+        <div>
+         <div>
+          <p>
+           1/4" PE mist tubing
+          </p>
+          <p>
+           ~2 meter / 6 feet
+          </p>
+          <p>
+           1/4" diameter
+          </p>
+          <br/>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=9a90f8d84e4cc673ffe3ddf8287d3bc2&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=misting%20tubing%201%204">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_211">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_212">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/12-intake-2bf08812.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_207">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/13-intake-76e2440e.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_242">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_239">
+        <div>
+         <div>
+          <div id="h.vd8wsfb0eyo8">
+          </div>
+          <h3 id="h.vd8wsfb0eyo8_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.vd8wsfb0eyo8">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Misting nozzles
+           </div>
+          </h3>
+          <p>
+           Distribute the misting heads along the tote's edge to cover the most area, it's easy to cut the PE tube using a sharp scissor.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_224">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_222">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/14-misting-nozzles-b7fbab36.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_220">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/15-misting-nozzles-e84d9d84.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_246">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_243">
+        <div>
+         <div>
+          <p>
+           Tighten the four zip ties holding the corner elbow pieces, it should hold the spray loop steady. You can adjust each misting nozzle angle individually, I keep mine ~10 degrees below horizontal.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73efdb689142beed_14">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/16-misting-nozzles-21335dfa.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.46865b5d19c9108e_146">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.46865b5d19c9108e_136">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/17-misting-nozzles-0a2bacea.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.46865b5d19c9108e_131">
+        <div>
+         <div>
+          <p>
+           Quick fitting - Misting nozzle tee
+          </p>
+          <small id="h.f0gjxmgwzsmn">
+           15 pcs
+          </small>
+          <small id="h.tkqcb3nrq1y9">
+           For 1/4" diameter PE tube
+          </small>
+          <br/>
+          <small id="h.8ag59tlm27jj">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=60833ae429f9dd4713cedfa86868aa22&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Quick%20fitting%20Misting%20nozzle%20tee">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e65e782b00e71af209c63560ecb1d813&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=Quick%20fitting%20Misting%20nozzle%20tee">
+            Amazon.de
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_39">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/misting-loop/18-misting-nozzles-9ee4d236.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_41">
+        <div>
+         <div>
+          <p>
+           Misting nozzle
+          </p>
+          <small id="h.s7yq00o82ta2">
+           20 pcs (including 5 spares)
+          </small>
+          <small id="h.q6dcmuf8xerf">
+           0.5 mm / 0.0197” orifice
+          </small>
+          <small id="h.q5m1s2e0i3w0">
+           4.5 mm/ 0.177” thread size
+          </small>
+          <small id="h.kowqeblwvyll">
+           10 mm head diameter
+          </small>
+          <small id="h.j03ii74lx228">
+           Self sealing O-ring
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_43">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Aootech-Misting-Nozzles-Outdoor-Cooling/dp/B01K40RFFI/ref=as_li_ss_tl?ie=UTF8&amp;qid=1530291709&amp;sr=8-31&amp;keywords=misting+nozzle&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=832f3951c2f79e0f4668cd2cf9206d2f">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/product/B075RGL4S7/ref=as_li_ss_tl?ie=UTF8&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=29d6793f09ccecfae324173a84c2d840">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/aeroponics/misting-loop/19-misting-nozzles-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/aeroponics/misting-loop/20-misting-nozzles-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/aeroponics/misting-loop/21-misting-nozzles-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/aeroponics/misting-loop/22-misting-nozzles-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/aeroponics/misting-loop/23-misting-nozzles-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/aeroponics/misting-loop/24-misting-nozzles-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/aeroponics/misting-loop/25-misting-nozzles-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Home Assistant</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link active">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Home Assistant</h1>
+            </div>
+            <section id="h.8fa36b97507f525_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.8fa36b97507f525_0">
+        <div>
+         <div>
+          <div id="h.85ru3mmqph88">
+          </div>
+          <h1 id="h.85ru3mmqph88_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.85ru3mmqph88">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Home Assistant OS
+           </div>
+          </h1>
+          <p>
+           The idea of using Home Assistant came from one of you guys and I love it. Home Assistant OS is designed to be the central system for smart homes with a focus on local control and privacy. It is a Linux server with a web interface running on your local network with Add-ons for services like Adblocking, hosting a Database/Web/DNS/MQTT/VPN server, displaying
+           <a href="https://grafana.com/">
+            Grafana
+           </a>
+           dashboards, and processing data using
+           <a href="https://nodered.org/">
+            Node-RED
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6a8164f6a70a18e4_182">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_185">
+        <div>
+         <div>
+          <p>
+           Key devices:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Home router: Providing internet access to devices on the local network
+            </p>
+           </li>
+           <li>
+            <p>
+             ESP-link: Firmware running on the
+             <a href="esp-link/esp8266.html">
+              ESP8266 SoC
+             </a>
+             , responsible for relaying MQTT messages between the Gbox420 Arduino sketch and Home Assistant.
+            </p>
+           </li>
+           <li>
+            <p>
+             Home Assistant OS: Virtual(recommended) or Physical server running the
+             <a href="https://www.home-assistant.io/installation">
+              Home Assistant Operating System
+             </a>
+             . Among other roles, it will act as a DNS, VPN, MQTT, database, and web server. Created in the
+             <a href="home-assistant/installation.html">
+              Installation chapter
+             </a>
+             .
+            </p>
+           </li>
+           <li>
+            <p>
+             Hypervisor (only when Home Assistant OS is virtual): Physical server hosting the Home Assistant OS virtual machine. Can be either an old laptop or desktop PC with
+             <a href="https://www.virtualbox.org/wiki/Downloads">
+              VirtualBox
+             </a>
+             installed, or a QNAP/Synology NAS with virtualization support.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6951511f4a3850b6_5">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/01-home-assistant-os-742e2676.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6951511f4a3850b6_7">
+        <div>
+         <div>
+          <p>
+           Hypervisors options: Linux Mint + VirtualBox, Windows 10 + VirtualBox, QNAP NAS + Virtualization Station
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6951511f4a3850b6_0">
+        <div>
+         <div>
+          <div id="h.wi3u75z4e4lf">
+          </div>
+          <h3 id="h.wi3u75z4e4lf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.wi3u75z4e4lf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Supervisor - Add-ons
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_31">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/02-supervisor-a-dd-ons-b3c12453.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_189">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             AdGuard Home:  Used for DNS redirection, securing DNS communication, and blocking ads/malware on all PCs connected to the local WiFi.
+            </p>
+           </li>
+           <li>
+            <p>
+             Duck DNS: Free DNS service needed for remote access, also used for retrieving Let's Encrypt SSL certificates automatically - Needed for securing access to Home Assistant.
+            </p>
+           </li>
+           <li>
+            <p>
+             Grafana: Provides charts, graphs, and alerts (PS: Grafana Alerts are not used, as alerts are handled by Node-RED)
+            </p>
+           </li>
+           <li>
+            <p>
+             Home Assistant Google Drive Backup: Backing up snapshots of the entire Home Assistant setup, including installed add-ons and setting to Google Drive.  This should be the first add-on to install.
+            </p>
+           </li>
+           <li>
+            <p>
+             InfluxDB: Database to store the sensor readings reported by the
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main">
+              Gbox420 Main sketch
+             </a>
+             . Used as the data source of Grafana.
+            </p>
+           </li>
+           <li>
+            <p>
+             Mosquitto broker: Handles the MQTT communication between the Main module and Home Assistant / Node-RED. Used to relay sensor readings towards HA, and send back commands to the Main module.
+            </p>
+           </li>
+           <li>
+            <p>
+             Node-RED: Visual programming interface for creating the data processing logic on the Home Assistant side. This is the "brain" of the automation that handles receiving and storing sensor readings in a database, checking alerts, and displaying a dashboard for interacting with the Arduino modules. ( The Arduino modules are still fully autonomous and do not need Node-RED to operate)
+            </p>
+           </li>
+           <li>
+            <p>
+             Samba share: Accessing the system files of Home Assistant as a remote file share. Super useful for setting up Home Assistant integration in Node-RED.
+            </p>
+           </li>
+           <li>
+            <p>
+             Visual Studio Code: Source-code editor, perfect for editing configuration files directly from a browser window.
+            </p>
+           </li>
+           <li>
+            <p>
+             WireGuard: VPN service to access Home Assistant from anywhere on the internet. This is a highly recommended component for remote management. Using an encrypted VPN tunnel back to your home network is a lot more secure than opening up ports from your local network toward the internet.
+            </p>
+           </li>
+          </ul>
+          <p>
+           Grafana dashboard
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_40">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/03-supervisor-a-dd-ons-0e3799b4.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_197">
+        <div>
+         <div>
+          <p>
+           Node-RED dashboard For basic monitoring and making settings changes in the Arduino modules
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_286">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/04-supervisor-a-dd-ons-eb83c0db.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_193">
+        <div>
+         <div>
+          <p>
+           Node-RED flow: Logic that controls data processing / displaying the dashboard
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_195">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/05-supervisor-a-dd-ons-f97cc836.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_201">
+        <div>
+         <div>
+          <p>
+           Home Assistant entities Current status of each sensor entity reported by the Gbox420 Main module. Created and updated by Node-RED.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_203">
+        <div>
+         <div>
+          <div>
+           <img src="images/home-assistant/06-supervisor-a-dd-ons-8dc406a2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/home-assistant/07-supervisor-a-dd-ons-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/home-assistant/08-supervisor-a-dd-ons-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/home-assistant/09-supervisor-a-dd-ons-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/home-assistant/10-supervisor-a-dd-ons-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/home-assistant/11-supervisor-a-dd-ons-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/home-assistant/12-supervisor-a-dd-ons-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/home-assistant/13-supervisor-a-dd-ons-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

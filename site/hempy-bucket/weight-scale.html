@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Weight scale</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="bucket.html" class="nav-link">Bucket</a></li><li><a href="grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="irrigation.html" class="nav-link">Irrigation</a></li><li><a href="weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="weight-scale.html" class="nav-link active">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Weight scale</h1>
+            </div>
+            <section id="h.3f32101ae6c9bceb_9">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3f32101ae6c9bceb_12">
+        <div>
+         <div>
+          <div id="h.qz0pucly63mo">
+          </div>
+          <h1 id="h.qz0pucly63mo_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.qz0pucly63mo">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Weight scale
+           </div>
+          </h1>
+          <p>
+           In this chapter we build a 25kg / 55lbs rated weight scale to monitor the weight of a Hempy bucket. The scale is made out of two 35cm / 14inch round cutting boards with a full bridge load cell sandwiched between them. The cutting boards have several layers of lacquer for water proofing and anti-slip sticker on both sides to keep the bucket stable. The scale connects to the Hempy module with a 4 pin waterproof connector.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_933">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.73697f328470f1df_24">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/01-weight-scale-96daa0cb.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_939">
+        <div>
+         <div>
+          <div id="h.vbc9niqkgqt6">
+          </div>
+          <h2 id="h.vbc9niqkgqt6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.vbc9niqkgqt6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            This component is replaced by the
+            <a href="weight-platform.html">
+             Weight platform
+            </a>
+           </div>
+          </h2>
+          <p>
+           The weight scale is still compatible with the Hempy module, but the Weight platform has double load capacity and is easier to build.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_764">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.b3a187070ce6ba7_10">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/02-this-component-is-replaced-by-the-weight-platform-71b79fdf.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_763">
+        <div>
+         <div>
+          <div id="h.8ogr7vgbn52t">
+          </div>
+          <h2 id="h.8ogr7vgbn52t_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.8ogr7vgbn52t">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Weight sensors with the Hempy module
+           </div>
+          </h2>
+          <p>
+           One Hempy module supports two Hempy Buckets
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_652">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/03-weight-sensors-with-the-hempy-module-110caca0.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_776">
+        <div>
+         <div>
+          <div id="h.658ohhsvycy6">
+          </div>
+          <h2 id="h.658ohhsvycy6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.658ohhsvycy6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Waterproof lacquer finishing
+           </div>
+          </h2>
+          <p>
+           Five layers of lacquer and anti-slip pads
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_765">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3f32101ae6c9bceb_16">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/04-waterproof-lacquer-finishing-5b9bd3e9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_875">
+        <div>
+         <div>
+          <div id="h.ed3ef9clcdd2">
+          </div>
+          <h2 id="h.ed3ef9clcdd2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ed3ef9clcdd2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Top view
+           </div>
+          </h2>
+          <p>
+           Anti-slip pad at center, two countersunk screws holding the load cell (under the pad)
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3f32101ae6c9bceb_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/05-top-view-9661948b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_787">
+        <div>
+         <div>
+          <div id="h.dro9d8qucgg7">
+          </div>
+          <h2 id="h.dro9d8qucgg7_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dro9d8qucgg7">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Bottom view
+           </div>
+          </h2>
+          <p>
+           Three anti-slip pads, two countersunk screws for holding the load cell
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_866">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.b3a187070ce6ba7_3">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/06-bottom-view-cab2217e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_868">
+        <div>
+         <div>
+          <div id="h.4hdo6lu6s56m">
+          </div>
+          <h2 id="h.4hdo6lu6s56m_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.4hdo6lu6s56m">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Side view
+           </div>
+          </h2>
+          <p>
+           Load cell mounted with 2x2 screws and 3mm thick washers.
+           <br/>
+           The 4 pin waterproof connector is held in place with two screws, two washers and two zip ties
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.73697f328470f1df_28">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.73697f328470f1df_43">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/07-side-view-81c79d38.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_33">
+        <div>
+         <div>
+          <div id="h.7x28q0uns7bh">
+          </div>
+          <h2 id="h.7x28q0uns7bh_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.7x28q0uns7bh">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            HX711 + weight cell
+           </div>
+          </h2>
+          <small id="h.kxdf4w8ad7nn">
+           Rated to 20kb / 45lbs
+           <br/>
+           Requires soldering!
+          </small>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_35">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=bd17c831be9f3c5df3d8992dd250a798&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=hx711%2020kg">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=f340f3adcd7f36f8cdee98953099ffb4&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=hx711%2020kg">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.73697f328470f1df_38">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/08-hx711-weight-cell-3ed06844.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_40">
+        <div>
+         <div>
+          <div id="h.dc6emkgxvr39">
+          </div>
+          <h2 id="h.dc6emkgxvr39_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dc6emkgxvr39">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Heat shrink tube
+           </div>
+          </h2>
+          <br/>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_42">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=901b0258a7922591ca5d8645176e26d4&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e82078b46c8d5547877827e95dc263d2&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.73697f328470f1df_56">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/09-heat-shrink-tube-f7492e57.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_53">
+        <div>
+         <div>
+          <div id="h.joj04n1yx9b7">
+          </div>
+          <h2 id="h.joj04n1yx9b7_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.joj04n1yx9b7">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            4pin waterproof connector
+           </div>
+          </h2>
+          <br/>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.73697f328470f1df_55">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Waterproof-Connector-connector%EF%BC%8Crgb-Cable%EF%BC%8Cled-waterproof/dp/B07KK9J6VC/ref=as_li_ss_tl?dchild=1&amp;keywords=4+pin+waterproof&amp;qid=1607544410&amp;sr=8-6&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=049a4ab1a5af77b62a52dfbf7eebcf24&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9e6a75ce520f32cb3b35d9ec9b4d07b3&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=4%20pin%20waterproof">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_735">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_732">
+        <div>
+         <div>
+          <div id="h.4iry1m7u7qyq">
+          </div>
+          <h3 id="h.4iry1m7u7qyq_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.4iry1m7u7qyq">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Measurements
+           </div>
+          </h3>
+          <p>
+           As the first step you need to measure the distances between the load cell mounting points. This will be needed to determine the 2 - 2 drill points on the boards. The 25kg / 55lbs load cell used for this build needs two 5mm / 3/16inch holes on the bottom side and two 4mm / 1/8inch holes on the top. On both sides the holes should be 20mm and 35mm from the center point of the board.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_804">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/10-measurements-9f0169c7.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_815">
+        <div>
+         <div>
+          <div id="h.ivqjtaangs22">
+          </div>
+          <h2 id="h.ivqjtaangs22_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ivqjtaangs22">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            25kg / 55lbs load cell measurements (metric)
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_824">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_849">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/11-25kg-55lbs-load-cell-measurements-metric-e7496006.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_829">
+        <div>
+         <div>
+          <div id="h.2nxno8oyo9z2">
+          </div>
+          <h2 id="h.2nxno8oyo9z2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.2nxno8oyo9z2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Top board - load cell mounting points
+           </div>
+          </h2>
+          <p>
+           Two 4mm diameter holes, 20mm and 35mm from the center
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_854">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/12-top-board-load-cell-mounting-points-f0ed5e9a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_841">
+        <div>
+         <div>
+          <div id="h.izo1lroxhpew">
+          </div>
+          <h2 id="h.izo1lroxhpew_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.izo1lroxhpew">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Bottom board  - load cell mounting points
+           </div>
+          </h2>
+          <p>
+           Two 5mm diameter holes, 20mm and 35mm from the center
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_809">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_812">
+        <div>
+         <div>
+          <div id="h.ydm6wk2b14m5">
+          </div>
+          <h3 id="h.ydm6wk2b14m5_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ydm6wk2b14m5">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Drilling order for slightly asymmetrical boards
+           </div>
+          </h3>
+          <p>
+           Cutting boards are not always perfectly round, simply measuring and drilling the load cell mounting holes could result in misaligned  top and bottom boards. This process will help to counter-measure this problem:
+          </p>
+          <ol>
+           <li>
+            <p>
+             F
+             <a href="https://youtu.be/UdvPYzKypwc">
+              inding the center point
+             </a>
+             of both boards
+            </p>
+           </li>
+           <li>
+            <p>
+             Measure out 20mm and 35mm from the center in one direction on the top board
+            </p>
+           </li>
+           <li>
+            <p>
+             Drill both of the 4mm holes on the top board
+            </p>
+           </li>
+           <li>
+            <p>
+             Temporary attach the top board to the load cell with two screws
+            </p>
+           </li>
+           <li>
+            <p>
+             On the bottom side measure and drill the 5mm diameter hole 20mm from the center
+            </p>
+           </li>
+           <li>
+            <p>
+             Temporary attach the top board to the load cell with one screw
+            </p>
+           </li>
+           <li>
+            <p>
+             Align the top and bottom boards and tightly fasten the single screw holding the bottom board
+            </p>
+           </li>
+           <li>
+            <p>
+             Remove the two screws holding the top board to expose the load cell
+            </p>
+           </li>
+           <li>
+            <p>
+             Mark the spot for the second hole using a small diameter drill bit (4mm bit should fit the load cell's screw hole) and lightly tap it with a hammer to leave a mark in the wood
+            </p>
+           </li>
+           <li>
+            <p>
+             Remove the screw holding the bottom part and remove the load cell
+            </p>
+           </li>
+           <li>
+            <p>
+             Drill the 5mm hole on the bottom board where you left the mark at step 9
+            </p>
+           </li>
+          </ol>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_860">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_863">
+        <div>
+         <div>
+          <div id="h.19cweqiigpa0">
+          </div>
+          <h3 id="h.19cweqiigpa0_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.19cweqiigpa0">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Applying lacquer
+           </div>
+          </h3>
+          <p>
+           The cutting boards are waterproofed using lacquer finishing. Before applying the lacquer make sure the boards have a smooth surface. Cutting boards are usually sanded so you can skip this step if the boards feel smooth to the touch. If not, sand them down and remove the dust with a vacuum cleaner / lint-free rag. Once the boards are clean apply five layers of spray-on lacquer and let the boards dry 30 minutes between each layer. Before applying the final fifth layer lightly sand the board using fine 300-500 grit sand paper. For a quick 3 minute overview check out
+           <a href="https://youtu.be/CyVPkqrNph0">
+            Steve Ramsey's video on using spray lacquer
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.76160a108f44fd49_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76160a108f44fd49_4">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <iframe allowfullscreen="" src="https://www.youtube.com/embed/CyVPkqrNph0?embed_config=%7B%22enc%22:%22AR6je-laBIrJVQf5D7RruXjUUyWXCQGAHqGmx0c4CbfU6_HkG32-ht_XYwTM2m-xt7U5vsGGhKWQP5jmI6eXqGi6myIlPiPPtf1Pb3LC4whHrMyfqi8-5pdBZ-i4lKoqQu1R_hVpz5Vvtzd2heicmwhQqToPGtQO3GvZtEIjsMurKDSlqQo9BU1HR-G2ICk_KtNtCj5HHNQTr7nIYJCIG0u-rYLxnX6hZ2V3wn8-egG_m94baC4MstWXSfQ0Hnava4pufBJQCXLTnDC_A7phuHuA1n39PznmfkEGOFvAEgPb0SwEiojXD83e4-3CUqdyCIUyaEHPar0xC432citvm5GlTp-2g9PchmUk0o9SUPrNIw%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+            </iframe>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.76160a108f44fd49_9">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76160a108f44fd49_3">
+        <div>
+         <div>
+          <p>
+           PS: I used a brush to apply the lacquer and it turned out to be a pain. It kept leaving marks/bristles in the fresh lacquer layer and I had to wrap the brush in a rag doused in paint thinner to keep it from drying out while the layers dried.  I highly recommend using the spray-can form of lacquer instead and spraying it in a well ventilated room.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_699">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_642">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/13-applying-lacquer-75fcbdc8.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_704">
+        <div>
+         <div>
+          <div id="h.w8c0gfutm6y2">
+          </div>
+          <h2 id="h.w8c0gfutm6y2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.w8c0gfutm6y2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Preparation - Sanding
+           </div>
+          </h2>
+          <p>
+           Use a 120-200 grit paper if the surface feels rough to the touch.
+           <br/>
+           Once done, remove all dust from the surface
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_644">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/14-preparation-sanding-275fea84.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_728">
+        <div>
+         <div>
+          <div id="h.bv658a8od6h">
+          </div>
+          <h2 id="h.bv658a8od6h_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.bv658a8od6h">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Before the final layer - 500 grit fine sanding
+           </div>
+          </h2>
+          <p>
+           Lightly sand the boards to get a smooth finish
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_628">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/15-before-the-final-layer-500-grit-fine-sanding-e80a85e6.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_709">
+        <div>
+         <div>
+          <div id="h.l7jcqnmy35xh">
+          </div>
+          <h2 id="h.l7jcqnmy35xh_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.l7jcqnmy35xh">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            First layer of lacquer applied
+           </div>
+          </h2>
+          <p>
+           Lacquer will darken the wood instantly, apply in an even layer and let it dry for 30 minutes between layers
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_742">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/16-first-layer-of-lacquer-applied-10837bcd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_751">
+        <div>
+         <div>
+          <div id="h.dw4u3deygubn">
+          </div>
+          <h2 id="h.dw4u3deygubn_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.dw4u3deygubn">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Lacquer finished waterproof boards
+           </div>
+          </h2>
+          <p>
+           After applying five layers the boards are ready for assembly
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_920">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_917">
+        <div>
+         <div>
+          <div id="h.9h0ad51nr04i">
+          </div>
+          <h3 id="h.9h0ad51nr04i_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.9h0ad51nr04i">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Wiring the load cell
+           </div>
+          </h3>
+          <p>
+           A load cell has 4 wires:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Red : Excitation + , connected to E+ pin on the HX711 load cell amplifier
+            </p>
+           </li>
+           <li>
+            <p>
+             Black: Excitation - , connected to E- pin on the HX711 load cell amplifier
+            </p>
+           </li>
+           <li>
+            <p>
+             Gray: Signal - , connected to A- pin on the HX711 load cell amplifier
+            </p>
+           </li>
+           <li>
+            <p>
+             Green: Signal + , connected to A+ pin on the HX711 load cell amplifier
+             <br/>
+             <br/>
+            </p>
+           </li>
+          </ul>
+          <p>
+           At this point just connect the load cell to one side of the 4 pin connector using a soldering iron and shrink tube insulation, and note down which color wire from the load cell is connected to which wire in the connector.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2c7eb45565282417_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/17-wiring-the-load-cell-f0aeae43.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_797">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_753">
+        <div>
+         <div>
+          <div id="h.zdmlyo5bo4bz">
+          </div>
+          <h3 id="h.zdmlyo5bo4bz_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.zdmlyo5bo4bz">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Assembly
+           </div>
+          </h3>
+          <p>
+           After the lacquer finishing is dry it is time to assemble the weight platforms. For this you will need:
+          </p>
+          <ul>
+           <li>
+            <p>
+             2pcs - 20mm internal diameter washers, 3mm thick
+            </p>
+           </li>
+           <li>
+            <p>
+             2pcs - M4 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk into the board)
+             <br/>
+             In the sample build this is:  15 + 3 + 13 - 2mm  , meaning a 30mm screw is ideal. The screw should not touch the board on the other side as that prevents the load cell from  flexing. The head of the screw will be countersunk into the board.
+            </p>
+           </li>
+           <li>
+            <p>
+             2pcs - M5 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk into the board)
+            </p>
+           </li>
+          </ul>
+          <p>
+           The washers are installed on both sides of the load cell to keep them from touching the boards and allow the load cell to flex.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_799">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/18-assembly-a0d521b2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_887">
+        <div>
+         <div>
+          <div id="h.heu8ffrcdf7p">
+          </div>
+          <h2 id="h.heu8ffrcdf7p_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.heu8ffrcdf7p">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Washer placed on the top and bottom side of the load cell
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_789">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.b3a187070ce6ba7_6">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/19-washer-placed-on-the-top-and-bottom-side-of-the-load-cell-5439d95a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_892">
+        <div>
+         <div>
+          <div id="h.r8xjgrg5hlbs">
+          </div>
+          <h2 id="h.r8xjgrg5hlbs_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.r8xjgrg5hlbs">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Parts for the assembly
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_886">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_882">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/20-parts-for-the-assembly-e5b2b7a9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_897">
+        <div>
+         <div>
+          <div id="h.uf6899d8ufsi">
+          </div>
+          <h2 id="h.uf6899d8ufsi_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.uf6899d8ufsi">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Mounting the load cell - Bottom side
+           </div>
+          </h2>
+          <p>
+           The 4 pin connector is secured to the board using two screws with a washer and zip tie.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_905">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_648">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/21-mounting-the-load-cell-bottom-side-4decabe7.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_902">
+        <div>
+         <div>
+          <div id="h.lngvp8rzgrt2">
+          </div>
+          <h2 id="h.lngvp8rzgrt2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.lngvp8rzgrt2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Mounting the load cell - Top side
+           </div>
+          </h2>
+          <p>
+           Place the second washer on top of the load cell and the screws into the top board
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_659">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_650">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/22-mounting-the-load-cell-top-side-ed53c11d.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_908">
+        <div>
+         <div>
+          <div id="h.wrgqpww2pyln">
+          </div>
+          <h2 id="h.wrgqpww2pyln_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.wrgqpww2pyln">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Fastening the screws on both sides
+           </div>
+          </h2>
+          <p>
+           Make sure the washers are centered around the screws before pulling them tight
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_916">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_654">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/weight-scale/23-fastening-the-screws-on-both-sides-8b94eb48.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5852d999c2052672_913">
+        <div>
+         <div>
+          <div id="h.2oyyb8w9wcdk">
+          </div>
+          <h2 id="h.2oyyb8w9wcdk_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.2oyyb8w9wcdk">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Stick the anti-slip pads on the bottom and top boards
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5852d999c2052672_924">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5852d999c2052672_921">
+        <div>
+         <div>
+          <div id="h.u0mpdil7vy5k">
+          </div>
+          <h3 id="h.u0mpdil7vy5k_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.u0mpdil7vy5k">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Calibration
+           </div>
+          </h3>
+          <p>
+           Calibrate the scales using the
+           <a href="hempy-module.html#h.p_IOKMKqglaoNq">
+            Gbox420 weight scale calibration sketch
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/24-calibration-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/25-calibration-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/26-calibration-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/27-calibration-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/28-calibration-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/29-calibration-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/hempy-bucket/weight-scale/30-calibration-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

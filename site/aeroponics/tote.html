@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Tote</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aero-module.html" class="nav-link">Aero module</a></li><li><a href="maintenance.html" class="nav-link">Maintenance</a></li><li><a href="misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="tank.html" class="nav-link">Tank</a></li><li><a href="tote.html" class="nav-link active">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Tote</h1>
+            </div>
+            <section id="h.57e79524c2336180_1">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_4">
+        <div>
+         <div>
+          <div id="h.lfrv1ic75mf">
+          </div>
+          <h1 id="h.lfrv1ic75mf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.lfrv1ic75mf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Tote
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_6">
+        <div>
+         <div>
+          <p>
+           In this chapter, we prepare the aeroponics tote made from a large, light-proof polyethylene plastic tub. We are going to drill holes in the tote's front side for the misting loop, water output, bypass solenoid, and sensor input. On the lid, we need holes for the net pots that will support the plant stems. The tote also serves as a reservoir and has pH and temperature sensors. In this example I’ll be using a 90 liter / 24 gallon tote (external size H:30 x L:78 x W:50 cm) optimal for 1-2 large plants.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1fc4355643d7fe71_15">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1fc4355643d7fe71_21">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1fc4355643d7fe71_12">
+        <div>
+         <div>
+          <div>
+           <a href="#h.cg4kooge62im">
+            Lid
+           </a>
+          </div>
+          <div>
+           <a href="#h.g609ppzc251n">
+            Bypass bulkhead fitting
+           </a>
+          </div>
+          <div>
+           <a href="#h.p0iu7vdheyno">
+            Outlet bulkhead fitting
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.57e79524c2336180_246">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1fc4355643d7fe71_16">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/01-tote-b8d46e19.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_251">
+        <div>
+         <div>
+          <p>
+           Drill points for connectors / sensors
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_254">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/02-tote-21b4aa14.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_256">
+        <div>
+         <div>
+          <p>
+           Rubber strip around the top for light/mist sealing
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.57e79524c2336180_257">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_260">
+        <div>
+         <div>
+          <p>
+           All holes on the tote are 26 mm / 1 -1/16” in diameter to fit a 3/4" male thread:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Misting loop: Close to the top as possible, taking into consideration the tee fitting size that will be installed on the internal side.
+            </p>
+           </li>
+           <li>
+            <p>
+             Sensor hole: pH, EC, and temperature sensors are routed through this hole through a piece of waterproof closed-cell foam.
+            </p>
+           </li>
+           <li>
+            <p>
+             Output: Has a 3/4" threaded barrel connector for the high-pressure pump. Inside the tote, the bulkhead has a 90-degree elbow attached, rotated downwards to be able to suck water out even at low water levels.
+            </p>
+           </li>
+           <li>
+            <p>
+             Bypass: Has a 3/4" threaded barrel connector for the bypass circuit. Inside the tote, the bulkhead has a 90-degree elbow attached, rotated sideways to circulate the water.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.57e79524c2336180_261">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1fc4355643d7fe71_31">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/03-tote-6aa6fe9a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_266">
+        <div>
+         <div>
+          <p>
+           Bulkhead fittings at the bottom of the tote
+          </p>
+          <small id="h.5k5y6xda0dvo">
+           Bypass - Connected to the pressure tank bypass output, Outlet - Connected to the pre-filter
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_269">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/04-tote-fba7606f.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_271">
+        <div>
+         <div>
+          <p>
+           Sensor intake, covered by closed-cell foam
+          </p>
+          <small id="h.rayknavzwp01">
+           Water temperature and pH sensors are routed into the tote through it
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.7cbe4c1f9035c264_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7cbe4c1f9035c264_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/05-tote-91e2829f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.57e79524c2336180_272">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_275">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/06-tote-4ce34bfd.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_277">
+        <div>
+         <div>
+          <p>
+           Tote with lid
+          </p>
+          <small id="h.2dtc1mpuj580">
+           90 liter / 23.7 gallon
+          </small>
+          <small id="h.nx7hlw5rcm9a">
+           Preferably with a tight sealing, strong lid
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_279">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Sterilite-19483V04-Gallon-Wheeled-Assorted/dp/B01H04SFI2/ref=as_li_ss_tl?crid=141SA180NCEXD&amp;keywords=40+gallon+tote&amp;qid=1579812743&amp;s=home-garden&amp;sprefix=40+ga,garden,235&amp;sr=1-75&amp;&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=b6d9b237e4fd0f16a258d67fb31e1fc7&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Really-Useful-Kunststoff-Aufbewahrungsbox-recycelt-stapelbar/dp/B001O3IE96/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B001O3IE96&amp;pd_rd_r=2bbd1118-7e04-11e8-800d-eb1aee3bfb96&amp;pd_rd_w=TgpH7&amp;pd_rd_wg=SDNMQ&amp;pf_rd_i=desktop-dp-sims&amp;pf_rd_m=A3JWKAKR8XB7XF&amp;pf_rd_p=5296994838746851949&amp;pf_rd_r=64EM6PVXKBA7DJW7ERD5&amp;pf_rd_s=desktop-dp-sims&amp;pf_rd_t=40701&amp;psc=1&amp;refRID=64EM6PVXKBA7DJW7ERD5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ab8aa1369d13d2562d6d0634ec895717">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_282">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/07-tote-9be87753.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_284">
+        <div>
+         <div>
+          <p>
+           PVC foam board
+          </p>
+          <small id="h.9w3sblwa21w1">
+           White, 6 mm thick
+          </small>
+          <small id="h.ljp87r5cumyq">
+           24 x 48 Inch / 120 x 60 cm
+          </small>
+          <small id="h.wnntmd81jnmr">
+           Only needed if the tote has no lid
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_286">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/PVC-Foam-Board-Sheet-Flame-Resistant/dp/B01FG7QAAU/ref=as_li_ss_tl?keywords=pvc+foam&amp;qid=1562420668&amp;s=gateway&amp;sr=8-15&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a661d791bfa3b7181b7c66d533fa2883&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_304">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/08-tote-612a8980.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_306">
+        <div>
+         <div>
+          <p>
+           Step cone drill bit
+          </p>
+          <small id="h.1u6u8phar3m">
+           1pcs, 4 - 32 mm holes
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_308">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=1ebe934230f67652dec959cdf59a669c&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Step%20cone%20drill%20bit">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.50f73f01780023ed_104">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_107">
+        <div>
+         <div>
+          <div id="h.cg4kooge62im">
+          </div>
+          <h2 id="h.cg4kooge62im_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.cg4kooge62im">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Lid
+           </div>
+          </h2>
+          <p>
+           The lid is made out of a 6 mm thick extruded PVC foam board that has several 5 cm / 2” round holes drilled in it for the net pots holding the plant stems. When positioning the holes consider the distance from the misting loop/misting heads. Plants should be equally distributed, as far as possible from the misting loop and from each other. To ensure mist does not escape around the edges place self-adhesive rubber strips along the tote`s rim.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1fc4355643d7fe71_40">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/09-lid-2ead75a0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.50f73f01780023ed_112">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_115">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/10-lid-8e3c7497.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_118">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/11-lid-08452380.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.50f73f01780023ed_119">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_129">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/12-lid-43ddea01.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_131">
+        <div>
+         <div>
+          <p>
+           Adhesive rubber draught excluder
+          </p>
+          <small id="h.mgydgjmaj15y">
+           10m, D profile
+          </small>
+          <small id="h.w9ms5iw7ih0x">
+           Only if the tote has no lid or seals bad
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_133">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Self-Adhesive-Insulation-Soundproofing-Collision-Avoidance/dp/B077LQM6LT/ref=as_li_ss_tl?keywords=adhesive+rubber+draught+excluder&amp;qid=1562423171&amp;s=gateway&amp;sr=8-18&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=e1ed765e791aa94ed59fb39dc5eac9df&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Dichtungsband-Adkwse-Gummidichtung-Fensterspalten-insgesamt/dp/B07B6N2XLH/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07B6N2XLH&amp;pd_rd_r=8b5bed7e-3cd7-4546-a6ce-5c85ab0e8f40&amp;pd_rd_w=BAWVo&amp;pd_rd_wg=g0UxN&amp;pf_rd_p=d5c9797d-0238-4119-b220-af4cc3420918&amp;pf_rd_r=MGQXSC1X1K5QZJ1W3EJ4&amp;psc=1&amp;refRID=MGQXSC1X1K5QZJ1W3EJ4&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=31f6b74937b296ff288ff1d1853f1600&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.79b0451fd98533cb_12">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/13-lid-e8f8efa8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_124">
+        <div>
+         <div>
+          <p>
+           Net pot
+          </p>
+          <small id="h.iycpgse8g1f0">
+           2 pcs - 5 cm / 2"
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_126">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=0982488bd596344701f5590d3ab0c28e&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=net%20pot%202">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Yardwe-Gartennetz-Kunststoff-Hydrokultur-Hydrokulturbedarf/dp/B07PVNF4J5/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=net+pot+2+inch&amp;qid=1608461688&amp;quartzVehicle=72-810&amp;replacementKeywords=net+pot+inch&amp;sr=8-4&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=1ba0e35813a6f6b0c2cb5edc74efc452&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.79b0451fd98533cb_17">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/14-lid-0ef6d30c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_138">
+        <div>
+         <div>
+          <p>
+           Neoprene collar
+          </p>
+          <small id="h.fbks35hpd2mg">
+           2 pcs, 5 cm / 2” diameter round cutouts
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_140">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=aa26d7aa1d1070edae06e303634366e5&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Neoprene%20Clone%20Collars%202">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=3eb81bf87095be106773e276be21f74d&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=Neoprene%20Clone%20Collars%202">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.50f73f01780023ed_143">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/15-lid-4c22d149.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_145">
+        <div>
+         <div>
+          <p>
+           2” hole saw
+          </p>
+          <small id="h.1xc99vist2on">
+           With pilot drill
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.50f73f01780023ed_147">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Wideskall-Pieces-Hole-Saw-Assortment/dp/B07227QK9L/ref=as_li_ss_tl?crid=GXKE1EHQ0V7H&amp;dchild=1&amp;keywords=2+hole+saw&amp;qid=1608462119&amp;sprefix=2%22+hole+sa,aps,285&amp;sr=8-19&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=e8e56e62f2d24b0e7a2fded7d73d36aa&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Bosch-Home-and-Garden-2607019450/dp/B0012UOYYK/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=hole+saw+kit&amp;qid=1608462343&amp;sr=8-9&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d4734fb8b938b05564d3f7372c8cb8b8&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.250dd0340f3ade12_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_3">
+        <div>
+         <div>
+          <div id="h.g609ppzc251n">
+          </div>
+          <h2 id="h.g609ppzc251n_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.g609ppzc251n">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Bypass bulkhead fitting
+           </div>
+          </h2>
+          <p>
+           Mounted to the bottom side of the aeroponics tote, used to channel the nutrient solution back into the reservoir from the bypass solenoid.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2955399f27758754_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/16-bypass-bulkhead-fitting-ee55646d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.57e79524c2336180_287">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_290">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/17-bypass-bulkhead-fitting-96512159.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_292">
+        <div>
+         <div>
+          <p>
+           Barrel connector
+          </p>
+          <small id="h.n3lyelfj4af5">
+           2 pcs,  3/4" male external thread
+          </small>
+          <small id="h.9novhrh6323k">
+           1/2" female internal thread
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_294">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=14f55ac26a5da5825b5c539f9a7c4859&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Bulkhead%20Tank%20Fitting%203%204">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_9">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/18-bypass-bulkhead-fitting-7f2ec8a0.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_11">
+        <div>
+         <div>
+          <p>
+           90-degree fitting
+          </p>
+          <small id="h.bjsca4vb72v6">
+           1 pcs, 3/4" male thread, 3/4" female thread
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_13">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Brass-Fitting-Degree-Street-Female/dp/B003OYJE4M/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B003OYJE4M&amp;pd_rd_r=08b4e7fb-87bb-4808-aacb-03f8627495e9&amp;pd_rd_w=vDUVD&amp;pd_rd_wg=kZrLj&amp;pf_rd_p=5cfcfe89-300f-47d2-b1ad-a4e27203a02a&amp;pf_rd_r=HYFSA2FN911XDGE2CX73&amp;psc=1&amp;refRID=HYFSA2FN911XDGE2CX73&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=cf0d32ddbd5259261867ccd86ae607c3&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/KI-Edelstahl-Winkel-90%C2%B0-Gewindefitting/dp/B016Y6OGU8/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=3/4+90&amp;qid=1579913488&amp;sr=8-6&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=9fd0cc75dc102269dc5a354d82bc2e8d&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.57e79524c2336180_297">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/19-bypass-bulkhead-fitting-b1164b34.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_299">
+        <div>
+         <div>
+          <p>
+           90-degree fitting
+          </p>
+          <small id="h.4ylwjil0e86x">
+           1 pcs,
+          </small>
+          <small id="h.z2px2j8s0uaq">
+           1/2" male threads
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.57e79524c2336180_301">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/uxcell-Brass-Fitting-Degree-Connector/dp/B07KS4W3XV/ref=as_li_ss_tl?keywords=1/2+90+degree+elbow+male&amp;pd_rd_i=B07KS4W3XV&amp;pd_rd_r=e857d050-6bae-4e51-bdb3-ec4c219a54db&amp;pd_rd_w=LuJqI&amp;pd_rd_wg=vNgB9&amp;pf_rd_p=a6d018ad-f20b-46c9-8920-433972c7d9b7&amp;pf_rd_r=APEZQF54WE16DC43JA9K&amp;qid=1562411261&amp;s=gateway&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=5326cb4c72c33e4581a932c579ec4cd9&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1fc4355643d7fe71_6">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1fc4355643d7fe71_9">
+        <div>
+         <div>
+          <div id="h.p0iu7vdheyno">
+          </div>
+          <h2 id="h.p0iu7vdheyno_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p0iu7vdheyno">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Outlet bulkhead fitting
+           </div>
+          </h2>
+          <p>
+           The outlet bulkhead has a metal mesh pre-filter to protect the high-pressure pump from any plant material/debris.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1fc4355643d7fe71_11">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/20-outlet-bulkhead-fitting-c1dc833e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.250dd0340f3ade12_14">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_17">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/21-outlet-bulkhead-fitting-96512159.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_19">
+        <div>
+         <div>
+          <p>
+           Barrel connector
+          </p>
+          <small id="h.5eilekifwgcj">
+           2 pcs,  3/4" male external thread
+          </small>
+          <small id="h.amsb1r5q8zi5">
+           1/2" female internal thread
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_21">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=14f55ac26a5da5825b5c539f9a7c4859&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Bulkhead%20Tank%20Fitting%203%204">
+            Amazon.com
+           </a>
+          </p>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_46">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/22-outlet-bulkhead-fitting-9a408442.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_48">
+        <div>
+         <div>
+          <p>
+           90-degree fitting
+          </p>
+          <small id="h.2lor81f0g3eq">
+           1 pcs, 2 x 3/4" internal thread
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_50">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Anderson-Metals-Fitting-Degree-Female/dp/B000BOE0II?pd_rd_w=pwgZC&amp;content-id=amzn1.sym.8ca997d7-1ea0-4c8f-9e14-a6d756b83e30&amp;pf_rd_p=8ca997d7-1ea0-4c8f-9e14-a6d756b83e30&amp;pf_rd_r=9TC0FKN2RWM6QDWTBXTH&amp;pd_rd_wg=ZXX2S&amp;pd_rd_r=24801b24-e5a1-49ce-a7b5-b3fcff525708&amp;pd_rd_i=B000BOE0II&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=586c79938150ee1b2e9caec5a885009f&amp;language=en_US&amp;ref_=as_li_ss_tl">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Stabilo-Sanitaer-Messingfitting-Innengewinde-Gewindefitting-Rohrfitting/dp/B01N9UQMSU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1545778735&amp;sr=8-15&amp;keywords=3/4+90+fitting&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=28e071e6c915236fcec5d8ab1717f3ee&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_31">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/23-outlet-bulkhead-fitting-b1164b34.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_33">
+        <div>
+         <div>
+          <p>
+           90-degree fitting
+          </p>
+          <small id="h.wuqo6p9e4dn8">
+           1 pcs,
+          </small>
+          <small id="h.kacv98pmzwg6">
+           1/2" male threads
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_35">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/uxcell-Brass-Fitting-Degree-Connector/dp/B07KS4W3XV/ref=as_li_ss_tl?keywords=1/2+90+degree+elbow+male&amp;pd_rd_i=B07KS4W3XV&amp;pd_rd_r=e857d050-6bae-4e51-bdb3-ec4c219a54db&amp;pd_rd_w=LuJqI&amp;pd_rd_wg=vNgB9&amp;pf_rd_p=a6d018ad-f20b-46c9-8920-433972c7d9b7&amp;pf_rd_r=APEZQF54WE16DC43JA9K&amp;qid=1562411261&amp;s=gateway&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=5326cb4c72c33e4581a932c579ec4cd9&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.250dd0340f3ade12_62">
+        <div>
+         <div>
+          <div>
+           <img src="../images/aeroponics/tote/24-outlet-bulkhead-fitting-581625b6.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_64">
+        <div>
+         <div>
+          <p>
+           Metal mesh filter
+          </p>
+          <small id="h.54891h5eeb3s">
+           1 pcs, 120 micron, 3/4" threaded male connectors
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.250dd0340f3ade12_66">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=eb47a138a8d03f6a0acef636e155b8b3&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=metal%20mesh%20filter%20irrigation%203%204">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=4f63bf0ef8738f035f31453fae2cfa70&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=metal%20mesh%20filter%20irrigation%203%204">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/aeroponics/tote/25-outlet-bulkhead-fitting-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/aeroponics/tote/26-outlet-bulkhead-fitting-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/aeroponics/tote/27-outlet-bulkhead-fitting-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/aeroponics/tote/28-outlet-bulkhead-fitting-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/aeroponics/tote/29-outlet-bulkhead-fitting-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/aeroponics/tote/30-outlet-bulkhead-fitting-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/aeroponics/tote/31-outlet-bulkhead-fitting-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

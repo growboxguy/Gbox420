@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Grow tent</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link active">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Grow tent</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_4063">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4066">
+        <div>
+         <div>
+          <div id="h.p_ID_47">
+          </div>
+          <h1 id="h.p_ID_47_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_47">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Grow tent
+           </div>
+          </h1>
+          <p>
+           Grow tents are a great choice for indoor gardening where the light schedule needs to be tightly controlled. They are designed to be water and light-proof, have intake and exhaust ports for ventilation along with a mounting point for the carbon filter and lights. Tents with a 120x60 cm -  48" x 24" base are an excellent choice for 2 large plants and 120x120 cm -  48" x 48" base for 4 plants . Get a taller 200 cm,  80" tent to have room under the Hempy bucket for the drain bucket, or the high-pressure pump when using the Aeroponics system.
+          </p>
+          <p>
+           Things to look out for when selecting a grow tent:
+          </p>
+          <ul>
+           <li>
+            <p>
+             The tarp material should not be thin. 600D Polyester exterior recommended, with a highly reflective internal layer.
+            </p>
+           </li>
+           <li>
+            <p>
+             Sturdy metal frame with mounting points for a filter and inline fan and the lights
+            </p>
+           </li>
+           <li>
+            <p>
+             Ventilation ports should have a second cover layer for light proofing.
+            </p>
+           </li>
+           <li>
+            <p>
+             At least one air intake point at the bottom with dust filtering
+            </p>
+           </li>
+           <li>
+            <p>
+             Durable, light-proof zippers
+            </p>
+           </li>
+          </ul>
+          <p>
+           A few tent samples are available in the
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/SketchUp/Showroom.skp">
+            SketchUp ShowRoom
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3c4fa1fa23172c8c_117">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/01-grow-tent-e01728fa.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4067">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4077">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/02-grow-tent-fda60dce.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4079">
+        <div>
+         <div>
+          <div id="h.p_cVjJKAukytkZ">
+          </div>
+          <h2 id="h.p_cVjJKAukytkZ_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_cVjJKAukytkZ">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            120x60x180 cm - 48"x28"x72" grow tent
+           </div>
+          </h2>
+          <p>
+           Up to 2 large plants
+          </p>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=8ea79b7e5f29b08762fc97b2e6314f62&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=grow%20tent%2024%2048">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4070">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/03-120x60x180-cm-48-x28-x72-grow-tent-3ad13d98.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4072">
+        <div>
+         <div>
+          <div id="h.p_7B6S6F2dpc9I">
+          </div>
+          <h2 id="h.p_7B6S6F2dpc9I_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_7B6S6F2dpc9I">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            120x120x180 cm - 48"x48"x80" grow tent
+           </div>
+          </h2>
+          <p>
+           Up to 4 large plants
+          </p>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=fb1d4ca91d3271f7d941ee3f1a1d9760&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=grow%20tent%2048%2048">
+            Amazon.com
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4119">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_4122">
+        <div>
+         <div>
+          <div id="h.p_ID_177">
+          </div>
+          <h1 id="h.p_ID_177_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_177">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Photo gallery
+           </div>
+          </h1>
+          <p>
+           This is a gallery of the first tent grow attempt with lettuce and
+           <a href="https://finola.fi/planting-seed/">
+            Finola hemp seeds
+           </a>
+           .  Finola is a fast-growing auto-flowering variety of hemp with very low &lt;0.2% THC and up to 15% CBD content within the flowers. The only notable thing about this seed is that as of 19 November 2020, according to the European Union’s Court of Justice in Luxembourg, CBD is not considered to be a narcotic in the European Union*.
+           <br/>
+           <br/>
+           *Growers need to keep the purchase invoice and permit that comes with the seeds and present them at the request of authorities!
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.337afbc99e346a59_453">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.337afbc99e346a59_446">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/04-photo-gallery-0d9130ff.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_4">
+        <div>
+         <div>
+          <p>
+           Main module and LED drivers mounted on the wall.
+           <br/>
+           Shelf for the nutrients, laptop, tools, old mobile for controlling
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.337afbc99e346a59_455">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/05-photo-gallery-ae0d55cd.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_9">
+        <div>
+         <div>
+          <p>
+           60 liter / 15 gallon nutrient reservoir.
+           <br/>
+           Reservoir module and Air pump on top.
+           <br/>
+           Rolling weight platform under the reservoir.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2f2383f4eedeea2f_1">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7917d2f3d1026ca_32">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/06-photo-gallery-404be545.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_14">
+        <div>
+         <div>
+          <p>
+           Air pump, pH sensor, TDS sensor, water temp sensor, air temp and humidity sensor, micro USB for programming
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7917d2f3d1026ca_34">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/07-photo-gallery-5ddb6f2b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.296603aa034a8f06_0">
+        <div>
+         <div>
+          <p>
+           Reservoir with an air stone to aerate and stir the nutrient mix
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.337afbc99e346a59_480">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/08-photo-gallery-9fbcb501.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_19">
+        <div>
+         <div>
+          <p>
+           Main module, two dimmable LED drivers, DC power supply
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.296603aa034a8f06_9">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/09-photo-gallery-e9029a65.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.296603aa034a8f06_11">
+        <div>
+         <div>
+          <p>
+           Laptop with Visual Studio and Git for uploading software updates, Old mobile phone with
+           <a href="https://lineageos.org/">
+            LineageOS
+           </a>
+           for displaying the Gbox420 web interface
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.337afbc99e346a59_493">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.337afbc99e346a59_494">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/10-photo-gallery-5cb8f86b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_23">
+        <div>
+         <div>
+          <p>
+           AC power intake with emergency off switch
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.337afbc99e346a59_490">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/11-photo-gallery-99f4cad1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_29">
+        <div>
+         <div>
+          <p>
+           Car battery UPS for the 12V power supply
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_4431">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.337afbc99e346a59_460">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/12-photo-gallery-e97e8556.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_34">
+        <div>
+         <div>
+          <p>
+           Main module extension (with temp, humidity, light intensity sensor), LED strip lights, 30cm / 12 inch Internal fan, 4" carbon filter with an inline fan
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7917d2f3d1026ca_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/13-photo-gallery-f7848d50.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_39">
+        <div>
+         <div>
+          <p>
+           Finola auto-flowering hemp seeds [ Max 0.2% THC, 15% CBD ]
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.337afbc99e346a59_478">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/14-photo-gallery-4a53b4b7.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_44">
+        <div>
+         <div>
+          <p>
+           480W LED light with 12 x 3500K and 2 x 5000K strips
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.337afbc99e346a59_464">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/15-photo-gallery-15584ab9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_49">
+        <div>
+         <div>
+          <p>
+           Hempy buckets and SCROG for training plant growth direction, made from plastic mesh fencing
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7917d2f3d1026ca_57">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/16-photo-gallery-fa9d64ec.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_54">
+        <div>
+         <div>
+          <p>
+           Hempy bucket weight platforms and waste reservoirs with weight platforms
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.337afbc99e346a59_472">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/17-photo-gallery-ba8c77ab.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_59">
+        <div>
+         <div>
+          <p>
+           Hempy module for 2 buckets and 2 waste reservoirs
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5dcae36a3c1c550d_17">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/18-photo-gallery-47226025.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_63">
+        <div>
+         <div>
+          <p>
+           Aeroponics tote, aero module, pressure tank
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7917d2f3d1026ca_30">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/19-photo-gallery-05eb43e6.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_68">
+        <div>
+         <div>
+          <p>
+           Output filter to prevent plant debris from entering the pressure pump
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.7917d2f3d1026ca_40">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7917d2f3d1026ca_53">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/20-photo-gallery-73728ed3.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_73">
+        <div>
+         <div>
+          <p>
+           Pressure tank pressurized to 7 bar / 100 psi
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5dcae36a3c1c550d_19">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/21-photo-gallery-bff026a1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_78">
+        <div>
+         <div>
+          <p>
+           High-pressure diaphragm pump, mounted above the tank
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.7917d2f3d1026ca_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.7917d2f3d1026ca_26">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/22-photo-gallery-055c60aa.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_83">
+        <div>
+         <div>
+          <p>
+           Roots inside the Aeroponics tote getting sprayed
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7917d2f3d1026ca_28">
+        <div>
+         <div>
+          <div>
+           <img src="images/box/23-photo-gallery-5e517c65.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2f2383f4eedeea2f_88">
+        <div>
+         <div>
+          <p>
+           Roots in the Aeroponics tote
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/box/24-photo-gallery-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/box/25-photo-gallery-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/box/26-photo-gallery-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/box/27-photo-gallery-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/box/28-photo-gallery-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/box/29-photo-gallery-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/box/30-photo-gallery-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

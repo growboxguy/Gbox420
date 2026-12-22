@@ -1,0 +1,2074 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Home</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link active">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Home</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_45">
+ <div>
+  <div>
+  </div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_46">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_49">
+        <div>
+         <div>
+          <p>
+           This guide was made for indoor gardeners, would like to build an Arduino grow tent automation with a browser-based user interface, logging to Google Sheets, and email alerts. We also discuss building an LED light, setting up irrigation, installing a carbon filter, and preparing the grow medium. The information presented here was gathered from forums, articles, and videos, combined with personal experience and feedback from the grower community. Hope to hear from you too!
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.3492ff93ef91a8df_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3492ff93ef91a8df_0">
+        <div>
+         <div>
+          <div id="h.j06pdwu7xkf5">
+          </div>
+          <h2 id="h.j06pdwu7xkf5_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.j06pdwu7xkf5">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Warning: the Main module setup has changed
+           </div>
+          </h2>
+          <p>
+           The Main module no longer uses ESP-link. The ESP8266 now runs ESPHome and connects the Main module to Home Assistant, which provides the sensors, controls, graphs and dashboard. Some pages in this guide still describe the old ESP-link setup.
+          </p>
+          <p>
+           What this means for you
+          </p>
+          <ul>
+           <li>
+            <p>
+             Skip any steps about flashing or configuring ESP-link. They no longer apply.
+            </p>
+           </li>
+           <li>
+            <p>
+             Home Assistant is now required for remote monitoring and control.
+            </p>
+           </li>
+           <li>
+            <p>
+             The wiring and hardware sections are still valid.
+            </p>
+           </li>
+           <li>
+            <p>
+             The Reservoir, Hempy and Aeroponics modules must be re-flashed with the latest sketches. The wireless messages changed, so modules running old firmware will not communicate with the new Main module.
+            </p>
+           </li>
+          </ul>
+          <p>
+           Current files (GitHub)
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml">
+              ESPHome configuration for the ESP8266
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/Gbox420_Mega_Main_ESPHome.ino">
+              Main module sketch: Gbox420_Mega_Main_ESPHome
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml">
+              Home Assistant template that processes the JSON reports
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml">
+              Home Assistant dashboard
+             </a>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Step-by-step instructions are in the
+           <a href="https://github.com/growboxguy/Gbox420#readme">
+            README on GitHub
+           </a>
+           .
+          </p>
+          <br/>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_50">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_11">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/01-warning-the-main-module-setup-has-changed-f23e135e.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_56">
+        <div>
+         <div>
+          <div id="h.p_BmooyY_Xaq_P">
+          </div>
+          <h1 id="h.p_BmooyY_Xaq_P_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_BmooyY_Xaq_P">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="arduino.html">
+             Arduino automation
+            </a>
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_58">
+        <div>
+         <div>
+          <p>
+           <a href="arduino/main-module.html">
+            Main module
+           </a>
+           : Houses the Arduino Mega and ESP8266 chips, AC relays, temperature, humidity and light sensors, dimming circuit, and the LED driver. Collects sensor readings from the other modules wirelessly and reports them to Google Sheets.
+          </p>
+          <p>
+           <a href="arduino/reservoir-module.html">
+            Reservoir module
+           </a>
+           : Measures the reservoir weight, pH, water temperature, air temperature, and humidity.
+          </p>
+          <p>
+           <a href="aeroponics/aero-module.html">
+            Aeroponics module
+           </a>
+           : Measures the pressure and controls the high-pressure pump, bypass solenoid, and spray solenoids.
+          </p>
+          <p>
+           <a href="hempy-bucket/hempy-module.html">
+            Hempy module
+           </a>
+           : Measures the weight of the Hempy buckets and waste reservoirs. Controls watering based on the measured weight. (Photo outdated)
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.27b010979e0a8d58_8">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.27b010979e0a8d58_9">
+        <div>
+         <div>
+          <p>
+           Home Assistant Dashboard
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.27b010979e0a8d58_17">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/02-arduino-automation-ba50f27f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65eccd5ec9349e1d_111">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.19c990a0868595e7_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/03-arduino-automation-cf31e904.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_59">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_62">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/04-arduino-automation-412a131d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_64">
+        <div>
+         <div>
+          <div id="h.p_VL0d1lm_blTd">
+          </div>
+          <h2 id="h.p_VL0d1lm_blTd_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_VL0d1lm_blTd">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Main module
+           </div>
+          </h2>
+          <small>
+           Arduino Mega2560, AC input, Dual LED drivers with PWM dimming,
+          </small>
+          <small>
+           Dual speed Internal/Exhaust fan AC outputs, 12V DC power brick to power all modules.
+          </small>
+          <small>
+           Placed outside the grow box, communicates wirelessly with other modules
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_67">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/05-main-module-ca5b4977.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_69">
+        <div>
+         <div>
+          <div id="h.p_2sqPQcHbblT2">
+          </div>
+          <h2 id="h.p_2sqPQcHbblT2_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_2sqPQcHbblT2">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Main module extension
+           </div>
+          </h2>
+          <small>
+           Temperature, humidity, and light sensors are connected to the main module via a UTP cable.
+          </small>
+          <small>
+           Placed inside the grow box.
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_70">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_78">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/06-main-module-extension-c246e851.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_80">
+        <div>
+         <div>
+          <div id="h.p_v7U3hEvGo8aB">
+          </div>
+          <h2 id="h.p_v7U3hEvGo8aB_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_v7U3hEvGo8aB">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Reservoir module
+           </div>
+          </h2>
+          <small>
+           Arduino Nano RF, 12V DC power input,
+          </small>
+          <small>
+           Sensors: Water temperature, pH, Reservoir weight, Air temp/humidity
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_18">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/07-reservoir-module-79415196.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_75">
+        <div>
+         <div>
+          <div id="h.p_5AXZExhxo8Z6">
+          </div>
+          <h2 id="h.p_5AXZExhxo8Z6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_5AXZExhxo8Z6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy module
+           </div>
+          </h2>
+          <small>
+           Arduino Nano RF, 12V DC power input,
+          </small>
+          <small>
+           Weight sensor  + pump controller for two Hempy buckets
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_83">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/08-hempy-module-a4f70716.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_85">
+        <div>
+         <div>
+          <div id="h.p_bkshhHeso8aH">
+          </div>
+          <h2 id="h.p_bkshhHeso8aH_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_bkshhHeso8aH">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Aeroponics module
+           </div>
+          </h2>
+          <small>
+           Arduino Nano RF, 12V DC power input,  pressure sensor, and relays to control the high-pressure pump, bypass solenoid, and spray solenoid
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_86">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5ae3b19ecd1c8687_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/09-aeroponics-module-34425225.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_92">
+        <div>
+         <div>
+          <div id="h.p_p_RRhpIRvAmY">
+          </div>
+          <h1 id="h.p_p_RRhpIRvAmY_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_p_RRhpIRvAmY">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://github.com/growboxguy/Gbox420">
+             Gbox420
+            </a>
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_94">
+        <div>
+         <div>
+          <p>
+           The Gbox420 Arduino sketch monitors and controls the grow tent. It also provides a web interface and reports sensor readings to Google Sheets.
+          </p>
+          <p>
+           The sketch runs on an Arduino Mega2560 microcontroller and connects to the internet over an ESP8266 WiFi microchip running the
+           <a href="https://github.com/jeelabs/esp-link">
+            ESP-link firmware
+           </a>
+           .
+          </p>
+          <p>
+           The ESP-link firmware has a built-in web-server that hosts the control interface for the grow tent. This is available on the local WiFi from a mobile, tablet, or desktop PC. (VPN tunnel option in progress)
+          </p>
+          <p>
+           The sensor readings are relayed to Google Sheets and processed using Google App Scripts to generate historical charts, trigger email alerts and compile a summary page of the current status of the grow tent. This is available online using a browser or the Google Sheets mobile app.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.345be0cb5e217f0a_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.345be0cb5e217f0a_18">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/10-gbox420-c0879fb5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.345be0cb5e217f0a_8">
+        <div>
+         <div>
+          <div id="h.usgyrxotavew">
+          </div>
+          <h2 id="h.usgyrxotavew_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.usgyrxotavew">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Serial output relayed to the web interface
+           </div>
+          </h2>
+          <small id="h.7i8r54y5zd48">
+           There is no need to connect a USB cable to monitor the Arduino's serial output,
+          </small>
+          <small id="h.6dcee4rsskzz">
+           it is relayed to the grow box control website
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5ae3b19ecd1c8687_19">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/11-serial-output-relayed-to-the-web-interface-c61b0aaa.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_105">
+        <div>
+         <div>
+          <div id="h.p_VT-8zw2jxcqb">
+          </div>
+          <h2 id="h.p_VT-8zw2jxcqb_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_VT-8zw2jxcqb">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Email alert sample
+           </div>
+          </h2>
+          <small>
+           When a new alert triggers or an existing alert is resolved a summary email is triggered. Several charts are attached to the email for a quick overview
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65eccd5ec9349e1d_25">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_21">
+        <div>
+         <div>
+          <div id="h.cz3vndoek62r">
+          </div>
+          <h1 id="h.cz3vndoek62r_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.cz3vndoek62r">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Home assistant integration
+           </div>
+          </h1>
+          <div id="h.ze6owz3r0i7g">
+          </div>
+          <h2 id="h.ze6owz3r0i7g_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.ze6owz3r0i7g">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Grafana dashboard
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_26">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/12-grafana-dashboard-8183599b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_54">
+        <div>
+         <div>
+          <div id="h.hkyj73m8tjq0">
+          </div>
+          <h2 id="h.hkyj73m8tjq0_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.hkyj73m8tjq0">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Node-RED dashboard
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_49">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/13-node-red-dashboard-6318a780.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.76ecb867cfec5ccd_29">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_26">
+        <div>
+         <div>
+          <div id="h.tf4j8hduk0fa">
+          </div>
+          <h1 id="h.tf4j8hduk0fa_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.tf4j8hduk0fa">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy buckets
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_126">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_23">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/14-hempy-buckets-9279b797.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_134">
+        <div>
+         <div>
+          <p>
+           <a href="hempy-bucket/bucket.html">
+            Hempy bucket
+           </a>
+           : A non-transparent bucket with a hole in its side. It functions as a passive hydroponic setup by retaining water at the bottom 5 cm / 2 inch section.  We are essentially tricking our plant into thinking it found a natural water pocket at the bottom of the bucket.
+          </p>
+          <p>
+           <a href="hempy-bucket/grow-medium.html">
+            Grow medium
+           </a>
+           : The bottom layer is pure perlite filled until it covers the drain hole completely. The rest is filled with coconut coir soil and perlite mix (4 to 1 ratio)
+          </p>
+          <p>
+           <a href="hempy-bucket/hempy-module.html">
+            Hempy module
+           </a>
+           : Arduino Nano-based, monitors the weight of the buckets to determine when and how long to water the plants. Controls the dedicated irrigation pumps.
+          </p>
+          <p>
+           <a href="hempy-bucket/irrigation.html">
+            Irrigation
+           </a>
+           : Consists of a large barrel storing the nutrient solution, and for each bucket: a waste reservoir, 4-way water slitter, 4 drip spikes, and dedicated self-priming diaphragm pump.
+          </p>
+          <p>
+           <a href="hempy-bucket/weight-scale.html">
+            Weight
+           </a>
+           table: Pine frame + four 50kg/110lbs weight platforms. With waterproof lacquer finish.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5ccb520a6a4ebabd_21">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_34">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/15-hempy-buckets-1c235e10.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5ccb520a6a4ebabd_26">
+        <div>
+         <div>
+          <div id="h.czzh1lqbz5kc">
+          </div>
+          <h2 id="h.czzh1lqbz5kc_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.czzh1lqbz5kc">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Table frame + Waste platforms
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.76ecb867cfec5ccd_32">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/16-table-frame-waste-platforms-a5ea799c.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5ccb520a6a4ebabd_40">
+        <div>
+         <div>
+          <div id="h.sxe9mjxc2tqx">
+          </div>
+          <h2 id="h.sxe9mjxc2tqx_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.sxe9mjxc2tqx">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hempy module + pumps
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_106">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_86">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/17-hempy-module-pumps-3ac07d6a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_112">
+        <div>
+         <div>
+          <div id="h.p_WnD4auutdAfo">
+          </div>
+          <h1 id="h.p_WnD4auutdAfo_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_WnD4auutdAfo">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="aeroponics.html">
+             Aeroponics
+            </a>
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_114">
+        <div>
+         <div>
+          <p>
+           Aeroponics is a form of growing plants without soil. Roots are suspended mid-air and periodically sprayed with a nutrient solution mist which is generated by a high-pressure pump.
+          </p>
+          <p>
+           The aeroponics module controls the pump and the two valves for the spray circuit and monitors the pH, spray pressure, water level, and temperature. It reports readings to the Main module wirelessly.
+          </p>
+          <p>
+           The bottom of the tote doubles as a reservoir. Any debris, plant material that could block the misting heads or damage the pressure pump are removed from the high-pressure circuit using metal mesh filters.
+          </p>
+          <p>
+           For maintenance, a ball tap valve allows the draining of the reservoir.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_115">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_89">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/18-aeroponics-17f9a5d2.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_120">
+        <div>
+         <div>
+          <div id="h.p__BHwONTQdO22">
+          </div>
+          <h2 id="h.p__BHwONTQdO22_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p__BHwONTQdO22">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Intake/output filters and bypass solenoid
+           </div>
+          </h2>
+          <small>
+           Metal mesh filters are protecting the misting heads and the high-pressure pump,
+          </small>
+          <small>
+           the bypass valve helps with air removal and pressure release
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_123">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/19-intake-output-filters-and-bypass-solenoid-a3095704.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_125">
+        <div>
+         <div>
+          <div id="h.p_wM4WP7eWdO3B">
+          </div>
+          <h2 id="h.p_wM4WP7eWdO3B_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_wM4WP7eWdO3B">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Misting loop in action
+           </div>
+          </h2>
+          <small>
+           Loop made from compression fittings and HDPE tubes, the high-pressure pump
+           <br/>
+           creates 6.5 bar / 95 psi pressure with 12 misting heads
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65eccd5ec9349e1d_63">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_66">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/20-misting-loop-in-action-1b887454.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_151">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_154">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/21-misting-loop-in-action-78bbd650.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_157">
+        <div>
+         <div>
+          <div id="h.p_eWYmNbBP3ou-">
+          </div>
+          <h1 id="h.p_eWYmNbBP3ou-_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_eWYmNbBP3ou-">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="lights/led-strips.html">
+             LED lights
+            </a>
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_159">
+        <div>
+         <div>
+          <p>
+           The grow lights are made using high-efficiency LED strips and a power-efficient constant current LED driver.
+          </p>
+          <p>
+           The lightweight aluminum frame is made from L profile aluminum and functions as a cooling surface along with providing physical support to the LED strips.
+          </p>
+          <p>
+           The LED strips can handle currents from 700 mA to 1400mA. Depending on the number of strips and LED driver selection the total wattage can vary from 180W to 480W based on your preference.
+          </p>
+          <p>
+           The color temperature of the light is geared towards the red spectrum (3500K) for flowering, with two extra blue spectrum (5000K) strips added for vegetative growth.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_160">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_64">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/22-led-lights-13657eba.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_166">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/23-led-lights-2641179e.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.5ccb520a6a4ebabd_8">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_82">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/24-led-lights-4d5013ab.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.5ccb520a6a4ebabd_14">
+        <div>
+         <div>
+          <div id="h.yy7ueoy9itu5">
+          </div>
+          <h1 id="h.yy7ueoy9itu5_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.yy7ueoy9itu5">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="ventilation.html">
+             Carbon filter &amp; ventilation
+            </a>
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.5ccb520a6a4ebabd_16">
+        <div>
+         <div>
+          <p>
+           Fresh air enters the grow tent at the bottom through light and dust-proof intakes.
+          </p>
+          <p>
+           The air is circulated inside the box by an internal fan, mounted on the top.
+          </p>
+          <p>
+           Air is extracted at the top through a carbon filter to remove odors and channeled outside with flexible tubing.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_135">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_84">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/25-carbon-filter-ventilation-17606a36.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_145">
+        <div>
+         <div>
+          <div id="h.p_B8sobtG6sZeO">
+          </div>
+          <h2 id="h.p_B8sobtG6sZeO_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_B8sobtG6sZeO">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Internal fan
+           </div>
+          </h2>
+          <small>
+           14" Twin speed internal fan, Arduino controlled
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_79">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/26-internal-fan-8f3c5487.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_150">
+        <div>
+         <div>
+          <div id="h.p_HJs2AwuisZei">
+          </div>
+          <h2 id="h.p_HJs2AwuisZei_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_HJs2AwuisZei">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Exhaust fan
+           </div>
+          </h2>
+          <small>
+           5” Twin speed inline fan with carbon filter,  Arduino controlled
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_167">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_170">
+        <div>
+         <div>
+          <div id="h.p_ID_361">
+          </div>
+          <h3 id="h.p_ID_361_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_361">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Setup summary
+           </div>
+          </h3>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Light 1: 14 LED strips, 1568 LEDs total - 480W , 1400mA (Flowering - 3500K color temp)
+              </p>
+             </li>
+             <li>
+              <p>
+               Light 2: 8 x LED strips, 896 LEDs total - 180W, 700mA (Seedling / Vegetative - 5000K color temp)
+              </p>
+             </li>
+             <li>
+              <p>
+               5” / 125mm x 300mm carbon filter, 500 m3/h
+              </p>
+             </li>
+             <li>
+              <p>
+               5” twin speed inline fan, 220/360 m3/h
+              </p>
+             </li>
+             <li>
+              <p>
+               High pressure aeroponics tote (Up to 2 plants)
+              </p>
+             </li>
+             <li>
+              <p>
+               Two Hempy buckets
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.65eccd5ec9349e1d_102">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.65eccd5ec9349e1d_99">
+        <div>
+         <div>
+          <div>
+           <img src="images/home/27-setup-summary-d6adeea0.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_177">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_180">
+        <div>
+         <div>
+          <div id="h.p_ID_390">
+          </div>
+          <h3 id="h.p_ID_390_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_390">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Why did I write this guide
+           </div>
+          </h3>
+          <p>
+           This is my way of celebrating that as of October 17, 2018, Canada legalized recreational use and home cultivation of cannabis. Canadian residents are allowed to grow four plants up to a height of 100 cm in their homes. I believe many people would like to give home growing a try and I would like to provide them a starting point with this guide.  I know that the chances are low, but my goal is to collect enough money to move to Canada to become a farmer. Learning more about indoor and outdoor cultivation, publishing grow journals, improving the current setup, and building new ones sounds like a dream job to me. Thank you for checking out my project, if you like it  please consider becoming my Patron 😊
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/home/28-why-did-i-write-this-guide-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/home/29-why-did-i-write-this-guide-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/home/30-why-did-i-write-this-guide-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/home/31-why-did-i-write-this-guide-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/home/32-why-did-i-write-this-guide-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/home/33-why-did-i-write-this-guide-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/home/34-why-did-i-write-this-guide-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

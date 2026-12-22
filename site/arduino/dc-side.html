@@ -1,0 +1,7288 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - DC side</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="main-module.html" class="nav-link">Main module</a></li><li><a href="dc-side.html" class="nav-link active">Main module extension</a></li><li><a href="reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>DC side</h1>
+            </div>
+            <section id="h.p_ID_18">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_24">
+        <div>
+         <div>
+          <div id="h.p_ID_32">
+          </div>
+          <h1 id="h.p_ID_32_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_32">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino DC side
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_33">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_39">
+        <div>
+         <div>
+          <p id="h.p_ID_47">
+           In this chapter we go through the wiring and testing of the hardware components connected to the Arduino. You can use the sketches presented here to verify the functionality of your sensors, controllers and feedback providing parts using the same pin layout as the final grow box monitoring code. Sketches were written using
+           <a href="https://www.arduino.cc/en/Main/Software">
+            Arduino Software (IDE)
+           </a>
+           and circuits were drawn using
+           <a href="http://fritzing.org/download/">
+            Fritzing
+           </a>
+           , both applications are open source, free and support Windows, Linux and Mac OS X as well.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_54">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_60">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/arduino/dc-side/01-arduino-dc-side-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_66">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1OcnjyRuI7OxvPgGFyMw1cTsGSHHoQNhd">
+           <div>
+            <img src="../images/arduino/dc-side/02-arduino-dc-side-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_68">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_74">
+        <div>
+         <div>
+          <p id="h.p_ID_82">
+           <a href="https://docs.google.com/uc?export=download&amp;id=1OcnjyRuI7OxvPgGFyMw1cTsGSHHoQNhd">
+            <strong>
+             Download Gbox420 Sketches (ZIP)
+            </strong>
+           </a>
+           : Complete grow box controlling sketch, test sketches for the different components, libraries and website with the grow box controls. Optionally you can
+           <a href="https://drive.google.com/drive/folders/1UoNqsRHfdXRonpSm_sXmGzfPUvyloFVD">
+            browse the zip content
+           </a>
+           and download sketches individually or check the code out at
+           <a href="https://github.com/growboxguy/Gbox420">
+            GitHub
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_95">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_101">
+        <div>
+         <div>
+          <div id="h.p_ID_109">
+          </div>
+          <h2 id="h.p_ID_109_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_109">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            PC speaker
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_110">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_116">
+        <div>
+         <div>
+          <p id="h.p_ID_124">
+           Using a speaker from an old PC case works great as an audio source. To adjust the volume of the speaker connect a resistor in series with the Arduino analog output and the speaker`s positive side. I have used a 330Ω resistor for moderate volume, to make the speaker louder use a smaller resistance. The standard PC speakers have 8Ω resistance and 0.25W rating, to ensure on 5V the maximum power rating is not surpassed use a minimum 100Ω resistor. Here are a few sound intensity measurements taken using different resistance values: 100Ω - 77dB , 220Ω -  71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_125">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_131">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/03-pc-speaker-d490d264.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_135">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/04-pc-speaker-5466e209.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_141">
+        <div>
+         <div>
+          <p id="h.p_ID_149">
+           <strong>
+            Buzzer
+           </strong>
+          </p>
+          <p id="h.p_ID_151">
+           8 ohm
+          </p>
+          <p id="h.p_ID_153">
+           0.25W - 1W
+          </p>
+          <p id="h.p_ID_155">
+           <strong>
+            Metal film resistor
+           </strong>
+          </p>
+          <p id="h.p_ID_157">
+           100Ω / 220Ω / 330Ω / 1kΩ
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_168">
+        <div>
+         <div>
+          <p id="h.p_ID_176">
+           <a href="https://www.amazon.com/Computer-motherboard-speaker-plastic-Cost-effective/dp/B082G1YK1R/ref=as_li_ss_tl?keywords=buzzer+pc&amp;qid=1579291711&amp;sr=8-2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=418686f51af8fe037bd9500b3723f6aa&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_178">
+           <a href="https://www.amazon.de/Kcopo-Motherboard-Signalton-Lautsprecher-Summer-Lautsprecher/dp/B073Y84CQD/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=pc+buzzer&amp;qid=1579292158&amp;sr=8-5&amp;returnFromLogin=1&amp;&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=5452e1cc6bc3d930690532af4cb354c7&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_180">
+           <a href="https://www.amazon.com/gloednApple-300PCS-Resistors-Resistance-Assortment/dp/B01KFFH598/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384631&amp;sr=8-2&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=63382a9d9791977c2f9cf0795321bb47&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_182">
+           <a href="https://www.amazon.de/Widerstand-Sortiment-600pcs-Werte-1Ohm/dp/B07F2KMFPJ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384780&amp;sr=8-12&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=c034d64180f7c0a35028f6139de8dd37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_195">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_201">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/05-pc-speaker-1aeb80fc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_203">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_209">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="49"/>
+                <col width="120"/>
+                <col width="547"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   4 (digital output)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Resistor connected in series to limit current and volume: 100
+Ω (loud) - 1kΩ (quiet)
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_211">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_217">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-PCSpeaker/Test-PCSpeaker.ino">
+           <div>
+            <img src="../images/arduino/dc-side/06-pc-speaker-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_223">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1KDE2OBDZnUDOOMOAhgbVx3s92MKJlf0l">
+           <div>
+            <img src="../images/arduino/dc-side/07-pc-speaker-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_225">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_231">
+        <div>
+         <div>
+          <div id="h.p_ID_239">
+          </div>
+          <h3 id="h.p_ID_239_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_239">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1KDE2OBDZnUDOOMOAhgbVx3s92MKJlf0l">
+             Test-PCSpeaker sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_243">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_249">
+        <div>
+         <div>
+          <p id="h.p_ID_257">
+           <strong>
+            Expected test result:
+           </strong>
+           Plays the Star Wars theme song.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_261">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_267">
+        <div>
+         <div>
+          <div id="h.p_ID_275">
+          </div>
+          <h2 id="h.p_ID_275_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_275">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Temperature and humidity
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_276">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_282">
+        <div>
+         <div>
+          <p id="h.p_ID_290">
+           Internal and external temperature and humidity are monitored using DHT22 sensors. The internal sensor is installed inside a remote box connected via UTP cable and placed inside the grow box while the external sensor is placed inside the PC case near the air intakes, far away from any heat source like the power supply or LED driver. The chip runs on 5V power and communicates with Arduino over a single digital data line.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_291">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_297">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/08-temperature-and-humidity-8c8ee018.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_303">
+        <div>
+         <div>
+          <p id="h.p_ID_311">
+           <strong>
+            DHT22 sensor
+           </strong>
+          </p>
+          <p id="h.p_ID_313">
+           <strong>
+            Humidity + Temperature
+           </strong>
+          </p>
+          <p id="h.p_ID_315">
+           2 pcs
+          </p>
+          <p id="h.p_ID_317">
+           <a href="https://github.com/adafruit/DHT-sensor-library">
+            DTH Library
+           </a>
+           required
+          </p>
+          <p id="h.p_ID_319">
+           <a href="https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf">
+            DataSheet
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_333">
+        <div>
+         <div>
+          <p id="h.p_ID_341">
+           <a href="https://www.amazon.com/SODIAL-Digital-Humidity-Temperature-Arduino/dp/B0725R8F1J/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535386211&amp;sr=8-27&amp;keywords=dht22&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a721579d8396e35aaada95738279ce0e&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_343">
+           <a href="https://www.amazon.de/DSD-TECH-Temperatur-Luftfeuchtigkeit-Raspberry/dp/B07CM2VLBK/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535386057&amp;sr=8-20-spons&amp;keywords=dht22&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=7142e1bbd75279d8ec78ff40d832b575&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_345">
+           <a href="http://s.click.aliexpress.com/e/WIWmF3S">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_355">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_361">
+        <div>
+         <div>
+          <div id="h.p_ID_369">
+          </div>
+          <h3 id="h.p_ID_369_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_369">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Specs
+           </div>
+          </h3>
+          <ul>
+           <ul>
+            <li id="h.p_ID_371">
+             5V power and I/O
+            </li>
+            <li id="h.p_ID_373">
+             2.5mA max current use
+            </li>
+            <li id="h.p_ID_375">
+             0-100% humidity readings with 2-5% accuracy
+            </li>
+            <li id="h.p_ID_377">
+             -40 to 80°C temperature readings ±0.5°C accuracy
+            </li>
+            <li id="h.p_ID_379">
+             0.5 Hz max sampling rate (once every 2 seconds)
+            </li>
+           </ul>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_380">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_386">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/09-specs-21b6b0b1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_388">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_394">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="49"/>
+                <col width="120"/>
+                <col width="284"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   DAT
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   49 (digital input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Data line - Internal sensor
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   DAT
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   48 (digital input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Data line - External sensor
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V DC power input - Common
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+- Common
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_396">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_402">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-TempHumiditySensor/Test-TempHumiditySensor.ino">
+           <div>
+            <img src="../images/arduino/dc-side/10-specs-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_408">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1-jJw6QmY2ZoPodLYD2MZ5mWoQ9qFbqGy">
+           <div>
+            <img src="../images/arduino/dc-side/11-specs-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_410">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_416">
+        <div>
+         <div>
+          <div id="h.p_ID_424">
+          </div>
+          <h3 id="h.p_ID_424_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_424">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1-jJw6QmY2ZoPodLYD2MZ5mWoQ9qFbqGy">
+             Test-TempHumiditySensor sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_428">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_434">
+        <div>
+         <div>
+          <p id="h.p_ID_442">
+           <strong>
+            Expected test result:
+           </strong>
+           Temperature and humidity measurements are printed in on the serial output every 2 seconds.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_446">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_452">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/12-test-temphumiditysensor-sketch-3a812b44.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_454">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_460">
+        <div>
+         <div>
+          <div id="h.p_ID_468">
+          </div>
+          <h3 id="h.p_ID_468_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_468">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Internal sensor box
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_469">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_475">
+        <div>
+         <div>
+          <p id="h.p_ID_483">
+           In an attempt to keep the wiring modular I have used UTP cables to connect remote sensors back to the Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these containers are cheap, pretty easy to work with and come in various sizes,  you just need a large enough box to fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as common power lines (VCC,GND) and 6 can act as data lines. In the first box I`m going to place the DHT and a Light sensor, later on there will be a second box that will house the water level, water temperature and pressure sensors.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_484">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_490">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/13-internal-sensor-box-9011d362.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_496">
+        <div>
+         <div>
+          <p id="h.p_ID_504">
+           <strong>
+            RJ45 keystone jack
+           </strong>
+          </p>
+          <p id="h.p_ID_506">
+           2pcs
+          </p>
+          <p id="h.p_ID_508">
+           8 punch down
+          </p>
+          <p id="h.p_ID_510">
+           connectors
+          </p>
+          <p id="h.p_ID_512">
+           <strong>
+            Plastic container
+           </strong>
+          </p>
+          <p id="h.p_ID_514">
+           300 - 350ml
+          </p>
+          <p id="h.p_ID_516">
+           <strong>
+            Velcro tape
+           </strong>
+          </p>
+          <p id="h.p_ID_518">
+           Self adhesive
+          </p>
+          <p id="h.p_ID_520">
+           <strong>
+            UTP cable
+           </strong>
+          </p>
+          <p id="h.p_ID_522">
+           CAT5 or CAT6
+          </p>
+          <p id="h.p_ID_524">
+           <strong>
+            Jumper wires
+           </strong>
+          </p>
+          <p id="h.p_ID_526">
+           10 cm / 4 inch
+          </p>
+          <p id="h.p_ID_528">
+           1set of 120 cables
+          </p>
+          <p id="h.p_ID_530">
+           Male to male
+          </p>
+          <p id="h.p_ID_532">
+           Male to female
+          </p>
+          <p id="h.p_ID_534">
+           Female to female
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_554">
+        <div>
+         <div>
+          <p id="h.p_ID_562">
+           <a href="https://www.amazon.com/TENINYU-Keystone-Connector-Adapter-Compatible/dp/B071X9LZZK/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=82b63afecb129eb86216e68944bf469d&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_564">
+           <a href="https://www.amazon.de/RDEXP-Kupplung-Keystone-Adapter-Ethernet/dp/B016UBPAWU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1546551138&amp;sr=8-11&amp;keywords=rj45+keystone+jack&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2b85258501d9b3b2b85f2fa1e4fa30e&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_566">
+           <a href="https://www.amazon.com/Fit-Fresh-Container-BPA-Free-Containers/dp/B00KRBM9RE/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6619b58ede00f96d67a66cdbc8de3d5e&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_568">
+           <a href="https://www.amazon.com/Strenco-Adhesive-Sticky-Fabric-Fastener/dp/B00H3REJ9G/ref=as_li_ss_tl?keywords=velcro+tape&amp;qid=1552137629&amp;s=gateway&amp;sr=8-42&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=66459e7b9fce54d1eff64adad6c0f5f4&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_570">
+           <a href="https://www.amazon.de/VELCRO-Strips-schwarz-Klettband-Aufkleben/dp/B001786DAK/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552137353&amp;sr=8-13&amp;keywords=velcro+tape&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=7689a9f9f722b3486f13f6bf620ce206&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_572">
+           <a href="https://www.amazon.com/InstallerParts-Ethernet-Cable-CAT6-Booted/dp/B01DEX5KD6/ref=as_li_ss_tl?keywords=utp+cable+12ft&amp;qid=1552063039&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=30a69cb07fda9b0a3795efc1b8523417&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_574">
+           <a href="https://www.amazon.de/1aTTack-81211-Netzwerkkabel-Patchkabel-Ethernetkabel/dp/B004WCKWTQ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552063570&amp;sr=8-34-spons&amp;keywords=utp+cable+3m&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0831e950db5f2fe32b2406253b8747ae&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_576">
+           <a href="https://www.amazon.com/GenBasic-Female-Solderless-Breadboard-Prototyping/dp/B07842993V/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120&amp;qid=1552130375&amp;s=gateway&amp;sr=8-5&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=db0307cddd76fef99a713daf3fa96032&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_578">
+           <a href="https://www.amazon.de/Almencla-Steckbrett-Jumper-Mehrfarbig-Arduino/dp/B07MM2FC4L/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552130902&amp;sr=8-3&amp;keywords=jumper+wire+120+10&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=963d7b639c7a11c5360848ec09410d37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_580">
+           <a href="http://s.click.aliexpress.com/e/brR7esUo">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_582">
+           30cm:
+          </p>
+          <p id="h.p_ID_584">
+           <a href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_586">
+           <a href="https://www.amazon.de/haljia-120-30-Stecker-Breadboard-Wires-Bandkabel/dp/B06W9HL7LB/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552131894&amp;sr=8-4&amp;keywords=jumper+wire+30cm&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=8f1caf51dcb48495ce41fc488df7518d&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_623">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_629">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/14-internal-sensor-box-b0f82300.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_631">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_637">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/15-internal-sensor-box-592e0e7c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_639">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_645">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/16-internal-sensor-box-baf808da.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_647">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_653">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/17-internal-sensor-box-c3c88a2a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_655">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_661">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/18-internal-sensor-box-bc4d46fd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_667">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/19-internal-sensor-box-8cd6db5b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_669">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_675">
+        <div>
+         <div>
+          <p id="h.p_ID_683">
+           First we need to prepare the plastic container by:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_684">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_690">
+        <div>
+         <div>
+          <ul>
+           <ul>
+            <li id="h.p_ID_698">
+             Drilling ventilation holes for the DHT sensor
+            </li>
+            <li id="h.p_ID_700">
+             Drilling a 5 mm - 3/16 Inch diameter hole for the light sensor
+            </li>
+            <li id="h.p_ID_702">
+             Cutting a rectangle for the UTP connector
+            </li>
+           </ul>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_703">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_709">
+        <div>
+         <div>
+          <p id="h.p_ID_717">
+           Besides using a drill, an old soldering iron or a heated up nail could be used to melt the ventilation holes, just make sure to do this in a well ventilated area as plastic fumes are definitely not healthy. For the light sensor make the hole on the downwards facing side of the sensor box, the photo sensor will be poking out here directed towards the lights.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_718">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_724">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/20-internal-sensor-box-74f8a5f8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_730">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/21-internal-sensor-box-85012862.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_732">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_738">
+        <div>
+         <div>
+          <p id="h.p_ID_746">
+           Second step was to prepare the plastic box by cutting a rectangle outlet for the RJ45 connector, for this I used a sharp utility knife, running the blade multiple times along the edges to cut the wall through. Be careful not to apply too much pressure to avoid cracking the plastic like I did.. Heating up the blade would probably ease cutting the plastic. Once you have the hole ready you need to cut off the latch on the bottom side of the keystone jack to allow it to fit through the hole.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_747">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_753">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/22-internal-sensor-box-6bd8c900.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_759">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/23-internal-sensor-box-0d467d5c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_761">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_767">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/24-internal-sensor-box-07fd24e1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_769">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_775">
+        <div>
+         <div>
+          <p id="h.p_ID_783">
+           Bypass capacitors were added between the 5V power input and ground pins to compensate for the internal resistance/inductance of the UTP cable. (Here is an excellent
+           <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
+            video from EEVblog
+           </a>
+           that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor`s power needs as long they support 5V voltage or above.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_787">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_793">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/25-internal-sensor-box-0b5d6c05.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_797">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/26-internal-sensor-box-4e23fef7.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_803">
+        <div>
+         <div>
+          <p id="h.p_ID_811">
+           <strong>
+            Electrolytic capacitor
+           </strong>
+          </p>
+          <p id="h.p_ID_813">
+           470uF - 2200uF
+          </p>
+          <p id="h.p_ID_815">
+           16V or above
+          </p>
+          <p id="h.p_ID_817">
+           <strong>
+            Ceramic capacitor
+           </strong>
+          </p>
+          <p id="h.p_ID_819">
+           470pF - 100nF
+          </p>
+          <p id="h.p_ID_821">
+           16V or above
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_832">
+        <div>
+         <div>
+          <p id="h.p_ID_840">
+           <a href="https://www.amazon.com/Aluminium-Electrolytic-Capacitor-Chargers-Electronic/dp/B01G2XZC56/ref=sr_1_1?crid=3RRAQUATHF84Q&amp;keywords=electrolytic+capacitor+assortment&amp;qid=1552133806&amp;s=gateway&amp;sprefix=capacitor+electrolytic+a%2Caps%2C252&amp;sr=8-1">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_842">
+           <a href="https://www.amazon.de/Foxnovo-Elektrolytkondensatoren-Sortiment-2200uF-schwarz/dp/B01B7JND8I/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135081&amp;sr=8-52-spons&amp;keywords=Elektrolytkondensatoren+sortiment&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=82a1035ac740f450b62564b0bfebcb40&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_844">
+           <a href="http://s.click.aliexpress.com/e/bxkFY1EY">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_846">
+           <a href="https://www.amazon.com/1pf-100nf-30value-Capacitor-Assorted-Assortment/dp/B00XT0P5YY/ref=as_li_ss_tl?crid=1AWORJRMVZ58A&amp;keywords=ceramic+capacitor+kit&amp;qid=1552135378&amp;s=gateway&amp;sprefix=ceramic+capa,aps,398&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=aae5878d18ec2a859c1f5a3d61011335&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_848">
+           <a href="https://www.amazon.de/Generic-Keramikkondensator-sortierten-Sortiment-Set%EF%BC%881pf-100nf/dp/B00W2VV4LO/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135925&amp;sr=8-1&amp;keywords=kondensator+set+ceramic&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4ef44c7495f10c806b5fdea7e65097c8&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_850">
+           <a href="http://s.click.aliexpress.com/e/snfDdsM">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_869">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_875">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/27-internal-sensor-box-3aa4df51.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_881">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/28-internal-sensor-box-4358f6f6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_887">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/29-internal-sensor-box-3a60d04e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_889">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_895">
+        <div>
+         <div>
+          <p id="h.p_ID_903">
+           Shorten the legs of the capacitors and using a flat head screwdriver push the ceramic and electrolytic (polarized!) capacitor legs into the UTP keystone jack connectors, then place the jumper wires on top. You only need to put bypass capacitors on the sensor side of the UTP cable, the other end can connect directly to the Arduino power lines. Use short 10cm / 4inch jumper wires to connect the sensors, choose male or female cable connectors depending on the sensor pins. When the jumper cables are pushed into the UTP keystone connectors the small blades inside the connector cut into the insulating plastic of the cable and make electrical contact with the wire inside. Once the cable is fitted it is hard to remove it without damaging the internal wires.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_904">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_910">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/30-internal-sensor-box-d963148a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_916">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/31-internal-sensor-box-e0130879.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_918">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_924">
+        <div>
+         <div>
+          <p id="h.p_ID_932">
+           When the wiring is complete place the sensors into the plastic container, use a small blob of hot glue to keep them in place if needed. Mount the sensor box inside the grow box using self adhesive velcro tape.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_933">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_939">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/32-internal-sensor-box-d2e12f42.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_945">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/33-internal-sensor-box-0237367e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_947">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_953">
+        <div>
+         <div>
+          <div id="h.p_ID_961">
+          </div>
+          <h2 id="h.p_ID_961_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_961">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Light sensor
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_962">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_968">
+        <div>
+         <div>
+          <p id="h.p_ID_976">
+           The LM393 light sensor used in this project has one digital and one analog output and needs 3.3V or 5V power input, we are going to use 5V input as the Arduino signal voltage is also 5V. The digital output signals if the screw adjustable light level is reached, sending HIGH if light is not detected and LOW if light is detected. The analog output shows how intense the detected light is between 0 and 1023, where lower value means stronger light. This sensor is installed inside the remote sensor box connected by UTP cable to the Arduino.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_977">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_983">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/34-light-sensor-a11e0d25.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_989">
+        <div>
+         <div>
+          <p id="h.p_ID_997">
+           <strong>
+            LM393 light sensor
+           </strong>
+          </p>
+          <p id="h.p_ID_999">
+           Digital + Analog output
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1007">
+        <div>
+         <div>
+          <p id="h.p_ID_1015">
+           <a href="https://www.amazon.com/HKWX-Sensor-Module-Optical-Photosensitive/dp/B00KLS7ALS/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535387139&amp;sr=8-60&amp;keywords=LM393+sensor&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=33ed57ecb212a44b032d8947a26f8162&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1017">
+           <a href="https://www.amazon.de/Fotowiderstand-Entdeckung-Lichtempfindlich-Sensor-Arduino/dp/B00VUQ6CU0/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535387011&amp;sr=8-2&amp;keywords=LM393&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2e1be6f807c4b60a18ed3150f216a55&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1019">
+           <a href="http://s.click.aliexpress.com/e/bi1HkyFA">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1029">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1035">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/35-light-sensor-caa8d733.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1041">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/36-light-sensor-dbae6f45.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1043">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1049">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/37-light-sensor-e3b58e48.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1051">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1057">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="51"/>
+                <col width="129"/>
+                <col width="347"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V DC power input
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   D0
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   50 (digital input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   0 - Light detected / 1 - not detected
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   A0
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   A0 (analog input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Light intensity range: 0 - Brightest,  1023 - Darkest
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1059">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1065">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-LightSensor/Test-LightSensor.ino">
+           <div>
+            <img src="../images/arduino/dc-side/38-light-sensor-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1071">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1llTCBLxTZzvvmX_3AkCW3LqU1fHXIqxY">
+           <div>
+            <img src="../images/arduino/dc-side/39-light-sensor-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1073">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1079">
+        <div>
+         <div>
+          <div id="h.p_ID_1087">
+          </div>
+          <h3 id="h.p_ID_1087_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1087">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1llTCBLxTZzvvmX_3AkCW3LqU1fHXIqxY">
+             Test-LightSensor sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1091">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1097">
+        <div>
+         <div>
+          <p id="h.p_ID_1105">
+           <strong>
+            Expected test result:
+           </strong>
+           Reads light intensity and determines if its over or under the screw adjusted preset limit. Results are printed to the serial output.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1109">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1115">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/40-test-lightsensor-sketch-098924f9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1117">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1123">
+        <div>
+         <div>
+          <div id="h.p_ID_1131">
+          </div>
+          <h2 id="h.p_ID_1131_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1131">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Dimming - PWM based
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1132">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1138">
+        <div>
+         <div>
+          <p id="h.p_ID_1146">
+           The B variant of the Meanwell HLG driver`s dimming circuit supports 3 different dimming options:  100kΩ adjustable resistor, 10V PWM signal or 1-10V DC voltage. Originally I have used resistance based dimming with a digital potentiometer, but one of you guys pointed out the
+           <a href="https://www.farnell.com/datasheets/73758.pdf">
+            PC817 optocoupler
+           </a>
+           based PWM dimming is easier to implement, cheaper and uses less pins (thanks for that! ). In this solution the dimming works by varying the duty cycle of an Arduino generated
+           <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/">
+            PWM signal
+           </a>
+           and modulating the voltage between the LED driver`s DIM+ and DIM- cables with it. As the HLG drivers use 10V signals it cannot be directly controlled by the 5V Arduino, an electrically isolated switch called an optocoupler is required.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1153">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1159">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/41-dimming-pwm-based-237c182f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1165">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/42-dimming-pwm-based-11db828a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1167">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1173">
+        <div>
+         <div>
+          <p id="h.p_ID_1181">
+           The optocoupler`s anode pin is connected through a current limiting 680Ω resistor to the 5V Arduino PWM pin and the cathode pin connects to Arduino ground. It provides electrical isolation from the collector and emitter legs, where the 10V DIM- and DIM+ wires are connected to. When the Arduino PWM signal is high the collector and emitter on the Output side is shorted, signaling LOW to the HLG dimming circuit. This HIGH - LOW difference on the input and output side of this circuit is called an inverted output, meaning the HLG dimming will measure the inverse of the PWM duty cycle ( Arduino duty cycle: 90% → HLG measures 10% duty cycle, Arduino duty cycle 20% → HLG measures 80% duty cycle). This can be compensated in the Arduino sketch. The HLG dimming circuit can measure the duty cycle of PWM signals in the 100 Hz - 3 kHz frequency range, the default Arduino PWM frequency of 490 Hz is a good fit for dimming.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1182">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1188">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/43-dimming-pwm-based-ece51b2b.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1194">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/44-dimming-pwm-based-3db7ceb6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1196">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1202">
+        <div>
+         <div>
+          <p id="h.p_ID_1210">
+           14.1% vs 92.2% duty cycle difference between a 490 Hz PWM signal - Higher duty cycle = longer lasting high signal
+          </p>
+          <p id="h.p_ID_1212">
+           Arduino 14.1% PWM = HLG 85.9% brightness (
+           <strong>
+            Bright
+           </strong>
+           ), Arduino 92.2% = HLG 7.8% brightness (
+           <strong>
+            Dimm
+           </strong>
+           )
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1219">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1225">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/45-dimming-pwm-based-16eac96c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_1229">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/46-dimming-pwm-based-f09c373f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1235">
+        <div>
+         <div>
+          <p id="h.p_ID_1243">
+           <strong>
+            PC817 optocoupler
+           </strong>
+          </p>
+          <p id="h.p_ID_1245">
+           Input 5V
+          </p>
+          <p id="h.p_ID_1247">
+           Output max 80V
+          </p>
+          <p id="h.p_ID_1249">
+           80 kHz cutoff frequency
+          </p>
+          <p id="h.p_ID_1251">
+           <a href="https://www.farnell.com/datasheets/73758.pdf">
+            Datasheet
+           </a>
+          </p>
+          <p id="h.p_ID_1253">
+           <strong>
+            Metal film resistor
+           </strong>
+          </p>
+          <p id="h.p_ID_1255">
+           680Ω
+          </p>
+          <p id="h.p_ID_1257">
+           <strong>
+            Splicing connector
+           </strong>
+          </p>
+          <p id="h.p_ID_1259">
+           2 pcs
+          </p>
+          <p id="h.p_ID_1261">
+           2 pin
+          </p>
+          <p id="h.p_ID_1263">
+           Wago 221-412
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1280">
+        <div>
+         <div>
+          <p id="h.p_ID_1288">
+           <a href="https://www.amazon.com/SODIAL-EL817C-LTV817-PC817-1-OPTOCOUPLER/dp/B077GPY6VB/ref=as_li_ss_tl?keywords=pc817&amp;qid=1551121993&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=81aeb9c695c32dd39a7386b78154d3f2&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1290">
+           <a href="https://www.amazon.de/Foto-Kuppler-SODIAL-Durchgangsbohrung-Optokoppler/dp/B01EZGT1H2/ref=as_li_ss_tl?ie=UTF8&amp;qid=1551122148&amp;sr=8-2&amp;keywords=pc817&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4630b928b60c8255985c2c2d35e81f68&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1292">
+           <a href="http://s.click.aliexpress.com/e/bzUIeO80">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_1294">
+           <a href="https://www.amazon.com/gloednApple-300PCS-Resistors-Resistance-Assortment/dp/B01KFFH598/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384631&amp;sr=8-2&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=63382a9d9791977c2f9cf0795321bb47&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1296">
+           <a href="https://www.amazon.de/Widerstand-Sortiment-600pcs-Werte-1Ohm/dp/B07F2KMFPJ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384780&amp;sr=8-12&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=c034d64180f7c0a35028f6139de8dd37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1298">
+           <a href="http://s.click.aliexpress.com/e/HINHG1S">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1317">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1323">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/47-dimming-pwm-based-d71679f7.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1329">
+        <div>
+         <div>
+          <p id="h.p_ID_1337">
+           <a href="https://www.amazon.com/dp/B06XH6WW4D/ref=as_li_ss_tl?_encoding=UTF8&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=c0e621b341bf02d69778cdbc49e0b287&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1339">
+           <a href="https://www.amazon.de/221-412-996-016-Compact-Verbindungsklemme-Transparent-16-er/dp/B01KI1I8SG/ref=as_li_ss_tl?ie=UTF8&amp;qid=1551122996&amp;sr=8-5&amp;keywords=wago+221+412&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=9c13e8e79d93ec384af90f99732a67db&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1346">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1352">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/48-dimming-pwm-based-d11510c2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1354">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1360">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="173"/>
+                <col width="217"/>
+                <col width="635"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   PC817 - Port1 Anode
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino 11 (digital PWM output)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Connected over a 680
+Ω
+resistor. Mega supports PWM output on ports: 2 to 13 and 44 to 46.
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   PC817 - Port2 Cathode
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   PC817 - Port3 Emitter
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   HLG DIM-
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Electrically isolated from the Arduino (Ground)
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   PC817 - Port4 Collector
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   HLG DIM+
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Electrically isolated from the Arduino (10V)
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1362">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1368">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-DimmingPWM/Test-DimmingPWM.ino">
+           <div>
+            <img src="https://sites.google.com/sitesv-images-rt/APXyLQfB0PmXAc4udmTN-dQJXs1NNwRG_nDtm_ZKb1buPQYe6l5XhI2CwqwlPemKYzKYEJsuWlp3wBFNAuEF1Mqtp4cl8PqAJmb74Ao3Di0dKGrhniq86bz0q3zXAVVmWIRtZYSLSdPHU73jYhPf5BmKWhiVRyJZmBeFVeZ-aU4=w1280"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1374">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1sRaG06glhO5VlZJ06V1sdYliIAE6heyM">
+           <div>
+            <img src="../images/arduino/dc-side/50-dimming-pwm-based-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1376">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1382">
+        <div>
+         <div>
+          <div id="h.p_ID_1390">
+          </div>
+          <h3 id="h.p_ID_1390_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1390">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1sRaG06glhO5VlZJ06V1sdYliIAE6heyM">
+             Test-DimmingPWM sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1394">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1400">
+        <div>
+         <div>
+          <p id="h.p_ID_1408">
+           <strong>
+            Expected test result:
+           </strong>
+           LED brightness cycles between 8% and 100%, pausing for 10 seconds on Max and Min values.
+          </p>
+          <p id="h.p_ID_1410">
+           Using an LM393 light sensor I have taken measurements every 10% over the course of 6 full loops, as the graph shows the light intensity was pretty consistent at the different dimming stages. At 100% output the Arduino PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+ voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Meanwell does not recommend dimming below 6%, this is the reason the duty cycle is maxed out at 92% on the Arduino side providing dimming to 8%.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1414">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1420">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/51-test-dimmingpwm-sketch-e6d4b854.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1422">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1428">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/52-test-dimmingpwm-sketch-e047d828.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1434">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/53-test-dimmingpwm-sketch-f5584537.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1436">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1442">
+        <div>
+         <div>
+          <p id="h.p_ID_1450">
+           Fun fact: The photo where the light looks stronger is the fully dimmed state, the camera could not handle the maximum brightness
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1451">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1457">
+        <div>
+         <div>
+          <div id="h.p_ID_1465">
+          </div>
+          <h2 id="h.p_ID_1465_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1465">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Water sensor
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1466">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1472">
+        <div>
+         <div>
+          <p id="h.p_ID_1480">
+           Contactless water sensors are used to track the reservoir nutrient levels . These sensors can detect the presence of water through the plastic walls of the reservoir (up to 2mm thickness). There are multiple versions (NPN / PNP / T12) of the sensor , differentiating in how the Signal cable acts when the sensor detects water. I recommend using the  NPN version that connects the Signal cable to Ground when water is detected. This can be read on an Arduino pin as LOW input. When the sensor is not detecting water we need to ensure the signal line is connected to HIGH, this is done by defining the pin mode as INPUT_PULLUP.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1481">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1487">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/54-water-sensor-a0f46568.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1493">
+        <div>
+         <div>
+          <p id="h.p_ID_1501">
+           <strong>
+            XKC-Y25-NPN
+           </strong>
+          </p>
+          <p id="h.p_ID_1503">
+           <strong>
+            Water Sensor
+           </strong>
+          </p>
+          <p id="h.p_ID_1505">
+           2pcs
+          </p>
+          <p id="h.p_ID_1507">
+           5V
+          </p>
+          <p id="h.p_ID_1509">
+           IP67 water protection
+          </p>
+          <p id="h.p_ID_1511">
+           NPN sensor
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1519">
+        <div>
+         <div>
+          <p id="h.p_ID_1527">
+           <a href="https://www.amazon.com/Qisuw-Non-contact-Liquid-XKC-Y25-NPN-Detector/dp/B07D3246BH/ref=as_li_ss_tl?keywords=XKC-Y25-NPN&amp;qid=1538085243&amp;sr=8-2&amp;ref=sr_1_2&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=082e55f7e08477ef3fcef90261993ca4&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1529">
+           <a href="https://www.amazon.de/Cuigu-Fl%C3%BCssigkeitslevel-Sensor-Wasserstandanzeiger-intelligenter-Induktionssensor/dp/B07GKTXQZT/ref=as_li_ss_tl?ie=UTF8&amp;qid=1538078111&amp;sr=8-2&amp;keywords=XKC-Y25-NPN&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=99d5b0c9fb190806266724fcd4a6f8e8&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1531">
+           <a href="http://s.click.aliexpress.com/e/biVKUnvA">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1541">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1547">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/55-water-sensor-b7c6acb3.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1549">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1555">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/56-water-sensor-7ca4070d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1557">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1563">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="173"/>
+                <col width="124"/>
+                <col width="629"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC (brown)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V DC power input
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Signal_Critical (yellow)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   A4 (analog input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Reservoir 5%.
+Lowest position sensor, reservoir considered empty below this level.
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Signal_Low
+(yellow)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   A5 (analog input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Reservoir 33%
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND (blue)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1565">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1571">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-WaterSensor/Test-WaterSensor.ino">
+           <div>
+            <img src="../images/arduino/dc-side/57-water-sensor-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1577">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=11CrgurYxDOdBZiQNwsfY5vGiwNNALIPa">
+           <div>
+            <img src="../images/arduino/dc-side/58-water-sensor-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1579">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1585">
+        <div>
+         <div>
+          <div id="h.p_ID_1593">
+          </div>
+          <h3 id="h.p_ID_1593_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1593">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=11CrgurYxDOdBZiQNwsfY5vGiwNNALIPa">
+             Test-WaterSensor sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1597">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1603">
+        <div>
+         <div>
+          <p id="h.p_ID_1611">
+           <strong>
+            Expected test result:
+           </strong>
+           Water level readings on serial output. I’m using four sensors in the example, you only need two sensors for the final build.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1615">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1621">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/59-test-watersensor-sketch-d1352f40.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1627">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQefMF999O39kA51tQPmBFYm8kcBYIj11RE3jgUF-sxXHpeU7optYwcerK6Mk0KLTkAQrwtlCa_lDgTmk8oXo_NyiwWbG3eCN5ISRd9PHr86HyviC4GvwWnfGkFZbDkcUWIpzOoDMQogO_RwpBcW1xYUp_iH9T7gt8b_UQdT3mXqmcwcPM1x7pdxgZlvNTtbU3FVMTwnGrBTHUvfYSc=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1633">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/61-test-watersensor-sketch-cfcb0260.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1639">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/62-test-watersensor-sketch-a5207e6f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1641">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1647">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/63-test-watersensor-sketch-3ed56ccf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1649">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1655">
+        <div>
+         <div>
+          <p id="h.p_ID_1663">
+           Output while filling the container:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1664">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1670">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/64-test-watersensor-sketch-b89b68b8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1672">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1678">
+        <div>
+         <div>
+          <div id="h.p_ID_1686">
+          </div>
+          <h3 id="h.p_ID_1686_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1686">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Remote sensor box
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1687">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1693">
+        <div>
+         <div>
+          <p id="h.p_ID_1701">
+           This is the second UTP connected remote sensor box for the water level, water temperature and pressure sensors. The four water sensor connectors were installed inside the plastic container with a UTP keystone jack and the sensor heads got glued to a piece of L profile aluminum leftover from the LED lamp frame. Using an RJ45 keystone jack connector is an easy way to connect remote sensors to the Arduino. With a single UTP cable a total of six data signals plus two power lines ( 5V, Ground) can be connected. In the below box the water sensors use 4 signal cables and two common power cables, leaving 2 lines free for the pressure and water temperature sensors.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1702">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1708">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcJmri1Tn0heAepcICzCLbYJJmtHX9Sh_hv4FMWAaajKBdrWNQ0CBhEOpOYq2p8h935gMQo1qLY-Mh194M3ueD4QkkMkEUTwP2wphp4gPscw0ceiLYJUHuDQssjxDK3SjQyc2QxnX6zqig8c5d1Vstg3hNgROBANK1KJKeLEPSzdxJ-g0dPgmEZy-kLmSdmiTts1HDhCJIyntq8=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_1712">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQdZM87YasSC625qqcjIoI9by1W6WX0nSP-oM3_RpNHA1sJA94qaHi1xRUoCfuV44ydVtBV_-wYKjoQ1tVGMhLE25FU2NXkPDY5czkwTXmgl9d2Lf1bS6F1wS258CqQMIBcecrbbmiZ-I2MGKIU2l2xtlXsqpC--k2KibZNGx-vXvI04wSVFaidY5pSpWxEYBA8QnF3dhKewJnBH7Zc=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_1716">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/67-remote-sensor-box-baf808da.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_1720">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/68-remote-sensor-box-c3c88a2a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1726">
+        <div>
+         <div>
+          <p id="h.p_ID_1734">
+           <strong>
+            RJ45 keystone jack
+           </strong>
+          </p>
+          <p id="h.p_ID_1736">
+           2pcs
+          </p>
+          <p id="h.p_ID_1738">
+           8 punch down
+          </p>
+          <p id="h.p_ID_1740">
+           connectors
+          </p>
+          <p id="h.p_ID_1742">
+           <strong>
+            Plastic container
+           </strong>
+          </p>
+          <p id="h.p_ID_1744">
+           300 - 350ml
+          </p>
+          <p id="h.p_ID_1746">
+           <strong>
+            UTP cable
+           </strong>
+          </p>
+          <p id="h.p_ID_1748">
+           CAT5 or CAT6
+          </p>
+          <p id="h.p_ID_1750">
+           <strong>
+            Jumper wires
+           </strong>
+          </p>
+          <p id="h.p_ID_1752">
+           10 cm / 4 inch
+          </p>
+          <p id="h.p_ID_1754">
+           1set of 120 cables
+          </p>
+          <p id="h.p_ID_1756">
+           Male to male
+          </p>
+          <p id="h.p_ID_1758">
+           Male to female
+          </p>
+          <p id="h.p_ID_1760">
+           Female to female
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1777">
+        <div>
+         <div>
+          <p id="h.p_ID_1785">
+           <a href="https://www.amazon.com/TENINYU-Keystone-Connector-Adapter-Compatible/dp/B071X9LZZK/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=82b63afecb129eb86216e68944bf469d&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1787">
+           <a href="https://www.amazon.de/RDEXP-Kupplung-Keystone-Adapter-Ethernet/dp/B016UBPAWU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1546551138&amp;sr=8-11&amp;keywords=rj45+keystone+jack&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2b85258501d9b3b2b85f2fa1e4fa30e&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1789">
+           <a href="https://www.amazon.com/Fit-Fresh-Container-BPA-Free-Containers/dp/B00KRBM9RE/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6619b58ede00f96d67a66cdbc8de3d5e&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1791">
+           <a href="https://www.amazon.com/InstallerParts-Ethernet-Cable-CAT6-Booted/dp/B01DEX5KD6/ref=as_li_ss_tl?keywords=utp+cable+12ft&amp;qid=1552063039&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=30a69cb07fda9b0a3795efc1b8523417&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1793">
+           <a href="https://www.amazon.de/1aTTack-81211-Netzwerkkabel-Patchkabel-Ethernetkabel/dp/B004WCKWTQ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552063570&amp;sr=8-34-spons&amp;keywords=utp+cable+3m&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0831e950db5f2fe32b2406253b8747ae&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1795">
+           <a href="https://www.amazon.com/GenBasic-Female-Solderless-Breadboard-Prototyping/dp/B07842993V/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120&amp;qid=1552130375&amp;s=gateway&amp;sr=8-5&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=db0307cddd76fef99a713daf3fa96032&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1797">
+           <a href="https://www.amazon.de/Almencla-Steckbrett-Jumper-Mehrfarbig-Arduino/dp/B07MM2FC4L/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552130902&amp;sr=8-3&amp;keywords=jumper+wire+120+10&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=963d7b639c7a11c5360848ec09410d37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1799">
+           <a href="http://s.click.aliexpress.com/e/brR7esUo">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_1801">
+           30cm:
+          </p>
+          <p id="h.p_ID_1803">
+           <a href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1805">
+           <a href="https://www.amazon.de/haljia-120-30-Stecker-Breadboard-Wires-Bandkabel/dp/B06W9HL7LB/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552131894&amp;sr=8-4&amp;keywords=jumper+wire+30cm&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=8f1caf51dcb48495ce41fc488df7518d&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1836">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1842">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQfnJHcQQmnI6_9nadGNfOsiIMstBhvpdKcPrwq17ULqYlfg4Xoo5JTE6LPzVFKXsXeJFddpdSbx4ElznfJPg8urzY2Dz9-fnR9Vf48Rvc4wQtaryOb7g6WnXJ3BfRQILUXsxx5E_5ddrMtZfB_8oyoad7W8z3iRntJ-I7WCvTRrKTalELQljonB2cHReq_V6biNIXmfXdgA_k7I=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1844">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1850">
+        <div>
+         <div>
+          <div id="h.p_ID_1858">
+          </div>
+          <h2 id="h.p_ID_1858_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_1858">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Water temperature
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1859">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1865">
+        <div>
+         <div>
+          <p id="h.p_ID_1873">
+           A waterproof DS18B20 sensor is used to read the water reservoir temperature. The sensor is powered by 5V and communicates with the Arduino over a single data line. A 4.7kΩ resistor is required between 5V and Data lines, else the sensor will not return readings. This component is connected to the second remote sensor box along the water lever and pressure sensors.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1874">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1880">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/70-water-temperature-9d11e054.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1882">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1888">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/71-water-temperature-5415afaf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_1892">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/72-water-temperature-f09c373f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1898">
+        <div>
+         <div>
+          <p id="h.p_ID_1906">
+           <strong>
+            DS18B20 waterproof  Temperature sensor
+           </strong>
+          </p>
+          <p id="h.p_ID_1908">
+           <a href="https://github.com/PaulStoffregen/OneWire">
+            OneWire Library
+           </a>
+          </p>
+          <p id="h.p_ID_1910">
+           <a href="https://github.com/milesburton/Arduino-Temperature-Control-Library">
+            DallasTemperature Library
+           </a>
+          </p>
+          <p id="h.p_ID_1912">
+           <strong>
+            Metal film resistor
+           </strong>
+          </p>
+          <p id="h.p_ID_1914">
+           4.7 kΩ
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1931">
+        <div>
+         <div>
+          <p id="h.p_ID_1939">
+           <a href="https://www.amazon.com/DS18B20-Digital-Temperature-Thermal-Sensor/dp/B00FH7UHA4/ref=as_li_ss_tl?keywords=ds18b20&amp;qid=1551657582&amp;s=gateway&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=8b17a21bcc221bae3afeaf5dc2626f9e&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1941">
+           <a href="https://www.amazon.de/DS18b20-Wasserdichter-Temperatursensor-Thermometer-Temperaturf%C3%BChler/dp/B01G1F2172/ref=as_li_ss_tl?ie=UTF8&amp;qid=1551657690&amp;sr=8-2-spons&amp;keywords=DS18B20&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0f1a11d0a22d3517e6eab07984a05af0&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1943">
+           <a href="http://s.click.aliexpress.com/e/b2jTlAnA">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_1945">
+           <a href="https://www.amazon.com/gloednApple-300PCS-Resistors-Resistance-Assortment/dp/B01KFFH598/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384631&amp;sr=8-2&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=63382a9d9791977c2f9cf0795321bb47&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_1947">
+           <a href="https://www.amazon.de/Widerstand-Sortiment-600pcs-Werte-1Ohm/dp/B07F2KMFPJ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1535384780&amp;sr=8-12&amp;keywords=resistor+set&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=c034d64180f7c0a35028f6139de8dd37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_1949">
+           <a href="http://s.click.aliexpress.com/e/HINHG1S">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1968">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1974">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="173"/>
+                <col width="217"/>
+                <col width="683"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Sensor Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Data - Yellow
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino 51 (digital input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Connected over a 4,7k
+Ω
+resistor to 5V VCC (required, setting the port input_pullup does not work)
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND - Black
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC - Red
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V power input
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1976">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1982">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-WaterTempSensor/Test-WaterTempSensor.ino">
+           <div>
+            <img src="../images/arduino/dc-side/73-water-temperature-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1988">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1eSv1r9EYqXtXqaczN_drcs26_m-zyMrt">
+           <div>
+            <img src="https://sites.google.com/sitesv-images-rt/APXyLQfqJ0TM3CFMICGe39CSJqXMSAbR_rEO8dvmT6IaICUICe7r06kV9eCFftlbuKwTrraC4g_rucQg1f2eZPBCHXTYigUFBB0cmLfLgBTa5B9qiy4hu9Sc3HgoGGG3PT9nHNMOb15qEZEZZuT2VmyeW5FqB1DJGbGKzW2-cVk=w1280"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_1990">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_1996">
+        <div>
+         <div>
+          <div id="h.p_ID_2004">
+          </div>
+          <h3 id="h.p_ID_2004_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2004">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1eSv1r9EYqXtXqaczN_drcs26_m-zyMrt">
+             Test-WaterTempSensor sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2008">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2014">
+        <div>
+         <div>
+          <p id="h.p_ID_2022">
+           <strong>
+            Expected test result:
+           </strong>
+           Temperature readings in Celsius and Fahrenheit logged to serial every 2 seconds.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2026">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2032">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/75-test-watertempsensor-sketch-c8ed03d2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2034">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2040">
+        <div>
+         <div>
+          <div id="h.p_ID_2048">
+          </div>
+          <h2 id="h.p_ID_2048_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2048">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Pressure sensor
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2049">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2055">
+        <div>
+         <div>
+          <p id="h.p_ID_2063">
+           This component is only needed with the
+           <a href="../aeroponics.html">
+            High Pressure Aeroponics
+           </a>
+           setup. It is used to monitor the pressure in the expansion tank and control the high pressure water pump that fills the pressure tank. The sensor works on 5V and outputs an analog signal lineary changing with the pressure. At 0 bar / PSI the output is around 0.5V (Analog Read 102) and at maximum 12 bar / 174 PSI the output is 4.5V (Analog Read 921). As every sensor is slightly different they need to be calibrated to 0 bar / psi.
+          </p>
+          <p id="h.p_ID_2065">
+           First we need to determine the offset voltage the sensor outputs at 0 pressure, this is done by taking the average of 50 measurements while there is no pressure in the system and calculating the voltage using:
+           <strong>
+            Offset Voltage = Average Reading * 5.0 / 1024.0
+           </strong>
+           ; The test sketch at the bottom of this section helps to calculate the offset voltage. Once the offset voltage is known we need to determine the rate the voltage increases as the pressure rises. As this requires a second pressure reference it's best to look up this value for the specific sensor type on the internet. Researching my sensor the recommendations were in the 2.8 - 3 range. The formula to calculate the pressure is:
+           <strong>
+            Pressure = VoltageToPressureRatio * ( (SensorReading * 5 / 1024) - OffsetVoltage)
+           </strong>
+          </p>
+          <p id="h.p_ID_2067">
+           As I already had a pressure sensor I took my own readings to determine the VoltageToPressureRatio. For this I made a
+           <a href="https://drive.google.com/open?id=17GMTRUv96aAtU4irlMqWDycGIwdqnVSqS1stDvbGNzg">
+            Google Sheets spreadsheet
+           </a>
+           where I noted down the pressure sensor readings (Column A) and the reference pressure (Column B) while slowly decreasing the pressure. Then using the above formulas I calculated the voltage for the sensor readings, then calculated the pressure by subtracting the offset voltage I measured at 0 pressure (G1 cell) and multiplied the result by the recommended VoltageToPressureRatio  (Cell G2).
+          </p>
+          <p id="h.p_ID_2069">
+           Once I had the raw data I made a line chart to display the Calculated voltage (green line), Calculated pressure (red line) and the reference pressure (blue line). Now I only had to adjust the VoltageToPressureRatio (Cell G2) value until the Calculated pressure matched the Reference pressure as close as possible. As the high pressure aeroponics setup will run in the pressure range of 5.5 - 7 bar / 80 - 100 PSI I focused to align the top section of the lines. The ideal VoltageToPressureRatio based on my measurements is 2.7. You can use the
+           <a href="https://docs.google.com/spreadsheets/d/17GMTRUv96aAtU4irlMqWDycGIwdqnVSqS1stDvbGNzg/edit?usp=sharing">
+            Google Sheets spreadsheet
+           </a>
+           to note down your own measurements and figure out the ratio for yourself, or just take the 2.7 if you have the same sensor. In the Gbox420 sketch you can change these values under 420Setting.h file: They are stored as
+           <strong>
+            PressureSensorOffset
+           </strong>
+           and
+           <strong>
+            PressureSensorRatio
+           </strong>
+           variables.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2091">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2097">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/76-pressure-sensor-ca40ecd5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2099">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2105">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/77-pressure-sensor-34bb8f9a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.p_ID_2109">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/78-pressure-sensor-cb875c0e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2115">
+        <div>
+         <div>
+          <p id="h.p_ID_2123">
+           <strong>
+            Pressure sensor
+           </strong>
+          </p>
+          <p id="h.p_ID_2125">
+           5V power
+          </p>
+          <p id="h.p_ID_2127">
+           1/4" external thread
+          </p>
+          <p id="h.p_ID_2129">
+           Pressure: 0 - 1.2 MPa
+          </p>
+          <p id="h.p_ID_2131">
+           (Max 12 bar / 174 PSI)
+          </p>
+          <p id="h.p_ID_2133">
+           <strong>
+            Reducer fitting
+           </strong>
+          </p>
+          <p id="h.p_ID_2135">
+           1/4" internal to
+          </p>
+          <p id="h.p_ID_2137">
+           3/4" internal thread
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2148">
+        <div>
+         <div>
+          <p id="h.p_ID_2156">
+           <a href="https://www.amazon.com/Generic-Carbon-Variable-Pressure-Sensor/dp/B00VE9TSRC/ref=as_li_ss_tl?ie=UTF8&amp;qid=1545909533&amp;sr=8-4&amp;keywords=pump+1/2+5v&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=0f62d18ce8bdce7b6c22d44498b67fb7&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_2158">
+           <a href="https://www.amazon.de/Gazechimp-Sensor-Kraftstoff-Diesel-Wasser/dp/B07547WHS8/ref=as_li_ss_tl?ie=UTF8&amp;qid=1541508230&amp;sr=8-8&amp;keywords=drucksensor&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=f130f69c9d23eb4bb29e0b60291c5407&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_2160">
+           <a href="http://s.click.aliexpress.com/e/bv1mhPhA">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_2162">
+           <a href="https://www.amazon.com/Anvil-8700134250-Malleable-Fitting-Coupling/dp/B0058DI376/ref=as_li_ss_tl?ie=UTF8&amp;qid=1530291255&amp;sr=8-39&amp;keywords=1/4+3/4&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=ebd3116d71a08e83d5abc322579f7ae2">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_2164">
+           <a href="https://www.amazon.de/gp/product/B078JJ367N/ref=as_li_ss_tl?ie=UTF8&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=377d29a436a57aaca76233dc8c82f8cc">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2180">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2186">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/79-pressure-sensor-9ac3e359.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2188">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2194">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="108"/>
+                <col width="128"/>
+                <col width="582"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   VCC (red)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V DC power input
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   GND (black)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Signal (yellow)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   A1 (analog input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   As pressure goes up so does the analog signal, 0.5V (no pressure) - 4.5V (max pressure)
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2196">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2202">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-PressureSensor/Test-PressureSensor.ino">
+           <div>
+            <img src="https://sites.google.com/sitesv-images-rt/APXyLQeTIxtKfzuOCOkSD5S4e5qX1zyYn3rVbLZu4Ltmop2kqRDqoySE_fzGPr1RFyJ7AO3tDrkk2H1fEm-XSQoKqvnvHnxRHrRRWIEwAijHy8Pgh8YI8Bm-H2VznUENbICv6TUgPGkpl1wfaZjQHRkgRv_rymvzPW9nzbZBfNA=w1280"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2208">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1xMUW8zYcGoS3VauLHmeEzoRJfZemNgSo">
+           <div>
+            <img src="../images/arduino/dc-side/81-pressure-sensor-3eff3275.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2210">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2216">
+        <div>
+         <div>
+          <div id="h.p_ID_2224">
+          </div>
+          <h3 id="h.p_ID_2224_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2224">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1xMUW8zYcGoS3VauLHmeEzoRJfZemNgSo">
+             Test-PressureSensor sketch
+            </a>
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2228">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2234">
+        <div>
+         <div>
+          <p id="h.p_ID_2242">
+           <strong>
+            Expected test result:
+           </strong>
+           Offset voltage somewhere in the 0.5V range, and the calculated pressure of 0 bar / PSI.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2246">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2252">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/82-test-pressuresensor-sketch-81f596ff.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2254">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2260">
+        <div>
+         <div>
+          <p id="h.p_ID_2268">
+           <strong>
+            Gbox420 sketch
+           </strong>
+           : In the complete monitoring sketch you can find the calibration values under the 420Settings.h tab, update this before uploading the code.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2272">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2278">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/83-test-pressuresensor-sketch-bf9e29fc.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2280">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2286">
+        <div>
+         <div>
+          <p id="h.p_ID_2294">
+           Once the Gbox420 sketch is on the Arduino you can re-calibrate the pressure sensor using the Settings tab. Use the
+           <strong>
+            Read offset
+           </strong>
+           button when there is no pressure in the tank and update the Offset based on the displayed result. The calibration parameters are saved to the EEPROM of the Arduino and stored between reboots.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2298">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2304">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/84-test-pressuresensor-sketch-c5295c2e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2306">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2312">
+        <div>
+         <div>
+          <div id="h.p_ID_2320">
+          </div>
+          <h3 id="h.p_ID_2320_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2320">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Remote sensor box
+           </div>
+          </h3>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2321">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2327">
+        <div>
+         <div>
+          <p id="h.p_ID_2335">
+           The pressure sensor connects to the same plastic container with a UTP connection to Arduino as the water level sensors. It gets power from the shared power lines (5V, Ground) and uses one signal cable.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2336">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2342">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcPIw-mIkRgwKWTLI7sRBfWcRTZux_vXgzT6zoMnkmoWTKRp09hSSGOktZW-9qp7uJ69J1G2m0FOh9jqsiAgKJjtnF-c4m_sdMPolps3X_W_Fq-DPff0R3dPCDyd3j0_3B_0vzR98I5VENdFE0kc2zC5o-wLL1z2rzmiY7dxIDM4tLrfmKR1JP5xA6X0ci5JfaDKMgdm531KmJ7Fp4=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2348">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcpSDqj1df6qjZQSb5shLV6AEASYJQDYyAw_PX6zvihRmzN3yqrT12tgShZQftsDlYjm1a4vix-0Iu1VVR6K5e9sJXbjcTq7x2HLw6QlS-y_xQ26Bh6lcg3QE3CQbxEVvk4P9FIQQoLkwVkjFLy4NCdCw94nTQv_v5Q=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2350">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2356">
+        <div>
+         <div>
+          <div id="h.p_ID_2364">
+          </div>
+          <h2 id="h.p_ID_2364_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_2364">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            PH meter
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2365">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2371">
+        <div>
+         <div>
+          <p id="h.p_ID_2379">
+           To calibrate the PH meter at least 2 readings are needed at known PH levels. To set the PH of water to a predefined value we are going to need calibration solutions that come either in powder or liquid form. In this example I`m going to be using 3 bags of powdered PH solutions that need to be poured into 250ml, 25°C/77°F distilled water. Distilled water is a type of purified water available in larger stores or can be
+           <a href="https://www.instructables.com/id/How-to-Distill-Water/">
+            homemade
+           </a>
+           , it is free of impurities and minerals that could react with the calibration solution and alter it`s PH. The buffer used  in this example will set the PH of the water samples to 4.01 , 6.86 and 9.18. After mixing the solution we just need to take measurements with the PH probe and note down the analog read values. Using just two measurement points and a little linear algebra magic we can get the equation of a line (
+           <strong>
+            y=m*x + b
+           </strong>
+           , where “
+           <strong>
+            m
+           </strong>
+           ” is the
+           <em>
+            <strong>
+             slope
+            </strong>
+           </em>
+           , “
+           <strong>
+            b
+           </strong>
+           ” is the
+           <em>
+            <strong>
+             intercept
+            </strong>
+           </em>
+           ) that can calculate the PH for any reading.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2404">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2410">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcRZWDr7ck4_QyKR1UTXXe36aRbdNHynVGEHIRvvnBUOsQQmSxkM7vZWHv7iMmmD-K8Y_Ge5QV_qA-MTRxnzn5vE6MN2FRDyrOJDV1GidOISbXwrD0BhRfcNKUk3SAstUx63KRlEEe-Mkw-jHwxhzdeL1JsV_NibaxPbph624US2rfRvR5cry2o6Cgdnwy5DR8SFkcpM3LizLCulrA=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2416">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQclPOmMvltmBAWAQ6NUhWP6-AaRKQWfp5ZBOq6gwqr6ICqm8w6hZALxRyNoOMa3X4w9WoJCr_UK483nJu9YeyGm6ZYsNsbEOrfbVEJeouThBvt60Mc79Gyp1mOl-WaaYv5x5wN1NZQvOaQc_7ubBNiF-FlOE1FnjG1uNtPt4HXaDM-Ks-7zMLVpsXYRMaPW-cPUVYSva5fNdab7uD4=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2418">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2424">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/89-ph-meter-9b901b04.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2430">
+        <div>
+         <div>
+          <p id="h.p_ID_2438">
+           <strong>
+            PH-4502C sensor + module
+           </strong>
+          </p>
+          <p id="h.p_ID_2440">
+           5V power
+          </p>
+          <p id="h.p_ID_2442">
+           PH 0 - 14 range
+          </p>
+          <p id="h.p_ID_2444">
+           60sec settling time
+          </p>
+          <p id="h.p_ID_2446">
+           BNC connector
+          </p>
+          <p id="h.p_ID_2448">
+           <strong>
+            BNC extender cable
+           </strong>
+          </p>
+          <p id="h.p_ID_2450">
+           Male to Female
+          </p>
+          <p id="h.p_ID_2452">
+           3 meters / 10 ft
+          </p>
+          <p id="h.p_ID_2454">
+           <strong>
+            PH buffer powder
+           </strong>
+          </p>
+          <p id="h.p_ID_2456">
+           PH: 4.01 , 6.86 , 9.18
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2470">
+        <div>
+         <div>
+          <p id="h.p_ID_2478">
+           <a href="https://www.amazon.com/Liquid-PH0-14-Sensor-Electrode-Arduino/dp/B01LWLHPRR/ref=as_li_ss_tl?ie=UTF8&amp;qid=1545001089&amp;sr=8-8&amp;keywords=ph+meter+arduino&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=c3fbd2893bb79567d22154587dcbf823&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_2480">
+           <a href="http://s.click.aliexpress.com/e/cV1ZnBAY">
+            AliExpress
+           </a>
+          </p>
+          <p id="h.p_ID_2482">
+           <a href="https://www.amazon.com/Female-Marine-Antenna-Extension-Shipping/dp/B077Y7KB9W/ref=as_li_ss_tl?keywords=bnc+male+female&amp;qid=1552099746&amp;s=gateway&amp;sr=8-114&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6d1a463dd12a75b39b53b8e586f940ed&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_2484">
+           <a href="https://www.amazon.de/RG174-Koaxialkabel-Pigtail-Stecker-Female/dp/B01HCYABFA/ref=sr_1_fkmr0_2?ie=UTF8&amp;qid=1552100794&amp;sr=8-2-fkmr0&amp;keywords=bnc+male+female+3m">
+            Amazon.de
+           </a>
+          </p>
+          <p id="h.p_ID_2486">
+           <a href="http://s.click.aliexpress.com/e/cLmJWbEg">
+            Aliexpress
+           </a>
+          </p>
+          <p id="h.p_ID_2488">
+           <a href="https://www.amazon.com/Richi-Buffer-Solution-Measure-Calibration/dp/B076HM8YZC/ref=as_li_ss_tl?ie=UTF8&amp;qid=1545001328&amp;sr=8-9&amp;keywords=ph+calibration+solution+powder&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=8ce9901a8d16f5efafc5e70b59d23744&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="h.p_ID_2490">
+           <a href="http://s.click.aliexpress.com/e/cecXSIOU">
+            AliExpress
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2512">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2518">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/90-ph-meter-8b47e7d9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2520">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2526">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/91-ph-meter-e7054926.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2528">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2534">
+        <div>
+         <div>
+          <p id="h.p_ID_2542">
+           First of all hook up the PH reader to the Arduino:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2543">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2549">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/92-ph-meter-1fd37b21.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2551">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2557">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="49"/>
+                <col width="131"/>
+                <col width="618"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <p>
+                   Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Arduino Pin
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Comment
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   To
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Not connected
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Temperature sensor, could be used to compensate the PH reading based on temperature
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Do
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Not connected
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Digital output: 1 if pre-set PH value is reached, 0 if not. The value can be adjusted using the Do trigger potentiometer shown above.
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   Po
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   A2 (analog input)
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   PH reading
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   G
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Not connected
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   G
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   GND
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   Ground
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   V+
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   5V DC power input
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2559">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2565">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test-PHMeter/Test-PHMeter.ino">
+           <div>
+            <img src="../images/arduino/dc-side/93-ph-meter-ae94a55e.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2571">
+        <div>
+         <div>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1PThy4akj7HJyJaZAJ_OjAb3CUIMs4OJ5">
+           <div>
+            <img src="https://sites.google.com/sitesv-images-rt/APXyLQer7BWzfxpRvrrHGRpyWtTb9fj4hcasB1NTaNDxmc5AYUBwc3mWgov4OcIwRoIT2di7pRLqzZwNJ0-zQ8XaPg4x2IhztypqYchRse0QU75qtfT_atD07zOCCJGAANQNns2MAt-9VG86QPFWpW41QO-EDjVnxcPMQeo3=w1280"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2573">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2579">
+        <div>
+         <div>
+          <p id="h.p_ID_2587">
+           <a href="https://docs.google.com/uc?export=download&amp;id=1PThy4akj7HJyJaZAJ_OjAb3CUIMs4OJ5">
+            <strong>
+             Test-PHMeter sketch
+            </strong>
+           </a>
+          </p>
+          <p id="h.p_ID_2589">
+           <strong>
+            Expected test result:
+           </strong>
+           Sketch will take 200 readings with 100ms intervals and calculate the average analog read value. Once the sketch is uploaded put the PH probe into each PH solution, wait for the readings to stabilize (~60 sec) and note down the Analog reading value. Before dipping the probe into a solution rinse it off in pure distilled water to avoid contaminating the solution and altering it`s PH.  At this point do not worry about the displayed PH, it will not be accurate until the calibration is done.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2596">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2602">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/95-ph-meter-d13e73cd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2608">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/96-ph-meter-99d16d53.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2610">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2616">
+        <div>
+         <div>
+          <p id="h.p_ID_2624">
+           These were the readings I got in the different calibration solutions, notice that as the PH gets higher the reading gets lower:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2625">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2631">
+        <div>
+         <div>
+          <div>
+           <div>
+            <div>
+            </div>
+            <div>
+             <div>
+              <table>
+               <colgroup>
+                <col width="97"/>
+                <col width="106"/>
+               </colgroup>
+               <tbody>
+                <tr>
+                 <td>
+                  <br/>
+                 </td>
+                 <td>
+                  <p>
+                   Analog Reading
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   4.01 solution
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   594.5
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   6.86 solution
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   503.15
+                  </p>
+                 </td>
+                </tr>
+                <tr>
+                 <td>
+                  <p>
+                   9.18 solution
+                  </p>
+                 </td>
+                 <td>
+                  <p>
+                   429.30
+                  </p>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+              <iframe src="https://1016995191-atari-embeds.googleusercontent.com/embeds/e9f004d2045d8d685e0d30ff495060e5/inner-frame-minified.html">
+              </iframe>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2633">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2639">
+        <div>
+         <div>
+          <p id="h.p_ID_2647">
+           Now comes the math magic: Using two of the above results we can calculate the equation of a line that gives us the PH value for any reading. To get the line equation head over to
+           <a href="https://www.mathportal.org/calculators/analytic-geometry/two-point-form-calculator.php">
+            MathPortal - Two point form calculator
+           </a>
+           and enter your results for the 4.01 and 6.86 measurements (You could enter any 2 points, but it is best to use the PH range where the calibration should be the most accurate). Hit the Calculate button and you will get the equation that returns the PH (
+           <strong>
+            y
+           </strong>
+           ) for any analog read value (
+           <strong>
+            x
+           </strong>
+           ). Will will need to put the Slope and Intercept parameters to the PH monitoring sketch to calibrate the sensor.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2657">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2663">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcxq7vw6PIQt7BAFr20Clx-Ra1hq-W7mI8fburhMQqhSAPRYYwrzWbi1UgPl1n3_6ldwSe8nkMkyZTVm04A0y3CUIJ11KFkYxFVsarHf1SsF3dEEZD_uiUXyF_xPpFf6Hb5-rpWoQfYrWR15Jz7Z-b1UigBIQWZWoEcolVpw8IKg0Nfrg2T-G9Up2gdN90KpO4eerC-jVToqi6i=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2669">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQcY0AoIccJJypXij-7X5p24w-1HumZWos7z8iRWeGB61wZCbW8sylBt_OI5Q6UNecyjsVgqE8JIyGusiC0yAqMJjvTVml2BqmhrWmZtL4RTr3V36aTeXMPFDg_zBHUzycXN6A5C7RlIg55WzBXtIusBSsLv8giZnsWnz6qxVQetl6BmP1SVPBElN6stCeVx7p5EnfXZ0TIYSEzr=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2671">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2677">
+        <div>
+         <div>
+          <p id="h.p_ID_2685">
+           The site will give you the two values in fractions, just type these into a calculator and round them to 6 decimal places. For example -95/3032 will become -0.031332 and 3431791/151600 will be 22.637144. This keeps the Arduino from doing the same calculation every time it takes a PH reading. Now the only remaining thing is to head back to the calibration code and update the PH calibration parameters:
+           <strong>
+            PHCalibrationSlope
+           </strong>
+           and
+           <strong>
+            PHCalibrationIntercept
+           </strong>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2692">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2698">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQffc_E_63d5u8atFn9MpX4Y_0logCkH5RGWdi2Fey5KcH4wTmohhto8fOGdsjLh7TCBb9EIRMBnQAKlcWNtWh9NXXMWTBKzFdlmErYBHZqPDa5BvWhR4kRnPa-kTjZwxOHJBB7ug3XONbe8rvL95PpyNwaFHvbY1In63x0r_L6p_LEdnhWGt7MGdw0S14booFU2q5a2-qNTMHk-lWI=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2700">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2706">
+        <div>
+         <div>
+          <p id="h.p_ID_2714">
+           Upload the updated code and put the PH meter into the 9.18 PH calibration solution to verify the line equation works. The result should be pretty close to 9.18:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2715">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2721">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/100-ph-meter-f3e9f162.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2723">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2729">
+        <div>
+         <div>
+          <p id="h.p_ID_2737">
+           <strong>
+            Gbox420 sketch
+           </strong>
+           : In the complete monitoring sketch you can find the calibration values under the 420Settings.h tab, update this before uploading the code.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2741">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2747">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/dc-side/101-ph-meter-b6610bee.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2749">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2755">
+        <div>
+         <div>
+          <p id="h.p_ID_2763">
+           Once the Gbox420 sketch is on the Arduino you can re-calibrate the PH meter using the Settings tab. After putting the probe into the calibration solution use the
+           <strong>
+            Read raw
+           </strong>
+           button to get the analog read value for the calibration point. After calculating the PH equation and updating the Slope and Intercept values press
+           <strong>
+            Set
+           </strong>
+           to store the values. The calibration parameters are saved to the EEPROM of the Arduino and stored between reboots.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.p_ID_2770">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.p_ID_2776">
+        <div>
+         <div>
+          <div>
+           <img src="https://sites.google.com/sitesv-images-rt/APXyLQeWQwmibur1DmFL2pAMI1VyrCbtoBdfMUCab1IF5X5lFrmf7fHzjBT-15bLgyG9gOKC2BQmRp9l_sBGugKYW0UaOi-HOkC221MUqmrU8F1L0e4Ol1QvH43PHnwOESnIk_rWnz6gD6vqLdJXUroFeUfMtqAlVoNoaKaMziysFdhRN94aVcxCKudPps1TgNtPZN070akRzh8HHrtQ04Y=w1280"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/arduino/dc-side/103-ph-meter-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/arduino/dc-side/104-ph-meter-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/arduino/dc-side/105-ph-meter-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/arduino/dc-side/106-ph-meter-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/arduino/dc-side/107-ph-meter-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/arduino/dc-side/108-ph-meter-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/arduino/dc-side/109-ph-meter-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

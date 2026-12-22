@@ -1,0 +1,2092 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Arduino IDE</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="main-module.html" class="nav-link">Main module</a></li><li><a href="dc-side.html" class="nav-link">Main module extension</a></li><li><a href="reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduinoIDE.html" class="nav-link active">Arduino IDE</a></li><li><a href="visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Arduino IDE</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_197">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_200">
+        <div>
+         <div>
+          <div id="h.p_ID_58">
+          </div>
+          <h1 id="h.p_ID_58_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_58">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino IDE
+           </div>
+          </h1>
+          <p>
+           In this chapter, we will prepare the Arduino Integrated Development Environment for writing C++ code to run on the Arduino board. The Arduino IDE is great for learning the basics of programming an Arduino board and making smaller projects where code size is still manageable on a couple of tabs. This environment is optimal for uploading the
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/Test_Sketches">
+            test sketches included in the GitHub Gbox420 library
+           </a>
+           to verify individual components.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_202">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/01-arduino-ide-bd83b555.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_204">
+        <div>
+         <div>
+          <p>
+           The sample steps are based on a Linux operating system, but the basics apply in any environment be it Windows, Mac, or Linux. I have used 64bit Linux Mint 19.2 (Tina), Cinnamon edition in the below steps, but the setup is similar for all platforms. Throughout the setup, I’m going to be assuming every component is installed under the User profile, inside the
+           <strong>
+            Apps folder.
+           </strong>
+           Create the Apps folder using the following command:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux - Terminal
+             </strong>
+             : mkdir
+             <em>
+              $HOME/Apps
+             </em>
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows - Command prompt
+             </strong>
+             : mkdir
+             <em>
+              %userprofile%\Apps
+             </em>
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_205">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_211">
+        <div>
+         <div>
+          <p>
+           <em>
+            PS: Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the full path. This you can get by running:
+           </em>
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :
+             <em>
+              echo $HOME/Apps
+             </em>
+             <em>
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           <em>
+            Expected output:
+           </em>
+           <em>
+            <strong>
+             /home/&lt;USERNAME&gt;/Apps
+            </strong>
+           </em>
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             :
+             <strong>
+             </strong>
+             <em>
+              echo %userprofile%\Apps
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           <em>
+            Expected output:
+           </em>
+           <em>
+            <strong>
+             C:\Users\&lt;USERNAME&gt;\Apps
+            </strong>
+           </em>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_208">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/02-arduino-ide-f1f09b2f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.4dd45115f969a2c3_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/03-arduino-ide-937749d6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_212">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_215">
+        <div>
+         <div>
+          <div id="h.p_ID_181">
+          </div>
+          <h1 id="h.p_ID_181_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_181">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Setup
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_216">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_219">
+        <div>
+         <div>
+          <p>
+           Download the Arduino IDE from:
+           <a href="https://www.arduino.cc/en/Main/Software">
+            https://www.arduino.cc/en/Main/Software
+           </a>
+           , it supports a wide range of operating systems:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               Windows
+              </p>
+             </li>
+             <li>
+              <p>
+               Mac OS X 10.8 Mountain Lion or newer
+              </p>
+             </li>
+             <li>
+              <p>
+               Linux 32 bits
+              </p>
+             </li>
+             <li>
+              <p>
+               Linux 64 bits
+              </p>
+             </li>
+             <li>
+              <p>
+               Linux ARM 32 bits
+              </p>
+             </li>
+             <li>
+              <p>
+               Linux ARM 64 bits
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           Linux users should download
+           <strong>
+            Linux 64bit
+           </strong>
+           , Windows users the
+           <strong>
+            Windows Installer for Windows XP and up
+           </strong>
+           version. Proceed to extract the source files under the Apps folder:
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                Linux
+               </strong>
+               :
+               <em>
+                $HOME/Apps/arduino-X.X.XX
+               </em>
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Windows
+               </strong>
+               :
+               <em>
+                %userprofile%\Apps\arduino-X.X.XX
+               </em>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           <em>
+            Step by step guides:
+           </em>
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://www.arduino.cc/en/Guide/Linux#toc7">
+              <em>
+               https://www.arduino.cc/en/Guide/Linux
+              </em>
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.arduino.cc/en/Guide/Windows">
+              <em>
+               https://www.arduino.cc/en/Guide/Windows
+              </em>
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://www.arduino.cc/en/Guide/MacOSX">
+              <em>
+               https://www.arduino.cc/en/Guide/MacOSX
+              </em>
+             </a>
+             <em>
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Commands to extract the downloaded archive and install Arduino IDE on Linux:
+          </p>
+          <p>
+           <em>
+            mkdir $HOME/Apps
+           </em>
+          </p>
+          <p>
+           <em>
+            tar -xf $HOME/Downloads/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt; --directory $HOME/Apps
+           </em>
+          </p>
+          <p>
+           <em>
+            sudo $HOME/Apps/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt;/install.sh
+           </em>
+          </p>
+          <p>
+           Windows users just need to start the arduino-X.X.XX-Windows.exe installer and follow the on-screen steps.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_220">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_223">
+        <div>
+         <div>
+          <p>
+           The result should be an Arduino IDE icon in the Menu and Desktop:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_225">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/04-setup-aa2a8425.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_226">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_229">
+        <div>
+         <div>
+          <div id="h.p_ID_351">
+          </div>
+          <h1 id="h.p_ID_351_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_351">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Uploading a sketch
+           </div>
+          </h1>
+          <p>
+           Now we are going to set up and test the Arduino IDE by uploading the Blink.ino example on the Mega2560 board:
+          </p>
+          <ol>
+           <li>
+            <p>
+             Open the
+             <strong>
+              Arduino IDE
+             </strong>
+             from the Start Menu.
+            </p>
+           </li>
+           <li>
+            <p>
+             Select
+             <strong>
+              File \ Examples \ 01.Basics \ Blink
+             </strong>
+            </p>
+           </li>
+          </ol>
+          <p>
+           <em>
+            Sample sketches are also available inside the IDE folder:
+           </em>
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <p>
+               <strong>
+                Linux
+               </strong>
+               :
+               <em>
+                $HOME/Apps/arduino-X.X.XX/examples/01.Basics/Blink/Blink.ino
+               </em>
+              </p>
+             </li>
+             <li>
+              <p>
+               <strong>
+                Windows
+               </strong>
+               :
+               <em>
+                %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\Blink\Blink.ino
+               </em>
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_230">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_233">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/05-uploading-a-sketch-5fda5fcf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_235">
+        <div>
+         <div>
+          <p>
+           Opening the Blink example sketch
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_238">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/06-uploading-a-sketch-3586ee5a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_240">
+        <div>
+         <div>
+          <p>
+           The Blink.ino sketch
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_241">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_244">
+        <div>
+         <div>
+          <p>
+           Under the
+           <strong>
+            Tools
+           </strong>
+           tab make the following changes:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Board
+             </strong>
+             : Arduino/Genuino Mega or Mega 2560
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Processor
+             </strong>
+             : ATmega2560 (Mega 2560)
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Programmer
+             </strong>
+             : AVRISP mkII
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Port
+             </strong>
+             : Depending on which USB port is used to connect the board, something like
+             <strong>
+              /dev/ttyUSB*
+             </strong>
+             or
+             <strong>
+              /dev/ttyACM*
+             </strong>
+             on Linux and
+             <strong>
+              COM*
+             </strong>
+             on Windows. If you get multiple ports, run the below commands while the board is disconnected, and then when it is connected:
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_246">
+        <div>
+         <div>
+          <p>
+           <em>
+            <strong>
+             Finding the port on Linux:
+            </strong>
+           </em>
+          </p>
+          <ul>
+           <li>
+            <ul>
+             <li>
+              <ul>
+               <li>
+                <p>
+                 <em>
+                  ls -l /dev/ttyU*
+                 </em>
+                </p>
+               </li>
+               <li>
+                <p>
+                 <em>
+                  ls -l /dev/ttyA*
+                 </em>
+                </p>
+               </li>
+              </ul>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           Look for the new entry that pops up when the board is connected:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_248">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/07-uploading-a-sketch-abc5f294.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_249">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_252">
+        <div>
+         <div>
+          <p>
+           <em>
+            <strong>
+             Finding the port on Windows:
+            </strong>
+           </em>
+          </p>
+          <p>
+           Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
+           <strong>
+            COM*
+           </strong>
+           ).
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_254">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/08-uploading-a-sketch-e445ff21.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_255">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_258">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/09-uploading-a-sketch-285c4dc0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_260">
+        <div>
+         <div>
+          <div id="h.p_iQA1p7tiUkzG">
+          </div>
+          <h2 id="h.p_iQA1p7tiUkzG_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_iQA1p7tiUkzG">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Arduino board configured
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_261">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_264">
+        <div>
+         <div>
+          <p>
+           Now try uploading the Blink sketch from
+           <strong>
+            Sketch \ Upload
+           </strong>
+           ( Ctrl + U), if it succeeds the built-in LED on the board should start blinking.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_266">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/10-arduino-board-configured-ef38563a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_267">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_270">
+        <div>
+         <div>
+          <div id="h.p_ID_568">
+          </div>
+          <h3 id="h.p_ID_568_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_568">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Enabling debugging
+           </div>
+          </h3>
+          <p>
+           At this point, I highly recommend going to
+           <strong>
+            File \ Preferences
+           </strong>
+           and enabling verbose output and compiler warnings. This will generate a lot more output while the sketch is getting compiled and uploaded that will come in handy in debugging problems and optimizing.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_272">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/11-enabling-debugging-3cc8a823.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_273">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_276">
+        <div>
+         <div>
+          <p>
+           Try to upload the sketch again, you should see a
+           <strong>
+            LOT
+           </strong>
+           more information:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_278">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/12-enabling-debugging-996d5ce9.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_279">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_282">
+        <div>
+         <div>
+          <div id="h.p_1LOlz-8_cRJz">
+          </div>
+          <h3 id="h.p_1LOlz-8_cRJz_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_1LOlz-8_cRJz">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Typical errors on Linux
+           </div>
+          </h3>
+         </div>
+        </div>
+        <div>
+         <div>
+         </div>
+        </div>
+        <div>
+         <div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_284">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Possible error 1:
+           </strong>
+           If you try to upload the Blink sketch using Sketch\Upload the connection might fail with:
+           <em>
+            <strong>
+             “avrdude: ser_open(): can't open device "/dev/ttyUSB0": Permission denied”.
+            </strong>
+           </em>
+          </p>
+          <p>
+           To fix this open a Terminal window and assign the required permissions (Replace
+           <strong>
+            /deb/ttyUSB0
+           </strong>
+           with the port identified above):
+          </p>
+          <p>
+           <em>
+            sudo usermod -a -G dialout $USER
+           </em>
+          </p>
+          <p>
+           <em>
+            sudo chmod a+rw
+           </em>
+           <em>
+            <strong>
+             /dev/ttyUSB0
+            </strong>
+           </em>
+          </p>
+          <p>
+           <strong>
+            Possible error 2:
+           </strong>
+           Another possible error message when uploading is:
+           <em>
+            <strong>
+             “avrdude: usbdev_open(): did not find any USB device "usb"
+            </strong>
+           </em>
+          </p>
+          <p>
+           This is caused by Arduino IDE ignoring the Port settings. The workaround is to copy the entire upload command from the debug output and change the
+           <strong>
+            -Pusb
+           </strong>
+           parameter to
+           <strong>
+            -P /ttyUSB*
+           </strong>
+           (Where * is the USB port number), then running the command from a Terminal window.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_285">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_288">
+        <div>
+         <div>
+          <div id="h.p_OHFdOkydAUr-">
+          </div>
+          <h1 id="h.p_OHFdOkydAUr-_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_OHFdOkydAUr-">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Libraries
+           </div>
+          </h1>
+          <p>
+           The Arduino IDE has a built-in library manager where you can install/update third party libraries. It’s worth checking it out and updating out of date components under
+           <strong>
+            Tools \ Manage Libraries
+           </strong>
+           . More about the libraries:
+           <a href="https://www.arduino.cc/en/guide/libraries">
+            https://www.arduino.cc/en/guide/libraries
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_290">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/13-libraries-892dcf3f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_291">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_294">
+        <div>
+         <div>
+          <p>
+           Without the required libraries you will get a “
+           <strong>
+            No such file or directory
+           </strong>
+           ” error in the Arduino IDE when trying to compile (Ctrl + R) code depending on an external library:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_296">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/14-libraries-6decc081.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_297">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_300">
+        <div>
+         <div>
+          <p>
+           The Gbox420 sketch requires quite a few external packages, so if you are a fresh starter I recommend downloading the entire project from the
+           <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub main page
+           </a>
+           , using the
+           <strong>
+            Code
+           </strong>
+           button -
+           <strong>
+            Download ZIP
+           </strong>
+           option. The ZIP file includes all samples and required libraries to get you started.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_302">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/15-libraries-b3bfaecf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_303">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_306">
+        <div>
+         <div>
+          <p>
+           Extract the
+           <strong>
+            Gbox420-master folder
+           </strong>
+           from the zip file under the Apps folder created earlier:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <strong>
+              Linux
+             </strong>
+             :
+             <em>
+              $HOME/Apps/Gbox420-master
+             </em>
+            </p>
+           </li>
+           <li>
+            <p>
+             <strong>
+              Windows
+             </strong>
+             :
+             <em>
+              %userprofile%\Apps\Gbox420-master
+             </em>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Next, we are going to find the default folder where Arduino IDE stores the projects and loads library dependencies. To do this navigate to
+           <strong>
+            File \ Preferences
+           </strong>
+           and view the
+           <strong>
+            Sketchbook location
+           </strong>
+           under the Settings tab. Open this location and copy the content of
+           <strong>
+           </strong>
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/libraries">
+            <strong>
+             https://github.com/growboxguy/Gbox420/tree/master/libraries
+            </strong>
+           </a>
+           <strong>
+           </strong>
+           folder into the sketchbook location
+           <strong>
+            .
+           </strong>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_308">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/16-libraries-fabc8caf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.4dd45115f969a2c3_20">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/17-libraries-a0338bec.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_310">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Note
+           </strong>
+           : If you already have other projects that use 3rd party libraries this can cause duplicate library load attempts, check for conflicting libraries before copying.  This is what you should end up after coping the libraries:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.625071fe17809ad0_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/18-libraries-54101b45.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_311">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_314">
+        <div>
+         <div>
+          <div id="h.p_ID_963">
+          </div>
+          <h1 id="h.p_ID_963_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_963">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Serial monitor
+           </div>
+          </h1>
+          <p>
+           Now let’s try to read the serial output from the Arduino board using the Serial Monitor. For this upload the
+           <strong>
+            File \ Examples \ 01.Basics \ ReadAnalogVoltage
+           </strong>
+           sample.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_316">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/19-serial-monitor-8a379509.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_317">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_320">
+        <div>
+         <div>
+          <p>
+           Update the Serial rate within the code:
+           <strong>
+            Serial.begin(CARD’S BAUD RATE);
+           </strong>
+           and add a
+           <strong>
+            delay(1000);
+           </strong>
+           to slow down the rate of printing the analog reading result:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_322">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/20-serial-monitor-67290786.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_323">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_326">
+        <div>
+         <div>
+          <p>
+           Upload the sketch from
+           <strong>
+            Sketch \ Upload
+           </strong>
+           (Ctrl + U) then open the Serial Monitor (
+           <strong>
+            Tools\Serial Monitor
+           </strong>
+           or Ctrl + Shift + M). If you see garbage characters getting printed, adjust the baud rate to match your board’s rate. (115200 baud using the sample board)
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_328">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/21-serial-monitor-e34b091f.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_330">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/22-serial-monitor-3a4d6db6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_332">
+        <div>
+         <div>
+          <p>
+           If you are not seeing any output double-check the selected port, baud rate both in the sketch Serial.begin() command and in the Serial Monitor window. Make sure multiple applications (like a second Arduino IDE or Visual Studio Code) are not using the Arduino board connection at the same time.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_333">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_336">
+        <div>
+         <div>
+          <div id="h.p_RyD9Zmpx71Wj">
+          </div>
+          <h3 id="h.p_RyD9Zmpx71Wj_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_RyD9Zmpx71Wj">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Putty
+           </div>
+          </h3>
+          <p>
+           Alternatively, the Serial output can be monitored using Putty, a free application with the ability to save session settings:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Windows:
+             <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">
+              https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             Linux: sudo apt install putty
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_337">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_340">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/23-putty-32674fd5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_342">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Windows
+           </strong>
+           : Connecting to the COM* serial port with Putty
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_345">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/24-putty-e9dde135.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_347">
+        <div>
+         <div>
+          <p>
+           <strong>
+            Linux
+           </strong>
+           : Connecting to /dev/ttyUSB* serial port with Putty
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_348">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_351">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/arduinoIDE/25-putty-1aca459d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/arduino/arduinoIDE/26-putty-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/arduino/arduinoIDE/27-putty-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/arduino/arduinoIDE/28-putty-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/arduino/arduinoIDE/29-putty-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/arduino/arduinoIDE/30-putty-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/arduino/arduinoIDE/31-putty-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/arduino/arduinoIDE/32-putty-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

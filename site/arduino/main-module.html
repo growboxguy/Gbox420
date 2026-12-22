@@ -1,0 +1,2703 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Main module</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="main-module.html" class="nav-link active">Main module</a></li><li><a href="dc-side.html" class="nav-link">Main module extension</a></li><li><a href="reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Main module</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_953">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_956">
+        <div>
+         <div>
+          <div id="h.p_NfQpmKhdAc8i">
+          </div>
+          <h1 id="h.p_NfQpmKhdAc8i_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_NfQpmKhdAc8i">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Main module
+           </div>
+          </h1>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_958">
+        <div>
+         <div>
+          <p>
+           In this chapter, we are setting up the main module consisting of an Arduino Mega2560 and an ESP8266 WiFi chip, which are the central hub of the automation and responsible for the following tasks:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Hosting the monitoring and controlling web page for the grow box on the local WiFi
+            </p>
+           </li>
+           <li>
+            <p>
+             Wirelessly communicating with the other modules, collecting sensor readings, and sending commands
+            </p>
+           </li>
+           <li>
+            <p>
+             Reporting to Google Sheets via REST API
+            </p>
+           </li>
+           <li>
+            <p>
+             Reporting to Home Assistant via MQTT
+            </p>
+           </li>
+           <li>
+            <p>
+             Controlling AC power and measuring power usage
+            </p>
+           </li>
+           <li>
+            <p>
+             Measuring temperature, humidity, and light intensity
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2c17af0f8807fb61_94">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2c17af0f8807fb61_91">
+        <div>
+         <div>
+          <p>
+           Gbox420 sketch:
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main">
+            Gbox420_Mega_Main
+            <br/>
+           </a>
+           Or visit the
+           <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+           </a>
+           page and download the entire project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2c17af0f8807fb61_85">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2c17af0f8807fb61_86">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2c17af0f8807fb61_82">
+        <div>
+         <div>
+          <div>
+           <a href="#h.p_cFlCzYbiMKLT">
+            Physical layout
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_iy76Swn_vhCj">
+            Buzzer
+           </a>
+          </div>
+          <div>
+           <a href="#h.i80t0n570756">
+            Bypass capacitors
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_pAJ3cXmYoKy6">
+            DC step down power supply
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_G52tM-mGlJEm">
+            Dimming
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_NLa7JkTm4fwZ">
+            Light sensor
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_qT3iPlUgCcxI">
+            Power sensor
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_7emPMK02NhEx">
+            Relay module
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_LZCKYaffGvOQ">
+            Temp &amp; Humidity sensor
+           </a>
+          </div>
+          <div>
+           <a href="#h.p_8wRpDpXeXmbX">
+            Wireless transceiver
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.163a3f278cd0973b_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2c17af0f8807fb61_95">
+        <div>
+         <div>
+          <p>
+           If you decide to use a different pin layout from what is shown below,  update the
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main/Settings.h">
+            Settings.h
+           </a>
+           file, look for variables ending with Pin
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.61c964c15b8f6ded_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.49a43f3fb177da4f_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/01-main-module-37816e4d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_961">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_964">
+        <div>
+         <div>
+          <div id="h.p_cFlCzYbiMKLT">
+          </div>
+          <h1 id="h.p_cFlCzYbiMKLT_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_cFlCzYbiMKLT">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Physical layout
+           </div>
+          </h1>
+          <p>
+           A junction box with 12 holes was used to house the components of the Main module. These boxes are very easy to work with, you just need to drill a slightly smaller hole than the cable diameter in the rubber cap covering the holes.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_965">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_971">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/02-physical-layout-932edc63.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_968">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/03-physical-layout-76ef6ac1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_972">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_975">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/04-physical-layout-29e0a7e2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_977">
+        <div>
+         <div>
+          <p>
+           Junction box
+          </p>
+          <small>
+           255x200x80 mm / 10x7.9x3.1 inch
+          </small>
+          <small>
+           12 holes
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_979">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Sunnyglade-Waterproof-Dustproof-Junction-Enclosure/dp/B07KR4PCD8/ref=as_li_ss_tl?crid=3VCC60G7XBIAF&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594543396&amp;sprefix=jonction+box,aps,234&amp;sr=8-4&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=dc4e14b1a7a3a0e54d237b66b5c846f9&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Voltman-dio013095-Wasserdicht-240-190-IP55/dp/B00HW0OMKU/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594544053&amp;sr=8-58&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ca97c0bd58ab0e04afa75070211439fd&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_980">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_983">
+        <div>
+         <div>
+          <div id="h.p_iy76Swn_vhCj">
+          </div>
+          <h1 id="h.p_iy76Swn_vhCj_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_iy76Swn_vhCj">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Buzzer
+           </div>
+          </h1>
+          <p>
+           When a module starts up or receives a command a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
+          </p>
+          <p>
+           + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) - 1kΩ(quiet)
+          </p>
+          <p>
+           - pin: Arduino GND (Ground)
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-Buzzer/Test-Buzzer.ino">
+            Test-Buzzer sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Plays the Star Wars theme song
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b642493e11c9235_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_3">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/05-buzzer-d0a1ef16.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_5">
+        <div>
+         <div>
+          <p>
+           Piezo buzzer
+          </p>
+          <small id="h.o4u6q69soag7">
+           5V, 25 mA
+          </small>
+          <br/>
+          <small id="h.kg29gz3um4oq">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=649ae08b16bb90f9dec0cbdba2e7b75f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=piezo%20buzzer%205v">
+            Amazon.com
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_8">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/06-buzzer-2392a62c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_10">
+        <div>
+         <div>
+          <p>
+           Metal film resistor
+          </p>
+          <small id="h.lw53o7atd77z">
+           200 Ω - 1 kΩ  , 0.25 W
+          </small>
+          <br/>
+          <small id="h.67b8b8iisohv">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=a7f7f65bad68669e05b372062cc053e9&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=metal%20film%20resistor%20kit%200%2025W">
+            Amazon.com
+           </a>
+          </small>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_999">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1002">
+        <div>
+         <div>
+          <div id="h.i80t0n570756">
+          </div>
+          <h1 id="h.i80t0n570756_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.i80t0n570756">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Bypass capacitors
+           </div>
+          </h1>
+          <p>
+           Bypass capacitors or decoupling capacitors are added between each power and ground line to filter out noise from the power supply and make the entire circuit more stable. Here is an excellent
+           <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
+            video from EEVblog
+           </a>
+           that explains bypass capacitors.
+          </p>
+          <p>
+           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol, connect this to Ground (or the more negative line). Do not mix up the polarity as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity, they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long they support a minimum of 16V voltage.
+          </p>
+          <p>
+           DC input 12V
+           <br/>
+           2200 uF - 16V Electrolytic capacitor + pin: +12V DC
+          </p>
+          <p>
+           2200 uF - 16V Electrolytic capacitor - pin: Ground
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 1: +12V DC
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 2: Ground
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           DC step down output 7V
+           <br/>
+           1000 uF - 16V Electrolytic capacitor + pin: DC step down Vo+ output
+          </p>
+          <p>
+           1000 uF - 16V Electrolytic capacitor - pin: Ground
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 1: DC step down Vo+ output
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 2: Ground
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           Arduino 5V
+          </p>
+          <p>
+           470 uF - 16V Electrolytic capacitor + pin: Arduino 5V
+          </p>
+          <p>
+           470 uF - 16V Electrolytic capacitor - pin: Ground
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 1: Arduino 5V
+          </p>
+          <p>
+           0.1 uF - 50V Ceramic capacitor pin 2: Ground
+          </p>
+          <p>
+           Arduino 3.3V
+           <br/>
+           10 uF - 16V Electrolytic capacitor + pin: Arduino 3.3V
+           <br/>
+           10 uF - 16V Electrolytic capacitor - pin: Ground
+           <br/>
+           0.1 uF - 50V Ceramic capacitor pin 1: Arduino 3.3V
+           <br/>
+           0.1 uF - 50V Ceramic capacitor pin 2: Ground
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b642493e11c9235_11">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_14">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/07-bypass-capacitors-7051b9b6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_16">
+        <div>
+         <div>
+          <p>
+           Electrolytic capacitor
+          </p>
+          <small id="h.enzftzl45dip">
+           470 - 2200 uF, 16 V or above
+          </small>
+          <br/>
+          <small id="h.hwksne3ksq2o">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ba821ee142dd2cfc383ea2e5c4179f4f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=electrolytic%20capacitor%20kit%2016V">
+            Amazon.com
+           </a>
+          </small>
+          <br/>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/08-bypass-capacitors-907f2591.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_21">
+        <div>
+         <div>
+          <p>
+           Ceramic capacitor
+          </p>
+          <small id="h.9xh8i5f65p4o">
+           0.1 - 100 uF, 16V or above rated
+          </small>
+          <br/>
+          <small id="h.xz1jcj72q0q8">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
+            Amazon.com
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1018">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1021">
+        <div>
+         <div>
+          <div id="h.p_pAJ3cXmYoKy6">
+          </div>
+          <h1 id="h.p_pAJ3cXmYoKy6_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_pAJ3cXmYoKy6">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            DC step down power supply
+           </div>
+          </h1>
+          <p>
+           To convert the 12V power input and feed the Arduino and the 8 port Relay module two DC to DC step down power supplies are used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage you will need to have a multimeter tool to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse polarity protection diode like the barrel jack, never mix up GND and Vo+ from the power supply!
+          </p>
+          <p>
+           Arduino: Using a step down-power supply to power the Arduino Mega2560 is optional as it already supports 12V through either the Vin pin or the barrel jack connector. The reason I opted for using the buck converter to provide 7V to the Vin pin is to reduce the heat generated by the  Arduino's voltage regulator.
+          </p>
+          <p>
+           Relay module: The relay module needs 5V to operate. When a single relay is active it uses ~60 mA, when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual power supply adjusted to 5V and connect it to the JD-VCC pin of the relay module.
+          </p>
+          <p>
+           Arduino - DC step down power supply
+          </p>
+          <p>
+           VO+ pin: Arduino Vin. Adjusted to 7 volts.
+          </p>
+          <p>
+           GND pin: Arduino GND (Ground) + Power input ground (Common ground)
+          </p>
+          <p>
+           In+: Positive power input (12V)
+          </p>
+          <p>
+           EN pin: Not connected
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           Relay module - DC step down power supply
+          </p>
+          <p>
+           VO+ pin: Relay module JD-VCC. Adjusted to 5 volts.
+          </p>
+          <p>
+           GND pin: Relay module GND (Ground) + Power input ground (Common ground)
+          </p>
+          <p>
+           In+: Positive power input (12V)
+          </p>
+          <p>
+           EN pin: Not connected
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b642493e11c9235_22">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_25">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/09-dc-step-down-power-supply-4b5dc4cf.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_27">
+        <div>
+         <div>
+          <p>
+           DC-DC Buck Converter
+          </p>
+          <small id="h.x2kq3r41wl3d">
+           Input voltage: DC 4.5 to 24V
+          </small>
+          <small id="h.x8bkym13cvyy">
+           Output voltage: Adjustable DC 0.8 to 17V
+          </small>
+          <small id="h.b3gcbpaub8kr">
+           Output current: Max 3A
+          </small>
+          <br/>
+          <small id="h.c5timjbsb5ha">
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2c8259697fbaef7e97f1d49786626e15&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Mini%20DC-DC%20Buck%20Converter%203A">
+            Amazon.com
+           </a>
+          </small>
+          <br/>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1030">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1033">
+        <div>
+         <div>
+          <div id="h.p_G52tM-mGlJEm">
+          </div>
+          <h1 id="h.p_G52tM-mGlJEm_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_G52tM-mGlJEm">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Dimming
+           </div>
+          </h1>
+          <p>
+           The B variant of the Meanwell HLG LED driver`s dimming circuit supports 3 different dimming options:
+          </p>
+          <ul>
+           <li>
+            <p>
+             100 kΩ adjustable resistor
+            </p>
+           </li>
+           <li>
+            <p>
+             10 V PWM signal
+            </p>
+           </li>
+           <li>
+            <p>
+             1-10 V DC voltage.
+            </p>
+           </li>
+          </ul>
+          <p>
+           We are going to use PWM dimming, which works by varying the duty cycle of an Arduino-generated
+           <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/">
+            PWM signal
+           </a>
+           and modulating the voltage between the LED driver`s DIM+ and DIM- cables with it. As the HLG LED drivers use 10V signals it cannot be directly controlled by the 5V Arduino,  an electrically isolated switch called an optocoupler is required to interconnect the two systems using different voltage signals.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1034">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1040">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/10-dimming-f3017d1d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1037">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/11-dimming-76901ed8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1041">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1044">
+        <div>
+         <div>
+          <p>
+           LED driver 1
+          </p>
+          <p>
+           Anode(1) pin: Arduino 11 (digital output). Connected through a 680Ω resistor to limit current.
+          </p>
+          <p>
+           Cathode(2) pin: Arduino GND (Ground)
+          </p>
+          <p>
+           Emitter(3) pin: LED driver 1 DIM-
+          </p>
+          <p>
+           Collector(4) pin: LED driver 1 DIM+
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           LED driver 2 (Optional)
+          </p>
+          <p>
+           Anode(1) pin: Arduino 12 (digital output). Connected through a 680Ω resistor to limit current.
+          </p>
+          <p>
+           Cathode(2) pin: Arduino GND (Ground)
+          </p>
+          <p>
+           Emitter(3) pin: LED driver 2 DIM-
+          </p>
+          <p>
+           Collector(4) pin: LED driver 2 DIM+
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DimmingPWM/Test-DimmingPWM.ino">
+            Test-DimmingPWM sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Increase brightness of Light 1 from 0% to 100% in 20 seconds, waiting 5 seconds, and decreasing the brightness back to 0% in 20 sec. After 5 sec the cycle restarts.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1045">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1048">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/12-dimming-2d025604.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1049">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1052">
+        <div>
+         <div>
+          <p>
+           Note 1: The HLG dimming circuit can measure the duty cycle of PWM signals in the 100 Hz - 3 kHz frequency range. The Arduino Mega2560 supports PWM output on ports 2 to 13 with the default frequency of 490Hz, except for ports 4 and 13  where the frequency is 980Hz. Check out
+           <a href="https://forum.arduino.cc/index.php?topic=72092.msg541587#msg541587">
+            this Arduino Forum entry
+           </a>
+           to customize PWM frequency. The Main sketch by default depends on Timer 1 that controls ports 12 and 11 to generate the 490Hz PWM frequency for dimming.
+          </p>
+          <p>
+           Note 2: Most drivers do not allow dimming to 0%. For example, HLG does not recommend going below 6%. This limit can be adjusted in
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main/Settings.h">
+            Settings.h
+           </a>
+           by changing the DimmingLimit in the LightsSettings section.
+          </p>
+          <p>
+           Note 3: When the Arduino PWM signal is HIGH the collector and emitter on the Output legs are shorted, signaling LOW. This HIGH - LOW difference is called an inverting output, meaning the HLG dimming will measure the inverse of the PWM duty cycle ( Arduino duty cycle: 90% ➞  HLG measures 10% duty cycle, Arduino duty cycle 20% ➞ HLG measures 80% duty cycle). This is compensated in the Arduino sketch.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1053">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1056">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/13-dimming-a0934c6c.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1059">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/14-dimming-61b7aa91.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1060">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1063">
+        <div>
+         <div>
+          <div id="h.p_NLa7JkTm4fwZ">
+          </div>
+          <h1 id="h.p_NLa7JkTm4fwZ_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_NLa7JkTm4fwZ">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Light sensor
+           </div>
+          </h1>
+          <p>
+           The LM393 light sensor used in this project has one digital and one analog output. The digital output signals if the screw adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value means stronger light. To make more sense the test sketch inverts the readings, making 0 the darkest analog reading and 1023 the brightest.
+          </p>
+          <p>
+           A0 pin: Arduino A0 (analog input)
+          </p>
+          <p>
+           D0 pin: Arduino 4 (digital input)
+          </p>
+          <p>
+           VCC pin: Arduino 5V
+          </p>
+          <p>
+           GND pin: Arduino GND (Ground)
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-LightSensor/Test-LightSensor.ino">
+            Test-LightSensor sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Analog and digital readings displayed every 2 seconds.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1067">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/15-light-sensor-de6b00c8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1068">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1071">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/16-light-sensor-caa8d733.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1073">
+        <div>
+         <div>
+          <p>
+           LM393 light sensor
+          </p>
+          <small>
+           5V power, With digital and analog outputs
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1075">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=9889a19a51e754aa90d256cb10489b7a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor%205v">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=3028d5763694a8bacfa9b9eebe4f4e71&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1076">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1079">
+        <div>
+         <div>
+          <div id="h.p_qT3iPlUgCcxI">
+          </div>
+          <h1 id="h.p_qT3iPlUgCcxI_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_qT3iPlUgCcxI">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Power sensor
+           </div>
+          </h1>
+          <small>
+           Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
+          </small>
+          <p>
+           To measure the total power consumption a PZEM-004T V3.0 energy monitor is used. It communicates with Arduino over TTL serial data and measures Voltage, Current, Power Consumption, and Total Energy Usage with a
+           <a href="https://www.electronics-tutorials.ws/transformer/current-transformer.html">
+            Current Transformer (CT)
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1081">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/17-power-sensor-4a5fa885.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1083">
+        <div>
+         <div>
+          <p>
+           Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total power usage even when the power is lost. To clear the counter you need to disconnect the TR and RX lines, hold down the CLR button for 5 seconds, release and press it shortly one more time. Do not forget to disconnect the AC power before doing this procedure, parts of the sensor are exposed to AC power!
+          </p>
+          <p>
+           DC side
+          </p>
+          <p>
+           TX pin: Arduino RX2 17 (digital output)
+          </p>
+          <p>
+           RX pin: Arduino TX2 16 (digital input)
+          </p>
+          <p>
+           5V pin: Arduino 5V
+          </p>
+          <p>
+           GND pin: Arduino GND (Ground)
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           AC side
+          </p>
+          <p>
+           1 port: AC Neutral(ACN) power line
+          </p>
+          <p>
+           2 port: AC Live(ACL) power line
+          </p>
+          <p>
+           3 port: CT ring black wire
+          </p>
+          <p>
+           4 port: CT ring red wire
+          </p>
+          <p>
+           There are multiple hardware revisions of the PZEM-004T sensor that can be identified by the model number printed on the circuit board. By default, the Main module uses the V3.0 version, but you can enable V1.0 or V2.0 by uncommenting the lines tagged with //For PZEM004T V1.0 or PZEM004T V2.0 in
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main/src/Modules_Web/MainModule_Web.cpp">
+            MainModule_Web.cpp
+           </a>
+           and
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main/src/Modules_Web/MainModule_Web.h">
+            MainModule_Web.h
+           </a>
+           .
+          </p>
+          <p>
+           For V1.0 and V2.0 use the following test sketch:
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor/Test-PowerSensor.ino">
+            Test-PowerSensor sketch
+           </a>
+          </p>
+          <p>
+           For V3.0 use:
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor_V3/Test-PowerSensor_V3.ino">
+            Test-PowerSensor_V3 sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Turns on Light1 and displays power readings every 5 seconds.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1085">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/18-power-sensor-c919070a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1086">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1089">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/19-power-sensor-e54c13e2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1091">
+        <div>
+         <div>
+          <p>
+           PZEM-004T-100A sensor
+          </p>
+          <small>
+           Hardware Rev V3.0
+          </small>
+          <small>
+           Supported voltage: 80 - 260 VAC
+          </small>
+          <small>
+           Power rating: 100A / 22kW, Frequency support: 45 - 65 Hz
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1093">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=6deb1648e644f5b3378d42c77bd61e35&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=PZEM-004T-100A%20sensor">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=10afcfe2237c6793d400b095d856d3ce&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=PZEM-004T-100A">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1094">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1097">
+        <div>
+         <div>
+          <div id="h.p_7emPMK02NhEx">
+          </div>
+          <h1 id="h.p_7emPMK02NhEx_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_7emPMK02NhEx">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Relay module
+           </div>
+          </h1>
+          <small>
+           Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
+          </small>
+          <p>
+           An 8 channel relay module is used to control AC power to the LED driver 1 and 2, a two-speed internal fan, a two-speed exhaust fan, reservoir air pump and one other devices of your choice. Multi-channel relays tend to use negative logic, where: HIGH = relay OFF, LOW = relay ON. You can find more details of how relays work at
+           <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
+            lastminuteengineers.com
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1098">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1104">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/20-relay-module-659d85ab.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1101">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             NC: Normally connected. When the relay is off or has no power this pin is connected to COM. When the relay is on this pin is not connected.
+            </p>
+           </li>
+           <li>
+            <p>
+             COM: Common. The incoming power cable connects here, based on the relay's state the power is directed to the NC or NO ports.
+            </p>
+           </li>
+           <li>
+            <p>
+             NO: Normally Open. When the relay is off or has no power this pin is not connected. When the relay is on this port is connected to COM.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1105">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1108">
+        <div>
+         <div>
+          <p>
+           8 port Relay - Long pin group
+          </p>
+          <p>
+           GND pin: Not connected
+          </p>
+          <p>
+           In1 pin: Arduino 22 (digital output) - Free
+          </p>
+          <p>
+           In2 pin: Arduino 23 (digital output) - Reservoir Air pump
+          </p>
+          <p>
+           In3 pin: Arduino 24 (digital output) - LED driver 2 On/Off (Optional)
+          </p>
+          <p>
+           In4 pin: Arduino 25 (digital output) - Internal fan On/Off
+          </p>
+          <p>
+           In5 pin: Arduino 26 (digital output) - Internal fan Low(Default)/High speed
+          </p>
+          <p>
+           In6 pin: Arduino 27 (digital output) - Exhaust fan On/Off
+          </p>
+          <p>
+           In7 pin: Arduino 28 (digital output) - Exhaust fan Low(Default)/High speed
+          </p>
+          <p>
+           In8 pin: Arduino 29 (digital output) - LED driver 1 On/Off
+          </p>
+          <p>
+           VCC pin: Not connected
+          </p>
+          <p>
+           <br/>
+          </p>
+          <p>
+           8 port Relay - Short pin group
+          </p>
+          <p>
+           GND pin: 5V from the dedicated power supply
+          </p>
+          <p>
+           VCC pin: Not connected
+          </p>
+          <p>
+           JD-VCC pin: Ground from the dedicated power supply
+          </p>
+          <p>
+           When a single relay is active the module uses ~60 mA, when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200mA current the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual 5V power supply for the relay module, without it only a limited number of relays(3) can be active at the same time.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1112">
+        <div>
+         <div>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-8ChannelRelay/Test-8ChannelRelay.ino">
+            Test-8ChannelRelay sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Turning all relays on with a 2-second delay until all relays are on. After 10 seconds turn off all relays, then turn on each relay for 2 seconds individually.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.26fafddb689129c6_77">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/21-relay-module-af489173.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1114">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/22-relay-module-abffeb54.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1115">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1118">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/23-relay-module-9b8bef65.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1120">
+        <div>
+         <div>
+          <p>
+           8 channel relay
+          </p>
+          <small>
+           5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1122">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=fe09b35feee2ffbc2e712b4de4da7649&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=ccd6de751cd11edde9de4548811c49c1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1123">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1126">
+        <div>
+         <div>
+          <div id="h.p_LZCKYaffGvOQ">
+          </div>
+          <h1 id="h.p_LZCKYaffGvOQ_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_LZCKYaffGvOQ">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Temp &amp; Humidity sensor
+           </div>
+          </h1>
+          <p>
+           Temperature and humidity are monitored using a DHT22 sensor that communicates with the Arduino over a single digital data line.
+          </p>
+          <p>
+           Specs
+          </p>
+          <ul>
+           <li>
+            <p>
+             5 V power and I/O
+            </p>
+           </li>
+           <li>
+            <p>
+             2.5 mA max current use
+            </p>
+           </li>
+           <li>
+            <p>
+             0 to 100 % humidity readings with 2-5% accuracy
+            </p>
+           </li>
+           <li>
+            <p>
+             -40 to 80 °C /  -40 to 176 °F  temperature readings with ±0.5° accuracy
+            </p>
+           </li>
+           <li>
+            <p>
+             0.5 Hz max sampling rate (once every 2 seconds)
+            </p>
+           </li>
+          </ul>
+          <p>
+           DAT pin: Arduino 3 (digital input)
+          </p>
+          <p>
+           VCC pin: Arduino 5V
+          </p>
+          <p>
+           GND pin: Arduino GND (Ground)
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DHTSensor/Test-DHTSensor.ino">
+            Test-DHTSensor sketch
+           </a>
+          </p>
+          <p>
+           Expected test result: Temperature and humidity readings are printed to the serial output every 5 seconds.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1128">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/24-temp-humidity-sensor-4baa1c2d.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1129">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1132">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/25-temp-humidity-sensor-81755b1e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1134">
+        <div>
+         <div>
+          <p>
+           DHT22 sensor
+          </p>
+          <small>
+           <a href="https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf">
+            DataSheet
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1136">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b41894d0a2a972bfe2247746bbd7d906&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dht22">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=524f41829c1c38f3b7c17724ddc8a5d9&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dht22">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_1137">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1140">
+        <div>
+         <div>
+          <div id="h.p_8wRpDpXeXmbX">
+          </div>
+          <h1 id="h.p_8wRpDpXeXmbX_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_8wRpDpXeXmbX">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Wireless transceiver
+           </div>
+          </h1>
+          <p>
+           To relay data between the Main module and all other modules nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter, all other modules are receivers. When a receiver gets a package from the Main module it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
+           <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
+            lastminuteengineers.com
+           </a>
+           .
+          </p>
+          <p>
+           Specs
+          </p>
+          <ul>
+           <li>
+            <p>
+             Power supply voltage: 1.9V to 3.6V   (Use the Arduino's 3.3V pin to power the module, do not connect the VCC pin to 5V! )
+            </p>
+           </li>
+           <li>
+            <p>
+             I/O pins tolerate 5V logic (Arduino can directly communicate with the module)
+            </p>
+           </li>
+           <li>
+            <p>
+             Communicates over a 4 pin Serial Peripheral Interface (SPI)
+            </p>
+           </li>
+           <li>
+            <p>
+             Draws 12 mA during a transmit, 0.026 mA in standby, and 0.0009 mA at power down
+            </p>
+           </li>
+           <li>
+            <p>
+             Maximum 125 channels
+            </p>
+           </li>
+           <li>
+            <p>
+             Operates using 2.4 GHz frequency band
+            </p>
+           </li>
+           <li>
+            <p>
+             Maximum range: 100 meter / 330 feet outdoors with internal antenna, 1000 meter / 3300 feet with external antenna
+            </p>
+           </li>
+           <li>
+            <p>
+             Supported data rates: 250kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
+            </p>
+           </li>
+          </ul>
+          <p>
+           GND pin: Arduino GND (Ground)
+          </p>
+          <p>
+           VCC pin: Arduino 3.3V
+          </p>
+          <p>
+           CSN pin: Arduino 49 (digital output)
+          </p>
+          <p>
+           MISO pin: Arduino 50 (digital input)
+          </p>
+          <p>
+           MOSI pin: Arduino 51 (digital output)
+          </p>
+          <p>
+           SCK pin: Arduino 52 (digital output)
+          </p>
+          <p>
+           CE pin: Arduino 53 (digital output)
+          </p>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessConnection_Mega/Test-WirelessConnection_Mega.ino">
+            Test-WirelessConnection_Mega sketch
+           </a>
+          </p>
+          <p>
+           This sketch will verify the connectivity between the Arduino and the nRF24L01+ wireless transceiver.
+          </p>
+          <p>
+           Expected test result: Successful update of the "Data Rate" field
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1142">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/26-wireless-transceiver-560e8a9e.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1144">
+        <div>
+         <div>
+          <p>
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessTransmitter/Test-WirelessTransmitter.ino">
+            Test-WirelessTransmitter sketch
+           </a>
+          </p>
+          <p>
+           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano a Receiver.  Requires an Arduino Nano to be set up as a Receiver, check out the
+           <a href="../modules/aero-module.html#h.p_fmHPPjXqPhab">
+            Aero module - Wireless transceiver section
+           </a>
+           for more details on setting up the Transmitter.
+          </p>
+          <p>
+           Expected test result: Getting an Acknowledgement from the receiver when a command message is sent out and displaying the response data:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.55e0e573797fc5f2_1146">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/27-wireless-transceiver-17d5e891.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b642493e11c9235_28">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_31">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/28-wireless-transceiver-9efb7066.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_33">
+        <div>
+         <div>
+          <p>
+           nRF24L01+ wireless transceiver
+          </p>
+          <small id="h.vrc6t0rfatf0">
+           100m / 330 ft range with integrated antenna.
+           <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
+            DataSheet
+           </a>
+           ,
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_35">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e5cc6c18e8aad4705e50152e0a9d8edc&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b642493e11c9235_38">
+        <div>
+         <div>
+          <div>
+           <img src="../images/arduino/main-module/29-wireless-transceiver-722325ab.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_40">
+        <div>
+         <div>
+          <p>
+           nRF24L01+ wireless transceiver
+          </p>
+          <small id="h.i1laappns3uv">
+           1000m / 3300 ft range external antenna.
+           <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
+            DataSheet
+           </a>
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b642493e11c9235_42">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=68571f6e51641744ef223c1ac42f83b1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/arduino/main-module/30-wireless-transceiver-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/arduino/main-module/31-wireless-transceiver-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/arduino/main-module/32-wireless-transceiver-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/arduino/main-module/33-wireless-transceiver-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/arduino/main-module/34-wireless-transceiver-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/arduino/main-module/35-wireless-transceiver-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/arduino/main-module/36-wireless-transceiver-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

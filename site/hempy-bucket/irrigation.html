@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Irrigation</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="../home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="../home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="../home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="../home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="bucket.html" class="nav-link">Bucket</a></li><li><a href="grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="irrigation.html" class="nav-link active">Irrigation</a></li><li><a href="weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Irrigation</h1>
+            </div>
+            <section id="h.478e3a371212901b_121">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_124">
+        <div>
+         <div>
+          <div id="h.eiomcllsxby1">
+          </div>
+          <h1 id="h.eiomcllsxby1_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.eiomcllsxby1">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Irrigation
+           </div>
+          </h1>
+          <p>
+           In this chapter, we are going to build the irrigation system for the Hempy buckets where watering is controlled by the
+           <a href="hempy-module.html">
+            Hempy module
+           </a>
+           based on the weight of the buckets or by a timer. This setup consists of the following components:
+          </p>
+          <ul>
+           <li>
+            <p>
+             External nutrient reservoir on a rolling weight platform, monitored by the
+             <a href="../arduino/reservoir-module.html">
+              Reservoir module
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             Air pump and air stone for keeping the nutrient mix fresh
+            </p>
+           </li>
+           <li>
+            <p>
+             Dedicated self-priming pumps for each Hempy bucket
+            </p>
+           </li>
+           <li>
+            <p>
+             Four irrigation stakes / Hempy bucket
+            </p>
+           </li>
+           <li>
+            <p>
+             Dedicated waste reservoirs for each Hempy bucket  Not needed anymore, the drained water is calculated using the bucket's weight sensor
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.4f2f1444b212540c_277">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4f2f1444b212540c_280">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/01-irrigation-d31b0cfe.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.4f2f1444b212540c_283">
+        <div>
+         <div>
+          <div id="h.bmp8l84xpisa">
+          </div>
+          <h3 id="h.bmp8l84xpisa_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.bmp8l84xpisa">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            SketchUp 3D Warehouse:
+            <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+             Gbox420 - ShowRoom
+            </a>
+           </div>
+          </h3>
+          <p>
+           Or visit the
+           <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+           </a>
+           page and download the entire project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2b9912e0036c57a5_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2b9912e0036c57a5_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/02-sketchup-3d-warehouse-gbox420-showroom-3e8ec1ac.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2b9912e0036c57a5_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2b9912e0036c57a5_4">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/03-sketchup-3d-warehouse-gbox420-showroom-c0d1d4dd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_6">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_3">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/04-sketchup-3d-warehouse-gbox420-showroom-7b24ac1a.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_7">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/05-sketchup-3d-warehouse-gbox420-showroom-1ce4c9af.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_10">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/06-sketchup-3d-warehouse-gbox420-showroom-1df0a60c.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_125">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_128">
+        <div>
+         <div>
+          <div id="h.1fydxz2e4e6r">
+          </div>
+          <h3 id="h.1fydxz2e4e6r_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.1fydxz2e4e6r">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Nutrient reservoir
+           </div>
+          </h3>
+          <p>
+           Any food-grade high-density polyethylene (HDPE) container should do as long as it's lightproof to prevent algae growth. Try to find a barrel with a lever-locking or snap-on lid as it is super annoying to twist off the lid once the sensors, water, and air hose are installed. Size the reservoir according to the plant’s daily maximum water requirement multiplied by the number of days the reservoir should last ( I aimed at ~4 weeks with an average usage of 1 liter/plant/day or 1/4 gallon/plant/day and got a 60L/15 gal. barrel)
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_129">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_132">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/07-nutrient-reservoir-fc3976d9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_134">
+        <div>
+         <div>
+          <p>
+           Barrel
+          </p>
+          <small id="h.agdq1bd234wi">
+           60 liter / 15 gallon
+          </small>
+          <small id="h.h2ysjgplkdnd">
+           Food grade
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_136">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Eagle-1610MB-Polyethylene-Lever-lock-Capacity/dp/B0026GO5CA/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B0026GO5CA&amp;pd_rd_r=bb87cb12-7bd1-11e8-a784-d506e9271be2&amp;pd_rd_w=KqXBS&amp;pd_rd_wg=MGqLU&amp;pf_rd_i=desktop-dp-sims&amp;pf_rd_m=ATVPDKIKX0DER&amp;pf_rd_p=5825442648805390339&amp;pf_rd_r=VJXB7G3Y5EAASB026V3W&amp;pf_rd_s=desktop-dp-sims&amp;pf_rd_t=40701&amp;psc=1&amp;refRID=VJXB7G3Y5EAASB026V3W&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=517c4bd3553b00d25e5e58475399c741">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/dp/B07QMYZH51/ref=as_li_ss_tl?psc=1&amp;pd_rd_i=B07QMYZH51&amp;pd_rd_w=BwUAN&amp;pf_rd_p=907efdef-64f0-4d54-bac1-a1aa35942c8f&amp;pd_rd_wg=JrjpG&amp;pf_rd_r=H54864DJ0TZBPNW61MG8&amp;pd_rd_r=cd614f2c-fd3b-4643-a3a7-7d46f033d00f&amp;smid=AJ7DLSRSLPBT5&amp;spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUExNDNCT1M3WFBISzNVJmVuY3J5cHRlZElkPUEwNDMzOTkzMlhSNEoxRkY3MzdLOSZlbmNyeXB0ZWRBZElkPUEwMzA1NjI4MUw3OURQSFE4TEwzMCZ3aWRnZXROYW1lPXNwX2RldGFpbF90aGVtYXRpYyZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=dbb8e1d28e0ec5f70d099dc19e25df1b&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_146">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/08-nutrient-reservoir-524f0264.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_148">
+        <div>
+         <div>
+          <p>
+           Plastic tubing
+          </p>
+          <small id="h.qg0upkdaxutt">
+           7.5 meters / 25 feet, Non transparent
+          </small>
+          <small id="h.mj8a8h3dzmhj">
+           8mm / 5/16 ″" internal Ø
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_150">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/Abbott-Rubber-X1110-0381-25-Agricultural-25-Feet/dp/B0033CJKLM/ref=as_li_ss_tl?dchild=1&amp;keywords=hose+3/8+id&amp;qid=1608482487&amp;sr=8-16&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=89fc5b1a3a45b17a9f6e6cd69bd7ac88&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/AUPROTEC-Isolierschlauch-Schutz-Schlauch-Auswahl-5m-Meter/dp/B00Q2Q0128/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=1WR73ANSCZ9F&amp;dchild=1&amp;keywords=8mm+schlauch&amp;qid=1608493913&amp;sprefix=8mm+s,aps,213&amp;sr=8-21&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ef5fcb876cdbf13962c1118c55bc936f&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_273">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/09-nutrient-reservoir-b10a68e8.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_275">
+        <div>
+         <div>
+          <p>
+           Line manifold
+          </p>
+          <small id="h.7leqy3qv7dcx">
+           4 way, With control valve
+          </small>
+          <small id="h.9bniueryizsk">
+           5/16" Ø main connector, 3/16” Ø outlets
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_277">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_158">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_161">
+        <div>
+         <div>
+          <p>
+           Holes on the lid:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Waterline to the pumps: Slightly larger hole than the water hose diameter for easy removal
+            </p>
+           </li>
+           <li>
+            <p>
+             Temperature sensor: Shares the same hole as the water line
+            </p>
+           </li>
+           <li>
+            <p>
+             Hose for the air stone: Dedicated 4mm - 1/8"  hole for a single air stone. (I had a dual outlet air pump, but a single outlet pump should do fine)
+            </p>
+           </li>
+           <li>
+            <p>
+             pH sensor: Requires the largest hole on the lid to fit the probe body through.  - As you guys pointed out: Keeping the pH probe in the reservoir continuously is NOT recommended as it reduces the lifespan of the probe. I'm planning to add a small external pH probing container with two bi-directional dosing pumps to either fill the container with a probe storage solution or a sample of the reservoir.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_173">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_176">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/10-nutrient-reservoir-b20ed92c.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_178">
+        <div>
+         <div>
+          <p>
+           Lid with the waterline and temperature sensor routed through it
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_12">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/11-nutrient-reservoir-9f6e0210.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_20">
+        <div>
+         <div>
+          <p>
+           Reservoir module + Air pump on top of the reservoir
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_184">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_192">
+        <div>
+         <div>
+          <div id="h.acpphtym2cdj">
+          </div>
+          <h3 id="h.acpphtym2cdj_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.acpphtym2cdj">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Rolling weight platform
+           </div>
+          </h3>
+          <p>
+           To monitor the amount of nutrient solution remaining in the reservoir I built a
+           <a href="weight-platform.html">
+            weight platform
+           </a>
+           for it. As I did not want to break my back lifting a 60 liter / 15 gallon container full of water I added a second platform with caster wheels below the weight platform. The plans are available under the
+           <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+            Sketchup Showroom
+           </a>
+           - Rolling Platform section.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_39">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_34">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/12-rolling-weight-platform-3ad20cc7.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_42">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/13-rolling-weight-platform-4582bdd8.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_60">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_57">
+        <div>
+         <div>
+          <p>
+           The rolling platform is the same size as the weight platform and has four stop blocks on each edge to hold the weight platform in place. The stop blocks are mounted from the bottom using two pocket holes and they have 2 metal shims between the platform and the stop block to allow the weight platform to drop in from the top unrestricted.
+           <br/>
+           Note: Use marine plywood for the platforms as it is a lot more rigid than the pine boards I have used.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_49">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_46">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/14-rolling-weight-platform-bd0782fa.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_50">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/15-rolling-weight-platform-ff6017ce.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_293">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_51">
+        <div>
+         <div>
+          <div id="h.altqxuplwv3a">
+          </div>
+          <h3 id="h.altqxuplwv3a_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.altqxuplwv3a">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Water pumps
+           </div>
+          </h3>
+          <p>
+           Each Hempy bucket has a dedicated 12V - 2A diaphragm pump mounted under them. The pumps are controlled by the
+           <a href="hempy-module.html">
+            Hempy module
+           </a>
+           based on the weight of the buckets.
+           <br/>
+           Before mounting the pumps under the Hempy buckets we need to disassemble them do the following steps:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Make sure the pump head and bearing have plenty of grease. Some manufacturers ship the pumps without any lubrication.
+            </p>
+           </li>
+           <li>
+            <p>
+             Install noise filtering capacitors and a voltage spike removing fly-back diode
+            </p>
+           </li>
+           <li>
+            <p>
+             Install a waterproof DC connector
+            </p>
+           </li>
+          </ul>
+          <p>
+           Disassembly is pretty easy, the entire assembly is held together by two screws / pump:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1a25c1f862c41f32_0">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/16-water-pumps-638b32ca.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_75">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_71">
+        <div>
+         <div>
+          <p>
+           As the first step we need to solder the following components:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Schottky diode across the positive and negative terminal with the white mark (Cathode side) facing the positive terminal. I used a 1N5822 diode rated for 3A forward current with 40V reverse voltage. You can use any other Schottky diode as long as it can handle 2A forward current and have at least 25V blocking voltage. Check out
+             <a href="https://www.electronicshub.org/flyback-diode-or-freewheeling-diode/">
+              this Electronics Hub article
+             </a>
+             to understand why flyback diodes are a crucial part of DC motors.
+            </p>
+           </li>
+           <li>
+            <p>
+             Ceramic capacitor (100nF - Number 104 ) between:
+            </p>
+            <ul>
+             <li>
+              <p>
+               positive terminal and motor housing
+              </p>
+             </li>
+             <li>
+              <p>
+               negative terminal and motor housing
+              </p>
+             </li>
+             <li>
+              <p>
+               positive and negative terminal
+              </p>
+             </li>
+            </ul>
+           </li>
+          </ul>
+          <p>
+           To find out more about the noise suppressing capacitors at
+           <a href="https://www.pololu.com/docs/0J15/9">
+            Pololu
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_79">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_76">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/17-water-pumps-087cdbf2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_8">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/18-water-pumps-ae306809.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_11">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_12">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/19-water-pumps-79314369.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_91">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_85">
+        <div>
+         <div>
+          <p>
+           Next route the female end of a waterproof DC power connector through a hole drilled in the plastic motor case. Use a small cable tie at the very end of the cable to prevent it from sliding back out. Solder the red wire to the positive terminal of the motor and the black to the negative.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_82">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_6">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/20-water-pumps-5b7f26f5.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_15">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/21-water-pumps-b50064c1.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_93">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_56">
+        <div>
+         <div>
+          <p>
+           Apply a generous amount of grease to the motor bearing and inside the pump head, then fit the motor back to its housing and reattach the pump head. Make sure to check the flow direction arrow on the pump head and assemble the second pump in the opposite direction (Rotated 180°) as the first one. This will be important when mounting the pumps.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_65">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_4">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/22-water-pumps-3dfe97f3.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_18">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/23-water-pumps-57544f4e.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_21">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_22">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/24-water-pumps-cd40412f.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_28">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/25-water-pumps-b2b7a7a3.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_99">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_95">
+        <div>
+         <div>
+          <p>
+           Mount the pumps at the bottom side of the
+           <a href="weight-platform.html">
+            Weight platform
+           </a>
+           s in a way that the intake sides face the back of the Hempy buckets. Connect both pump's intake using an 8 mm internal diameter hose to an 8 mm Tee fitting. Connect the third side of the Tee fitting to the tube coming from the reservoir.
+           <br/>
+           The output side of the pumps will be connected to the Line manifold installed at the edge of each Hempy bucket in the next section.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_35">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_32">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/26-water-pumps-3b11e48d.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_39">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/27-water-pumps-da86ac1f.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.1a25c1f862c41f32_101">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1a25c1f862c41f32_49">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/28-water-pumps-e46eadd1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2fd2182ed0dbcf1d_4">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2fd2182ed0dbcf1d_26">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/29-water-pumps-7d2f28c5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2fd2182ed0dbcf1d_9">
+        <div>
+         <div>
+          <p>
+           Diaphragm water pump
+          </p>
+          <small id="h.64djhz8iwvaw">
+           12V DC, with pressure switch
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2fd2182ed0dbcf1d_11">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b951122cc4a2efcc3a1fa7831e5f85f2&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=c871dcc0d4ac077d4393a29d81e04f65&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_61">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_64">
+        <div>
+         <div>
+          <div id="h.wzl9dofvnonq">
+          </div>
+          <h3 id="h.wzl9dofvnonq_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.wzl9dofvnonq">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Manifold + Drip stakes
+           </div>
+          </h3>
+          <p>
+           Each bucket has a manifold with 8mm - 5/16" intake and four 4mm - 3/16" outputs mounted on its top edge with zip ties.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1be7bf993b4e7099_33">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/30-manifold-drip-stakes-3e8ec1ac.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.478e3a371212901b_297">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.478e3a371212901b_300">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/31-manifold-drip-stakes-23c3ee7b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_302">
+        <div>
+         <div>
+          <p>
+           Drip line
+          </p>
+          <small id="h.1ovtotl3q32y">
+           2 meter / 6 feet, ID: 4,5mm - 3/16” Ø
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.478e3a371212901b_304">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4a79efeba4d568218842c3b09c30302f&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=35928e84b9151334324917bae9a9781b&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1be7bf993b4e7099_51">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/32-manifold-drip-stakes-14e347d8.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1be7bf993b4e7099_40">
+        <div>
+         <div>
+          <p>
+           Drip stake
+          </p>
+          <small id="h.yyup72wuq7fl">
+           Connector: 4,5mm - 3/16” Ø
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1be7bf993b4e7099_42">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9b6c16653a1ce371b173eb997a5b4b1a&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=drip%20emitter%20stake%203%2016">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/Greatangle-Tropfbew%C3%A4sserung-Einstellbare-Gartenblumenbeete-Automatische/dp/B08LN63DZF/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=Tropfbew%C3%A4sserung+Strahler&amp;qid=1608595518&amp;sr=8-49&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=da1686581793234ec00eaf8b92683bfb&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.1be7bf993b4e7099_46">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/33-manifold-drip-stakes-d78cdcc6.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1be7bf993b4e7099_48">
+        <div>
+         <div>
+          <p>
+           Line manifold
+          </p>
+          <small id="h.bsrbav3kespm">
+           4 way, With control valve
+          </small>
+          <small id="h.w8orx0tp09xv">
+           5/16" Ø main connector, 3/16” Ø outlets
+          </small>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.1be7bf993b4e7099_50">
+        <div>
+         <div>
+          <p>
+           <a href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
+            Amazon.com
+           </a>
+           ,
+           <a href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_26">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_22">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/34-manifold-drip-stakes-019a2722.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_27">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/35-manifold-drip-stakes-58fb07db.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6b7bf3a1d1e6a627_33">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6b7bf3a1d1e6a627_30">
+        <div>
+         <div>
+          <div>
+           <img src="../images/hempy-bucket/irrigation/36-manifold-drip-stakes-b9329c07.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/37-manifold-drip-stakes-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/38-manifold-drip-stakes-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/39-manifold-drip-stakes-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/40-manifold-drip-stakes-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/41-manifold-drip-stakes-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/42-manifold-drip-stakes-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/hempy-bucket/irrigation/43-manifold-drip-stakes-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

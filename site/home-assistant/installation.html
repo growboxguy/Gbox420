@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Installation</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="../home.html" class="nav-link">Home</a></li><li><a href="../announcements.html" class="nav-link">Announcements</a></li><li><a href="../box.html" class="nav-link">Grow tent</a></li><li><a href="../arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="../arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="../arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="../arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="../arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="../arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="../esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="../esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="../esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="../esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="../esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="../esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="../esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="../esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="../esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="../home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="installation.html" class="nav-link active">Installation</a></li><li><a href="add-ons.html" class="nav-link">Add-ons</a></li><li><a href="dashboards.html" class="nav-link">Dashboards</a></li><li><a href="router.html" class="nav-link">Router</a></li></ul></li><li><a href="../hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="../hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="../hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="../hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="../hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="../hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="../hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="../hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="../aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="../aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="../aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="../aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="../aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="../aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="../aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="../aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="../lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="../lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="../lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="../nutrients.html" class="nav-link">Nutrients</a></li><li><a href="../power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="../ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Installation</h1>
+            </div>
+            <section id="h.6a49933109833180_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.6a49933109833180_4">
+        <div>
+         <div>
+          <div id="h.3sbeyi21ajpc">
+          </div>
+          <h1 id="h.3sbeyi21ajpc_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.3sbeyi21ajpc">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Home Assistant Operating System
+           </div>
+          </h1>
+          <p>
+           In this chapter, we are going to install the Home Assistant Operating System which is a
+           <a href="https://buildroot.org/">
+            Linux-based
+           </a>
+           system managed by Home Assistant.  It comes with a Supervisor pre-installed to manage Add-ons, the Home Assistant Core, and the entire underlying Linux system through a browser window. Home Assistant OS can be installed on a wide range of devices (Raspberry Pi, Odroid, Linux, Windows, macOS, VirtualBox, VMware..etc), check out
+           <a href="https://www.home-assistant.io/installation/">
+            https://www.home-assistant.io/installation/
+           </a>
+           for a complete list of supported devices.
+          </p>
+          <p>
+           We are going to set up Home Assistant OS as a virtual machine, running on top of a host operating system.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2928af5e3eae2513_36">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2928af5e3eae2513_33">
+        <div>
+         <div>
+          <p>
+           Table of contents
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a49933109833180_0">
+        <div>
+         <div>
+          <div>
+           <a href="#h.i2bfbzjjoyet">
+            Hypervisor Operating System
+           </a>
+          </div>
+          <div>
+           <a href="#h.82vptrmhd48j">
+            VirtualBox
+           </a>
+          </div>
+          <div>
+           <a href="#h.hgwzm8bjgm9e">
+            Virtual Machine setup
+           </a>
+          </div>
+          <div>
+           <a href="#h.4mfcubwsv7rx">
+            QNAP NAS - Virtualization Station
+           </a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.2928af5e3eae2513_30">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.2928af5e3eae2513_27">
+        <div>
+         <div>
+          <div id="h.i2bfbzjjoyet">
+          </div>
+          <h1 id="h.i2bfbzjjoyet_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.i2bfbzjjoyet">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Hypervisor Operating System
+           </div>
+          </h1>
+          <p>
+           When re-using an old laptop to host Home Assistant OS it is best to start out with a clean, fresh operating system. I recommend using
+           <a href="https://linuxmint.com/download.php">
+            Linux Mint - Cinnamon
+           </a>
+           for its low system requirements, user-friendly interface, and built-in Software-manager.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.2928af5e3eae2513_18">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/01-hypervisor-operating-system-2a97c657.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_35">
+        <div>
+         <div>
+          <p>
+           You will need a 4GB USB drive to install Linux Mint. Content on the USB drive and the laptop will be erased during the installation process!
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="https://linuxmint-installation-guide.readthedocs.io/en/latest/burn.html">
+              Create the bootable media
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://linuxmint-installation-guide.readthedocs.io/en/latest/boot.html">
+              Boot Linux Mint
+             </a>
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="https://linuxmint-installation-guide.readthedocs.io/en/latest/install.html">
+              Install Linux Mint
+             </a>
+            </p>
+           </li>
+          </ul>
+          <p>
+           Install VirtualBox from the Terminal:
+          </p>
+          <p>
+           sudo apt-get update
+          </p>
+          <p>
+           sudo apt-get install Virtualbox
+          </p>
+          <p>
+           sudo apt-get install virtualbox—ext–pack
+          </p>
+          <p>
+           Download the Home Assistant VirtualBox (.vdi) image, extract it under $Home/VirtualBoxVMs
+          </p>
+          <p>
+           sudo apt install xz-utilscd $HOME/Downloadsxz --decompress hassos_ova-5.13.vdi.xzmkdir $HOME/VirtualBoxVMsmv $HOME/Downloads/hassos_ova-5.13.vdi $HOME/VirtualBoxVMs
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.490610858088c979_44">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.490610858088c979_14">
+        <div>
+         <div>
+          <div id="h.82vptrmhd48j">
+          </div>
+          <h1 id="h.82vptrmhd48j_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.82vptrmhd48j">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            VirtualBox
+           </div>
+          </h1>
+          <p>
+           Running Home Assistant OS on a virtual machine hides the actual hardware configuration of the server hosting it. This allows running the same
+           <a href="https://www.home-assistant.io/installation/alternative">
+            Home Assistance OS image
+           </a>
+           under a wide range of devices without the need to make any changes within the Home Assistance OS. The always-on physical server (Hypervisor) running VirtualBox can be an old laptop/desktop with at least 4GB RAM, 60GB storage space. and a dual-core CPU running Linux, Windows, or OSX. Great low-budget option.
+          </p>
+          <p>
+           Download the latest
+           <a href="https://www.virtualbox.org/wiki/Downloads">
+            VirtualBox platform package
+           </a>
+           and follow the
+           <a href="https://www.virtualbox.org/manual/ch02.html">
+            installation steps for your platform
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.6a8164f6a70a18e4_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.490610858088c979_52">
+        <div>
+         <div>
+          <div id="h.hgwzm8bjgm9e">
+          </div>
+          <h2 id="h.hgwzm8bjgm9e_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.hgwzm8bjgm9e">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Virtual Machine setup
+           </div>
+          </h2>
+          <p>
+           Download the
+           <a href="https://www.home-assistant.io/installation/alternative">
+            compressed VirtualBox (.vdi) image of Home Assistant OS
+           </a>
+           and extract the vdi file inside it to a folder called VirtualBoxVMs
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_47">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/02-virtual-machine-setup-ede9f528.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_227">
+        <div>
+         <div>
+          <p>
+           Start VirtualBox and create a new Virtual Machine: Press the Expert mode button
+          </p>
+          <ul>
+           <li>
+            <p>
+             Type: Linux
+            </p>
+           </li>
+           <li>
+            <p>
+             Version: Other Linux (64-bit)
+            </p>
+           </li>
+           <li>
+            <p>
+             Memory: 2024 MB (minimum recommended)
+            </p>
+           </li>
+           <li>
+            <p>
+             Hard disk: Use an existing virtual hard disk file and select the vdi file under VirtualBoxVMs folder
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_229">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/03-virtual-machine-setup-b71c73ec.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_231">
+        <div>
+         <div>
+          <p>
+           After clicking the Create button the Virtual Machine is created. Before starting it go to the Settings and change the following:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Boot order: Disable everything except Hard Disk
+            </p>
+           </li>
+           <li>
+            <p>
+             Enable EFI (special OSes only): Enable this, else you will get a "No bootable medium found! System halted" error when starting the VM
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_233">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/04-virtual-machine-setup-555818c5.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_235">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             Increase the Processor count to 2 CPUs (minimum recommended)
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_237">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/05-virtual-machine-setup-098b96ab.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_239">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             Change the network adapter to Bridged Adapter, and select the local network adapter that has internet access. In bridged mode, the VM will get a new network interface with its own IP address.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.6a8164f6a70a18e4_241">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/06-virtual-machine-setup-051d00a2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3f61cdf3711793e7_25">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             Reserve a DHCP IP: Find the virtual machine's network card MAC address is under the VirtualBox VM Settings - Network - Advanced option and create a
+             <a href="router.html#h.hs5rbcrrzly5">
+              DHCP reservation in your router
+             </a>
+             :
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.3f61cdf3711793e7_30">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/07-virtual-machine-setup-94052d78.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.56ce91ce67d9f95c_5">
+        <div>
+         <div>
+          <p>
+           After saving the settings Start the virtual machine:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.56ce91ce67d9f95c_15">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/08-virtual-machine-setup-852ae314.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.56ce91ce67d9f95c_19">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/09-virtual-machine-setup-8ffa7337.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_57">
+        <div>
+         <div>
+          <p>
+           After installing Home Assistance OS, create an
+           <a href="router.html#h.hs5rbcrrzly5">
+            IP reservation for it on the router
+           </a>
+           , and proceed to install the
+           <a href="add-ons.html">
+            Add-ons
+           </a>
+           needed for the project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.490610858088c979_66">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.490610858088c979_99">
+        <div>
+         <div>
+          <div id="h.4mfcubwsv7rx">
+          </div>
+          <h1 id="h.4mfcubwsv7rx_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.4mfcubwsv7rx">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            QNAP NAS - Virtualization Station
+           </div>
+          </h1>
+          <p>
+           Installation steps of Home Assistant OS on a QNAP NAS.
+           <a href="https://www.qnap.com/en/how-to/tutorial/article/virtualization-station-system-requirements">
+            Requires a QNAP NAS
+           </a>
+           with at least 4GB RAM and a processor with Intel VT-X support.
+          </p>
+          <p>
+           First, create a Shared Folder on the NAS for storing the Virtual Machine image:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_101">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/10-qnap-nas-virtualization-station-66c37622.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_103">
+        <div>
+         <div>
+          <p>
+           Download the latest
+           <a href="https://www.home-assistant.io/installation/linux">
+            Vmware Workstation (.vmdk) image of Home Assistant Operating System
+           </a>
+           , extract VMDK file from the XZ archive and upload it to the new QNAP share. Next create a folder called HomeAssistant under the VMs share.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_105">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/11-qnap-nas-virtualization-station-62778276.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_107">
+        <div>
+         <div>
+          <p>
+           Open Virtualization Station 3 and select Import / Image Converter. Load the VMDK file from the VMs share and set the converted image location to the VMs/HomeAssistant folder.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_109">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/12-qnap-nas-virtualization-station-b786daf2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_111">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/13-qnap-nas-virtualization-station-87342629.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_113">
+        <div>
+         <div>
+          <p>
+           Once the conversion is ready  click the Create button in Virtualization Station 3 and use the following VM configuration:
+          </p>
+          <ul>
+           <li>
+            <p>
+             VM name: Home Assistant
+            </p>
+           </li>
+           <li>
+            <p>
+             Boot firmware: UEFI
+            </p>
+           </li>
+           <li>
+            <p>
+             CPU cores: 2
+            </p>
+           </li>
+           <li>
+            <p>
+             Memory: 2 GB
+            </p>
+           </li>
+           <li>
+            <p>
+             HDD Location: Use existing image -  Select the IMG file generated under the VMs/HomeAssistant share
+            </p>
+           </li>
+           <li>
+            <p>
+             Network: Connected to a Virtual Switch with internet access
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_115">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/14-qnap-nas-virtualization-station-7187b5ea.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_117">
+        <div>
+         <div>
+          <p>
+           Once the VM is created click the Settings icon and make the following changes under the Settings tab:
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_119">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/15-qnap-nas-virtualization-station-2d8c72a6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_121">
+        <div>
+         <div>
+          <p>
+           Storage - Chache Mode: Writeback
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_123">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/16-qnap-nas-virtualization-station-4193e298.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_125">
+        <div>
+         <div>
+          <p>
+           Others - Auto Start: Retain previous status
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_127">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/17-qnap-nas-virtualization-station-aeb73dc0.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_129">
+        <div>
+         <div>
+          <p>
+           Network - MAC address: Copy the MAC address of the virtual machine's network card and create a
+           <a href="router.html#h.hs5rbcrrzly5">
+            DHCP reservation in your router
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_131">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/18-qnap-nas-virtualization-station-000c7372.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_133">
+        <div>
+         <div>
+          <p>
+           Now turn on the VM from the Overview tab in Virtualization Station 3.  Once the VM started up you should see a login prompt, login with the username root with a blank password.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_135">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/19-qnap-nas-virtualization-station-7303fe28.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_137">
+        <div>
+         <div>
+          <div>
+           <img src="../images/home-assistant/installation/20-qnap-nas-virtualization-station-5b002e0a.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.490610858088c979_65">
+        <div>
+         <div>
+          <p>
+           After installing Home Assistance OS, create an
+           <a href="router.html#h.hs5rbcrrzly5">
+            IP reservation for it on the router
+           </a>
+           , and proceed to install the
+           <a href="add-ons.html">
+            Add-ons
+           </a>
+           needed for the project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="../images/home-assistant/installation/21-qnap-nas-virtualization-station-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="../images/home-assistant/installation/22-qnap-nas-virtualization-station-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="../images/home-assistant/installation/23-qnap-nas-virtualization-station-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="../images/home-assistant/installation/24-qnap-nas-virtualization-station-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="../images/home-assistant/installation/25-qnap-nas-virtualization-station-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="../images/home-assistant/installation/26-qnap-nas-virtualization-station-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="../home.html">
+           <div>
+            <img src="../images/home-assistant/installation/27-qnap-nas-virtualization-station-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="../home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

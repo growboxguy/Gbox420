@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Aeroponics</title>
+    <style>
+:root {
+    --primary-color: #0366d6;
+    --text-color: #24292e;
+    --border-color: #e1e4e8;
+    --bg-color: #ffffff;
+    --sidebar-bg: #f6f8fa;
+    --code-bg: #f6f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #e1e4e8;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar nav .submenu {
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.sidebar nav .submenu li {
+    margin-bottom: 3px;
+}
+
+.sidebar nav .submenu a {
+    font-size: 14px;
+    padding: 3px 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 900px;
+}
+
+.main-content h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 24px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.main-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.main-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.main-content a:hover {
+    text-decoration: underline;
+}
+
+.main-content img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.main-content ul, .main-content ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.main-content li {
+    margin-bottom: 0.25em;
+}
+
+.main-content code {
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 85%;
+}
+
+.main-content pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.main-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.main-content blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid var(--border-color);
+}
+
+.main-content table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.main-content table th,
+.main-content table td {
+    padding: 6px 13px;
+    border: 1px solid var(--border-color);
+}
+
+.main-content table th {
+    font-weight: 600;
+    background-color: var(--sidebar-bg);
+}
+
+.main-content table tr:nth-child(2n) {
+    background-color: var(--sidebar-bg);
+}
+
+.header {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+            <nav class="sidebar-nav"><ul><li><a href="home.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esp-link.html" class="nav-link">ESP-link</a><ul class="submenu"><li><a href="esp-link/esp8266.html" class="nav-link">ESP8266</a></li><li><a href="esp-link/esp-01s.html" class="nav-link">ESP-01S</a></li><li><a href="esp-link/esp-link-setup.html" class="nav-link">ESP-link setup</a></li><li><a href="esp-link/logging.html" class="nav-link">Logging</a></li><li><a href="esp-link/mqtt.html" class="nav-link">MQTT</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link active">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li></ul></nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Aeroponics</h1>
+            </div>
+            <section id="h.55e0e573797fc5f2_2809">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_2812">
+        <div>
+         <div>
+          <div id="h.p_ID_32">
+          </div>
+          <h1 id="h.p_ID_32_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.p_ID_32">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Aeroponics
+           </div>
+          </h1>
+          <p>
+           In this chapter, we venture into
+           <a href="https://modernfarmer.com/2018/07/how-does-aeroponics-work/">
+            aeroponics
+           </a>
+           , a technique of growing plants without soil or an aggregate medium, invented in the 1920s and perfected by NASA in the 1990s.  Inside an aeroponics tote, roots are suspended midair and frequently sprayed with
+           <a href="http://wwwd.graco.com/training/concept_and_theory/Atomization%20v2.pdf">
+            atomized
+           </a>
+           nutrient solution. The solution is broken up into fine droplets using high-pressure (7bar / 100psi) misting nozzles. High-Pressure Aeroponics (HPA) is a water-efficient method of growing plants. Due to the complexity of the setup, it is recommended for avid DIYers, for fresh starters, a soil-based
+           <a href="hempy-bucket.html">
+            Hempy bucket
+           </a>
+           or Dutch bucket is more suitable.
+          </p>
+          <p>
+           Since the bottom of the aeroponics tote will also act as a nutrient reservoir this design is between aeroponics and hydroponics once the roots reach the water level.
+          </p>
+          <p>
+           This chapter splits into:
+          </p>
+          <ul>
+           <li>
+            <p>
+             <a href="aeroponics/tote.html">
+              Tote
+             </a>
+             : Large light-proof plastic container with a lid that has holes for net pots, bottom section acts as a reservoir
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/aero-module.html">
+              Aero module
+             </a>
+             : Arduino monitoring and controlling the aeroponics system
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/spray-bypass.html">
+              Spray+Bypass
+             </a>
+             : Solenoids controlling the flow of the nutrient solution
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/tank.html">
+              Tank
+             </a>
+             : Pressure tank storing the nutrient solution
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/pressure-pump.html">
+              High-pressure pump
+             </a>
+             : Re-charges the tank once the pressure drops below a certain point
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/misting-loop.html">
+              Misting loop
+             </a>
+             : Made from PE tubing, quick fittings, and brass misting heads that produce a fine mist
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="power-and-ups.html#h.g2kxtofzzjio">
+              Car battery UPS
+             </a>
+             :  Ensures the misting cycles continue during a power outage
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.54424dba16924f3_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.54424dba16924f3_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/01-aeroponics-3576c90b.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.54424dba16924f3_8">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/02-aeroponics-48a83394.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.54424dba16924f3_11">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/03-aeroponics-21dfd4d9.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.677f502b115989ec_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.677f502b115989ec_3">
+        <div>
+         <div>
+          <p>
+           Gbox420 sketch:
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/src/Components/Aeroponics_Tank.h">
+            Aeroponics_Tank
+            <br/>
+           </a>
+           SketchUp 3D Warehouse:
+           <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+            Gbox420 - ShowRoom
+           </a>
+           - Aero Tank tab
+           <br/>
+           Or visit the
+           <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+           </a>
+           page and download the entire project.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.423ad29028999bd1_38">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.423ad29028999bd1_41">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/04-aeroponics-28da87dd.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.423ad29028999bd1_44">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/05-aeroponics-ea814c89.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.3354ec665a2c1e66_11">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.3354ec665a2c1e66_14">
+        <div>
+         <div>
+          <div id="h.moxf9b9ejzin">
+          </div>
+          <h2 id="h.moxf9b9ejzin_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.moxf9b9ejzin">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Requirements
+           </div>
+          </h2>
+          <p>
+           When NASA optimized the HPA setup they observed the fastest root development and nutrient uptake when the nutrient solution was atomized to 30-80 micron-sized droplets. To get such small droplets the nutrient solution needs to be pressurized to 5.5 - 7 BAR / 80 - 100 PSI  and forced through misting heads with an orifice size of 400 to 600 microns ( 0.4-0.6 mm / 0.016"-0.025" ). These small holes can easily become clogged, so filtering using a very fine metal mesh filter is a must. Timing the misting cycle is also a crucial point as roots cannot be allowed to dry out. The usual timer setting is spraying every 5-10 minutes for a couple of seconds only.
+          </p>
+          <p>
+           These metrics are from the article
+           <a href="https://doi.org/10.1080/17429145.2018.1472308">
+            Modern plant cultivation technologies in agriculture under controlled environment: a review on aeroponics
+           </a>
+           written by  Imran Ali Lakhiar, Jianmin Gao, Tabinda Naz Syed, Farman Ali Chandio &amp; Noman Ali Buttar (2018), Journal of Plant Interactions. Based on these requirements the optimal and widely available parts can be sourced from ordinary plumbing components, especially drinking water lines, motor-home, and washing machine parts. Most waterline components are required to withstand a minimum of 10 BAR / 145 PSI pressure (Please make sure to double-check this on the manufacturer's specifications!), we will be on the safe side using a maximum of 7 BAR / 100 PSI pressure.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.798cd2a6132b0e7e_3">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.798cd2a6132b0e7e_0">
+        <div>
+         <div>
+          <p>
+           "The jet spray nozzles with 0.000635 m (0.025-inch) and 0.0004064 m (0.016-inch) orifice under the operating pressure pump at 551580.5832 and 689475.729 Pa (80 to 100 psi) deliver the drop size of 5–50 microns and 5–25 microns respectively. The ideal droplet size range for most of the plant species is in-between 30 and 100 microns. Within this range the smaller droplets saturate the air, maintaining humidity levels within the growth chamber. The conventional wisdom is that droplets below 30 microns tend to remain in the air like a fog and fail to achieve continuous plant growth. While droplets size more than 100 microns tend to fall out of the air before containing on the plant root, and too large droplet means less oxygen is present in the growth chamber."
+          </p>
+          <p>
+           <a href="https://doi.org/10.1080/17429145.2018.1472308">
+            Modern plant cultivation technologies in agriculture under controlled environment: a review on aeroponics
+           </a>
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.54424dba16924f3_7">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.54424dba16924f3_4">
+        <div>
+         <div>
+          <p>
+           With aeroponics the following benefits can be achieved:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Re-circulating reservoir → No wastewater, smaller reservoir size
+            </p>
+           </li>
+           <li>
+            <p>
+             Oxygen keeps bacteria away → Healthier root system
+            </p>
+           </li>
+           <li>
+            <p>
+             No soil →  Pests have no place to live. Lot less mess after harvest
+            </p>
+           </li>
+           <li>
+            <p>
+             Excellent for cloning cuttings
+            </p>
+           </li>
+          </ul>
+          <p>
+           Drawbacks:
+          </p>
+          <ul>
+           <li>
+            <p>
+             Component/power failure is fatal to the plants. Roots dry out within hours without frequent misting
+            </p>
+           </li>
+           <li>
+            <p>
+             Way too complex compared to the gains
+            </p>
+           </li>
+          </ul>
+          <p>
+           For an overview on misting cycles check out this
+           <a href="https://aeroponicsdiy.com/aeroponics-misting-frequency-for-root-growth/">
+            AeroponicsDIY's article
+           </a>
+           .
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.18eba613cb7a16ce_5">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.18eba613cb7a16ce_8">
+        <div>
+         <div>
+          <div id="h.cczqpl6npdzf">
+          </div>
+          <h2 id="h.cczqpl6npdzf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.cczqpl6npdzf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Parts
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7410ba50c8a66edd_0">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/06-parts-55870fd2.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_12">
+        <div>
+         <div>
+          <ul>
+           <li>
+            <p>
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Nano_Aero_Tank">
+              Arduino Aero_Tank:
+             </a>
+             Arduino sketch running on the
+             <a href="aeroponics/aero-module.html">
+              Aero module
+             </a>
+             . Controls the pump and solenoids, reads the pressure and weight sensors.
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/tote.html">
+              Tote
+             </a>
+             : Non-transparent container with a lid that has holes for net-pots. Also serves as a reservoir.
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/misting-loop.html">
+              Misting loop
+             </a>
+             : Made from 1/4" PE tubing with Quick Connect fittings for brass misting nozzles. Placed inside the aeroponics tote to spray the plant roots with atomized nutrient solution.
+            </p>
+           </li>
+           <li>
+            <p>
+             Pressure tank: 12 liter / 3.2 gallon expansion tank for storing the pressurized nutrient solution. Re-charged every ~2 hours.
+            </p>
+           </li>
+           <li>
+            <p>
+             Drain tap: For manually draining the pressure tank during maintenance.
+            </p>
+           </li>
+           <li>
+            <p>
+             <a href="aeroponics/aero-module.html#h.owdye1dvhs3q">
+              Pressure sensor
+             </a>
+             : Monitors the tank pressure.
+            </p>
+           </li>
+           <li>
+            <p>
+             Pump: Diaphragm pump capable of creating 7 bar / 100 psi pressure to re-charge the pressure tank. Controlled based on the pressure sensor readings, turned on when the pressure drops below 5 bar/75psi and turned off at 7bar/100psi.
+            </p>
+           </li>
+           <li>
+            <p>
+             Spray solenoid: Controls the flow of the pressurized nutrient solution into the misting loop.
+            </p>
+           </li>
+           <li>
+            <p>
+             Bypass solenoid: Releases pressure from certain parts of the system. Used in multiple scenarios:
+            </p>
+            <ul>
+             <li>
+              <p>
+               Pump self-priming: To remove air from the tubes when the pressure pump turns on.
+              </p>
+             </li>
+             <li>
+              <p>
+               Blow-off pressure pump: To release pressure from the pump's discharge side after re-filling the pressure tank.
+              </p>
+             </li>
+             <li>
+              <p>
+               Blow-off misting loop: To release pressure from the misting loop when it is time to stop spraying.
+              </p>
+             </li>
+            </ul>
+           </li>
+           <li>
+            <p>
+             Pre filter: Filters the water leaving the reservoir. Removes any plant material/debris that could damage the pressure pump.
+            </p>
+           </li>
+           <li>
+            <p>
+             Fine filter: Very fine metal mesh filter connected between the Pressure tank and the Misting loop. Protects the brass misting nozzles from getting clogged.
+            </p>
+           </li>
+           <li>
+            <p>
+             Check valves: Installed at multiple locations, only allows water to flow in one direction.
+            </p>
+           </li>
+           <li>
+            <p>
+             Aero table: Table with a single large
+             <a href="hempy-bucket/weight-platform.html">
+              weight platform
+             </a>
+             to monitor the weight of the Aeroponics tote. Used to check the remaining amount of nutrient solution.
+            </p>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_14">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/07-parts-bb5c7cf6.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_16">
+        <div>
+         <div>
+          <div id="h.11hfmk5kysky">
+          </div>
+          <h2 id="h.11hfmk5kysky_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.11hfmk5kysky">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            High Pressure Aeroponics with Pressure Tank
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.7410ba50c8a66edd_2">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/08-high-pressure-aeroponics-with-pressure-tank-560dfbb1.png"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_20">
+        <div>
+         <div>
+          <div id="h.wa3zkq6olxmf">
+          </div>
+          <h2 id="h.wa3zkq6olxmf_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.wa3zkq6olxmf">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Pressure tank connection points
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_22">
+        <div>
+         <div>
+          <div>
+           <img src="images/aeroponics/09-pressure-tank-connection-points-b4e91513.jpg"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <div id="h.18eba613cb7a16ce_24">
+        <div>
+         <div>
+          <div id="h.l1iziq5u8efe">
+          </div>
+          <h2 id="h.l1iziq5u8efe_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.l1iziq5u8efe">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Misting loop inside the Aeroponics tote
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="h.55e0e573797fc5f2_0">
+ <div>
+ </div>
+ <div>
+  <div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_24">
+        <div>
+         <div>
+          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
+           <div>
+            <img src="images/aeroponics/10-misting-loop-inside-the-aeroponics-tote-56692cf4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_21">
+        <div>
+         <div>
+          <a href="https://github.com/growboxguy/Gbox420">
+           <div>
+            <img src="images/aeroponics/11-misting-loop-inside-the-aeroponics-tote-5c596ed0.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_18">
+        <div>
+         <div>
+          <a href="https://www.patreon.com/growboxguy">
+           <div>
+            <img src="images/aeroponics/12-misting-loop-inside-the-aeroponics-tote-18e43503.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_15">
+        <div>
+         <div>
+          <a href="https://twitter.com/growboxguy">
+           <div>
+            <img src="images/aeroponics/13-misting-loop-inside-the-aeroponics-tote-eda197d5.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_12">
+        <div>
+         <div>
+          <a href="https://www.tumblr.com/blog/growboxguy">
+           <div>
+            <img src="images/aeroponics/14-misting-loop-inside-the-aeroponics-tote-529a06d2.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_9">
+        <div>
+         <div>
+          <a href="mailto:GrowBoxGuy@gmail.com">
+           <div>
+            <img src="images/aeroponics/15-misting-loop-inside-the-aeroponics-tote-523ccbd4.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_3">
+        <div>
+         <div>
+          <a href="home.html">
+           <div>
+            <img src="images/aeroponics/16-misting-loop-inside-the-aeroponics-tote-ab0962d3.png"/>
+           </div>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <div>
+     <div>
+      <div>
+       <div id="h.55e0e573797fc5f2_6">
+        <div>
+         <div>
+          <div id="h.s_vLHB4iLVe_fp">
+          </div>
+          <h2 id="h.s_vLHB4iLVe_fp_l">
+           <div>
+            <div>
+             <div>
+              <a href="#h.s_vLHB4iLVe_fp">
+               <div>
+               </div>
+              </a>
+             </div>
+            </div>
+            Project made by GrowBoxGuy
+           </div>
+          </h2>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+            <div class="footer">
+                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
+                <a href="home.html">Home</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
