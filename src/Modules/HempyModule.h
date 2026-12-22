@@ -42,23 +42,29 @@ public:
   WaterPump *Pump1 = nullptr;        ///< Pump watering Bucket 1
   WaterPump *Pump2 = nullptr;        ///< Pump watering Bucket 2
 
-  void report() override {}                ///< Nothing to report: the components report themselves
-  void refresh_Sec() override;             ///< Drops a message exchange that stalled and reloads the first response
-  void refresh_FiveSec() override;         ///< Reports every component and updates the response sent to the Main module
+  /** \brief Does nothing: the components report themselves */
+  void report() override {}
+
+  /** \brief Drops a message exchange that stalled and reloads the first response */
+  void refresh_Sec() override;
+
+  /** \brief Reports every component and updates the response sent to the Main module */
+  void refresh_FiveSec() override;
 
   /** \brief Processes a command received from the Main module
    *  \param Command Pointer to the received message, the first byte is its SequenceID
    *  \return true when the last command of the exchange was received, false otherwise */
   bool processCommand(void *Command);
 
-  void updateResponse(); ///< Updates the status values in the responses sent to the Main module
+  /** \brief Updates the status values in the responses sent to the Main module */
+  void updateResponse();
 
   /** \brief Loads the response that is sent back to the next command into the ACK buffer of the radio
    *  \param NewSequenceID SequenceID of the response to load */
   void updateAckData(HempyMessages NewSequenceID);
 
 private:
-  uint32_t LastMessageReceived = 0; ///< When was the last wireless message received
+  uint32_t LastMessageReceived = 0; ///< Timestamp of the last received wireless message
 
   /** \brief Processes the first command package of a bucket: requests, pump settings
    *  \param Command  The received command
@@ -73,7 +79,15 @@ private:
    *  \param Bucket  The bucket the command is for */
   void processBucketCommand2(const HempyBucketCommand2 *Command, HempyBucket *Bucket);
 
-  void logModuleCommand(const HempyModuleCommand *Command);   ///< Logs the content of a module command to the serial output
-  void logBucketCommand1(const HempyBucketCommand1 *Command); ///< Logs the content of the first bucket command to the serial output
-  void logBucketCommand2(const HempyBucketCommand2 *Command); ///< Logs the content of the second bucket command to the serial output
+  /** \brief Logs the content of a module command to the serial output
+   *  \param Command The received module command */
+  void logModuleCommand(const HempyModuleCommand *Command);
+
+  /** \brief Logs the content of the first bucket command to the serial output
+   *  \param Command The received bucket command */
+  void logBucketCommand1(const HempyBucketCommand1 *Command);
+
+  /** \brief Logs the content of the second bucket command to the serial output
+   *  \param Command The received bucket command */
+  void logBucketCommand2(const HempyBucketCommand2 *Command);
 };

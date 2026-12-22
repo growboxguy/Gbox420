@@ -24,8 +24,12 @@ public:
 
   void report() override; ///< Log the state of the switch in JSON format
 
-  virtual void turnOn();  ///< Turn the switch on: Sends the signal, but does not wait for the switch to flip over physically
-  virtual void turnOff(); ///< Turn the switch off: Sends the signal, but does not wait for the switch to flip over physically
+  /** \brief Turns the switch on without waiting for it to flip physically */
+  virtual void turnOn();
+
+  /** \brief Turns the switch off without waiting for it to flip physically */
+  virtual void turnOff();
+
   /** \brief Turns the switch on and waits for it to flip
    *  \details Uses delay(FlipDelay). */
   void turnOn_Wait();

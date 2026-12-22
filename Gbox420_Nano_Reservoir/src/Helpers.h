@@ -1,10 +1,9 @@
-/*! \file
+/** \file
  *  \brief     Set of common functions any class can use
- *  \details   Number conversions and values with units are written into the ShortMessage global char array.
+ *  \details   Number conversions are written into the ShortMessage global char array.
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
- *  \attention Functions returning ShortMessage overwrite it on the next such call. Do not use two results
- *             in one snprintf() call. Functions returning the label buffer overwrite it on the next label call.
- *             The append functions modify LongMessage instead and return no pointer.
+ *  \attention Functions returning text use shared buffers: the result is overwritten by the next call of the same kind.
+ *             Do not use two results of the same kind in one snprintf() call.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  *  \version   4.20
  */
@@ -133,8 +132,7 @@ float convertBetweenWeightUnits(float Value);
 /** \} */
 
 /** \brief Appends a JSON key-value pair to LongMessage
- *  \details Adds `,"<Key><Suffix>":"<Value>"` at the end of LongMessage. Nothing is added when the buffer is full;
- *           otherwise the field is truncated if it does not fit.
+ *  \details Adds `,"<Key><Suffix>":"<Value>"` at the end of LongMessage. Nothing is added when the buffer is full.
  *  \param Key    Name of the field, stored in flash: F("..")
  *  \param Value  Value of the field
  *  \param Suffix Optional text appended to the key (for example a module or channel number)
@@ -147,7 +145,7 @@ void appendField(const __FlashStringHelper *Key, const char *Value, const char *
 void appendText(const char *Text);
 
 /** \brief printf style append to LongMessage
- *  \details Never overflows LongMessage, the output is truncated instead. Nothing is appended when the buffer is full.
+ *  \details Never overflows LongMessage, the output is truncated instead.
  *  \param Format printf format string, has to be stored in flash: PSTR("..")
  *  \param ...    Values referenced by the format string
  */
@@ -162,18 +160,15 @@ void appendFormat_P(PGM_P Format, ...);
 bool parseTime(const char *Text, uint8_t &Hour, uint8_t &Minute);
 
 /** \brief Parses a time sync command: "TIME:" followed by 6 numbers separated by colons
- *  \details Format: TIME:yyyy:mm:dd:hh:mm:ss (24h). Trailing text after the sixth number is ignored;
- *           calendar and clock ranges are not validated.
+ *  \details Format: TIME:yyyy:mm:dd:hh:mm:ss (24h)
  *  \param Text   Null terminated command text, for example "TIME:2026:12:19:14:30:05"
- *  \param Values [out] The 6 parsed numbers: Values[0] year, [1] month, [2] day, [3] hour, [4] minute, [5] second.
- *           Each field must contain at least one digit.
+ *  \param Values [out] The 6 parsed numbers: Values[0] year, [1] month, [2] day, [3] hour, [4] minute, [5] second. Each number can have up to 4 digits
  *  \return true if the command was valid, false otherwise. Values may be partially written when false is returned
  */
 bool parseTimeCommand(const char *Text, int Values[6]);
 
 /** \name Numbers to text
- *  Each function writes its result to the shared ShortMessage buffer.
- *  The buffer is overwritten by the next conversion.
+ *  The result is written into the shared ShortMessage buffer, it is overwritten by the next call.
  *  \{
  */
 
@@ -183,17 +178,17 @@ bool parseTimeCommand(const char *Text, int Values[6]);
  *  \return Pointer to ShortMessage
  */
 char *toText(const __FlashStringHelper *FlashText);
-char *toText(int Number);                                          ///< Integer to text
-char *toText(long Number);                                         ///< Long integer to text
-char *toText(unsigned long Number);                                ///< Unsigned long integer to text
-char *toText(unsigned int Number);                                 ///< Unsigned integer to text
-char *toText(float Number);                                        ///< Float to text with 2 decimals, an invalid (NaN) number is reported as -1.00
-char *toText(double Number);                                       ///< Double to text with 2 decimals, same as the float version
-char *toText(int Number1, const char *Separator, int Number2);     ///< Two integers joined by a separator, example: toText(1, "/", 2) gives "1/2"
-char *toText(float Number1, const char *Separator, float Number2); ///< Two floats (2 decimals) joined by a separator
+char *toText(int Number);                                          ///< Integer to text; returns a pointer to ShortMessage
+char *toText(long Number);                                         ///< Long integer to text; returns a pointer to ShortMessage
+char *toText(unsigned long Number);                                ///< Unsigned long integer to text; returns a pointer to ShortMessage
+char *toText(unsigned int Number);                                 ///< Unsigned integer to text; returns a pointer to ShortMessage
+char *toText(float Number);                                        ///< Float to text with 2 decimals, an invalid (NaN) number is reported as -1.00; returns a pointer to ShortMessage
+char *toText(double Number);                                       ///< Double to text with 2 decimals, same as the float version; returns a pointer to ShortMessage
+char *toText(int Number1, const char *Separator, int Number2);     ///< Two integers joined by a separator, example: toText(1, "/", 2) gives "1/2"; returns a pointer to ShortMessage
+char *toText(float Number1, const char *Separator, float Number2); ///< Two floats (2 decimals) joined by a separator; returns a pointer to ShortMessage
 
 /** \brief Float to text with 6 decimals
- *  \param Number Number to convert, an invalid (NaN) number is reported as -1.000000
+ *  \param Number Number to convert, an invalid (NaN) number is reported as -1
  *  \return Pointer to ShortMessage
  */
 char *toText_floatDecimals(float Number);
@@ -204,22 +199,18 @@ char *toText_floatDecimals(float Number);
  *  \return Pointer to ShortMessage, example: "04:20"
  */
 char *toText_time(uint8_t Hour, uint8_t Minute);
-/** \} */
 
-/** \name Values with units
- *  Each function writes its result to ShortMessage and returns a pointer to that buffer.
- *  \{
- */
-char *toText_temp(float Temp);               ///< Temperature with a unit: C or F, depending on the Metric setting
-char *toText_pressure(float Pressure);       ///< Pressure with a unit: bar or psi, depending on the Metric setting
-char *toText_weight(float Weight);           ///< Weight with a unit: kg or lbs, depending on the Metric setting
-char *toText_percentage(float Number);       ///< Float with a % sign
-char *toText_percentage(int Number);         ///< Integer with a % sign
-char *toText_minute(int Minute);             ///< Integer with the "min" unit
-char *toText_second(int Second);             ///< Integer with the "sec" unit
-char *toText_milisecond(int MiliSecond);     ///< Integer with the "ms" unit
-char *toText_distance(float Distance);       ///< Distance with a unit: cm or inch, depending on the Metric setting
-char *toText_TDS(float TDS);                 ///< Total dissolved solids with the "ppm" unit
+char *toText_temp(float Temp);               ///< Temperature with a unit: °C or °F, depending on the Metric setting; returns a pointer to ShortMessage
+char *toText_pressure(float Pressure);       ///< Pressure with a unit: bar or psi, depending on the Metric setting; returns a pointer to ShortMessage
+char *toText_weight(float Weight);           ///< Weight with a unit: kg or lbs, depending on the Metric setting; returns a pointer to ShortMessage
+char *toText_percentage(float Number);       ///< Float with a % sign; returns a pointer to ShortMessage
+char *toText_percentage(int Number);         ///< Integer with a % sign; returns a pointer to ShortMessage
+char *toText_minute(int Minute);             ///< Integer with the "min" unit; returns a pointer to ShortMessage
+char *toText_second(int Second);             ///< Integer with the "sec" unit; returns a pointer to ShortMessage
+char *toText_milisecond(int MiliSecond);     ///< Integer with the "ms" unit; returns a pointer to ShortMessage
+char *toText_distance(float Distance);       ///< Distance with a unit: cm or inch, depending on the Metric setting; returns a pointer to ShortMessage
+char *toText_TDS(float TDS);                 ///< Total dissolved solids with the "ppm" unit; returns a pointer to ShortMessage
+
 /** \} */
 
 /** \name Status and state names
@@ -227,18 +218,18 @@ char *toText_TDS(float TDS);                 ///< Total dissolved solids with th
  *  \{
  */
 
-char *toText_onOff(bool Status);                         ///< "ON" or "OFF"
-char *toText_onOffDisabled(bool Enabled, bool OnStatus); ///< "ON" or "OFF" when Enabled is true, "DISABLED" otherwise
-char *toText_yesNo(bool Status);                         ///< "YES" or "NO"
-char *toText_enabledDisabled(bool Status);               ///< "ENABLED" or "DISABLED"
-char *toText_onlineStatus(bool Status);                  ///< "ONLINE" or "OFFLINE"
-char *toText_aeroTankState(AeroTankStates State);                 ///< Name of an AeroTankStates value, "?" if unknown
-char *toText_aeroNoTankState(AeroNoTankStates State);             ///< Name of an AeroNoTankStates value, "?" if unknown
-char *toText_wasteReservoirStates(WasteReservoirStates State);    ///< Name of a WasteReservoirStates value, "?" if unknown
-char *toText_waterPumpState(WaterPumpStates State);               ///< Name of a WaterPumpStates value, "?" if unknown
-char *toText_pressurePumpState(PressurePumpStates State);         ///< Name of a PressurePumpStates value, "?" if unknown
-char *toText_hempyState(HempyStates State);                       ///< Name of a HempyStates value, "?" if unknown
-char *toText_lightState(LightStates State);                       ///< Name of a LightStates value ("OFF", "ON", "FADEIN"..), "?" if unknown
+char *toText_onOff(bool Status);                         ///< "ON" or "OFF"; returns a pointer to the shared label buffer
+char *toText_onOffDisabled(bool Enabled, bool OnStatus); ///< "ON" or "OFF" when Enabled is true, "DISABLED" otherwise; returns a pointer to the shared label buffer
+char *toText_yesNo(bool Status);                         ///< "YES" or "NO"; returns a pointer to the shared label buffer
+char *toText_enabledDisabled(bool Status);               ///< "ENABLED" or "DISABLED"; returns a pointer to the shared label buffer
+char *toText_onlineStatus(bool Status);                  ///< "ONLINE" or "OFFLINE"; returns a pointer to the shared label buffer
+char *toText_aeroTankState(AeroTankStates State);                 ///< Name of an AeroTankStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_aeroNoTankState(AeroNoTankStates State);             ///< Name of an AeroNoTankStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_wasteReservoirStates(WasteReservoirStates State);    ///< Name of a WasteReservoirStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_waterPumpState(WaterPumpStates State);               ///< Name of a WaterPumpStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_pressurePumpState(PressurePumpStates State);         ///< Name of a PressurePumpStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_hempyState(HempyStates State);                       ///< Name of a HempyStates value, "?" if unknown; returns a pointer to the shared label buffer
+char *toText_lightState(LightStates State);                       ///< Name of a LightStates value ("OFF", "ON", "FADEIN"..), "?" if unknown; returns a pointer to the shared label buffer
 
 /** \} */
 
@@ -252,17 +243,8 @@ char *toText_lightState(LightStates State);                       ///< Name of a
  */
 bool toBool(const char *Boolean);
 
-/** \brief Converts text to an integer
- *  \param Integer Text to convert, can be nullptr
- *  \return The converted integer, or 0 if the text is nullptr
- */
-int toInt(const char *Integer);
-
-/** \brief Converts text to a float
- *  \param Float Text to convert, can be nullptr
- *  \return The converted float, or 0.0 if the text is nullptr
- */
-float toFloat(const char *Float);
+int toInt(const char *Integer);     ///< Text to int, 0 if the text is nullptr
+float toFloat(const char *Float);   ///< Text to float, 0.0 if the text is nullptr
 
 /** \brief Text to int, limited to Min..Max (safe to store in a smaller integer type)
  *  \param Integer Text to convert, can be nullptr (treated as 0)
@@ -276,7 +258,7 @@ int toInt(const char *Integer, int Min, int Max);
  *  \param Float Text to convert, can be nullptr (treated as 0.0)
  *  \param Min   Lowest value returned (also returned for an invalid number)
  *  \param Max   Highest value returned
- *  \return The converted number, limited to Min..Max; NaN input returns Min
+ *  \return The converted number, limited to Min..Max
  */
 float toFloat(const char *Float, float Min, float Max = 1.0e9f);
 

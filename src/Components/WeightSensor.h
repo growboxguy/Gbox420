@@ -26,8 +26,11 @@ public:
    *  \param DefaultSettings Stored settings of the sensor (pins, scale, offset) */
   WeightSensor(const __FlashStringHelper *Name, Module *Parent, Settings::WeightSensorSettings *DefaultSettings);
 
-  void refresh_FiveSec() override; ///< Runs the requested tare / calibration, then takes a new reading
-  void report() override;          ///< Log the weight in JSON format
+  /** \brief Runs the requested tare / calibration, then takes a new reading */
+  void refresh_FiveSec() override;
+
+  /** \brief Logs the weight in JSON format */
+  void report() override;
 
   /** \brief Reads the sensor
    *  \details Waits up to 500 ms for the HX711. When it does not answer the previous weight is kept
@@ -55,8 +58,8 @@ public:
    *  \param NewScale Raw reading of one unit of weight */
   void setScale(float NewScale);
 
-  float &Scale; ///< Calibration value: Raw reading of one unit
-  long &Offset; ///< Read value at no weight on the scale
+  float &Scale; ///< Calibration value: raw reading of one unit of weight
+  long &Offset; ///< Raw reading at no weight on the scale
 
 protected:
   Module *Parent; ///< The module this component belongs to
@@ -72,9 +75,9 @@ protected:
    *  \details Takes about a second; cannot be called directly from a command handler because the response could time out. */
   void calibrate();
 
-  float KnownWeight = 1.0;           ///< Weight used for the requested calibration
-  bool TareRequested = false;        ///< Signals to tare the scale
-  bool CalibrateRequested = false;   ///< Signals to calibrate the scale
+  float KnownWeight = 1.0;         ///< Weight used for the requested calibration
+  bool TareRequested = false;      ///< Signals to tare the scale
+  bool CalibrateRequested = false; ///< Signals to calibrate the scale
 
   /** \brief Plays the on or off sound, if the module has a Sound component
    *  \param On true - on sound, false - off sound */

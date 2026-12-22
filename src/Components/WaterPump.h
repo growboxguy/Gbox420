@@ -24,25 +24,42 @@ public:
    *  \param DefaultSettings Stored settings of the pump (pin, speed, limits, timeout) */
   WaterPump(const __FlashStringHelper *Name, Module *Parent, Settings::WaterPumpSettings *DefaultSettings);
 
-  void report() override;      ///< Log the state and the timeout in JSON format
-  void refresh_Sec() override; ///< Checks the pump runtime and applies the requested start / stop / disable
+  /** \brief Logs the state and the timeout in JSON format */
+  void report() override;
+
+  /** \brief Checks the pump runtime and applies the requested start / stop / disable */
+  void refresh_Sec() override;
 
   /** \brief Applies a new state and runs the logic of it
    *  \details A state change is logged and restarts the state timer. In the RUNNING state the safety timeout is checked
    *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(WaterPumpStates NewState);
 
-  void updateState(); ///< Refreshes the current state (checks the timeout)
+  /** \brief Refreshes the current state (checks the timeout) */
+  void updateState();
 
   /** \brief Sets the motor speed
    *  \param DutyCycle PWM duty cycle in % (0-100). Needs a MOSFET based relay! */
   void setSpeed(uint8_t DutyCycle);
 
-  uint8_t getSpeed();                       ///< Returns the PWM duty cycle (0-100%)
-  char *getSpeedText(bool FriendlyFormat);  ///< PWM duty cycle as text, with a % sign when FriendlyFormat is true
-  void startPumpRequest();                  ///< Request to start the pump, applied at the next refresh
-  void stopPumpRequest();                   ///< Request to stop the pump, applied at the next refresh
-  void disablePumpRequest();                ///< Request to disable the pump, applied at the next refresh
+  /** \brief Returns the PWM duty cycle (0-100%) */
+  uint8_t getSpeed();
+
+  /**
+    \brief Returns the PWM duty cycle as text
+    \param FriendlyFormat true - with a % sign, false - number only
+    \return Pointer to a shared text buffer
+  */
+  char *getSpeedText(bool FriendlyFormat);
+
+  /** \brief Request to start the pump, applied at the next refresh */
+  void startPumpRequest();
+
+  /** \brief Request to stop the pump, applied at the next refresh */
+  void stopPumpRequest();
+
+  /** \brief Request to disable the pump, applied at the next refresh */
+  void disablePumpRequest();
 
   /** \brief Turn the pump ON
    *  \param ResetState true - start even if the pump was disabled (for example after a timeout) */
@@ -52,18 +69,35 @@ public:
    *  \param ResetState true - also re-enables a disabled pump */
   void stopPump(bool ResetState = false);
 
-  void disablePump(); ///< Disable the pump: it will not start until it is re-enabled
+  /** \brief Disable the pump: it will not start until it is re-enabled */
+  void disablePump();
 
-  WaterPumpStates getState();                      ///< Get the current pump state
-  char *getStateText(bool FriendlyFormat = false); ///< Text representation of the current state: DISABLED/IDLE/RUNNING.. (FriendlyFormat), or the number of the state
-  bool getEnabledState();                          ///< Pump ENABLED(1)/DISABLED(0)
+  /** \brief Returns the current pump state */
+  WaterPumpStates getState();
+
+  /**
+    \brief Returns the current pump state as text
+    \param FriendlyFormat true - state name, false (default) - state number
+    \return Pointer to a shared text buffer
+  */
+  char *getStateText(bool FriendlyFormat = false);
+
+  /** \brief Returns true when the pump is enabled, false when it is disabled */
+  bool getEnabledState();
 
   /** \brief Sets the maximum time the pump is allowed to run
    *  \param NewTime Timeout in seconds, 0 is ignored */
   void setTimeOut(uint16_t NewTime);
 
-  int getTimeOut();                                   ///< Returns the pump timeout in seconds
-  char *getTimeOutText(bool FriendlyFormat = false);  ///< Timeout as text, with the "sec" unit when FriendlyFormat is true
+  /** \brief Returns the pump timeout in seconds */
+  int getTimeOut();
+
+  /**
+    \brief Returns the pump timeout as text
+    \param FriendlyFormat true - with the "sec" unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
+  char *getTimeOutText(bool FriendlyFormat = false);
 
   bool StartPumpRequested = false;   ///< Signals to start pump
   bool StopPumpRequested = false;    ///< Signals to stop pump

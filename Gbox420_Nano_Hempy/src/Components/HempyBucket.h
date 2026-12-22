@@ -19,10 +19,11 @@
   - WATERING: runs the pump until WateringIncrement of water was added
   - DRAINING: waits DrainWaitTime for the water to drain. When DrainTargetWeight has drained the watering is done
     (the wet weight is measured and the next DryWeight is WetWeight - EvaporationTarget), otherwise it waters again
-  - DRY: watering failed (pump timeout or failure), tries again when the bucket was refilled manually
+  - DRY: watering failed (pump timeout or failure); returns to IDLE when the bucket is refilled manually
 
   The pump runtime is limited by WateringTimeLimit (cumulative over one watering) and the bucket weight by MaxWeight.
-  The settings are references to the stored settings: changes are saved to the EEPROM.
+  The settings are references to the stored settings. Changes update the in-memory settings but are not
+  automatically saved to the EEPROM.
 */
 class HempyBucket : virtual public Common
 {
@@ -44,33 +45,133 @@ public:
    *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(HempyStates NewState);
 
-  HempyStates getState();                          ///< Returns the current state
-  char *getStateText(bool FriendlyFormat = false); ///< Returns the number or the name (FriendlyFormat) of the current state
-  void disable();                                  ///< Disable watering logic - Takes time to apply
-  void disableRequest();                           ///< Signals to disable the watering logic at the next refresh - Runs fast
-  void startWatering();                            ///< Turn on the water pump, run until the target weight is reached
-  void startWateringRequest();                     ///< Signals to start watering at the next refresh - Runs fast
-  void stopWatering();                             ///< Turn off the water pump. Also re-enables a disabled bucket
-  void stopWateringRequest();                      ///< Signals to stop watering at the next refresh - Runs fast
+  /** \brief Returns the current state */
+  HempyStates getState();
 
-  void setEvaporationTarget(float Weight); ///< Weight decrease between waterings. Recalculates the dry weight
+  /**
+    \brief Returns the current state as text
+    \param FriendlyFormat true - state name, false (default) - state number
+    \return Pointer to a shared text buffer
+  */
+  char *getStateText(bool FriendlyFormat = false);
+
+  /** \brief Disable watering logic - Takes time to apply */
+  void disable();
+
+  /** \brief Signals to disable the watering logic at the next refresh - Runs fast */
+  void disableRequest();
+
+  /** \brief Turn on the water pump, run until the target weight is reached */
+  void startWatering();
+
+  /** \brief Signals to start watering at the next refresh - Runs fast */
+  void startWateringRequest();
+
+  /** \brief Turn off the water pump. Also re-enables a disabled bucket */
+  void stopWatering();
+
+  /** \brief Signals to stop watering at the next refresh - Runs fast */
+  void stopWateringRequest();
+
+  /**
+    \brief Sets the weight decrease between waterings and recalculates the dry weight
+    \param Weight New evaporation target
+  */
+  void setEvaporationTarget(float Weight);
+
+  /**
+    \brief Returns the evaporation target as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getEvaporationTargetText(bool FriendlyFormat = false);
-  void setMaxWeight(float Weight); ///< Maximum bucket weight: the watering stops above it
-  void setDrainTargetWeight(float Weight); ///< Amount of water that should drain out of the bucket after a watering
+
+  /**
+    \brief Sets the maximum bucket weight: the watering stops above it
+    \param Weight New maximum weight
+  */
+  void setMaxWeight(float Weight);
+
+  /**
+    \brief Sets the amount of water that should drain out of the bucket after a watering
+    \param Weight New drain target
+  */
+  void setDrainTargetWeight(float Weight);
+
+  /**
+    \brief Returns the drain target as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getDrainTargetWeightText(bool FriendlyFormat = false);
-  void setDrainWaitTime(uint16_t Seconds); ///< How long to wait after watering for the water to drain
+
+  /**
+    \brief Sets how long to wait after watering for the water to drain
+    \param Seconds Drain wait time in seconds
+  */
+  void setDrainWaitTime(uint16_t Seconds);
+
+  /** \brief Returns the drain wait time in seconds */
   uint16_t getDrainWaitTime();
+
+  /**
+    \brief Returns the drain wait time as text
+    \param FriendlyFormat true - with the "sec" unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getDrainWaitTimeText(bool FriendlyFormat = false);
-  float getDryWeight(); ///< Bucket weight at which the next watering starts
+
+  /** \brief Returns the bucket weight at which the next watering starts */
+  float getDryWeight();
+
+  /**
+    \brief Returns the dry weight as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getDryWeightText(bool FriendlyFormat = false);
-  void setStartWeight(float Weight); ///< Lowest allowed dry weight. Also resets the current dry weight to it
-  float getWetWeight();              ///< Bucket weight measured after the last watering
+
+  /**
+    \brief Sets the lowest allowed dry weight and resets the current dry weight to it
+    \param Weight New minimum dry weight
+  */
+  void setStartWeight(float Weight);
+
+  /** \brief Returns the bucket weight measured after the last watering */
+  float getWetWeight();
+
+  /**
+    \brief Returns the wet weight as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getWetWeightText(bool FriendlyFormat = false);
+
+  /**
+    \brief Returns the maximum weight as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getMaxWeightText(bool FriendlyFormat = false);
-  void setWateringIncrement(float Weight); ///< Amount of water to add in one watering cycle
+
+  /**
+    \brief Sets the amount of water to add in one watering cycle
+    \param Weight New watering increment
+  */
+  void setWateringIncrement(float Weight);
+
+  /** \brief Returns the watering increment */
   float getWateringIncrement();
+
+  /**
+    \brief Returns the watering increment as text
+    \param FriendlyFormat true - with a unit, false (default) - number only
+    \return Pointer to ShortMessage
+  */
   char *getWateringIncrementText(bool FriendlyFormat = false);
-  void tareDryWetWeight(); ///< Resets the dry weight to StartWeight, the wet weight is measured again at the next watering
+
+  /** \brief Resets the dry weight to StartWeight and the wet weight to MaxWeight */
+  void tareDryWetWeight();
 
 private:
   uint32_t WateringTimer = 0;          ///< Tracks total watering time in ms (From Dry to Wet)

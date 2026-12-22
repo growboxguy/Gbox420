@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Default Settings for each component within the Hempy module. Loaded when the Arduino starts.
  *  \details   Settings are stored in EEPROM and kept between reboots. The Main module can update them through wireless commands.
- *  \warning   EEPROM has a write limit of 100.000 cycles. Call saveSettings() only when settings actually change.
+ *  \warning   EEPROM has a write limit of 100,000 cycles. Call saveSettings() only when settings actually change.
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
  *  \version   4.20
@@ -23,12 +23,12 @@ constexpr uint8_t ShortMessageLength = 64;  ///< Default char * buffer length fo
 constexpr uint16_t LongMessageLength = 168; ///< Default char * buffer length for storing a long text. Uses RAM!
 constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Hempy module reports 7 components (Sound, 2 weight sensors, 2 pumps, 2 buckets). Uses RAM!
 
-constexpr float MaxWeightMetric = 100.0f;      ///< (kg) Upper limit of the weight settings. Used by weightLimit(). Keep it the same as in the Main module
-constexpr float MaxWeightImperial = 220.0f;    ///< (lbs) Upper limit of the weight settings. Used by weightLimit()
-constexpr float MaxSmallWeightMetric = 10.0f;  ///< (kg) Upper limit of the watering increment, evaporation and drain targets. Used by smallWeightLimit()
-constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the watering increment, evaporation and drain targets. Used by smallWeightLimit()
-constexpr float MaxPressureMetric = 12.0f;     ///< (bar) Upper limit of the pressure settings. Used by pressureLimit(), the Hempy module has no pressure sensor
-constexpr float MaxPressureImperial = 174.0f;  ///< (psi) Upper limit of the pressure settings. Used by pressureLimit(), the Hempy module has no pressure sensor
+constexpr float MaxWeightMetric = 100.0f;      ///< (kg) Upper limit of the weight settings. Keep it the same as in the Main module
+constexpr float MaxWeightImperial = 220.0f;    ///< (lbs) Upper limit of the weight settings
+constexpr float MaxSmallWeightMetric = 10.0f;  ///< (kg) Upper limit of the watering increment, evaporation and drain targets
+constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the watering increment, evaporation and drain targets
+constexpr float MaxPressureMetric = 12.0f;     ///< (bar) Upper limit of the pressure settings; the Hempy module has no pressure sensor
+constexpr float MaxPressureImperial = 174.0f;  ///< (psi) Upper limit of the pressure settings; the Hempy module has no pressure sensor
 /** \} */
 
 /** \name Global variables
@@ -41,9 +41,9 @@ extern char ShortMessage[ShortMessageLength]; ///< Temp storage for assembling s
 /** \name nRF24L01+ wireless receiver
  *  \{
  */
-constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessCEPin = 10;              ///< nRF24l01+ wireless transmitter CE pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessChannel[6] = {"Hemp1"};  ///< This needs to be unique and match with the Name of the HempyModule_Web object in the MainModule_Web.cpp
+constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24L01+ wireless receiver CSN pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessCEPin = 10;              ///< nRF24L01+ wireless receiver CE pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessChannel[6] = {"Hemp1"};  ///< Unique wireless pipe address; must match the address configured in the Main module
 constexpr uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
 constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) One package should be exchanged within this timeout (Including retries and delays)
 constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no packages are received from the Main module over this limit, try resetting the nRF24L01+ wireless receiver
@@ -120,12 +120,12 @@ typedef struct __attribute__((packed))
   // ====================================================================================
 
   /** \brief Hempy module default settings
-   *  \details Regular bool members, so the constructor can take their memory addresses via & */
+   *  \details Regular bool members, so the module can take their memory addresses via & */
   struct HempyModuleSettings
   {
     bool SerialReportDate;         ///< Enable/disable reporting the current time to the Serial output
     bool SerialReportMemory;       ///< Enable/disable reporting the remaining free memory to the Serial output
-    bool SerialReportJSONFriendly; ///< Enable/disable sending Text formatted reports to the Serial output
+    bool SerialReportJSONFriendly; ///< Enable/disable sending text formatted reports to the Serial output
     bool SerialReportJSON;         ///< Enable/disable sending JSON formatted reports to the Serial output
     bool SerialReportWireless;     ///< Enable/disable sending wireless package exchange reports to the Serial output
   };
@@ -141,15 +141,19 @@ static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEP
 /**
   \brief Store settings in EEPROM, writing only bytes that changed
   \param ToSave The settings to store
-  \attention Use cautiously, EEPROM has a write limit of 100.000 cycles
+  \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
 */
 void saveSettings(Settings *ToSave);
 
 /**
   \brief Load settings from EEPROM
-  \param ResetEEPROM - Force loading the defaults from the sketch and overwriting the EEPROM with it
-  \return Pointer to the Settings object
+  \param ResetEEPROM Force loading the defaults from the sketch and overwriting the EEPROM with it
+  \return Pointer to a newly allocated Settings object
 */
 Settings *loadSettings(bool ResetEEPROM = false);
 
-void restoreDefaults(); ///< Writes the sketch defaults to the EEPROM and restarts the Arduino, does not return
+/**
+  \brief Write the sketch defaults to the EEPROM and restart the Arduino
+  \details Does not return: jumps to address 0x0000 after flushing the serial output
+*/
+void restoreDefaults();

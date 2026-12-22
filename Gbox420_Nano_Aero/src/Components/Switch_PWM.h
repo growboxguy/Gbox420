@@ -1,5 +1,5 @@
 /*! \file
- *  \brief     PWM controllable electronic switch like a MOSFET transistor
+ *  \brief     PWM-controlled electronic switch like a MOSFET transistor
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
  */
 
@@ -8,9 +8,10 @@
 #include "Switch.h"
 
 /**
-  \brief PWM controllable electronic switch like a MOSFET transistor
+  \brief PWM-controlled electronic switch like a MOSFET transistor
   \details The duty cycle (0-100%) is mapped between DutyCycleLowLimit and DutyCycleHighLimit, so the motor never stalls at a very low speed.
-  All settings are references to the stored settings: changes are saved to the EEPROM.
+  All settings are references to the stored settings. Changes update the in-memory settings but are not
+  automatically saved to the EEPROM.
 */
 class Switch_PWM : public Switch
 {
@@ -24,7 +25,8 @@ public:
    *  \param NegativeLogic      Reference to the stored logic setting: true - the output is inverted (LOW is on) */
   Switch_PWM(const __FlashStringHelper *Name, uint8_t &Pin, uint8_t &DutyCycle, uint8_t &DutyCycleLowLimit, uint8_t &DutyCycleHighLimit, bool &NegativeLogic);
 
-  void report() override; ///< Log the duty cycle in JSON format
+  /** \brief Logs the duty cycle in JSON format */
+  void report() override;
 
   /** \brief Sets the duty cycle. A switch that is already on starts using it right away
    *  \param NewDutyCycle 0-100%, higher values are limited to 100 */

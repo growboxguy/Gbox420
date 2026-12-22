@@ -1,4 +1,4 @@
-/*! \file
+/** \file
  *  \brief     Implementation of the common helper functions declared in Helpers.h
  *  \details   The public functions are documented in Helpers.h, this file documents the file-local helpers and the implementation details.
  *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
@@ -28,7 +28,7 @@ void appendText(const char *Text)
   strlcat(LongMessage, Text, LongMessageLength);
 }
 
-/** Uses the remaining buffer size so the output is truncated instead of overflowing */
+/** Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
 void appendFormat_P(PGM_P Format, ...)
 {
   size_t len = strlen(LongMessage);
@@ -77,14 +77,14 @@ static char *toLabel(const __FlashStringHelper *FlashText)
 }
 
 /** \brief Writes a float with two decimals and a unit into ShortMessage
- *  \param Number Number to write, an invalid (NaN) number is reported as -1.00
+ *  \param Number Number to write, an invalid (NaN) number is reported as -1
  *  \param Unit   Unit appended after the number, stored in flash: F("..")
  *  \return Pointer to ShortMessage
  */
 static char *withUnit(float Number, const __FlashStringHelper *Unit)
 {
   if (isnan(Number))
-    Number = -1.0f; // Same as toText(float): an invalid reading is reported as -1.00 instead of "nan"
+    Number = -1.0f; // Same as toText(float): an invalid reading is reported as -1 instead of "nan"
   dtostrf(Number, 4, 2, ShortMessage);
   strlcat_P(ShortMessage, (PGM_P)Unit, ShortMessageLength);
   return ShortMessage;

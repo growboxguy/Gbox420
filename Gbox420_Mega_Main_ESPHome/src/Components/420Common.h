@@ -51,15 +51,26 @@ public:
       \attention Overwrites ShortMessage, so the result must be consumed before the next call */
   char *getName(const char *AppendToEnd, bool UnderscoreSeparator = false);
 
-  void appendName(); ///< Replaces the content of ShortMessage with "Name "
+  /** \brief Replaces the content of ShortMessage with "Name "
+      \attention Overwrites ShortMessage */
+  void appendName();
 
   /** \brief Reports the current state
       \details The base implementation logs only the start of the JSON report: {"Name":{
       \attention Child classes usually replace this with their complete report, every child must implement it */
   virtual void report() = 0;
-  virtual void refresh_Sec() {}     ///< Called every second
-  virtual void refresh_FiveSec() {} ///< Called every five seconds
-  virtual void refresh_Minute() {}  ///< Called every minute
+
+  /** \brief Called every second
+      \details The base implementation does nothing; child classes can override it */
+  virtual void refresh_Sec() {}
+
+  /** \brief Called every five seconds
+      \details The base implementation does nothing; child classes can override it */
+  virtual void refresh_FiveSec() {}
+
+  /** \brief Called every minute
+      \details The base implementation does nothing; child classes can override it */
+  virtual void refresh_Minute() {}
 
 protected:
   /** \brief Only child classes can construct it

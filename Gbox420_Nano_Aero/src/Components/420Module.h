@@ -23,10 +23,17 @@ public:
    *  \param Name Name of the module, stored in flash: F("..") */
   Module(const __FlashStringHelper *Name);
 
-  void runReport(); ///< Calls report() on every subscribed component
-  void run1sec();   ///< Calls refresh_Sec() on every subscribed component
-  void run5sec();   ///< Calls refresh_FiveSec() on every subscribed component
-  void run1min();   ///< Calls refresh_Minute() on every subscribed component
+  /** \brief Calls report() on every subscribed component */
+  void runReport();
+
+  /** \brief Calls refresh_Sec() on every subscribed component */
+  void run1sec();
+
+  /** \brief Calls refresh_FiveSec() on every subscribed component */
+  void run5sec();
+
+  /** \brief Calls refresh_Minute() on every subscribed component */
+  void run1min();
 
   /** \name Queue subscriptions
    *  A component can be added to every queue it needs. When a queue is full an error is logged and the component is not added.
@@ -50,7 +57,9 @@ public:
   /** \} */
 
   Sound *SoundFeedback = nullptr; ///< Set by the Sound component, stays nullptr without one
-  Sound *getSoundObject();        ///< Returns the Sound component, nullptr without one
+
+  /** \brief Returns the Sound component, or nullptr without one */
+  Sound *getSoundObject();
 
   bool *SerialReportDate = nullptr;         ///< Report the current time to the Serial output
   bool *SerialReportMemory = nullptr;       ///< Report the remaining free memory to the Serial output

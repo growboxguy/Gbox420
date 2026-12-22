@@ -68,14 +68,16 @@ __attribute__((unused)) static const __FlashStringHelper *toText_hempySequenceID
 struct __attribute__((packed)) HempyCommonTemplate
 {
    HempyMessages SequenceID; ///< Identifies the message type
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the common message header
+    *  \param SequenceID Identifies the message type */
    HempyCommonTemplate(HempyMessages SequenceID) : SequenceID(SequenceID) {}
 };
 
 /** \brief Module-level command: syncs the time and the logging settings (sequence ID: HempyModuleCommand1) */
 struct __attribute__((packed)) HempyModuleCommand : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs a module-level command
+    *  \param SequenceID Identifies the message type */
    HempyModuleCommand(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    time_t Time = 0;                         ///< Current time of the Main module
    bool Debug = true;                       ///< Enable extra log messages
@@ -90,7 +92,8 @@ struct __attribute__((packed)) HempyModuleCommand : HempyCommonTemplate
 /** \brief Module-level response (sequence ID: HempyModuleResponse1) */
 struct __attribute__((packed)) HempyModuleResponse : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs a module-level response
+    *  \param SequenceID Identifies the message type */
    HempyModuleResponse(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    bool Status = false; ///< Module status reported back to the Main module
 };
@@ -98,7 +101,8 @@ struct __attribute__((packed)) HempyModuleResponse : HempyCommonTemplate
 /** \brief First command package of a bucket: pump settings and requests (sequence IDs: HempyBucket1Command1, HempyBucket2Command1) */
 struct __attribute__((packed)) HempyBucketCommand1 : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the first bucket command package
+    *  \param SequenceID Identifies the message type */
    HempyBucketCommand1(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    uint8_t PumpSpeed = 0;        ///< Pump speed setting
    uint16_t PumpTimeOut = 0;     ///< Maximum time the pump is allowed to run
@@ -113,7 +117,8 @@ struct __attribute__((packed)) HempyBucketCommand1 : HempyCommonTemplate
 /** \brief First response package of a bucket: state, confirmations and weights (sequence IDs: HempyBucket1Response1, HempyBucket2Response1) */
 struct __attribute__((packed)) HempyBucketResponse1 : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the first bucket response package
+    *  \param SequenceID Identifies the message type */
    HempyBucketResponse1(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    HempyStates HempyState = HempyStates::DISABLED;     ///< Current state of the bucket
    WaterPumpStates PumpState = WaterPumpStates::DISABLED; ///< Current state of the water pump
@@ -130,7 +135,8 @@ struct __attribute__((packed)) HempyBucketResponse1 : HempyCommonTemplate
 /** \brief Second command package of a bucket: watering targets. Did not fit into HempyBucketCommand1 (sequence IDs: HempyBucket1Command2, HempyBucket2Command2) */
 struct __attribute__((packed)) HempyBucketCommand2 : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the second bucket command package
+    *  \param SequenceID Identifies the message type */
    HempyBucketCommand2(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
    float StartWeight = 0.0;        ///< Bucket weight at which watering starts
    float WateringIncrement = 0.0;  ///< Amount of water added in one watering
@@ -142,7 +148,8 @@ struct __attribute__((packed)) HempyBucketCommand2 : HempyCommonTemplate
 /** \brief Second response package of a bucket. Nothing extra to report (sequence IDs: HempyBucket1Response2, HempyBucket2Response2) */
 struct __attribute__((packed)) HempyBucketResponse2 : HempyCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the second bucket response package
+    *  \param SequenceID Identifies the message type */
    HempyBucketResponse2(HempyMessages SequenceID) : HempyCommonTemplate(SequenceID) {}
 };
 
