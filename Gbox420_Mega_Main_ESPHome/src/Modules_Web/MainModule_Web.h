@@ -69,7 +69,9 @@ public:
    *  \return "1" or "0", stored in ShortMessage */
   char *getDayModeText();
 
-  void runAll(); ///< Refreshes all components and sends their status to the Serial output
+  /** \brief Runs every component refresh once and reports their states
+   *  \details Calls the one-minute, one-second and five-second refresh functions in that order. */
+  void runAll();
 
   /** \brief Waits for the acknowledgement payload of the last wireless write()
    *  \details Replaces a fixed 50 ms delay: usually returns within a millisecond

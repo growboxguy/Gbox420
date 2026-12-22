@@ -30,9 +30,9 @@ extern RF24 Wireless; ///< The nRF24L01+ wireless transceiver, defined in the sk
 class AeroModule : public Module
 {
 public:
-  /** \brief Constructor: creates the components, loads the stored settings and subscribes to the one and five second refresh queues
+  /** \brief Constructor: creates the components and subscribes to the one and five second refresh queues
    *  \param Name            Name of the object, stored in flash: F("..")
-   *  \param DefaultSettings Pointer to the stored settings of the module, loaded from the EEPROM. Defined in Settings.h */
+   *  \param DefaultSettings Pointer to the stored serial-reporting settings of the module, loaded from the EEPROM. Defined in Settings.h */
   AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModuleSettings *DefaultSettings);
 
   Sound *Sound1 = nullptr;          ///< Piezo speaker - sound feedback
@@ -54,7 +54,7 @@ public:
    *  \return true when the last command of the exchange was received, false otherwise */
   bool processCommand(void *ReceivedCommand);
 
-  /** \brief Updates the status values in the responses sent to the Main module */
+  /** \brief Updates the state and sensor values in the first Aeroponics response sent to the Main module */
   void updateResponse();
 
   /** \brief Loads the response that is sent back to the next command into the ACK buffer of the radio

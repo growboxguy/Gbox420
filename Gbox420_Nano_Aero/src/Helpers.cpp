@@ -28,7 +28,7 @@ void appendText(const char *Text)
   strlcat(LongMessage, Text, LongMessageLength);
 }
 
-/** Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow */
+// Unlike snprintf(LongMessage + len, LongMessageLength - len, ..) it can never overflow
 void appendFormat_P(PGM_P Format, ...)
 {
   size_t len = strlen(LongMessage);

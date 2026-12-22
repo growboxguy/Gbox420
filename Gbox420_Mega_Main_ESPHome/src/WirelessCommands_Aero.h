@@ -55,7 +55,8 @@ __attribute__((unused)) static const __FlashStringHelper *toText_aeroSequenceID(
 /** \brief Common header shared between Command and Response packages */
 struct __attribute__((packed)) AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the common message header
+    *  \param SequenceID Identifies the message type */
    AeroCommonTemplate(AeroMessages SequenceID) : SequenceID(SequenceID) {}
    AeroMessages SequenceID; ///< Identifies the message type
 };
@@ -63,7 +64,8 @@ struct __attribute__((packed)) AeroCommonTemplate
 /** \brief Module-level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1) */
 struct __attribute__((packed)) AeroModuleCommand : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs a module-level command
+    *  \param SequenceID Identifies the message type */
    AeroModuleCommand(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    time_t Time = 0;                         ///< Current time of the Main module
    bool Debug = true;                       ///< Enable extra log messages
@@ -78,7 +80,8 @@ struct __attribute__((packed)) AeroModuleCommand : AeroCommonTemplate
 /** \brief Module-level response (sequence ID: AeroModuleResponse1) */
 struct __attribute__((packed)) AeroModuleResponse : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs a module-level response
+    *  \param SequenceID Identifies the message type */
    AeroModuleResponse(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool Status = false; ///< Module status reported back to the Main module
 };
@@ -86,7 +89,8 @@ struct __attribute__((packed)) AeroModuleResponse : AeroCommonTemplate
 /** \brief First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: AeroCommand1) */
 struct __attribute__((packed)) AeroCommand_P1 : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the first command package
+    *  \param SequenceID Identifies the message type */
    AeroCommand_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool DayMode = true;         ///< true - use the day spray interval, false - use the night spray interval
    bool SprayEnabled = false;   ///< Request: enable spraying
@@ -103,7 +107,8 @@ struct __attribute__((packed)) AeroCommand_P1 : AeroCommonTemplate
 /** \brief First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: AeroResponse1) */
 struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the first response package
+    *  \param SequenceID Identifies the message type */
    AeroResponse_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool ConfirmSprayEnabled = false;  ///< The SprayEnabled request was received
    bool ConfirmSprayDisabled = false; ///< The SprayDisabled request was received
@@ -120,7 +125,8 @@ struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
 /** \brief Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2) */
 struct __attribute__((packed)) AeroCommand_P2 : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the second command package
+    *  \param SequenceID Identifies the message type */
    AeroCommand_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool PumpOn = false;              ///< Request: turn the pump on
    bool PumpOff = false;             ///< Request: turn the pump off
@@ -137,7 +143,8 @@ struct __attribute__((packed)) AeroCommand_P2 : AeroCommonTemplate
 /** \brief Second response package of the aeroponics controller: confirmations (sequence ID: AeroResponse2) */
 struct __attribute__((packed)) AeroResponse_P2 : AeroCommonTemplate
 {
-   /** \param SequenceID Identifies the message type */
+   /** \brief Constructs the second response package
+    *  \param SequenceID Identifies the message type */
    AeroResponse_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
    bool ConfirmPumpOn = false;              ///< The PumpOn request was received
    bool ConfirmPumpOff = false;             ///< The PumpOff request was received

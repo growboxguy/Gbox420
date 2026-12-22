@@ -1,6 +1,6 @@
 /*! \file
- *  \brief     Default Settings for each component within the Aeroponics module. Loaded when the Arduino starts.
- *  \details   Settings are stored in EEPROM and kept between reboots. Stored values are updated by the website controls on user interaction.
+ *  \brief     Default settings for each component within the Aeroponics module. Loaded when the Arduino starts.
+ *  \details   Settings are stored in EEPROM and kept between reboots. Changes made through the wireless commands update the in-memory settings but are not automatically saved to EEPROM.
  *  \warning   EEPROM has a write limit of 100,000 cycles. Constantly updating variables inside a loop will wear out the EEPROM memory!
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
@@ -24,12 +24,12 @@ constexpr uint16_t LongMessageLength = 256; ///< Default char* buffer length for
 constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Aeroponics module reports 5 components (Sound, pressure sensor, pump, weight sensor, Aeroponics). Memory intense!
 constexpr uint8_t MovingAverageDepth = 10;  ///< Number of historical readings retained for calculating moving averages. Memory intense!
 
-constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Upper limit of the weight settings. Keep it the same as in the Main module
-constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Upper limit of the weight settings
-constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Upper limit of the small weight settings
-constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the small weight settings
-constexpr float MaxPressureMetric = 12.0f;      ///< (bar) Upper limit of the pressure settings. Keep it the same as in the Main module
-constexpr float MaxPressureImperial = 174.0f;   ///< (psi) Upper limit of the pressure settings
+constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Weight limit constant; currently unused by the Nano components
+constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Weight limit constant; currently unused by the Nano components
+constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Small-weight limit constant; currently unused by the Nano components
+constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Small-weight limit constant; currently unused by the Nano components
+constexpr float MaxPressureMetric = 8.0f;      ///< (bar) Pressure limit constant; currently unused by the Nano components
+constexpr float MaxPressureImperial = 116.0f;   ///< (psi) Pressure limit constant; currently unused by the Nano components
 /** \} */
 
 /** \name Global variables
@@ -42,12 +42,12 @@ extern char ShortMessage[ShortMessageLength]; ///< Temporary storage array for a
 /** \name nRF24L01+ wireless receiver
  *  \{
  */
-constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24l01+ wireless transmitter CSN pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessCEPin = 10;              ///< nRF24l01+ wireless transmitter CE pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessChannel[6] = {"Aero1"};  ///< Unique channel name matching the corresponding AeroModule_Web object definition inside MainModule_Web.cpp
+constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24L01+ wireless transceiver CSN pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessCEPin = 10;              ///< nRF24L01+ wireless transceiver CE pin - Pre-connected on RF-Nano
+constexpr uint8_t WirelessChannel[6] = {"Aero1"};  ///< Unique pipe address matching the corresponding AeroModule object definition in the Main module
 constexpr uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
-constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) Complete single package exchange cycle time limit window (including retries and delays).
-constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no wireless packages arrive from the Main module within this limit, trigger an nRF24L01+ receiver reset sequence.
+constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) Maximum time between received messages during an exchange before the first response is reloaded
+constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no complete message exchange finishes within this limit, trigger an nRF24L01+ receiver reset sequence.
 /** \} */
 
 // SAVED TO EEPROM - Settings struct
@@ -59,20 +59,22 @@ constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no wireless pack
  */
 typedef struct __attribute__((packed))
 {
-  bool Debug = true;  ///< Logs debug messages to serial and web outputs
-  bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default temperature and pressure values below.
+  bool Debug = true;  ///< Logs debug messages to the serial output
+  bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default pressure values below.
 
   /** \brief Aeroponics module default settings */
+  //TODO: Send these values from HA Dashboard
   struct AeroponicsModuleSettings
   {
-    bool SerialReportDate;         ///< Enable/disable printing timestamps to the Serial monitor output
-    bool SerialReportMemory;       ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
-    bool SerialReportJSONFriendly; ///< Enable/disable sending text formatted data streams to the Serial monitor output
-    bool SerialReportJSON;         ///< Enable/disable streaming raw JSON formatted data strings to the Serial monitor output
-    bool SerialReportWireless;     ///< Enable/disable outputting RF transceiver package exchange statistics to the Serial monitor
+    bool SerialReportDate;         ///< Stored serial-reporting option; currently unused by the Nano logging code
+    bool SerialReportMemory;       ///< Stored serial-reporting option; currently unused by the Nano logging code
+    bool SerialReportJSONFriendly; ///< Stored serial-reporting option; currently unused by the Nano logging code
+    bool SerialReportJSON;         ///< Stored serial-reporting option; currently unused by the Nano logging code
+    bool SerialReportWireless;     ///< Enable/disable wireless package exchange logging to the serial output
   };
   struct AeroponicsModuleSettings AeroModule1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true}; ///< Aeroponics module defaults
 
+   //TODO: CheckTankDrainingTimeout
   /** \brief Aeroponics default settings */
   struct AeroponicsSettings
   {
@@ -80,7 +82,7 @@ typedef struct __attribute__((packed))
     float MinPressure;                  ///< (bar/psi) Turn on pump below this pressure
     float MaxPressure;                  ///< (bar/psi) Turn off pump above this pressure
     uint16_t SpraySolenoidClosingDelay; ///< (ms) Time required for the solenoid to close. To avoid draining the tank the bypass valve is not allowed to open until the Spray solenoid is closed
-    uint16_t TankDrainingTimeout;       ///< (sec) How long does it take to fully drain the pressure tank by opening the spray and bypass solenoid at the same time. Not used by the current code: the draining ends at BypassSolenoidMaxOpenTime of the pump
+    uint16_t TankDrainingTimeout;       ///< (sec) Intended draining time; currently unused because draining ends when the pump bypass reaches BypassSolenoidMaxOpenTime
     uint16_t DayInterval;               ///< Spray every X minutes - When the lights are ON
     uint16_t NightInterval;             ///< Spray every X minutes - When the lights are OFF
     uint8_t SpraySolenoidPin;           ///< Relay controlling DC power to the solenoid
@@ -140,7 +142,7 @@ typedef struct __attribute__((packed))
 static_assert(sizeof(Settings) <= E2END + 1, "Settings does not fit into the EEPROM");
 
 /**
-  \brief Store settings in EEPROM - Only updates changed bits
+  \brief Store settings in EEPROM - Only updates changed bytes
   \param ToSave The settings to store
   \attention Use cautiously, EEPROM has a write limit of 100,000 cycles
 */
@@ -148,8 +150,8 @@ void saveSettings(Settings *ToSave);
 
 /**
   \brief Load settings from EEPROM
-  \param ResetEEPROM - Force loading the defaults from the sketch and overwriting the EEPROM with it
-  \return Pointer to the Settings object
+  \param ResetEEPROM Force loading the defaults from the sketch and overwriting the EEPROM with them
+  \return Pointer to a newly allocated Settings object containing the loaded or default settings
 */
 Settings *loadSettings(bool ResetEEPROM = false);
 

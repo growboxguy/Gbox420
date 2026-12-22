@@ -17,7 +17,7 @@ static uint8_t NextSequenceID = AeroMessages::AeroModuleResponse1;              
 static struct AeroModuleResponse AeroModule1ResponseToSend = {AeroMessages::AeroModuleResponse1};    ///< Module response
 static struct AeroResponse_P1 Aero1Response1ToSend = {AeroMessages::AeroResponse1};                  ///< First response: state, sensor readings and confirmations
 static struct AeroResponse_P2 Aero1Response2ToSend = {AeroMessages::AeroResponse2};                  ///< Second response: confirmations
-static struct AeroCommonTemplate AeroResetToSend = {AeroMessages::AeroReset};                        ///< Special response signaling the end of a message exchange to the Transmitter
+static struct AeroCommonTemplate AeroResetToSend = {AeroMessages::AeroReset};                        ///< Reset message structure
 
 AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModuleSettings *DefaultSettings) : Common(Name), Module(Name)
 {
@@ -27,7 +27,7 @@ AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModu
   SerialReportJSON = &DefaultSettings->SerialReportJSON;
   SerialReportWireless = &DefaultSettings->SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // Line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes are written back to ModuleSettings but are not automatically saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
   Pres1 = new PressureSensor(F("Pres1"), this, &ModuleSettings->Pres1);
   Pump1 = new PressurePump(F("Pump1"), this, &ModuleSettings->AeroPump1);
   Weight1 = new WeightSensor(F("Weight1"), this, &ModuleSettings->Weight1);
@@ -171,7 +171,7 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     Aero1->Pump->setPrimingTime(Command->PumpPrimingTime);
     break;
   }
-  case AeroMessages::AeroReset:                       // Used to get all Responses that do not have a corresponding Command
+  case AeroMessages::AeroReset:                       // Start or reset an exchange and preload the first response
     Wireless.flush_tx();                              // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
     Wireless.flush_rx();                              // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     updateAckData(AeroMessages::AeroModuleResponse1); // Load the first response for the next message exchange
@@ -243,7 +243,7 @@ void AeroModule::updateAckData(AeroMessages NewSequenceID)
 {
   NextSequenceID = NewSequenceID; // update the next Message that will be copied to the buffer
 
-  switch (NextSequenceID) // based on the NextSeqenceID load the next response into the Acknowledgement buffer
+  switch (NextSequenceID) // based on the NextSequenceID load the next response into the Acknowledgement buffer
   {
   case AeroMessages::AeroModuleResponse1:
     Wireless.writeAckPayload(1, &AeroModule1ResponseToSend, sizeof(AeroModule1ResponseToSend));
@@ -254,7 +254,7 @@ void AeroModule::updateAckData(AeroMessages NewSequenceID)
   case AeroMessages::AeroResponse2:
     Wireless.writeAckPayload(1, &Aero1Response2ToSend, sizeof(Aero1Response2ToSend));
     break;
-  case AeroMessages::AeroReset: // AeroReset should always be the last element in the enum: Signals to stop the message exchange
+  case AeroMessages::AeroReset: // Reset message type; AeroReset is the last element in AeroMessages
     Wireless.writeAckPayload(1, &AeroResetToSend, sizeof(AeroResetToSend));
     break;
   default:

@@ -22,7 +22,7 @@
   - BYPASSCLOSE: bypass closing, waits BypassSolenoidClosingDelay, then goes to IDLE (or DISABLED)
   - MIX: pump on with the bypass open, mixes the reservoir until PumpTimeOut
 
-  The settings are references to the stored settings: changes are saved to the EEPROM.
+  The settings are references to the stored settings: changes update the in-memory settings but are not automatically saved to the EEPROM.
 */
 class PressurePump : virtual public Common
 {

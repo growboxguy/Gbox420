@@ -1,5 +1,3 @@
-#pragma once
-
 /*! \file
  *  \brief     Default settings for each component within the module. Loaded when the Arduino starts.
  *  \details   Settings are stored in the EEPROM and kept between reboots. Stored values are updated by the commands received from ESPHome.
@@ -12,6 +10,8 @@
  *  \author    GrowBoxGuy
  *  \version   4.20
  */
+
+#pragma once
 
 #include "Arduino.h"
 

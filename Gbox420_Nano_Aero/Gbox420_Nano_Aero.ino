@@ -51,7 +51,7 @@ Thread MinuteThread = Thread();       ///< Triggers run1min()
 StaticThreadController<4> ThreadControl(&TimeCriticalThread, &OneSecThread, &FiveSecThread, &MinuteThread); ///< Checks every thread in loop()
 /** \} */
 
-/** \brief Runs once at startup: loads the settings, sets up the wireless link and creates the Aeroponics module */
+/** \brief Runs once at startup: sets up serial output, the wireless link, threads and the Aeroponics module */
 void setup()
 {
   ArduinoSerial.begin(115200); // Nano console output
@@ -203,7 +203,7 @@ void getWirelessStatus()
 
 /** \brief Syncs the clock with the time sent by the Main module
  *  \details Also the time sync provider of the Time library, called when a new sync is due.
- *  \return The received time, 0 when the latest message is not a module command (no time to sync from) */
+ *  \return The received time, or 0 when the latest message is not a module command or its time is invalid */
 time_t updateTime()
 {
   if (((AeroCommonTemplate *)ReceivedMessage)->SequenceID != AeroMessages::AeroModuleCommand1)

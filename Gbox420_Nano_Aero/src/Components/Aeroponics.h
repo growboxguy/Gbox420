@@ -24,9 +24,10 @@
   - DRAIN: the tank is drained through the spray and bypass solenoids
   - MIX: the reservoir is mixed by the pump
 
-  The settings are references to the stored settings: changes are saved to the EEPROM.
+  The settings are references to the stored settings: changes update the in-memory settings but are not automatically saved to the EEPROM.
   The enabled state (SprayEnabled) is only a local copy: it is not saved, spraying resumes after a reset.
-*/
+  TODO: Find a better way to Auto-save to EEPROM
+  */
 class Aeroponics : public Common
 {
 public:
@@ -183,8 +184,8 @@ private:
   uint16_t &NightInterval;                     ///< Spray every X minutes - With lights OFF
   float &MinPressure;                          ///< Minimum acceptable spray pressure
   float &MaxPressure;                          ///< Maximum allowed pressure
-  float LastSprayPressure = 0;                 ///< Tracks the last pressure reading during a spray cycle
-  bool DayMode = true;                         ///< Switch between Day and Night spray interval and duration.
+  float LastSprayPressure = 0;                 ///< Pressure reading captured at the end of the last spray
+  bool DayMode = true;                         ///< Selects the day or night spray interval
 
   /** \brief Plays the on or off sound, if the module has a Sound component
    *  \param On true - on sound, false - off sound */

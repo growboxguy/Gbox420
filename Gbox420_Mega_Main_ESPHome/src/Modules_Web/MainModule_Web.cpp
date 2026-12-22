@@ -36,8 +36,8 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Relays ESPHome/Home Assistant commands to the Hempy module and receives sensor readings
   AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            // Relays ESPHome/Home Assistant commands to the Aeroponics module and receives sensor readings
   ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); // Relays ESPHome/Home Assistant commands to the Reservoir module and receives sensor readings
-  addToReportQueue(this);                                                                      //< Attach to the report event: When triggered the module reports to the serial output
-  addToRefreshQueue_FiveSec(this);                                                             //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
+  addToReportQueue(this);                                                                      // Attach to the report event: When triggered the module reports to the serial output
+  addToRefreshQueue_FiveSec(this);                                                             // Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToCommandQueue(this);
 }
 

@@ -35,7 +35,7 @@ public:
   bool getState();
 
   /** \brief Gets the pump state as text
-   *  \return "ON" or "OFF", stored in ShortMessage */
+   *  \return "1" or "0", stored in ShortMessage */
   char *getStateText();
 
 protected:

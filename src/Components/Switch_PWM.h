@@ -9,7 +9,7 @@
 
 /**
   \brief PWM-controlled electronic switch like a MOSFET transistor
-  \details The duty cycle (0-100%) is mapped between DutyCycleLowLimit and DutyCycleHighLimit, so the motor never stalls at a very low speed.
+  \details The duty cycle (0-100%) is mapped between DutyCycleLowLimit and DutyCycleHighLimit to limit the output range and avoid very low speeds.
   All settings are references to the stored settings. Changes update the in-memory settings but are not
   automatically saved to the EEPROM.
 */
