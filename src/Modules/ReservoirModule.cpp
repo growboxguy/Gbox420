@@ -26,7 +26,7 @@ ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::Rese
   SerialReportJSON = &DefaultSettings->SerialReportJSON;
   SerialReportWireless = &DefaultSettings->SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // Line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes update the in-memory settings and are saved only when saveSettings() is called. The Sound constructor also sets SoundFeedback, used by the child objects
   DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   WTemp1 = new WaterTempSensor(F("WTemp1"), this, &ModuleSettings->WTemp1);
   PHSen1 = new PHSensor(F("PHSen1"), this, &ModuleSettings->PHSen1);
@@ -37,7 +37,7 @@ ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::Rese
   addToRefreshQueue_FiveSec(this);
   logToSerials(Name, false, 0);
   logToSerials(F("refreshing"), true, 1);
-  run1min(); // Refresh every component once and report their status
+  run1min(); // Refresh every component subscribed to the one-minute queue
   run1sec();
   run5sec();
   logToSerials(F("ReservoirModule initialized"), true, 0);

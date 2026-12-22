@@ -37,7 +37,7 @@ extern char ShortMessage[ShortMessageLength]; ///< Temporary storage array for a
  */
 constexpr uint8_t WirelessCSNPin = 9;              ///< nRF24L01+ wireless transceiver CSN pin - Pre-connected on RF-Nano
 constexpr uint8_t WirelessCEPin = 10;              ///< nRF24L01+ wireless transceiver CE pin - Pre-connected on RF-Nano
-constexpr uint8_t WirelessChannel[6] = {"Res1"};   ///< Unique pipe address matching the corresponding ReservoirModule_Web object definition inside MainModule_Web.cpp
+constexpr uint8_t WirelessChannel[6] = {"Res1"};   ///< Unique pipe address matching the Reservoir module name in the Main module
 constexpr uint8_t WirelessPayloadSize = 32;        ///< Size of the wireless packages exchanged with the Main module. Max 32 bytes are supported on nRF24L01+
 constexpr uint16_t WirelessMessageTimeout = 500;   ///< (ms) If a follow-up command is not received within this limit, drop the stalled exchange and reload the first response.
 constexpr uint16_t WirelessReceiveTimeout = 60000; ///< (ms) If no complete message exchange finishes within this limit, trigger an nRF24L01+ receiver reset sequence.

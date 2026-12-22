@@ -34,7 +34,7 @@ public:
 
   /** \brief Checks if lookupName has the form Name_Command
       \param lookupName Text to check, for example "Lights1_On". Has to start with the component name followed by an underscore
-      \return True on a match. The Command part is copied to ShortMessage (lookupName may safely point into ShortMessage) */
+      \return True on a match. The text after the underscore is copied to ShortMessage (lookupName may safely point into ShortMessage) */
   bool isThisMine(const char *lookupName);
 
   /** \brief Returns "Name text", or "Name_text" with UnderscoreSeparator
