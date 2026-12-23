@@ -26,6 +26,62 @@
           </h1>
 </section>
 <section>
+          <span id="main-module-migration-to-esphome"></span>
+          <h2>
+              <a href="#main-module-migration-to-esphome">
+              </a>
+            Main module migration to ESPHome
+          </h2>
+          <p>
+           The Main module is being migrated from ESP-link to ESPHome. The ESP8266 now runs ESPHome and connects the Main module directly to Home Assistant, which provides the sensors, controls, graphs, and dashboard. ESP-link, MQTT, Node-RED, and the embedded web interface are no longer required.
+          </p>
+          <p>
+           <strong>The migration is still in progress and the guide is not fully migrated yet.</strong> Some sections may be incomplete or describe the older ESP-link setup.
+          </p>
+          <p>
+           The Reservoir, Hempy, and Aeroponics modules must be re-flashed with the latest sketches. The wireless messages have changed, so modules running old firmware will not communicate with the new Main module.
+          </p>
+          <p>
+           Follow the <a href="esphome/esphome_main.html">ESPHome Main module guide</a> and the <a href="home-assistant/dashboards.html">Home Assistant dashboard guide</a> for the current setup.
+          </p>
+          <span id="reduced-flash-and-memory-usage"></span>
+          <h3>
+              <a href="#reduced-flash-and-memory-usage">
+              </a>
+            Reduced flash and memory usage
+          </h3>
+          <p>
+           Flash and memory usage have been reduced across the modules. Current compile statistics:
+          </p>
+          <table>
+            <tr>
+              <th>Module</th>
+              <th>Program storage (flash)</th>
+              <th>Dynamic memory (RAM)</th>
+            </tr>
+            <tr>
+              <td>Hempy</td>
+              <td>23864 bytes (77%) of 30720 bytes</td>
+              <td>996 bytes (48%), leaving 1052 bytes</td>
+            </tr>
+            <tr>
+              <td>Main module (Mega 2560)</td>
+              <td>41494 bytes (16%) of 253952 bytes</td>
+              <td>2533 bytes (30%), leaving 5659 bytes</td>
+            </tr>
+            <tr>
+              <td>Aeroponics</td>
+              <td>25036 bytes (81%) of 30720 bytes</td>
+              <td>1093 bytes (53%), leaving 955 bytes</td>
+            </tr>
+            <tr>
+              <td>Reservoir</td>
+              <td>23580 bytes (76%) of 30720 bytes</td>
+              <td>1044 bytes (50%), leaving 1004 bytes</td>
+            </tr>
+          </table>
+</section>
+<section>
        <span></span>
           <span id="gate-opener-using-esphome-on-a-raspberry-pi-pico-w"></span>
           <h2>
