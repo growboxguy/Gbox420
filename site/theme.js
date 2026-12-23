@@ -109,16 +109,21 @@
 
         var credit = document.createElement('p');
         credit.className = 'footer-credit';
-        credit.appendChild(document.createTextNode('Project by '));
-        var projectLink = document.createElement('a');
-        projectLink.href = 'https://github.com/growboxguy/Gbox420';
-        projectLink.textContent = 'GrowBoxGuy';
-        credit.appendChild(projectLink);
-        credit.appendChild(document.createTextNode(' | '));
+        credit.appendChild(document.createTextNode('Project by GrowBoxGuy | '));
         var homeTextLink = document.createElement('a');
-        homeTextLink.href = homeHref;
+        homeTextLink.href = 'https://growboxguy.github.io/Gbox420';
         homeTextLink.textContent = 'Home';
         credit.appendChild(homeTextLink);
+        credit.appendChild(document.createTextNode(' | '));
+        var githubTextLink = document.createElement('a');
+        githubTextLink.href = 'https://github.com/growboxguy/Gbox420';
+        githubTextLink.textContent = 'GitHub';
+        credit.appendChild(githubTextLink);
+        credit.appendChild(document.createTextNode(' | '));
+        var documentationLink = document.createElement('a');
+        documentationLink.href = 'https://growboxguy.github.io/Gbox420/docs/';
+        documentationLink.textContent = 'Doxygen Code documentation';
+        credit.appendChild(documentationLink);
 
         footer.appendChild(icons);
         footer.appendChild(credit);
