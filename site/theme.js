@@ -34,17 +34,15 @@
             { label: 'Arduino IDE', path: 'arduino/arduinoIDE.html' },
             { label: 'Visual Studio Code', path: 'arduino/visual-studio-code.html' }
         ] },
-        { label: 'ESPHome other', path: 'esphome.html', children: [
-            { label: 'Gate opener', path: 'esphome/esphome_gate.html' },
-            { label: 'Hempy Standalone', path: 'esphome/esphome_hempy.html' },
-            { label: 'Serial Relay', path: 'esphome/esphome_serialrelay.html' }
-        ] },
-        { label: 'ESPHome Main module', path: 'esphome/esphome_main.html' },
         { label: 'Home Assistant', path: 'home-assistant.html', children: [
             { label: 'Installation', path: 'home-assistant/installation.html' },
             { label: 'Add-ons', path: 'home-assistant/add-ons.html' },
             { label: 'Dashboards', path: 'home-assistant/dashboards.html' },
             { label: 'Router', path: 'home-assistant/router.html' }
+        ] },
+        { label: 'LED lights', path: 'lights.html', children: [
+            { label: 'LED strips', path: 'lights/led-strips.html' },
+            { label: 'Simple LED COB', path: 'lights/simple-led-cob.html' }
         ] },
         { label: 'Hempy buckets', path: 'hempy-bucket.html', children: [
             { label: 'Bucket', path: 'hempy-bucket/bucket.html' },
@@ -64,13 +62,14 @@
             { label: 'Tank', path: 'aeroponics/tank.html' },
             { label: 'Tote', path: 'aeroponics/tote.html' }
         ] },
-        { label: 'LED lights', path: 'lights.html', children: [
-            { label: 'LED strips', path: 'lights/led-strips.html' },
-            { label: 'Simple LED COB', path: 'lights/simple-led-cob.html' }
-        ] },
         { label: 'Nutrients', path: 'nutrients.html' },
         { label: 'Power and UPS', path: 'power-and-ups.html' },
-        { label: 'Ventilation', path: 'ventilation.html' }
+        { label: 'Ventilation', path: 'ventilation.html' },
+        { label: 'ESPHome other', path: 'esphome.html', children: [
+            { label: 'Gate opener', path: 'esphome/esphome_gate.html' },
+            { label: 'Hempy Standalone', path: 'esphome/esphome_hempy.html' },
+            { label: 'Serial Relay', path: 'esphome/esphome_serialrelay.html' }
+        ] }
     ];
 
     // Build the search manifest from the navigation so new guides are included

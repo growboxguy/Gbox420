@@ -66,7 +66,7 @@
            page and download the entire project.
           </p>
           <p>
-           The ESP8266 runs ESPHome and exchanges JSON reports and commands with the Mega over Serial0 at 115200 baud. Serial0 is shared with USB: disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch. Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V). See the <a href="../esphome/esphome_main.html">ESPHome Main module guide</a> for wiring and configuration.
+           The ESP8266 runs ESPHome and exchanges JSON reports and commands with the Mega over Serial0 at 115200 baud. Serial0 is shared with USB: disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch. Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V). See the <a href="#esp8266">ESP8266 and ESPHome section</a> for wiring and configuration.
           </p>
 </section>
 <section>
@@ -76,6 +76,36 @@
           </p>
        <div class="toc">
           <ul>
+           <li>
+            <a href="#architecture">
+             ESPHome architecture
+            </a>
+           </li>
+           <li>
+            <a href="#files">
+             Current project files
+            </a>
+           </li>
+           <li>
+            <a href="#esp8266">
+             ESP8266 and ESPHome
+            </a>
+           </li>
+           <li>
+            <a href="#configuration">
+             Installation and configuration
+            </a>
+           </li>
+           <li>
+            <a href="#serial-protocol">
+             Serial protocol
+            </a>
+           </li>
+           <li>
+            <a href="#commands">
+             Commands and reports
+            </a>
+           </li>
            <li>
             <a href="#physical-layout">
              Physical layout
@@ -133,6 +163,137 @@
            </li>
           </ul>
        </div>
+</section>
+<section>
+       <span></span>
+          <h2 id="architecture">
+              <a href="#architecture">
+              </a>
+            Current architecture
+          </h2>
+          <p>
+           The current Gbox420 Main module uses an Arduino Mega 2560 and an ESP8266 running ESPHome. The Mega controls the grow box and wireless modules; ESPHome connects that serial data to Home Assistant. ESP-link, MQTT, Node-RED, and the embedded Gbox420 web interface are no longer used.
+          </p>
+          <pre><code>Home Assistant
+    ^  esphome.gbox_main_json / esphome.gbox_main_message
+    |  esphome.mainesp_send_command
+ESP8266 (ESPHome, mainesp)
+    |  UART, 115200 baud
+Arduino Mega 2560 (Main1)
+    |  nRF24L01+ radio
+Hemp1 (two buckets) | Aero1 | Res1</code></pre>
+          <p>
+           The Mega remains the controller. The ESP8266 does not host the grow-box web UI or process MQTT messages.
+          </p>
+</section>
+<section>
+       <span></span>
+          <h2 id="files">
+              <a href="#files">
+              </a>
+            Current project files
+          </h2>
+          <ul>
+           <li><code>Gbox420_Mega_Main_ESPHome/Gbox420_Mega_Main_ESPHome.ino</code> — Main module sketch</li>
+           <li><code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code> — ESP8266 ESPHome configuration</li>
+           <li><code>Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml</code> — Home Assistant template entities</li>
+           <li><code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code> — Home Assistant dashboard</li>
+           <li><code>Gbox420_Nano_Hempy</code>, <code>Gbox420_Nano_Aero</code>, and <code>Gbox420_Nano_Reservoir</code> — wireless Nano modules</li>
+          </ul>
+          <p>
+           Use the <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main_ESPHome">Main module folder on GitHub</a> for the latest files.
+          </p>
+</section>
+<section>
+       <span></span>
+          <h2 id="esp8266">
+              <a href="#esp8266">
+              </a>
+            ESP8266 and ESPHome
+          </h2>
+          <p>
+           The configuration targets an ESP-12E board. It uses UART GPIO1/GPIO3 at 115200 baud and the ESPHome device name <code>mainesp</code>. The example configuration includes a static IP of <code>192.168.9.40</code>; adjust or remove that block for your network.
+          </p>
+          <p>
+           Create these secrets in your ESPHome <code>secrets.yaml</code>:
+          </p>
+          <ul>
+           <li><code>mainesp_wifi_ssid</code></li>
+           <li><code>mainesp_wifi_password</code></li>
+           <li><code>mainesp_encryption_key</code></li>
+          </ul>
+          <p class="note">
+           The repository also contains <code>ESPHome/mainESP.yaml</code>, an older web-server/telnet configuration. It is not the serial bridge used by the current Main module. Use <code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code>.
+          </p>
+</section>
+<section>
+       <span></span>
+          <h2 id="configuration">
+              <a href="#configuration">
+              </a>
+            Installation and configuration
+          </h2>
+          <ol>
+           <li>Flash <code>ESPHome_MainESP.yaml</code> to the ESP8266 with ESPHome.</li>
+           <li>Upload <code>Gbox420_Mega_Main_ESPHome.ino</code> to the Mega 2560. Disconnect the ESP8266 from Mega RX0/TX0 during upload because Serial0 is shared with USB.</li>
+           <li>Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V).</li>
+           <li>Upload the current Hempy, Aeroponics, and Reservoir sketches to their Nanos. Their radio addresses must be <code>Hemp1</code>, <code>Aero1</code>, and <code>Res1</code>.</li>
+           <li>Configure Home Assistant as described in the <a href="../home-assistant/dashboards.html#gbox420-dashboard">dashboard guide</a>.</li>
+          </ol>
+</section>
+<section>
+       <span></span>
+          <h2 id="serial-protocol">
+              <a href="#serial-protocol">
+              </a>
+            Serial protocol
+          </h2>
+          <p>
+           Messages are printable ASCII, one per line, at 115200 baud.
+          </p>
+          <table>
+           <thead><tr><th>Direction</th><th>Message</th><th>Meaning</th></tr></thead>
+           <tbody>
+            <tr><td>Mega to ESP</td><td><code>{...}</code></td><td>JSON report; ESPHome fires <code>esphome.gbox_main_json</code></td></tr>
+            <tr><td>Mega to ESP</td><td>Other text</td><td>Log message; ESPHome fires <code>esphome.gbox_main_message</code></td></tr>
+            <tr><td>Mega to ESP</td><td><code>Syncing time</code></td><td>Request the current time</td></tr>
+            <tr><td>ESP to Mega</td><td><code>TIME:yyyy:mm:dd:hh:mm:ss</code></td><td>Set the Mega clock</td></tr>
+            <tr><td>ESP to Mega</td><td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td><td>Run a Main module command</td></tr>
+           </tbody>
+          </table>
+          <p>
+           From Home Assistant, call <code>esphome.mainesp_send_command</code> with <code>command</code> and <code>data</code>. For example, <code>command: Lt1_B</code> and <code>data: "75"</code> sets light 1 brightness to 75%.
+          </p>
+</section>
+<section>
+       <span></span>
+          <h2 id="commands">
+              <a href="#commands">
+              </a>
+            Commands and reports
+          </h2>
+          <p>
+           Commands use <code>Name_Command</code> or <code>Name_Command:value</code>. Common examples include <code>Lt1_B:75</code>, <code>FanI_H</code>, <code>Ap1_On</code>, <code>Hemp1_B1On</code>, <code>Aero1_SprayNow</code>, and <code>Res1_T</code>. The <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md#commands">Main module README</a> contains the complete command reference.
+          </p>
+          <p>
+           Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>, <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>, <code>Aero1</code>, and <code>Res1</code>. Home Assistant template entities in <code>configuration_gbox420_main.yaml</code> turn these reports into sensors, numbers, switches, and buttons.
+          </p>
+</section>
+<section>
+       <span></span>
+          <h2 id="related">
+              <a href="#related">
+              </a>
+            Related guides
+          </h2>
+          <ul>
+           <li><a href="#main-module">Main module hardware</a></li>
+           <li><a href="../home-assistant/dashboards.html#gbox420-dashboard">Home Assistant dashboard</a></li>
+           <li><a href="../esphome/esphome_gate.html">Gate opener (stand-alone)</a></li>
+           <li><a href="../esphome/esphome_hempy.html">Hempy Standalone</a></li>
+           <li><a href="../esphome/esphome_serialrelay.html">Serial Relay</a></li>
+          </ul>
+          <p><a href="../index.html">Back to Gbox420 home</a></p>
 </section>
 <section>
        <span></span>

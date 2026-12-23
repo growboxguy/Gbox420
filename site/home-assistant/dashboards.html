@@ -33,7 +33,7 @@
         <h2 id="templates">Template entities</h2>
         <p>Copy <code>configuration_gbox420_main.yaml</code> next to your Home Assistant <code>configuration.yaml</code>. Add the include to the existing <code>template:</code> section; do not create a second top-level <code>template:</code> key:</p>
         <pre><code>template: !include configuration_gbox420_main.yaml</code></pre>
-        <p>Check the configuration and restart Home Assistant. The file creates the Gbox420 entities from the JSON reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the <a href="../esphome/esphome_main.html#configuration">ESPHome Main module guide</a>.</p>
+        <p>Check the configuration and restart Home Assistant. The file creates the Gbox420 entities from the JSON reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the <a href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
 
         <h2 id="logging">Logging</h2>
         <p>ESPHome fires <code>esphome.gbox_main_json</code> for JSON reports and <code>esphome.gbox_main_message</code> for other serial text. The template file uses those events to create the Gbox420 sensors and a <code>Gbox420 Main Message</code> log sensor. The log sensor keeps a short history in its <code>history</code> attribute; it does not require a database or an external logging service.</p>
@@ -45,8 +45,7 @@
 
         <h2 id="related">Related guides</h2>
         <ul>
-            <li><a href="../esphome/esphome_main.html">ESPHome Main module</a></li>
-            <li><a href="../arduino/main-module.html">Main module hardware</a></li>
+            <li><a href="../arduino/main-module.html">Main module: hardware and ESPHome integration</a></li>
             <li><a href="../home-assistant/add-ons.html">Home Assistant add-ons</a></li>
         </ul>
         <p><a href="../index.html">Back to Gbox420 home</a></p>
