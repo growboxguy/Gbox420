@@ -4,44 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gbox420 - Power and UPS</title>
-<style>
-:root { --primary-color:#0366d6; --text-color:#24292e; --muted-color:#6a737d; --border-color:#e1e4e8; --hover-color:#e1e4e8; --bg-color:#fff; --sidebar-bg:#f6f8fa; }
-@media (prefers-color-scheme: dark) {
-    :root { --primary-color:#58a6ff; --text-color:#c9d1d9; --muted-color:#8b949e; --border-color:#30363d; --hover-color:#30363d; --bg-color:#0d1117; --sidebar-bg:#161b22; }
-}
-* { box-sizing:border-box; }
-body { margin:0; font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--text-color); background:var(--bg-color); }
-.container { display:flex; max-width:1280px; margin:0 auto; }
-.sidebar { width:250px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px; background:var(--sidebar-bg); border-right:1px solid var(--border-color); }
-.sidebar h2 { margin:0 0 15px; font-size:18px; }
-.sidebar ul { list-style:none; margin:0; padding:0; }
-.sidebar li { margin-bottom:5px; }
-.sidebar a { display:block; padding:5px 10px; border-radius:6px; color:var(--text-color); text-decoration:none; transition:background-color .2s; }
-.sidebar a:hover { background:var(--hover-color); }
-.sidebar a.active { background:var(--primary-color); color:#fff; }
-.sidebar ul ul { margin-top:5px; padding-left:15px; }
-.sidebar ul ul li { margin-bottom:3px; }
-.sidebar ul ul a { font-size:14px; padding:3px 8px; }
-.main-content { flex:1; max-width:900px; padding:30px 40px; }
-.header { margin-bottom:20px; padding:15px 20px; background:var(--sidebar-bg); border-bottom:1px solid var(--border-color); }
-.header h1 { margin:0; font-size:24px; }
-h2 { margin:24px 0 16px; padding-bottom:.3em; font-size:24px; border-bottom:1px solid var(--border-color); }
-h3 { margin:24px 0 16px; font-size:20px; }
-.main-content a { color:var(--primary-color); text-decoration:none; }
-.main-content a:hover { text-decoration:underline; }
-.main-content img { max-width:100%; height:auto; border:1px solid var(--border-color); border-radius:6px; }
-.gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; align-items:start; margin:16px 0; }
-figure { margin:0; }
-figcaption { font-size:14px; }
-figcaption strong { display:block; font-size:16px; }
-.social { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:40px; }
-.footer { margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color); text-align:center; color:var(--muted-color); font-size:14px; }
-@media (max-width:768px) {
-    .container { flex-direction:column; }
-    .sidebar { width:100%; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border-color); }
-    .main-content { padding:20px; }
-}
-</style>
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
 </head>
