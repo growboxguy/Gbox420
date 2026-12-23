@@ -288,18 +288,38 @@ body .footer {
     color: var(--muted-color);
 }
 
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+}
+
 .theme-toggle {
-    display: block;
-    width: 100%;
-    margin: 0 0 15px;
-    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 6px;
     border: 1px solid var(--border-color);
     border-radius: 6px;
     background-color: var(--bg-color);
     color: var(--text-color);
-    font: inherit;
-    font-size: 14px;
     cursor: pointer;
+}
+
+.theme-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
 }
 
 .theme-toggle:hover {
@@ -309,6 +329,95 @@ body .footer {
 .theme-toggle:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
+}
+
+.site-search {
+    margin: 0 0 15px;
+}
+
+.site-search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 14px;
+}
+
+.site-search-input::placeholder {
+    color: var(--muted-color);
+    opacity: 1;
+}
+
+.site-search-input:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+}
+
+.search-results {
+    max-height: 300px;
+    margin-top: 8px;
+    overflow-y: auto;
+}
+
+.search-results[hidden] {
+    display: none;
+}
+
+.search-status {
+    margin: 0 0 6px;
+    color: var(--muted-color);
+    font-size: 12px;
+}
+
+.search-result-list {
+    display: grid;
+    gap: 4px;
+}
+
+.search-result {
+    display: block;
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.search-result:hover,
+.search-result.active,
+.search-result:focus {
+    background-color: var(--hover-bg);
+    outline: none;
+}
+
+.search-result-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.search-result-snippet {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* One shared footer: separator, icon row, then project credit. */
