@@ -8,7 +8,7 @@ Stand-alone [ESPHome](https://esphome.io) project: a weight-based watering syste
 
 ## Files
 
-- `hempy.yaml` – ESPHome configuration. Uses the external `hempy` component, downloaded from GitHub by default; to modify the watering logic locally, point `external_components` to a local `components` folder (see `../components/hempy`)
+- `hempy.yaml` – ESPHome configuration. Uses the external `hempy` component, downloaded from GitHub by default; to modify the watering logic locally, point `external_components` to the local `components` folder in this folder (`components/hempy`)
 - `hempyAutomation.yaml` – Home Assistant automations for mobile phone + HA system notifications
 - `hempyDashboard.yaml` – Home Assistant dashboard
 - `secrets_hempy.yaml` – Example `secrets.yaml` section

@@ -1,9 +1,8 @@
-# Gbox420 - ESPHome Edition
+# ESPHome other
 
-Welcome to the **ESPHome version** of the Gbox420 project.  
-This is a full rewrite of the original C implementation, designed to run on a Raspberry Pi Pico W (or ESP8266/ESP32) using the [ESPHome](https://esphome.io) platform.<br/>[Project Info & Setup Guide](https://growboxguy.github.io/Gbox420/esphome.html)
+These are stand-alone [ESPHome](https://esphome.io) projects. **None of them are related to the Gbox420 grow box project.**<br/>[Project Info & Setup Guide](https://growboxguy.github.io/Gbox420/esphome.html)
 
-> **Stand-alone projects:** `GateOpener`, `HempyStandalone`, and `SerialRelay` are stand-alone ESPHome projects and are not related to the Gbox420 grow box project.
+> `GateOpener`, `HempyStandalone`, and `SerialRelay` are stand-alone ESPHome projects. The ESPHome Main module is part of Gbox420 (`Gbox420_Mega_Main_ESPHome`) and is documented separately.
 
 ## Modules
 
@@ -11,10 +10,6 @@ This is a full rewrite of the original C implementation, designed to run on a Ra
 - **[Hempy Standalone](https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html)** (stand-alone) - Weight-based watering system for Hempy buckets (supports standard non-draining buckets too) with full HA dashboard integration
 - **[Serial Relay](https://growboxguy.github.io/Gbox420/esphome/esphome_serialrelay.html)** (stand-alone) - Serial bridge between a Paradox alarm panel and Home Assistant using [PAI](https://github.com/ParadoxAlarmInterface/pai)
 
-### In Progress / Planned:
-- **Main:** Monitor and control AC power (lights, fans, DC adapters)
-- **Aeroponics:** Manage an aeroponics tote (solenoids, pump, pressure sensor, temp sensor)
-- **Reservoir:** Monitor reservoir weight, pH, TDS, and auto-dosing nutrients
 ## Folder Structure
 
 Each project has its own subfolder with a `README.md`:
@@ -26,19 +21,15 @@ Each project has its own subfolder with a `README.md`:
 - `secrets_gate.yaml` – Gate-specific section for your `secrets.yaml`  
 
 ### `HempyStandalone/` (stand-alone)
-- `hempy.yaml` – ESPHome config for Hempy Standalone (uses external component from `components/hempy` or [GitHub](https://github.com/growboxguy/Gbox420/tree/master/ESPHome/components/hempy))  
+- `hempy.yaml` – ESPHome config for Hempy Standalone (uses external component from `components/hempy` or [GitHub](https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone/components/hempy))  
 - `hempyAutomation.yaml` – Home Assistant automation for mobile phone + HA system notifications  
 - `hempyDashboard.yaml` – Home Assistant dashboard for Hempy Standalone  
 - `secrets_hempy.yaml` – Hempy-specific section for your `secrets.yaml`  
+- `components/hempy/` – Hempy external component (`__init__.py`, `hempy.cpp`, `hempy.h`)  
 
 ### `SerialRelay/` (stand-alone)
 - `serialRelay.yaml` – ESPHome config for Serial relay between Paradox alarm panel and Home Assistant - Paradox Alarm Interface  
 - `secrets_serialRelay.yaml` – Serial relay section for your `secrets.yaml`  
-
-### `components/hempy/`
-- `components/hempy/__init__.py` – Maps ESPHome YAML config to C++ logic  
-- `components/hempy/hempy.cpp` – Watering logic (C++)  
-- `components/hempy/hempy.h` – Header file  
 
 ---
 
