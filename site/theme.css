@@ -75,3 +75,70 @@ body .footer {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
 }
+
+/* One shared footer: separator, icon row, then project credit. */
+.site-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer-icons {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 40px));
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 352px;
+    margin: 0 auto 16px;
+}
+
+.footer-icons a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.footer-icons img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+}
+
+.footer-credit {
+    margin: 0;
+}
+
+.footer-credit a {
+    color: var(--primary-color);
+}
+
+/* Hide the exported footer until the shared footer has been inserted. */
+section[id="h.55e0e573797fc5f2_0"],
+body > .container > main > .footer {
+    display: none;
+}
+
+.toc ul {
+    margin: 0 0 16px;
+    padding-left: 2em;
+    list-style: disc;
+}
+
+.toc li {
+    margin-bottom: 0.25em;
+}
+
+@media (max-width: 600px) {
+    .footer-icons {
+        gap: 8px;
+    }
+}

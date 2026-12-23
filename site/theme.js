@@ -70,10 +70,70 @@
         updateButton();
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', createToggle);
-    } else {
+    function createFooter() {
+        var main = document.querySelector('main.main-content');
+        if (!main || main.querySelector('.site-footer')) {
+            return;
+        }
+
+        var homeLink = document.querySelector('.sidebar a[href$="index.html"]');
+        var homeHref = homeLink ? homeLink.getAttribute('href') : 'index.html';
+        var imagePrefix = homeHref.slice(0, -'index.html'.length);
+        var footer = document.createElement('footer');
+        footer.className = 'site-footer';
+
+        var icons = document.createElement('nav');
+        icons.className = 'footer-icons';
+        icons.setAttribute('aria-label', 'Project links');
+        var links = [
+            ['https://www.facebook.com/Gbox420-1495966037151416/', 'Facebook', '28-why-did-i-write-this-guide-56692cf4.png'],
+            ['https://github.com/growboxguy/Gbox420', 'GitHub', '29-why-did-i-write-this-guide-5c596ed0.png'],
+            ['https://www.patreon.com/growboxguy', 'Patreon', '30-why-did-i-write-this-guide-18e43503.png'],
+            ['https://twitter.com/growboxguy', 'Twitter', '31-why-did-i-write-this-guide-eda197d5.png'],
+            ['https://www.tumblr.com/blog/growboxguy', 'Tumblr', '32-why-did-i-write-this-guide-529a06d2.png'],
+            ['mailto:GrowBoxGuy@gmail.com', 'Email', '33-why-did-i-write-this-guide-523ccbd4.png'],
+            [homeHref, 'Home', '34-why-did-i-write-this-guide-ab0962d3.png']
+        ];
+        links.forEach(function (link) {
+            var anchor = document.createElement('a');
+            anchor.href = link[0];
+            anchor.setAttribute('aria-label', link[1]);
+            var image = document.createElement('img');
+            image.src = imagePrefix + 'images/home/' + link[2];
+            image.alt = link[1];
+            image.width = 40;
+            image.height = 40;
+            anchor.appendChild(image);
+            icons.appendChild(anchor);
+        });
+
+        var credit = document.createElement('p');
+        credit.className = 'footer-credit';
+        credit.appendChild(document.createTextNode('Project by '));
+        var projectLink = document.createElement('a');
+        projectLink.href = 'https://github.com/growboxguy/Gbox420';
+        projectLink.textContent = 'GrowBoxGuy';
+        credit.appendChild(projectLink);
+        credit.appendChild(document.createTextNode(' | '));
+        var homeTextLink = document.createElement('a');
+        homeTextLink.href = homeHref;
+        homeTextLink.textContent = 'Home';
+        credit.appendChild(homeTextLink);
+
+        footer.appendChild(icons);
+        footer.appendChild(credit);
+        main.appendChild(footer);
+    }
+
+    function initializePage() {
         createToggle();
+        createFooter();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializePage);
+    } else {
+        initializePage();
     }
 
     function handleSystemChange() {
