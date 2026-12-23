@@ -5,6 +5,7 @@
     var root = document.documentElement;
     var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     var button = null;
+    var navToggle = null;
     var scriptElement = document.currentScript || document.querySelector('script[src$="theme.js"]');
     var scriptSource = scriptElement ? scriptElement.src : '';
     var scriptIndex = scriptSource.lastIndexOf('theme.js');
@@ -133,6 +134,7 @@
         if (oldNavigation) oldNavigation.remove();
         var navigationElement = document.createElement('nav');
         navigationElement.className = 'sidebar-nav';
+        navigationElement.id = 'sidebar-nav';
         navigationElement.setAttribute('aria-label', 'Main navigation');
         var list = document.createElement('ul');
         navigation.forEach(function (item) {
@@ -490,6 +492,7 @@
 
     var sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     var moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+    var menuIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
     function updateButton() {
         if (!button) {
@@ -532,13 +535,30 @@
         heading.parentNode.insertBefore(header, heading);
         header.appendChild(heading);
 
+        var controls = document.createElement('div');
+        controls.className = 'sidebar-controls';
+
+        navToggle = document.createElement('button');
+        navToggle.type = 'button';
+        navToggle.className = 'nav-toggle';
+        navToggle.innerHTML = menuIcon;
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-controls', 'sidebar-nav');
+        navToggle.setAttribute('aria-label', 'Toggle navigation menu');
+        navToggle.addEventListener('click', function () {
+            var open = sidebar.classList.toggle('nav-open');
+            navToggle.setAttribute('aria-expanded', String(open));
+        });
+        controls.appendChild(navToggle);
+
         button = document.createElement('button');
         button.type = 'button';
         button.className = 'theme-toggle';
         button.addEventListener('click', function () {
             setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
         });
-        header.appendChild(button);
+        controls.appendChild(button);
+        header.appendChild(controls);
 
         createSearch(sidebar);
         updateButton();
