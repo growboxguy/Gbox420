@@ -28,7 +28,6 @@
         { label: 'Grow tent', path: 'box.html' },
         { label: 'Arduino automation', path: 'arduino.html', children: [
             { label: 'Main module', path: 'arduino/main-module.html' },
-            { label: 'Main module extension', path: 'arduino/dc-side.html' },
             { label: 'Reservoir module', path: 'arduino/reservoir-module.html' },
             { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
             { label: 'Aeroponics module', path: 'aeroponics/aero-module.html' },

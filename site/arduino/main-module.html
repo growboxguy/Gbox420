@@ -122,6 +122,11 @@
             </a>
            </li>
            <li>
+            <a href="#internal-sensor-box">
+             Internal sensor box
+            </a>
+           </li>
+           <li>
             <a href="#wireless-transceiver">
              Wireless transceiver
             </a>
@@ -605,6 +610,45 @@
 </section>
 <section>
        <span></span>
+          <span id="test-dimmingpwm-sketch"></span>
+          <h3>
+              <a href="#test-dimmingpwm-sketch">
+              </a>
+            <a href="https://docs.google.com/uc?export=download&amp;id=1sRaG06glhO5VlZJ06V1sdYliIAE6heyM">
+             Test-DimmingPWM sketch
+            </a>
+          </h3>
+</section>
+<section>
+       <span></span>
+          <p>
+           <strong>
+            Expected test result:
+           </strong>
+           LED brightness cycles between 8% and 100%, pausing for 10 seconds on Max and Min values.
+          </p>
+          <p>
+           Using an LM393 light sensor I have taken measurements every 10% over the course of 6 full loops, as the graph shows the light intensity was pretty consistent at the different dimming stages. At 100% output the Arduino PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+ voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Meanwell does not recommend dimming below 6%, this is the reason the duty cycle is maxed out at 92% on the Arduino side providing dimming to 8%.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/51-test-dimmingpwm-sketch-e6d4b854.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/52-test-dimmingpwm-sketch-e047d828.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/53-test-dimmingpwm-sketch-f5584537.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           Fun fact: The photo where the light looks stronger is the fully dimmed state, the camera could not handle the maximum brightness
+          </p>
+</section>
+<section>
+       <span></span>
           <span id="power-sensor"></span>
           <h1>
               <a href="#power-sensor">
@@ -932,6 +976,322 @@
             Amazon.de
            </a>
           </p>
+</section>
+<section>
+       <span></span>
+          <span id="internal-sensor-box"></span>
+          <h1>
+              <a href="#internal-sensor-box">
+              </a>
+            Internal sensor box
+          </h1>
+</section>
+<section>
+       <span></span>
+          <p>
+           In an attempt to keep the wiring modular I have used UTP cables to connect remote sensors back to the Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these containers are cheap, pretty easy to work with and come in various sizes,  you just need a large enough box to fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as common power lines (VCC,GND) and 6 can act as data lines. In the first box I`m going to place the DHT and a Light sensor, later on there will be a second box that will house the water level, water temperature and pressure sensors.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/13-internal-sensor-box-9011d362.png"/>
+       <span></span>
+          <p>
+           <strong>
+            RJ45 keystone jack
+           </strong>
+          </p>
+          <p>
+           2pcs
+          </p>
+          <p>
+           8 punch down
+          </p>
+          <p>
+           connectors
+          </p>
+          <p>
+           <strong>
+            Plastic container
+           </strong>
+          </p>
+          <p>
+           300 - 350ml
+          </p>
+          <p>
+           <strong>
+            Velcro tape
+           </strong>
+          </p>
+          <p>
+           Self adhesive
+          </p>
+          <p>
+           <strong>
+            UTP cable
+           </strong>
+          </p>
+          <p>
+           CAT5 or CAT6
+          </p>
+          <p>
+           <strong>
+            Jumper wires
+           </strong>
+          </p>
+          <p>
+           10 cm / 4 inch
+          </p>
+          <p>
+           1set of 120 cables
+          </p>
+          <p>
+           Male to male
+          </p>
+          <p>
+           Male to female
+          </p>
+          <p>
+           Female to female
+          </p>
+       <span></span>
+          <p>
+           <a href="https://www.amazon.com/TENINYU-Keystone-Connector-Adapter-Compatible/dp/B071X9LZZK/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=82b63afecb129eb86216e68944bf469d&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/RDEXP-Kupplung-Keystone-Adapter-Ethernet/dp/B016UBPAWU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1546551138&amp;sr=8-11&amp;keywords=rj45+keystone+jack&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2b85258501d9b3b2b85f2fa1e4fa30e&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.com/Fit-Fresh-Container-BPA-Free-Containers/dp/B00KRBM9RE/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6619b58ede00f96d67a66cdbc8de3d5e&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p id="amazon-com">
+           <a href="https://www.amazon.com/Strenco-Adhesive-Sticky-Fabric-Fastener/dp/B00H3REJ9G/ref=as_li_ss_tl?keywords=velcro+tape&amp;qid=1552137629&amp;s=gateway&amp;sr=8-42&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=66459e7b9fce54d1eff64adad6c0f5f4&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/VELCRO-Strips-schwarz-Klettband-Aufkleben/dp/B001786DAK/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552137353&amp;sr=8-13&amp;keywords=velcro+tape&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=7689a9f9f722b3486f13f6bf620ce206&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.com/InstallerParts-Ethernet-Cable-CAT6-Booted/dp/B01DEX5KD6/ref=as_li_ss_tl?keywords=utp+cable+12ft&amp;qid=1552063039&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=30a69cb07fda9b0a3795efc1b8523417&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/1aTTack-81211-Netzwerkkabel-Patchkabel-Ethernetkabel/dp/B004WCKWTQ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552063570&amp;sr=8-34-spons&amp;keywords=utp+cable+3m&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0831e950db5f2fe32b2406253b8747ae&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.com/GenBasic-Female-Solderless-Breadboard-Prototyping/dp/B07842993V/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120&amp;qid=1552130375&amp;s=gateway&amp;sr=8-5&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=db0307cddd76fef99a713daf3fa96032&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/Almencla-Steckbrett-Jumper-Mehrfarbig-Arduino/dp/B07MM2FC4L/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552130902&amp;sr=8-3&amp;keywords=jumper+wire+120+10&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=963d7b639c7a11c5360848ec09410d37&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="http://s.click.aliexpress.com/e/brR7esUo">
+            AliExpress
+           </a>
+          </p>
+          <p>
+           30cm:
+          </p>
+          <p>
+           <a href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/haljia-120-30-Stecker-Breadboard-Wires-Bandkabel/dp/B06W9HL7LB/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552131894&amp;sr=8-4&amp;keywords=jumper+wire+30cm&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=8f1caf51dcb48495ce41fc488df7518d&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/14-internal-sensor-box-b0f82300.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/15-internal-sensor-box-592e0e7c.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/16-internal-sensor-box-baf808da.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/17-internal-sensor-box-c3c88a2a.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/18-internal-sensor-box-bc4d46fd.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/19-internal-sensor-box-8cd6db5b.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           First we need to prepare the plastic container by:
+          </p>
+</section>
+<section>
+       <span></span>
+          <ul>
+           <ul>
+            <li>
+             Drilling ventilation holes for the DHT sensor
+            </li>
+            <li>
+             Drilling a 5 mm - 3/16 Inch diameter hole for the light sensor
+            </li>
+            <li>
+             Cutting a rectangle for the UTP connector
+            </li>
+           </ul>
+          </ul>
+</section>
+<section>
+       <span></span>
+          <p>
+           Besides using a drill, an old soldering iron or a heated up nail could be used to melt the ventilation holes, just make sure to do this in a well ventilated area as plastic fumes are definitely not healthy. For the light sensor make the hole on the downwards facing side of the sensor box, the photo sensor will be poking out here directed towards the lights.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/20-internal-sensor-box-74f8a5f8.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/21-internal-sensor-box-85012862.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           Second step was to prepare the plastic box by cutting a rectangle outlet for the RJ45 connector, for this I used a sharp utility knife, running the blade multiple times along the edges to cut the wall through. Be careful not to apply too much pressure to avoid cracking the plastic like I did.. Heating up the blade would probably ease cutting the plastic. Once you have the hole ready you need to cut off the latch on the bottom side of the keystone jack to allow it to fit through the hole.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/22-internal-sensor-box-6bd8c900.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/23-internal-sensor-box-0d467d5c.png"/>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/24-internal-sensor-box-07fd24e1.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           Bypass capacitors were added between the 5V power input and ground pins to compensate for the internal resistance/inductance of the UTP cable. (Here is an excellent
+           <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
+            video from EEVblog
+           </a>
+           that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor`s power needs as long they support 5V voltage or above.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/25-internal-sensor-box-0b5d6c05.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/26-internal-sensor-box-4e23fef7.png"/>
+       <span></span>
+          <p>
+           <strong>
+            Electrolytic capacitor
+           </strong>
+          </p>
+          <p>
+           470uF - 2200uF
+          </p>
+          <p>
+           16V or above
+          </p>
+          <p>
+           <strong>
+            Ceramic capacitor
+           </strong>
+          </p>
+          <p>
+           470pF - 100nF
+          </p>
+          <p>
+           16V or above
+          </p>
+       <span></span>
+          <p>
+           <a href="https://www.amazon.com/Aluminium-Electrolytic-Capacitor-Chargers-Electronic/dp/B01G2XZC56/ref=sr_1_1?crid=3RRAQUATHF84Q&amp;keywords=electrolytic+capacitor+assortment&amp;qid=1552133806&amp;s=gateway&amp;sprefix=capacitor+electrolytic+a%2Caps%2C252&amp;sr=8-1">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/Foxnovo-Elektrolytkondensatoren-Sortiment-2200uF-schwarz/dp/B01B7JND8I/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135081&amp;sr=8-52-spons&amp;keywords=Elektrolytkondensatoren+sortiment&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=82a1035ac740f450b62564b0bfebcb40&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="http://s.click.aliexpress.com/e/bxkFY1EY">
+            AliExpress
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.com/1pf-100nf-30value-Capacitor-Assorted-Assortment/dp/B00XT0P5YY/ref=as_li_ss_tl?crid=1AWORJRMVZ58A&amp;keywords=ceramic+capacitor+kit&amp;qid=1552135378&amp;s=gateway&amp;sprefix=ceramic+capa,aps,398&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=aae5878d18ec2a859c1f5a3d61011335&amp;language=en_US">
+            Amazon.com
+           </a>
+          </p>
+          <p>
+           <a href="https://www.amazon.de/Generic-Keramikkondensator-sortierten-Sortiment-Set%EF%BC%881pf-100nf/dp/B00W2VV4LO/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135925&amp;sr=8-1&amp;keywords=kondensator+set+ceramic&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4ef44c7495f10c806b5fdea7e65097c8&amp;language=de_DE">
+            Amazon.de
+           </a>
+          </p>
+          <p>
+           <a href="http://s.click.aliexpress.com/e/snfDdsM">
+            AliExpress
+           </a>
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/27-internal-sensor-box-3aa4df51.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/28-internal-sensor-box-4358f6f6.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/29-internal-sensor-box-3a60d04e.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           Shorten the legs of the capacitors and using a flat head screwdriver push the ceramic and electrolytic (polarized!) capacitor legs into the UTP keystone jack connectors, then place the jumper wires on top. You only need to put bypass capacitors on the sensor side of the UTP cable, the other end can connect directly to the Arduino power lines. Use short 10cm / 4inch jumper wires to connect the sensors, choose male or female cable connectors depending on the sensor pins. When the jumper cables are pushed into the UTP keystone connectors the small blades inside the connector cut into the insulating plastic of the cable and make electrical contact with the wire inside. Once the cable is fitted it is hard to remove it without damaging the internal wires.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/30-internal-sensor-box-d963148a.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/31-internal-sensor-box-e0130879.png"/>
+</section>
+<section>
+       <span></span>
+          <p>
+           When the wiring is complete place the sensors into the plastic container, use a small blob of hot glue to keep them in place if needed. Mount the sensor box inside the grow box using self adhesive velcro tape.
+          </p>
+</section>
+<section>
+       <span></span>
+           <img src="../images/arduino/dc-side/32-internal-sensor-box-d2e12f42.png"/>
+       <span></span>
+           <img src="../images/arduino/dc-side/33-internal-sensor-box-0237367e.png"/>
 </section>
 <section>
        <span></span>
