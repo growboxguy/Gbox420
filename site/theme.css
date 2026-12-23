@@ -624,3 +624,8 @@ figcaption strong {
 .sidebar {
     overflow-wrap: anywhere;
 }
+
+/* Glow the footer icons in both light and dark mode. */
+.footer-icons img {
+    filter: drop-shadow(0 0 2px var(--primary-color)) drop-shadow(0 0 5px var(--primary-color));
+}
