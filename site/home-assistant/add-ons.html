@@ -1379,7 +1379,7 @@ body {
         <div>
          <div>
           <p>
-           Verifing the Domain name -
+           Verifying the Domain name -
            <a href="https://whatismyipaddress.com/">
             Public IP
            </a>
@@ -1965,14 +1965,14 @@ body {
           <ul>
            <li>
             <p>
-             DNS rewrite feature: Using Home Assistance - AdGuard DNS server,  nslookup &lt;YOURDOMAIN&gt;.duckdns.org 192.168.9.100
+             DNS rewrite feature: Using Home Assistant - AdGuard DNS server,  nslookup &lt;YOURDOMAIN&gt;.duckdns.org 192.168.9.100
              <br/>
              Should return the local IP address of Home Assistant.
             </p>
            </li>
            <li>
             <p>
-             General DNS lookup: Using Home Assistance - AdGuard DNS server, nslookup google.com 192.168.9.100
+             General DNS lookup: Using Home Assistant - AdGuard DNS server, nslookup google.com 192.168.9.100
              <br/>
              Should return the IPv4 and IPv6 addresses of a random Google server.
             </p>
@@ -2483,7 +2483,7 @@ body {
            <a href="https://play.google.com/store/apps/details?id=com.wireguard.android">
             WireGuard from Google Play
            </a>
-           and add a tunnel by scanning the QR code generated in the previous step. After naming the tunnel tap the new VPN entry and connect to the VPN using the top right slider. Verify the connection was by observing the RX and TX counters under the Transfer section, they should slowly increase. If only the TX (transfer) counter is increasing the VPN server is not accessible / refused the connection.
+           and add a tunnel by scanning the QR code generated in the previous step. After naming the tunnel tap the new VPN entry and connect to the VPN using the top right slider. Verify the connection by observing the RX and TX counters under the Transfer section. They should slowly increase. If only the TX (transfer) counter is increasing the VPN server is not accessible / refused the connection.
           </p>
          </div>
         </div>
@@ -2567,7 +2567,7 @@ body {
         <div>
          <div>
           <p>
-           The last step is securing the setup by generating new public and private keys in the Arduino app and storing the new public key in Home Assistant's
+           The last step is securing the setup by generating new public and private keys in the WireGuard app and storing the new public key in Home Assistant's
            <a href="add-ons.html#h.xpbq7ukzrfwz">
             secrets.yaml file
            </a>
@@ -3348,7 +3348,7 @@ body {
         <div>
          <div>
           <p>
-           After installing Node-RED switch to the Configuration tab and fill the credential_secret, used for encrypting sensitive data withing Node-RED:
+           After installing Node-RED switch to the Configuration tab and fill the credential_secret, used for encrypting sensitive data within Node-RED:
           </p>
          </div>
         </div>
@@ -3742,7 +3742,7 @@ body {
         <div>
          <div>
           <p>
-           Head over the the InfluxDB - InfluxDB admin - Databases and click + Create Database. Name the database: homeassistant
+           Head over to the InfluxDB - InfluxDB admin - Databases and click + Create Database. Name the database: homeassistant
           </p>
          </div>
         </div>
@@ -3793,7 +3793,7 @@ body {
            as InfluxDBhomeassistant.
           </p>
           <p>
-           The last step is connecting Home Assistance to InfluxDB. To do this open the Visual Studio add-on  and load the /config/configuration.yaml file and add after the last row:
+           The last step is connecting Home Assistant to InfluxDB. To do this open the Visual Studio add-on  and load the /config/configuration.yaml file and add after the last row:
           </p>
           <p>
            #InfluxDB database
@@ -4159,7 +4159,7 @@ body {
            <a href="https://github.com/hassio-addons/addon-ssh">
             SSH &amp; Web Terminal
            </a>
-           allows you to log in to your Home Assistant instance using SSH or by using the built-in Web Terminal. It gives access to the operating system tools and hardware of your system. This is an optional component, mostly needed if you run Home Assistance OS directly on a device as the primary operating system.
+           allows you to log in to your Home Assistant instance using SSH or by using the built-in Web Terminal. It gives access to the operating system tools and hardware of your system. This is an optional component, mostly needed if you run Home Assistant OS directly on a device as the primary operating system.
           </p>
           <p>
            Install the add-on from Supervisor - Add-on Store:
@@ -4210,7 +4210,7 @@ body {
            <a href="add-ons.html#h.xpbq7ukzrfwz">
             secrets.yaml file
            </a>
-           entry with your Home Assistance login password and call it TerminalAccess. On the Add-on's Configuration tab set the username and password attributes, and Start the add-on from the Info tab.
+           entry with your Home Assistant login password and call it TerminalAccess. On the Add-on's Configuration tab set the username and password attributes, and Start the add-on from the Info tab.
           </p>
          </div>
         </div>
@@ -4256,7 +4256,7 @@ body {
           <p>
            You can also use SSH or
            <a href="https://www.putty.org/">
-            Putty
+            PuTTY
            </a>
            to open a session with Home Assistant OS:
           </p>
@@ -4408,7 +4408,7 @@ body {
         <div>
          <div>
           <p>
-           Temporary set the log_level: debug  to capture detailed connection attempts. Save the changes and Restart the Add-on. The authorization_keys attribute should get auto-formatted:
+           Temporarily set the log_level: debug  to capture detailed connection attempts. Save the changes and Restart the Add-on. The authorized_keys attribute should get auto-formatted:
           </p>
          </div>
         </div>
