@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Hempy</title>
+    <title>Gbox420 - Hempy Standalone</title>
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
@@ -14,21 +14,15 @@
         </aside>
         <main class="main-content">
             <div class="header">
-                <h1>Hempy</h1>
+                <h1>Hempy Standalone</h1>
             </div>
-            <section>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/01-esphome-esphome_hempy-dd3f0905.png"/>
-       <span></span>
-          <p>
-           This section is under development
-           <br/>
-           GitHub :
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
-            https://github.com/growboxguy/Gbox420/tree/master/ESPHome
-           </a>
-          </p>
-</section>
+            <p>
+                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
+                <br/>GitHub :
+                <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
+                 https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
+                </a>
+            </p>
 <section>
        <span></span>
           <span id="raspberry-pi-pico-w-hempy-module"></span>
@@ -241,8 +235,8 @@
            <li>
             <p>
              Switch to YAML mode and paste the YAML code below:
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyAutomation.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyAutomation.yaml
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml">
+              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml
              </a>
             </p>
            </li>
@@ -325,8 +319,8 @@
            <li>
             <p>
              Paste the contents from
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyDashboard.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/hempyDashboard.yaml
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml">
+              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml
              </a>
             </p>
            </li>
@@ -470,6 +464,64 @@
            <img src="../images/esphome/esphome_hempy/11-hempy-dashboard-5e6d76e6.png"/>
 </section>
 <section>
+          <span id="installing-esphome-add-on"></span>
+          <h1>
+              <a href="#installing-esphome-add-on">
+              </a>
+            Installing ESPHome as a Home Assistant add-on
+          </h1>
+          <p>
+           If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
+          </p>
+          <ol>
+           <li>
+            <p>
+             In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
+            </p>
+           </li>
+           <li>
+            <p>
+             Find and install the <strong>ESPHome</strong> add-on, then start it.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>Open web UI</strong> to open the ESPHome dashboard.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempy.yaml">
+              hempy.yaml
+             </a>
+             .
+            </p>
+           </li>
+           <li>
+            <p>
+             Open the secrets editor (top right corner) and paste the contents of
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
+              secrets_hempy.yaml
+             </a>
+             , then update your WiFi credentials and passwords.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>Install</strong> to compile and upload the firmware. The compiler will download the Hempy component from GitHub automatically. For the first upload to a Pico W, use the USB method described below; later updates can be uploaded over the air (OTA).
+            </p>
+           </li>
+          </ol>
+          <p>
+           More information:
+           <a href="https://esphome.io/guides/getting_started_hassio.html">
+            Home Assistant and ESPHome
+           </a>
+           .
+          </p>
+</section>
+<section>
        <span></span>
           <span id="freshly-compiled"></span>
           <h1>
@@ -528,7 +580,7 @@
           </p>
           <p>
            Rename
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/secrets_hempy.yaml">
+           <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
             secrets_hempy.yaml
            </a>
            to secrets.yaml (or merge into existing secrets.yaml) and update WiFi SSID,  WiFi password, Encryption key, and OTA passwords.
@@ -540,8 +592,8 @@
            <li>
             <p>
              In a terminal open the folder where you have downloaded
-             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
-              https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
+              https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
              </a>
             </p>
            </li>

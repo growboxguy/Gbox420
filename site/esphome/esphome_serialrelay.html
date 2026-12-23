@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Serial Relay</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js"></script>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1>Serial Relay</h1>
+            </div>
+            <p>
+                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
+                <br/>GitHub :
+                <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay">
+                 https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
+                </a>
+            </p>
+            <section>
+                <span id="serial-relay"></span>
+                <h1>
+                    <a href="#serial-relay"></a>
+                    Serial Relay
+                </h1>
+                <p>
+                    This project is a WiFi serial relay for the
+                    <a href="https://github.com/ParadoxAlarmInterface/pai">Paradox Alarm Interface (PAI)</a>.
+                    It runs on an ESP8266 (Wemos D1 mini Pro) with ESPHome and exposes the UART stream of a Paradox alarm panel over WiFi (TCP port 2323), so PAI in Home Assistant can communicate with the panel.
+                </p>
+                <p>
+                    It uses the
+                    <a href="https://github.com/oxan/esphome-stream-server">esphome-stream-server</a>
+                    external component. The device also exposes two entities to Home Assistant through the ESPHome API:
+                </p>
+                <ul>
+                    <li><code>Connected</code> (binary sensor) – whether a client is connected to the stream server</li>
+                    <li><code>Number of connections</code> (sensor) – the current number of connections</li>
+                </ul>
+                <p>
+                    Here are the 2 key files in the GitHub repo:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                             serialRelay.yaml
+                            </a>
+                            : ESPHome configuration for the serial relay
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                             secrets_serialRelay.yaml
+                            </a>
+                            : Example secrets.yaml section. You can either:
+                        </p>
+                        <ul>
+                            <li>
+                                <p>Append it to your existing ESPHome secrets.yaml, or</p>
+                            </li>
+                            <li>
+                                <p>Rename it to secrets.yaml if this is your first project, and then update the values accordingly.</p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <span id="installing-esphome-add-on"></span>
+                <h1>
+                    <a href="#installing-esphome-add-on"></a>
+                    Installing ESPHome as a Home Assistant add-on
+                </h1>
+                <p>
+                    If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
+                </p>
+                <ol>
+                    <li>
+                        <p>In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.</p>
+                    </li>
+                    <li>
+                        <p>Find and install the <strong>ESPHome</strong> add-on, then start it.</p>
+                    </li>
+                    <li>
+                        <p>Click <strong>Open web UI</strong> to open the ESPHome dashboard.</p>
+                    </li>
+                    <li>
+                        <p>
+                            Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                             serialRelay.yaml
+                            </a>
+                            .
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Open the secrets editor (top right corner) and paste the contents of
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                             secrets_serialRelay.yaml
+                            </a>
+                            , then update your WiFi credentials and passwords.
+                        </p>
+                    </li>
+                    <li>
+                        <p>Click <strong>Install</strong> to compile and upload the firmware.</p>
+                    </li>
+                </ol>
+                <p>
+                    More information:
+                    <a href="https://esphome.io/guides/getting_started_hassio.html">Home Assistant and ESPHome</a>.
+                </p>
+            </section>
+            <section>
+                <span id="building-esphome-image"></span>
+                <h1>
+                    <a href="#building-esphome-image"></a>
+                    Building ESPHome image
+                </h1>
+                <p>Install Python and ESPHome:</p>
+                <ol>
+                    <li>
+                        <p>
+                            Check if Python is installed:
+                            <br/>
+                            python --version
+                            <br/>
+                            if not: Install it from the
+                            <a href="https://www.python.org/downloads/">Python website</a>
+                            , select "Add Python to PATH" during the installation, and restart once done.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Install ESPHome:
+                            <br/>
+                            pip install esphome
+                        </p>
+                    </li>
+                </ol>
+                <p>Change passwords:</p>
+                <ul>
+                    <li>
+                        <p>
+                            Rename
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                             secrets_serialRelay.yaml
+                            </a>
+                            to secrets.yaml (or merge into existing secrets.yaml)
+                        </p>
+                    </li>
+                    <li>
+                        <p>Update WiFi SSID, WiFi password, Encryption key, and OTA passwords.</p>
+                    </li>
+                </ul>
+                <p>Set static IP (optional):</p>
+                <ul>
+                    <li>
+                        <p>
+                            In
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                             serialRelay.yaml
+                            </a>
+                            under the wifi section uncomment the manual_ip rows to manually specify an IP, subnet, and gateway
+                        </p>
+                    </li>
+                    <li>
+                        <p>If your device already has a different IP address, also uncomment the use_address row.</p>
+                    </li>
+                </ul>
+                <p>Build image:</p>
+                <ol>
+                    <li>
+                        <p>
+                            In a terminal open the folder where you have downloaded
+                            <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay">
+                             https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
+                            </a>
+                            and run the following command:
+                        </p>
+                    </li>
+                </ol>
+                <p>esphome compile serialRelay.yaml</p>
+                <p>Upload the firmware and view the logs:</p>
+                <p>esphome upload serialRelay.yaml</p>
+                <p>esphome logs serialRelay.yaml</p>
+                <p>
+                    Note: By default, the compiler will download the stream server component from the
+                    <a href="https://github.com/oxan/esphome-stream-server">esphome-stream-server GitHub repository</a>.
+                </p>
+            </section>
+            <section>
+                <span id="paradox-alarm-interface"></span>
+                <h1>
+                    <a href="#paradox-alarm-interface"></a>
+                    Paradox Alarm Interface (PAI)
+                </h1>
+                <p>
+                    Once the SerialRelay device is online, configure PAI in Home Assistant to connect to the device's IP address on TCP port 2323 (the port set by <code>stream_server: port:</code> in serialRelay.yaml). The UART stream is then available to PAI just like a direct serial connection.
+                </p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

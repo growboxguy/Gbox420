@@ -37,8 +37,9 @@
         ] },
         { label: 'ESPHome', path: 'esphome.html', children: [
             { label: 'Main module', path: 'esphome/esphome_main.html' },
-            { label: 'ESPHome gate', path: 'esphome/esphome_gate.html' },
-            { label: 'ESPHome hempy', path: 'esphome/esphome_hempy.html' }
+            { label: 'Gate opener', path: 'esphome/esphome_gate.html' },
+            { label: 'Hempy Standalone', path: 'esphome/esphome_hempy.html' },
+            { label: 'Serial Relay', path: 'esphome/esphome_serialrelay.html' }
         ] },
         { label: 'Home Assistant', path: 'home-assistant.html', children: [
             { label: 'Installation', path: 'home-assistant/installation.html' },

@@ -16,18 +16,12 @@
             <div class="header">
                 <h1>Gate opener</h1>
             </div>
-            <section>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/01-esphome-esphome_gate-dd3f0905.png"/>
-       <span></span>
-          <p>
-           This section is under development
-           <br/>
-           GitHub :
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
-            https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+            <p>
+                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
+                 <br>GitHub :<a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener"> https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
            </a>
-          </p>
+            </p>
+            <section>
 </section>
 <section>
        <span></span>
@@ -50,7 +44,7 @@
           <ul>
            <li>
             <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/gate.yaml">
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
               gate.yaml
              </a>
              :  ESPHome configuration for the gate opener
@@ -58,7 +52,7 @@
            </li>
            <li>
             <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/gateDashboard.yaml">
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
               gateDashboard.yaml
              </a>
              : Sample Home Assistant dashboard setup
@@ -66,7 +60,7 @@
            </li>
            <li>
             <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/secrets_gate.yaml">
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
               secrets_gate.yaml
              </a>
              : Example secrets.yaml section. You can either:
@@ -217,8 +211,8 @@
            <li>
             <p>
              Paste the contents from
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/gateDashboard.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/gateDashboard.yaml
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
+              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml
              </a>
             </p>
            </li>
@@ -244,12 +238,70 @@
            <img src="../images/esphome/esphome_gate/09-gate-dashboard-5a23cbd0.png"/>
 </section>
 <section>
+          <span id="installing-esphome-add-on"></span>
+          <h1>
+              <a href="#installing-esphome-add-on">
+              </a>
+            Installing ESPHome as a Home Assistant add-on
+          </h1>
+          <p>
+           If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
+          </p>
+          <ol>
+           <li>
+            <p>
+             In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
+            </p>
+           </li>
+           <li>
+            <p>
+             Find and install the <strong>ESPHome</strong> add-on, then start it.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>Open web UI</strong> to open the ESPHome dashboard.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
+              gate.yaml
+             </a>
+             .
+            </p>
+           </li>
+           <li>
+            <p>
+             Open the secrets editor (top right corner) and paste the contents of
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
+              secrets_gate.yaml
+             </a>
+             , then update your WiFi credentials and passwords.
+            </p>
+           </li>
+           <li>
+            <p>
+             Click <strong>Install</strong> to compile and upload the firmware. For the first upload to a Pico W, use the USB method described below; later updates can be uploaded over the air (OTA).
+            </p>
+           </li>
+          </ol>
+          <p>
+           More information:
+           <a href="https://esphome.io/guides/getting_started_hassio.html">
+            Home Assistant and ESPHome
+           </a>
+           .
+          </p>
+</section>
+<section>
        <span></span>
           <span id="installing-esphome"></span>
           <h1>
               <a href="#installing-esphome">
               </a>
-            Installing ESPHome
+            Installing ESPHome with the CLI (Python)
           </h1>
           <p>
            Install Python and ESPHome:
@@ -359,8 +411,8 @@
           </ul>
           <p>
            If you run the above commands in the folder where
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
-            https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
+            https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
            </a>
            was downloaded, it will load every YAML file within the folder. The gateDashboards.yaml file is for the Home Assistant Dashboard, which includes the button card, and secrets_gate.yaml should be pasted into the SECRETS section (top right corner). After that, you can remove all other files and only keep the device configuration file Gate.yaml.
           </p>
@@ -394,7 +446,7 @@
            <li>
             <p>
              Rename
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/secrets_gate.yaml">
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
               secrets_gate.yaml
              </a>
              to secrets.yaml (or merge into existing secrets.yaml)
@@ -417,7 +469,7 @@
            <li>
             <p>
              In
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/gate.yaml">
+             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
               gate.yaml
              </a>
              under the wifi section uncomment the manual_ip  rows to manually specify an IP, subnet, and gateway
@@ -435,8 +487,8 @@
              Build image:
              <br/>
              In a terminal open the folder where you have downloaded
-             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome">
-              https://github.com/growboxguy/Gbox420/tree/master/ESPHome
+             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
+              https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
              </a>
              and run the following command:
             </p>
