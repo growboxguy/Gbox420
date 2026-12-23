@@ -1,1662 +1,295 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Power and UPS</title>
-    <style>
-:root {
-    --primary-color: #0366d6;
-    --text-color: #24292e;
-    --border-color: #e1e4e8;
-    --bg-color: #ffffff;
-    --sidebar-bg: #f6f8fa;
-    --code-bg: #f6f8fa;
-}
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gbox420 - Power and UPS</title>
+<style>
+:root { --primary-color:#0366d6; --text-color:#24292e; --muted-color:#6a737d; --border-color:#e1e4e8; --hover-color:#e1e4e8; --bg-color:#fff; --sidebar-bg:#f6f8fa; }
 @media (prefers-color-scheme: dark) {
-    :root {
-        --primary-color: #58a6ff;
-        --text-color: #c9d1d9;
-        --border-color: #30363d;
-        --bg-color: #0d1117;
-        --sidebar-bg: #161b22;
-        --code-bg: #161b22;
-    }
-    .sidebar nav a:hover {
-        background-color: #30363d;
-    }
-    .main-content blockquote,
-    .footer {
-        color: #8b949e;
-    }
+    :root { --primary-color:#58a6ff; --text-color:#c9d1d9; --muted-color:#8b949e; --border-color:#30363d; --hover-color:#30363d; --bg-color:#0d1117; --sidebar-bg:#161b22; }
 }
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    margin: 0;
-    padding: 0;
-}
-
-.container {
-    display: flex;
-    max-width: 1280px;
-    margin: 0 auto;
-}
-
-.sidebar {
-    width: 250px;
-    background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border-color);
-    padding: 20px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    flex-shrink: 0;
-}
-
-.sidebar h2 {
-    font-size: 18px;
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: var(--text-color);
-}
-
-.sidebar nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sidebar nav li {
-    margin-bottom: 5px;
-}
-
-.sidebar nav a {
-    color: var(--text-color);
-    text-decoration: none;
-    display: block;
-    padding: 5px 10px;
-    border-radius: 6px;
-    transition: background-color 0.2s;
-}
-
-.sidebar nav a:hover {
-    background-color: #e1e4e8;
-}
-
-.sidebar nav a.active {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.sidebar nav .submenu {
-    padding-left: 15px;
-    margin-top: 5px;
-}
-
-.sidebar nav .submenu li {
-    margin-bottom: 3px;
-}
-
-.sidebar nav .submenu a {
-    font-size: 14px;
-    padding: 3px 8px;
-}
-
-.main-content {
-    flex: 1;
-    padding: 30px 40px;
-    max-width: 900px;
-}
-
-.main-content h1 {
-    font-size: 32px;
-    margin-top: 0;
-    margin-bottom: 16px;
-    padding-bottom: 0.3em;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.main-content h2 {
-    font-size: 24px;
-    margin-top: 24px;
-    margin-bottom: 16px;
-    padding-bottom: 0.3em;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.main-content h3 {
-    font-size: 20px;
-    margin-top: 24px;
-    margin-bottom: 16px;
-}
-
-.main-content h4 {
-    font-size: 16px;
-    margin-top: 24px;
-    margin-bottom: 16px;
-}
-
-.main-content p {
-    margin-top: 0;
-    margin-bottom: 16px;
-}
-
-.main-content a {
-    color: var(--primary-color);
-    text-decoration: none;
-}
-
-.main-content a:hover {
-    text-decoration: underline;
-}
-
-.main-content img {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    margin: 10px 0;
-}
-
-.main-content ul, .main-content ol {
-    margin-top: 0;
-    margin-bottom: 16px;
-    padding-left: 2em;
-}
-
-.main-content li {
-    margin-bottom: 0.25em;
-}
-
-.main-content code {
-    background-color: var(--code-bg);
-    padding: 0.2em 0.4em;
-    border-radius: 6px;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    font-size: 85%;
-}
-
-.main-content pre {
-    background-color: var(--code-bg);
-    padding: 16px;
-    border-radius: 6px;
-    overflow: auto;
-}
-
-.main-content pre code {
-    background-color: transparent;
-    padding: 0;
-}
-
-.main-content blockquote {
-    margin: 0 0 16px 0;
-    padding: 0 1em;
-    color: #6a737d;
-    border-left: 0.25em solid var(--border-color);
-}
-
-.main-content table {
-    border-collapse: collapse;
-    margin-bottom: 16px;
-    width: 100%;
-}
-
-.main-content table th,
-.main-content table td {
-    padding: 6px 13px;
-    border: 1px solid var(--border-color);
-}
-
-.main-content table th {
-    font-weight: 600;
-    background-color: var(--sidebar-bg);
-}
-
-.main-content table tr:nth-child(2n) {
-    background-color: var(--sidebar-bg);
-}
-
-.header {
-    background-color: var(--sidebar-bg);
-    border-bottom: 1px solid var(--border-color);
-    padding: 15px 20px;
-    margin-bottom: 20px;
-}
-
-.header h1 {
-    margin: 0;
-    font-size: 24px;
-    border: none;
-    padding: 0;
-}
-
-.footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-    text-align: center;
-    color: #6a737d;
-    font-size: 14px;
-}
-
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-    }
-    .main-content {
-        padding: 20px;
-    }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--text-color); background:var(--bg-color); }
+.container { display:flex; max-width:1280px; margin:0 auto; }
+.sidebar { width:250px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px; background:var(--sidebar-bg); border-right:1px solid var(--border-color); }
+.sidebar h2 { margin:0 0 15px; font-size:18px; }
+.sidebar ul { list-style:none; margin:0; padding:0; }
+.sidebar li { margin-bottom:5px; }
+.sidebar a { display:block; padding:5px 10px; border-radius:6px; color:var(--text-color); text-decoration:none; transition:background-color .2s; }
+.sidebar a:hover { background:var(--hover-color); }
+.sidebar a.active { background:var(--primary-color); color:#fff; }
+.sidebar ul ul { margin-top:5px; padding-left:15px; }
+.sidebar ul ul li { margin-bottom:3px; }
+.sidebar ul ul a { font-size:14px; padding:3px 8px; }
+.main-content { flex:1; max-width:900px; padding:30px 40px; }
+.header { margin-bottom:20px; padding:15px 20px; background:var(--sidebar-bg); border-bottom:1px solid var(--border-color); }
+.header h1 { margin:0; font-size:24px; }
+h2 { margin:24px 0 16px; padding-bottom:.3em; font-size:24px; border-bottom:1px solid var(--border-color); }
+h3 { margin:24px 0 16px; font-size:20px; }
+.main-content a { color:var(--primary-color); text-decoration:none; }
+.main-content a:hover { text-decoration:underline; }
+.main-content img { max-width:100%; height:auto; border:1px solid var(--border-color); border-radius:6px; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; align-items:start; margin:16px 0; }
+figure { margin:0; }
+figcaption { font-size:14px; }
+figcaption strong { display:block; font-size:16px; }
+.social { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:40px; }
+.footer { margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color); text-align:center; color:var(--muted-color); font-size:14px; }
+@media (max-width:768px) {
+    .container { flex-direction:column; }
+    .sidebar { width:100%; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border-color); }
+    .main-content { padding:20px; }
 }
 </style>
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-            <nav class="sidebar-nav"><ul><li><a href="index.html" class="nav-link">Home</a></li><li><a href="announcements.html" class="nav-link">Announcements</a></li><li><a href="box.html" class="nav-link">Grow tent</a></li><li><a href="arduino.html" class="nav-link">Arduino automation</a><ul class="submenu"><li><a href="arduino/main-module.html" class="nav-link">Main module</a></li><li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li><li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li><li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li><li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li></ul></li><li><a href="esphome.html" class="nav-link">ESPHome</a><ul class="submenu"><li><a href="esphome/esphome_main.html" class="nav-link">Main module</a></li><li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li><li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li></ul></li><li><a href="home-assistant.html" class="nav-link">Home Assistant</a><ul class="submenu"><li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li><li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li><li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li><li><a href="home-assistant/router.html" class="nav-link">Router</a></li></ul></li><li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a><ul class="submenu"><li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li><li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li><li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li><li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li><li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li><li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li><li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li></ul></li><li><a href="aeroponics.html" class="nav-link">Aeroponics</a><ul class="submenu"><li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li><li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li><li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li><li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li><li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li><li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li><li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li></ul></li><li><a href="lights.html" class="nav-link">LED lights</a><ul class="submenu"><li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li><li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li></ul></li><li><a href="nutrients.html" class="nav-link">Nutrients</a></li><li><a href="power-and-ups.html" class="nav-link active">Power and UPS</a></li><li><a href="ventilation.html" class="nav-link">Ventilation</a></li><li><a href="docs/index.html" class="nav-link">Documentation</a></li></ul></nav>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Power and UPS</h1>
-            </div>
-            <section id="h.f2a52160258506_24">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_21">
-        <div>
-         <div>
-          <div id="h.vbzzeobjb1m">
-          </div>
-          <h1 id="h.vbzzeobjb1m_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.vbzzeobjb1m">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            AC/DC power and UPS
-           </div>
-          </h1>
-          <p>
-           In this chapter, we deal with AC power, how it comes in, gets measured, and switched to power other components like the LED lights, ventilation, or DC power supply. We also look into building a DIY Uninterruptible Power Supply from a car battery and an old UPS to keep the DC power supply on during a power outage.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_41">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_44">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/01-ac-dc-power-and-ups-880ac277.png"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_47">
-        <div>
-         <div>
-          <p>
-           To avoid electrocution, never work on the Arduino while the AC power is connected or the UPS is turned on.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_52">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_49">
-        <div>
-         <div>
-          <p>
-           Before we get started let's do a quick rundown of all components that need powering and their approximate power consumption. It's important to have an estimate of the maximum expected power usage for sizing cable diameters and fuses.
-          </p>
-          <p>
-           AC power:
-          </p>
-          <ul>
-           <li>
-            <p>
-             LED lights - 500W
-            </p>
-           </li>
-           <li>
-            <p>
-             Internal fan - 40W
-            </p>
-           </li>
-           <li>
-            <p>
-             Exhaust fan - 60W
-            </p>
-           </li>
-           <li>
-            <p>
-             Reservoir air pump - 5W
-            </p>
-           </li>
-           <li>
-            <p>
-             DC power supply - 180W (over-sized for the worst-case scenario, for two Hempy buckets and one Aeroponics tote running at the same time)
-            </p>
-           </li>
-          </ul>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_32">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_29">
-        <div>
-         <div>
-          <div id="h.63mj5o634yu9">
-          </div>
-          <h2 id="h.63mj5o634yu9_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.63mj5o634yu9">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            AC power
-           </div>
-          </h2>
-          <p>
-           Based on the above estimates the total energy consumption of the grow tent is around 800W. When selecting a fuse you should oversize it by at least 35%, on a 120V outlet a 10A, and on a 240V outlet, a 5A fuse should work fine. It is also a good idea to add a double pole - double throw switch to be able to cut power to the grow tent completely.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_105">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/02-ac-power-26abe78d.png"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_55">
-        <div>
-         <div>
-          <p>
-           PS: North American 240V outlets have split phase wiring where ACL and ACN from the above drawing are both hot (120V-120V that are 180° out of phase) and should have a fuse on both wires (2 x 5A/125V).
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_9">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_6">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/03-ac-power-be038939.png"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_33">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_36">
-        <div>
-         <div>
-          <div id="h.hkj689duq0yr">
-          </div>
-          <h2 id="h.hkj689duq0yr_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.hkj689duq0yr">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            DC power
-           </div>
-          </h2>
-          <p>
-           A switching power supply powers the Arduino modules and the DC components connected to them (pumps, solenoids, sensors...). Size the power supply to the worst-case scenario when all DC devices are on, plus 20-30%.
-           <br/>
-           <br/>
-           DC power:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Hempy bucket water pump - 25W / bucket, 50W total
-            </p>
-           </li>
-           <li>
-            <p>
-             Aeroponics high-pressure pump - 40W
-            </p>
-           </li>
-           <li>
-            <p>
-             Aeroponics spray solenoid - 40W
-            </p>
-           </li>
-           <li>
-            <p>
-             Aeroponics bypass solenoid - 40W (Cannot be turned on at the same time as the spray solenoid)
-            </p>
-           </li>
-           <li>
-            <p>
-             Arduino modules: &gt;5W total (Main, Reservoir, Hempy, Aero with all sensors)
-            </p>
-           </li>
-          </ul>
-          <p>
-           Taking into account the solenoid restrictions the total power usage is 130W (12V - 11A) when all components are on. I have selected a 180W (12V - 15A) switching power supply. You can find an in-depth overview of the 10A version of this power supply in
-           <a href="https://www.youtube.com/watch?v=B19rB_FR5Mk&amp;ab_channel=DiodeGoneWild">
-            this DiodeGoneWild video
-           </a>
-           .
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_62">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/04-dc-power-f1407187.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_10">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_64">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/05-dc-power-4e02d805.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_17">
-        <div>
-         <div>
-          <p>
-           12V - 15A DC power supply with 220V/110V AC input toggle
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_60">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/06-dc-power-52e7383d.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_24">
-        <div>
-         <div>
-          <p>
-           AC input and dual DC outlet terminals, voltage adjuster potentiometer
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_28">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_25">
-        <div>
-         <div>
-          <p>
-           Before wiring the power supply I recommend taking it apart and re-applying the thermal paste on all three transistors. Many times these power supplies fail due to inappropriate heat-sink contact, causing them to overheat. Mine was no exception, the thermal paste only covered a portion of the main and secondary transistors, and there was no thermal paste between the casing and the internal small heat-sink at all.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_29">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_66">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/07-dc-power-41a58253.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_36">
-        <div>
-         <div>
-          <p>
-           Main switching transistor - Almost no thermal paste
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_73">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/08-dc-power-5ac0e152.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_49">
-        <div>
-         <div>
-          <p>
-           Ditching the thermal pad and using a generous amount of thermal paste instead
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_83">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/09-dc-power-644ef615.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_67">
-        <div>
-         <div>
-          <p>
-           Main switching transistor - Doused in thermal paste
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_70">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/10-dc-power-3e9e82c2.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_43">
-        <div>
-         <div>
-          <p>
-           Secondary transistors - Insufficient thermal paste
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_76">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/11-dc-power-5d111492.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_54">
-        <div>
-         <div>
-          <p>
-           Applying thermal paste between the casing and the heat-sink
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.f2a52160258506_80">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/12-dc-power-ff3cef89.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_62">
-        <div>
-         <div>
-          <p>
-           Secondary transistors - Thermal paste all over them
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_81">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_78">
-        <div>
-         <div>
-          <p>
-           After reassembling the power supply we need to hook it up to AC power and adjust the output voltage to 12V using the DC voltage adjuster screw. Use a multimeter to measure the voltage between V- and V+ ports while adjusting the voltage potentiometer.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6840bc5f96ccbfd4_82">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.595de5da38d619b4_17">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/13-dc-power-ff5b9d5e.png"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_12">
-        <div>
-         <div>
-          <p>
-           AC power connected
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_86">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/14-dc-power-9784b7b1.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6840bc5f96ccbfd4_96">
-        <div>
-         <div>
-          <p>
-           Output DC voltage adjusted to 12V using the potentiometer
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_19">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_93">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/15-dc-power-44632ae4.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_24">
-        <div>
-         <div>
-          <p>
-           DC power cables connected
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_96">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/16-dc-power-3aaefa18.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_29">
-        <div>
-         <div>
-          <p>
-           Mounted with the ventilation holes facing upwards
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.6d05b65e7b9a364c_30">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.6d05b65e7b9a364c_53">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/17-dc-power-0113dd36.png"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6d05b65e7b9a364c_50">
-        <div>
-         <div>
-          <p>
-           DC power supply
-          </p>
-          <small id="h.jtu72hph7jv1">
-           180W. 12V output
-          </small>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.6d05b65e7b9a364c_52">
-        <div>
-         <div>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4abdf238ba16f097ced9934afa785fbd&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">
-            Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=7f9593597224d69ee20bd75faae0f77c&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">
-            Amazon.de
-           </a>
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_37">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_40">
-        <div>
-         <div>
-          <div id="h.g2kxtofzzjio">
-          </div>
-          <h2 id="h.g2kxtofzzjio_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.g2kxtofzzjio">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            UPS
-           </div>
-          </h2>
-          <p>
-           Having an uninterruptible power supply is critical with an aeroponics setup where roots could dry out within an hour during a power outage. Due to cost reasons, I decided to power only the DC devices like the Arduino automation modules, pumps, and solenoids during an outage. My goal was to keep the aeroponics system operating for up to 24 hours without power. Without frequent misting, the plants would be dead within a few hours, while losing the lights and the ventilation is not crucial. Technically you could run the entire grow tent off a large UPS that can provide 800W/h for hours, but the price of the batteries would be huge. Another option would be to detect the AC power outage and automatically dim the lights and slow down the internal and exhaust fans.
-           <br/>
-           <br/>
-           The idea of using an old UPS with a car battery came from:
-           <br/>
-           <a href="https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/">
-            https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/
-            <br/>
-           </a>
-           <a href="https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/">
-            https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/
-           </a>
-          </p>
-          <div id="h.tw4osfxu28yp">
-          </div>
-          <h3 id="h.tw4osfxu28yp_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.tw4osfxu28yp">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            Sizing the UPS
-           </div>
-          </h3>
-          <p>
-           First, we need to know the power consumption of the devices that should be kept on during a power outage. For two Hempy buckets + one aeroponics tote, this is 130W/h. Since the DC power supply is only around 80% efficient the actual power consumption is around 160W/h (worst case). In a general rule of thumb, you should look for a UPS that is rated for twice the actual power consumption. I have selected a 400VA (Volt-amps) rated UPS that can provide around 320W/h (Assuming a pretty low 0.8 power factor). Make sure the UPS uses a single 12V battery (or two 6V batteries connected in series) if you plan to use a single car battery. Some UPS-es use 24V batteries where you would need to connect two car batteries in series.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_32">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_105">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/18-sizing-the-ups-91f52ee1.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_39">
-        <div>
-         <div>
-          <p>
-           400 VA UPS with dead batteries
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_108">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/19-sizing-the-ups-582e4e70.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_46">
-        <div>
-         <div>
-          <p>
-           One AC input (C13), two AC outputs (C14 connector)
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_111">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/20-sizing-the-ups-5b586e0a.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_53">
-        <div>
-         <div>
-          <p>
-           UPS circuit + dead batteries (12V total voltage)
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_58">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.595de5da38d619b4_55">
-        <div>
-         <div>
-          <p>
-           Once you have a UPS make sure it is powered off and completely drained before opening it. After removing the case disconnect the internal batteries and remove them since we are going to use an external car battery instead. When selecting the cable to connect the battery keep the length to the shortest possible to avoid voltage drop. Make sure to use a 2 core cable with at least AWG 14 / 2 mm² thick wires that are rated to carry 40A up to 2 feet / 60 cm in length. (You can find a
-           <a href="https://www.wirebarn.com/Wire-Calculator-_ep_41.html">
-            wire size calculator here
-           </a>
-           ).
-           <br/>
-           <br/>
-           Drill a 0.796inch / 20mm hole into the UPS's back and install a PG13.5 wire gland in it, then route the cable through and secure it by tightening the wire gland. Install matching  connectors (male 6.3mm spade connectors in my case) to connect to the DC- and DC+ cables of the UPS circuit board. Make sure the connectors are well insulated and there is no chance of the wires shorting out.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_59">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_118">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/21-sizing-the-ups-d30c7bdb.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_64">
-        <div>
-         <div>
-          <p>
-           Hole for the wire gland drilled in the UPS back
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_121">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/22-sizing-the-ups-2fbdb78f.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_69">
-        <div>
-         <div>
-          <p>
-           AWG 14 cable routed through
-           <br/>
-           Only 2 cores used: DC- (blue) / DC+ (brown)
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_128">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/23-sizing-the-ups-e65a055b.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_74">
-        <div>
-         <div>
-          <p>
-           Spade connectors to UPS DC- and DC+ cables
-           <br/>
-           (Old battery connection points)
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_100">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.595de5da38d619b4_97">
-        <div>
-         <div>
-          <p>
-           The last step is to connect the battery. For this, we will need two car battery terminals, two wire lugs, one butt connector, and an inline heavy duty fuse holder with a 30A glass fuse. Connect the DC- cable to the negative terminal using a single wire lug, and connect the DC+ cable to the inline fuse holder using the butt connector, then install the other side of the fuse holder to the positive terminal using the second wire lug. Attach the wire lugs to the battery, then install the 30A fuse into the fuse holder.
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_78">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_131">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/24-sizing-the-ups-337c4e4f.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_83">
-        <div>
-         <div>
-          <p>
-           Battery terminals with an inline 30A fuse on the positive terminal
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_138">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/25-sizing-the-ups-58148203.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div>
-       <div id="h.595de5da38d619b4_93">
-        <div>
-         <div>
-          <p>
-           UPS installed on top of the battery with an air gap for cooling
-          </p>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.595de5da38d619b4_102">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_135">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/26-sizing-the-ups-4d95423e.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.f2a52160258506_144">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.f2a52160258506_141">
-        <div>
-         <div>
-          <div>
-           <img src="images/power-and-ups/27-sizing-the-ups-cf9ec631.jpg"/>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-<section id="h.55e0e573797fc5f2_0">
- <div>
- </div>
- <div>
-  <div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_24">
-        <div>
-         <div>
-          <a href="https://www.facebook.com/Gbox420-1495966037151416/">
-           <div>
-            <img src="images/power-and-ups/28-sizing-the-ups-56692cf4.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_21">
-        <div>
-         <div>
-          <a href="https://github.com/growboxguy/Gbox420">
-           <div>
-            <img src="images/power-and-ups/29-sizing-the-ups-5c596ed0.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_18">
-        <div>
-         <div>
-          <a href="https://www.patreon.com/growboxguy">
-           <div>
-            <img src="images/power-and-ups/30-sizing-the-ups-18e43503.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_15">
-        <div>
-         <div>
-          <a href="https://twitter.com/growboxguy">
-           <div>
-            <img src="images/power-and-ups/31-sizing-the-ups-eda197d5.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_12">
-        <div>
-         <div>
-          <a href="https://www.tumblr.com/blog/growboxguy">
-           <div>
-            <img src="images/power-and-ups/32-sizing-the-ups-529a06d2.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_9">
-        <div>
-         <div>
-          <a href="mailto:GrowBoxGuy@gmail.com">
-           <div>
-            <img src="images/power-and-ups/33-sizing-the-ups-523ccbd4.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_3">
-        <div>
-         <div>
-          <a href="index.html">
-           <div>
-            <img src="images/power-and-ups/34-sizing-the-ups-ab0962d3.png"/>
-           </div>
-          </a>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div>
-    <div>
-     <div>
-      <div>
-       <div id="h.55e0e573797fc5f2_6">
-        <div>
-         <div>
-          <div id="h.s_vLHB4iLVe_fp">
-          </div>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-           <div>
-            <div>
-             <div>
-              <a href="#h.s_vLHB4iLVe_fp">
-               <div>
-               </div>
-              </a>
-             </div>
-            </div>
-            Project made by GrowBoxGuy
-           </div>
-          </h2>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
+<div class="container">
+<aside class="sidebar">
+    <h2>Gbox420</h2>
+    <nav class="sidebar-nav">
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="announcements.html" class="nav-link">Announcements</a></li>
+            <li><a href="box.html" class="nav-link">Grow tent</a></li>
+            <li><a href="arduino.html" class="nav-link">Arduino automation</a>
+                <ul class="submenu">
+                    <li><a href="arduino/main-module.html" class="nav-link">Main module</a></li>
+                    <li><a href="arduino/dc-side.html" class="nav-link">Main module extension</a></li>
+                    <li><a href="arduino/reservoir-module.html" class="nav-link">Reservoir module</a></li>
+                    <li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li>
+                    <li><a href="aeroponics/aero-module.html" class="nav-link">Aeroponics module</a></li>
+                    <li><a href="arduino/arduinoIDE.html" class="nav-link">Arduino IDE</a></li>
+                    <li><a href="arduino/visual-studio-code.html" class="nav-link">Visual Studio Code</a></li>
+                </ul>
+            </li>
+            <li><a href="esphome.html" class="nav-link">ESPHome</a>
+                <ul class="submenu">
+                    <li><a href="esphome/esphome_main.html" class="nav-link">Main module</a></li>
+                    <li><a href="esphome/esphome_gate.html" class="nav-link">ESPHome gate</a></li>
+                    <li><a href="esphome/esphome_hempy.html" class="nav-link">ESPHome hempy</a></li>
+                </ul>
+            </li>
+            <li><a href="home-assistant.html" class="nav-link">Home Assistant</a>
+                <ul class="submenu">
+                    <li><a href="home-assistant/installation.html" class="nav-link">Installation</a></li>
+                    <li><a href="home-assistant/add-ons.html" class="nav-link">Add-ons</a></li>
+                    <li><a href="home-assistant/dashboards.html" class="nav-link">Dashboards</a></li>
+                    <li><a href="home-assistant/router.html" class="nav-link">Router</a></li>
+                </ul>
+            </li>
+            <li><a href="hempy-bucket.html" class="nav-link">Hempy buckets</a>
+                <ul class="submenu">
+                    <li><a href="hempy-bucket/bucket.html" class="nav-link">Bucket</a></li>
+                    <li><a href="hempy-bucket/grow-medium.html" class="nav-link">Grow medium</a></li>
+                    <li><a href="hempy-bucket/hempy-module.html" class="nav-link">Hempy module</a></li>
+                    <li><a href="hempy-bucket/hempy-table.html" class="nav-link">Hempy table</a></li>
+                    <li><a href="hempy-bucket/irrigation.html" class="nav-link">Irrigation</a></li>
+                    <li><a href="hempy-bucket/weight-platform.html" class="nav-link">Weight platform</a></li>
+                    <li><a href="hempy-bucket/weight-scale.html" class="nav-link">Weight scale</a></li>
+                </ul>
+            </li>
+            <li><a href="aeroponics.html" class="nav-link">Aeroponics</a>
+                <ul class="submenu">
+                    <li><a href="aeroponics/aero-module.html" class="nav-link">Aero module</a></li>
+                    <li><a href="aeroponics/maintenance.html" class="nav-link">Maintenance</a></li>
+                    <li><a href="aeroponics/misting-loop.html" class="nav-link">Misting loop</a></li>
+                    <li><a href="aeroponics/pressure-pump.html" class="nav-link">Pressure pump</a></li>
+                    <li><a href="aeroponics/spray-bypass.html" class="nav-link">Spray bypass</a></li>
+                    <li><a href="aeroponics/tank.html" class="nav-link">Tank</a></li>
+                    <li><a href="aeroponics/tote.html" class="nav-link">Tote</a></li>
+                </ul>
+            </li>
+            <li><a href="lights.html" class="nav-link">LED lights</a>
+                <ul class="submenu">
+                    <li><a href="lights/led-strips.html" class="nav-link">LED strips</a></li>
+                    <li><a href="lights/simple-led-cob.html" class="nav-link">Simple LED COB</a></li>
+                </ul>
+            </li>
+            <li><a href="nutrients.html" class="nav-link">Nutrients</a></li>
+            <li><a href="power-and-ups.html" class="nav-link active">Power and UPS</a></li>
+            <li><a href="ventilation.html" class="nav-link">Ventilation</a></li>
+            <li><a href="docs/index.html" class="nav-link">Documentation</a></li>
+        </ul>
+    </nav>
+</aside>
 
-            <div class="footer">
-                <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | 
-                <a href="index.html">Home</a></p>
-            </div>
-        </main>
+<main class="main-content">
+    <header class="header">
+        <h1>Power and UPS</h1>
+    </header>
+
+    <h2 id="h.vbzzeobjb1m">AC/DC power and UPS</h2>
+    <p>In this chapter, we deal with AC power, how it comes in, gets measured, and switched to power other components like the LED lights, ventilation, or DC power supply. We also look into building a DIY Uninterruptible Power Supply from a car battery and an old UPS to keep the DC power supply on during a power outage.</p>
+    <img src="images/power-and-ups/01-ac-dc-power-and-ups-880ac277.png" alt="AC/DC power and UPS">
+    <p>To avoid electrocution, never work on the Arduino while the AC power is connected or the UPS is turned on.</p>
+    <p>Before we get started let's do a quick rundown of all components that need powering and their approximate power consumption. It's important to have an estimate of the maximum expected power usage for sizing cable diameters and fuses.</p>
+    <p>AC power:</p>
+    <ul>
+        <li>LED lights - 500W</li>
+        <li>Internal fan - 40W</li>
+        <li>Exhaust fan - 60W</li>
+        <li>Reservoir air pump - 5W</li>
+        <li>DC power supply - 180W (over-sized for the worst-case scenario, for two Hempy buckets and one Aeroponics tote running at the same time)</li>
+    </ul>
+
+    <h2 id="h.63mj5o634yu9">AC power</h2>
+    <p>Based on the above estimates the total energy consumption of the grow tent is around 800W. When selecting a fuse you should oversize it by at least 35%, on a 120V outlet a 10A, and on a 240V outlet, a 5A fuse should work fine. It is also a good idea to add a double pole - double throw switch to be able to cut power to the grow tent completely.</p>
+    <img src="images/power-and-ups/02-ac-power-26abe78d.png" alt="AC wiring">
+    <p>PS: North American 240V outlets have split phase wiring where ACL and ACN from the above drawing are both hot (120V-120V that are 180° out of phase) and should have a fuse on both wires (2 x 5A/125V).</p>
+    <img src="images/power-and-ups/03-ac-power-be038939.png" alt="AC power">
+
+    <h2 id="h.hkj689duq0yr">DC power</h2>
+    <p>A switching power supply powers the Arduino modules and the DC components connected to them (pumps, solenoids, sensors...). Size the power supply to the worst-case scenario when all DC devices are on, plus 20-30%.</p>
+    <p>DC power:</p>
+    <ul>
+        <li>Hempy bucket water pump - 25W / bucket, 50W total</li>
+        <li>Aeroponics high-pressure pump - 40W</li>
+        <li>Aeroponics spray solenoid - 40W</li>
+        <li>Aeroponics bypass solenoid - 40W (Cannot be turned on at the same time as the spray solenoid)</li>
+        <li>Arduino modules: &gt;5W total (Main, Reservoir, Hempy, Aero with all sensors)</li>
+    </ul>
+    <p>Taking into account the solenoid restrictions the total power usage is 130W (12V - 11A) when all components are on. I have selected a 180W (12V - 15A) switching power supply. You can find an in-depth overview of the 10A version of this power supply in <a href="https://www.youtube.com/watch?v=B19rB_FR5Mk&amp;ab_channel=DiodeGoneWild">this DiodeGoneWild video</a>.</p>
+    <img src="images/power-and-ups/04-dc-power-f1407187.jpg" alt="DC power supply">
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/05-dc-power-4e02d805.jpg" alt="12V - 15A DC power supply with 220V/110V AC input toggle">
+            <figcaption>12V - 15A DC power supply with 220V/110V AC input toggle</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/06-dc-power-52e7383d.jpg" alt="AC input and dual DC outlet terminals, voltage adjuster potentiometer">
+            <figcaption>AC input and dual DC outlet terminals, voltage adjuster potentiometer</figcaption>
+        </figure>
     </div>
+    <p>Before wiring the power supply I recommend taking it apart and re-applying the thermal paste on all three transistors. Many times these power supplies fail due to inappropriate heat-sink contact, causing them to overheat. Mine was no exception, the thermal paste only covered a portion of the main and secondary transistors, and there was no thermal paste between the casing and the internal small heat-sink at all.</p>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/07-dc-power-41a58253.jpg" alt="Main switching transistor - Almost no thermal paste">
+            <figcaption>Main switching transistor - Almost no thermal paste</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/10-dc-power-3e9e82c2.jpg" alt="Secondary transistors - Insufficient thermal paste">
+            <figcaption>Secondary transistors - Insufficient thermal paste</figcaption>
+        </figure>
+    </div>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/08-dc-power-5ac0e152.jpg" alt="Ditching the thermal pad and using a generous amount of thermal paste instead">
+            <figcaption>Ditching the thermal pad and using a generous amount of thermal paste instead</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/11-dc-power-5d111492.jpg" alt="Applying thermal paste between the casing and the heat-sink">
+            <figcaption>Applying thermal paste between the casing and the heat-sink</figcaption>
+        </figure>
+    </div>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/09-dc-power-644ef615.jpg" alt="Main switching transistor - Doused in thermal paste">
+            <figcaption>Main switching transistor - Doused in thermal paste</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/12-dc-power-ff3cef89.jpg" alt="Secondary transistors - Thermal paste all over them">
+            <figcaption>Secondary transistors - Thermal paste all over them</figcaption>
+        </figure>
+    </div>
+    <p>After reassembling the power supply we need to hook it up to AC power and adjust the output voltage to 12V using the DC voltage adjuster screw. Use a multimeter to measure the voltage between V- and V+ ports while adjusting the voltage potentiometer.</p>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/13-dc-power-ff5b9d5e.png" alt="AC power connected">
+            <figcaption>AC power connected</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/14-dc-power-9784b7b1.jpg" alt="Output DC voltage adjusted to 12V using the potentiometer">
+            <figcaption>Output DC voltage adjusted to 12V using the potentiometer</figcaption>
+        </figure>
+    </div>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/15-dc-power-44632ae4.jpg" alt="DC power cables connected">
+            <figcaption>DC power cables connected</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/16-dc-power-3aaefa18.jpg" alt="Mounted with the ventilation holes facing upwards">
+            <figcaption>Mounted with the ventilation holes facing upwards</figcaption>
+        </figure>
+    </div>
+    <figure>
+        <img src="images/power-and-ups/17-dc-power-0113dd36.png" alt="DC power supply">
+        <figcaption><strong>DC power supply</strong>180W. 12V output<br>
+            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4abdf238ba16f097ced9934afa785fbd&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.com</a>,
+            <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=7f9593597224d69ee20bd75faae0f77c&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.de</a>
+        </figcaption>
+    </figure>
+
+    <h2 id="h.g2kxtofzzjio">UPS</h2>
+    <p>Having an uninterruptible power supply is critical with an aeroponics setup where roots could dry out within an hour during a power outage. Due to cost reasons, I decided to power only the DC devices like the Arduino automation modules, pumps, and solenoids during an outage. My goal was to keep the aeroponics system operating for up to 24 hours without power. Without frequent misting, the plants would be dead within a few hours, while losing the lights and the ventilation is not crucial. Technically you could run the entire grow tent off a large UPS that can provide 800W/h for hours, but the price of the batteries would be huge. Another option would be to detect the AC power outage and automatically dim the lights and slow down the internal and exhaust fans.</p>
+    <p>The idea of using an old UPS with a car battery came from:<br>
+        <a href="https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/">https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/</a><br>
+        <a href="https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/">https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/</a></p>
+
+    <h3 id="h.tw4osfxu28yp">Sizing the UPS</h3>
+    <p>First, we need to know the power consumption of the devices that should be kept on during a power outage. For two Hempy buckets + one aeroponics tote, this is 130W/h. Since the DC power supply is only around 80% efficient the actual power consumption is around 160W/h (worst case). In a general rule of thumb, you should look for a UPS that is rated for twice the actual power consumption. I have selected a 400VA (Volt-amps) rated UPS that can provide around 320W/h (Assuming a pretty low 0.8 power factor). Make sure the UPS uses a single 12V battery (or two 6V batteries connected in series) if you plan to use a single car battery. Some UPS-es use 24V batteries where you would need to connect two car batteries in series.</p>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/18-sizing-the-ups-91f52ee1.jpg" alt="400 VA UPS with dead batteries">
+            <figcaption>400 VA UPS with dead batteries</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/19-sizing-the-ups-582e4e70.jpg" alt="One AC input (C13), two AC outputs (C14 connector)">
+            <figcaption>One AC input (C13), two AC outputs (C14 connector)</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/20-sizing-the-ups-5b586e0a.jpg" alt="UPS circuit + dead batteries (12V total voltage)">
+            <figcaption>UPS circuit + dead batteries (12V total voltage)</figcaption>
+        </figure>
+    </div>
+    <p>Once you have a UPS make sure it is powered off and completely drained before opening it. After removing the case disconnect the internal batteries and remove them since we are going to use an external car battery instead. When selecting the cable to connect the battery keep the length to the shortest possible to avoid voltage drop. Make sure to use a 2 core cable with at least AWG 14 / 2 mm² thick wires that are rated to carry 40A up to 2 feet / 60 cm in length. (You can find a <a href="https://www.wirebarn.com/Wire-Calculator-_ep_41.html">wire size calculator here</a>).</p>
+    <p>Drill a 0.796inch / 20mm hole into the UPS's back and install a PG13.5 wire gland in it, then route the cable through and secure it by tightening the wire gland. Install matching connectors (male 6.3mm spade connectors in my case) to connect to the DC- and DC+ cables of the UPS circuit board. Make sure the connectors are well insulated and there is no chance of the wires shorting out.</p>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/21-sizing-the-ups-d30c7bdb.jpg" alt="Hole for the wire gland drilled in the UPS back">
+            <figcaption>Hole for the wire gland drilled in the UPS back</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/22-sizing-the-ups-2fbdb78f.jpg" alt="AWG 14 cable routed through, Only 2 cores used: DC- (blue) / DC+ (brown)">
+            <figcaption>AWG 14 cable routed through<br>Only 2 cores used: DC- (blue) / DC+ (brown)</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/23-sizing-the-ups-e65a055b.jpg" alt="Spade connectors to UPS DC- and DC+ cables, (Old battery connection points)">
+            <figcaption>Spade connectors to UPS DC- and DC+ cables<br>(Old battery connection points)</figcaption>
+        </figure>
+    </div>
+    <p>The last step is to connect the battery. For this, we will need two car battery terminals, two wire lugs, one butt connector, and an inline heavy duty fuse holder with a 30A glass fuse. Connect the DC- cable to the negative terminal using a single wire lug, and connect the DC+ cable to the inline fuse holder using the butt connector, then install the other side of the fuse holder to the positive terminal using the second wire lug. Attach the wire lugs to the battery, then install the 30A fuse into the fuse holder.</p>
+    <div class="gallery">
+        <figure>
+            <img src="images/power-and-ups/24-sizing-the-ups-337c4e4f.jpg" alt="Battery terminals with an inline 30A fuse on the positive terminal">
+            <figcaption>Battery terminals with an inline 30A fuse on the positive terminal</figcaption>
+        </figure>
+        <figure>
+            <img src="images/power-and-ups/25-sizing-the-ups-58148203.jpg" alt="UPS installed on top of the battery with an air gap for cooling">
+            <figcaption>UPS installed on top of the battery with an air gap for cooling</figcaption>
+        </figure>
+    </div>
+    <img src="images/power-and-ups/26-sizing-the-ups-4d95423e.jpg" alt="UPS and battery">
+    <img src="images/power-and-ups/27-sizing-the-ups-cf9ec631.jpg" alt="UPS and battery">
+
+    <nav class="social" aria-label="Social links">
+        <a href="https://www.facebook.com/Gbox420-1495966037151416/"><img src="images/power-and-ups/28-sizing-the-ups-56692cf4.png" alt="Facebook"></a>
+        <a href="https://github.com/growboxguy/Gbox420"><img src="images/power-and-ups/29-sizing-the-ups-5c596ed0.png" alt="GitHub"></a>
+        <a href="https://www.patreon.com/growboxguy"><img src="images/power-and-ups/30-sizing-the-ups-18e43503.png" alt="Patreon"></a>
+        <a href="https://twitter.com/growboxguy"><img src="images/power-and-ups/31-sizing-the-ups-eda197d5.png" alt="Twitter"></a>
+        <a href="https://www.tumblr.com/blog/growboxguy"><img src="images/power-and-ups/32-sizing-the-ups-529a06d2.png" alt="Tumblr"></a>
+        <a href="mailto:GrowBoxGuy@gmail.com"><img src="images/power-and-ups/33-sizing-the-ups-523ccbd4.png" alt="Email"></a>
+        <a href="index.html"><img src="images/power-and-ups/34-sizing-the-ups-ab0962d3.png" alt="Home"></a>
+    </nav>
+
+    <footer class="footer">
+        <p id="h.s_vLHB4iLVe_fp">Project made by GrowBoxGuy</p>
+        <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | <a href="index.html">Home</a></p>
+    </footer>
+</main>
+</div>
 </body>
 </html>
