@@ -5,6 +5,113 @@
     var root = document.documentElement;
     var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     var button = null;
+    var scriptElement = document.currentScript || document.querySelector('script[src$="theme.js"]');
+    var scriptSource = scriptElement ? scriptElement.src : '';
+    var scriptIndex = scriptSource.lastIndexOf('theme.js');
+    var siteRoot = scriptIndex >= 0 ? scriptSource.slice(0, scriptIndex) : '';
+
+    if (!siteRoot) {
+        var stylesheet = document.querySelector('link[rel="stylesheet"][href$="theme.css"]');
+        var stylesheetSource = stylesheet ? stylesheet.href : '';
+        var stylesheetIndex = stylesheetSource.lastIndexOf('theme.css');
+        siteRoot = stylesheetIndex >= 0 ? stylesheetSource.slice(0, stylesheetIndex) : '';
+    }
+
+    function siteUrl(path) {
+        return siteRoot ? siteRoot + path : path;
+    }
+
+    var navigation = [
+        { label: 'Home', path: 'index.html' },
+        { label: 'Announcements', path: 'announcements.html' },
+        { label: 'Grow tent', path: 'box.html' },
+        { label: 'Arduino automation', path: 'arduino.html', children: [
+            { label: 'Main module', path: 'arduino/main-module.html' },
+            { label: 'Main module extension', path: 'arduino/dc-side.html' },
+            { label: 'Reservoir module', path: 'arduino/reservoir-module.html' },
+            { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
+            { label: 'Aeroponics module', path: 'aeroponics/aero-module.html' },
+            { label: 'Arduino IDE', path: 'arduino/arduinoIDE.html' },
+            { label: 'Visual Studio Code', path: 'arduino/visual-studio-code.html' }
+        ] },
+        { label: 'ESPHome', path: 'esphome.html', children: [
+            { label: 'Main module', path: 'esphome/esphome_main.html' },
+            { label: 'ESPHome gate', path: 'esphome/esphome_gate.html' },
+            { label: 'ESPHome hempy', path: 'esphome/esphome_hempy.html' }
+        ] },
+        { label: 'Home Assistant', path: 'home-assistant.html', children: [
+            { label: 'Installation', path: 'home-assistant/installation.html' },
+            { label: 'Add-ons', path: 'home-assistant/add-ons.html' },
+            { label: 'Dashboards', path: 'home-assistant/dashboards.html' },
+            { label: 'Router', path: 'home-assistant/router.html' }
+        ] },
+        { label: 'Hempy buckets', path: 'hempy-bucket.html', children: [
+            { label: 'Bucket', path: 'hempy-bucket/bucket.html' },
+            { label: 'Grow medium', path: 'hempy-bucket/grow-medium.html' },
+            { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
+            { label: 'Hempy table', path: 'hempy-bucket/hempy-table.html' },
+            { label: 'Irrigation', path: 'hempy-bucket/irrigation.html' },
+            { label: 'Weight platform', path: 'hempy-bucket/weight-platform.html' },
+            { label: 'Weight scale', path: 'hempy-bucket/weight-scale.html' }
+        ] },
+        { label: 'Aeroponics', path: 'aeroponics.html', children: [
+            { label: 'Aero module', path: 'aeroponics/aero-module.html' },
+            { label: 'Maintenance', path: 'aeroponics/maintenance.html' },
+            { label: 'Misting loop', path: 'aeroponics/misting-loop.html' },
+            { label: 'Pressure pump', path: 'aeroponics/pressure-pump.html' },
+            { label: 'Spray bypass', path: 'aeroponics/spray-bypass.html' },
+            { label: 'Tank', path: 'aeroponics/tank.html' },
+            { label: 'Tote', path: 'aeroponics/tote.html' }
+        ] },
+        { label: 'LED lights', path: 'lights.html', children: [
+            { label: 'LED strips', path: 'lights/led-strips.html' },
+            { label: 'Simple LED COB', path: 'lights/simple-led-cob.html' }
+        ] },
+        { label: 'Nutrients', path: 'nutrients.html' },
+        { label: 'Power and UPS', path: 'power-and-ups.html' },
+        { label: 'Ventilation', path: 'ventilation.html' }
+    ];
+
+    function isCurrentPage(path) {
+        if (!siteRoot) return false;
+        return new URL(path, siteRoot).pathname === window.location.pathname;
+    }
+
+    function createNavigationItem(item) {
+        var listItem = document.createElement('li');
+        var link = document.createElement('a');
+        var current = isCurrentPage(item.path);
+        link.href = siteUrl(item.path);
+        link.className = 'nav-link' + (current ? ' active' : '');
+        link.textContent = item.label;
+        if (current) link.setAttribute('aria-current', 'page');
+        listItem.appendChild(link);
+        if (item.children) {
+            var submenu = document.createElement('ul');
+            submenu.className = 'submenu';
+            item.children.forEach(function (child) {
+                submenu.appendChild(createNavigationItem(child));
+            });
+            listItem.appendChild(submenu);
+        }
+        return listItem;
+    }
+
+    function createNavigation() {
+        var sidebar = document.querySelector('.sidebar');
+        if (!sidebar) return;
+        var oldNavigation = sidebar.querySelector('.sidebar-nav');
+        if (oldNavigation) oldNavigation.remove();
+        var navigationElement = document.createElement('nav');
+        navigationElement.className = 'sidebar-nav';
+        navigationElement.setAttribute('aria-label', 'Main navigation');
+        var list = document.createElement('ul');
+        navigation.forEach(function (item) {
+            list.appendChild(createNavigationItem(item));
+        });
+        navigationElement.appendChild(list);
+        sidebar.appendChild(navigationElement);
+    }
 
     function savedTheme() {
         try {
@@ -76,9 +183,8 @@
             return;
         }
 
-        var homeLink = document.querySelector('.sidebar a[href$="index.html"]');
-        var homeHref = homeLink ? homeLink.getAttribute('href') : 'index.html';
-        var imagePrefix = homeHref.slice(0, -'index.html'.length);
+        var homeHref = siteUrl('index.html');
+        var imagePrefix = siteUrl('images/home/');
         var footer = document.createElement('footer');
         footer.className = 'site-footer';
 
@@ -99,7 +205,7 @@
             anchor.href = link[0];
             anchor.setAttribute('aria-label', link[1]);
             var image = document.createElement('img');
-            image.src = imagePrefix + 'images/home/' + link[2];
+            image.src = imagePrefix + link[2];
             image.alt = link[1];
             image.width = 40;
             image.height = 40;
@@ -131,6 +237,7 @@
     }
 
     function initializePage() {
+        createNavigation();
         createToggle();
         createFooter();
     }
