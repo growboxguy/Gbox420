@@ -334,12 +334,16 @@
             link.appendChild(title);
             link.appendChild(snippet);
             link.addEventListener('focus', function() { setActiveSearchResult(index); });
+            link.addEventListener('click', hideSearchResults);
             searchResultList.appendChild(link);
         });
 
         if (navigateFirst) {
             var firstLink = getSearchLinks()[0];
-            if (firstLink) window.location.href = firstLink.href;
+            if (firstLink) {
+                hideSearchResults();
+                window.location.href = firstLink.href;
+            }
         }
     }
 
@@ -395,10 +399,12 @@
         searchResults = document.createElement('div');
         searchResults.id = 'site-search-results';
         searchResults.className = 'search-results';
-        searchResults.setAttribute('aria-live', 'polite');
+        searchResults.setAttribute('role', 'region');
+        searchResults.setAttribute('aria-label', 'Search results');
         searchResults.hidden = true;
         searchStatus = document.createElement('p');
         searchStatus.className = 'search-status';
+        searchStatus.setAttribute('aria-live', 'polite');
         searchResultList = document.createElement('div');
         searchResultList.className = 'search-result-list';
         searchResults.appendChild(searchStatus);
@@ -406,9 +412,9 @@
 
         searchForm.appendChild(label);
         searchForm.appendChild(searchInput);
-        searchForm.appendChild(searchResults);
         var navigationElement = sidebar.querySelector('.sidebar-nav');
         sidebar.insertBefore(searchForm, navigationElement || null);
+        document.body.appendChild(searchResults);
 
         searchInput.addEventListener('input', function() {
             if (searchTimer) clearTimeout(searchTimer);
@@ -455,6 +461,13 @@
         searchForm.addEventListener('submit', function(event) {
             event.preventDefault();
             performSearch(true);
+        });
+        document.addEventListener('click', function(event) {
+            if (searchResults.hidden || searchResults.contains(event.target) || event.target === searchInput) return;
+            hideSearchResults();
+        });
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) hideSearchResults();
         });
     }
 
