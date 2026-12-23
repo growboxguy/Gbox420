@@ -17,15 +17,15 @@
             <div class="header">
                 <h1>Hempy module</h1>
             </div>
-            <section id="h.55e0e573797fc5f2_1333">
-       <span id="h.55e0e573797fc5f2_1336"></span>
-          <span id="h.p_yuUPNoXdNDiA"></span>
-          <h1 id="h.p_yuUPNoXdNDiA_l">
-              <a href="#h.p_yuUPNoXdNDiA">
+            <section>
+       <span></span>
+          <span id="hempy-module"></span>
+          <h1>
+              <a href="#hempy-module">
               </a>
             Hempy module
           </h1>
-       <span id="h.55e0e573797fc5f2_1338"></span>
+       <span></span>
           <p>
            In this chapter, we are setting up the module for two
            <a href="../hempy-bucket.html">
@@ -63,8 +63,8 @@
            </li>
           </ul>
 </section>
-<section id="h.2c17af0f8807fb61_18">
-       <span id="h.2c17af0f8807fb61_21"></span>
+<section>
+       <span></span>
           <p>
            The Nano uses wireless pipe address <code>Hemp1</code>; keep <code>WirelessChannel</code> in <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">Settings.h</a> matched to the Main module. The serial monitor uses 115200 baud.
           </p>
@@ -87,46 +87,46 @@
            page and download the entire project.
           </p>
 </section>
-<section id="h.2c17af0f8807fb61_16">
-       <span id="h.2c17af0f8807fb61_13"></span>
-           <a href="#h.p_yuUPNoXdNDiA">
+<section>
+       <span></span>
+           <a href="#hempy-module">
             Hempy module
            </a>
-           <a href="#h.cgqwpivwxdd3">
+           <a href="#rf-nano">
             RF-Nano
            </a>
-           <a href="#h.p_F-6pVWXEXm-Z">
+           <a href="#buzzer">
             Buzzer
            </a>
-           <a href="#h.2q1umit2unt2">
+           <a href="#bypass-capacitors">
             Bypass capacitors
            </a>
-           <a href="#h.5yaql4sd13hz">
+           <a href="#dc-step-down-power-supply">
             DC step down power supply
            </a>
-           <a href="#h.4vnbq3wf6ve3">
+           <a href="#flyback-diode">
             Flyback diode
            </a>
-           <a href="#h.85bzmquofhmg">
+           <a href="#noise-filter">
             Noise filter
            </a>
-           <a href="#h.7qdv0t6058ea">
+           <a href="#transistor-dc-relay">
             Transistor DC Relay
            </a>
-           <a href="#h.p_IOKMKqglaoNq">
+           <a href="#weight-sensor">
             Weight sensor
            </a>
-           <a href="#h.ywyniqtcxur3">
+           <a href="#hx711-4-weight-cells">
             HX711 + 4 weight cells
            </a>
-           <a href="#h.p_TfF2iew1lxVa">
+           <a href="#wireless-transceiver">
             Wireless transceiver
            </a>
 </section>
-<section id="h.24dabaa12f85f697_11">
-       <span id="h.7fb5d148bf1f230c_5"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/01-hempy-module-767c2629.png"/>
-       <span id="h.2c17af0f8807fb61_63"></span>
+       <span></span>
           <p>
            If you decide to use a different pin layout from what is shown below,  update the
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">
@@ -134,20 +134,20 @@
            </a>
            file, look for variables ending with Pin
           </p>
-       <span id="h.8408c30679758b9_37"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/02-hempy-module-c2d6d9dd.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1343">
-       <span id="h.26fafddb689129c6_101"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/03-hempy-module-f4627662.jpg"/>
-       <span id="h.26fafddb689129c6_104"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/04-hempy-module-862ca35c.jpg"/>
 </section>
-<section id="h.18a15ddbc3d9b923_6">
-       <span id="h.18a15ddbc3d9b923_9"></span>
-          <span id="h.cgqwpivwxdd3"></span>
-          <h1 id="h.cgqwpivwxdd3_l">
-              <a href="#h.cgqwpivwxdd3">
+<section>
+       <span></span>
+          <span id="rf-nano"></span>
+          <h1>
+              <a href="#rf-nano">
               </a>
             RF-Nano
           </h1>
@@ -155,9 +155,9 @@
            Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
           </p>
           <br/>
-          <span id="h.wnc6rdkrtg8"></span>
-          <h3 id="h.wnc6rdkrtg8_l">
-              <a href="#h.wnc6rdkrtg8">
+          <span id="verify-the-arduino-and-nrf24l01-connection"></span>
+          <h3>
+              <a href="#verify-the-arduino-and-nrf24l01-connection">
               </a>
             Verify the Arduino and nRF24L01+ connection
           </h3>
@@ -172,9 +172,9 @@
           <p>
            Expected test result: 'Data Rate' row should have changed from 1MBPS to 250KBPS
           </p>
-          <span id="h.8op087tsvxxe"></span>
-          <h3 id="h.8op087tsvxxe_l">
-              <a href="#h.8op087tsvxxe">
+          <span id="relay-data-between-two-nrf24l01-transceivers"></span>
+          <h3>
+              <a href="#relay-data-between-two-nrf24l01-transceivers">
               </a>
             Relay data between two nRF24L01+ transceivers
           </h3>
@@ -195,9 +195,9 @@
           <p>
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
-          <span id="h.g3ruwauupfki"></span>
-          <h3 id="h.g3ruwauupfki_l">
-              <a href="#h.g3ruwauupfki">
+          <span id="relay-multiple-packets-of-data-between-two-nrf24l01"></span>
+          <h3>
+              <a href="#relay-multiple-packets-of-data-between-two-nrf24l01">
               </a>
             Relay multiple packets of data between two nRF24L01+ transceivers
           </h3>
@@ -226,41 +226,41 @@
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
 </section>
-<section id="h.18a15ddbc3d9b923_0">
-       <span id="h.18a15ddbc3d9b923_3"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/05-relay-multiple-packets-of-data-between-two-nrf24l01-transcei-ca222029.png"/>
-       <span id="h.18a15ddbc3d9b923_5"></span>
+       <span></span>
           <p>
            Rf-Nano
           </p>
-          <small id="h.i9n7hkftjh8h">
+          <small>
            ATmega328P microcontroller integrated with NRF24L01 transceiver
            <br/>
            32 KB flash
           </small>
-          <small id="h.7u17y7zhi72g">
+          <small>
            8 analog pins
           </small>
-          <small id="h.plt8eh6qt0ue">
+          <small>
            14 digital pins (6 PWM)
           </small>
-          <small id="h.fsja6nqj4bnx">
+          <small>
            <a href="https://michiel.vanderwulp.be/domotica/Modules/RFNanoKeywish/RF-NANO-Operating-Instruction_V.1.1.pdf">
             Datasheet
            </a>
           </small>
           <br/>
-          <small id="h.8i173dbeshiv">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=67d1f0e59c22d812ebbf064ba43fed5a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=rf%20nano">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.55e0e573797fc5f2_1350">
-       <span id="h.55e0e573797fc5f2_1353"></span>
-          <span id="h.p_F-6pVWXEXm-Z"></span>
-          <h1 id="h.p_F-6pVWXEXm-Z_l">
-              <a href="#h.p_F-6pVWXEXm-Z">
+<section>
+       <span></span>
+          <span id="buzzer"></span>
+          <h1>
+              <a href="#buzzer">
               </a>
             Buzzer
           </h1>
@@ -282,44 +282,44 @@
            Expected test result: Plays the Star Wars theme song
           </p>
 </section>
-<section id="h.4f672ef61ecd5ff3_0">
-       <span id="h.4f672ef61ecd5ff3_3"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/06-buzzer-d0a1ef16.png"/>
-       <span id="h.4f672ef61ecd5ff3_5"></span>
+       <span></span>
           <p>
            Piezo buzzer
           </p>
-          <small id="h.v4cocvefb62y">
+          <small>
            5V, 25 mA
           </small>
           <br/>
-          <small id="h.sxvd76xp4272">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=649ae08b16bb90f9dec0cbdba2e7b75f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=piezo%20buzzer%205v">
             Amazon.com
            </a>
           </small>
-       <span id="h.4f672ef61ecd5ff3_8"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/07-buzzer-2392a62c.png"/>
-       <span id="h.4f672ef61ecd5ff3_10"></span>
+       <span></span>
           <p>
            Metal film resistor
           </p>
-          <small id="h.gbtw9hmaa4qe">
+          <small>
            200 Ω - 1 kΩ  , 0.25 W
           </small>
           <br/>
-          <small id="h.gq3ouypjut6g">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=a7f7f65bad68669e05b372062cc053e9&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=metal%20film%20resistor%20kit%200%2025W">
             Amazon.com
            </a>
           </small>
           <br/>
 </section>
-<section id="h.4cce62e6860f4e1_41">
-       <span id="h.4cce62e6860f4e1_44"></span>
-          <span id="h.2q1umit2unt2"></span>
-          <h1 id="h.2q1umit2unt2_l">
-              <a href="#h.2q1umit2unt2">
+<section>
+       <span></span>
+          <span id="bypass-capacitors"></span>
+          <h1>
+              <a href="#bypass-capacitors">
               </a>
             Bypass capacitors
           </h1>
@@ -394,45 +394,45 @@
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
           </p>
 </section>
-<section id="h.4f672ef61ecd5ff3_11">
-       <span id="h.4f672ef61ecd5ff3_14"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/08-bypass-capacitors-7051b9b6.png"/>
-       <span id="h.4f672ef61ecd5ff3_16"></span>
+       <span></span>
           <p>
            Electrolytic capacitor
           </p>
-          <small id="h.ecjla97zfbt1">
+          <small>
            470 - 2200 uF, 16 V or above
           </small>
           <br/>
-          <small id="h.rtx22vcmblk1">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ba821ee142dd2cfc383ea2e5c4179f4f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=electrolytic%20capacitor%20kit%2016V">
             Amazon.com
            </a>
           </small>
           <br/>
           <br/>
-       <span id="h.4f672ef61ecd5ff3_19"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/09-bypass-capacitors-907f2591.png"/>
-       <span id="h.4f672ef61ecd5ff3_21"></span>
+       <span></span>
           <p>
            Ceramic capacitor
           </p>
-          <small id="h.3brf04toi5ij">
+          <small>
            0.1 - 100 uF, 16V or above rated
           </small>
           <br/>
-          <small id="h.pmq3jsavfodp">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.55e0e573797fc5f2_1388">
-       <span id="h.55e0e573797fc5f2_1391"></span>
-          <span id="h.5yaql4sd13hz"></span>
-          <h1 id="h.5yaql4sd13hz_l">
-              <a href="#h.5yaql4sd13hz">
+<section>
+       <span></span>
+          <span id="dc-step-down-power-supply"></span>
+          <h1>
+              <a href="#dc-step-down-power-supply">
               </a>
             DC step down power supply
           </h1>
@@ -452,35 +452,35 @@
            EN pin: Not connected
           </p>
 </section>
-<section id="h.4f672ef61ecd5ff3_22">
-       <span id="h.4f672ef61ecd5ff3_25"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/10-dc-step-down-power-supply-4b5dc4cf.png"/>
-       <span id="h.4f672ef61ecd5ff3_27"></span>
+       <span></span>
           <p>
            DC-DC Buck Converter
           </p>
-          <small id="h.l1w9oqqpjce4">
+          <small>
            Input voltage: DC 4.5 to 24V
           </small>
-          <small id="h.7j63dvm73mf0">
+          <small>
            Output voltage: Adjustable DC 0.8 to 17V
           </small>
-          <small id="h.h3xijzyjg1u7">
+          <small>
            Output current: Max 3A
           </small>
           <br/>
-          <small id="h.b8klif499z8y">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2c8259697fbaef7e97f1d49786626e15&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Mini%20DC-DC%20Buck%20Converter%203A">
             Amazon.com
            </a>
           </small>
           <br/>
 </section>
-<section id="h.a8a44ef6dfe5f8a_0">
-       <span id="h.a8a44ef6dfe5f8a_3"></span>
-          <span id="h.4vnbq3wf6ve3"></span>
-          <h1 id="h.4vnbq3wf6ve3_l">
-              <a href="#h.4vnbq3wf6ve3">
+<section>
+       <span></span>
+          <span id="flyback-diode"></span>
+          <h1>
+              <a href="#flyback-diode">
               </a>
             Flyback diode
           </h1>
@@ -521,17 +521,17 @@
            diode (30V blocking voltage, 25A peak surge current) between the power lines of the Hempy bucket pumps.
           </p>
 </section>
-<section id="h.a8a44ef6dfe5f8a_4">
-       <span id="h.a8a44ef6dfe5f8a_21"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/11-flyback-diode-df8e8b2e.png"/>
-       <span id="h.a8a44ef6dfe5f8a_23"></span>
+       <span></span>
           <p>
            Schottky diode
           </p>
-          <small id="h.g3sfxm9cr91y">
+          <small>
            Minimum 25V blocking voltage,  Min 4A peak surge current
           </small>
-       <span id="h.a8a44ef6dfe5f8a_25"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/McIgIcM-rectifier-electronic-components-assortment/dp/B01M7S2ROI/ref=as_li_ss_tl?crid=1562ZXWGWNMOC&amp;dchild=1&amp;keywords=schottky+diode&amp;qid=1595286291&amp;sprefix=schottky+,aps,234&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=74e716a82d61797cd87128b75eca6a9b&amp;language=en_US">
             Amazon.com
@@ -541,18 +541,18 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.a8a44ef6dfe5f8a_12"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/12-flyback-diode-4eba9055.jpg"/>
-       <span id="h.a8a44ef6dfe5f8a_14"></span>
-          <small id="h.lktuu0c9v5zn">
+       <span></span>
+          <small>
            Flyback diode connected across one of the Hempy Pump's DC input
           </small>
 </section>
-<section id="h.f29a3dbfa87df10_3">
-       <span id="h.55e0e573797fc5f2_1403"></span>
-          <span id="h.85bzmquofhmg"></span>
-          <h1 id="h.85bzmquofhmg_l">
-              <a href="#h.85bzmquofhmg">
+<section>
+       <span></span>
+          <span id="noise-filter"></span>
+          <h1>
+              <a href="#noise-filter">
               </a>
             Noise filter
           </h1>
@@ -584,23 +584,23 @@
            .
           </p>
 </section>
-<section id="h.615b7685c319907d_4">
-       <span id="h.615b7685c319907d_7"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/13-noise-filter-087cdbf2.png"/>
-       <span id="h.615b7685c319907d_10"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/14-noise-filter-00af7123.png"/>
 </section>
-<section id="h.4f672ef61ecd5ff3_28">
-       <span id="h.4f672ef61ecd5ff3_31"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/15-noise-filter-48f8d28b.png"/>
-       <span id="h.4f672ef61ecd5ff3_33"></span>
+       <span></span>
           <p>
            Ceramic capacitor
           </p>
-          <small id="h.n5f4vvazwgb9">
+          <small>
            For each motor: 3 x 0.1 uF ,  16V or above rated
           </small>
-       <span id="h.4f672ef61ecd5ff3_35"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=72a2d5d363f96d11f7dc41cdce2ccded&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20104">
             Amazon.com
@@ -611,11 +611,11 @@
            </a>
           </p>
 </section>
-<section id="h.615b7685c319907d_0">
-       <span id="h.615b7685c319907d_3"></span>
-          <span id="h.7qdv0t6058ea"></span>
-          <h1 id="h.7qdv0t6058ea_l">
-              <a href="#h.7qdv0t6058ea">
+<section>
+       <span></span>
+          <span id="transistor-dc-relay"></span>
+          <h1>
+              <a href="#transistor-dc-relay">
               </a>
             Transistor DC Relay
           </h1>
@@ -634,10 +634,10 @@
            file to disable PWM.
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1404">
-       <span id="h.15622e514045ea28_16"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/16-transistor-dc-relay-7f378ea4.png"/>
-       <span id="h.55e0e573797fc5f2_1407"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -661,8 +661,8 @@
            </li>
           </ul>
 </section>
-<section id="h.f29a3dbfa87df10_8">
-       <span id="h.55e0e573797fc5f2_1414"></span>
+<section>
+       <span></span>
           <p>
            Transistor DC Relay 1
            <br/>
@@ -682,7 +682,7 @@
            <br/>
            S pin: Arduino 5 (digital output with PWM support) - Bucket 2 pump
           </p>
-       <span id="h.55e0e573797fc5f2_1416"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-TransistorRelayPWM/Test-TransistorRelayPWM.ino">
             Test-TransistorRelayPWM
@@ -695,17 +695,17 @@
            </a>
            file to a ~10% higher value to ensure not stalling the motor even at 0% motor speed.
           </p>
-       <span id="h.15622e514045ea28_22"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/17-transistor-dc-relay-8c913f1c.png"/>
 </section>
-<section id="h.4f672ef61ecd5ff3_51">
-       <span id="h.4f672ef61ecd5ff3_54"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/18-transistor-dc-relay-35de5981.png"/>
-       <span id="h.4f672ef61ecd5ff3_56"></span>
+       <span></span>
           <p>
            MOSFET DC Switch 5V
           </p>
-          <small id="h.3zf5yvd3mvt1">
+          <small>
            5V power, Supports switching up to 24V - 30A DC
           </small>
           <p>
@@ -714,11 +714,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1427">
-       <span id="h.55e0e573797fc5f2_1430"></span>
-          <span id="h.p_IOKMKqglaoNq"></span>
-          <h1 id="h.p_IOKMKqglaoNq_l">
-              <a href="#h.p_IOKMKqglaoNq">
+<section>
+       <span></span>
+          <span id="weight-sensor"></span>
+          <h1>
+              <a href="#weight-sensor">
               </a>
             Weight sensor
           </h1>
@@ -857,31 +857,31 @@
             </p>
            </li>
           </ol>
-       <span id="h.55e0e573797fc5f2_1432"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/19-weight-sensor-36d48a87.png"/>
-       <span id="h.55e0e573797fc5f2_1434"></span>
+       <span></span>
           <p>
            7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch it will skip the calibration part and just show the current weight on the scales.
           </p>
           <p>
            Expected calibration output:
           </p>
-       <span id="h.55e0e573797fc5f2_1436"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/20-weight-sensor-59009bb5.png"/>
-       <span id="h.55e0e573797fc5f2_1438"></span>
+       <span></span>
           <p>
            Output with CalibrationComplete variable set to true:
           </p>
-       <span id="h.55e0e573797fc5f2_1440"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/21-weight-sensor-005bcab2.png"/>
 </section>
-<section id="h.4f672ef61ecd5ff3_63">
-       <span id="h.4f672ef61ecd5ff3_66"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/22-weight-sensor-1117426a.png"/>
-       <span id="h.4f672ef61ecd5ff3_68"></span>
-          <span id="h.ywyniqtcxur3"></span>
-          <h2 id="h.ywyniqtcxur3_l">
-              <a href="#h.ywyniqtcxur3">
+       <span></span>
+          <span id="hx711-4-weight-cells"></span>
+          <h2>
+              <a href="#hx711-4-weight-cells">
               </a>
             HX711 + 4 weight cells
           </h2>
@@ -902,11 +902,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1441">
-       <span id="h.55e0e573797fc5f2_1444"></span>
-          <span id="h.p_TfF2iew1lxVa"></span>
-          <h1 id="h.p_TfF2iew1lxVa_l">
-              <a href="#h.p_TfF2iew1lxVa">
+<section>
+       <span></span>
+          <span id="wireless-transceiver"></span>
+          <h1>
+              <a href="#wireless-transceiver">
               </a>
             Wireless transceiver
           </h1>
@@ -994,9 +994,9 @@
           <p>
            Expected test result: Successful update of the "Data Rate" field
           </p>
-       <span id="h.55e0e573797fc5f2_1446"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/23-wireless-transceiver-345e9d2d.png"/>
-       <span id="h.55e0e573797fc5f2_1448"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessReceiver/Test-WirelessReceiver.ino">
             Test-WirelessReceiver sketch
@@ -1004,7 +1004,7 @@
           </p>
           <p>
            This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano as a Receiver. Requires an Arduino Mega to be set up as a Transmitter, check out the
-           <a href="../arduino/main-module.html#h.p_aZ1EXn0y642b">
+           <a href="../arduino/main-module.html#main-module-test-wirelesstransmitter-sketch">
             Main module - Test-WirelessTransmitter sketch
            </a>
            for more details on setting up the Transmitter.
@@ -1012,24 +1012,24 @@
           <p>
            Expected test result: Printing the received command from the Transmitter on the serial output and sending a response message back.
           </p>
-       <span id="h.55e0e573797fc5f2_1450"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/24-wireless-transceiver-2d2845d5.png"/>
 </section>
-<section id="h.4f672ef61ecd5ff3_36">
-       <span id="h.4f672ef61ecd5ff3_39"></span>
+<section>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/25-wireless-transceiver-9efb7066.png"/>
-       <span id="h.4f672ef61ecd5ff3_41"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
-          <small id="h.f7sznzeyzavb">
+          <small>
            100m / 330 ft range with integrated antenna.
            <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
            </a>
            ,
           </small>
-       <span id="h.4f672ef61ecd5ff3_43"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
             Amazon.com
@@ -1039,19 +1039,19 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.4f672ef61ecd5ff3_46"></span>
+       <span></span>
            <img src="../images/hempy-bucket/hempy-module/26-wireless-transceiver-722325ab.png"/>
-       <span id="h.4f672ef61ecd5ff3_48"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
-          <small id="h.8kw4c98e5y5l">
+          <small>
            1000m / 3300 ft range external antenna.
            <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
            </a>
           </small>
-       <span id="h.4f672ef61ecd5ff3_50"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
             Amazon.com
@@ -1062,39 +1062,39 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_0">
-       <span id="h.55e0e573797fc5f2_24"></span>
+<section class="exported-footer">
+       <span></span>
           <a href="https://www.facebook.com/Gbox420-1495966037151416/">
             <img src="../images/hempy-bucket/hempy-module/27-wireless-transceiver-56692cf4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_21"></span>
+       <span></span>
           <a href="https://github.com/growboxguy/Gbox420">
             <img src="../images/hempy-bucket/hempy-module/28-wireless-transceiver-5c596ed0.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_18"></span>
+       <span></span>
           <a href="https://www.patreon.com/growboxguy">
             <img src="../images/hempy-bucket/hempy-module/29-wireless-transceiver-18e43503.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_15"></span>
+       <span></span>
           <a href="https://twitter.com/growboxguy">
             <img src="../images/hempy-bucket/hempy-module/30-wireless-transceiver-eda197d5.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_12"></span>
+       <span></span>
           <a href="https://www.tumblr.com/blog/growboxguy">
             <img src="../images/hempy-bucket/hempy-module/31-wireless-transceiver-529a06d2.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_9"></span>
+       <span></span>
           <a href="mailto:GrowBoxGuy@gmail.com">
             <img src="../images/hempy-bucket/hempy-module/32-wireless-transceiver-523ccbd4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_3"></span>
+       <span></span>
           <a href="../index.html">
             <img src="../images/hempy-bucket/hempy-module/33-wireless-transceiver-ab0962d3.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_6"></span>
-          <span id="h.s_vLHB4iLVe_fp"></span>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-              <a href="#h.s_vLHB4iLVe_fp">
+       <span></span>
+          <span id="project-made-by-growboxguy"></span>
+          <h2>
+              <a href="#project-made-by-growboxguy">
               </a>
             Project made by GrowBoxGuy
           </h2>

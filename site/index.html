@@ -20,7 +20,7 @@
 
             <p>This guide is for indoor gardeners who want to build an Arduino grow tent automation with a Home Assistant dashboard, sensor logging, and alerts. We also discuss building an LED light, setting up irrigation, installing a carbon filter, and preparing the grow medium. The information presented here was gathered from forums, articles, and videos, combined with personal experience and feedback from the grower community. Hope to hear from you too!</p>
 
-            <h2 id="h.j06pdwu7xkf5">Warning: the Main module setup has changed</h2>
+            <h2>Warning: the Main module setup has changed</h2>
             <p>The Main module no longer uses ESP-link. The ESP8266 now runs ESPHome and connects the Main module to Home Assistant, which provides the sensors, controls, graphs and dashboard. Older pages and screenshots may still describe the old ESP-link setup; they are retained as historical references. Follow the current ESPHome and Home Assistant guides for setup.</p>
             <p>What this means for you</p>
             <ul>
@@ -57,7 +57,7 @@
             <br/>
                 <img src="images/home/01-warning-the-main-module-setup-has-changed-f23e135e.jpg"/>
 
-            <h1 id="h.p_BmooyY_Xaq_P"><a href="arduino.html"> Arduino automation </a></h1>
+            <h1><a href="arduino.html"> Arduino automation </a></h1>
             <p><a href="arduino/main-module.html"> Main module </a> : Houses the Arduino Mega and ESP8266 chips, AC relays, temperature, humidity and light sensors, dimming circuit, and the LED driver. Collects sensor readings from the other modules wirelessly and reports them to Home Assistant through ESPHome.</p>
             <p><a href="arduino/reservoir-module.html"> Reservoir module </a> : Measures the reservoir weight, pH, water temperature, air temperature, and humidity.</p>
             <p><a href="aeroponics/aero-module.html"> Aeroponics module </a> : Measures the pressure and controls the high-pressure pump, bypass solenoid, and spray solenoids.</p>
@@ -67,53 +67,53 @@
                 <img src="images/home/03-arduino-automation-cf31e904.png"/>
                 <img src="images/home/04-arduino-automation-412a131d.png"/>
 
-            <h2 id="h.p_VL0d1lm_blTd">Main module</h2>
+            <h2>Main module</h2>
             <small>Arduino Mega2560, AC input, Dual LED drivers with PWM dimming,</small>
             <small>Dual speed Internal/Exhaust fan AC outputs, 12V DC power brick to power all modules.</small>
             <small>Placed outside the grow box, communicates wirelessly with other modules</small>
                 <img src="images/home/05-main-module-ca5b4977.jpg"/>
 
-            <h2 id="h.p_2sqPQcHbblT2">Main module extension</h2>
+            <h2>Main module extension</h2>
             <small>Temperature, humidity, and light sensors are connected to the main module via a UTP cable.</small>
             <small>Placed inside the grow box.</small>
                 <img src="images/home/06-main-module-extension-c246e851.jpg"/>
 
-            <h2 id="h.p_v7U3hEvGo8aB">Reservoir module</h2>
+            <h2>Reservoir module</h2>
             <small>Arduino Nano RF, 12V DC power input,</small>
             <small>Sensors: Water temperature, pH, Reservoir weight, Air temp/humidity</small>
                 <img src="images/home/07-reservoir-module-79415196.jpg"/>
 
-            <h2 id="h.p_5AXZExhxo8Z6">Hempy module</h2>
+            <h2>Hempy module</h2>
             <small>Arduino Nano RF, 12V DC power input,</small>
             <small>Weight sensor  + pump controller for two Hempy buckets</small>
                 <img src="images/home/08-hempy-module-a4f70716.jpg"/>
 
-            <h2 id="h.p_bkshhHeso8aH">Aeroponics module</h2>
+            <h2>Aeroponics module</h2>
             <small>Arduino Nano RF, 12V DC power input,  pressure sensor, and relays to control the high-pressure pump, bypass solenoid, and spray solenoid</small>
                 <img src="images/home/09-aeroponics-module-34425225.png"/>
 
-            <h1 id="h.p_p_RRhpIRvAmY"><a href="https://github.com/growboxguy/Gbox420"> Gbox420 </a></h1>
+            <h1><a href="https://github.com/growboxguy/Gbox420"> Gbox420 </a></h1>
             <p>The Gbox420 Main module monitors and controls the grow tent. The Arduino Mega 2560 runs the Gbox420_Mega_Main_ESPHome sketch and exchanges JSON reports and commands with an ESP8266 running ESPHome over Serial0 at 115200 baud.</p>
             <p>ESPHome connects the Main module to Home Assistant. Home Assistant provides the dashboard, sensors, controls, graphs, and alerts; the embedded Gbox420 web interface, ESP-link, MQTT, Node-RED, and Google Sheets are not required.</p>
             <p>See the <a href="esphome/esphome_main.html">ESPHome Main module guide</a> and the <a href="home-assistant/dashboards.html">Home Assistant dashboard guide</a> for the current setup.</p>
                 <img src="images/home/10-gbox420-c0879fb5.png"/>
 
-            <h2 id="h.usgyrxotavew">Serial output relayed to ESPHome (historical screenshot)</h2>
+            <h2>Serial output relayed to ESPHome (historical screenshot)</h2>
             <small>ESPHome receives the serial output and forwards it to Home Assistant; the old web-interface screenshot is retained for reference.</small>
                 <img src="images/home/11-serial-output-relayed-to-the-web-interface-c61b0aaa.png"/>
 
-            <h2 id="h.p_VT-8zw2jxcqb">Historical email alert sample (Google Sheets integration is no longer required)</h2>
+            <h2>Historical email alert sample (Google Sheets integration is no longer required)</h2>
             <small>This historical sample shows the old Google Sheets email alert. The current setup reports through the Main module and ESPHome; Home Assistant can provide local notifications.</small>
 
-            <h1 id="h.cz3vndoek62r">Home assistant integration</h1>
+            <h1>Home assistant integration</h1>
 
-            <h2 id="h.ze6owz3r0i7g">Historical Grafana dashboard (optional)</h2>
+            <h2>Historical Grafana dashboard (optional)</h2>
                 <img src="images/home/12-grafana-dashboard-8183599b.png"/>
 
-            <h2 id="h.hkyj73m8tjq0">Historical Node-RED dashboard (not required)</h2>
+            <h2>Historical Node-RED dashboard (not required)</h2>
                 <img src="images/home/13-node-red-dashboard-6318a780.png"/>
 
-            <h1 id="h.tf4j8hduk0fa">Hempy buckets</h1>
+            <h1>Hempy buckets</h1>
                 <img src="images/home/14-hempy-buckets-9279b797.jpg"/>
             <p><a href="hempy-bucket/bucket.html"> Hempy bucket </a> : A non-transparent bucket with a hole in its side. It functions as a passive hydroponic setup by retaining water at the bottom 5 cm / 2 inch section.  We are essentially tricking our plant into thinking it found a natural water pocket at the bottom of the bucket.</p>
             <p><a href="hempy-bucket/grow-medium.html"> Grow medium </a> : The bottom layer is pure perlite filled until it covers the drain hole completely. The rest is filled with coconut coir soil and perlite mix (4 to 1 ratio)</p>
@@ -122,30 +122,30 @@
             <p><a href="hempy-bucket/weight-scale.html"> Weight </a> table: Pine frame + four 50kg/110lbs weight platforms. With waterproof lacquer finish.</p>
                 <img src="images/home/15-hempy-buckets-1c235e10.jpg"/>
 
-            <h2 id="h.czzh1lqbz5kc">Table frame + Waste platforms</h2>
+            <h2>Table frame + Waste platforms</h2>
                 <img src="images/home/16-table-frame-waste-platforms-a5ea799c.jpg"/>
 
-            <h2 id="h.sxe9mjxc2tqx">Hempy module + pumps</h2>
+            <h2>Hempy module + pumps</h2>
                 <img src="images/home/17-hempy-module-pumps-3ac07d6a.jpg"/>
 
-            <h1 id="h.p_WnD4auutdAfo"><a href="aeroponics.html"> Aeroponics </a></h1>
+            <h1><a href="aeroponics.html"> Aeroponics </a></h1>
             <p>Aeroponics is a form of growing plants without soil. Roots are suspended mid-air and periodically sprayed with a nutrient solution mist which is generated by a high-pressure pump.</p>
             <p>The aeroponics module controls the pump and the two valves for the spray circuit and monitors the pH, spray pressure, water level, and temperature. It reports readings to the Main module wirelessly.</p>
             <p>The bottom of the tote doubles as a reservoir. Any debris, plant material that could block the misting heads or damage the pressure pump are removed from the high-pressure circuit using metal mesh filters.</p>
             <p>For maintenance, a ball tap valve allows the draining of the reservoir.</p>
                 <img src="images/home/18-aeroponics-17f9a5d2.jpg"/>
 
-            <h2 id="h.p__BHwONTQdO22">Intake/output filters and bypass solenoid</h2>
+            <h2>Intake/output filters and bypass solenoid</h2>
             <small>Metal mesh filters are protecting the misting heads and the high-pressure pump,</small>
             <small>the bypass valve helps with air removal and pressure release</small>
                 <img src="images/home/19-intake-output-filters-and-bypass-solenoid-a3095704.jpg"/>
 
-            <h2 id="h.p_wM4WP7eWdO3B">Misting loop in action</h2>
+            <h2>Misting loop in action</h2>
             <small>Loop made from compression fittings and HDPE tubes, the high-pressure pump <br/> creates 6.5 bar / 95 psi pressure with 12 misting heads</small>
                 <img src="images/home/20-misting-loop-in-action-1b887454.jpg"/>
                 <img src="images/home/21-misting-loop-in-action-78bbd650.jpg"/>
 
-            <h1 id="h.p_eWYmNbBP3ou-"><a href="lights/led-strips.html"> LED lights </a></h1>
+            <h1><a href="lights/led-strips.html"> LED lights </a></h1>
             <p>The grow lights are made using high-efficiency LED strips and a power-efficient constant current LED driver.</p>
             <p>The lightweight aluminum frame is made from L profile aluminum and functions as a cooling surface along with providing physical support to the LED strips.</p>
             <p>The LED strips can handle currents from 700 mA to 1400mA. Depending on the number of strips and LED driver selection the total wattage can vary from 180W to 480W based on your preference.</p>
@@ -154,19 +154,19 @@
                 <img src="images/home/23-led-lights-2641179e.jpg"/>
                 <img src="images/home/24-led-lights-4d5013ab.jpg"/>
 
-            <h1 id="h.yy7ueoy9itu5"><a href="ventilation.html"> Carbon filter &amp; ventilation </a></h1>
+            <h1><a href="ventilation.html"> Carbon filter &amp; ventilation </a></h1>
             <p>Fresh air enters the grow tent at the bottom through light and dust-proof intakes.</p>
             <p>The air is circulated inside the box by an internal fan, mounted on the top.</p>
             <p>Air is extracted at the top through a carbon filter to remove odors and channeled outside with flexible tubing.</p>
                 <img src="images/home/25-carbon-filter-ventilation-17606a36.jpg"/>
 
-            <h2 id="h.p_B8sobtG6sZeO">Internal fan</h2>
+            <h2>Internal fan</h2>
             <small>14" Twin speed internal fan, Arduino controlled</small>
                 <img src="images/home/26-internal-fan-8f3c5487.jpg"/>
 
-            <h2 id="h.p_HJs2AwuisZei">Exhaust fan</h2>
+            <h2>Exhaust fan</h2>
             <small>5” Twin speed inline fan with carbon filter,  Arduino controlled</small>
-            <h3 id="h.p_ID_361">Setup summary</h3>
+            <h3>Setup summary</h3>
             <ul>
                 <li>
                     <ul>
@@ -192,7 +192,7 @@
                 </li>
             </ul>
                 <img src="images/home/27-setup-summary-d6adeea0.jpg"/>
-            <h3 id="h.p_ID_390">Why did I write this guide</h3>
+            <h3>Why did I write this guide</h3>
             <p>This is my way of celebrating that as of October 17, 2018, Canada legalized recreational use and home cultivation of cannabis. Canadian residents are allowed to grow four plants up to a height of 100 cm in their homes. I believe many people would like to give home growing a try and I would like to provide them a starting point with this guide.  I know that the chances are low, but my goal is to collect enough money to move to Canada to become a farmer. Learning more about indoor and outdoor cultivation, publishing grow journals, improving the current setup, and building new ones sounds like a dream job to me. Thank you for checking out my project, if you like it  please consider becoming my Patron 😊</p>
         </main>
     </div>

@@ -17,15 +17,15 @@
             <div class="header">
                 <h1>Reservoir module</h1>
             </div>
-            <section id="h.55e0e573797fc5f2_1162">
-       <span id="h.55e0e573797fc5f2_1165"></span>
-          <span id="h.p_9DLvt-ADOLJd"></span>
-          <h1 id="h.p_9DLvt-ADOLJd_l">
-              <a href="#h.p_9DLvt-ADOLJd">
+            <section>
+       <span></span>
+          <span id="reservoir-module"></span>
+          <h1>
+              <a href="#reservoir-module">
               </a>
             Reservoir module
           </h1>
-       <span id="h.55e0e573797fc5f2_1167"></span>
+       <span></span>
           <p>
            In this chapter, we are setting up the module for the nutrient reservoir based on an Arduino Nano V3 and nRF24L01+ wireless transceiver. Optionally an Arduino RF-Nano could be used, that has the wireless transceiver already integrated.
           </p>
@@ -60,8 +60,8 @@
            </li>
           </ul>
 </section>
-<section id="h.2c17af0f8807fb61_48">
-       <span id="h.2c17af0f8807fb61_51"></span>
+<section>
+       <span></span>
           <p>
            The Nano uses wireless pipe address <code>Res1</code>; keep <code>WirelessChannel</code> in <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Reservoir/Settings.h">Settings.h</a> matched to the Main module. The serial monitor uses 115200 baud.
           </p>
@@ -84,68 +84,68 @@
            page and download the entire project.
           </p>
 </section>
-<section id="h.2c17af0f8807fb61_47">
-       <span id="h.2c17af0f8807fb61_52"></span>
+<section>
+       <span></span>
           <p>
            Table of contents
           </p>
-       <div id="h.2c17af0f8807fb61_44" class="toc">
+       <div class="toc">
           <ul>
            <li>
-            <a href="#h.ed5vzraygvtl">
+            <a href="#rf-nano">
              RF-Nano
             </a>
            </li>
            <li>
-            <a href="#h.qyxgndqqjeer">
+            <a href="#buzzer">
              Buzzer
             </a>
            </li>
            <li>
-            <a href="#h.qiego7g35hjd">
+            <a href="#bypass-capacitors">
              Bypass capacitors
             </a>
            </li>
            <li>
-            <a href="#h.6z64kknipvmm">
+            <a href="#dc-step-down-power-supply">
              DC step down power supply
             </a>
            </li>
            <li>
-            <a href="#h.p_PGMrIJ9iRr0c">
+            <a href="#ph-sensor">
              pH sensor
             </a>
            </li>
            <li>
-            <a href="#h.p_44DwibZ4_Szl">
+            <a href="#temp-and-humidity-sensor">
              Temp &amp; Humidity sensor
             </a>
            </li>
            <li>
-            <a href="#h.p_GQIUmpAtR9df">
+            <a href="#water-temp-sensor">
              Water temp sensor
             </a>
            </li>
            <li>
-            <a href="#h.p_NW4XRzguvKfy">
+            <a href="#weight-sensor">
              Weight sensor
             </a>
            </li>
            <li>
-            <a href="#h.jjp578q4o3nr">
+            <a href="#hx711-4-weight-cells">
              HX711 + 4 weight cells
             </a>
            </li>
            <li>
-            <a href="#h.p__1Zz2A3USBzm">
+            <a href="#wireless-transceiver">
              Wireless transceiver
             </a>
            </li>
           </ul>
        </div>
 </section>
-<section id="h.715dc961d22351c8_7">
-       <span id="h.2c17af0f8807fb61_57"></span>
+<section>
+       <span></span>
           <p>
            If you decide to use a different pin layout from what is shown below,  update the
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Reservoir/Settings.h">
@@ -155,21 +155,21 @@
           </p>
           <br/>
 </section>
-<section id="h.61c964c15b8f6ded_7">
-       <span id="h.68330a9b401cc743_0"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/01-reservoir-module-b9311036.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1172">
-       <span id="h.55e0e573797fc5f2_1178"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/02-reservoir-module-14279da8.jpg"/>
-       <span id="h.55e0e573797fc5f2_1175"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/03-reservoir-module-419a9678.jpg"/>
 </section>
-<section id="h.55e0e573797fc5f2_1179">
-       <span id="h.55e0e573797fc5f2_1182"></span>
-          <span id="h.ed5vzraygvtl"></span>
-          <h1 id="h.ed5vzraygvtl_l">
-              <a href="#h.ed5vzraygvtl">
+<section>
+       <span></span>
+          <span id="rf-nano"></span>
+          <h1>
+              <a href="#rf-nano">
               </a>
             RF-Nano
           </h1>
@@ -177,9 +177,9 @@
            Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
           </p>
           <br/>
-          <span id="h.linh0lpdibb5"></span>
-          <h3 id="h.linh0lpdibb5_l">
-              <a href="#h.linh0lpdibb5">
+          <span id="verify-the-arduino-and-nrf24l01-connection"></span>
+          <h3>
+              <a href="#verify-the-arduino-and-nrf24l01-connection">
               </a>
             Verify the Arduino and nRF24L01+ connection
           </h3>
@@ -194,9 +194,9 @@
           <p>
            Expected test result: 'Data Rate' row should have changed from 1MBPS to 250KBPS
           </p>
-          <span id="h.5e548tux5vk6"></span>
-          <h3 id="h.5e548tux5vk6_l">
-              <a href="#h.5e548tux5vk6">
+          <span id="relay-data-between-two-nrf24l01-transceivers"></span>
+          <h3>
+              <a href="#relay-data-between-two-nrf24l01-transceivers">
               </a>
             Relay data between two nRF24L01+ transceivers
           </h3>
@@ -221,9 +221,9 @@
           <p>
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
-          <span id="h.8zn9qmw72wce"></span>
-          <h3 id="h.8zn9qmw72wce_l">
-              <a href="#h.8zn9qmw72wce">
+          <span id="relay-multiple-packets-of-data-between-two-nrf24l01"></span>
+          <h3>
+              <a href="#relay-multiple-packets-of-data-between-two-nrf24l01">
               </a>
             Relay multiple packets of data between two nRF24L01+ transceivers
           </h3>
@@ -252,41 +252,41 @@
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
 </section>
-<section id="h.7f5599f58c20f64f_4">
-       <span id="h.7f5599f58c20f64f_15"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/04-relay-multiple-packets-of-data-between-two-nrf24l01-transcei-ca222029.png"/>
-       <span id="h.7f5599f58c20f64f_9"></span>
+       <span></span>
           <p>
            Rf-Nano
           </p>
-          <small id="h.nxmrdtck5jkh">
+          <small>
            ATmega328P microcontroller integrated with NRF24L01 transceiver
            <br/>
            32 KB flash
           </small>
-          <small id="h.zei9bwxa0lxj">
+          <small>
            8 analog pins
           </small>
-          <small id="h.6xmb2udsjmgc">
+          <small>
            14 digital pins (6 PWM)
           </small>
-          <small id="h.hn6dnecsrxsw">
+          <small>
            <a href="https://michiel.vanderwulp.be/domotica/Modules/RFNanoKeywish/RF-NANO-Operating-Instruction_V.1.1.pdf">
             Datasheet
            </a>
           </small>
           <br/>
-          <small id="h.e15psj9ccvge">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=67d1f0e59c22d812ebbf064ba43fed5a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=rf%20nano">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.7f5599f58c20f64f_0">
-       <span id="h.7f5599f58c20f64f_3"></span>
-          <span id="h.qyxgndqqjeer"></span>
-          <h1 id="h.qyxgndqqjeer_l">
-              <a href="#h.qyxgndqqjeer">
+<section>
+       <span></span>
+          <span id="buzzer"></span>
+          <h1>
+              <a href="#buzzer">
               </a>
             Buzzer
           </h1>
@@ -308,44 +308,44 @@
            Expected test result: Plays the Star Wars theme song
           </p>
 </section>
-<section id="h.29ee196418d7403f_0">
-       <span id="h.29ee196418d7403f_3"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/05-buzzer-d0a1ef16.png"/>
-       <span id="h.29ee196418d7403f_5"></span>
+       <span></span>
           <p>
            Piezo buzzer
           </p>
-          <small id="h.hqkitsvdp3kz">
+          <small>
            5V, 25 mA
           </small>
           <br/>
-          <small id="h.sfqjy5tmp8ds">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=649ae08b16bb90f9dec0cbdba2e7b75f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=piezo%20buzzer%205v">
             Amazon.com
            </a>
           </small>
-       <span id="h.29ee196418d7403f_8"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/06-buzzer-2392a62c.png"/>
-       <span id="h.29ee196418d7403f_10"></span>
+       <span></span>
           <p>
            Metal film resistor
           </p>
-          <small id="h.h3v3d5nyqjwq">
+          <small>
            200 Ω - 1 kΩ  , 0.25 W
           </small>
           <br/>
-          <small id="h.wywl92y309ex">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=a7f7f65bad68669e05b372062cc053e9&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=metal%20film%20resistor%20kit%200%2025W">
             Amazon.com
            </a>
           </small>
           <br/>
 </section>
-<section id="h.4cce62e6860f4e1_49">
-       <span id="h.4cce62e6860f4e1_52"></span>
-          <span id="h.qiego7g35hjd"></span>
-          <h1 id="h.qiego7g35hjd_l">
-              <a href="#h.qiego7g35hjd">
+<section>
+       <span></span>
+          <span id="bypass-capacitors"></span>
+          <h1>
+              <a href="#bypass-capacitors">
               </a>
             Bypass capacitors
           </h1>
@@ -420,45 +420,45 @@
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
           </p>
 </section>
-<section id="h.29ee196418d7403f_11">
-       <span id="h.29ee196418d7403f_14"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/07-bypass-capacitors-7051b9b6.png"/>
-       <span id="h.29ee196418d7403f_16"></span>
+       <span></span>
           <p>
            Electrolytic capacitor
           </p>
-          <small id="h.y10p9mfh9t7e">
+          <small>
            470 - 2200 uF, 16 V or above
           </small>
           <br/>
-          <small id="h.azko9zbq2hkt">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ba821ee142dd2cfc383ea2e5c4179f4f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=electrolytic%20capacitor%20kit%2016V">
             Amazon.com
            </a>
           </small>
           <br/>
           <br/>
-       <span id="h.29ee196418d7403f_19"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/08-bypass-capacitors-907f2591.png"/>
-       <span id="h.29ee196418d7403f_21"></span>
+       <span></span>
           <p>
            Ceramic capacitor
           </p>
-          <small id="h.uz7e8ksklsuc">
+          <small>
            0.1 - 100 uF, 16V or above rated
           </small>
           <br/>
-          <small id="h.m8v93nrol0x4">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.55e0e573797fc5f2_1217">
-       <span id="h.55e0e573797fc5f2_1220"></span>
-          <span id="h.6z64kknipvmm"></span>
-          <h1 id="h.6z64kknipvmm_l">
-              <a href="#h.6z64kknipvmm">
+<section>
+       <span></span>
+          <span id="dc-step-down-power-supply"></span>
+          <h1>
+              <a href="#dc-step-down-power-supply">
               </a>
             DC step down power supply
           </h1>
@@ -478,35 +478,35 @@
            EN pin: Not connected
           </p>
 </section>
-<section id="h.29ee196418d7403f_22">
-       <span id="h.29ee196418d7403f_25"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/09-dc-step-down-power-supply-4b5dc4cf.png"/>
-       <span id="h.29ee196418d7403f_27"></span>
+       <span></span>
           <p>
            DC-DC Buck Converter
           </p>
-          <small id="h.hp1ot863d0">
+          <small>
            Input voltage: DC 4.5 to 24V
           </small>
-          <small id="h.f8w41p6wfpqx">
+          <small>
            Output voltage: Adjustable DC 0.8 to 17V
           </small>
-          <small id="h.vzf8mwsl6mj4">
+          <small>
            Output current: Max 3A
           </small>
           <br/>
-          <small id="h.4mmb7ypw3o5e">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2c8259697fbaef7e97f1d49786626e15&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Mini%20DC-DC%20Buck%20Converter%203A">
             Amazon.com
            </a>
           </small>
           <br/>
 </section>
-<section id="h.55e0e573797fc5f2_1229">
-       <span id="h.55e0e573797fc5f2_1232"></span>
-          <span id="h.p_PGMrIJ9iRr0c"></span>
-          <h1 id="h.p_PGMrIJ9iRr0c_l">
-              <a href="#h.p_PGMrIJ9iRr0c">
+<section>
+       <span></span>
+          <span id="ph-sensor"></span>
+          <h1>
+              <a href="#ph-sensor">
               </a>
             pH sensor
           </h1>
@@ -572,14 +572,14 @@
            Calibrating the offset: Disconnect the pH probe and with a piece of wire (like a male-male jumper cable or paper clip) short-circuit the BNC connector's inside and outside contacts. While monitoring the voltage reading showed by the calibration sketch adjust the Offset Potentiometer until the voltage reading is 2.5V. At this point send any character on the Serial input to proceed with the pH calibration.
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1233">
-       <span id="h.55e0e573797fc5f2_1239"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/10-ph-sensor-52919c50.png"/>
-       <span id="h.55e0e573797fc5f2_1236"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/11-ph-sensor-304f868e.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1240">
-       <span id="h.55e0e573797fc5f2_1243"></span>
+<section>
+       <span></span>
           <p>
            pH calibration: Re-connect the pH probe  and follow the below process to gather two readings to complete the calibration.
           </p>
@@ -606,20 +606,20 @@
            6. (Optional) Update the Slope and Intercept variables in the test sketch and set OffsetCalibrationComplete and PHCalibrationComplete variables to true. After re-uploading the sketch you can now measure the pH of any solution without the need to re-calibrate the probe at every startup.
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1244">
-       <span id="h.55e0e573797fc5f2_1250"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/12-ph-sensor-67988e18.png"/>
-       <span id="h.55e0e573797fc5f2_1247"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/13-ph-sensor-79ceadf1.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1251">
-       <span id="h.55e0e573797fc5f2_1261"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/14-ph-sensor-9b901b04.png"/>
-       <span id="h.55e0e573797fc5f2_1263"></span>
+       <span></span>
           <p>
            PH4502C module + probe
           </p>
-       <span id="h.55e0e573797fc5f2_1265"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=0b77dca6e2f1a8773202a2df2956d424&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=PH4502C%20ph%20module%20probe">
             Amazon.com
@@ -629,16 +629,16 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.55e0e573797fc5f2_1254"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/15-ph-sensor-c8e04b80.png"/>
-       <span id="h.55e0e573797fc5f2_1256"></span>
+       <span></span>
           <p>
            pH calibration powder
           </p>
           <small>
            PH: 4.01, 6.86
           </small>
-       <span id="h.55e0e573797fc5f2_1258"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=82dcb1d0f13424d50eefa6edc25ed412&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=pH%20calibration%20powder">
             Amazon.com
@@ -649,11 +649,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1266">
-       <span id="h.55e0e573797fc5f2_1269"></span>
-          <span id="h.p_44DwibZ4_Szl"></span>
-          <h1 id="h.p_44DwibZ4_Szl_l">
-              <a href="#h.p_44DwibZ4_Szl">
+<section>
+       <span></span>
+          <span id="temp-and-humidity-sensor"></span>
+          <h1>
+              <a href="#temp-and-humidity-sensor">
               </a>
             Temp &amp; Humidity sensor
           </h1>
@@ -707,22 +707,22 @@
           <p>
            Expected test result: Temperature and humidity readings are printed to the serial output every 5 seconds.
           </p>
-       <span id="h.55e0e573797fc5f2_1271"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/16-temp-humidity-sensor-4baa1c2d.png"/>
 </section>
-<section id="h.29ee196418d7403f_43">
-       <span id="h.29ee196418d7403f_46"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/17-temp-humidity-sensor-81755b1e.png"/>
-       <span id="h.29ee196418d7403f_48"></span>
+       <span></span>
           <p>
            DHT22 sensor
           </p>
-          <small id="h.sotd2pn2kw22">
+          <small>
            <a href="https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf">
             DataSheet
            </a>
           </small>
-       <span id="h.29ee196418d7403f_50"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b41894d0a2a972bfe2247746bbd7d906&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dht22">
             Amazon.com
@@ -733,11 +733,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1280">
-       <span id="h.55e0e573797fc5f2_1283"></span>
-          <span id="h.p_GQIUmpAtR9df"></span>
-          <h1 id="h.p_GQIUmpAtR9df_l">
-              <a href="#h.p_GQIUmpAtR9df">
+<section>
+       <span></span>
+          <span id="water-temp-sensor"></span>
+          <h1>
+              <a href="#water-temp-sensor">
               </a>
             Water temp sensor
           </h1>
@@ -786,22 +786,22 @@
           <p>
            Expected calibration output: The temperature reading getting printed on Serial in °C and °F every 2 seconds.
           </p>
-       <span id="h.55e0e573797fc5f2_1285"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/18-water-temp-sensor-2f4ca5e8.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1286">
-       <span id="h.55e0e573797fc5f2_1289"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/19-water-temp-sensor-7bc58ec1.png"/>
-       <span id="h.55e0e573797fc5f2_1291"></span>
+       <span></span>
           <p>
            DS18B20 temp sensor
            <br/>
            Waterproof, With pluggable terminal
           </p>
-          <small id="h.fro3k1o956oq">
+          <small>
            Includes the 4.7kΩ resistor
           </small>
-       <span id="h.55e0e573797fc5f2_1293"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=63a28c5b0342e578198f0d3e2f89f9f0&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=DS18B20%20temp%20sensor%20module">
             Amazon.com
@@ -812,11 +812,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1294">
-       <span id="h.55e0e573797fc5f2_1297"></span>
-          <span id="h.p_NW4XRzguvKfy"></span>
-          <h1 id="h.p_NW4XRzguvKfy_l">
-              <a href="#h.p_NW4XRzguvKfy">
+<section>
+       <span></span>
+          <span id="weight-sensor"></span>
+          <h1>
+              <a href="#weight-sensor">
               </a>
             Weight sensor
           </h1>
@@ -916,25 +916,25 @@
             </p>
            </li>
           </ol>
-       <span id="h.55e0e573797fc5f2_1299"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/20-weight-sensor-0396426e.png"/>
-       <span id="h.55e0e573797fc5f2_1301"></span>
+       <span></span>
           <p>
            7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch it will skip the calibration part and just show the current weight on the scale.
           </p>
           <p>
            Expected calibration output:
           </p>
-       <span id="h.55e0e573797fc5f2_1303"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/21-weight-sensor-d1adc07a.png"/>
 </section>
-<section id="h.29ee196418d7403f_57">
-       <span id="h.29ee196418d7403f_60"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/22-weight-sensor-1117426a.png"/>
-       <span id="h.29ee196418d7403f_62"></span>
-          <span id="h.jjp578q4o3nr"></span>
-          <h2 id="h.jjp578q4o3nr_l">
-              <a href="#h.jjp578q4o3nr">
+       <span></span>
+          <span id="hx711-4-weight-cells"></span>
+          <h2>
+              <a href="#hx711-4-weight-cells">
               </a>
             HX711 + 4 weight cells
           </h2>
@@ -955,11 +955,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1308">
-       <span id="h.55e0e573797fc5f2_1311"></span>
-          <span id="h.p__1Zz2A3USBzm"></span>
-          <h1 id="h.p__1Zz2A3USBzm_l">
-              <a href="#h.p__1Zz2A3USBzm">
+<section>
+       <span></span>
+          <span id="wireless-transceiver"></span>
+          <h1>
+              <a href="#wireless-transceiver">
               </a>
             Wireless transceiver
           </h1>
@@ -1047,9 +1047,9 @@
           <p>
            Expected test result: Successful update of the "Data Rate" field
           </p>
-       <span id="h.55e0e573797fc5f2_1313"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/23-wireless-transceiver-345e9d2d.png"/>
-       <span id="h.55e0e573797fc5f2_1315"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessReceiver/Test-WirelessReceiver.ino">
             Test-WirelessReceiver sketch
@@ -1057,7 +1057,7 @@
           </p>
           <p>
            This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano a Receiver. Requires an Arduino Mega to be set up as a Transmitter, check out the
-           <a href="main-module.html#h.p_aZ1EXn0y642b">
+           <a href="main-module.html#main-module-test-wirelesstransmitter-sketch">
             Main module - Test-WirelessTransmitter sketch
            </a>
            for more details on setting up the Transmitter.
@@ -1065,24 +1065,24 @@
           <p>
            Expected test result: Printing the received command from the Transmitter on the serial output and sending a response message back.
           </p>
-       <span id="h.55e0e573797fc5f2_1317"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/24-wireless-transceiver-2d2845d5.png"/>
 </section>
-<section id="h.29ee196418d7403f_28">
-       <span id="h.29ee196418d7403f_31"></span>
+<section>
+       <span></span>
            <img src="../images/arduino/reservoir-module/25-wireless-transceiver-9efb7066.png"/>
-       <span id="h.29ee196418d7403f_33"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
-          <small id="h.6x2uqirodgf1">
+          <small>
            100m / 330 ft range with integrated antenna.
            <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
            </a>
            ,
           </small>
-       <span id="h.29ee196418d7403f_35"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
             Amazon.com
@@ -1092,19 +1092,19 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.29ee196418d7403f_38"></span>
+       <span></span>
            <img src="../images/arduino/reservoir-module/26-wireless-transceiver-722325ab.png"/>
-       <span id="h.29ee196418d7403f_40"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
-          <small id="h.79162ojr5ixq">
+          <small>
            1000m / 3300 ft range external antenna.
            <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
            </a>
           </small>
-       <span id="h.29ee196418d7403f_42"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
             Amazon.com
@@ -1115,39 +1115,39 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_0">
-       <span id="h.55e0e573797fc5f2_24"></span>
+<section class="exported-footer">
+       <span></span>
           <a href="https://www.facebook.com/Gbox420-1495966037151416/">
             <img src="../images/arduino/reservoir-module/27-wireless-transceiver-56692cf4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_21"></span>
+       <span></span>
           <a href="https://github.com/growboxguy/Gbox420">
             <img src="../images/arduino/reservoir-module/28-wireless-transceiver-5c596ed0.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_18"></span>
+       <span></span>
           <a href="https://www.patreon.com/growboxguy">
             <img src="../images/arduino/reservoir-module/29-wireless-transceiver-18e43503.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_15"></span>
+       <span></span>
           <a href="https://twitter.com/growboxguy">
             <img src="../images/arduino/reservoir-module/30-wireless-transceiver-eda197d5.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_12"></span>
+       <span></span>
           <a href="https://www.tumblr.com/blog/growboxguy">
             <img src="../images/arduino/reservoir-module/31-wireless-transceiver-529a06d2.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_9"></span>
+       <span></span>
           <a href="mailto:GrowBoxGuy@gmail.com">
             <img src="../images/arduino/reservoir-module/32-wireless-transceiver-523ccbd4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_3"></span>
+       <span></span>
           <a href="../index.html">
             <img src="../images/arduino/reservoir-module/33-wireless-transceiver-ab0962d3.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_6"></span>
-          <span id="h.s_vLHB4iLVe_fp"></span>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-              <a href="#h.s_vLHB4iLVe_fp">
+       <span></span>
+          <span id="project-made-by-growboxguy"></span>
+          <h2>
+              <a href="#project-made-by-growboxguy">
               </a>
             Project made by GrowBoxGuy
           </h2>

@@ -357,7 +357,7 @@ body .footer {
 }
 
 /* Hide the exported footer until the shared footer has been inserted. */
-section[id="h.55e0e573797fc5f2_0"],
+section.exported-footer,
 body > .container > main > .footer {
     display: none;
 }

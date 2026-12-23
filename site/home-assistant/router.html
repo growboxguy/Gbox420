@@ -17,11 +17,11 @@
             <div class="header">
                 <h1>Router</h1>
             </div>
-            <section id="h.2928af5e3eae2513_7">
-       <span id="h.2928af5e3eae2513_4"></span>
-          <span id="h.5anpigsbfp9w"></span>
-          <h1 id="h.5anpigsbfp9w_l">
-              <a href="#h.5anpigsbfp9w">
+            <section>
+       <span></span>
+          <span id="router-setup"></span>
+          <h1>
+              <a href="#router-setup">
               </a>
             Router setup
           </h1>
@@ -44,51 +44,51 @@
            if you would like to install it too.
           </p>
 </section>
-<section id="h.2928af5e3eae2513_3">
-       <span id="h.2928af5e3eae2513_8"></span>
+<section>
+       <span></span>
           <p>
            Table of contents
           </p>
-       <div id="h.2928af5e3eae2513_0" class="toc">
+       <div class="toc">
           <ul>
            <li>
-            <a href="#h.4gabm6ze3i81">
+            <a href="#initial-steps">
              Initial steps
             </a>
            </li>
            <li>
-            <a href="#h.3rvq78jo5zrn">
+            <a href="#re-addressing-local-network">
              Re-addressing local network
             </a>
            </li>
            <li>
-            <a href="#h.nfph03w3543h">
+            <a href="#post-ha-installation">
              Post HA installation
             </a>
            </li>
            <li>
-            <a href="#h.hs5rbcrrzly5">
+            <a href="#dhcp-reserved-ip-address">
              IP reservation (Static DHCP lease)
             </a>
            </li>
            <li>
-            <a href="#h.sfxd2hnxswhx">
+            <a href="#dns-server">
              DNS server
             </a>
            </li>
            <li>
-            <a href="#h.1fqk2es9bzdm">
+            <a href="#port-forwarding-vpn-tunnel">
              Port forwarding - VPN tunnel
             </a>
            </li>
           </ul>
        </div>
 </section>
-<section id="h.4e7244202553bb23_4">
-       <span id="h.4e7244202553bb23_1"></span>
-          <span id="h.4gabm6ze3i81"></span>
-          <h1 id="h.4gabm6ze3i81_l">
-              <a href="#h.4gabm6ze3i81">
+<section>
+       <span></span>
+          <span id="initial-steps"></span>
+          <h1>
+              <a href="#initial-steps">
               </a>
             Initial steps
           </h1>
@@ -99,20 +99,20 @@
            </a>
            and enter it into a browser window to bring up the router's user interface. If the username and password are unknown, search for the keywords: "&lt;ROUTER MAKE AND MODEL&gt; default login" or check the label on the router's back. OpenWrt's default IP address is 192.168.1.1, and the username is root with a blank password. The login page hosted on http://192.168.1.1 looks like this:
           </p>
-       <span id="h.c99d275723cce50_42"></span>
+       <span></span>
            <img src="../images/home-assistant/router/01-initial-steps-23556dc9.png"/>
-       <span id="h.38387a7ffd9746fc_0"></span>
+       <span></span>
           <p>
            Once logged in you'll get an overview of the current Status:
           </p>
-       <span id="h.38387a7ffd9746fc_5"></span>
+       <span></span>
            <img src="../images/home-assistant/router/02-initial-steps-571a2cda.png"/>
 </section>
-<section id="h.c99d275723cce50_50">
-       <span id="h.c99d275723cce50_47"></span>
-          <span id="h.3rvq78jo5zrn"></span>
-          <h3 id="h.3rvq78jo5zrn_l">
-              <a href="#h.3rvq78jo5zrn">
+<section>
+       <span></span>
+          <span id="re-addressing-local-network"></span>
+          <h3>
+              <a href="#re-addressing-local-network">
               </a>
             Re-addressing local network
           </h3>
@@ -122,19 +122,19 @@
           <p>
            By default, most home networks use the Class C private IP range of 192.168.0.0/24 or 192.168.1.0/24. When a VPN client connects to Home Assistant from a network that uses the same network range it creates routing issues where either traffic intended for Home Assistant is not routed into the VPN tunnel or local devices become inaccessible. The easiest solution is changing the IP range of your home network to a less-common range.
           </p>
-       <span id="h.4e7244202553bb23_5"></span>
+       <span></span>
           <p>
            Navigate to Network - Interfaces and select the Edit button of the LAN interface. (On other routers look for the keywords: Network, LAN , Local network, IPv4 address, address range)
           </p>
-       <span id="h.4e7244202553bb23_9"></span>
+       <span></span>
            <img src="../images/home-assistant/router/03-re-addressing-local-network-cfde383f.png"/>
-       <span id="h.c99d275723cce50_0"></span>
+       <span></span>
           <p>
            In this example, I'm going to be using the 192.168.9.0/24 network range, where the connected devices can get an IP between 192.168.9.1 - 192.168.9.254. You may select a different network address by changing the third number(9) between 2 - 254 (Avoid the common 0 and 1).
           </p>
-       <span id="h.c99d275723cce50_4"></span>
+       <span></span>
            <img src="../images/home-assistant/router/04-re-addressing-local-network-ae7833a5.png"/>
-       <span id="h.c99d275723cce50_9"></span>
+       <span></span>
           <p>
            After applying the change you will need to
            <a href="https://geeksadvice.com/release-and-renew-ip-address/">
@@ -143,11 +143,11 @@
            or disconnect and reconnect all network devices to ensure they receive a new IP address from the updated range. The router's web interface address will also change, update the URL in the browser and reload the router's interface.
           </p>
 </section>
-<section id="h.c99d275723cce50_17">
-       <span id="h.c99d275723cce50_14"></span>
-          <span id="h.nfph03w3543h"></span>
-          <h1 id="h.nfph03w3543h_l">
-              <a href="#h.nfph03w3543h">
+<section>
+       <span></span>
+          <span id="post-ha-installation"></span>
+          <h1>
+              <a href="#post-ha-installation">
               </a>
             Post HA installation
           </h1>
@@ -162,9 +162,9 @@
            </a>
            already configured (I'll link back to certain sections of this guide during the setup).
           </p>
-          <span id="h.hs5rbcrrzly5"></span>
-          <h3 id="h.hs5rbcrrzly5_l">
-              <a href="#h.hs5rbcrrzly5">
+          <span id="dhcp-reserved-ip-address"></span>
+          <h3>
+              <a href="#dhcp-reserved-ip-address">
               </a>
             IP reservation (Static DHCP lease)
           </h3>
@@ -195,32 +195,32 @@
           <p>
            The easiest way to figure out the MAC address of a device is from the router's Status page, or under Network - DHCP and DNS - Static Leases
           </p>
-       <span id="h.6951511f4a3850b6_46"></span>
+       <span></span>
            <img src="../images/home-assistant/router/05-ip-reservation-static-dhcp-lease-6acc6e3c.png"/>
-       <span id="h.6951511f4a3850b6_101"></span>
+       <span></span>
           <p>
            Under Network - DHCP and DNS - Static Leases use the Add button to add new static leases with an infinite lease time:
           </p>
-       <span id="h.38387a7ffd9746fc_10"></span>
+       <span></span>
            <img src="../images/home-assistant/router/06-ip-reservation-static-dhcp-lease-e89e8834.png"/>
-       <span id="h.56ce91ce67d9f95c_36"></span>
+       <span></span>
           <p>
            Historical ESP-link firmware screenshot: the old ESP-link interface displayed the ESP8266 MAC address on the WiFi Station tab. The current Main module uses ESPHome instead.
           </p>
-       <span id="h.c99d275723cce50_18"></span>
+       <span></span>
            <img src="../images/home-assistant/router/07-ip-reservation-static-dhcp-lease-2652c929.png"/>
-       <span id="h.38387a7ffd9746fc_20"></span>
+       <span></span>
           <p>
            VirtualBox displays the MAC address of a Virtual Machine under: Settings - Network - Advanced - MAC Address
           </p>
-       <span id="h.38387a7ffd9746fc_15"></span>
+       <span></span>
            <img src="../images/home-assistant/router/08-ip-reservation-static-dhcp-lease-be5fb313.png"/>
 </section>
-<section id="h.c99d275723cce50_32">
-       <span id="h.c99d275723cce50_29"></span>
-          <span id="h.sfxd2hnxswhx"></span>
-          <h3 id="h.sfxd2hnxswhx_l">
-              <a href="#h.sfxd2hnxswhx">
+<section>
+       <span></span>
+          <span id="dns-server"></span>
+          <h3>
+              <a href="#dns-server">
               </a>
             DNS server
           </h3>
@@ -234,27 +234,27 @@
            <br/>
            Under Network - DHCP and DNS - General Settings it is possible to list DNS servers to forward requests to:
           </p>
-       <span id="h.5cac7de5e88aecaa_406"></span>
+       <span></span>
            <img src="../images/home-assistant/router/09-dns-server-6732440a.png"/>
-       <span id="h.5cac7de5e88aecaa_401"></span>
+       <span></span>
           <p>
            Temporarily you can enable Log queries to print DNS lookups to syslog. To view syslog connect to the router's IP using SSH (authenticate as root user + router password) and run the following command:  logread -f. Now if you do a DNS lookup it should get logged:
           </p>
-       <span id="h.5cac7de5e88aecaa_411"></span>
+       <span></span>
            <img src="../images/home-assistant/router/10-dns-server-d2104476.png"/>
-       <span id="h.5cac7de5e88aecaa_421"></span>
+       <span></span>
           <p>
            In case Home Assistant or the AdGuard add-on crashes and you need to quickly fix DNS lookups you can change the IP to one of the following public IP addresses:
            <br/>
            Cloudflare: 1.1.1.1, 1.0.0.1 ; Google Public DNS: 8.8.4.4, 8.8.8.8 ; Quad9: 9.9.9.9, 149.112.112.112.
           </p>
-       <span id="h.5cac7de5e88aecaa_426"></span>
+       <span></span>
            <img src="../images/home-assistant/router/11-dns-server-e19c7278.png"/>
-       <span id="h.5cac7de5e88aecaa_431"></span>
+       <span></span>
           <p>
            After Home Assistant is working again you need to remove the temporary forwarding to ensure all DNS traffic goes through AdGuard Home.
           </p>
-       <span id="h.5cac7de5e88aecaa_416"></span>
+       <span></span>
           <p>
            DHCP option 6
            <br/>
@@ -262,9 +262,9 @@
            <br/>
            Open the Network - Interfaces page, and edit the LAN interface:
           </p>
-       <span id="h.6951511f4a3850b6_56"></span>
+       <span></span>
            <img src="../images/home-assistant/router/12-dns-server-fc48cde6.png"/>
-       <span id="h.5cac7de5e88aecaa_396"></span>
+       <span></span>
           <p>
            Select DHCP Server - Advanced settings. Under the DHCP-Options specify the
            <a href="https://www.efficientip.com/glossary/dhcp-option/#:~:text=Common%20Options&amp;text=DHCP%20option%201%3A%20subnet%20mask,time%20for%20this%20IP%20address">
@@ -274,9 +274,9 @@
            <br/>
            6,&lt;HomeAssistant IP&gt;,&lt;Router IP&gt;
           </p>
-       <span id="h.5cac7de5e88aecaa_386"></span>
+       <span></span>
            <img src="../images/home-assistant/router/13-dns-server-7b52611e.png"/>
-       <span id="h.6951511f4a3850b6_61"></span>
+       <span></span>
           <p>
            Normally we need to direct all DNS traffic to Home Assistant since we will be rewriting DNS entries using AdGuard. The reasons for adding the router's IP as a secondary DNS server are:
           </p>
@@ -298,8 +298,8 @@
            </li>
           </ul>
 </section>
-<section id="h.6951511f4a3850b6_75">
-       <span id="h.6951511f4a3850b6_72"></span>
+<section>
+       <span></span>
           <p>
            Changing the DNS server
            <br/>
@@ -311,20 +311,20 @@
            <br/>
            Open the Network - Interfaces page, and edit the WAN and WAN6 interfaces:
           </p>
-       <span id="h.6951511f4a3850b6_80"></span>
+       <span></span>
            <img src="../images/home-assistant/router/14-dns-server-3042df95.png"/>
-       <span id="h.6951511f4a3850b6_86"></span>
+       <span></span>
           <p>
            Un-check the "Use DNS servers advertised by peer" option, and add the Home Assistant server's IP as a Custom DNS server (Do not forget to click the green + after entering the IP)
           </p>
-       <span id="h.6951511f4a3850b6_91"></span>
+       <span></span>
            <img src="../images/home-assistant/router/15-dns-server-0106a1b1.png"/>
 </section>
-<section id="h.56ce91ce67d9f95c_34">
-       <span id="h.56ce91ce67d9f95c_29"></span>
-          <span id="h.1fqk2es9bzdm"></span>
-          <h3 id="h.1fqk2es9bzdm_l">
-              <a href="#h.1fqk2es9bzdm">
+<section>
+       <span></span>
+          <span id="port-forwarding-vpn-tunnel"></span>
+          <h3>
+              <a href="#port-forwarding-vpn-tunnel">
               </a>
             Port forwarding - VPN tunnel
           </h3>
@@ -338,48 +338,48 @@
           <p>
            Setup a Port Forward rule on the local router from Network - Firewall - Port forwards tab by clicking the Add button:
           </p>
-       <span id="h.377521abfb21ceb8_79"></span>
+       <span></span>
            <img src="../images/home-assistant/router/16-port-forwarding-vpn-tunnel-6f76de60.png"/>
-       <span id="h.377521abfb21ceb8_84"></span>
+       <span></span>
           <p>
            Use the UDP protocol and external port 51820, the source of the traffic is the WAN and the destination is the LAN interface. Redirect the incoming traffic to the Home Assistant server's IP address and set the internal port to the listening port of the WireGuard add-on (default 51820).
           </p>
-       <span id="h.377521abfb21ceb8_74"></span>
+       <span></span>
            <img src="../images/home-assistant/router/17-port-forwarding-vpn-tunnel-3d3bcee0.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_0">
-       <span id="h.55e0e573797fc5f2_24"></span>
+<section class="exported-footer">
+       <span></span>
           <a href="https://www.facebook.com/Gbox420-1495966037151416/">
             <img src="../images/home-assistant/router/18-port-forwarding-vpn-tunnel-56692cf4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_21"></span>
+       <span></span>
           <a href="https://github.com/growboxguy/Gbox420">
             <img src="../images/home-assistant/router/19-port-forwarding-vpn-tunnel-5c596ed0.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_18"></span>
+       <span></span>
           <a href="https://www.patreon.com/growboxguy">
             <img src="../images/home-assistant/router/20-port-forwarding-vpn-tunnel-18e43503.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_15"></span>
+       <span></span>
           <a href="https://twitter.com/growboxguy">
             <img src="../images/home-assistant/router/21-port-forwarding-vpn-tunnel-eda197d5.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_12"></span>
+       <span></span>
           <a href="https://www.tumblr.com/blog/growboxguy">
             <img src="../images/home-assistant/router/22-port-forwarding-vpn-tunnel-529a06d2.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_9"></span>
+       <span></span>
           <a href="mailto:GrowBoxGuy@gmail.com">
             <img src="../images/home-assistant/router/23-port-forwarding-vpn-tunnel-523ccbd4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_3"></span>
+       <span></span>
           <a href="../index.html">
             <img src="../images/home-assistant/router/24-port-forwarding-vpn-tunnel-ab0962d3.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_6"></span>
-          <span id="h.s_vLHB4iLVe_fp"></span>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-              <a href="#h.s_vLHB4iLVe_fp">
+       <span></span>
+          <span id="project-made-by-growboxguy"></span>
+          <h2>
+              <a href="#project-made-by-growboxguy">
               </a>
             Project made by GrowBoxGuy
           </h2>

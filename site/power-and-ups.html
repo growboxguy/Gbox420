@@ -83,7 +83,7 @@
         <h1>Power and UPS</h1>
     </header>
 
-    <h2 id="h.vbzzeobjb1m">AC/DC power and UPS</h2>
+    <h2>AC/DC power and UPS</h2>
     <p>In this chapter, we deal with AC power, how it comes in, gets measured, and switched to power other components like the LED lights, ventilation, or DC power supply. We also look into building a DIY Uninterruptible Power Supply from a car battery and an old UPS to keep the DC power supply on during a power outage.</p>
     <img src="images/power-and-ups/01-ac-dc-power-and-ups-880ac277.png" alt="AC/DC power and UPS">
     <p>To avoid electrocution, never work on the Arduino while the AC power is connected or the UPS is turned on.</p>
@@ -97,13 +97,13 @@
         <li>DC power supply - 180W (over-sized for the worst-case scenario, for two Hempy buckets and one Aeroponics tote running at the same time)</li>
     </ul>
 
-    <h2 id="h.63mj5o634yu9">AC power</h2>
+    <h2>AC power</h2>
     <p>Based on the above estimates the total energy consumption of the grow tent is around 800W. When selecting a fuse you should oversize it by at least 35%, on a 120V outlet a 10A, and on a 240V outlet, a 5A fuse should work fine. It is also a good idea to add a double pole - double throw switch to be able to cut power to the grow tent completely.</p>
     <img src="images/power-and-ups/02-ac-power-26abe78d.png" alt="AC wiring">
     <p>PS: North American 240V outlets have split phase wiring where ACL and ACN from the above drawing are both hot (120V-120V that are 180° out of phase) and should have a fuse on both wires (2 x 5A/125V).</p>
     <img src="images/power-and-ups/03-ac-power-be038939.png" alt="AC power">
 
-    <h2 id="h.hkj689duq0yr">DC power</h2>
+    <h2>DC power</h2>
     <p>A switching power supply powers the Arduino modules and the DC components connected to them (pumps, solenoids, sensors...). Size the power supply to the worst-case scenario when all DC devices are on, plus 20-30%.</p>
     <p>DC power:</p>
     <ul>
@@ -185,13 +185,13 @@
         </figcaption>
     </figure>
 
-    <h2 id="h.g2kxtofzzjio">UPS</h2>
+    <h2 id="car-battery-ups">UPS</h2>
     <p>Having an uninterruptible power supply is critical with an aeroponics setup where roots could dry out within an hour during a power outage. Due to cost reasons, I decided to power only the DC devices like the Arduino automation modules, pumps, and solenoids during an outage. My goal was to keep the aeroponics system operating for up to 24 hours without power. Without frequent misting, the plants would be dead within a few hours, while losing the lights and the ventilation is not crucial. Technically you could run the entire grow tent off a large UPS that can provide 800W/h for hours, but the price of the batteries would be huge. Another option would be to detect the AC power outage and automatically dim the lights and slow down the internal and exhaust fans.</p>
     <p>The idea of using an old UPS with a car battery came from:<br>
         <a href="https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/">https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/</a><br>
         <a href="https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/">https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/</a></p>
 
-    <h3 id="h.tw4osfxu28yp">Sizing the UPS</h3>
+    <h3>Sizing the UPS</h3>
     <p>First, we need to know the power consumption of the devices that should be kept on during a power outage. For two Hempy buckets + one aeroponics tote, this is 130W/h. Since the DC power supply is only around 80% efficient the actual power consumption is around 160W/h (worst case). In a general rule of thumb, you should look for a UPS that is rated for twice the actual power consumption. I have selected a 400VA (Volt-amps) rated UPS that can provide around 320W/h (Assuming a pretty low 0.8 power factor). Make sure the UPS uses a single 12V battery (or two 6V batteries connected in series) if you plan to use a single car battery. Some UPS-es use 24V batteries where you would need to connect two car batteries in series.</p>
     <div class="gallery">
         <figure>
@@ -248,7 +248,7 @@
     </nav>
 
     <footer class="footer">
-        <p id="h.s_vLHB4iLVe_fp">Project made by GrowBoxGuy</p>
+        <p id="project-made-by-growboxguy">Project made by GrowBoxGuy</p>
         <p>Project by <a href="https://github.com/growboxguy/Gbox420">GrowBoxGuy</a> | <a href="index.html">Home</a></p>
     </footer>
 </main>

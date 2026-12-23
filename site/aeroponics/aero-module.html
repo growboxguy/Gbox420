@@ -17,11 +17,11 @@
             <div class="header">
                 <h1>Aero module</h1>
             </div>
-            <section id="h.2c17af0f8807fb61_7">
-       <span id="h.2c17af0f8807fb61_4"></span>
-          <span id="h.9tsn046bibe5"></span>
-          <h1 id="h.9tsn046bibe5_l">
-              <a href="#h.9tsn046bibe5">
+            <section>
+       <span></span>
+          <span id="aero-module"></span>
+          <h1>
+              <a href="#aero-module">
               </a>
             Aero module
           </h1>
@@ -68,8 +68,8 @@
            </li>
           </ul>
 </section>
-<section id="h.2c17af0f8807fb61_3">
-       <span id="h.2c17af0f8807fb61_0"></span>
+<section>
+       <span></span>
           <p>
            The Nano uses wireless pipe address <code>Aero1</code>; keep <code>WirelessChannel</code> in <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/Settings.h">Settings.h</a> matched to the Main module. The serial monitor uses 115200 baud.
           </p>
@@ -92,78 +92,78 @@
            page and download the entire project.
           </p>
 </section>
-<section id="h.2c17af0f8807fb61_12">
-       <span id="h.2c17af0f8807fb61_68"></span>
+<section>
+       <span></span>
           <p>
            Table of contents
           </p>
-       <div id="h.2c17af0f8807fb61_8" class="toc">
+       <div class="toc">
           <ul>
            <li>
-            <a href="#h.9tr7y6o2cfgz">
+            <a href="#rf-nano">
              RF-Nano
             </a>
            </li>
            <li>
-            <a href="#h.p_Ylur9qJjPO32">
+            <a href="#buzzer">
              Buzzer
             </a>
            </li>
            <li>
-            <a href="#h.p_N9GokU9nPSVI">
+            <a href="#bypass-capacitors">
              Bypass capacitors
             </a>
            </li>
            <li>
-            <a href="#h.p_MWfkINjYPWGS">
+            <a href="#dc-dc-buck-converter">
              DC-DC Buck Converter
             </a>
            </li>
            <li>
-            <a href="#h.ajst3atyvc8x">
+            <a href="#flyback-diode">
              Flyback diode
             </a>
            </li>
            <li>
-            <a href="#h.gcmnlj9xorl1">
+            <a href="#noise-filter">
              Noise filter
             </a>
            </li>
            <li>
-            <a href="#h.2siuqu56gzt5">
+            <a href="#mosfet-dc-switch-5v">
              MOSFET DC Switch 5V
             </a>
            </li>
            <li>
-            <a href="#h.owdye1dvhs3q">
+            <a href="#pressure-sensor">
              Pressure sensor
             </a>
            </li>
            <li>
-            <a href="#h.p_EKMTW_TcoldK">
+            <a href="#relay">
              Relay modules
             </a>
            </li>
            <li>
-            <a href="#h.kgtqih45jt2f">
+            <a href="#weight-sensor">
              Weight sensor
             </a>
            </li>
            <li>
-            <a href="#h.1s65m7xd4mu">
+            <a href="#hx711-4-weight-cells">
              HX711 + 4 weight cells
             </a>
            </li>
            <li>
-            <a href="#h.p_fmHPPjXqPhab">
+            <a href="#wireless-transceiver">
              Wireless transceiver
             </a>
            </li>
           </ul>
        </div>
 </section>
-<section id="h.55e0e573797fc5f2_1466">
-       <span id="h.55e0e573797fc5f2_1471"></span>
+<section>
+       <span></span>
           <p>
            If you decide to use a different pin layout from what is shown below, update the
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/Settings.h">
@@ -171,22 +171,22 @@
            </a>
            file. Look for variables ending with Pin
           </p>
-       <span id="h.7724d5042756c3a0_345"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/01-aero-module-335a08b4.png"/>
-       <span id="h.6abc722acbd72199_2"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/02-aero-module-07caa107.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1474">
-       <span id="h.2c17af0f8807fb61_80"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/03-aero-module-d0d1f03f.png"/>
-       <span id="h.55e0e573797fc5f2_1480"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/04-aero-module-bf2aa914.jpg"/>
 </section>
-<section id="h.6b23a6bfed275cdf_0">
-       <span id="h.6b23a6bfed275cdf_3"></span>
-          <span id="h.9tr7y6o2cfgz"></span>
-          <h1 id="h.9tr7y6o2cfgz_l">
-              <a href="#h.9tr7y6o2cfgz">
+<section>
+       <span></span>
+          <span id="rf-nano"></span>
+          <h1>
+              <a href="#rf-nano">
               </a>
             RF-Nano
           </h1>
@@ -194,9 +194,9 @@
            Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
           </p>
           <br/>
-          <span id="h.gsix6t435ejb"></span>
-          <h3 id="h.gsix6t435ejb_l">
-              <a href="#h.gsix6t435ejb">
+          <span id="verify-the-arduino-and-nrf24l01-connection"></span>
+          <h3>
+              <a href="#verify-the-arduino-and-nrf24l01-connection">
               </a>
             Verify the Arduino and nRF24L01+ connection
           </h3>
@@ -211,9 +211,9 @@
           <p>
            Expected test result: 'Data Rate' row should have changed from 1MBPS to 250KBPS
           </p>
-          <span id="h.vs35fb2qlsop"></span>
-          <h3 id="h.vs35fb2qlsop_l">
-              <a href="#h.vs35fb2qlsop">
+          <span id="relay-data-between-two-nrf24l01-transceivers"></span>
+          <h3>
+              <a href="#relay-data-between-two-nrf24l01-transceivers">
               </a>
             Relay data between two nRF24L01+ transceivers
           </h3>
@@ -234,9 +234,9 @@
           <p>
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
-          <span id="h.p50yydqyltrs"></span>
-          <h3 id="h.p50yydqyltrs_l">
-              <a href="#h.p50yydqyltrs">
+          <span id="relay-multiple-packets-of-data-between-two-nrf24l01"></span>
+          <h3>
+              <a href="#relay-multiple-packets-of-data-between-two-nrf24l01">
               </a>
             Relay multiple packets of data between two nRF24L01+ transceivers
           </h3>
@@ -265,41 +265,41 @@
            Expected test result: Both devices printing the exchanged data to their serial outputs.
           </p>
 </section>
-<section id="h.6b23a6bfed275cdf_4">
-       <span id="h.6b23a6bfed275cdf_7"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/05-relay-multiple-packets-of-data-between-two-nrf24l01-transcei-ca222029.png"/>
-       <span id="h.6b23a6bfed275cdf_9"></span>
+       <span></span>
           <p>
            Rf-Nano
           </p>
-          <small id="h.21i25abjiu4y">
+          <small>
            ATmega328P microcontroller integrated with NRF24L01 transceiver
            <br/>
            32 KB flash
           </small>
-          <small id="h.qpb67fnbhl2i">
+          <small>
            8 analog pins
           </small>
-          <small id="h.os70bwjqexxj">
+          <small>
            14 digital pins (6 PWM)
           </small>
-          <small id="h.ot7mewmm6clq">
+          <small>
            <a href="https://michiel.vanderwulp.be/domotica/Modules/RFNanoKeywish/RF-NANO-Operating-Instruction_V.1.1.pdf">
             Datasheet
            </a>
           </small>
           <br/>
-          <small id="h.tgnrnzzavgf9">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=67d1f0e59c22d812ebbf064ba43fed5a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=rf%20nano">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.55e0e573797fc5f2_1481">
-       <span id="h.55e0e573797fc5f2_1484"></span>
-          <span id="h.p_Ylur9qJjPO32"></span>
-          <h1 id="h.p_Ylur9qJjPO32_l">
-              <a href="#h.p_Ylur9qJjPO32">
+<section>
+       <span></span>
+          <span id="buzzer"></span>
+          <h1>
+              <a href="#buzzer">
               </a>
             Buzzer
           </h1>
@@ -321,10 +321,10 @@
            Expected test result: Plays the Star Wars theme song
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1485">
-       <span id="h.55e0e573797fc5f2_1488"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/06-buzzer-d0a1ef16.png"/>
-       <span id="h.55e0e573797fc5f2_1490"></span>
+       <span></span>
           <p>
            Piezo buzzer
           </p>
@@ -337,9 +337,9 @@
             Amazon.com
            </a>
           </small>
-       <span id="h.55e0e573797fc5f2_1495"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/07-buzzer-2392a62c.png"/>
-       <span id="h.55e0e573797fc5f2_1497"></span>
+       <span></span>
           <p>
            Metal film resistor
           </p>
@@ -354,11 +354,11 @@
           </small>
           <br/>
 </section>
-<section id="h.55e0e573797fc5f2_1500">
-       <span id="h.55e0e573797fc5f2_1503"></span>
-          <span id="h.p_N9GokU9nPSVI"></span>
-          <h1 id="h.p_N9GokU9nPSVI_l">
-              <a href="#h.p_N9GokU9nPSVI">
+<section>
+       <span></span>
+          <span id="bypass-capacitors"></span>
+          <h1>
+              <a href="#bypass-capacitors">
               </a>
             Bypass capacitors
           </h1>
@@ -433,10 +433,10 @@
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1504">
-       <span id="h.55e0e573797fc5f2_1507"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/08-bypass-capacitors-7051b9b6.png"/>
-       <span id="h.55e0e573797fc5f2_1509"></span>
+       <span></span>
           <p>
            Electrolytic capacitor
           </p>
@@ -451,9 +451,9 @@
           </small>
           <br/>
           <br/>
-       <span id="h.55e0e573797fc5f2_1514"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/09-bypass-capacitors-907f2591.png"/>
-       <span id="h.55e0e573797fc5f2_1516"></span>
+       <span></span>
           <p>
            Ceramic capacitor
           </p>
@@ -461,17 +461,17 @@
            0.1 - 100 uF, 16V or above rated
           </small>
           <br/>
-          <small id="h.ol53ua1idq35">
+          <small>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
             Amazon.com
            </a>
           </small>
 </section>
-<section id="h.55e0e573797fc5f2_1519">
-       <span id="h.55e0e573797fc5f2_1522"></span>
-          <span id="h.p_MWfkINjYPWGS"></span>
-          <h1 id="h.p_MWfkINjYPWGS_l">
-              <a href="#h.p_MWfkINjYPWGS">
+<section>
+       <span></span>
+          <span id="dc-dc-buck-converter"></span>
+          <h1>
+              <a href="#dc-dc-buck-converter">
               </a>
             DC-DC Buck Converter
           </h1>
@@ -491,10 +491,10 @@
            EN pin: Not connected
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1523">
-       <span id="h.55e0e573797fc5f2_1526"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/10-dc-dc-buck-converter-4b5dc4cf.png"/>
-       <span id="h.55e0e573797fc5f2_1528"></span>
+       <span></span>
           <p>
            DC-DC Buck Converter
           </p>
@@ -515,11 +515,11 @@
           </small>
           <br/>
 </section>
-<section id="h.4cce62e6860f4e1_56">
-       <span id="h.4cce62e6860f4e1_53"></span>
-          <span id="h.ajst3atyvc8x"></span>
-          <h1 id="h.ajst3atyvc8x_l">
-              <a href="#h.ajst3atyvc8x">
+<section>
+       <span></span>
+          <span id="flyback-diode"></span>
+          <h1>
+              <a href="#flyback-diode">
               </a>
             Flyback diode
           </h1>
@@ -560,33 +560,33 @@
            diode (30V blocking voltage, 25A peak surge current) between the power lines of the Spray solenoid, Bypass solenoid, and High-pressure pump.
           </p>
 </section>
-<section id="h.4cce62e6860f4e1_79">
-       <span id="h.4cce62e6860f4e1_57"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/11-flyback-diode-11c2d8e5.png"/>
-       <span id="h.4cce62e6860f4e1_84"></span>
-          <small id="h.8pldmvmo0jen">
+       <span></span>
+          <small>
            Flyback diode connected across the Bypass solenoid's DC input
           </small>
-       <span id="h.77ce2b479c281a5e_22"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/12-flyback-diode-79314369.jpg"/>
-       <span id="h.4cce62e6860f4e1_93"></span>
-          <small id="h.9okaiqkuth9">
+       <span></span>
+          <small>
            Flyback diode connected across the High-pressure Pump's DC input
           </small>
 </section>
-<section id="h.4cce62e6860f4e1_60">
-       <span id="h.4cce62e6860f4e1_75"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/13-flyback-diode-e3002129.png"/>
-       <span id="h.4cce62e6860f4e1_70"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/14-flyback-diode-3729f713.png"/>
-       <span id="h.4cce62e6860f4e1_67"></span>
+       <span></span>
           <p>
            Schottky diode
           </p>
           <small>
            Minimum 25V blocking voltage,  Min 4A peak surge current
           </small>
-       <span id="h.4cce62e6860f4e1_69"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/McIgIcM-rectifier-electronic-components-assortment/dp/B01M7S2ROI/ref=as_li_ss_tl?crid=1562ZXWGWNMOC&amp;dchild=1&amp;keywords=schottky+diode&amp;qid=1595286291&amp;sprefix=schottky+,aps,234&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=74e716a82d61797cd87128b75eca6a9b&amp;language=en_US">
             Amazon.com
@@ -597,11 +597,11 @@
            </a>
           </p>
 </section>
-<section id="h.3c4fa1fa23172c8c_46">
-       <span id="h.3c4fa1fa23172c8c_43"></span>
-          <span id="h.gcmnlj9xorl1"></span>
-          <h1 id="h.gcmnlj9xorl1_l">
-              <a href="#h.gcmnlj9xorl1">
+<section>
+       <span></span>
+          <span id="noise-filter"></span>
+          <h1>
+              <a href="#noise-filter">
               </a>
             Noise filter
           </h1>
@@ -633,27 +633,27 @@
            .
           </p>
 </section>
-<section id="h.3c4fa1fa23172c8c_50">
-       <span id="h.3c4fa1fa23172c8c_47"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/15-noise-filter-087cdbf2.png"/>
-       <span id="h.77ce2b479c281a5e_27"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/16-noise-filter-777e115b.jpg"/>
-       <span id="h.1e38b371e18255a2_37"></span>
+       <span></span>
           <p>
            3 Noise filter capacitors + Flyback diode across motor terminals
           </p>
 </section>
-<section id="h.1e38b371e18255a2_0">
-       <span id="h.3c4fa1fa23172c8c_122"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/17-noise-filter-48f8d28b.png"/>
-       <span id="h.3c4fa1fa23172c8c_124"></span>
+       <span></span>
           <p>
            Ceramic capacitor
           </p>
-          <small id="h.lre4sdre0vlq">
+          <small>
            For each motor: 3 x 0.1 uF ,  16V or above rated
           </small>
-       <span id="h.3c4fa1fa23172c8c_126"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=72a2d5d363f96d11f7dc41cdce2ccded&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20104">
             Amazon.com
@@ -664,11 +664,11 @@
            </a>
           </p>
 </section>
-<section id="h.1e38b371e18255a2_8">
-       <span id="h.1e38b371e18255a2_11"></span>
-          <span id="h.2siuqu56gzt5"></span>
-          <h1 id="h.2siuqu56gzt5_l">
-              <a href="#h.2siuqu56gzt5">
+<section>
+       <span></span>
+          <span id="mosfet-dc-switch-5v"></span>
+          <h1>
+              <a href="#mosfet-dc-switch-5v">
               </a>
             MOSFET DC Switch 5V
           </h1>
@@ -687,10 +687,10 @@
            file to disable PWM.
           </p>
 </section>
-<section id="h.1e38b371e18255a2_12">
-       <span id="h.1e38b371e18255a2_15"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/18-mosfet-dc-switch-5v-7f378ea4.png"/>
-       <span id="h.1e38b371e18255a2_18"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -714,8 +714,8 @@
            </li>
           </ul>
 </section>
-<section id="h.1e38b371e18255a2_19">
-       <span id="h.1e38b371e18255a2_22"></span>
+<section>
+       <span></span>
           <p>
            VCC pin: Arduino 5V
            <br/>
@@ -723,7 +723,7 @@
            <br/>
            S pin: Arduino 3 (digital output with PWM support)
           </p>
-       <span id="h.1e38b371e18255a2_24"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-TransistorRelayPWM/Test-TransistorRelayPWM.ino">
             Test-TransistorRelayPWM
@@ -736,17 +736,17 @@
            </a>
            file to a ~10% higher value to ensure not stalling the motor even at 0% motor speed.
           </p>
-       <span id="h.1e38b371e18255a2_26"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/19-mosfet-dc-switch-5v-8c913f1c.png"/>
 </section>
-<section id="h.6d05b65e7b9a364c_16">
-       <span id="h.1e38b371e18255a2_28"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/20-mosfet-dc-switch-5v-35de5981.png"/>
-       <span id="h.1e38b371e18255a2_30"></span>
+       <span></span>
           <p>
            MOSFET DC Switch 5V
           </p>
-          <small id="h.q7k7r49si9v2">
+          <small>
            5V power, Supports switching up to 24V - 30A DC
           </small>
           <p>
@@ -755,11 +755,11 @@
            </a>
           </p>
 </section>
-<section id="h.3c4fa1fa23172c8c_0">
-       <span id="h.3c4fa1fa23172c8c_3"></span>
-          <span id="h.owdye1dvhs3q"></span>
-          <h1 id="h.owdye1dvhs3q_l">
-              <a href="#h.owdye1dvhs3q">
+<section>
+       <span></span>
+          <span id="pressure-sensor"></span>
+          <h1>
+              <a href="#pressure-sensor">
               </a>
             Pressure sensor
           </h1>
@@ -801,14 +801,14 @@
            </a>
            to determine the voltage to pressure ratio.
           </p>
-       <span id="h.3c4fa1fa23172c8c_5"></span>
+       <span></span>
             <a href="https://drive.google.com/open?id=17GMTRUv96aAtU4irlMqWDycGIwdqnVSqS1stDvbGNzg" title="Open Spreadsheet, Gbox420 - PressureSensor Calibration in new window">
             </a>
             <iframe allowfullscreen="">
             </iframe>
                <img src="../images/aeroponics/aero-module/21-pressure-sensor-a14c5090.png"/>
                Gbox420 - PressureSensor Calibration
-       <span id="h.3c4fa1fa23172c8c_7"></span>
+       <span></span>
           <p>
            Yellow wire: Arduino A7 (Analog input)
            <br/>
@@ -828,13 +828,13 @@
            </a>
            file.
           </p>
-       <span id="h.3c4fa1fa23172c8c_9"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/22-pressure-sensor-b2187419.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1541">
-       <span id="h.55e0e573797fc5f2_1544"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/23-pressure-sensor-586c442f.png"/>
-       <span id="h.55e0e573797fc5f2_1546"></span>
+       <span></span>
           <p>
            Pressure sensor
           </p>
@@ -844,7 +844,7 @@
           <small>
            Pressure range: 0 - 12 bar / 0 - 174 PSI
           </small>
-       <span id="h.55e0e573797fc5f2_1548"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=c4def075413d47efa1b64dc18efdaa40&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Water%20pressure%20sensor%20DC%205v%201%204">
             Amazon.com
@@ -855,11 +855,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1549">
-       <span id="h.55e0e573797fc5f2_1552"></span>
-          <span id="h.p_EKMTW_TcoldK"></span>
-          <h1 id="h.p_EKMTW_TcoldK_l">
-              <a href="#h.p_EKMTW_TcoldK">
+<section>
+       <span></span>
+          <span id="relay"></span>
+          <h1>
+              <a href="#relay">
               </a>
             Relay modules
           </h1>
@@ -886,10 +886,10 @@
            </li>
           </ul>
 </section>
-<section id="h.55e0e573797fc5f2_1553">
-       <span id="h.55e0e573797fc5f2_1559"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/24-relay-modules-659d85ab.png"/>
-       <span id="h.55e0e573797fc5f2_1556"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -908,8 +908,8 @@
            </li>
           </ul>
 </section>
-<section id="h.55e0e573797fc5f2_1560">
-       <span id="h.55e0e573797fc5f2_1563"></span>
+<section>
+       <span></span>
           <p>
            2 channel relay
           </p>
@@ -928,7 +928,7 @@
           <p>
            When a single relay is active it uses ~60 mA, when both relays are active the total power consumption is ~120 mA. This is still within the supported range of the 5V output on the Arduino Nano, where the 5V regulators are rated for 500mA.
           </p>
-       <span id="h.55e0e573797fc5f2_1565"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-2ChannelRelay/Test-2ChannelRelay.ino">
             Test-2ChannelRelay sketch
@@ -937,9 +937,9 @@
           <p>
            Expected test result: Turning both relays on with a 10-second delay. After 10 seconds turn off all relays, then turn on each relay on for 10 seconds individually.
           </p>
-       <span id="h.55e0e573797fc5f2_1567"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/25-relay-modules-5ec63d44.png"/>
-       <span id="h.55e0e573797fc5f2_1569"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-1ChannelRelay/Test-1ChannelRelay.ino">
             Test-1ChannelRelay sketch
@@ -948,13 +948,13 @@
           <p>
            Expected test result: Turning on the relay for 10 seconds, then turning it off and waiting 10 seconds before restarting the cycle.
           </p>
-       <span id="h.55e0e573797fc5f2_1571"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/26-relay-modules-1a61e1c5.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1572">
-       <span id="h.55e0e573797fc5f2_1582"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/27-relay-modules-4350a5d6.png"/>
-       <span id="h.55e0e573797fc5f2_1584"></span>
+       <span></span>
           <p>
            1 channel relay for pressure pump (Optional)
           </p>
@@ -964,7 +964,7 @@
           <small>
            When no PWM pump speed control is needed
           </small>
-       <span id="h.55e0e573797fc5f2_1586"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=cf36bde194b5f8f7e75804585a186586&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=1%20channel%20relay%20module%205v">
             Amazon.com
@@ -974,16 +974,16 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.55e0e573797fc5f2_1575"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/28-relay-modules-1cd279c4.png"/>
-       <span id="h.55e0e573797fc5f2_1577"></span>
+       <span></span>
           <p>
            2 channel relay for Spray and Bypass solenoids
           </p>
           <small>
            5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
           </small>
-       <span id="h.55e0e573797fc5f2_1579"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=07a1390231301ce3d3109de1771eb1ca&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=2%20channel%20relay%20module%205v">
             Amazon.com
@@ -994,11 +994,11 @@
            </a>
           </p>
 </section>
-<section id="h.704adc6b47c133d0_4">
-       <span id="h.704adc6b47c133d0_7"></span>
-          <span id="h.kgtqih45jt2f"></span>
-          <h1 id="h.kgtqih45jt2f_l">
-              <a href="#h.kgtqih45jt2f">
+<section>
+       <span></span>
+          <span id="weight-sensor"></span>
+          <h1>
+              <a href="#weight-sensor">
               </a>
             Weight sensor
           </h1>
@@ -1102,25 +1102,25 @@
             </p>
            </li>
           </ol>
-       <span id="h.704adc6b47c133d0_9"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/29-weight-sensor-0396426e.png"/>
-       <span id="h.704adc6b47c133d0_11"></span>
+       <span></span>
           <p>
            7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch it will skip the calibration part and just show the current weight on the scale.
           </p>
           <p>
            Expected calibration output:
           </p>
-       <span id="h.704adc6b47c133d0_18"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/30-weight-sensor-ae09c749.png"/>
 </section>
-<section id="h.6d05b65e7b9a364c_2">
-       <span id="h.6d05b65e7b9a364c_8"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/31-weight-sensor-1117426a.png"/>
-       <span id="h.6d05b65e7b9a364c_1"></span>
-          <span id="h.1s65m7xd4mu"></span>
-          <h2 id="h.1s65m7xd4mu_l">
-              <a href="#h.1s65m7xd4mu">
+       <span></span>
+          <span id="hx711-4-weight-cells"></span>
+          <h2>
+              <a href="#hx711-4-weight-cells">
               </a>
             HX711 + 4 weight cells
           </h2>
@@ -1141,11 +1141,11 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_1587">
-       <span id="h.55e0e573797fc5f2_1590"></span>
-          <span id="h.p_fmHPPjXqPhab"></span>
-          <h1 id="h.p_fmHPPjXqPhab_l">
-              <a href="#h.p_fmHPPjXqPhab">
+<section>
+       <span></span>
+          <span id="wireless-transceiver"></span>
+          <h1>
+              <a href="#wireless-transceiver">
               </a>
             Wireless transceiver
           </h1>
@@ -1233,9 +1233,9 @@
           <p>
            Expected test result: Successful update of the "Data Rate" field
           </p>
-       <span id="h.55e0e573797fc5f2_1592"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/32-wireless-transceiver-345e9d2d.png"/>
-       <span id="h.55e0e573797fc5f2_1594"></span>
+       <span></span>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessReceiver/Test-WirelessReceiver.ino">
             Test-WirelessReceiver sketch
@@ -1243,7 +1243,7 @@
           </p>
           <p>
            This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano as a Receiver. Requires an Arduino Mega to be set up as a Transmitter, check out the
-           <a href="../arduino/main-module.html#h.p_aZ1EXn0y642b">
+           <a href="../arduino/main-module.html#main-module-test-wirelesstransmitter-sketch">
             Main module - Test-WirelessTransmitter sketch
            </a>
            for more details on setting up the Transmitter.
@@ -1251,13 +1251,13 @@
           <p>
            Expected test result: Printing the received command from the Transmitter on the serial output and sending a response message back.
           </p>
-       <span id="h.55e0e573797fc5f2_1596"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/33-wireless-transceiver-2d2845d5.png"/>
 </section>
-<section id="h.55e0e573797fc5f2_1597">
-       <span id="h.55e0e573797fc5f2_1607"></span>
+<section>
+       <span></span>
            <img src="../images/aeroponics/aero-module/34-wireless-transceiver-9efb7066.png"/>
-       <span id="h.55e0e573797fc5f2_1609"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
@@ -1268,7 +1268,7 @@
            </a>
            ,
           </small>
-       <span id="h.55e0e573797fc5f2_1611"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
             Amazon.com
@@ -1278,9 +1278,9 @@
             Amazon.de
            </a>
           </p>
-       <span id="h.55e0e573797fc5f2_1600"></span>
+       <span></span>
            <img src="../images/aeroponics/aero-module/35-wireless-transceiver-722325ab.png"/>
-       <span id="h.55e0e573797fc5f2_1602"></span>
+       <span></span>
           <p>
            nRF24L01+ wireless transceiver
           </p>
@@ -1290,7 +1290,7 @@
             DataSheet
            </a>
           </small>
-       <span id="h.55e0e573797fc5f2_1604"></span>
+       <span></span>
           <p>
            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
             Amazon.com
@@ -1301,39 +1301,39 @@
            </a>
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_0">
-       <span id="h.55e0e573797fc5f2_24"></span>
+<section class="exported-footer">
+       <span></span>
           <a href="https://www.facebook.com/Gbox420-1495966037151416/">
             <img src="../images/aeroponics/aero-module/36-wireless-transceiver-56692cf4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_21"></span>
+       <span></span>
           <a href="https://github.com/growboxguy/Gbox420">
             <img src="../images/aeroponics/aero-module/37-wireless-transceiver-5c596ed0.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_18"></span>
+       <span></span>
           <a href="https://www.patreon.com/growboxguy">
             <img src="../images/aeroponics/aero-module/38-wireless-transceiver-18e43503.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_15"></span>
+       <span></span>
           <a href="https://twitter.com/growboxguy">
             <img src="../images/aeroponics/aero-module/39-wireless-transceiver-eda197d5.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_12"></span>
+       <span></span>
           <a href="https://www.tumblr.com/blog/growboxguy">
             <img src="../images/aeroponics/aero-module/40-wireless-transceiver-529a06d2.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_9"></span>
+       <span></span>
           <a href="mailto:GrowBoxGuy@gmail.com">
             <img src="../images/aeroponics/aero-module/41-wireless-transceiver-523ccbd4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_3"></span>
+       <span></span>
           <a href="../index.html">
             <img src="../images/aeroponics/aero-module/42-wireless-transceiver-ab0962d3.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_6"></span>
-          <span id="h.s_vLHB4iLVe_fp"></span>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-              <a href="#h.s_vLHB4iLVe_fp">
+       <span></span>
+          <span id="project-made-by-growboxguy"></span>
+          <h2>
+              <a href="#project-made-by-growboxguy">
               </a>
             Project made by GrowBoxGuy
           </h2>

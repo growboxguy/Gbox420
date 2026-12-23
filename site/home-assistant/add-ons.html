@@ -17,20 +17,20 @@
             <div class="header">
                 <h1>Add-ons</h1>
             </div>
-            <section id="h.4a8c100106058d5f_44">
-       <span id="h.3f61cdf3711793e7_40"></span>
-          <span id="h.uchvb1pxjp8k"></span>
-          <h1 id="h.uchvb1pxjp8k_l">
-              <a href="#h.uchvb1pxjp8k">
+            <section>
+       <span></span>
+          <span id="add-ons"></span>
+          <h1>
+              <a href="#add-ons">
               </a>
             Add-ons
           </h1>
           <p>
            This chapter describes Home Assistant OS add-ons. Only the add-ons needed for your network and remote access are required for Gbox420. The current Main module uses ESPHome and native Home Assistant templates; Node-RED, Mosquitto, InfluxDB, and Grafana are optional or historical.
           </p>
-       <span id="h.1adf2b3cdab83442_5"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/01-add-ons-ff366f89.png"/>
-       <span id="h.3f61cdf3711793e7_51"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -84,155 +84,155 @@
            </li>
           </ul>
 </section>
-<section id="h.4a8c100106058d5f_56">
-       <span id="h.4a8c100106058d5f_48"></span>
+<section>
+       <span></span>
           <p>
            Table of contents
           </p>
-       <div id="h.1adf2b3cdab83442_55" class="toc">
+       <div class="toc">
           <ul>
            <li>
-            <a href="#h.9mnanzvgap0r">
+            <a href="#visual-studio-code">
              Visual Studio Code
             </a>
            </li>
            <li>
-            <a href="#h.3fnwl2j4zl0x">
+            <a href="#home-assistant-google-drive-backup">
              Home Assistant Google Drive Backup
             </a>
            </li>
            <li>
-            <a href="#h.gvx5tmi1mwi6">
+            <a href="#duck-dns">
              Duck DNS
             </a>
            </li>
            <li>
-            <a href="#h.3ms28svkhpe1">
+            <a href="#adguard-home">
              AdGuard Home
             </a>
            </li>
            <li>
-            <a href="#h.1vtlr0psatgm">
+            <a href="#settings-dns-settings">
              Settings - DNS settings
             </a>
            </li>
            <li>
-            <a href="#h.62ls005e7je0">
+            <a href="#settings-encryption-settings">
              Settings - Encryption settings
             </a>
            </li>
            <li>
-            <a href="#h.cvyz5n19iz0r">
+            <a href="#filters-dns-blocklist">
              Filters - DNS blocklist
             </a>
            </li>
            <li>
-            <a href="#h.alu1wwiuklyw">
+            <a href="#filters-dns-rewrites">
              Filters - DNS rewrites
             </a>
            </li>
            <li>
-            <a href="#h.6j2wnxi54iz">
+            <a href="#testing-dns-server">
              Testing DNS server
             </a>
            </li>
            <li>
-            <a href="#h.xf1lbotynmwr">
+            <a href="#samba-share">
              Samba share
             </a>
            </li>
            <li>
-            <a href="#h.mg0mieow90ec">
+            <a href="#wireguard-vpn-server">
              WireGuard VPN server
             </a>
            </li>
            <li>
-            <a href="#h.6xsu5ogjz6y">
+            <a href="#client-setup">
              Client setup
             </a>
            </li>
            <li>
-            <a href="#h.mun86adblk5">
+            <a href="#vpn-client-android">
              VPN client - Android
             </a>
            </li>
            <li>
-            <a href="#h.63itxzki8auz">
+            <a href="#vpn-client-windows">
              VPN client - Windows
             </a>
            </li>
            <li>
-            <a href="#h.pzcidd2epv8e">
+            <a href="#node-red">
              Node-RED
             </a>
            </li>
            <li>
-            <a href="#h.iixn7bfz9v0b">
+            <a href="#node-red-companion-integration">
              Node-RED companion integration
             </a>
            </li>
            <li>
-            <a href="#h.379yt6yjkq0q">
+            <a href="#node-red-add-on">
              Node-RED add-on
             </a>
            </li>
            <li>
-            <a href="#h.k758vaye3ct5">
+            <a href="#mosquitto-broker">
              Mosquitto broker
             </a>
            </li>
            <li>
-            <a href="#h.1bugcjktw86c">
+            <a href="#influxdb">
              InfluxDB
             </a>
            </li>
            <li>
-            <a href="#h.1l39kl3x5a68">
+            <a href="#grafana">
              Grafana
             </a>
            </li>
            <li>
-            <a href="#h.acnk0pr9keai">
+            <a href="#ssh-and-web-terminal-optional">
              SSH &amp; Web Terminal (optional)
             </a>
            </li>
            <li>
-            <a href="#h.16bxgxf0di3v">
+            <a href="#using-authorized-keys">
              Using Authorized_keys
             </a>
            </li>
           </ul>
        </div>
 </section>
-<section id="h.3f61cdf3711793e7_44">
-       <span id="h.1adf2b3cdab83442_60"></span>
+<section>
+       <span></span>
           <p>
            This chapter assumes you have completed the
            <a href="installation.html">
             Installation
            </a>
            steps and Home Assistant OS is running on a
-           <a href="router.html#h.hs5rbcrrzly5">
+           <a href="router.html#dhcp-reserved-ip-address">
             DHCP reserved IP address
            </a>
            . In this example, the reserved IP is 192.168.9.100 and the Home Assistant OS is listening on the default port 8123.
           </p>
-       <span id="h.3f61cdf3711793e7_46"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/02-add-ons-c2d2287d.png"/>
-       <span id="h.490610858088c979_170"></span>
-          <span id="h.qy4kqaep6p7m"></span>
-          <h2 id="h.qy4kqaep6p7m_l">
-              <a href="#h.qy4kqaep6p7m">
+       <span></span>
+          <span id="home-assistant-credentials"></span>
+          <h2>
+              <a href="#home-assistant-credentials">
               </a>
             Initial steps
           </h2>
-       <span id="h.4a49e4ebf1816d51_104"></span>
+       <span></span>
           <p>
            Take a note of the IPv4 address assigned to Home Assistant. From a device on the same network open http://&lt;IP address&gt;:8123/ in a browser window. You should be greeted with the Home Assistant On-boarding screen:
           </p>
-       <span id="h.3f61cdf3711793e7_62"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/03-initial-steps-3be4f515.png"/>
-       <span id="h.5ebc99033dbe015b_68"></span>
+       <span></span>
           <p>
            I'll refer to this username and password as your Home Assistant account. After the initial setup process you should see the default
            <a href="https://www.home-assistant.io/lovelace/dashboards-and-views/">
@@ -240,9 +240,9 @@
            </a>
            :
           </p>
-       <span id="h.36d4074681cc130a_0"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/04-initial-steps-8828279e.png"/>
-       <span id="h.36d4074681cc130a_5"></span>
+       <span></span>
           <p>
            Open your user profile by clicking the user name at the bottom left corner
           </p>
@@ -258,14 +258,14 @@
             </p>
            </li>
           </ul>
-       <span id="h.36d4074681cc130a_10"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/05-initial-steps-0fc664a6.png"/>
 </section>
-<section id="h.3f61cdf3711793e7_73">
-       <span id="h.3f61cdf3711793e7_70"></span>
-          <span id="h.n186lbkiua0h"></span>
-          <h2 id="h.n186lbkiua0h_l">
-              <a href="#h.n186lbkiua0h">
+<section>
+       <span></span>
+          <span id="third-party-repositories"></span>
+          <h2>
+              <a href="#third-party-repositories">
               </a>
             Third-party repositories
           </h2>
@@ -302,36 +302,36 @@
             </ul>
            </li>
           </ol>
-       <span id="h.377521abfb21ceb8_5"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/06-third-party-repositories-fe2e94dd.png"/>
-       <span id="h.377521abfb21ceb8_0"></span>
+       <span></span>
           <p>
            Once a repository is installed the Search function will return matches from it.
           </p>
 </section>
-<section id="h.36d4074681cc130a_141">
-       <span id="h.36d4074681cc130a_138"></span>
-          <span id="h.9mnanzvgap0r"></span>
-          <h1 id="h.9mnanzvgap0r_l">
-              <a href="#h.9mnanzvgap0r">
+<section>
+       <span></span>
+          <span id="visual-studio-code"></span>
+          <h1>
+              <a href="#visual-studio-code">
               </a>
             Visual Studio Code
           </h1>
           <p>
            The first Add-on to install is a web-based code editor for modifying Home Assistant configuration files.
           </p>
-       <span id="h.36d4074681cc130a_154"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/07-visual-studio-code-8a5bf45a.png"/>
-       <span id="h.36d4074681cc130a_169"></span>
+       <span></span>
           <p>
            Install the Add-on, enable Start on boot/Watchdog/Auto update, and Show in sidebar. Then Start the add-on:
           </p>
-       <span id="h.36d4074681cc130a_158"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/08-visual-studio-code-e253b2f8.png"/>
-       <span id="h.36d4074681cc130a_174"></span>
-          <span id="h.xpbq7ukzrfwz"></span>
-          <h3 id="h.xpbq7ukzrfwz_l">
-              <a href="#h.xpbq7ukzrfwz">
+       <span></span>
+          <span id="secrets-yaml-file"></span>
+          <h3>
+              <a href="#secrets-yaml-file">
               </a>
             Editing secrets.yaml
           </h3>
@@ -342,9 +342,9 @@
            </a>
            which is designed to hold all sensitive credentials at a central location. Start the Visual Studio Code Add-on, select the Hamburger menu - File - Open Folder and open the /config/ folder:
           </p>
-       <span id="h.490610858088c979_175"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/09-editing-secrets-yaml-e3638697.png"/>
-       <span id="h.36d4074681cc130a_189"></span>
+       <span></span>
           <p>
            The
            <a href="https://www.home-assistant.io/docs/configuration/">
@@ -354,22 +354,22 @@
            <br/>
            In this example, I'm adding a key called GoogleDriveSnapshot, which is going to be used during the next Add-on setup.
           </p>
-       <span id="h.36d4074681cc130a_184"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/10-editing-secrets-yaml-1fd727e6.png"/>
-       <span id="h.36d4074681cc130a_194"></span>
+       <span></span>
           <p>
            To access stored passwords from another configuration file use: !secret key
            <br/>
            PS: Many times the password is expected to be a text. In this case use: '!secret key'
           </p>
-       <span id="h.490610858088c979_180"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/11-editing-secrets-yaml-014f0784.png"/>
 </section>
-<section id="h.3f61cdf3711793e7_79">
-       <span id="h.3f61cdf3711793e7_82"></span>
-          <span id="h.3fnwl2j4zl0x"></span>
-          <h1 id="h.3fnwl2j4zl0x_l">
-              <a href="#h.3fnwl2j4zl0x">
+<section>
+       <span></span>
+          <span id="home-assistant-google-drive-backup"></span>
+          <h1>
+              <a href="#home-assistant-google-drive-backup">
               </a>
             Home Assistant Google Drive Backup
           </h1>
@@ -380,27 +380,27 @@
            </a>
            .
           </p>
-       <span id="h.36d4074681cc130a_66"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/12-home-assistant-google-drive-backup-d9e5fca0.png"/>
-       <span id="h.36d4074681cc130a_30"></span>
+       <span></span>
           <p>
            Search for "Home Assistant Google Drive Backup", select the Add-on and Install it:
           </p>
-       <span id="h.5cac7de5e88aecaa_235"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/13-home-assistant-google-drive-backup-758ec754.png"/>
-       <span id="h.5cac7de5e88aecaa_245"></span>
+       <span></span>
           <p>
            Enable Start on boot, Watchdog, Auto update and Show in sidebar:
           </p>
-       <span id="h.5cac7de5e88aecaa_240"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/14-home-assistant-google-drive-backup-8534e38b.png"/>
-       <span id="h.36d4074681cc130a_84"></span>
+       <span></span>
           <p>
            Open the Web UI of the add-on and select Authenticate with Google Drive. Copy the Authentication code and paste it back to the Web UI:
           </p>
-       <span id="h.36d4074681cc130a_102"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/15-home-assistant-google-drive-backup-21277ff3.png"/>
-       <span id="h.36d4074681cc130a_120"></span>
+       <span></span>
           <p>
            Next, click the Settings button and configure how many backups should be kept locally and on Google Drive, set the backup frequency and time, and specify an optional encryption password. The password supports the
            <a href="https://www.home-assistant.io/docs/configuration/secrets/">
@@ -408,20 +408,20 @@
            </a>
            , I'm going to use the GoogleDriveSnapshot key created in the previous section.
           </p>
-       <span id="h.36d4074681cc130a_133"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/16-home-assistant-google-drive-backup-30aef2e6.png"/>
-       <span id="h.36d4074681cc130a_126"></span>
+       <span></span>
           <p>
            And that is all,  daily snapshots should be automatically created and uploaded to Google Drive:
           </p>
-       <span id="h.36d4074681cc130a_110"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/17-home-assistant-google-drive-backup-524ff485.png"/>
 </section>
-<section id="h.5cac7de5e88aecaa_38">
-       <span id="h.5cac7de5e88aecaa_34"></span>
-          <span id="h.gvx5tmi1mwi6"></span>
-          <h1 id="h.gvx5tmi1mwi6_l">
-              <a href="#h.gvx5tmi1mwi6">
+<section>
+       <span></span>
+          <span id="duck-dns"></span>
+          <h1>
+              <a href="#duck-dns">
               </a>
             Duck DNS
           </h1>
@@ -436,11 +436,11 @@
            </a>
            certificates required for setting up HTTPS in Home Assistant.
           </p>
-       <span id="h.5cac7de5e88aecaa_44"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/18-duck-dns-ef86f79b.png"/>
-       <span id="h.5cac7de5e88aecaa_58"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/19-duck-dns-ca9ccdde.png"/>
-       <span id="h.5cac7de5e88aecaa_53"></span>
+       <span></span>
           <p>
            Before starting the add-on we need to configure it first according to the Documentation tab:
           </p>
@@ -464,9 +464,9 @@
             </ul>
            </li>
           </ol>
-       <span id="h.5cac7de5e88aecaa_63"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/20-duck-dns-eeeb4176.png"/>
-       <span id="h.5cac7de5e88aecaa_68"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -474,9 +474,9 @@
             </p>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_107"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/21-duck-dns-a20fd020.png"/>
-       <span id="h.5cac7de5e88aecaa_82"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -484,9 +484,9 @@
             </p>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_102"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/22-duck-dns-80df2ada.png"/>
-       <span id="h.5cac7de5e88aecaa_92"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -506,15 +506,15 @@
             </ul>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_112"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/23-duck-dns-06628eae.png"/>
-       <span id="h.5cac7de5e88aecaa_125"></span>
+       <span></span>
           <p>
            Head back to the Info tab and Start the Duck DNS add-on, then switch to the Log tab and verify the certificate creation for your domain:
           </p>
-       <span id="h.5cac7de5e88aecaa_142"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/24-duck-dns-a3999fc8.png"/>
-       <span id="h.5cac7de5e88aecaa_147"></span>
+       <span></span>
           <p>
            The following certificates should be generated:
           </p>
@@ -530,11 +530,11 @@
             </p>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_152"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/25-duck-dns-e34a78d6.png"/>
-       <span id="h.5cac7de5e88aecaa_121"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/26-duck-dns-b9b5066e.png"/>
-       <span id="h.5cac7de5e88aecaa_376"></span>
+       <span></span>
           <p>
            Verifying the Domain name -
            <a href="https://whatismyipaddress.com/">
@@ -544,14 +544,14 @@
            <br/>
            nslookup &lt;YOURDOMAIN&gt;.duckdns.org 8.8.8.8
           </p>
-       <span id="h.5cac7de5e88aecaa_381"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/27-duck-dns-2ecf4b2b.png"/>
 </section>
-<section id="h.5cac7de5e88aecaa_160">
-       <span id="h.5cac7de5e88aecaa_157"></span>
-          <span id="h.v3n6vvi9p05y"></span>
-          <h3 id="h.v3n6vvi9p05y_l">
-              <a href="#h.v3n6vvi9p05y">
+<section>
+       <span></span>
+          <span id="enable-https-for-home-assistant"></span>
+          <h3>
+              <a href="#enable-https-for-home-assistant">
               </a>
             Enable HTTPS for Home Assistant
           </h3>
@@ -570,15 +570,15 @@
           <p>
            ssl_key: /ssl/privkey.pem
           </p>
-       <span id="h.5cac7de5e88aecaa_166"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/28-enable-https-for-home-assistant-3438db07.png"/>
-       <span id="h.5cac7de5e88aecaa_171"></span>
+       <span></span>
           <p>
            Now restart the Home Assistant OS from the Supervisor - System tab - Reboot Host button
           </p>
-       <span id="h.5cac7de5e88aecaa_175"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/29-enable-https-for-home-assistant-158d487c.png"/>
-       <span id="h.5cac7de5e88aecaa_181"></span>
+       <span></span>
           <p>
            After a few minutes, the web interface of Home Assistant OS should switch to HTTPS. Try opening the URL
            <a href="https://192.168.9.100:8123">
@@ -590,20 +590,20 @@
            </a>
            ) which is at this point not accessible. In the next sections, we'll talk about setting up a local DNS server and using DNS Rewrite to fix this problem. For now, click the Advanced button and Proceed to 192.168.9.100
           </p>
-       <span id="h.5cac7de5e88aecaa_186"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/30-enable-https-for-home-assistant-6931f72a.png"/>
-       <span id="h.5cac7de5e88aecaa_201"></span>
+       <span></span>
           <p>
            After accepting the temporary certificate error the login screen of Home Assistant should load:
           </p>
-       <span id="h.5cac7de5e88aecaa_195"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/31-enable-https-for-home-assistant-08d43ca7.png"/>
 </section>
-<section id="h.5cac7de5e88aecaa_209">
-       <span id="h.5cac7de5e88aecaa_206"></span>
-          <span id="h.3ms28svkhpe1"></span>
-          <h1 id="h.3ms28svkhpe1_l">
-              <a href="#h.3ms28svkhpe1">
+<section>
+       <span></span>
+          <span id="adguard-home"></span>
+          <h1>
+              <a href="#adguard-home">
               </a>
             AdGuard Home
           </h1>
@@ -621,7 +621,7 @@
             Quad9
            </a>
            ). When configured as a
-           <a href="router.html#h.sfxd2hnxswhx">
+           <a href="router.html#dns-server">
             DNS server for the local network
            </a>
            it can provide Ad and Malware filtering to local devices. We will primarily be using it to rewrite DNS lookups for &lt;YOURDOMAIN&gt;.duckdns.org to the Home Assistant server's IP (192.168.9.100)
@@ -632,20 +632,20 @@
             https://github.com/hassio-addons/repository
            </a>
           </p>
-       <span id="h.5cac7de5e88aecaa_210"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/32-adguard-home-056fe19c.png"/>
-       <span id="h.5cac7de5e88aecaa_250"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/33-adguard-home-ad1cf2d5.png"/>
-       <span id="h.5cac7de5e88aecaa_278"></span>
+       <span></span>
           <p>
            Open the Web UI and select Settings:
           </p>
-       <span id="h.5cac7de5e88aecaa_273"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/34-adguard-home-afdab138.png"/>
-       <span id="h.5cac7de5e88aecaa_263"></span>
-          <span id="h.1vtlr0psatgm"></span>
-          <h3 id="h.1vtlr0psatgm_l">
-              <a href="#h.1vtlr0psatgm">
+       <span></span>
+          <span id="settings-dns-settings"></span>
+          <h3>
+              <a href="#settings-dns-settings">
               </a>
             Settings - DNS settings
           </h3>
@@ -665,9 +665,9 @@
           <p>
            https://dns.cloudflare.com/dns-query
           </p>
-       <span id="h.5cac7de5e88aecaa_268"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/35-settings-dns-settings-698affe2.png"/>
-       <span id="h.5cac7de5e88aecaa_320"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -676,11 +676,11 @@
            </li>
           </ul>
 </section>
-<section id="h.5cac7de5e88aecaa_289">
-       <span id="h.5cac7de5e88aecaa_286"></span>
-          <span id="h.62ls005e7je0"></span>
-          <h3 id="h.62ls005e7je0_l">
-              <a href="#h.62ls005e7je0">
+<section>
+       <span></span>
+          <span id="settings-encryption-settings"></span>
+          <h3>
+              <a href="#settings-encryption-settings">
               </a>
             Settings - Encryption settings
           </h3>
@@ -705,7 +705,7 @@
             Let’s Encrypt
            </a>
            certificates created by the
-           <a href="add-ons.html#h.gvx5tmi1mwi6">
+           <a href="add-ons.html#duck-dns">
             Duck DNS add-on
            </a>
            :
@@ -722,20 +722,20 @@
             </p>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_310"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/36-settings-encryption-settings-aead81f2.png"/>
-       <span id="h.5cac7de5e88aecaa_315"></span>
+       <span></span>
           <p>
            Save the changes and restart the add-on from Supervisor - Dashboard - AdGuard Home - RESTART
           </p>
-       <span id="h.5cac7de5e88aecaa_290"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/37-settings-encryption-settings-2e47b283.png"/>
 </section>
-<section id="h.5cac7de5e88aecaa_342">
-       <span id="h.5cac7de5e88aecaa_339"></span>
-          <span id="h.cvyz5n19iz0r"></span>
-          <h3 id="h.cvyz5n19iz0r_l">
-              <a href="#h.cvyz5n19iz0r">
+<section>
+       <span></span>
+          <span id="filters-dns-blocklist"></span>
+          <h3>
+              <a href="#filters-dns-blocklist">
               </a>
             Filters - DNS blocklist
           </h3>
@@ -763,24 +763,24 @@
             https://secure.fanboy.co.nz/fanboy-annoyance.txt
            </a>
           </p>
-       <span id="h.5cac7de5e88aecaa_334"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/38-filters-dns-blocklist-9d2c0f93.png"/>
-       <span id="h.5cac7de5e88aecaa_345"></span>
-          <span id="h.alu1wwiuklyw"></span>
-          <h3 id="h.alu1wwiuklyw_l">
-              <a href="#h.alu1wwiuklyw">
+       <span></span>
+          <span id="filters-dns-rewrites"></span>
+          <h3>
+              <a href="#filters-dns-rewrites">
               </a>
             Filters - DNS rewrites
           </h3>
           <p>
            Navigate to Filters - DNS rewrites and add a DNS rewrite rule for &lt;YOURDOMAIN&gt;.duckdns.org to the Home Assistant server's IP (192.168.9.100)
           </p>
-       <span id="h.5cac7de5e88aecaa_351"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/39-filters-dns-rewrites-ba60a011.png"/>
-       <span id="h.5cac7de5e88aecaa_356"></span>
-          <span id="h.6j2wnxi54iz"></span>
-          <h3 id="h.6j2wnxi54iz_l">
-              <a href="#h.6j2wnxi54iz">
+       <span></span>
+          <span id="testing-dns-server"></span>
+          <h3>
+              <a href="#testing-dns-server">
               </a>
             Testing DNS server
           </h3>
@@ -816,22 +816,22 @@
             </p>
            </li>
           </ul>
-       <span id="h.5cac7de5e88aecaa_366"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/40-testing-dns-server-cffeb840.png"/>
-       <span id="h.5cac7de5e88aecaa_371"></span>
+       <span></span>
           <p>
            Now you can set the Home Assistant server as a
-           <a href="router.html#h.sfxd2hnxswhx">
+           <a href="router.html#dns-server">
             DNS server for your local network
            </a>
            on the router.
           </p>
 </section>
-<section id="h.5ebc99033dbe015b_3">
-       <span id="h.5ebc99033dbe015b_0"></span>
-          <span id="h.xf1lbotynmwr"></span>
-          <h1 id="h.xf1lbotynmwr_l">
-              <a href="#h.xf1lbotynmwr">
+<section>
+       <span></span>
+          <span id="samba-share"></span>
+          <h1>
+              <a href="#samba-share">
               </a>
             Samba share
           </h1>
@@ -840,11 +840,11 @@
            <br/>
            Only needed during the setup of WireGuard VPN and Node-RED add-ons, no need to set it to start on boot.
           </p>
-       <span id="h.377521abfb21ceb8_10"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/41-samba-share-41270c73.png"/>
-       <span id="h.377521abfb21ceb8_20"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/42-samba-share-f48ce2b7.png"/>
-       <span id="h.5ebc99033dbe015b_18"></span>
+       <span></span>
           <p>
            Once installed navigate to the Configuration tab and set the following:
           </p>
@@ -862,37 +862,37 @@
            <li>
             <p>
              password: Password for accessing the share. I'm going to use
-             <a href="add-ons.html#h.xpbq7ukzrfwz">
+             <a href="add-ons.html#secrets-yaml-file">
               secrets.yaml file
              </a>
              to store the password using the key: '!secret SambaShare'
             </p>
            </li>
           </ul>
-       <span id="h.377521abfb21ceb8_25"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/43-samba-share-4599b270.png"/>
-       <span id="h.377521abfb21ceb8_59"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/44-samba-share-6a2a821d.png"/>
-       <span id="h.5ebc99033dbe015b_23"></span>
+       <span></span>
           <p>
            Now head back to the Info tab and Start the service:
           </p>
-       <span id="h.377521abfb21ceb8_44"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/45-samba-share-c282ca16.png"/>
-       <span id="h.5ebc99033dbe015b_34"></span>
+       <span></span>
           <p>
            Once the add-on is running you can access the Home Assistant folders by opening the IP address of the server hosting it. (Example: smb://192.168.9.100/ from Linux or \\192.168.9.100 from Windows)
           </p>
-       <span id="h.377521abfb21ceb8_54"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/46-samba-share-6376575f.png"/>
-       <span id="h.377521abfb21ceb8_49"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/47-samba-share-1dfe7054.png"/>
 </section>
-<section id="h.7dfbbacd28a0ed4_3">
-       <span id="h.7dfbbacd28a0ed4_0"></span>
-          <span id="h.mg0mieow90ec"></span>
-          <h1 id="h.mg0mieow90ec_l">
-              <a href="#h.mg0mieow90ec">
+<section>
+       <span></span>
+          <span id="wireguard-vpn-server"></span>
+          <h1>
+              <a href="#wireguard-vpn-server">
               </a>
             WireGuard VPN server
           </h1>
@@ -902,28 +902,28 @@
            </a>
            is a simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It is designed as a general-purpose cross-platform VPN (Windows, macOS, BSD, iOS, Android). It provides VPN access to your home network over the Internet. This is more secure than exposing Home Assistant directly as it requires setting up an encrypted VPN tunnel before accessing Home Assistant.
           </p>
-       <span id="h.7dfbbacd28a0ed4_4"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/48-wireguard-vpn-server-e2ae9f40.png"/>
-       <span id="h.7dfbbacd28a0ed4_28"></span>
+       <span></span>
           <p>
            Install the Add-on, enable Start on boot/Watchdog/Auto update, and Show in sidebar. Do not start the add-on at this point.
           </p>
-       <span id="h.377521abfb21ceb8_103"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/49-wireguard-vpn-server-9b8bfb69.png"/>
-       <span id="h.377521abfb21ceb8_64"></span>
+       <span></span>
           <p>
            Next we need to forward incoming traffic from the VPN clients to Home Assistant by creating a
-           <a href="router.html#h.1fqk2es9bzdm">
+           <a href="router.html#port-forwarding-vpn-tunnel">
             Router Firewall - Port forwarding
            </a>
            rule:
           </p>
-       <span id="h.377521abfb21ceb8_69"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/50-wireguard-vpn-server-3d3bcee0.png"/>
-       <span id="h.7dfbbacd28a0ed4_9"></span>
-          <span id="h.6xsu5ogjz6y"></span>
-          <h3 id="h.6xsu5ogjz6y_l">
-              <a href="#h.6xsu5ogjz6y">
+       <span></span>
+          <span id="client-setup"></span>
+          <h3>
+              <a href="#client-setup">
               </a>
             Client setup
           </h3>
@@ -999,25 +999,25 @@
             </p>
            </li>
           </ul>
-       <span id="h.377521abfb21ceb8_94"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/51-client-setup-e6fd02c7.png"/>
-       <span id="h.377521abfb21ceb8_89"></span>
+       <span></span>
           <p>
            Head back to the Info tab and Start the WireGuard add-on. When the add-on starts it will automatically generate the VPN client configuration files under the /ssl/wireguard folder. With the
-           <a href="add-ons.html#h.xf1lbotynmwr">
+           <a href="add-ons.html#samba-share">
             Samba share add-on
            </a>
            , you can access the files as smb://192.168.9.100/ssl/wireguard from Linux or \\192.168.9.100\ssl\wireguard from Windows.
           </p>
-       <span id="h.377521abfb21ceb8_112"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/52-client-setup-05d6320d.png"/>
-       <span id="h.377521abfb21ceb8_117"></span>
+       <span></span>
           <p>
            Each client will have its own folder containing the configuration file, private key and a QR code for quickly setting up mobile devices:
           </p>
-       <span id="h.377521abfb21ceb8_122"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/53-client-setup-d26a47fa.png"/>
-       <span id="h.377521abfb21ceb8_127"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -1040,9 +1040,9 @@
             </p>
            </li>
           </ul>
-          <span id="h.mun86adblk5"></span>
-          <h3 id="h.mun86adblk5_l">
-              <a href="#h.mun86adblk5">
+          <span id="vpn-client-android"></span>
+          <h3>
+              <a href="#vpn-client-android">
               </a>
             VPN client - Android
           </h3>
@@ -1054,42 +1054,42 @@
            and add a tunnel by scanning the QR code generated in the previous step. After naming the tunnel tap the new VPN entry and connect to the VPN using the top right slider. Verify the connection by observing the RX and TX counters under the Transfer section. They should slowly increase. If only the TX (transfer) counter is increasing the VPN server is not accessible / refused the connection.
           </p>
 </section>
-<section id="h.377521abfb21ceb8_137">
-       <span id="h.377521abfb21ceb8_132"></span>
+<section>
+       <span></span>
            <img src="../images/home-assistant/add-ons/54-vpn-client-android-a0b47882.png"/>
-       <span id="h.2119792ac5df2f13_1"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/55-vpn-client-android-b2966f83.png"/>
-       <span id="h.2119792ac5df2f13_6"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/56-vpn-client-android-e17bf467.png"/>
 </section>
-<section id="h.2119792ac5df2f13_47">
-       <span id="h.2119792ac5df2f13_44"></span>
+<section>
+       <span></span>
           <p>
            The last step is securing the setup by generating new public and private keys in the WireGuard app and storing the new public key in Home Assistant's
-           <a href="add-ons.html#h.xpbq7ukzrfwz">
+           <a href="add-ons.html#secrets-yaml-file">
             secrets.yaml file
            </a>
            . Edit the imported VPN profile and click the refresh icon next to the Private key to generate a new private and public key pair. Copy the public key by tapping it, then Save the configuration.
           </p>
 </section>
-<section id="h.2119792ac5df2f13_35">
-       <span id="h.2119792ac5df2f13_55"></span>
+<section>
+       <span></span>
            <img src="../images/home-assistant/add-ons/57-vpn-client-android-b82730f5.png"/>
-       <span id="h.2119792ac5df2f13_48"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/58-vpn-client-android-ca7804e1.png"/>
 </section>
-<section id="h.2119792ac5df2f13_17">
-       <span id="h.2119792ac5df2f13_13"></span>
+<section>
+       <span></span>
           <p>
            On the in Home Assistant server store the new public key in the
-           <a href="add-ons.html#h.xpbq7ukzrfwz">
+           <a href="add-ons.html#secrets-yaml-file">
             secrets.yaml file
            </a>
            using the format BitOneVPN: &lt;PUBLIC KEY&gt;
           </p>
-       <span id="h.2119792ac5df2f13_59"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/59-vpn-client-android-1e33f9cc.png"/>
-       <span id="h.7dfbbacd28a0ed4_38"></span>
+       <span></span>
           <p>
            Update the Supervisor - WireGuard  - Configuration tab to include a reference to the secrets file as:  public_key: '!secret BitOneVPN'
           </p>
@@ -1132,20 +1132,20 @@
           <p>
            client_allowed_ips: []
           </p>
-       <span id="h.2119792ac5df2f13_81"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/60-vpn-client-android-44306ac0.png"/>
-       <span id="h.2119792ac5df2f13_76"></span>
+       <span></span>
           <p>
            Restart the WireGuard add-on from the Info tab, then go to the Log tab. Connect the Android client and verify the connection:
           </p>
-       <span id="h.2119792ac5df2f13_101"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/61-vpn-client-android-94f409cf.png"/>
 </section>
-<section id="h.15524c11f741e02e_3">
-       <span id="h.15524c11f741e02e_0"></span>
-          <span id="h.63itxzki8auz"></span>
-          <h3 id="h.63itxzki8auz_l">
-              <a href="#h.63itxzki8auz">
+<section>
+       <span></span>
+          <span id="vpn-client-windows"></span>
+          <h3>
+              <a href="#vpn-client-windows">
               </a>
             VPN client - Windows
           </h3>
@@ -1160,31 +1160,31 @@
            </a>
            , run it and Add an empty tunnel:
           </p>
-       <span id="h.15524c11f741e02e_4"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/62-vpn-client-windows-70f65610.png"/>
-       <span id="h.15524c11f741e02e_9"></span>
+       <span></span>
           <p>
            Notice that the public and private keys for the client are already auto-generated. Enter the connection Name, copy the Public key, and click Save.
           </p>
-       <span id="h.2119792ac5df2f13_154"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/63-vpn-client-windows-b684c6a1.png"/>
-       <span id="h.15524c11f741e02e_28"></span>
+       <span></span>
           <p>
            Next we need to Edit the new tunnel:
           </p>
-       <span id="h.1adf2b3cdab83442_15"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/64-vpn-client-windows-5a1717af.png"/>
-       <span id="h.2119792ac5df2f13_115"></span>
+       <span></span>
           <p>
            Copy the public key of the client and store it in Home Assistant's
-           <a href="add-ons.html#h.xpbq7ukzrfwz">
+           <a href="add-ons.html#secrets-yaml-file">
             secrets.yaml file
            </a>
            in the format of BitWinVPN: &lt;PUBLIC KEY&gt;
           </p>
-       <span id="h.2119792ac5df2f13_120"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/65-vpn-client-windows-c946e518.png"/>
-       <span id="h.15524c11f741e02e_33"></span>
+       <span></span>
           <p>
            Navigate to Supervisor - WireGuard - Configuration tab and append the following configuration parameters for new client. Select the next free IP from the VPN range for the addresses field:
           </p>
@@ -1229,31 +1229,31 @@
           </p>
           <p>
            Save the changes and restart the add-on from the Info tab. When the add-on starts it will automatically generate the VPN client configuration files under the /ssl/wireguard folder. With the
-           <a href="add-ons.html#h.xf1lbotynmwr">
+           <a href="add-ons.html#samba-share">
             Samba share add-on
            </a>
            , you can access the files as smb://192.168.9.100/ssl/wireguard from Linux or \\192.168.9.100\ssl\wireguard from Windows.
           </p>
-       <span id="h.2119792ac5df2f13_125"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/66-vpn-client-windows-0d0e6435.png"/>
-       <span id="h.2119792ac5df2f13_130"></span>
+       <span></span>
           <p>
            Copy the content of the client.conf file to the Windows client's configuration window, while keeping the PrivateKey value from the original configuration:
           </p>
-       <span id="h.2119792ac5df2f13_144"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/67-vpn-client-windows-66a43ae2.png"/>
-       <span id="h.2119792ac5df2f13_159"></span>
+       <span></span>
           <p>
            The last step is to connect to the VPN from the main page by clicking the Activate button:
           </p>
-       <span id="h.2119792ac5df2f13_164"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/68-vpn-client-windows-67ee4618.png"/>
 </section>
-<section id="h.708ac2f0a5020b54_5">
-       <span id="h.708ac2f0a5020b54_8"></span>
-          <span id="h.pzcidd2epv8e"></span>
-          <h1 id="h.pzcidd2epv8e_l">
-              <a href="#h.pzcidd2epv8e">
+<section>
+       <span></span>
+          <span id="node-red"></span>
+          <h1>
+              <a href="#node-red">
               </a>
             Node-RED (historical, optional)
           </h1>
@@ -1261,36 +1261,36 @@
            The following Node-RED instructions describe the older Gbox420 MQTT integration. They are not required for the current ESPHome-based Main module. Use the <a href="dashboards.html">current Home Assistant dashboard guide</a> instead.
           </p>
 </section>
-<section id="h.65eccd5ec9349e1d_299">
-       <span id="h.65eccd5ec9349e1d_302"></span>
+<section>
+       <span></span>
            <img src="../images/home-assistant/add-ons/69-node-red-eb83c0db.png"/>
-       <span id="h.65eccd5ec9349e1d_304"></span>
-          <span id="h.hklh9y37yamp"></span>
-          <h2 id="h.hklh9y37yamp_l">
-              <a href="#h.hklh9y37yamp">
+       <span></span>
+          <span id="gbox420-node-red-dashboard"></span>
+          <h2>
+              <a href="#gbox420-node-red-dashboard">
               </a>
             Gbox420 Node-RED dashboard
           </h2>
-       <span id="h.65eccd5ec9349e1d_306"></span>
+       <span></span>
           <p>
            Interface for controlling the Gbox420 sketch
           </p>
-       <span id="h.65eccd5ec9349e1d_309"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/70-gbox420-node-red-dashboard-b0942f60.png"/>
-       <span id="h.65eccd5ec9349e1d_311"></span>
-          <span id="h.fi2rhuco1p7p"></span>
-          <h2 id="h.fi2rhuco1p7p_l">
-              <a href="#h.fi2rhuco1p7p">
+       <span></span>
+          <span id="gbox420-flow"></span>
+          <h2>
+              <a href="#gbox420-flow">
               </a>
             Gbox420 Flow
           </h2>
-       <span id="h.65eccd5ec9349e1d_313"></span>
+       <span></span>
           <p>
            Data processing logic, communicates with the Gbox420 sketch over MQTT
           </p>
 </section>
-<section id="h.5ebc99033dbe015b_4">
-       <span id="h.5ebc99033dbe015b_7"></span>
+<section>
+       <span></span>
           <p>
            Node-RED requires two components to fully integrate with Home Assistant:
           </p>
@@ -1306,9 +1306,9 @@
             </p>
            </li>
           </ul>
-          <span id="h.iixn7bfz9v0b"></span>
-          <h2 id="h.iixn7bfz9v0b_l">
-              <a href="#h.iixn7bfz9v0b">
+          <span id="node-red-companion-integration"></span>
+          <h2>
+              <a href="#node-red-companion-integration">
               </a>
             Node-RED companion integration
           </h2>
@@ -1325,94 +1325,94 @@
             hass-node-red GitHub library
            </a>
            as a ZIP file. Inside the ZIP file locate the /hass-node-red-main/custom_components/nodered/ folder and upload its contents to Home Assistant under the config/custom_components/nodered folder (create the custom_components/nodered folder) . Requires the
-           <a href="add-ons.html#h.xf1lbotynmwr">
+           <a href="add-ons.html#samba-share">
             Samba share add-on
            </a>
            , you can access the files as smb://192.168.9.100/config/ from Linux or \\192.168.9.100\config\ from Windows.
           </p>
-       <span id="h.1adf2b3cdab83442_20"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/71-node-red-companion-integration-f920c13f.png"/>
-       <span id="h.5ebc99033dbe015b_53"></span>
+       <span></span>
           <p>
            Restart Home Assistant
           </p>
-       <span id="h.60893a1f48617360_9"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/72-node-red-companion-integration-a979e140.png"/>
-       <span id="h.1adf2b3cdab83442_30"></span>
+       <span></span>
           <p>
            Go to Settings - Devices &amp; services - Integrations click + ADD INTEGRATION button and search for Node-RED Companion.
           </p>
-       <span id="h.60893a1f48617360_18"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/73-node-red-companion-integration-a232691b.png"/>
-       <span id="h.1adf2b3cdab83442_50"></span>
+       <span></span>
           <p>
            Once the integration is installed it should show up under the Settings - Devices &amp; services - Integrations tab. You can restart/stop/disable/remove the integration using the ... menu.
           </p>
-       <span id="h.60893a1f48617360_28"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/74-node-red-companion-integration-4c9a17b4.png"/>
 </section>
-<section id="h.1adf2b3cdab83442_69">
-       <span id="h.1adf2b3cdab83442_65"></span>
-          <span id="h.379yt6yjkq0q"></span>
-          <h2 id="h.379yt6yjkq0q_l">
-              <a href="#h.379yt6yjkq0q">
+<section>
+       <span></span>
+          <span id="node-red-add-on"></span>
+          <h2>
+              <a href="#node-red-add-on">
               </a>
             Node-RED add-on
           </h2>
           <p>
            Install the Node-RED add-on from Settings - Add-ons:
           </p>
-       <span id="h.60893a1f48617360_33"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/75-node-red-add-on-505a8dfd.png"/>
-       <span id="h.1adf2b3cdab83442_127"></span>
+       <span></span>
           <p>
            After installing Node-RED switch to the Configuration tab and fill the credential_secret, used for encrypting sensitive data within Node-RED:
           </p>
-       <span id="h.1adf2b3cdab83442_142"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/76-node-red-add-on-151ac02e.png"/>
-       <span id="h.1adf2b3cdab83442_147"></span>
+       <span></span>
           <p>
            Now go back to the Info tab, Start the add-on and enable Start on boot, Watchdog, Auto update, and Show in sidebar:
           </p>
-       <span id="h.1adf2b3cdab83442_102"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/77-node-red-add-on-6ce49ab9.png"/>
-       <span id="h.1adf2b3cdab83442_152"></span>
+       <span></span>
           <p>
            Open Node-RED from the sidebar and verify the Home Assistant nodes are available in Flows:
           </p>
-       <span id="h.1adf2b3cdab83442_157"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/78-node-red-add-on-73d31466.png"/>
 </section>
-<section id="h.1adf2b3cdab83442_172">
-       <span id="h.1adf2b3cdab83442_168"></span>
-          <span id="h.k758vaye3ct5"></span>
-          <h1 id="h.k758vaye3ct5_l">
-              <a href="#h.k758vaye3ct5">
+<section>
+       <span></span>
+          <span id="mosquitto-broker"></span>
+          <h1>
+              <a href="#mosquitto-broker">
               </a>
             Mosquitto broker (historical, optional)
           </h1>
           <p>
            The following MQTT instructions describe the older ESP-link and Node-RED integration. They are not required for the current ESPHome-based Main module.
           </p>
-       <span id="h.1adf2b3cdab83442_173"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/79-mosquitto-broker-4c2a18f4.png"/>
-       <span id="h.1adf2b3cdab83442_178"></span>
+       <span></span>
           <p>
            Start the add-on and Enable Start on boot, Watchdog and Auto update:
           </p>
-       <span id="h.1adf2b3cdab83442_183"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/80-mosquitto-broker-2e3bb760.png"/>
-       <span id="h.1adf2b3cdab83442_188"></span>
+       <span></span>
           <p>
            Once the add-on is running it will accept connections on ports: 1883 (MQTT), 1884 (MQTT over WebSocket), 8883 (MQTT with SSL), and 8884 (MQTT over WebSocket with SSL) using the
-           <a href="add-ons.html#h.qy4kqaep6p7m">
+           <a href="add-ons.html#home-assistant-credentials">
             Home Assistant credentials
            </a>
            .
           </p>
-          <span id="h.v62ahbszsr83"></span>
-          <h3 id="h.v62ahbszsr83_l">
-              <a href="#h.v62ahbszsr83">
+          <span id="connecting-esp-link"></span>
+          <h3>
+              <a href="#connecting-esp-link">
               </a>
             Connecting ESP-link
           </h3>
@@ -1457,18 +1457,18 @@
             </p>
            </li>
           </ul>
-       <span id="h.1adf2b3cdab83442_192"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/81-connecting-esp-link-d42dedb4.png"/>
-       <span id="h.1adf2b3cdab83442_199"></span>
+       <span></span>
           <p>
            Click the Update server settings! button and restart the ESP-link firmware from the Debug log tab using the Reset esp-link button.  Wait a few seconds for the ESP-link firmware to reload, then restart the Gbox420 Arduino sketch using the: μC Console tab - Reset μC button. After this go back to the REST/MQTT tab where the MQTT client state should now display connected state. If it still displays disconnected double-check the server details, make sure SLIP and MQTT are enabled, and verify that the ESP-Link is connected to a WiFi network.
           </p>
           <p>
            On the Home Assistant server you should see the MQTT client registering under Supervisor - Mosquitto broker - Log tab:
           </p>
-       <span id="h.1adf2b3cdab83442_204"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQcigj_8_PxbuNbby_-nNTkM_DoAsbtJu8lCBF_Bvkvwl854BjOHek-M7wQY9mjZRo0tDGkQ9qz1eqfTjqUxcijTs-Cee58twnoXJ1jxGk0NTGbUYBWVD_HSmUzWzC42cVHDQmiy_KVEgo7NuAVzAJGkHkt7TEDiirOJMa99Y7nYpi_Ks6qXIElgcqOLtItrjsuHTkKYH9Gouv0GFnk8859Vfe-z04lwoK6R_t5e=w1280"/>
-       <span id="h.65eccd5ec9349e1d_314"></span>
+       <span></span>
           <p>
            The last step in the historical MQTT setup was configuring publish - subscribe topics and LWT (
            <a href="https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/">
@@ -1503,50 +1503,50 @@
            </a>
            ). These changes are stored to the EEPROM and kept between reboots, however, they get lost if the sketch defaults are restored.
           </p>
-       <span id="h.65eccd5ec9349e1d_319"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/83-connecting-esp-link-e02a18c6.png"/>
 </section>
-<section id="h.1adf2b3cdab83442_212">
-       <span id="h.1adf2b3cdab83442_209"></span>
-          <span id="h.1bugcjktw86c"></span>
-          <h1 id="h.1bugcjktw86c_l">
-              <a href="#h.1bugcjktw86c">
+<section>
+       <span></span>
+          <span id="influxdb"></span>
+          <h1>
+              <a href="#influxdb">
               </a>
             InfluxDB (historical, optional)
           </h1>
           <p>
            The following InfluxDB instructions describe the older MQTT and Node-RED logging pipeline. They are not required for the current ESPHome-based Main module.
           </p>
-       <span id="h.1adf2b3cdab83442_213"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/84-influxdb-a074845a.png"/>
-       <span id="h.1adf2b3cdab83442_227"></span>
+       <span></span>
           <p>
            After installing the add-on head over to the Configuration tab and disable usage statistics reporting by setting reporting: false
           </p>
-       <span id="h.1adf2b3cdab83442_219"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/85-influxdb-08af6e64.png"/>
-       <span id="h.1adf2b3cdab83442_238"></span>
+       <span></span>
           <p>
            Start the add-on and Enable Start on boot, Watchdog, Auto update, and Show in sidebar:
           </p>
-       <span id="h.1adf2b3cdab83442_233"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQcKv_VRp8IpqOauEeobE-WUNKUuJrUv-9TuApx6amdDl9NjsbG_ncngY4-XD-ql-iklByIQRUAooTwtqHFrUAXB4MTbEQSE8sSNY4dxQ6b2gl_Z2_mXqFWwxphqijUQXJoO0a184GNLGdTlWDCDKlZBLbK7gJBTP63eeh-Cd1UmG5YoMPiHY4CZLTGub4uITrM3WPownkXXZxerEluJ8W1MgVyif_9SQNGXUfK5x7w=w1280"/>
-       <span id="h.1adf2b3cdab83442_270"></span>
+       <span></span>
           <p>
            Head over to the InfluxDB - InfluxDB admin - Databases and click + Create Database. Name the database: homeassistant
           </p>
-       <span id="h.1adf2b3cdab83442_266"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/87-influxdb-a898903b.png"/>
-       <span id="h.1adf2b3cdab83442_280"></span>
+       <span></span>
           <p>
            Create a new user under InfluxDB - InfluxDB admin - Users called: homeassistant and grant ALL permissions to it:
           </p>
-       <span id="h.1adf2b3cdab83442_286"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/88-influxdb-3b790fba.png"/>
-       <span id="h.7097b8683a4d250a_0"></span>
+       <span></span>
           <p>
            Store the homeassistant account's password in the
-           <a href="add-ons.html#h.xpbq7ukzrfwz">
+           <a href="add-ons.html#secrets-yaml-file">
             secrets.yaml file
            </a>
            as InfluxDBhomeassistant.
@@ -1584,29 +1584,29 @@
           <p>
            Restart the Home Assistant server from Configuration - Server Control - Server Management by clicking the RESTART button
           </p>
-       <span id="h.7097b8683a4d250a_10"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/89-influxdb-c1c15706.png"/>
-       <span id="h.7097b8683a4d250a_15"></span>
+       <span></span>
           <p>
            Once the server reboots all Home Assistant will transfer all state changes to the homeassistance InfluxDB database. You can verify this from InfluxDB - InfluxDB Admin and selecting the homeassistant.autogen DB and viewing the value of any of the measurements:
           </p>
-       <span id="h.7097b8683a4d250a_5"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/90-influxdb-1e854ce4.png"/>
 </section>
-<section id="h.1adf2b3cdab83442_246">
-       <span id="h.1adf2b3cdab83442_243"></span>
-          <span id="h.1l39kl3x5a68"></span>
-          <h1 id="h.1l39kl3x5a68_l">
-              <a href="#h.1l39kl3x5a68">
+<section>
+       <span></span>
+          <span id="grafana"></span>
+          <h1>
+              <a href="#grafana">
               </a>
             Grafana (historical, optional)
           </h1>
           <p>
            The following Grafana instructions describe the older logging pipeline. They are not required for the current Gbox420 dashboard.
           </p>
-       <span id="h.1adf2b3cdab83442_252"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQfOw5pDc_NRkosdPkajKf5B2N5jBtzvVHv8W1U5wewL4LWlG_6QCkod3qcy4YzHnhIAVP_J6ljGYaSla6UPPULfQLGDSVorc9GuuqWIPPLL6cDwG6y3i_fa22l8rTV1B3WZuPi4MD5-8SGt-C74GGbMKixBAmYEYetKNopUYCIp9fQixS9-6wrwwTiMNA3xGyllZTGELZS7cz7Ng_3fd3IHAcnVShypyW4ekOdX7YY=w1280"/>
-       <span id="h.1adf2b3cdab83442_291"></span>
+       <span></span>
           <p>
            On the Configuration tab add the below parameters to enable Anonymous access on a local network:
           </p>
@@ -1634,49 +1634,49 @@
           <p>
            grafana_ingress_user: homeassistant
           </p>
-       <span id="h.1adf2b3cdab83442_295"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQfkdSyK1oweYsugZ_jNsCSizmlHwBfomUDtcWpRb8hCA1cetCgRzQRYg8ON5D6VBO5y0TCJjWIDSc_vHcY9uaRBXfT2NCj7q5-sioIHZ2xGKgfJZQ5A-18RSK49tZQF0U82L5BOlNeDdDZeJrtTQRKHmNzNZJ_UBvapFZXP1gO2CLXy-TGyKgStqbrcP4ZYhCTItta_hBTSVCYVlj1GTcee4h-XqkzDsb_HLm6e=w1280"/>
-       <span id="h.50b7c34261fbb114_0"></span>
+       <span></span>
           <p>
            Under the Network section specify port 3000:
           </p>
-       <span id="h.50b7c34261fbb114_5"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/93-grafana-e358757c.png"/>
-       <span id="h.1adf2b3cdab83442_311"></span>
+       <span></span>
           <p>
            Start the add-on and Enable Start on boot, Watchdog, Auto update, and Show in sidebar:
           </p>
-       <span id="h.1adf2b3cdab83442_307"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/94-grafana-c6fcef62.png"/>
-       <span id="h.1adf2b3cdab83442_359"></span>
+       <span></span>
           <p>
            Next we need to connect InfluxDB  to Grafana. For this we need the Hostname of InfluxDB from: Settings - Add-ons - InfluxDB:
            <br/>
            Default: http://a0d7b954-influxdb:8086
           </p>
-       <span id="h.1adf2b3cdab83442_337"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/95-grafana-05ffc8ee.png"/>
-       <span id="h.1adf2b3cdab83442_321"></span>
+       <span></span>
           <p>
            Navigate to Grafana - Connections - Data Sources and add InfluxDB as a  new data source:
           </p>
-       <span id="h.60893a1f48617360_38"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/96-grafana-41dad4a5.png"/>
-       <span id="h.1adf2b3cdab83442_354"></span>
+       <span></span>
           <p>
            Set the URL of the InfluxDB data source to: http://a0d7b954-influxdb:8086
           </p>
-       <span id="h.1adf2b3cdab83442_364"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQc7OuaOtV5okCL5FIOxkqlUDZdFpV_8_N9oaY1ACUVtS749b8hjhrtZCP78SL6YvTPkpTePECctqPEH7S-bEH1rFbalRprj_1MmYHxOdcZubtLrvBg9p-EVYEvDnBiSLP72w6y5fdKAZUbdqrkR5l8uLjVhWZGYbMcPi6bP8nPX6MAIAmqVXaGMHKB-lDwWR_gI7bwy8dHL9rrmq9mTM9ENop-IrSgJN2bwiatv=w1280"/>
-       <span id="h.1adf2b3cdab83442_369"></span>
+       <span></span>
           <p>
            Under the Database Access section specify the Database name (homeassistant), User (homeassistant) and the password specified during the InfluxDB user creation. Set the HTTP Method to POST, Min interval to 5s and Max series to 100.000:
           </p>
-       <span id="h.1adf2b3cdab83442_379"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/98-grafana-9440aad8.png"/>
 </section>
-<section id="h.65eccd5ec9349e1d_115">
-       <span id="h.65eccd5ec9349e1d_112"></span>
+<section>
+       <span></span>
           <p>
            At this point, all the required Add-ons are installed and we are ready to import the
            <a href="dashboards.html">
@@ -1685,11 +1685,11 @@
            for the Gbox420 automation
           </p>
 </section>
-<section id="h.531a2b626c21cbc0_3">
-       <span id="h.531a2b626c21cbc0_0"></span>
-          <span id="h.acnk0pr9keai"></span>
-          <h1 id="h.acnk0pr9keai_l">
-              <a href="#h.acnk0pr9keai">
+<section>
+       <span></span>
+          <span id="ssh-and-web-terminal-optional"></span>
+          <h1>
+              <a href="#ssh-and-web-terminal-optional">
               </a>
             SSH &amp; Web Terminal (optional)
           </h1>
@@ -1702,31 +1702,31 @@
           <p>
            Install the add-on from Supervisor - Add-on Store:
           </p>
-       <span id="h.531a2b626c21cbc0_12"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQe4F7MvPDQDpYw28fby8LkelI2AwDSLWaWWOQJWghHc2nbkgTGwdes31sVbKB4Im78ZbfCq8xduDGU-xADhW5Z7G4KP4i2Swt0S5Iww0jEcgbCj2GqRwl0CU_4zJshSDBJZR80V2bbxPMcXmAmGp9HXNX3KnEouRYHMvmVrUYvjWHd_DQKhsvEr5dcgADbu9AEZxCHblrrSxKlDHwPx8uiYO0llp3mk3n17XkEv=w1280"/>
-       <span id="h.531a2b626c21cbc0_17"></span>
+       <span></span>
           <p>
            Once installed, set the Watchdog and Auto update features. You can enable running commands as root/administrator in the terminal by disabling Protection mode.
           </p>
-       <span id="h.531a2b626c21cbc0_64"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/100-ssh-web-terminal-optional-73dd11a2.png"/>
-       <span id="h.531a2b626c21cbc0_43"></span>
+       <span></span>
           <p>
            Create a
-           <a href="add-ons.html#h.xpbq7ukzrfwz">
+           <a href="add-ons.html#secrets-yaml-file">
             secrets.yaml file
            </a>
            entry with your Home Assistant login password and call it TerminalAccess. On the Add-on's Configuration tab set the username and password attributes, and Start the add-on from the Info tab.
           </p>
-       <span id="h.531a2b626c21cbc0_38"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/101-ssh-web-terminal-optional-477927b9.png"/>
-       <span id="h.531a2b626c21cbc0_32"></span>
+       <span></span>
           <p>
            Click the Terminal tab to start a session. The ha command will display the Home Assistant specific commands:
           </p>
-       <span id="h.531a2b626c21cbc0_27"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/102-ssh-web-terminal-optional-e8e38de9.png"/>
-       <span id="h.531a2b626c21cbc0_59"></span>
+       <span></span>
           <p>
            You can also use SSH or
            <a href="https://www.putty.org/">
@@ -1734,12 +1734,12 @@
            </a>
            to open a session with Home Assistant OS:
           </p>
-       <span id="h.531a2b626c21cbc0_53"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/103-ssh-web-terminal-optional-4cb54748.png"/>
-       <span id="h.531a2b626c21cbc0_69"></span>
-          <span id="h.16bxgxf0di3v"></span>
-          <h3 id="h.16bxgxf0di3v_l">
-              <a href="#h.16bxgxf0di3v">
+       <span></span>
+          <span id="using-authorized-keys"></span>
+          <h3>
+              <a href="#using-authorized-keys">
               </a>
             Using Authorized_keys
           </h3>
@@ -1755,9 +1755,9 @@
            <br/>
            and specify a passphrase to access the private key.
           </p>
-       <span id="h.531a2b626c21cbc0_74"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQfzHg03P3FvMyh2MhtN5UiTsPTVWm9x3GQAUPKn8kdZ7sf8imbOowRoTaSNBZIk_SmrNTAEFAe34Jt8La65zhp5lM7gGX4Wt5x61UIHdTexDvTqx8fTf16G9GP420D6jV9F_Fgq7irFyBe1z2vWY6UCMZTNZqV3X0S0YRgrO-dzGKqHWKNl9fHyYglFLpWEuSJrYGtu3W-FvxZbzToyq4fcBV8274OE1g2eZfbY=w1280"/>
-       <span id="h.531a2b626c21cbc0_88"></span>
+       <span></span>
           <p>
            The two output files should be:
           </p>
@@ -1768,9 +1768,9 @@
             </p>
            </li>
           </ul>
-       <span id="h.531a2b626c21cbc0_98"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/105-using-authorized-keys-f0a84d51.png"/>
-       <span id="h.531a2b626c21cbc0_103"></span>
+       <span></span>
           <p>
            Add the key under Supervisor - Dashboard - SSH &amp; Web Terminal - Config tab as the ssh authorized_keys attribute and blank out the password attribute :
           </p>
@@ -1816,13 +1816,13 @@
           <p>
            log_level: debug
           </p>
-       <span id="h.531a2b626c21cbc0_107"></span>
+       <span></span>
           <p>
            Temporarily set the log_level: debug  to capture detailed connection attempts. Save the changes and Restart the Add-on. The authorized_keys attribute should get auto-formatted:
           </p>
-       <span id="h.531a2b626c21cbc0_116"></span>
+       <span></span>
            <img src="../images/home-assistant/add-ons/106-using-authorized-keys-cfa60337.png"/>
-       <span id="h.531a2b626c21cbc0_79"></span>
+       <span></span>
           <ul>
            <li>
             <p>
@@ -1830,63 +1830,63 @@
             </p>
            </li>
           </ul>
-       <span id="h.531a2b626c21cbc0_92"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQd9VselWa1kFoGii393nTcJCrbkKIu7azm7h3sQzCWsVcrCVwlPLP793PX5DLpCEVYXH3zhVsC-CZCE_AFCtUaXft--Iwu5q2D-U-Zu1C9hlesZCzfa3exFGq2HJ9dIUsv0yqpgwv5XGGNki9CKit7chhbO4CsWOc3XDtQfUxn8wH0sf1Ion6xrPcNR1tMDAtOv1sLLGEgZTgaA8dc5KwsLOc0gRXtQwoO4_ponycM=w1280"/>
-       <span id="h.531a2b626c21cbc0_112"></span>
+       <span></span>
           <p>
            In this example I'm going to place the private key to my user profile under Apps/SSL folder, and limit the access to the file to a single user:
           </p>
-       <span id="h.531a2b626c21cbc0_126"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQc3vhxsxV01B9EcZ00zcBFYTjKFQyln2pOdqxoaqKOFzyXvRNjLc1d4Gh2ZQ2isCQrIpSqtf-jvmnltlwEef5AJT3AUtGo2ZRsLjJkWe7aZbT8vGlMhUpPCTN2NIli07mqQnA3_UMaGIR3WKLE7b-DwfIcX6hO7rblTbrBH84296IzSaA_H8IxzLX4y7H2UnxBWuPB9YNWwNlQ8nOP2pirpwSbvvtmKTYtdz35a1OE=w1280"/>
-       <span id="h.531a2b626c21cbc0_131"></span>
+       <span></span>
           <p>
            To connect to HomeAssistance over SSH run the following command:
           </p>
           <p>
            ssh 192.168.9.100 -l USERNAME -i PATHTOPRIVATEKEY
           </p>
-       <span id="h.531a2b626c21cbc0_135"></span>
+       <span></span>
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQcREQxWj5b8a_5DzMVObkf4lSYR5v2I4q39et3cJFGOydtN671NoF4WApddHsc6mye5vAw21UixwUzvepXjTSKOqEAPz3l0ZxOFdSzqIKc7sKmElAx4LpybiQ99834syW7C6tslaR7ILa7Ku4wQQQZNKlduTOFNFCjSMrpk9BKOTCDgBodwUbrJkILMEp1aEQW0hZjgPYDBkKt8voT_7OPamdIV_j18mQXIyF4C=w1280"/>
 </section>
-<section id="h.531a2b626c21cbc0_163">
-       <span id="h.531a2b626c21cbc0_160"></span>
+<section>
+       <span></span>
           <p>
            Once SSH login using keys is working delete the 'log_level: debug' line from the configuration and remove the secrets.yaml TerminalAccess entry.
           </p>
 </section>
-<section id="h.55e0e573797fc5f2_0">
-       <span id="h.55e0e573797fc5f2_24"></span>
+<section class="exported-footer">
+       <span></span>
           <a href="https://www.facebook.com/Gbox420-1495966037151416/">
             <img src="../images/home-assistant/add-ons/110-using-authorized-keys-56692cf4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_21"></span>
+       <span></span>
           <a href="https://github.com/growboxguy/Gbox420">
             <img src="../images/home-assistant/add-ons/111-using-authorized-keys-5c596ed0.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_18"></span>
+       <span></span>
           <a href="https://www.patreon.com/growboxguy">
             <img src="../images/home-assistant/add-ons/112-using-authorized-keys-18e43503.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_15"></span>
+       <span></span>
           <a href="https://twitter.com/growboxguy">
             <img src="../images/home-assistant/add-ons/113-using-authorized-keys-eda197d5.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_12"></span>
+       <span></span>
           <a href="https://www.tumblr.com/blog/growboxguy">
             <img src="../images/home-assistant/add-ons/114-using-authorized-keys-529a06d2.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_9"></span>
+       <span></span>
           <a href="mailto:GrowBoxGuy@gmail.com">
             <img src="../images/home-assistant/add-ons/115-using-authorized-keys-523ccbd4.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_3"></span>
+       <span></span>
           <a href="../index.html">
             <img src="../images/home-assistant/add-ons/116-using-authorized-keys-ab0962d3.png"/>
           </a>
-       <span id="h.55e0e573797fc5f2_6"></span>
-          <span id="h.s_vLHB4iLVe_fp"></span>
-          <h2 id="h.s_vLHB4iLVe_fp_l">
-              <a href="#h.s_vLHB4iLVe_fp">
+       <span></span>
+          <span id="project-made-by-growboxguy"></span>
+          <h2>
+              <a href="#project-made-by-growboxguy">
               </a>
             Project made by GrowBoxGuy
           </h2>
