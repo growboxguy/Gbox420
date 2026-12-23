@@ -4,7 +4,7 @@
  *             The Main module is always the Transmitter, the Aero module replies with a pre-cached Acknowledgement (ACK) package.
  *             AeroReset starts or resets a multi-message exchange: it makes the Receiver pre-load the first response.
  *  \note      Requires the PressurePumpStates enum from Helpers.h to be included before this file.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

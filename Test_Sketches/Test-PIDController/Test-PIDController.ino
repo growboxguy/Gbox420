@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: PID controller
 //Target (A1) and feedback (A2) are read from potentiometers, the PID output is sent as PWM on pin 9
 //Serial commands for tuning: q/a: Kp +/-, w/s: Ki +/-, e/d: Kd +/-

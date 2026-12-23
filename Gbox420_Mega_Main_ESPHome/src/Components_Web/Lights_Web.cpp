@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the Lights_Web class, documented in Lights_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "Lights_Web.h"

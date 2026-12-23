@@ -1,7 +1,7 @@
 /** \file
  *  \brief     Implementation of the common helper functions declared in Helpers.h
  *  \details   The public functions are documented in Helpers.h, this file documents the file-local helpers and the implementation details.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "Helpers.h"

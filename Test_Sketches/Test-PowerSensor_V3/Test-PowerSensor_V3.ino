@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Power sensor v3.0
 //Displays the measured voltage, current, actual and total energy consumption and prints it on the Serial output every 2 seconds.
 

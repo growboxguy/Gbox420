@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Arduino and ESPHome firmware communication
 //This sketch assumes you already have the ESP8266 chip flashed with the ESPHome firmware
 

@@ -81,7 +81,7 @@ typedef struct __attribute__((packed))
     float Intercept; ///< Calibration: pH at an analog reading of 0
     uint8_t Pin;     ///< pH sensor Po pin
   };
-  struct PHSensorSettings PHSen1 = {.Slope = -0.031199, .Intercept = 22.557617, .Pin = A0}; ///< Update this to your own PH meter calibration values: https://sites.google.com/site/growboxguy/arduino/reservoir-module?authuser=0#h.p_PGMrIJ9iRr0c
+  struct PHSensorSettings PHSen1 = {.Slope = -0.031199, .Intercept = 22.557617, .Pin = A0}; ///< Update this to your own PH meter calibration values: https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html#h.p_PGMrIJ9iRr0c
 
   /** \brief TDSSensor default settings */
   struct TDSSensorSettings

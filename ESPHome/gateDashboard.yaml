@@ -19,7 +19,7 @@ views:
             entities:
               - type: weblink
                 name: Gbox420 - Gate opener
-                url: https://sites.google.com/site/growboxguy/gate
+                url: https://growboxguy.github.io/Gbox420/esphome/esphome_gate.html
               - entity: sensor.gate_internal_temp
                 secondary_info: last-updated
                 name: Internal temp

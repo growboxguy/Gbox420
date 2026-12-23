@@ -2,7 +2,7 @@
  *  \brief     Implementation of the HempyModule class, documented in HempyModule.h
  *  \details   Supports monitoring two Hempy buckets.
  *             Runs autonomously on an Arduino Nano RF and communicates wirelessly with the main module
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "HempyModule.h"

@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Extends the Module class with command handling for ESPHome and Home Assistant
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

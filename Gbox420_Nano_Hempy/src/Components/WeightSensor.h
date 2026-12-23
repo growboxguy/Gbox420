@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Weight sensor: load cell with an HX711 amplifier
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: 1 channel relay module
 //Note: The single channel relays tend to use positive logic, where: HIGH = relay ON, LOW = relay OFF
 

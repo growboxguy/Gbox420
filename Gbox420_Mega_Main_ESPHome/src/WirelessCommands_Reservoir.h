@@ -3,7 +3,7 @@
  *  \details   Both modules need to include this. Max 32 bytes can be sent in one message.
  *             The Main module is always the Transmitter, the Reservoir module replies with a pre-cached Acknowledgement (ACK) package.
  *             ReservoirReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

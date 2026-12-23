@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for calibrating the bucket weight sensors on the 2 platform table
 
 #include "HX711.h"

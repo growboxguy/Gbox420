@@ -5,7 +5,7 @@ profiles:
     name: Gbox420_Reservoir
     notes: >
      Gbox420 Reservoir Module for Arduino Nano
-     Documentation: https://sites.google.com/site/growboxguy/arduino/reservoir-module
+     Documentation: https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html
     fqbn: arduino:avr:nano:cpu=atmega328
     platforms:
       - platform: arduino:avr

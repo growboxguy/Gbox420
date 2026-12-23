@@ -2,7 +2,7 @@
  *  \brief     Grow tent monitoring and controlling sketch.
  *  \details   Main module for Mega2560 + ESP8266 running ESPHome, communicating over Serial0 (RX/TX).
  *             To change the default pin layout / startup settings navigate to: Settings.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  *
  *  \todo Alerts

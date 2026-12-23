@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Contactless water level sensors
 
 //Pins - Note: on a Nano A6 and A7 are analog-only: they have no pull-up and digitalRead() does not work on them (fine on a Mega)

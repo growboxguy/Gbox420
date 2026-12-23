@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "ReservoirModule_Web.h"

@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Implementation of the Serial logging functions
  *  \details   The functions are documented in SerialLog.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

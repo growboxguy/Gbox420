@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: AHT20 + BMP280 sensor (Two chips on a single board with I2C)
 //Based on: https://forum.arduino.cc/index.php?topic=421081.0
 

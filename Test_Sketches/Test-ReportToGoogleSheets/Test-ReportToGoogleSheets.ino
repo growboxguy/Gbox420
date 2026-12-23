@@ -1,6 +1,7 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Reporting to Google Sheets using ESP-Link REST API
-//More details: https://sites.google.com/site/growboxguy/arduino/logging
+//Historical ESP-link test; this integration is no longer used by the current project.
+//The old setup is retained at https://growboxguy.github.io/Gbox420/esp-link/logging.html
 //Update the PushingBoxLogRelayID constant before uploading!
 
 //Libraries

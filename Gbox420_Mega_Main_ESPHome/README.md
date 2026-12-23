@@ -4,7 +4,7 @@
 
 The Main module switches the lights and fans, reads the grow box sensors and polls the wireless Hempy, Aeroponics and Reservoir modules. Everything it knows is printed to the serial port as one JSON line per component. An ESP8266 running ESPHome forwards those lines to Home Assistant and relays Home Assistant commands back.
 
-[Assembly guide](https://sites.google.com/site/growboxguy/arduino/main-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+[Assembly guide](https://growboxguy.github.io/Gbox420/arduino/main-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
 ## What it controls
 

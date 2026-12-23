@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Interface for components that respond to commands from ESPHome
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once // header guard, same as the ifndef/define guard  https://en.wikipedia.org/wiki/Pragma_once

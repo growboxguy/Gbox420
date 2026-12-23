@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing PWM Output/controlling of AC devices using Robodyn AC Light Dimming Module with Zero-cross detection
 //Library: https://github.com/RobotDynOfficial/RBDDimmer
 //PS: Library acts funky below 25% output, best not to dim under 25%

@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Sound feedback buzzer with remote commands from ESPHome
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

@@ -3,7 +3,7 @@
  *  \details   Forward-Backward Direction control
  *  \details   Speed control: TRIAC based leading edge trimmer with zero crossing detection
  *  \details   PID controller for keeping the same motor RPM under varying load
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

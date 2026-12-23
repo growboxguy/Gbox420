@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the Common base class, documented in 420Common.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "420Common.h"

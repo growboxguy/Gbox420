@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: connection between Arduino Mega and nRF24L01+
 //This program does NOT attempt to communicate with another wireless module
 

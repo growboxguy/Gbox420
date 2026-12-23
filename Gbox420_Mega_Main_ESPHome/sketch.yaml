@@ -5,7 +5,7 @@ profiles:
     name: Gbox420_Main_ESPHome
     notes: >
       Gbox420 Main ESPHome Module for Arduino Mega 2560.  Documentation:
-      https://sites.google.com/site/growboxguy/arduino/main-module
+      https://growboxguy.github.io/Gbox420/arduino/main-module.html
     fqbn: arduino:avr:mega:cpu=atmega2560
     platforms:
       - platform: arduino:avr

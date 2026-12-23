@@ -1,7 +1,7 @@
 DOXYFILE_ENCODING        = UTF-8
 PROJECT_NAME             = "Gbox"
 PROJECT_NUMBER           = 4.20
-PROJECT_BRIEF            = "Grow box automation and monitoring - <a href='https://sites.google.com/site/growboxguy/'>https://sites.google.com/site/growboxguy/</a>"
+PROJECT_BRIEF            = "Grow box automation and monitoring - <a href='https://growboxguy.github.io/Gbox420/'>https://growboxguy.github.io/Gbox420/</a>"
 PROJECT_LOGO             = Gbox420.png
 OUTPUT_DIRECTORY         =
 CREATE_SUBDIRS           = NO

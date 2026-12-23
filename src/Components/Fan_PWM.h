@@ -1,7 +1,7 @@
 /*! \file 
  *  \brief     PWM control AC power to a Fan
  *  \details   Requires a Robodyn AC Light Dimming Module with Zero-cross detection
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

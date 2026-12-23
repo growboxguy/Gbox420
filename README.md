@@ -12,8 +12,8 @@
 
 **An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a Home Assistant dashboard.**
 
-[Assembly guide](https://sites.google.com/site/growboxguy/) |
-[Code documentation](https://growboxguy.github.io/Gbox420/) |
+[Assembly guide](https://growboxguy.github.io/Gbox420/) |
+[Code documentation](https://growboxguy.github.io/Gbox420/docs/) |
 [Patreon](https://www.patreon.com/growboxguy)
 
 ## What is Gbox420?
@@ -65,7 +65,7 @@ The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modul
 | [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
 | [Aeroponics module](Gbox420_Nano_Aero/README.md) | Arduino Nano RF | Measures the tank pressure and controls the high pressure pump, bypass solenoid and spray solenoid | At the aeroponics tote |
 
-Assembly guides: [Main](https://sites.google.com/site/growboxguy/modules/main-module), [Reservoir](https://sites.google.com/site/growboxguy/modules/reservoir-module), [Hempy](https://sites.google.com/site/growboxguy/modules/hempy-module), [Aeroponics](https://sites.google.com/site/growboxguy/modules/aero-module).
+Assembly guides: [Main](https://growboxguy.github.io/Gbox420/arduino/main-module.html), [Reservoir](https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html), [Hempy](https://growboxguy.github.io/Gbox420/hempy-bucket/hempy-module.html), [Aeroponics](https://growboxguy.github.io/Gbox420/aeroponics/aero-module.html).
 
 ### Main module
 
@@ -250,10 +250,9 @@ The exact versions are pinned in each `sketch.yaml`.
 
 ## Code documentation
 
-The code documentation is generated with [Doxygen](https://www.doxygen.nl/) by a GitHub Action (`.github/workflows/doxygen.yml`) on every push to the `master` or `DEV` branch:
+The code documentation is generated with [Doxygen](https://www.doxygen.nl/) by a GitHub Action (`.github/workflows/Doxygen.yml`) on every push to the `master` branch:
 
-* `master` is published to the [site root](https://growboxguy.github.io/Gbox420/)
-* `DEV` is published to the [DEV subfolder](https://growboxguy.github.io/Gbox420/DEV/)
+* The Pages workflow publishes the generated documentation to [`/docs/`](https://growboxguy.github.io/Gbox420/docs/).
 * The Doxygen warnings log is attached to every run as the `doxygen-warnings` artifact
 
 To build it locally install Doxygen and Graphviz, then run this in the repository root:
@@ -275,7 +274,7 @@ The result is in the `html` folder. This README is the main page.
 
 Questions, ideas and build photos are welcome:
 
-* [Assembly guide](https://sites.google.com/site/growboxguy/)
+* [Assembly guide](https://growboxguy.github.io/Gbox420/)
 * [GitHub](https://github.com/growboxguy/Gbox420)
 * [Facebook](https://www.facebook.com/Gbox420-1495966037151416/)
 * [Tumblr](https://www.tumblr.com/blog/growboxguy)
@@ -283,4 +282,4 @@ Questions, ideas and build photos are welcome:
 * [Patreon](https://www.patreon.com/growboxguy)
 * [GrowBoxGuy@gmail.com](mailto:GrowBoxGuy@gmail.com)
 
-Project made by [GrowBoxGuy](https://sites.google.com/site/growboxguy/).
+Project made by [GrowBoxGuy](https://growboxguy.github.io/Gbox420/).

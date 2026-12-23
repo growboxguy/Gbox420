@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     ESPHome/Home Assistant command interface for an Aeroponics module
  *  \details   Allows controlling the AeroModule wirelessly and receiving a status report from it
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

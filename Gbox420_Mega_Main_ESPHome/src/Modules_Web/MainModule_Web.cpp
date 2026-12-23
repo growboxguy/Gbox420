@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the MainModule class, documented in MainModule_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "MainModule_Web.h"

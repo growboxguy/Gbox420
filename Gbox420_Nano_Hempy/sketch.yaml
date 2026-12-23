@@ -7,7 +7,7 @@ profiles:
     name: "Gbox420_Hempy"
     notes: >
       Gbox420 Hempy Module for Arduino Nano
-      Documentation: https://sites.google.com/site/growboxguy/hempy-bucket/hempy-module
+      Documentation: https://growboxguy.github.io/Gbox420/hempy-bucket/hempy-module.html
     fqbn: "arduino:avr:nano:cpu=atmega328"
     platforms:
       - platform: "arduino:avr"

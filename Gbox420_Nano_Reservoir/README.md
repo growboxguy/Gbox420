@@ -4,7 +4,7 @@
 
 Measures the pH, TDS (nutrient concentration) and temperature of the reservoir, the weight of the reservoir and of the waste reservoir, and the air temperature and humidity around it. It is read-only apart from the scale tare. It exchanges data with the [Main module](README_Main.md) over an nRF24L01+ radio.
 
-[Assembly guide](https://sites.google.com/site/growboxguy/arduino/reservoir-module) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+[Assembly guide](https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
 ## Hardware
 

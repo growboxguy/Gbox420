@@ -2,7 +2,7 @@
  *  \brief     Implementation of the AeroModule class, documented in AeroModule.h
  *  \details   Supports monitoring an Aeroponics tote - With a pressure tank.
  *             Runs autonomously on an Arduino Nano RF and communicates wirelessly with the main module
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "AeroModule.h"

@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for calibrating the weight sensors for the Hempy module - Hempy Bucket 2 and Waste Reservoir 2
 
 #include "HX711.h"

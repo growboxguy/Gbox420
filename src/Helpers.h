@@ -4,7 +4,7 @@
  *             Status and state names (ON/OFF, IDLE..) use a separate label buffer, so they can be printed into ShortMessage.
  *  \attention Functions returning text use shared buffers: the result is overwritten by the next call of the same kind.
  *             Do not use two results of the same kind in one snprintf() call.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

@@ -4,7 +4,7 @@
 
 The module runs on its own: it times the sprays, watches the tank pressure and drives the high pressure pump, the bypass solenoid and the spray solenoid. It exchanges data with the [Main module](../Gbox420_Mega_Main_ESPHome/README.md) over an nRF24L01+ radio, and keeps working if the link is lost.
 
-[Assembly guide](https://sites.google.com/site/growboxguy/aeroponics) | [Code documentation](https://growboxguy.github.io/Gbox420/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+[Assembly guide](https://growboxguy.github.io/Gbox420/aeroponics/aero-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
 > This firmware is the **pressure tank** variant. Spraying stops if the module is disabled, and plants dry out within hours. Check the module status regularly.
 

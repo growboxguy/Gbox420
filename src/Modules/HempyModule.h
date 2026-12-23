@@ -3,7 +3,7 @@
  *  \details   Responsible for setting up the components attached to the module (weight sensors, pumps),
  *             updating their statuses and reporting it to the Main module wirelessly.
  *             Listens and reacts to wireless commands from the Main module.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

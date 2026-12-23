@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the Sound_Web class, documented in Sound_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "Sound_Web.h"

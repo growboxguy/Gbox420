@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: external comparator interrupts
 
 const byte InterruptPin = 3;             ///< Nano supports external interrupts on port D2 and D3 (https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/)

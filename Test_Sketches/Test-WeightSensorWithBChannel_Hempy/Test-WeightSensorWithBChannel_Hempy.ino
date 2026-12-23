@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for calibrating two weight sensors connected to a single HX711 load cell amplifier
 //Uses both channel A and B
 

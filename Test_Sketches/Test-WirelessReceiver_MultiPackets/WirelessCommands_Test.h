@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Message definitions shared by the Test-WirelessTransmitter_MultiPackets and Test-WirelessReceiver_MultiPackets sketches. The two copies must be identical.
 
 #pragma once

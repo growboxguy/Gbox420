@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the Module class, documented in 420Module.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "420Module.h"

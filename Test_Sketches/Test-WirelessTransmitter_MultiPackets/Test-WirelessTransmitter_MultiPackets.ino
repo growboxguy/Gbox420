@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Sending a control message from an Arduino Nano (or Mega) and nRF24L01+, then reading the Acknowledgement response message
 //Based on: https://forum.arduino.cc/index.php?topic=421081.0
 

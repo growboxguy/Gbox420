@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Reporting to Google Sheets using ESP-Link REST API
 
 //THIS TEST DOES NOT WORK! Most likely due to the missing HTTPS support in ESP-Link

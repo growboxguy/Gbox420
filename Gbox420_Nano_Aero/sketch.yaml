@@ -7,7 +7,7 @@ profiles:
     name: "Gbox420_Aero"  
     notes: >
       Gbox420 Aeroponics (With pressure tank) Module for Arduino Nano 
-      Documentation: https://sites.google.com/site/growboxguy/aeroponics/aero-module
+      Documentation: https://growboxguy.github.io/Gbox420/aeroponics/aero-module.html
     fqbn: "arduino:avr:nano:cpu=atmega328"
     platforms:
       - platform: "arduino:avr"

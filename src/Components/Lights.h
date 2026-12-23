@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Light controlled by a relay, with PWM dimming, timer and temporary dimming
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: 10kΩ potentiometer
 //Potentiometer legs:
 // -increase clockwise: Left: GND, Center: any analog pin, Right: +5V

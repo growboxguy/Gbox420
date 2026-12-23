@@ -6,7 +6,7 @@
  *              - Any other line is a plain text message and is forwarded to the message log
  *
  *             Plain text log lines should therefore never start with { and end with }.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

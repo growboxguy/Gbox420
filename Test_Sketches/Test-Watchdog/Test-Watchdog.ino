@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Watchdog for detecting crashes and autorestart
 
 #include "avr/wdt.h"  //Watchdog

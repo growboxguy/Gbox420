@@ -1,12 +1,12 @@
 # Gbox420 - ESPHome Edition
 
 Welcome to the **ESPHome version** of the Gbox420 project.  
-This is a full rewrite of the original C implementation, designed to run on a Raspberry Pi Pico W (or ESP8266/ESP32) using the [ESPHome](https://esphome.io) platform.<br/>[Project Info & Setup Guide](https://sites.google.com/site/growboxguy/esphome)
+This is a full rewrite of the original C implementation, designed to run on a Raspberry Pi Pico W (or ESP8266/ESP32) using the [ESPHome](https://esphome.io) platform.<br/>[Project Info & Setup Guide](https://growboxguy.github.io/Gbox420/esphome.html)
 
 ## Modules
 
-- **[Gate Opener](https://sites.google.com/site/growboxguy/esphome/esphome_gate)** - Open/close a gate or garage door via a virtual button in Home Assistant 
-- **[Hempy Module](https://sites.google.com/site/growboxguy/esphome/esphome_hempy)** - Weight-based watering system for Hempy buckets (supports standard non-draining buckets too) with full HA dashboard integration
+- **[Gate Opener](https://growboxguy.github.io/Gbox420/esphome/esphome_gate.html)** - Open/close a gate or garage door via a virtual button in Home Assistant
+- **[Hempy Module](https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html)** - Weight-based watering system for Hempy buckets (supports standard non-draining buckets too) with full HA dashboard integration
 
 ### In Progress / Planned:
 - **Main:** Monitor and control AC power (lights, fans, DC adapters)
@@ -38,7 +38,7 @@ This is a full rewrite of the original C implementation, designed to run on a Ra
 
 ## Getting Started 
 
-**Guide:** [ESPHome Setup](https://sites.google.com/site/growboxguy/esphome/esphome_hempy#h.h3ovvputqo8q)
+**Guide:** [ESPHome Setup](https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html#h.h3ovvputqo8q)
 
 0. Verify you have Python, Python Package Manager and ESPHome installed<br/>
     **python --versio**<br/>

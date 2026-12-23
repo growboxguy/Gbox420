@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "PowerSensorV3.h"

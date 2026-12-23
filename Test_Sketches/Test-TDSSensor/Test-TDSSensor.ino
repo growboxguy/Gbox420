@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for reading TDS using TDS meter V1.0 for Arduino
 //Calibrated TDS = Slope * (average raw analog reading) + Intercept
 //The temperature compensated "Calculated TDS" is printed for reference only, it is not used by the calibration

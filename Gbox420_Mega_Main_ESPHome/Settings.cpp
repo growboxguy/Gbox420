@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Saving and loading the settings to/from the EEPROM
  *  \details   The functions are documented in Settings.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the PressurePump class, documented in PressurePump.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "PressurePump.h"

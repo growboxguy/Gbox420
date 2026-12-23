@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: HC-SR04 Ultrasonic sensor (Distance measuring using sound - For reservoir water level tracking)
 
 //Pins

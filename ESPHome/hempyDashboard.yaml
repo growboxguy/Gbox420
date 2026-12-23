@@ -247,7 +247,7 @@ views:
             name: Internal temp
           - type: weblink
             name: Gbox420 - Hempy bucket
-            url: https://sites.google.com/site/growboxguy/hempy-bucket
+            url: https://growboxguy.github.io/Gbox420/hempy-bucket.html
         footer:
           type: graph
           entity: sensor.bitgate_internal_temp

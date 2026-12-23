@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: 8 channel relay module
 //Note: Multi channel relays tend to use negative logic, where: HIGH = relay OFF, LOW = relay ON
 

@@ -1,7 +1,7 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing getting the current time from an NTP server over the ESP-link
-//This sketch assumes you already have the ESP8266 chip flashed with the ESP-Link firmware,
-//and connected it to the internet, as described in https://sites.google.com/site/growboxguy/arduino/esp8266
+//Historical ESP-link test: this sketch assumes the ESP8266 already has ESP-Link firmware.
+//The old setup is retained at https://growboxguy.github.io/Gbox420/esp-link/esp8266.html
 //If you get stuck at ESP-Link starting....... message means the Arduino cannot get in sync with the ESP8266 chip over Serial3 port.
 //Make sure to enabled the SLIP protocol under REST/MQTT tab on the ESP-link website!
 

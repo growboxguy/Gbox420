@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: C++ multiple and virtual inheritance (Bar inherits Common only once through Common2 and Fan)
 
 class Common

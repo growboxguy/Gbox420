@@ -3,7 +3,7 @@
  *  \details   To change the default pin layout / startup settings navigate to: Settings.h
  *  \details   Runs autonomously on an Arduino RF-Nano or Arduino Nano with an nRF24L01+ wireless transceiver.
  *  \details   Supports wireless data exchange with the Main module
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

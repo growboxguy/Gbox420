@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the WeightSensor class, documented in WeightSensor.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "WeightSensor.h"

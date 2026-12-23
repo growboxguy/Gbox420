@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the AeroModule_Web class, documented in AeroModule_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "AeroModule_Web.h"

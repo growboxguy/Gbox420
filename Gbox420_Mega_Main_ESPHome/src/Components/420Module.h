@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Common parent class of all modules
  *  \details   A module keeps queues of components and calls their report and refresh functions.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once

@@ -3,7 +3,7 @@
  *  \details   Measures pH, TDS, water/air temperature, humidity and the weight of the reservoir and the waste reservoir.
  *             Responsible for setting up the components attached to the Reservoir module (Temperature/Weight/pH sensors..),
  *             and reporting the sensor readings to the Main module wirelessly.
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
  */
 

@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Implementation of the AirPump_Web class, documented in AirPump_Web.h
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #include "AirPump_Web.h"

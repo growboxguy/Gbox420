@@ -1,4 +1,4 @@
-//GrowBoxGuy - http://sites.google.com/site/growboxguy/
+//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
 //Sketch for testing: Optocoupler based HLG LED driver dimming
 //HLG LED driver dimming by applying additive 10V PWM signal (frequency range 100Hz ~ 3KHz)
 //Using: 490Hz PWM signal, Duty cycle is inverted by the optocoupler!

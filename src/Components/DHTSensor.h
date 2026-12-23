@@ -1,6 +1,6 @@
 /*! \file
  *  \brief     Temperature and humidity sensor (DHT11 / DHT22)
- *  \author    GrowBoxGuy  - https://sites.google.com/site/growboxguy/
+ *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
 #pragma once
