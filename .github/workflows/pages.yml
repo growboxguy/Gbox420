@@ -44,7 +44,7 @@ jobs:
           git -C doxygen archive HEAD | tar -x -C _site/docs
 
       - uses: actions/configure-pages@v5
-            - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
