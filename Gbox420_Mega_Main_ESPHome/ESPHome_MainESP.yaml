@@ -1,3 +1,68 @@
+# =============================================================================
+# Gbox420 MainESP - ESPHome Configuration
+# =============================================================================
+# This is an ESPHome configuration for the Gbox420 Main controller.
+# It communicates with an Arduino Mega via UART and forwards data to Home Assistant.
+#
+# INSTALLATION GUIDE:
+# See the official Home Assistant ESPHome integration guide:
+# https://www.home-assistant.io/integrations/esphome/
+#
+# QUICK START:
+# 1. Go to Settings → Apps → ESPHome Device Builder
+# 2. Enable "Show in sidebar" (recommended)
+# 3. Click "Open Web UI"
+# 4. Create new device → Select ESP8266 (ESP-12E) → Name it "mainesp"
+# 5. Paste this YAML → Save → Install
+# 6. After flashing, the device appears as "discovered" in Home Assistant
+# 7. Go to Settings → Devices & Services → ESPHome (or check notifications)
+# 8. Click "Add" / "Configure" to add the discovered "mainesp" device to Home Assistant
+#
+# HOME ASSISTANT EVENTS:
+# This device fires two custom events that you can monitor in Home Assistant:
+# - esphome.gbox_main_json: JSON reports from the Arduino Mega
+# - esphome.gbox_main_message: Plain-text log messages from the Arduino Mega
+#
+# TO VIEW/LISTEN TO EVENTS:
+# 1. Go to Settings → Tools → Events
+# 2. Enter one of the event types (e.g., esphome.gbox_main_json)
+# 3. Click "Start listening"
+# 4. You will see events of that type in the stream
+#
+# CMD: COMMAND SUPPORT:
+# This device supports sending commands FROM Home Assistant TO the Arduino Mega.
+# Use the ESPHome action: esphome.mainesp_send_command
+#
+# Protocol format:
+# - CMD:<command>:<data>  → Sent to Arduino Mega via UART (data is optional)
+#
+# Example (from Home Assistant dashboard):
+#   service: esphome.mainesp_send_command
+#   data:
+#     command: "Main1_D"    # Debug command
+#     data: ""
+#
+# The command is prefixed with "CMD:" and sent to the Arduino Mega.
+# The Arduino responds with log messages and JSON reports (see events above).
+#
+# REQUIRED SECRETS (in secrets.yaml):
+# - mainesp_encryption_key: API encryption key (generate with ESPHome)
+# - mainesp_wifi_ssid: Your WiFi network name
+# - mainesp_wifi_password: Your WiFi password
+#
+# HARDWARE CONNECTIONS:
+# - UART TX: GPIO1 (TX0)
+# - UART RX: GPIO3 (RX0)
+# - Baud rate: 115200
+# - Connect to Arduino Mega Serial (pins 18/19 or appropriate)
+#
+# NOTES:
+# - This device acts as a bridge between Arduino Mega and Home Assistant
+# - It forwards plain-text messages and JSON reports via HA events
+# - Time synchronization is handled automatically
+# - Static IP is set to 192.168.9.40 (adjust as needed)
+# =============================================================================
+
 esphome:
   name: mainesp
   friendly_name: MainESP

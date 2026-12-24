@@ -1,6 +1,40 @@
-# COPY THIS FILE NEXT TO configuration.yaml on Home Assistant
-# Add the followind row to the templates section (use only on template: tag!)
-# template: !include configuration_gbox420_main.yaml 
+# =============================================================================
+# Gbox420 Main - Home Assistant Template Configuration
+# =============================================================================
+# This template processes events from the ESPHome MainESP device:
+# - esphome.gbox_main_json: JSON data reports
+# - esphome.gbox_main_message: Plain-text log messages from the Arduino
+#
+# It creates Home Assistant entities:
+#
+# - SENSORS: Parse JSON data into readable sensors (temperature, humidity,
+#   weight, pressure, fan states, module states, etc.) and maintain
+#   a message history log
+# - NUMBERS: Settings that can be adjusted and sent back to the Arduino
+#   via esphome.mainesp_send_command
+# - SWITCHES: On/off controls for lights and air pump
+# - BUTTON: Clear log history
+#
+# INSTALLATION:
+# 1. Find configuration.yaml in Home Assistant:
+#    Location: /config/configuration.yaml
+#    - RECOMMENDED: Install "Studio Code Server" add-on
+#      (Settings → Add-ons → Add-on store → Search "Studio Code Server")
+#      Then open it from the sidebar for a full editor experience
+#    - Alternative: Install "File editor" add-on
+#    - Or access via SSH/Samba: /config/configuration.yaml
+# 2. Copy this file (configuration_gbox420_main.yaml) next to configuration.yaml
+#    (i.e., in the /config/ folder)
+# 3. Add the following line to your templates section:
+#    IMPORTANT: Use ONLY ONE template: tag in configuration.yaml!
+#    template: !include configuration_gbox420_main.yaml
+#    (If you already have a template: tag, just add the !include line under it)
+# 4. Reload templates (no restart needed):
+#    Go to Settings → Tools → YAML → "YAML configuration reloading"
+#    → Click "Template entities"
+#
+# =============================================================================
+
 - button:
     - name: "Gbox Clear Log"
       unique_id: gbox_clear_log

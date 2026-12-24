@@ -1,3 +1,37 @@
+# =============================================================================
+# Gbox420 Home Assistant Dashboard - Setup Guide
+# =============================================================================
+# This is a YAML dashboard configuration for Home Assistant.
+#
+# HOW TO ADD TO HOME ASSISTANT:
+# 1. Go to Home Assistant → Settings → Dashboards
+# 2. Click "Add dashboard" (bottom right)
+# 3. Select "From scratch"
+# 4. Name it: "Gbox420" (or any name you prefer)
+# 5. Click "Create"
+# 6. Open the dashboard you just created
+# 7. Click the Edit dashboard menu (pencil)
+# 8. Click the three-dot menu (⋮) → "Edit in YAML"
+# 9. Delete all existing content and paste this entire file
+# 10. Click "Save"
+#
+# REQUIRED CUSTOM CARDS (HACS):
+# - decluttering-card (for templates)
+# - multiple-entity-row
+# - fold-entity-row
+# - numberbox-card
+# - stack-in-card
+# - mini-graph-card
+# - card-mod
+#
+# Install these via HACS → Integrations → Search → Install
+#
+# NOTES:
+# - This dashboard expects ESPHome devices named "gbox420_*"
+# - Make sure your ESPHome devices are connected to Home Assistant
+# - The dashboard uses decluttering templates for reusable cards
+# =============================================================================
+
 title: Gbox420
 decluttering_templates:
   light_control:
@@ -1007,29 +1041,3 @@ views:
         variables:
           - bucket: '2'
           - title: Hempy 2
-  - title: Node-RED
-    path: NodeRED
-    panel: true
-    icon: mdi:sitemap
-    badges: []
-    cards:
-      - type: iframe
-        url: https://growboxguy.duckdns.org:15100/endpoint/ui
-        aspect_ratio: 100%
-  - panel: true
-    title: Grafana
-    path: Grafana
-    icon: mdi:chart-histogram
-    cards:
-      - type: iframe
-        url: https://growboxguy.duckdns.org:13100/api/hassio_ingress/MzjXsP-Fk5mGMhAWsCLQbECztrdRfR9ngq-LA-2sl74/public-dashboards/653aae89cb8f4a9da29e44f7fa4396b4?orgId=1&refresh=5s&from=now-7d&to=now&theme=dark
-    type: panel
-  - title: Google Sheets
-    path: GoogleSheets
-    panel: true
-    icon: mdi:google-spreadsheet
-    badges: []
-    cards:
-      - type: iframe
-        url: https://docs.google.com/spreadsheets/d/162557mj4XdpdER_PC6Kbq_GGUgc5nV-MYzr7J0Ims4Q/edit#gid=247713073
-        aspect_ratio: 100%

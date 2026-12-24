@@ -1,16 +1,52 @@
+# =============================================================================
+# Gbox420 - Sample JSON Messages Published via ESPHome
+# =============================================================================
+# This file shows example JSON messages that the Arduino Mega sends to the
+# ESPHome MainESP device, which forwards them to Home Assistant.
+#
+# HOW IT WORKS:
+# 1. Each Arduino component (fan, light, bucket, etc.) sends ONE JSON object
+#    per report via UART to the ESPHome device
+# 2. The ESPHome device receives the JSON and fires the HA event:
+#    esphome.gbox_main_json
+# 3. The event data contains: raw_json = "{...}"
+#
+# COMPONENTS AND THEIR JSON KEYS:
+# - FanI:  Internal Fan        → {"FanI":{"S":"2"}}  (S=0:OFF, 1:LOW, 2:HIGH)
+# - FanE:  Exhaust Fan         → {"FanE":{"S":"2"}}
+# - Ap1:   Air Pump            → {"Ap1":{"S":"1"}}   (S=0:OFF, 1:ON)
+# - Lt1/Lt2: Lights 1 & 2      → {"Lt1":{"S":"0","CB":"0","B":"75","T":"1",
+#                                 "On":"04:20","Of":"16:20"}}
+# - Ls1:   Light Sensor        → {"Ls1":{"R":"662","D":"0"}}
+# - DHT1:  Temp/Humidity       → {"DHT1":{"T":"-1.00","H":"-1.00"}}
+# - Pow1:  Power Monitor       → {"Pow1":{"P":"0.00","E":"0.00","V":"0.00",
+#                                 "C":"0.00","F":"0.00","PF":"0.00"}}
+# - Hemp1_B1/B2: Hempy Buckets → {"Hemp1_B1":{"H1":"0","P1":"0","PS1":"0",...}}
+# - Aero1: Aeroponics          → {"Aero1":{"S":"1","P":"1","W":"1",...}}
+# - Res1:  Reservoir           → {"Res1":{"S":"1","P":"1","T":"1",...}}
+# - Main1: Main Module         → {"Main1":{"M":"1","D":"1","T":"2026/12/16-16:20:00"}}
+#
+# HOW TO LISTEN TO THE EVENT IN HOME ASSISTANT:
+# 1. Go to Settings → Tools → Events
+# 2. Enter: esphome.gbox_main_json
+# 3. Click "Start listening"
+# 4. You will see events like:
+#    event_type: esphome.gbox_main_json
+#    data:
+#      raw_json: '{"FanI":{"S":"2"}}'
+#
+# =============================================================================
+
 {"FanI":{"S":"2"}}
-{"FanE":{"S":"2"}}
+{"FanE":{"S":"1"}}
 {"Ap1":{"S":"1"}}
-{"Lt1":{"S":"0","CB":"0","B":"75","T":"1","On":"04:20","Of":"16:20"}}
+{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20"}}
 {"Lt2":{"S":"0","CB":"0","B":"55","T":"0","On":"04:20","Of":"16:20"}}
 {"Ls1":{"R":"662","D":"0"}}
-{"DHT1":{"T":"-1.00","H":"-1.00"}}
-{"Pow1":{"P":"0.00","E":"0.00","V":"0.00","C":"0.00","F":"0.00","PF":"0.00"}}
-{"Hemp1_B1":{"H1":"0","P1":"0","PS1":"0","PT1":"0","D1":"0","WB1":"0","DW1":"0","WW1":"0","WI1":"0","SW1":"0","MW1":"0","ET1":"0","OT1":"0"}}
-{"Hemp1_B2":{"H2":"0","P2":"0","PS2":"0","PT2":"0","D2":"0","WB2":"0","DW2":"0","WW2":"0","WI2":"0","SW2":"0","MW2":"0","ET2":"0","OT2":"0"}}
-{"Aero1":{"S":"1","P":"1","W":"1","Ma":"1","AS":"0","LS":"0","PSt":"0","PS":"0","PT":"0","PP":"0","SE":"0","D":"0","DI":"0","NI":"0"}}
-{"Res1":{"S":"1","P":"1","T":"1","W":"1","WR":"1","WT":"1","AT":"1","H":"1"}}
-{"Main1":{"M":"1","D":"1","T":"2026/12/16-16:20:00"}}
-
-
-TODO: Update with real readings
+{"DHT1":{"T":"24.50","H":"65.30"}}
+{"Pow1":{"P":"145.50","E":"0.85","V":"230.10","C":"0.63","F":"50.00","PF":"0.98"}}
+{"Hemp1_B1":{"H1":"1","P1":"1","PS1":"75","PT1":"30","D1":"60","WB1":"2.45","DW1":"1.20","WW1":"2.80","WI1":"0.50","SW1":"1.50","MW1":"5.00","ET1":"0.30","OT1":"0.50"}}
+{"Hemp1_B2":{"H2":"0","P2":"0","PS2":"0","PT2":"0","D2":"0","WB2":"0.00","DW2":"1.10","WW2":"0.00","WI2":"0.50","SW2":"1.50","MW2":"5.00","ET2":"0.30","OT2":"0.50"}}
+{"Aero1":{"S":"1","P":"2.50","W":"3.20","Ma":"4.00","AS":"1","LS":"2.45","PSt":"3","PS":"80","PT":"120","PP":"15","SE":"1","D":"2.5","DI":"30","NI":"60"}}
+{"Res1":{"S":"1","P":"1","T":"850","W":"12.50","WR":"2.30","WT":"22.40","AT":"24.10","H":"68.50"}}
+{"Main1":{"M":"1","D":"1","T":"2026/04/20-16:20:00"}}
