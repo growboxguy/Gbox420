@@ -1,0 +1,159 @@
+# =============================================================================
+# Gbox420 Nano Reservoir - Data Exchange Reference
+# =============================================================================
+# This file documents ALL data exchanged by the Reservoir Nano module:
+#   1. Nano <-> PC/Serial Monitor  (UART, 115200 baud) - JSON reports + logs
+#   2. Nano <-> Arduino Mega Main  (nRF24L01+ wireless, 32 bytes max)
+#
+# The Nano module runs AUTONOMOUSLY. It does NOT accept CMD: or TIME: serial
+# commands. All control comes from the Main module via wireless.
+#
+# Three communication layers are covered:
+#   A. JSON: data reports sent FROM the Nano TO the serial output (local monitoring)
+#   B. Wireless INCOMING: command packets received FROM the Main module
+#   C. Wireless OUTGOING: response packets sent TO the Main module (ACK payloads)
+#
+# =============================================================================
+
+
+# =============================================================================
+# A. JSON OUTPUT (Nano -> Serial Monitor)
+# =============================================================================
+# Each component sends ONE JSON object per report via the serial port.
+# This is for LOCAL monitoring only - the Main module does not read this.
+# The Main module receives the same data via wireless response packets instead.
+#
+# All values are strings (quoted) for easy parsing.
+#
+# =============================================================================
+
+# --- SOUND ---
+# {"Sound1":{"S":"1"}}
+#   S = Enabled: 0=off, 1=on
+{"Sound1":{"S":"1"}}
+
+# --- DHT SENSOR (Air Temperature/Humidity) ---
+# {"DHT1":{"T":"24.10","H":"68.50"}}
+#   T = Air temperature (Celsius in metric mode, Fahrenheit in imperial)
+#   H = Relative humidity (%)
+#   Note: -1.00 means sensor read error
+{"DHT1":{"T":"24.10","H":"68.50"}}
+
+# --- WATER TEMPERATURE SENSOR ---
+# {"WTemp1":{"T":"22.40"}}
+#   T = Water temperature (Celsius in metric mode, Fahrenheit in imperial)
+{"WTemp1":{"T":"22.40"}}
+
+# --- pH SENSOR ---
+# {"PHSen1":{"P":"5.80"}}
+#   P = pH of nutrient solution (0.00-14.00)
+{"PHSen1":{"P":"5.80"}}
+
+# --- TDS SENSOR ---
+# {"TDS1":{"T":"850"}}
+#   T = Total dissolved solids (ppm), temperature-compensated
+{"TDS1":{"T":"850"}}
+
+# --- WEIGHT SENSOR (WASTE RESERVOIR) ---
+# {"WeightWR":{"W":"2.30"}}
+#   W = Weight of waste reservoir (kg in metric mode, lbs in imperial mode)
+{"WeightWR":{"W":"2.30"}}
+
+# --- WEIGHT SENSOR (RESERVOIR) ---
+# {"Weight1":{"W":"12.50"}}
+#   W = Weight of reservoir (kg in metric mode, lbs in imperial mode)
+{"Weight1":{"W":"12.50"}}
+
+
+# =============================================================================
+# B. WIRELESS INCOMING (Main module -> Nano)
+# =============================================================================
+# The Main module (Mega) is the TRANSMITTER. It sends command packets that
+# this Nano receives. Each packet starts with a 1-byte SequenceID.
+#
+# Radio settings:
+#   - Data rate: 250 kbps
+#   - CRC: 16 bit
+#   - Power: Maximum
+#   - Payload: 32 bytes (dynamic, with ACK payloads)
+#   - Retries: 10 retries, 8x250us delay
+#
+# =============================================================================
+
+# Sequence IDs received (1 byte each):
+#   0 = ReservoirModuleCommand1  (RMC1) - sync time + logging settings
+#   2 = ReservoirCommand1        (RC1)  - scale tare requests
+#   4 = ReservoirReset           (RR)   - special: start/reset exchange
+
+# --- ReservoirModuleCommand (RMC1) - RECEIVED, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (ReservoirModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool)
+#   Byte 6:  Metric (bool)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool)
+#   Byte 10: SerialReportJSON (bool)
+#   Byte 11: SerialReportWireless (bool)
+#   -> Syncs the Nano's clock and logging settings
+
+# --- ReservoirCommand (RC1) - RECEIVED, 3 bytes ---
+#   Byte 0: SequenceID = 2 (ReservoirCommand1)
+#   Byte 1: TareWeight (bool: request tare reservoir scale)
+#   Byte 2: TareWeightWR (bool: request tare waste reservoir scale)
+#   -> Scale tare requests
+
+# --- ReservoirReset (RR) - RECEIVED, 1 byte ---
+#   Byte 0: SequenceID = 4 (ReservoirReset)
+#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+
+
+# =============================================================================
+# C. WIRELESS OUTGOING (Nano -> Main module)
+# =============================================================================
+# The Nano replies with pre-cached Acknowledgement (ACK) payloads containing
+# its Response structs. These are sent automatically when the Main module
+# transmits a command.
+#
+# =============================================================================
+
+# Sequence IDs sent (1 byte each):
+#   1 = ReservoirModuleResponse1 (RMR1) - reply: module status
+#   3 = ReservoirResponse1       (RR1)  - reply: sensor readings + confirmations
+
+# --- ReservoirModuleResponse (RMR1) - SENT, 2 bytes ---
+#   Byte 0: SequenceID = 1 (ReservoirModuleResponse1)
+#   Byte 1: Status (bool: module online/ready)
+
+# --- ReservoirResponse (RR1) - SENT, 31 bytes ---
+#   Byte 0:  SequenceID = 3 (ReservoirResponse1)
+#   Bytes 1-4:   PH (float, pH of nutrient solution)
+#   Bytes 5-8:   TDS (float, total dissolved solids)
+#   Bytes 9-12:  Weight (float, reservoir weight)
+#   Bytes 13-16: WeightWR (float, waste reservoir weight)
+#   Bytes 17-20: WaterTemperature (float)
+#   Bytes 21-24: AirTemperature (float)
+#   Bytes 25-28: Humidity (float)
+#   Byte 29: ConfirmTareWeight (bool)
+#   Byte 30: ConfirmTareWeightWR (bool)
+#   -> Sensor readings and command confirmations
+
+
+# =============================================================================
+# D. EXCHANGE PATTERN
+# =============================================================================
+# Typical exchange cycle (every 5 seconds):
+#   1. Main sends ReservoirReset (RR) -> Nano pre-loads RMR1 into ACK buffer
+#   2. Main sends ReservoirModuleCommand1 (RMC1) -> Nano ACKs with RMR1
+#   3. Main sends ReservoirCommand1 (RC1) -> Nano ACKs with RR1
+#   4. Main sends ReservoirReset (RR) again to end the exchange
+#
+# If no follow-up command arrives within WirelessMessageTimeout (500ms),
+# the Nano resets the ACK buffer to RMR1.
+#
+# =============================================================================
+
+
+# =============================================================================
+# END OF FILE
+# =============================================================================

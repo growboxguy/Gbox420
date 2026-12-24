@@ -1,0 +1,541 @@
+# =============================================================================
+# Gbox420 - Complete Data Exchange Reference
+# =============================================================================
+# This file documents ALL data exchanged between:
+#   1. Arduino Mega (Main module)  <->  ESPHome MainESP  (UART, 115200 baud)
+#   2. Arduino Mega (Main module)  <->  Nano modules     (nRF24L01+ wireless, 32 bytes max)
+#
+# Four communication layers are covered:
+#   A. CMD: commands sent FROM ESPHome/Home Assistant TO the Arduino
+#   B. TIME: time synchronization messages
+#   C. JSON: data reports sent FROM the Arduino TO ESPHome/Home Assistant
+#   D. Wireless: binary packets exchanged with the Aero/Hempy/Reservoir Nano modules
+#
+# =============================================================================
+
+
+# =============================================================================
+# A. CMD: COMMANDS (ESPHome/Home Assistant -> Arduino Mega)
+# =============================================================================
+# Format:  CMD:<command>[:<value>]
+#   - The value part is optional. If omitted, the command is a simple toggle/action.
+#   - Commands are case-sensitive.
+#   - Every CMD: message marks settings as changed -> saved to EEPROM within 1 minute.
+#   - Unknown commands are logged as "Unknown command".
+#
+# HOW TO SEND FROM HOME ASSISTANT:
+#   service: esphome.mainesp_send_command
+#   data:
+#     command: "Lt1_B"
+#     data: "75"
+#
+# =============================================================================
+
+# --- MAIN MODULE COMMANDS (prefix: Main1_) ---
+CMD:Main1_D                 # Toggle Debug mode on/off
+CMD:Main1_U                 # Toggle Metric/Imperial units
+CMD:Main1_R                 # Report everything now (forces a full JSON report)
+CMD:Main1_RD                # Restore default settings and restart (RESET button)
+
+# --- FAN COMMANDS (prefix: FanI_ or FanE_) ---
+CMD:FanI_O                  # Fan OFF
+CMD:FanI_L                  # Fan LOW speed
+CMD:FanI_H                  # Fan HIGH speed
+CMD:FanE_O                  # Exhaust fan OFF
+CMD:FanE_L                  # Exhaust fan LOW speed
+CMD:FanE_H                  # Exhaust fan HIGH speed
+
+# --- AIR PUMP COMMANDS (prefix: Ap1_) ---
+CMD:Ap1_On                  # Air pump ON
+CMD:Ap1_Of                  # Air pump OFF
+CMD:Ap1_S:1                 # Air pump ON (explicit state: 1=ON, 0=OFF)
+CMD:Ap1_S:0                 # Air pump OFF (explicit state)
+
+# --- LIGHT COMMANDS (prefix: Lt1_ or Lt2_) ---
+# On/Off
+CMD:Lt1_On                  # Light ON
+CMD:Lt1_Of                  # Light OFF
+CMD:Lt1_S:1                 # Light ON (explicit state)
+CMD:Lt1_S:0                 # Light OFF (explicit state)
+# Timer
+CMD:Lt1_TOn                 # Enable timer schedule
+CMD:Lt1_TOf                 # Disable timer schedule
+CMD:Lt1_T:1                 # Enable timer (explicit)
+CMD:Lt1_T:0                 # Disable timer (explicit)
+# On time (hour/minute)
+CMD:Lt1_OnH:4               # Set ON hour to 4
+CMD:Lt1_OnM:20              # Set ON minute to 20
+CMD:Lt1_OnT:04:20           # Set ON time to 04:20 (HH:MM)
+# Off time (hour/minute)
+CMD:Lt1_OfH:16              # Set OFF hour to 16
+CMD:Lt1_OfM:20              # Set OFF minute to 20
+CMD:Lt1_OfT:16:20           # Set OFF time to 16:20 (HH:MM)
+# Dimming
+CMD:Lt1_D                   # Toggle temporary dimming
+CMD:Lt1_B:75                # Set brightness to 75%
+CMD:Lt1_DD:10               # Set dimming duration to 10 minutes
+
+# --- SOUND COMMANDS (prefix: Sound1_) ---
+CMD:Sound1_E                # Toggle sound on/off (no value = toggle)
+CMD:Sound1_E:1              # Sound ON
+CMD:Sound1_E:0              # Sound OFF
+
+# --- AEROPONICS MODULE COMMANDS (prefix: Aero1_) ---
+# Spray control
+CMD:Aero1_SprayEn           # Enable spraying
+CMD:Aero1_SprayDis          # Disable spraying
+CMD:Aero1_SprayNow          # Start a spray immediately
+CMD:Aero1_SprayOff          # Stop the spray
+# Pump control
+CMD:Aero1_PumpOn            # Pump ON
+CMD:Aero1_PumpOff           # Pump OFF (re-enables pump, resets to IDLE)
+CMD:Aero1_PumpDis           # Disable pump
+CMD:Aero1_Mix               # Mix the reservoir
+CMD:Aero1_T                 # Tare the weight scale
+CMD:Aero1_Refill            # Refill the pressure tank
+CMD:Aero1_Drain             # Drain the pressure tank
+# Settings
+CMD:Aero1_Dur:3.0           # Set spray duration to 3.0 seconds
+CMD:Aero1_PMn:5.0           # Set minimum pressure to 5.0 bar
+CMD:Aero1_PMx:7.0           # Set maximum pressure to 7.0 bar
+CMD:Aero1_DI:6              # Set day spray interval to 6 minutes
+CMD:Aero1_NI:10             # Set night spray interval to 10 minutes
+CMD:Aero1_PS:100            # Set pump speed to 100%
+CMD:Aero1_PT:420            # Set pump timeout to 420 seconds
+CMD:Aero1_PP:10             # Set priming time to 10 seconds
+
+# --- HEMPY MODULE COMMANDS (prefix: Hempy1_B1_ or Hempy1_B2_) ---
+# Bucket 1 actions
+CMD:Hempy1_B1On             # Start watering bucket 1
+CMD:Hempy1_B1Off            # Stop watering bucket 1
+CMD:Hempy1_B1Dis            # Disable bucket 1
+CMD:Hempy1_B1TareB          # Tare bucket 1 weight scale
+CMD:Hempy1_B1TareDW         # Tare bucket 1 dry/wet weight
+# Bucket 1 settings
+CMD:Hempy1_B1WI:0.1         # Set watering increment to 0.1 kg
+CMD:Hempy1_B1SW:18          # Set start weight to 18 kg
+CMD:Hempy1_B1MW:20          # Set max weight to 20 kg
+CMD:Hempy1_B1DT:0.1         # Set drain target weight to 0.1 kg
+CMD:Hempy1_B1ET:0.4         # Set evaporation target to 0.4 kg
+CMD:Hempy1_B1PS:40          # Set pump speed to 40%
+CMD:Hempy1_B1T:30           # Set pump timeout to 30 seconds
+CMD:Hempy1_B1D:300          # Set drain wait time to 300 seconds
+# Bucket 2 actions (same pattern as B1)
+CMD:Hempy1_B2On
+CMD:Hempy1_B2Off
+CMD:Hempy1_B2Dis
+CMD:Hempy1_B2TareB
+CMD:Hempy1_B2TareDW
+# Bucket 2 settings
+CMD:Hempy1_B2WI:0.3
+CMD:Hempy1_B2SW:16
+CMD:Hempy1_B2MW:20
+CMD:Hempy1_B2DT:0.1
+CMD:Hempy1_B2ET:0.4
+CMD:Hempy1_B2PS:40
+CMD:Hempy1_B2T:30
+CMD:Hempy1_B2D:300
+
+# --- RESERVOIR MODULE COMMANDS (prefix: Res1_) ---
+CMD:Res1_T                  # Tare the reservoir weight scale
+CMD:Res1_TW                 # Tare the waste reservoir weight scale
+
+
+# =============================================================================
+# B. TIME: TIME SYNCHRONIZATION (ESPHome -> Arduino Mega)
+# =============================================================================
+# Format:  TIME:<year>:<month>:<day>:<hour>:<minute>:<second>
+#
+# The Arduino sends "Syncing time" to ESPHome when:
+#   - At boot (setup() calls syncTime(true))
+#   - Every minute if the clock is still not set (run1min)
+# ESPHome answers with a TIME: message.
+#
+# Validation rules (message is dropped if any fail):
+#   - year >= 2020
+#   - month 1-12, day 1-31, hour 0-23, minute 0-59, second 0-59
+#
+# After the first successful sync, "Time synced" is logged back to ESPHome.
+#
+# =============================================================================
+
+# Example TIME messages sent by ESPHome:
+TIME:2026:12:24:16:20:00    # 2026-12-24 16:20:00
+TIME:2026:01:01:00:00:00    # 2026-01-01 00:00:00 (midnight)
+TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
+
+# Arduino -> ESPHome log messages during time sync:
+#   "Syncing time"          (request, ESPHome replies with TIME:)
+#   "Time synced"           (first successful sync confirmation)
+
+
+# =============================================================================
+# C. JSON OUTPUT (Arduino Mega -> ESPHome -> Home Assistant)
+# =============================================================================
+# Each component sends ONE JSON object per report via UART.
+# ESPHome receives the JSON and fires the HA event: esphome.gbox_main_json
+# The event data contains: raw_json = "{...}"
+#
+# All values are strings (quoted) for easy parsing in Home Assistant templates.
+#
+# HOW TO LISTEN TO THE EVENT IN HOME ASSISTANT:
+#   1. Go to Settings -> Tools -> Events
+#   2. Enter: esphome.gbox_main_json
+#   3. Click "Start listening"
+#   4. You will see events like:
+#      event_type: esphome.gbox_main_json
+#      data:
+#        raw_json: '{"FanI":{"S":"2"}}'
+#
+# =============================================================================
+
+# --- MAIN MODULE ---
+# {"Main1":{"M":"1","D":"1","T":"2026/12/24-16:20:00","R":"2048"}}
+#   M = Metric (1=metric, 0=imperial)
+#   D = Debug (1=on, 0=off)
+#   T = Current date/time (YYYY/MM/DD-HH:MM:SS)
+#   R = Free RAM in bytes
+
+{"Main1":{"M":"1","D":"1","T":"2026/12/24-16:20:00","R":"2048"}}
+
+# --- FANS ---
+# {"FanI":{"S":"2"}}
+#   S = Speed: 0=OFF, 1=LOW, 2=HIGH
+{"FanI":{"S":"2"}}
+{"FanE":{"S":"1"}}
+
+# --- AIR PUMP ---
+# {"Ap1":{"S":"1"}}
+#   S = State: 0=OFF, 1=ON
+{"Ap1":{"S":"1"}}
+
+# --- LIGHTS ---
+# {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
+#   S  = Status: 0=OFF, 1=ON
+#   CB = Current brightness (0 when off, else = B)
+#   B  = Brightness setting (0-100%)
+#   T  = Timer enabled: 0=off, 1=on
+#   On = Timer ON time (HH:MM)
+#   Of = Timer OFF time (HH:MM)
+#   DD = Dimming duration (minutes)
+{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
+{"Lt2":{"S":"0","CB":"0","B":"55","T":"0","On":"04:20","Of":"16:20","DD":"10"}}
+
+# --- LIGHT SENSOR ---
+# {"Ls1":{"R":"662","D":"0"}}
+#   R = Raw reading (0-1023, inverted: higher = more light)
+#   D = Dark: 0=daylight detected, 1=dark
+{"Ls1":{"R":"662","D":"0"}}
+
+# --- DHT SENSOR (Temperature/Humidity) ---
+# {"DHT1":{"T":"24.50","H":"65.30"}}
+#   T = Temperature (Celsius in metric mode, Fahrenheit in imperial)
+#   H = Relative humidity (%)
+#   Note: -1.00 means sensor read error
+{"DHT1":{"T":"24.50","H":"65.30"}}
+
+# --- POWER SENSOR (PZEM004T V3) ---
+# {"Pow1":{"P":"145.50","E":"0.85","V":"230.10","C":"0.63","F":"50.00","PF":"0.98"}}
+#   P  = Power (Watts)
+#   E  = Energy (kWh)
+#   V  = Voltage (Volts)
+#   C  = Current (Amps)
+#   F  = Frequency (Hz)
+#   PF = Power factor (0.00-1.00)
+{"Pow1":{"P":"145.50","E":"0.85","V":"230.10","C":"0.63","F":"50.00","PF":"0.98"}}
+
+# --- HEMPY BUCKETS ---
+# {"Hemp1_B1":{"S":"1","H":"1","P":"1","PS":"40","PT":"30","D":"300",
+#              "WB":"2.45","DW":"1.20","WW":"2.80","WI":"0.10","SW":"18.00",
+#              "MW":"20.00","ET":"0.40","OT":"0.10"}}
+#   S  = Online status: 0=offline, 1=online
+#   H  = Hempy state: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
+#   P  = Pump state: 0=DISABLED, 1=IDLE, 2=RUNNING
+#   PS = Pump speed (%)
+#   PT = Pump timeout (seconds)
+#   D  = Drain wait time (seconds)
+#   WB = Bucket weight (kg/lbs)
+#   DW = Dry weight (kg/lbs)
+#   WW = Wet weight (kg/lbs)
+#   WI = Watering increment (kg/lbs)
+#   SW = Start weight (kg/lbs)
+#   MW = Max weight (kg/lbs)
+#   ET = Evaporation target (kg/lbs)
+#   OT = Drain target weight (kg/lbs)
+{"Hemp1_B1":{"S":"1","H":"1","P":"1","PS":"40","PT":"30","D":"300","WB":"2.45","DW":"1.20","WW":"2.80","WI":"0.10","SW":"18.00","MW":"20.00","ET":"0.40","OT":"0.10"}}
+{"Hemp1_B2":{"S":"1","H":"0","P":"0","PS":"40","PT":"30","D":"300","WB":"0.00","DW":"1.10","WW":"0.00","WI":"0.30","SW":"16.00","MW":"20.00","ET":"0.40","OT":"0.10"}}
+
+# --- AEROPONICS MODULE ---
+# {"Aero1":{"S":"1","P":"2.50","W":"3.20","Ma":"7.00","Mi":"5.00","AS":"1",
+#          "LS":"2.45","PSt":"3","PS":"100","PT":"420","PP":"10","SE":"1",
+#          "D":"3.0","DI":"6","NI":"10"}}
+#   S  = Online status: 0=offline, 1=online
+#   P  = Current tank pressure (bar/psi)
+#   W  = Weight of reservoir (kg/lbs)
+#   Ma = Max pressure setting (bar/psi)
+#   Mi = Min pressure setting (bar/psi)
+#   AS = Aero state: 0=DISABLED, 1=IDLE, 2=SPRAY, 3=STOPSPRAY, 4=RELEASE,
+#        5=REFILL, 6=DRAIN, 7=MIX (tank) | 0=DISABLED, 1=IDLE, 2=PRIMING,
+#        3=SPRAY, 4=RELEASE, 5=MIX (no tank)
+#   LS = Last spray pressure (bar/psi)
+#   PSt= Pressure pump state: 0=DISABLED, 1=IDLE, 2=PRIMING, 3=RUNNING,
+#        4=BLOWOFF, 5=MIX, 6=BYPASSCLOSE, 7=BYPASSOPEN
+#   PS = Pump speed (%)
+#   PT = Pump timeout (seconds)
+#   PP = Priming time (seconds)
+#   SE = Spray enabled: 0=no, 1=yes
+#   D  = Spray duration (seconds)
+#   DI = Day spray interval (minutes)
+#   NI = Night spray interval (minutes)
+{"Aero1":{"S":"1","P":"2.50","W":"3.20","Ma":"7.00","Mi":"5.00","AS":"1","LS":"2.45","PSt":"3","PS":"100","PT":"420","PP":"10","SE":"1","D":"3.0","DI":"6","NI":"10"}}
+
+# --- RESERVOIR MODULE ---
+# {"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30",
+#          "WT":"22.40","AT":"24.10","H":"68.50"}}
+#   S  = Online status: 0=offline, 1=online
+#   P  = pH of nutrient solution
+#   T  = TDS (Total dissolved solids, ppm)
+#   W  = Weight of reservoir (kg/lbs)
+#   WR = Weight of waste reservoir (kg/lbs)
+#   WT = Water temperature (Celsius/Fahrenheit)
+#   AT = Air temperature (Celsius/Fahrenheit)
+#   H  = Relative humidity (%)
+{"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30","WT":"22.40","AT":"24.10","H":"68.50"}}
+
+
+# =============================================================================
+# D. WIRELESS PROTOCOL (Arduino Mega <-> Nano modules via nRF24L01+)
+# =============================================================================
+# The Main module (Mega) is always the TRANSMITTER.
+# Each Nano module (Aero, Hempy, Reservoir) is the RECEIVER and replies with a
+# pre-cached Acknowledgement (ACK) payload containing its Response struct.
+#
+# Radio settings:
+#   - Data rate: 250 kbps
+#   - CRC: 16 bit
+#   - Power: Maximum
+#   - Payload: 32 bytes (dynamic, with ACK payloads)
+#   - Retries: 10 retries, 8x250us delay
+#
+# Every message starts with a 1-byte SequenceID that identifies the message type.
+# All structs are packed (__attribute__((packed))) and must be <= 32 bytes.
+#
+# Exchange pattern:
+#   1. Main sends a "Reset" command -> Receiver pre-loads the first Response ACK
+#   2. Main sends ModuleCommand1 -> Receiver ACKs with ModuleResponse1
+#   3. Main sends Command1 -> Receiver ACKs with Response1
+#   4. Main sends Command2 -> Receiver ACKs with Response2 (if applicable)
+#   5. Main sends "Reset" again to end the exchange
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# D.1 AEROPONICS MODULE (WirelessCommands_Aero.h)
+# -----------------------------------------------------------------------------
+# Sequence IDs (1 byte each):
+#   0 = AeroModuleCommand1   (AMC1) - sync time + logging settings
+#   1 = AeroModuleResponse1  (AMR1) - reply: module status
+#   2 = AeroCommand1         (AC1)  - spray schedule + pressure limits
+#   3 = AeroResponse1        (AR1)  - reply: confirmations + sensor readings
+#   4 = AeroCommand2         (AC2)  - pump control
+#   5 = AeroResponse2        (AR2)  - reply: confirmations
+#   6 = AeroReset            (AR)   - special: start/reset exchange
+#
+# --- AeroModuleCommand (AMC1) - OUTGOING from Main, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (AeroModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool: 0/1)
+#   Byte 6:  Metric (bool: 1=metric, 0=imperial)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool, unused by Nano)
+#   Byte 10: SerialReportJSON (bool, unused by Nano)
+#   Byte 11: SerialReportWireless (bool)
+#
+# --- AeroModuleResponse (AMR1) - INCOMING to Main, 2 bytes ---
+#   Byte 0: SequenceID = 1 (AeroModuleResponse1)
+#   Byte 1: Status (bool: module online/ready)
+#
+# --- AeroCommand_P1 (AC1) - OUTGOING from Main, 25 bytes ---
+#   Byte 0:  SequenceID = 2 (AeroCommand1)
+#   Byte 1:  DayMode (bool: 1=day interval, 0=night interval)
+#   Byte 2:  SprayEnabled (bool: request enable)
+#   Byte 3:  SprayDisabled (bool: request disable)
+#   Byte 4:  SprayNow (bool: request immediate spray)
+#   Byte 5:  SprayOff (bool: request stop spray)
+#   Bytes 6-9:   Duration (float, seconds)
+#   Bytes 10-11: DayInterval (int, minutes)
+#   Bytes 12-13: NightInterval (int, minutes)
+#   Bytes 14-17: MinPressure (float, bar/psi)
+#   Bytes 18-21: MaxPressure (float, bar/psi)
+#   (Bytes 22-24: padding to 25 bytes total)
+#
+# --- AeroResponse_P1 (AR1) - INCOMING to Main, 26 bytes ---
+#   Byte 0:  SequenceID = 3 (AeroResponse1)
+#   Byte 1:  ConfirmSprayEnabled (bool)
+#   Byte 2:  ConfirmSprayDisabled (bool)
+#   Byte 3:  ConfirmSprayNow (bool)
+#   Byte 4:  ConfirmSprayOff (bool)
+#   Byte 5:  AeroState (uint8_t: AeroTankStates or AeroNoTankStates)
+#   Byte 6:  SprayEnabled (bool: current setting)
+#   Bytes 7-10:  Pressure (float, current tank pressure)
+#   Byte 11: PumpState (uint8_t: PressurePumpStates)
+#   Bytes 12-15: LastSprayPressure (float)
+#   Bytes 16-19: Weight (float, reservoir weight)
+#   (Bytes 20-25: padding)
+#
+# --- AeroCommand_P2 (AC2) - OUTGOING from Main, 14 bytes ---
+#   Byte 0:  SequenceID = 4 (AeroCommand2)
+#   Byte 1:  PumpOn (bool: request pump on)
+#   Byte 2:  PumpOff (bool: request pump off)
+#   Byte 3:  PumpDisable (bool: request disable pump)
+#   Byte 4:  MixReservoir (bool: request mix)
+#   Byte 5:  RefillPressureTank (bool: request refill)
+#   Byte 6:  DrainPressureTank (bool: request drain)
+#   Byte 7:  TareWeight (bool: request tare scale)
+#   Byte 8:  PumpSpeed (uint8_t, %)
+#   Bytes 9-10:  PumpPrimingTime (int, seconds)
+#   Bytes 11-12: PumpTimeOut (uint16_t, seconds)
+#   (Byte 13: padding)
+#
+# --- AeroResponse_P2 (AR2) - INCOMING to Main, 8 bytes ---
+#   Byte 0: SequenceID = 5 (AeroResponse2)
+#   Byte 1: ConfirmPumpOn (bool)
+#   Byte 2: ConfirmPumpOff (bool)
+#   Byte 3: ConfirmPumpDisable (bool)
+#   Byte 4: ConfirmMixReservoir (bool)
+#   Byte 5: ConfirmRefillPressureTank (bool)
+#   Byte 6: ConfirmDrainPressureTank (bool)
+#   Byte 7: ConfirmTareWeight (bool)
+#
+# --- AeroReset (AR) - OUTGOING from Main, 1 byte ---
+#   Byte 0: SequenceID = 6 (AeroReset)
+#   (Sent at start and end of each exchange cycle)
+
+
+# -----------------------------------------------------------------------------
+# D.2 HEMPY MODULE (WirelessCommands_Hempy.h)
+# -----------------------------------------------------------------------------
+# Sequence IDs (1 byte each):
+#   0  = HempyModuleCommand1    (HMC1) - sync time + logging settings
+#   1  = HempyModuleResponse1   (HMR1) - reply: module status
+#   2  = HempyBucket1Command1   (H1C1) - bucket 1: pump settings + requests
+#   3  = HempyBucket1Response1  (H1R1) - reply: state + confirmations + weights
+#   4  = HempyBucket1Command2   (H1C2) - bucket 1: watering targets
+#   5  = HempyBucket1Response2  (H1R2) - reply: (nothing extra)
+#   6  = HempyBucket2Command1   (H2C1) - bucket 2: pump settings + requests
+#   7  = HempyBucket2Response1  (H2R1) - reply: state + confirmations + weights
+#   8  = HempyBucket2Command2   (H2C2) - bucket 2: watering targets
+#   9  = HempyBucket2Response2  (H2R2) - reply: (nothing extra)
+#   10 = HempyReset             (HR)   - special: start/reset exchange
+#
+# --- HempyModuleCommand (HMC1) - OUTGOING from Main, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (HempyModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool)
+#   Byte 6:  Metric (bool)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool)
+#   Byte 10: SerialReportJSON (bool)
+#   Byte 11: SerialReportWireless (bool)
+#
+# --- HempyModuleResponse (HMR1) - INCOMING to Main, 2 bytes ---
+#   Byte 0: SequenceID = 1 (HempyModuleResponse1)
+#   Byte 1: Status (bool)
+#
+# --- HempyBucketCommand1 (H1C1/H2C1) - OUTGOING from Main, 12 bytes ---
+#   Byte 0:  SequenceID = 2 (HempyBucket1Command1) or 6 (HempyBucket2Command1)
+#   Byte 1:  PumpSpeed (uint8_t, %)
+#   Bytes 2-3:   PumpTimeOut (uint16_t, seconds)
+#   Bytes 4-5:   DrainWaitTime (uint16_t, seconds)
+#   Byte 6:  Disable (bool: request disable bucket)
+#   Byte 7:  StartWatering (bool: request start watering)
+#   Byte 8:  StopWatering (bool: request stop watering)
+#   Byte 9:  TareWeightB (bool: request tare bucket scale)
+#   Byte 10: TareWeightDW (bool: request tare dry/wet weight)
+#   (Byte 11: padding)
+#
+# --- HempyBucketResponse1 (H1R1/H2R1) - INCOMING to Main, 22 bytes ---
+#   Byte 0:  SequenceID = 3 (HempyBucket1Response1) or 7 (HempyBucket2Response1)
+#   Byte 1:  HempyState (uint8_t: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY)
+#   Byte 2:  PumpState (uint8_t: 0=DISABLED, 1=IDLE, 2=RUNNING)
+#   Byte 3:  ConfirmDisable (bool)
+#   Byte 4:  ConfirmStartWatering (bool)
+#   Byte 5:  ConfirmStopWatering (bool)
+#   Byte 6:  ConfirmTareWeightB (bool)
+#   Byte 7:  ConfirmTareWeightDW (bool)
+#   Bytes 8-11:  WeightB (float, bucket weight)
+#   Bytes 12-15: DryWeight (float)
+#   Bytes 16-19: WetWeight (float)
+#   (Bytes 20-21: padding)
+#
+# --- HempyBucketCommand2 (H1C2/H2C2) - OUTGOING from Main, 21 bytes ---
+#   Byte 0:  SequenceID = 4 (HempyBucket1Command2) or 8 (HempyBucket2Command2)
+#   Bytes 1-4:   StartWeight (float, bucket weight at which watering starts)
+#   Bytes 5-8:   WateringIncrement (float, amount added per watering)
+#   Bytes 9-12:  EvaporationTarget (float, water evaporated before next watering)
+#   Bytes 13-16: DrainTargetWeight (float, weight after excess water drained)
+#   Bytes 17-20: MaxWeight (float, watering stops above this)
+#
+# --- HempyBucketResponse2 (H1R2/H2R2) - INCOMING to Main, 1 byte ---
+#   Byte 0: SequenceID = 5 (HempyBucket1Response2) or 9 (HempyBucket2Response2)
+#   (No additional fields)
+#
+# --- HempyReset (HR) - OUTGOING from Main, 1 byte ---
+#   Byte 0: SequenceID = 10 (HempyReset)
+#   (Sent at start and end of each exchange cycle)
+
+
+# -----------------------------------------------------------------------------
+# D.3 RESERVOIR MODULE (WirelessCommands_Reservoir.h)
+# -----------------------------------------------------------------------------
+# Sequence IDs (1 byte each):
+#   0 = ReservoirModuleCommand1  (RMC1) - sync time + logging settings
+#   1 = ReservoirModuleResponse1 (RMR1) - reply: module status
+#   2 = ReservoirCommand1        (RC1)  - scale tare requests
+#   3 = ReservoirResponse1       (RR1)  - reply: sensor readings + confirmations
+#   4 = ReservoirReset           (RR)   - special: start/reset exchange
+#
+# --- ReservoirModuleCommand (RMC1) - OUTGOING from Main, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (ReservoirModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool)
+#   Byte 6:  Metric (bool)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool)
+#   Byte 10: SerialReportJSON (bool)
+#   Byte 11: SerialReportWireless (bool)
+#
+# --- ReservoirModuleResponse (RMR1) - INCOMING to Main, 2 bytes ---
+#   Byte 0: SequenceID = 1 (ReservoirModuleResponse1)
+#   Byte 1: Status (bool)
+#
+# --- ReservoirCommand (RC1) - OUTGOING from Main, 3 bytes ---
+#   Byte 0: SequenceID = 2 (ReservoirCommand1)
+#   Byte 1: TareWeight (bool: request tare reservoir scale)
+#   Byte 2: TareWeightWR (bool: request tare waste reservoir scale)
+#
+# --- ReservoirResponse (RR1) - INCOMING to Main, 31 bytes ---
+#   Byte 0:  SequenceID = 3 (ReservoirResponse1)
+#   Bytes 1-4:   PH (float, pH of nutrient solution)
+#   Bytes 5-8:   TDS (float, total dissolved solids)
+#   Bytes 9-12:  Weight (float, reservoir weight)
+#   Bytes 13-16: WeightWR (float, waste reservoir weight)
+#   Bytes 17-20: WaterTemperature (float)
+#   Bytes 21-24: AirTemperature (float)
+#   Bytes 25-28: Humidity (float)
+#   Byte 29: ConfirmTareWeight (bool)
+#   Byte 30: ConfirmTareWeightWR (bool)
+#   (Byte 31: padding to 32 bytes max)
+#
+# --- ReservoirReset (RR) - OUTGOING from Main, 1 byte ---
+#   Byte 0: SequenceID = 4 (ReservoirReset)
+#   (Sent at start and end of each exchange cycle)
+
+
+# =============================================================================
+# END OF FILE
+# =============================================================================

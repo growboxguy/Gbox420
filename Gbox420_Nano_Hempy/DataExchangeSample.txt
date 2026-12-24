@@ -1,0 +1,204 @@
+# =============================================================================
+# Gbox420 Nano Hempy - Data Exchange Reference
+# =============================================================================
+# This file documents ALL data exchanged by the Hempy Nano module:
+#   1. Nano <-> PC/Serial Monitor  (UART, 115200 baud) - JSON reports + logs
+#   2. Nano <-> Arduino Mega Main  (nRF24L01+ wireless, 32 bytes max)
+#
+# The Nano module runs AUTONOMOUSLY. It does NOT accept CMD: or TIME: serial
+# commands. All control comes from the Main module via wireless.
+#
+# Three communication layers are covered:
+#   A. JSON: data reports sent FROM the Nano TO the serial output (local monitoring)
+#   B. Wireless INCOMING: command packets received FROM the Main module
+#   C. Wireless OUTGOING: response packets sent TO the Main module (ACK payloads)
+#
+# =============================================================================
+
+
+# =============================================================================
+# A. JSON OUTPUT (Nano -> Serial Monitor)
+# =============================================================================
+# Each component sends ONE JSON object per report via the serial port.
+# This is for LOCAL monitoring only - the Main module does not read this.
+# The Main module receives the same data via wireless response packets instead.
+#
+# All values are strings (quoted) for easy parsing.
+#
+# =============================================================================
+
+# --- SOUND ---
+# {"Sound1":{"S":"1"}}
+#   S = Enabled: 0=off, 1=on
+{"Sound1":{"S":"1"}}
+
+# --- WEIGHT SENSOR BUCKET 1 ---
+# {"WeightB1":{"W":"2.45"}}
+#   W = Weight (kg in metric mode, lbs in imperial mode)
+{"WeightB1":{"W":"2.45"}}
+
+# --- WEIGHT SENSOR BUCKET 2 ---
+# {"WeightB2":{"W":"0.00"}}
+#   W = Weight (kg in metric mode, lbs in imperial mode)
+{"WeightB2":{"W":"0.00"}}
+
+# --- WATER PUMP 1 ---
+# {"Pump1":{"S":"1","T":"30"}}
+#   S = State: 0=DISABLED, 1=IDLE, 2=RUNNING
+#   T = Pump timeout (seconds)
+{"Pump1":{"S":"1","T":"30"}}
+
+# --- WATER PUMP 2 ---
+# {"Pump2":{"S":"0","T":"30"}}
+#   S = State: 0=DISABLED, 1=IDLE, 2=RUNNING
+#   T = Pump timeout (seconds)
+{"Pump2":{"S":"0","T":"30"}}
+
+# --- HEMPY BUCKET 1 ---
+# {"Bucket1":{"S":"1","D":"1.20","W":"2.80","M":"20.00","WI":"0.10",
+#             "ET":"0.40","DT":"0.10","DW":"300"}}
+#   S  = State: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
+#   D  = Dry weight (kg/lbs)
+#   W  = Wet weight (kg/lbs)
+#   M  = Max weight (kg/lbs)
+#   WI = Watering increment (kg/lbs)
+#   ET = Evaporation target (kg/lbs)
+#   DT = Drain target weight (kg/lbs)
+#   DW = Drain wait time (seconds)
+{"Bucket1":{"S":"1","D":"1.20","W":"2.80","M":"20.00","WI":"0.10","ET":"0.40","DT":"0.10","DW":"300"}}
+
+# --- HEMPY BUCKET 2 ---
+# {"Bucket2":{"S":"0","D":"1.10","W":"0.00","M":"20.00","WI":"0.30",
+#             "ET":"0.40","DT":"0.10","DW":"300"}}
+#   S  = State: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
+#   D  = Dry weight (kg/lbs)
+#   W  = Wet weight (kg/lbs)
+#   M  = Max weight (kg/lbs)
+#   WI = Watering increment (kg/lbs)
+#   ET = Evaporation target (kg/lbs)
+#   DT = Drain target weight (kg/lbs)
+#   DW = Drain wait time (seconds)
+{"Bucket2":{"S":"0","D":"1.10","W":"0.00","M":"20.00","WI":"0.30","ET":"0.40","DT":"0.10","DW":"300"}}
+
+
+# =============================================================================
+# B. WIRELESS INCOMING (Main module -> Nano)
+# =============================================================================
+# The Main module (Mega) is the TRANSMITTER. It sends command packets that
+# this Nano receives. Each packet starts with a 1-byte SequenceID.
+#
+# Radio settings:
+#   - Data rate: 250 kbps
+#   - CRC: 16 bit
+#   - Power: Maximum
+#   - Payload: 32 bytes (dynamic, with ACK payloads)
+#   - Retries: 10 retries, 8x250us delay
+#
+# =============================================================================
+
+# Sequence IDs received (1 byte each):
+#   0  = HempyModuleCommand1    (HMC1) - sync time + logging settings
+#   2  = HempyBucket1Command1   (H1C1) - bucket 1: pump settings + requests
+#   4  = HempyBucket1Command2   (H1C2) - bucket 1: watering targets
+#   6  = HempyBucket2Command1   (H2C1) - bucket 2: pump settings + requests
+#   8  = HempyBucket2Command2   (H2C2) - bucket 2: watering targets
+#   10 = HempyReset             (HR)   - special: start/reset exchange
+
+# --- HempyModuleCommand (HMC1) - RECEIVED, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (HempyModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool)
+#   Byte 6:  Metric (bool)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool)
+#   Byte 10: SerialReportJSON (bool)
+#   Byte 11: SerialReportWireless (bool)
+#   -> Syncs the Nano's clock and logging settings
+
+# --- HempyBucketCommand1 (H1C1/H2C1) - RECEIVED, 12 bytes ---
+#   Byte 0:  SequenceID = 2 (HempyBucket1Command1) or 6 (HempyBucket2Command1)
+#   Byte 1:  PumpSpeed (uint8_t, %)
+#   Bytes 2-3:   PumpTimeOut (uint16_t, seconds)
+#   Bytes 4-5:   DrainWaitTime (uint16_t, seconds)
+#   Byte 6:  Disable (bool: request disable bucket)
+#   Byte 7:  StartWatering (bool: request start watering)
+#   Byte 8:  StopWatering (bool: request stop watering)
+#   Byte 9:  TareWeightB (bool: request tare bucket scale)
+#   Byte 10: TareWeightDW (bool: request tare dry/wet weight)
+#   -> Pump settings and bucket control requests
+
+# --- HempyBucketCommand2 (H1C2/H2C2) - RECEIVED, 21 bytes ---
+#   Byte 0:  SequenceID = 4 (HempyBucket1Command2) or 8 (HempyBucket2Command2)
+#   Bytes 1-4:   StartWeight (float, bucket weight at which watering starts)
+#   Bytes 5-8:   WateringIncrement (float, amount added per watering)
+#   Bytes 9-12:  EvaporationTarget (float, water evaporated before next watering)
+#   Bytes 13-16: DrainTargetWeight (float, weight after excess water drained)
+#   Bytes 17-20: MaxWeight (float, watering stops above this)
+#   -> Watering targets and limits
+
+# --- HempyReset (HR) - RECEIVED, 1 byte ---
+#   Byte 0: SequenceID = 10 (HempyReset)
+#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+
+
+# =============================================================================
+# C. WIRELESS OUTGOING (Nano -> Main module)
+# =============================================================================
+# The Nano replies with pre-cached Acknowledgement (ACK) payloads containing
+# its Response structs. These are sent automatically when the Main module
+# transmits a command.
+#
+# =============================================================================
+
+# Sequence IDs sent (1 byte each):
+#   1 = HempyModuleResponse1   (HMR1) - reply: module status
+#   3 = HempyBucket1Response1  (H1R1) - reply: state + confirmations + weights
+#   5 = HempyBucket1Response2  (H1R2) - reply: (nothing extra)
+#   7 = HempyBucket2Response1  (H2R1) - reply: state + confirmations + weights
+#   9 = HempyBucket2Response2  (H2R2) - reply: (nothing extra)
+
+# --- HempyModuleResponse (HMR1) - SENT, 2 bytes ---
+#   Byte 0: SequenceID = 1 (HempyModuleResponse1)
+#   Byte 1: Status (bool: module online/ready)
+
+# --- HempyBucketResponse1 (H1R1/H2R1) - SENT, 22 bytes ---
+#   Byte 0:  SequenceID = 3 (HempyBucket1Response1) or 7 (HempyBucket2Response1)
+#   Byte 1:  HempyState (uint8_t: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY)
+#   Byte 2:  PumpState (uint8_t: 0=DISABLED, 1=IDLE, 2=RUNNING)
+#   Byte 3:  ConfirmDisable (bool)
+#   Byte 4:  ConfirmStartWatering (bool)
+#   Byte 5:  ConfirmStopWatering (bool)
+#   Byte 6:  ConfirmTareWeightB (bool)
+#   Byte 7:  ConfirmTareWeightDW (bool)
+#   Bytes 8-11:  WeightB (float, bucket weight)
+#   Bytes 12-15: DryWeight (float)
+#   Bytes 16-19: WetWeight (float)
+#   -> Sensor readings and command confirmations
+
+# --- HempyBucketResponse2 (H1R2/H2R2) - SENT, 1 byte ---
+#   Byte 0: SequenceID = 5 (HempyBucket1Response2) or 9 (HempyBucket2Response2)
+#   -> No additional fields (just the SequenceID)
+
+
+# =============================================================================
+# D. EXCHANGE PATTERN
+# =============================================================================
+# Typical exchange cycle (every 5 seconds):
+#   1. Main sends HempyReset (HR) -> Nano pre-loads HMR1 into ACK buffer
+#   2. Main sends HempyModuleCommand1 (HMC1) -> Nano ACKs with HMR1
+#   3. Main sends HempyBucket1Command1 (H1C1) -> Nano ACKs with H1R1
+#   4. Main sends HempyBucket1Command2 (H1C2) -> Nano ACKs with H1R2
+#   5. Main sends HempyBucket2Command1 (H2C1) -> Nano ACKs with H2R1
+#   6. Main sends HempyBucket2Command2 (H2C2) -> Nano ACKs with H2R2
+#   7. Main sends HempyReset (HR) again to end the exchange
+#
+# If no follow-up command arrives within WirelessMessageTimeout (500ms),
+# the Nano resets the ACK buffer to HMR1.
+#
+# =============================================================================
+
+
+# =============================================================================
+# END OF FILE
+# =============================================================================

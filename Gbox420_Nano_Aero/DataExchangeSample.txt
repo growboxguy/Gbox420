@@ -1,0 +1,197 @@
+# =============================================================================
+# Gbox420 Nano Aero - Data Exchange Reference
+# =============================================================================
+# This file documents ALL data exchanged by the Aeroponics Nano module:
+#   1. Nano <-> PC/Serial Monitor  (UART, 115200 baud) - JSON reports + logs
+#   2. Nano <-> Arduino Mega Main  (nRF24L01+ wireless, 32 bytes max)
+#
+# The Nano module runs AUTONOMOUSLY. It does NOT accept CMD: or TIME: serial
+# commands. All control comes from the Main module via wireless.
+#
+# Three communication layers are covered:
+#   A. JSON: data reports sent FROM the Nano TO the serial output (local monitoring)
+#   B. Wireless INCOMING: command packets received FROM the Main module
+#   C. Wireless OUTGOING: response packets sent TO the Main module (ACK payloads)
+#
+# =============================================================================
+
+
+# =============================================================================
+# A. JSON OUTPUT (Nano -> Serial Monitor)
+# =============================================================================
+# Each component sends ONE JSON object per report via the serial port.
+# This is for LOCAL monitoring only - the Main module does not read this.
+# The Main module receives the same data via wireless response packets instead.
+#
+# All values are strings (quoted) for easy parsing.
+#
+# =============================================================================
+
+# --- SOUND ---
+# {"Sound1":{"S":"1"}}
+#   S = Enabled: 0=off, 1=on
+{"Sound1":{"S":"1"}}
+
+# --- PRESSURE SENSOR ---
+# {"Pres1":{"P":"2.50"}}
+#   P = Pressure (bar in metric mode, psi in imperial mode)
+{"Pres1":{"P":"2.50"}}
+
+# --- PRESSURE PUMP ---
+# {"Pump1":{"S":"3","T":"420","P":"10"}}
+#   S = State: 0=DISABLED, 1=IDLE, 2=PRIMING, 3=RUNNING, 4=BLOWOFF,
+#       5=MIX, 6=BYPASSCLOSE, 7=BYPASSOPEN
+#   T = Pump timeout (seconds)
+#   P = Priming time (seconds)
+{"Pump1":{"S":"3","T":"420","P":"10"}}
+
+# --- WEIGHT SENSOR ---
+# {"Weight1":{"W":"3.20"}}
+#   W = Weight (kg in metric mode, lbs in imperial mode)
+{"Weight1":{"W":"3.20"}}
+
+# --- AEROPONICS CONTROLLER ---
+# {"Aero1":{"S":"1","LS":"2.45","Mn":"5.00","Mx":"7.00","SE":"1","DM":"1",
+#          "D":"3.0","DI":"6","NI":"10"}}
+#   S  = State: 0=DISABLED, 1=IDLE, 2=SPRAY, 3=STOPSPRAY, 4=RELEASE,
+#        5=REFILL, 6=DRAIN, 7=MIX (with pressure tank)
+#   LS = Last spray pressure (bar/psi)
+#   Mn = Min pressure setting (bar/psi)
+#   Mx = Max pressure setting (bar/psi)
+#   SE = Spray enabled: 0=no, 1=yes
+#   DM = Day mode: 0=night, 1=day
+#   D  = Spray duration (seconds)
+#   DI = Day spray interval (minutes)
+#   NI = Night spray interval (minutes)
+{"Aero1":{"S":"1","LS":"2.45","Mn":"5.00","Mx":"7.00","SE":"1","DM":"1","D":"3.0","DI":"6","NI":"10"}}
+
+
+# =============================================================================
+# B. WIRELESS INCOMING (Main module -> Nano)
+# =============================================================================
+# The Main module (Mega) is the TRANSMITTER. It sends command packets that
+# this Nano receives. Each packet starts with a 1-byte SequenceID.
+#
+# Radio settings:
+#   - Data rate: 250 kbps
+#   - CRC: 16 bit
+#   - Power: Maximum
+#   - Payload: 32 bytes (dynamic, with ACK payloads)
+#   - Retries: 10 retries, 8x250us delay
+#
+# =============================================================================
+
+# Sequence IDs received (1 byte each):
+#   0 = AeroModuleCommand1   (AMC1) - sync time + logging settings
+#   2 = AeroCommand1         (AC1)  - spray schedule + pressure limits
+#   4 = AeroCommand2         (AC2)  - pump control
+#   6 = AeroReset            (AR)   - special: start/reset exchange
+
+# --- AeroModuleCommand (AMC1) - RECEIVED, 12 bytes ---
+#   Byte 0:  SequenceID = 0 (AeroModuleCommand1)
+#   Bytes 1-4: Time (time_t, 32-bit Unix timestamp, little-endian)
+#   Byte 5:  Debug (bool: 0/1)
+#   Byte 6:  Metric (bool: 1=metric, 0=imperial)
+#   Byte 7:  SerialReportDate (bool)
+#   Byte 8:  SerialReportMemory (bool)
+#   Byte 9:  SerialReportJSONFriendly (bool)
+#   Byte 10: SerialReportJSON (bool)
+#   Byte 11: SerialReportWireless (bool)
+#   -> Syncs the Nano's clock and logging settings
+
+# --- AeroCommand_P1 (AC1) - RECEIVED, 25 bytes ---
+#   Byte 0:  SequenceID = 2 (AeroCommand1)
+#   Byte 1:  DayMode (bool: 1=day interval, 0=night interval)
+#   Byte 2:  SprayEnabled (bool: request enable)
+#   Byte 3:  SprayDisabled (bool: request disable)
+#   Byte 4:  SprayNow (bool: request immediate spray)
+#   Byte 5:  SprayOff (bool: request stop spray)
+#   Bytes 6-9:   Duration (float, seconds)
+#   Bytes 10-11: DayInterval (int, minutes)
+#   Bytes 12-13: NightInterval (int, minutes)
+#   Bytes 14-17: MinPressure (float, bar/psi)
+#   Bytes 18-21: MaxPressure (float, bar/psi)
+#   -> Updates spray schedule and pressure limits
+
+# --- AeroCommand_P2 (AC2) - RECEIVED, 14 bytes ---
+#   Byte 0:  SequenceID = 4 (AeroCommand2)
+#   Byte 1:  PumpOn (bool: request pump on)
+#   Byte 2:  PumpOff (bool: request pump off)
+#   Byte 3:  PumpDisable (bool: request disable pump)
+#   Byte 4:  MixReservoir (bool: request mix)
+#   Byte 5:  RefillPressureTank (bool: request refill)
+#   Byte 6:  DrainPressureTank (bool: request drain)
+#   Byte 7:  TareWeight (bool: request tare scale)
+#   Byte 8:  PumpSpeed (uint8_t, %)
+#   Bytes 9-10:  PumpPrimingTime (int, seconds)
+#   Bytes 11-12: PumpTimeOut (uint16_t, seconds)
+#   -> Pump control and settings
+
+# --- AeroReset (AR) - RECEIVED, 1 byte ---
+#   Byte 0: SequenceID = 6 (AeroReset)
+#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+
+
+# =============================================================================
+# C. WIRELESS OUTGOING (Nano -> Main module)
+# =============================================================================
+# The Nano replies with pre-cached Acknowledgement (ACK) payloads containing
+# its Response structs. These are sent automatically when the Main module
+# transmits a command.
+#
+# =============================================================================
+
+# Sequence IDs sent (1 byte each):
+#   1 = AeroModuleResponse1  (AMR1) - reply: module status
+#   3 = AeroResponse1        (AR1)  - reply: confirmations + sensor readings
+#   5 = AeroResponse2        (AR2)  - reply: confirmations
+
+# --- AeroModuleResponse (AMR1) - SENT, 2 bytes ---
+#   Byte 0: SequenceID = 1 (AeroModuleResponse1)
+#   Byte 1: Status (bool: module online/ready)
+
+# --- AeroResponse_P1 (AR1) - SENT, 26 bytes ---
+#   Byte 0:  SequenceID = 3 (AeroResponse1)
+#   Byte 1:  ConfirmSprayEnabled (bool)
+#   Byte 2:  ConfirmSprayDisabled (bool)
+#   Byte 3:  ConfirmSprayNow (bool)
+#   Byte 4:  ConfirmSprayOff (bool)
+#   Byte 5:  AeroState (uint8_t: AeroTankStates)
+#   Byte 6:  SprayEnabled (bool: current setting)
+#   Bytes 7-10:  Pressure (float, current tank pressure)
+#   Byte 11: PumpState (uint8_t: PressurePumpStates)
+#   Bytes 12-15: LastSprayPressure (float)
+#   Bytes 16-19: Weight (float, reservoir weight)
+#   -> Sensor readings and command confirmations
+
+# --- AeroResponse_P2 (AR2) - SENT, 8 bytes ---
+#   Byte 0: SequenceID = 5 (AeroResponse2)
+#   Byte 1: ConfirmPumpOn (bool)
+#   Byte 2: ConfirmPumpOff (bool)
+#   Byte 3: ConfirmPumpDisable (bool)
+#   Byte 4: ConfirmMixReservoir (bool)
+#   Byte 5: ConfirmRefillPressureTank (bool)
+#   Byte 6: ConfirmDrainPressureTank (bool)
+#   Byte 7: ConfirmTareWeight (bool)
+#   -> Command confirmations
+
+
+# =============================================================================
+# D. EXCHANGE PATTERN
+# =============================================================================
+# Typical exchange cycle (every 5 seconds):
+#   1. Main sends AeroReset (AR) -> Nano pre-loads AMR1 into ACK buffer
+#   2. Main sends AeroModuleCommand1 (AMC1) -> Nano ACKs with AMR1
+#   3. Main sends AeroCommand1 (AC1) -> Nano ACKs with AR1
+#   4. Main sends AeroCommand2 (AC2) -> Nano ACKs with AR2
+#   5. Main sends AeroReset (AR) again to end the exchange
+#
+# If no follow-up command arrives within WirelessMessageTimeout (500ms),
+# the Nano resets the ACK buffer to AMR1.
+#
+# =============================================================================
+
+
+# =============================================================================
+# END OF FILE
+# =============================================================================

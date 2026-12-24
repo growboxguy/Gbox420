@@ -2,9 +2,15 @@
 
 **Arduino Nano RF: keeps an eye on the nutrient solution.**
 
-Measures the pH, TDS (nutrient concentration) and temperature of the reservoir, the weight of the reservoir and of the waste reservoir, and the air temperature and humidity around it. It is read-only apart from the scale tare. It exchanges data with the [Main module](README_Main.md) over an nRF24L01+ radio.
+Measures the pH, TDS (nutrient concentration) and temperature of the reservoir, the weight of the reservoir and of the waste reservoir, and the air temperature and humidity around it. It is read-only apart from the scale tare. It exchanges data with the [Main module](../Gbox420_Mega_Main_ESPHome/README.md) over an nRF24L01+ radio.
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+
+## Data exchange reference
+
+The complete packet and JSON reference is in the [data exchange guide](https://growboxguy.github.io/Gbox420/arduino/data-exchange.html#reservoir).
+
+The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSON reports are for monitoring; the Main module receives readings and command confirmations through wireless ACK payloads.
 
 ## Hardware
 
@@ -74,11 +80,13 @@ Settings are stored in the EEPROM and survive reboots. After changing the `Setti
 
 The Main module sends three messages per exchange and the module answers each one in the pre-loaded ACK payload (see `WirelessCommands_Reservoir.h`):
 
-| Message | Short name | Content |
-|---|---|---|
-| Reset | `RR` | Starts the exchange |
-| Module command | `RMC1` | Time, Debug, Metric, serial log flags |
-| Command | `RC1` | Tare requests for the two scales |
+| Message | Short name | Nano ACK | Content |
+|---|---|---|---|
+| Reset | `RR` | `RMR1` | Starts/resets the exchange |
+| Module command | `RMC1` | `RMR1` | Time, Debug, Metric, serial log flags |
+| Command | `RC1` | `RR1` | Tare requests for the two scales |
+
+Sequence IDs are `RMC1`=0, `RMR1`=1, `RC1`=2, `RR1`=3, and `RR`=4. Packed sizes are 12/2 bytes for `RMC1`/`RMR1`, 3 bytes for `RC1`, 31 bytes for `RR1`, and 1 byte for `RR`.
 
 The response carries all readings (pH, TDS, both weights, water and air temperature, humidity) in one 31 byte message. Request flags stay set until the module confirms them. A clock received before 2026-04-20 is ignored. If no exchange completes within 60 s, the radio is re-initialized.
 
@@ -91,7 +99,25 @@ Send them to `Res1_<command>`:
 | `T` | Tare the reservoir scale (empty the reservoir first) |
 | `TW` | Tare the waste reservoir scale (empty it first) |
 
-## JSON report (every 5 s, `Res1`)
+## JSON reports (every 5 s)
+
+### Nano local serial reports
+
+The Nano prints one JSON object per component to its local serial monitor. These reports are for monitoring; the Main module receives the corresponding data wirelessly.
+
+| Report | Fields |
+|---|---|
+| `Sound1` | `S` sound enabled |
+| `DHT1` | `T` air temperature, `H` humidity |
+| `WTemp1` | `T` water temperature |
+| `PHSen1` | `P` pH |
+| `TDS1` | `T` TDS in ppm |
+| `WeightWR` | `W` waste reservoir weight |
+| `Weight1` | `W` reservoir weight |
+
+### Main module wireless-proxy report
+
+The Main module prints the combined `Res1` report:
 
 | Key | Meaning |
 |---|---|

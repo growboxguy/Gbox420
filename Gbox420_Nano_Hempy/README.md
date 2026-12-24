@@ -2,9 +2,15 @@
 
 **Arduino Nano RF: weighs two Hempy buckets and waters them when they dry out.**
 
-Each bucket sits on a load cell. The module waters a bucket when its weight falls to the *dry weight*, waits for the runoff to drain, and only stops watering when enough water has actually drained out of the bucket. It runs on its own and exchanges data with the [Main module](README_Main.md) over an nRF24L01+ radio.
+Each bucket sits on a load cell. The module waters a bucket when its weight falls to the *dry weight*, waits for the runoff to drain, and only stops watering when enough water has actually drained out of the bucket. It runs on its own and exchanges data with the [Main module](../Gbox420_Mega_Main_ESPHome/README.md) over an nRF24L01+ radio.
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/hempy-bucket/hempy-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
+
+## Data exchange reference
+
+The complete packet and JSON reference is in the [data exchange guide](https://growboxguy.github.io/Gbox420/arduino/data-exchange.html#hempy).
+
+The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSON reports are for monitoring; the Main module receives readings and command confirmations through wireless ACK payloads.
 
 ## Hardware
 
@@ -63,14 +69,16 @@ Settings are stored in the EEPROM and survive reboots. After changing the `Setti
 
 The Main module sends six messages per exchange, the module answers each one in the pre-loaded ACK payload (see `WirelessCommands_Hempy.h`):
 
-| Message | Short name | Content |
-|---|---|---|
-| Reset | `HR` | Starts the exchange |
-| Module command | `HMC1` | Time, Debug, Metric, serial log flags |
-| Bucket 1, command 1 | `H1C1` | Pump speed, timeout, drain wait, disable / start / stop / tare requests |
-| Bucket 1, command 2 | `H1C2` | Start weight, increment, evaporation, drain target, max weight |
-| Bucket 2, command 1 | `H2C1` | Same as `H1C1` |
-| Bucket 2, command 2 | `H2C2` | Same as `H1C2` |
+| Message | Short name | Nano ACK | Content |
+|---|---|---|---|
+| Reset | `HR` | `HMR1` | Starts/resets the exchange |
+| Module command | `HMC1` | `HMR1` | Time, Debug, Metric, serial log flags |
+| Bucket 1, command 1 | `H1C1` | `H1R1` | Pump speed, timeout, drain wait, disable / start / stop / tare requests |
+| Bucket 1, command 2 | `H1C2` | `H1R2` | Start weight, increment, evaporation, drain target, max weight |
+| Bucket 2, command 1 | `H2C1` | `H2R1` | Same as `H1C1` |
+| Bucket 2, command 2 | `H2C2` | `H2R2` | Same as `H1C2` |
+
+Sequence IDs are `HMC1`=0, `HMR1`=1, `H1C1`=2, `H1R1`=3, `H1C2`=4, `H1R2`=5, `H2C1`=6, `H2R1`=7, `H2C2`=8, `H2R2`=9, and `HR`=10. Packed sizes are 12/2 bytes for `HMC1`/`HMR1`, 11/20 bytes for `H1C1`/`H1R1` and `H2C1`/`H2R1`, 21/1 bytes for `H1C2`/`H1R2` and `H2C2`/`H2R2`, and 1 byte for `HR`.
 
 Request flags stay set until the module confirms them. A clock received before 2020 is ignored. If no exchange completes within 65 s, the radio is re-initialized.
 
@@ -93,9 +101,22 @@ Send them to `Hemp1_<command>`. Use the prefix `B1` or `B2` for the bucket, for 
 | `T` | Pump timeout, 0-600 s |
 | `D` | Drain wait time, 0-600 s |
 
-## JSON report (every 5 s, `Hemp1_B1` and `Hemp1_B2`)
+## JSON reports (every 5 s)
 
-The bucket number is appended to every key (`H1` for bucket 1, `H2` for bucket 2). Example for bucket 1:
+### Nano local serial reports
+
+The Nano prints one JSON object per component to its local serial monitor. These reports are for monitoring; the Main module receives the corresponding data wirelessly.
+
+| Report | Fields |
+|---|---|
+| `Sound1` | `S` sound enabled |
+| `WeightB1`, `WeightB2` | `W` bucket weight |
+| `Pump1`, `Pump2` | `S` pump state, `T` pump timeout |
+| `Bucket1`, `Bucket2` | `S` bucket state, `D` dry weight, `W` wet weight, `M` max weight, `WI` watering increment, `ET` evaporation target, `DT` drain target, `DW` drain wait |
+
+### Main module wireless-proxy reports
+
+The Main module prints `Hemp1_B1` and `Hemp1_B2`. The bucket number is appended to every key (`H1` for bucket 1, `H2` for bucket 2). Example for bucket 1:
 
 | Key | Meaning |
 |---|---|

@@ -8,6 +8,12 @@ The module runs on its own: it times the sprays, watches the tank pressure and d
 
 > This firmware is the **pressure tank** variant. Spraying stops if the module is disabled, and plants dry out within hours. Check the module status regularly.
 
+## Data exchange reference
+
+The complete packet and JSON reference is in the [data exchange guide](https://growboxguy.github.io/Gbox420/arduino/data-exchange.html#aero).
+
+The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSON reports are for monitoring; the Main module receives readings and command confirmations through wireless ACK payloads.
+
 ## Hardware
 
 * Arduino Nano RF (or a Nano with an external nRF24L01+; CSN 9 and CE 10 are pre-wired on the RF-Nano)
@@ -89,12 +95,14 @@ Settings are stored in the EEPROM and survive reboots. Changing a default in `Se
 
 When the link is up, the Main module sends Reset, a module command, command 1 and command 2. The Nano answers each message in the pre-loaded ACK payload; an exchange stops early if a message is not acknowledged (see `src/WirelessCommands_Aero.h`):
 
-| Message | Short name | Response | Content |
+| Message | Short name | Nano ACK | Content |
 |---|---|---|---|
-| Reset | `AR` | `AMR1` | Starts the exchange |
-| Module command | `AMC1` | `AR1` | Time, Debug, Metric, serial log flags |
-| Command 1 | `AC1` | `AR2` | Day mode, duration, intervals, min/max pressure, spray requests |
-| Command 2 | `AC2` | `AMR1` | Pump speed, priming, timeout, pump/mix/refill/drain/tare requests |
+| Reset | `AR` | `AMR1` | Starts/resets the exchange |
+| Module command | `AMC1` | `AMR1` | Time, Debug, Metric, serial log flags |
+| Command 1 | `AC1` | `AR1` | Day mode, duration, intervals, min/max pressure, spray requests |
+| Command 2 | `AC2` | `AR2` | Pump speed, priming, timeout, pump/mix/refill/drain/tare requests |
+
+Sequence IDs are `AMC1`=0, `AMR1`=1, `AC1`=2, `AR1`=3, `AC2`=4, `AR2`=5, and `AR`=6. Packed sizes are 12/2 bytes for `AMC1`/`AMR1`, 22/20 bytes for `AC1`/`AR1`, and 13/8 bytes for `AC2`/`AR2`; the Main module pads transmitted packets to the 32-byte radio payload.
 
 Request flags (spray now, tare...) stay set until the module confirms them. The Nano does not accept a received clock before 2026-04-20 (`MinValidTime`). It re-initializes its radio after 60 s without a completed exchange; the Main module marks the module offline after 65 s without a successful first Aeroponics response (`AR1`).
 

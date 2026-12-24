@@ -6,6 +6,16 @@ The Main module switches the lights and fans, reads the grow box sensors and pol
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/arduino/main-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
+## Data exchange reference
+
+The complete source-verified reference is in the [data exchange guide](https://growboxguy.github.io/Gbox420/arduino/data-exchange.html).
+
+| Connection | Format |
+|---|---|
+| Mega <-> ESPHome | `CMD:<command>[:<value>]`, `TIME:yyyy:mm:dd:hh:mm:ss`, JSON reports and log lines at 115200 baud |
+| Mega <-> Nano modules | nRF24L01+ ACK payloads, maximum 32 bytes, one-byte `SequenceID`, packed little-endian fields |
+| Nano serial monitor | Local JSON reports for monitoring only; Nanos do not accept serial `CMD:` or `TIME:` commands |
+
 ## What it controls
 
 | Component | Class | Notes |
@@ -127,8 +137,11 @@ Every component reports every 5 seconds, for example:
 | `DHT1` | `T` temperature, `H` humidity |
 | `Ls1` | `R` analog reading (0-1023), `D` dark (1) / bright (0) |
 | `Pow1` | `P` W, `E` kWh, `V` V, `C` A, `F` Hz, `PF` power factor |
+| `Hemp1_B1`, `Hemp1_B2` | Wireless-proxy bucket reports; bucket-specific keys include `H1`/`H2`, `P1`/`P2`, `PS1`/`PS2`, `PT1`/`PT2`, `D1`/`D2`, `WB1`/`WB2`, `DW1`/`DW2`, `WW1`/`WW2`, `WI1`/`WI2`, `SW1`/`SW2`, `MW1`/`MW2`, `ET1`/`ET2`, `OT1`/`OT2` |
+| `Aero1` | Wireless-proxy report: `S`, `P`, `W`, `Ma`, `Mi`, `AS`, `LS`, `PSt`, `PS`, `PT`, `PP`, `SE`, `D`, `DI`, `NI` |
+| `Res1` | Wireless-proxy report: `S`, `P`, `T`, `W`, `WR`, `WT`, `AT`, `H` |
 
-An invalid sensor reading is reported as `-1.00`.
+These proxy reports differ from the individual JSON reports printed by a Nano's local serial monitor. An invalid sensor reading is reported as `-1.00`.
 
 ## Settings and EEPROM
 
