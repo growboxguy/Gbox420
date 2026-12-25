@@ -1,179 +1,256 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gbox420 - Power and UPS</title>
-<link rel="stylesheet" href="theme.css">
-<script src="theme.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gbox420 - Power and UPS</title>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
 </head>
+
 <body>
-<div class="container">
-<aside class="sidebar">
-    <h2>Gbox420</h2>
-</aside>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gbox420</h2>
+        </aside>
 
-<main class="main-content">
-    <header class="header">
-        <h1>Power and UPS</h1>
-    </header>
+        <main class="main-content">
+            <header class="header">
+                <h1>Power and UPS</h1>
+            </header>
 
-    <h2>AC/DC power and UPS</h2>
-    <p>In this chapter, we deal with AC power, how it comes in, gets measured, and switched to power other components like the LED lights, ventilation, or DC power supply. We also look into building a DIY Uninterruptible Power Supply from a car battery and an old UPS to keep the DC power supply on during a power outage.</p>
-    <img src="images/power-and-ups/01-ac-dc-power-and-ups-880ac277.png" alt="AC/DC power and UPS">
-    <p>To avoid electrocution, never work on the Arduino while the AC power is connected or the UPS is turned on.</p>
-    <p>Before we get started let's do a quick rundown of all components that need powering and their approximate power consumption. It's important to have an estimate of the maximum expected power usage for sizing cable diameters and fuses.</p>
-    <p>AC power:</p>
-    <ul>
-        <li>LED lights - 500W</li>
-        <li>Internal fan - 40W</li>
-        <li>Exhaust fan - 60W</li>
-        <li>Reservoir air pump - 5W</li>
-        <li>DC power supply - 180W (over-sized for the worst-case scenario, for two Hempy buckets and one Aeroponics tote running at the same time)</li>
-    </ul>
+            <h2>AC/DC power and UPS</h2>
+            <p>In this chapter, we deal with AC power, how it comes in, gets measured, and switched to power other
+                components like the LED lights, ventilation, or DC power supply. We also look into building a DIY
+                Uninterruptible Power Supply from a car battery and an old UPS to keep the DC power supply on during a
+                power outage.</p>
+            <img src="images/power-and-ups/01-ac-dc-power-and-ups-880ac277.png" alt="AC/DC power and UPS">
+            <p>To avoid electrocution, never work on the Arduino while the AC power is connected or the UPS is turned
+                on.</p>
+            <p>Before we get started let's do a quick rundown of all components that need powering and their approximate
+                power consumption. It's important to have an estimate of the maximum expected power usage for sizing
+                cable diameters and fuses.</p>
+            <p>AC power:</p>
+            <ul>
+                <li>LED lights - 500W</li>
+                <li>Internal fan - 40W</li>
+                <li>Exhaust fan - 60W</li>
+                <li>Reservoir air pump - 5W</li>
+                <li>DC power supply - 180W (over-sized for the worst-case scenario, for two Hempy buckets and one
+                    Aeroponics tote running at the same time)</li>
+            </ul>
 
-    <h2>AC power</h2>
-    <p>Based on the above estimates the total energy consumption of the grow tent is around 800W. When selecting a fuse you should oversize it by at least 35%, on a 120V outlet a 10A, and on a 240V outlet, a 5A fuse should work fine. It is also a good idea to add a double pole - double throw switch to be able to cut power to the grow tent completely.</p>
-    <img src="images/power-and-ups/02-ac-power-26abe78d.png" alt="AC wiring">
-    <p>PS: North American 240V outlets have split phase wiring where ACL and ACN from the above drawing are both hot (120V-120V that are 180° out of phase) and should have a fuse on both wires (2 x 5A/125V).</p>
-    <img src="images/power-and-ups/03-ac-power-be038939.png" alt="AC power">
+            <h2>AC power</h2>
+            <p>Based on the above estimates the total energy consumption of the grow tent is around 800W. When selecting
+                a fuse you should oversize it by at least 35%, on a 120V outlet a 10A, and on a 240V outlet, a 5A fuse
+                should work fine. It is also a good idea to add a double pole - double throw switch to be able to cut
+                power to the grow tent completely.</p>
+            <img src="images/power-and-ups/02-ac-power-26abe78d.png" alt="AC wiring">
+            <p>PS: North American 240V outlets have split phase wiring where ACL and ACN from the above drawing are both
+                hot (120V-120V that are 180° out of phase) and should have a fuse on both wires (2 x 5A/125V).</p>
+            <img src="images/power-and-ups/03-ac-power-be038939.png" alt="AC power">
 
-    <h2>DC power</h2>
-    <p>A switching power supply powers the Arduino modules and the DC components connected to them (pumps, solenoids, sensors...). Size the power supply to the worst-case scenario when all DC devices are on, plus 20-30%.</p>
-    <p>DC power:</p>
-    <ul>
-        <li>Hempy bucket water pump - 25W / bucket, 50W total</li>
-        <li>Aeroponics high-pressure pump - 40W</li>
-        <li>Aeroponics spray solenoid - 40W</li>
-        <li>Aeroponics bypass solenoid - 40W (Cannot be turned on at the same time as the spray solenoid)</li>
-        <li>Arduino modules: &gt;5W total (Main, Reservoir, Hempy, Aero with all sensors)</li>
-    </ul>
-    <p>Taking into account the solenoid restrictions the total power usage is 130W (12V - 11A) when all components are on. I have selected a 180W (12V - 15A) switching power supply. You can find an in-depth overview of the 10A version of this power supply in <a href="https://www.youtube.com/watch?v=B19rB_FR5Mk&amp;ab_channel=DiodeGoneWild">this DiodeGoneWild video</a>.</p>
-    <img src="images/power-and-ups/04-dc-power-f1407187.jpg" alt="DC power supply">
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/05-dc-power-4e02d805.jpg" alt="12V - 15A DC power supply with 220V/110V AC input toggle">
-            <figcaption>12V - 15A DC power supply with 220V/110V AC input toggle</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/06-dc-power-52e7383d.jpg" alt="AC input and dual DC outlet terminals, voltage adjuster potentiometer">
-            <figcaption>AC input and dual DC outlet terminals, voltage adjuster potentiometer</figcaption>
-        </figure>
-    </div>
-    <p>Before wiring the power supply I recommend taking it apart and reapplying the thermal paste on all three transistors. Many times these power supplies fail due to inappropriate heat-sink contact, causing them to overheat. Mine was no exception, the thermal paste only covered a portion of the main and secondary transistors, and there was no thermal paste between the casing and the internal small heat-sink at all.</p>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/07-dc-power-41a58253.jpg" alt="Main switching transistor - Almost no thermal paste">
-            <figcaption>Main switching transistor - Almost no thermal paste</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/10-dc-power-3e9e82c2.jpg" alt="Secondary transistors - Insufficient thermal paste">
-            <figcaption>Secondary transistors - Insufficient thermal paste</figcaption>
-        </figure>
-    </div>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/08-dc-power-5ac0e152.jpg" alt="Ditching the thermal pad and using a generous amount of thermal paste instead">
-            <figcaption>Ditching the thermal pad and using a generous amount of thermal paste instead</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/11-dc-power-5d111492.jpg" alt="Applying thermal paste between the casing and the heat-sink">
-            <figcaption>Applying thermal paste between the casing and the heat-sink</figcaption>
-        </figure>
-    </div>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/09-dc-power-644ef615.jpg" alt="Main switching transistor - Doused in thermal paste">
-            <figcaption>Main switching transistor - Doused in thermal paste</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/12-dc-power-ff3cef89.jpg" alt="Secondary transistors - Thermal paste all over them">
-            <figcaption>Secondary transistors - Thermal paste all over them</figcaption>
-        </figure>
-    </div>
-    <p>After reassembling the power supply we need to hook it up to AC power and adjust the output voltage to 12V using the DC voltage adjuster screw. Use a multimeter to measure the voltage between V- and V+ ports while adjusting the voltage potentiometer.</p>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/13-dc-power-ff5b9d5e.png" alt="AC power connected">
-            <figcaption>AC power connected</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/14-dc-power-9784b7b1.jpg" alt="Output DC voltage adjusted to 12V using the potentiometer">
-            <figcaption>Output DC voltage adjusted to 12V using the potentiometer</figcaption>
-        </figure>
-    </div>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/15-dc-power-44632ae4.jpg" alt="DC power cables connected">
-            <figcaption>DC power cables connected</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/16-dc-power-3aaefa18.jpg" alt="Mounted with the ventilation holes facing upwards">
-            <figcaption>Mounted with the ventilation holes facing upwards</figcaption>
-        </figure>
-    </div>
-    <figure>
-        <img src="images/power-and-ups/17-dc-power-0113dd36.png" alt="DC power supply">
-        <figcaption><strong>DC power supply</strong>180W. 12V output<br>
-            <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4abdf238ba16f097ced9934afa785fbd&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.com</a>,
-            <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=7f9593597224d69ee20bd75faae0f77c&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.de</a>
-        </figcaption>
-    </figure>
+            <h2>DC power</h2>
+            <p>A switching power supply powers the Arduino modules and the DC components connected to them (pumps,
+                solenoids, sensors...). Size the power supply to the worst-case scenario when all DC devices are on,
+                plus 20-30%.</p>
+            <p>DC power:</p>
+            <ul>
+                <li>Hempy bucket water pump - 25W / bucket, 50W total</li>
+                <li>Aeroponics high-pressure pump - 40W</li>
+                <li>Aeroponics spray solenoid - 40W</li>
+                <li>Aeroponics bypass solenoid - 40W (Cannot be turned on at the same time as the spray solenoid)</li>
+                <li>Arduino modules: &gt;5W total (Main, Reservoir, Hempy, Aero with all sensors)</li>
+            </ul>
+            <p>Taking into account the solenoid restrictions the total power usage is 130W (12V - 11A) when all
+                components are on. I have selected a 180W (12V - 15A) switching power supply. You can find an in-depth
+                overview of the 10A version of this power supply in <a
+                    href="https://www.youtube.com/watch?v=B19rB_FR5Mk&amp;ab_channel=DiodeGoneWild">this DiodeGoneWild
+                    video</a>.</p>
+            <img src="images/power-and-ups/04-dc-power-f1407187.jpg" alt="DC power supply">
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/05-dc-power-4e02d805.jpg"
+                        alt="12V - 15A DC power supply with 220V/110V AC input toggle">
+                    <figcaption>12V - 15A DC power supply with 220V/110V AC input toggle</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/06-dc-power-52e7383d.jpg"
+                        alt="AC input and dual DC outlet terminals, voltage adjuster potentiometer">
+                    <figcaption>AC input and dual DC outlet terminals, voltage adjuster potentiometer</figcaption>
+                </figure>
+            </div>
+            <p>Before wiring the power supply I recommend taking it apart and reapplying the thermal paste on all three
+                transistors. Many times these power supplies fail due to inappropriate heat-sink contact, causing them
+                to overheat. Mine was no exception, the thermal paste only covered a portion of the main and secondary
+                transistors, and there was no thermal paste between the casing and the internal small heat-sink at all.
+            </p>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/07-dc-power-41a58253.jpg"
+                        alt="Main switching transistor - Almost no thermal paste">
+                    <figcaption>Main switching transistor - Almost no thermal paste</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/10-dc-power-3e9e82c2.jpg"
+                        alt="Secondary transistors - Insufficient thermal paste">
+                    <figcaption>Secondary transistors - Insufficient thermal paste</figcaption>
+                </figure>
+            </div>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/08-dc-power-5ac0e152.jpg"
+                        alt="Ditching the thermal pad and using a generous amount of thermal paste instead">
+                    <figcaption>Ditching the thermal pad and using a generous amount of thermal paste instead
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/11-dc-power-5d111492.jpg"
+                        alt="Applying thermal paste between the casing and the heat-sink">
+                    <figcaption>Applying thermal paste between the casing and the heat-sink</figcaption>
+                </figure>
+            </div>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/09-dc-power-644ef615.jpg"
+                        alt="Main switching transistor - Doused in thermal paste">
+                    <figcaption>Main switching transistor - Doused in thermal paste</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/12-dc-power-ff3cef89.jpg"
+                        alt="Secondary transistors - Thermal paste all over them">
+                    <figcaption>Secondary transistors - Thermal paste all over them</figcaption>
+                </figure>
+            </div>
+            <p>After reassembling the power supply we need to hook it up to AC power and adjust the output voltage to
+                12V using the DC voltage adjuster screw. Use a multimeter to measure the voltage between V- and V+ ports
+                while adjusting the voltage potentiometer.</p>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/13-dc-power-ff5b9d5e.png" alt="AC power connected">
+                    <figcaption>AC power connected</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/14-dc-power-9784b7b1.jpg"
+                        alt="Output DC voltage adjusted to 12V using the potentiometer">
+                    <figcaption>Output DC voltage adjusted to 12V using the potentiometer</figcaption>
+                </figure>
+            </div>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/15-dc-power-44632ae4.jpg" alt="DC power cables connected">
+                    <figcaption>DC power cables connected</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/16-dc-power-3aaefa18.jpg"
+                        alt="Mounted with the ventilation holes facing upwards">
+                    <figcaption>Mounted with the ventilation holes facing upwards</figcaption>
+                </figure>
+            </div>
+            <figure>
+                <img src="images/power-and-ups/17-dc-power-0113dd36.png" alt="DC power supply">
+                <figcaption><strong>DC power supply</strong>180W. 12V output<br>
+                    <a
+                        href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4abdf238ba16f097ced9934afa785fbd&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.com</a>,
+                    <a
+                        href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=7f9593597224d69ee20bd75faae0f77c&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dc%20power%20supply%20180W">Amazon.de</a>
+                </figcaption>
+            </figure>
 
-    <h2 id="car-battery-ups">UPS</h2>
-    <p>Having an uninterruptible power supply is critical with an aeroponics setup where roots could dry out within an hour during a power outage. Due to cost reasons, I decided to power only the DC devices like the Arduino automation modules, pumps, and solenoids during an outage. My goal was to keep the aeroponics system operating for up to 24 hours without power. Without frequent misting, the plants would be dead within a few hours, while losing the lights and the ventilation is not crucial. Technically you could run the entire grow tent off a large UPS that can provide 800W/h for hours, but the price of the batteries would be huge. Another option would be to detect the AC power outage and automatically dim the lights and slow down the internal and exhaust fans.</p>
-    <p>The idea of using an old UPS with a car battery came from:<br>
-        <a href="https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/">https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/</a><br>
-        <a href="https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/">https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/</a></p>
+            <h2 id="car-battery-ups">UPS</h2>
+            <p>Having an uninterruptible power supply is critical with an aeroponics setup where roots could dry out
+                within an hour during a power outage. Due to cost reasons, I decided to power only the DC devices like
+                the Arduino automation modules, pumps, and solenoids during an outage. My goal was to keep the
+                aeroponics system operating for up to 24 hours without power. Without frequent misting, the plants would
+                be dead within a few hours, while losing the lights and the ventilation is not crucial. Technically you
+                could run the entire grow tent off a large UPS that can provide 800W/h for hours, but the price of the
+                batteries would be huge. Another option would be to detect the AC power outage and automatically dim the
+                lights and slow down the internal and exhaust fans.</p>
+            <p>The idea of using an old UPS with a car battery came from:<br>
+                <a
+                    href="https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/">https://www.instructables.com/Make-your-computer-UPS-last-for-hours-instead-of-m/</a><br>
+                <a
+                    href="https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/">https://www.instructables.com/UPS-Battery-Upgrade-15-Hours-Backup-Time/</a>
+            </p>
 
-    <h3>Sizing the UPS</h3>
-    <p>First, we need to know the power consumption of the devices that should be kept on during a power outage. For two Hempy buckets + one aeroponics tote, this is 130W/h. Since the DC power supply is only around 80% efficient the actual power consumption is around 160W/h (worst case). In a general rule of thumb, you should look for a UPS that is rated for twice the actual power consumption. I have selected a 400VA (Volt-amps) rated UPS that can provide around 320W/h (Assuming a pretty low 0.8 power factor). Make sure the UPS uses a single 12V battery (or two 6V batteries connected in series) if you plan to use a single car battery. Some UPS-es use 24V batteries where you would need to connect two car batteries in series.</p>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/18-sizing-the-ups-91f52ee1.jpg" alt="400 VA UPS with dead batteries">
-            <figcaption>400 VA UPS with dead batteries</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/19-sizing-the-ups-582e4e70.jpg" alt="One AC input (C13), two AC outputs (C14 connector)">
-            <figcaption>One AC input (C13), two AC outputs (C14 connector)</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/20-sizing-the-ups-5b586e0a.jpg" alt="UPS circuit + dead batteries (12V total voltage)">
-            <figcaption>UPS circuit + dead batteries (12V total voltage)</figcaption>
-        </figure>
-    </div>
-    <p>Once you have a UPS make sure it is powered off and completely drained before opening it. After removing the case disconnect the internal batteries and remove them since we are going to use an external car battery instead. When selecting the cable to connect the battery keep the length to the shortest possible to avoid voltage drop. Make sure to use a 2 core cable with at least AWG 14 / 2 mm² thick wires that are rated to carry 40A up to 2 feet / 60 cm in length. (You can find a <a href="https://www.wirebarn.com/Wire-Calculator-_ep_41.html">wire size calculator here</a>).</p>
-    <p>Drill a 0.796inch / 20mm hole into the UPS's back and install a PG13.5 wire gland in it, then route the cable through and secure it by tightening the wire gland. Install matching connectors (male 6.3mm spade connectors in my case) to connect to the DC- and DC+ cables of the UPS circuit board. Make sure the connectors are well insulated and there is no chance of the wires shorting out.</p>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/21-sizing-the-ups-d30c7bdb.jpg" alt="Hole for the wire gland drilled in the UPS back">
-            <figcaption>Hole for the wire gland drilled in the UPS back</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/22-sizing-the-ups-2fbdb78f.jpg" alt="AWG 14 cable routed through, Only 2 cores used: DC- (blue) / DC+ (brown)">
-            <figcaption>AWG 14 cable routed through<br>Only 2 cores used: DC- (blue) / DC+ (brown)</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/23-sizing-the-ups-e65a055b.jpg" alt="Spade connectors to UPS DC- and DC+ cables, (Old battery connection points)">
-            <figcaption>Spade connectors to UPS DC- and DC+ cables<br>(Old battery connection points)</figcaption>
-        </figure>
-    </div>
-    <p>The last step is to connect the battery. For this, we will need two car battery terminals, two wire lugs, one butt connector, and an inline heavy duty fuse holder with a 30A glass fuse. Connect the DC- cable to the negative terminal using a single wire lug, and connect the DC+ cable to the inline fuse holder using the butt connector, then install the other side of the fuse holder to the positive terminal using the second wire lug. Attach the wire lugs to the battery, then install the 30A fuse into the fuse holder.</p>
-    <div class="gallery">
-        <figure>
-            <img src="images/power-and-ups/24-sizing-the-ups-337c4e4f.jpg" alt="Battery terminals with an inline 30A fuse on the positive terminal">
-            <figcaption>Battery terminals with an inline 30A fuse on the positive terminal</figcaption>
-        </figure>
-        <figure>
-            <img src="images/power-and-ups/25-sizing-the-ups-58148203.jpg" alt="UPS installed on top of the battery with an air gap for cooling">
-            <figcaption>UPS installed on top of the battery with an air gap for cooling</figcaption>
-        </figure>
-    </div>
-    <img src="images/power-and-ups/26-sizing-the-ups-4d95423e.jpg" alt="UPS and battery">
-    <img src="images/power-and-ups/27-sizing-the-ups-cf9ec631.jpg" alt="UPS and battery">
+            <h3>Sizing the UPS</h3>
+            <p>First, we need to know the power consumption of the devices that should be kept on during a power outage.
+                For two Hempy buckets + one aeroponics tote, this is 130W/h. Since the DC power supply is only around
+                80% efficient the actual power consumption is around 160W/h (worst case). In a general rule of thumb,
+                you should look for a UPS that is rated for twice the actual power consumption. I have selected a 400VA
+                (Volt-amps) rated UPS that can provide around 320W/h (Assuming a pretty low 0.8 power factor). Make sure
+                the UPS uses a single 12V battery (or two 6V batteries connected in series) if you plan to use a single
+                car battery. Some UPS-es use 24V batteries where you would need to connect two car batteries in series.
+            </p>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/18-sizing-the-ups-91f52ee1.jpg" alt="400 VA UPS with dead batteries">
+                    <figcaption>400 VA UPS with dead batteries</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/19-sizing-the-ups-582e4e70.jpg"
+                        alt="One AC input (C13), two AC outputs (C14 connector)">
+                    <figcaption>One AC input (C13), two AC outputs (C14 connector)</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/20-sizing-the-ups-5b586e0a.jpg"
+                        alt="UPS circuit + dead batteries (12V total voltage)">
+                    <figcaption>UPS circuit + dead batteries (12V total voltage)</figcaption>
+                </figure>
+            </div>
+            <p>Once you have a UPS make sure it is powered off and completely drained before opening it. After removing
+                the case disconnect the internal batteries and remove them since we are going to use an external car
+                battery instead. When selecting the cable to connect the battery keep the length to the shortest
+                possible to avoid voltage drop. Make sure to use a 2 core cable with at least AWG 14 / 2 mm² thick wires
+                that are rated to carry 40A up to 2 feet / 60 cm in length. (You can find a <a
+                    href="https://www.wirebarn.com/Wire-Calculator-_ep_41.html">wire size calculator here</a>).</p>
+            <p>Drill a 0.796inch / 20mm hole into the UPS's back and install a PG13.5 wire gland in it, then route the
+                cable through and secure it by tightening the wire gland. Install matching connectors (male 6.3mm spade
+                connectors in my case) to connect to the DC- and DC+ cables of the UPS circuit board. Make sure the
+                connectors are well insulated and there is no chance of the wires shorting out.</p>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/21-sizing-the-ups-d30c7bdb.jpg"
+                        alt="Hole for the wire gland drilled in the UPS back">
+                    <figcaption>Hole for the wire gland drilled in the UPS back</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/22-sizing-the-ups-2fbdb78f.jpg"
+                        alt="AWG 14 cable routed through, Only 2 cores used: DC- (blue) / DC+ (brown)">
+                    <figcaption>AWG 14 cable routed through<br>Only 2 cores used: DC- (blue) / DC+ (brown)</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/23-sizing-the-ups-e65a055b.jpg"
+                        alt="Spade connectors to UPS DC- and DC+ cables, (Old battery connection points)">
+                    <figcaption>Spade connectors to UPS DC- and DC+ cables<br>(Old battery connection points)
+                    </figcaption>
+                </figure>
+            </div>
+            <p>The last step is to connect the battery. For this, we will need two car battery terminals, two wire lugs,
+                one butt connector, and an inline heavy duty fuse holder with a 30A glass fuse. Connect the DC- cable to
+                the negative terminal using a single wire lug, and connect the DC+ cable to the inline fuse holder using
+                the butt connector, then install the other side of the fuse holder to the positive terminal using the
+                second wire lug. Attach the wire lugs to the battery, then install the 30A fuse into the fuse holder.
+            </p>
+            <div class="gallery">
+                <figure>
+                    <img src="images/power-and-ups/24-sizing-the-ups-337c4e4f.jpg"
+                        alt="Battery terminals with an inline 30A fuse on the positive terminal">
+                    <figcaption>Battery terminals with an inline 30A fuse on the positive terminal</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/power-and-ups/25-sizing-the-ups-58148203.jpg"
+                        alt="UPS installed on top of the battery with an air gap for cooling">
+                    <figcaption>UPS installed on top of the battery with an air gap for cooling</figcaption>
+                </figure>
+            </div>
+            <img src="images/power-and-ups/26-sizing-the-ups-4d95423e.jpg" alt="UPS and battery">
+            <img src="images/power-and-ups/27-sizing-the-ups-cf9ec631.jpg" alt="UPS and battery">
 
 
-</main>
-</div>
+        </main>
+    </div>
 </body>
+
 </html>

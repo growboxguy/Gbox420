@@ -1,699 +1,721 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Hempy Standalone</title>
-    <link rel="stylesheet" href="../theme.css">
-    <script src="../theme.js"></script>
-</head>
-<body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Hempy Standalone</h1>
-            </div>
-            <p>
-                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
-                <br/>GitHub:
-                <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
-                 https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
-                </a>
-            </p>
-<section>
-       <span></span>
-          <span id="raspberry-pi-pico-w-hempy-module"></span>
-          <h1>
-              <a href="#raspberry-pi-pico-w-hempy-module">
-              </a>
-            Raspberry Pi Pico W - Hempy module
-          </h1>
-          <p>
-           The new generation of Gbox420 Hempy module, which runs on Raspberry Pi Pico W with the help of
-           <a href="https://esphome.io/guides/getting_started_hassio.html">
-            Home Assistant and ESPHome
-           </a>
-           .
-          </p>
-       <span></span>
-          <p>
-           Goals:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               Port the Hempy module to Raspberry Pi Pico W with
-               <a href="https://esphome.io/index.html">
-                ESPHome
-               </a>
-               and
-               <a href="https://www.home-assistant.io/">
-                Home Assistant OS
-               </a>
-               ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Develop an ESPHome component for
-               <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/components/hempy">
-                Hempy Bucket watering logic
-               </a>
-               ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Enable direct Wi-Fi communication with Home Assistant via ESPHome (no MQTT dependency) ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Utilize a single weight platform to monitor bucket weight and calculate water drainage into the waste reservoir ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Wireless updates, after the initial upload via USB (factory.uf2 ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Self hosted webpage for monitoring and controlling ESPHome's web_server is not supported on the PicoW (so far) ❌
-              </p>
-             </li>
-             <li>
-              <p>
-               Supports pumpless mode: a manual watering fallback when the pump fails. In DRY mode, the module emits three beeps to indicate a problem, followed by beeps corresponding to the bucket number. During manual watering the module beeps when the Wet weight is reached ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Testing ✅
-              </p>
-             </li>
-             <li>
-              <p>
-               Documentation (in progress)
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-          <span id="home-assistant-dashboard"></span>
-          <h3>
-              <a href="#home-assistant-dashboard">
-              </a>
-            Home Assistant dashboard
-          </h3>
-       <span></span>
-           <img alt="Home assistant dashboard" src="../images/esphome/esphome_hempy/02-home-assistant-dashboard-a2f1220c.png"/>
-       <span></span>
-          <span id="circuit-diagram"></span>
-          <h3>
-              <a href="#circuit-diagram">
-              </a>
-            Circuit diagram
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/03-circuit-diagram-9f108992.png"/>
-       <span></span>
-          <span id="states-of-weigh-based-watering-logic"></span>
-          <h3>
-              <a href="#states-of-weigh-based-watering-logic">
-              </a>
-            Weight-based watering states
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/04-states-of-weigh-based-watering-logic-a8e0e5c5.png"/>
-       <span></span>
-          <span id="esphome-hempy-module-log-output"></span>
-          <h3>
-              <a href="#esphome-hempy-module-log-output">
-              </a>
-            ESPHome - Hempy module log output
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/05-esphome-hempy-module-log-output-1a7914f7.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pico W vs Arduino Nano
-          </h3>
-       <span></span>
-          <p>
-           Pico W vs Arduino Nano R3 main differences:
-          </p>
-          <ul>
-           <li>
-            <p>
-             132 times more SRAM (264KB vs 2KB)
-            </p>
-           </li>
-           <li>
-            <p>
-             Flash (2MB vs 32KB)
-            </p>
-           </li>
-           <li>
-            <p>
-             No EEPROM: ESPHome can use the built-in flash to store user-configurable values between reboots.
-            </p>
-           </li>
-           <li>
-            <p>
-             Lower I/O pin voltage (3.3V vs 5V) - Most components support 3.3V, the AC power sensor and relays could be problematic. Will need to use logic level shifters.
-            </p>
-           </li>
-           <li>
-            <p>
-             26 GPIO pins (16 PWM, 3 Analog) vs 22 GPIO  pins (6 PWM, 6 Analog)
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pico W specifications
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/06-esphome-hempy-module-log-output-180d44fa.png"/>
-       <span></span>
-          <p>
-           Raspberry Pi Pico W
-          </p>
-          <small>
-           2 Mb flash
-          </small>
-          <small>
-           26 × multi-function GPIO pins:
-          </small>
-          <small>
-           3  x Analog pins,
-           <br/>
-           2× UART,
-          </small>
-          <small>
-           2× SPI controllers,
-          </small>
-          <small>
-           2× I2C controllers,
-          </small>
-          <small>
-           16× PWM channels
-          </small>
-          <br/>
-          <small>
-           <a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">
-            Datasheet
-           </a>
-          </small>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pico W log output gallery
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/07-esphome-hempy-module-log-output-896210e8.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="notifications-for-hempy-bucket"></span>
-          <h1>
-              <a href="#notifications-for-hempy-bucket">
-              </a>
-            Notifications for Hempy bucket
-          </h1>
-          <ol>
-           <li>
-            <p>
-             Go to Settings &gt; Automations &amp; Scenes in Home Assistant.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click + Add Automation, then choose Start with an Empty Automation.
-            </p>
-           </li>
-           <li>
-            <p>
-             Switch to YAML mode and paste the YAML code below:
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             (optional) If you have the Home Assistant companion app install on your mobile device, locate the following line in the YAML automation:
-             <br/>
-             notify.mobile_app_MOBILENAME  #Update MOBILENAME to the device name that has HA Companion app installed
-            </p>
-           </li>
-          </ol>
-          <p>
-           and change the MOBILENAME part to the name of your phone as listed in Home Assistant\Settings\Devices &amp; Services\ Devices tab
-          </p>
-          <ol>
-           <li>
-            <p>
-             Save and activate the automation.
-            </p>
-           </li>
-          </ol>
-          <p>
-           Samples of Home Assistant companion app notification with action buttons, and Home Assistant system notification:
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/08-notifications-for-hempy-bucket-b8ae0b1b.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="hempy-dashboard"></span>
-          <h1>
-              <a href="#hempy-dashboard">
-              </a>
-            Hempy dashboard
-          </h1>
-          <p>
-           set up your Gbox420 dashboard in Home Assistant:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Go to Settings in Home Assistant.
-            </p>
-           </li>
-           <li>
-            <p>
-             Select Dashboards.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click + ADD DASHBOARD.
-            </p>
-           </li>
-           <li>
-            <p>
-             Choose New dashboard from scratch.
-            </p>
-           </li>
-           <li>
-            <p>
-             Enter Gbox420 as the dashboard name.
-            </p>
-           </li>
-           <li>
-            <p>
-             Save and switch to the new dashboard
-            </p>
-           </li>
-           <li>
-            <p>
-             Click Edit Dashboard in the top-right corner.
-            </p>
-           </li>
-           <li>
-            <p>
-             Select the three dots menu and choose Raw configuration editor.
-            </p>
-           </li>
-           <li>
-            <p>
-             Paste the contents from
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             Save your changes.
-            </p>
-           </li>
-          </ol>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Hempy dashboard gallery
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/09-hempy-dashboard-1b36d934.png"/>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/10-hempy-dashboard-0d18e506.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dashboard add-ons
-          </h3>
-       <span></span>
-          <p>
-           Important Note
-          </p>
-          <p>
-           The dashboard relies on the following
-           <a href="https://www.hacs.xyz/docs/use/">
-            HACS
-           </a>
-           add-ons:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <a href="https://github.com/custom-cards/button-card">
-              button-card
-             </a>
-             ​
-             <a href="https://github.com/custom-cards/button-card?utm_source=chatgpt.com">
-              GitHub+3GitHub+3GitHub+3
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/thomasloven/lovelace-card-mod">
-              card-mod
-             </a>
-             ​
-             <a href="https://github.com/thomasloven/lovelace-card-mod?utm_source=chatgpt.com">
-              GitHub+8GitHub+8Home Assistant Community+8
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/benct/lovelace-multiple-entity-row">
-              Multiple Entity Row
-             </a>
-             ​
-             <a href="https://github.com/benct/lovelace-multiple-entity-row?utm_source=chatgpt.com">
-              Home Assistant Community+2GitHub+2GitHub+2
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/thomasloven/lovelace-slider-entity-row">
-              slider-entity-row
-             </a>
-             ​
-             <a href="https://github.com/thomasloven/lovelace-slider-entity-row?utm_source=chatgpt.com">
-              Home Assistant Community+8GitHub+8GitHub+8
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/thomasloven/lovelace-fold-entity-row">
-              fold-entity-row
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/iantrich/config-template-card">
-              Config Template Card
-             </a>
-             ​
-             <a href="https://github.com/iantrich/config-template-card?utm_source=chatgpt.com">
-              GitHub
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/thomasloven/lovelace-state-switch">
-              state-switch
-             </a>
-             ​
-             <a href="https://github.com/thomasloven/lovelace-state-switch?utm_source=chatgpt.com">
-              Home Assistant Community+8GitHub+8GitHub+8
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/custom-cards/stack-in-card">
-              Stack In Card
-             </a>
-             ​
-             <a href="https://github.com/custom-cards/stack-in-card/blob/master/src/stack-in-card.ts?utm_source=chatgpt.com">
-              GitHub+3GitHub+3GitHub+3
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/junkfix/numberbox-card">
-              Number Box
-             </a>
-             ​
-             <a href="https://github.com/junkfix/numberbox-card?utm_source=chatgpt.com">
-              Home Assistant Community+2GitHub+2Home Assistant Community+2
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/thomasloven/lovelace-hui-element">
-              hui-element
-             </a>
-             ​
-             <a href="https://github.com/thomasloven/lovelace-hui-element?utm_source=chatgpt.com">
-              GitHub
-             </a>
-            </p>
-           </li>
-          </ul>
-          <p>
-           Due to using these add-ons, whenever editing the dashboard or a card, use the SHOW CODE EDITOR button and edit the YAML file directly:
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/11-hempy-dashboard-5e6d76e6.png"/>
-</section>
-<section>
-          <span id="installing-esphome-add-on"></span>
-          <h1>
-              <a href="#installing-esphome-add-on">
-              </a>
-            Install ESPHome add-on
-          </h1>
-          <p>
-           If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
-          </p>
-          <ol>
-           <li>
-            <p>
-             In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
-            </p>
-           </li>
-           <li>
-            <p>
-             Find and install the <strong>ESPHome</strong> add-on, then start it.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>Open web UI</strong> to open the ESPHome dashboard.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempy.yaml">
-              hempy.yaml
-             </a>
-             .
-            </p>
-           </li>
-           <li>
-            <p>
-             Open the secrets editor (top right corner) and paste the contents of
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
-              secrets_hempy.yaml
-             </a>
-             , then update your Wi-Fi credentials and passwords.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>Install</strong> to compile and upload the firmware. The compiler will download the Hempy component from GitHub automatically. For the first upload to a Pico W, use the USB method described below; later updates can be uploaded over the air (OTA).
-            </p>
-           </li>
-          </ol>
-          <p>
-           More information:
-           <a href="https://esphome.io/guides/getting_started_hassio.html">
-            Home Assistant and ESPHome
-           </a>
-           .
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="freshly-compiled"></span>
-          <h1>
-              <a href="#freshly-compiled">
-              </a>
-            Building ESPHome image
-          </h1>
-          <p>
-           Install Python and ESPHome:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Check if Python is installed:
-            </p>
-           </li>
-          </ol>
-          <p>
-           python --version
-          </p>
-          <p>
-           if not: Install it from the
-           <a href="https://www.python.org/downloads/">
-            Python website
-           </a>
-           , select "Add Python to PATH" and "Run as admin" during the installation, and restart once done.
-          </p>
-          <ol>
-           <li>
-            <p>
-             Check if the Python package manager is installed:
-            </p>
-           </li>
-          </ol>
-          <p>
-           pip --version
-           <br/>
-           if not: Verify
-           <a href="https://www.computerhope.com/issues/ch000549.htm">
-            PATH variable
-           </a>
-           exists C:\Users\USERPROFILE\AppData\Local\Programs\Python\Python313\
-          </p>
-          <ol>
-           <li>
-            <p>
-             Install esphome:
-            </p>
-           </li>
-          </ol>
-          <p>
-           pip install esphome
-          </p>
-          <p>
-           Change passwords:
-          </p>
-          <p>
-           Rename
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
-            secrets_hempy.yaml
-           </a>
-           to secrets.yaml (or merge into existing secrets.yaml) and update Wi-Fi SSID,  Wi-Fi password, Encryption key, and OTA passwords.
-          </p>
-          <p>
-           Build image:
-          </p>
-          <ol>
-           <li>
-            <p>
-             In a terminal open the folder where you have downloaded
-             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
-              https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             Compile the esphome image:
-             <br/>
-             esphome compile hempy.yaml
-            </p>
-           </li>
-          </ol>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/12-bulding-esphome-image-f3986626.png"/>
-       <span></span>
-          <p>
-           Note: By default, the compiler will download the hempy component from the
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone/components/hempy">
-            Hempy GitHub repository
-           </a>
-           .
-          </p>
-          <p>
-           If you need to modify the watering logic inside __init__.py, hempy.cpp, or hempy.h, you must change the external_components section in hempy.yaml to load the component from a local components folder instead of GitHub.
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/13-bulding-esphome-image-ac9b9bd3.png"/>
-       <span></span>
-          <span id="uploading-firmware-image-to-pico-w"></span>
-          <h1>
-              <a href="#uploading-firmware-image-to-pico-w">
-              </a>
-            Uploading firmware image to Pico W
-          </h1>
-          <p>
-           The first time uploading you need to:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Connect the Pico W to the PC while holding the Boot Select Button and verify it shows up as a storage device
-            </p>
-           </li>
-           <li>
-            <p>
-             Locate the
-             <a href="esphome_hempy.html#freshly-compiled">
-              freshly compiled
-             </a>
-             firmware.uf2 image under the config\esphome\build\.pioenvs folder
-            </p>
-           </li>
-           <li>
-            <p>
-             Upload firmware.uf2 to the Pico W storage device
-            </p>
-           </li>
-          </ol>
-          <p>
-           Once the esphome firmware is running, you can upload new versions using:
-          </p>
-          <p>
-           esphome upload hempy.yaml
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/14-uploading-firmware-image-to-pico-w-52593154.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="query-logs"></span>
-          <h1>
-              <a href="#query-logs">
-              </a>
-            Query logs
-          </h1>
-          <p>
-           You can verify the ESPHome firmware by accessing the logs generated by the Pico W by running the following command:
-          </p>
-          <p>
-           esphome logs hempy.yaml
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_hempy/15-query-logs-96369a3c.png"/>
-</section>
 
-        </main>
-    </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gbox420 - Hempy Standalone</title>
+  <link rel="stylesheet" href="../theme.css">
+  <script src="../theme.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Gbox420</h2>
+    </aside>
+    <main class="main-content">
+      <div class="header">
+        <h1>Hempy Standalone</h1>
+      </div>
+      <p>
+        <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
+        <br />GitHub:
+        <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
+          https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
+        </a>
+      </p>
+      <section>
+        <span></span>
+        <span id="raspberry-pi-pico-w-hempy-module"></span>
+        <h1>
+          <a href="#raspberry-pi-pico-w-hempy-module">
+          </a>
+          Raspberry Pi Pico W - Hempy module
+        </h1>
+        <p>
+          The new generation of Gbox420 Hempy module, which runs on Raspberry Pi Pico W with the help of
+          <a href="https://esphome.io/guides/getting_started_hassio.html">
+            Home Assistant and ESPHome
+          </a>
+          .
+        </p>
+        <span></span>
+        <p>
+          Goals:
+        </p>
+        <ul>
+          <li>
+            <ul>
+              <li>
+                <p>
+                  Port the Hempy module to Raspberry Pi Pico W with
+                  <a href="https://esphome.io/index.html">
+                    ESPHome
+                  </a>
+                  and
+                  <a href="https://www.home-assistant.io/">
+                    Home Assistant OS
+                  </a>
+                  ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Develop an ESPHome component for
+                  <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/components/hempy">
+                    Hempy Bucket watering logic
+                  </a>
+                  ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Enable direct Wi-Fi communication with Home Assistant via ESPHome (no MQTT dependency) ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Utilize a single weight platform to monitor bucket weight and calculate water drainage into the waste
+                  reservoir ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Wireless updates, after the initial upload via USB (factory.uf2 ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Self hosted webpage for monitoring and controlling ESPHome's web_server is not supported on the PicoW
+                  (so far) ❌
+                </p>
+              </li>
+              <li>
+                <p>
+                  Supports pumpless mode: a manual watering fallback when the pump fails. In DRY mode, the module emits
+                  three beeps to indicate a problem, followed by beeps corresponding to the bucket number. During manual
+                  watering the module beeps when the Wet weight is reached ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Testing ✅
+                </p>
+              </li>
+              <li>
+                <p>
+                  Documentation (in progress)
+                </p>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <span></span>
+        <span id="home-assistant-dashboard"></span>
+        <h3>
+          <a href="#home-assistant-dashboard">
+          </a>
+          Home Assistant dashboard
+        </h3>
+        <span></span>
+        <img alt="Home assistant dashboard"
+          src="../images/esphome/esphome_hempy/02-home-assistant-dashboard-a2f1220c.png" />
+        <span></span>
+        <span id="circuit-diagram"></span>
+        <h3>
+          <a href="#circuit-diagram">
+          </a>
+          Circuit diagram
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/03-circuit-diagram-9f108992.png" />
+        <span></span>
+        <span id="states-of-weigh-based-watering-logic"></span>
+        <h3>
+          <a href="#states-of-weigh-based-watering-logic">
+          </a>
+          Weight-based watering states
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/04-states-of-weigh-based-watering-logic-a8e0e5c5.png" />
+        <span></span>
+        <span id="esphome-hempy-module-log-output"></span>
+        <h3>
+          <a href="#esphome-hempy-module-log-output">
+          </a>
+          ESPHome - Hempy module log output
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/05-esphome-hempy-module-log-output-1a7914f7.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pico W vs Arduino Nano
+        </h3>
+        <span></span>
+        <p>
+          Pico W vs Arduino Nano R3 main differences:
+        </p>
+        <ul>
+          <li>
+            <p>
+              132 times more SRAM (264KB vs 2KB)
+            </p>
+          </li>
+          <li>
+            <p>
+              Flash (2MB vs 32KB)
+            </p>
+          </li>
+          <li>
+            <p>
+              No EEPROM: ESPHome can use the built-in flash to store user-configurable values between reboots.
+            </p>
+          </li>
+          <li>
+            <p>
+              Lower I/O pin voltage (3.3V vs 5V) - Most components support 3.3V, the AC power sensor and relays could be
+              problematic. Will need to use logic level shifters.
+            </p>
+          </li>
+          <li>
+            <p>
+              26 GPIO pins (16 PWM, 3 Analog) vs 22 GPIO  pins (6 PWM, 6 Analog)
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pico W specifications
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/06-esphome-hempy-module-log-output-180d44fa.png" />
+        <span></span>
+        <p>
+          Raspberry Pi Pico W
+        </p>
+        <small>
+          2 Mb flash
+        </small>
+        <small>
+          26 × multi-function GPIO pins:
+        </small>
+        <small>
+          3  x Analog pins,
+          <br />
+          2× UART,
+        </small>
+        <small>
+          2× SPI controllers,
+        </small>
+        <small>
+          2× I2C controllers,
+        </small>
+        <small>
+          16× PWM channels
+        </small>
+        <br />
+        <small>
+          <a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">
+            Datasheet
+          </a>
+        </small>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pico W log output gallery
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/07-esphome-hempy-module-log-output-896210e8.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="notifications-for-hempy-bucket"></span>
+        <h1>
+          <a href="#notifications-for-hempy-bucket">
+          </a>
+          Notifications for Hempy bucket
+        </h1>
+        <ol>
+          <li>
+            <p>
+              Go to Settings &gt; Automations &amp; Scenes in Home Assistant.
+            </p>
+          </li>
+          <li>
+            <p>
+              Click + Add Automation, then choose Start with an Empty Automation.
+            </p>
+          </li>
+          <li>
+            <p>
+              Switch to YAML mode and paste the YAML code below:
+              <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml">
+                https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyAutomation.yaml
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              (optional) If you have the Home Assistant companion app install on your mobile device, locate the
+              following line in the YAML automation:
+              <br />
+              notify.mobile_app_MOBILENAME  #Update MOBILENAME to the device name that has HA Companion app installed
+            </p>
+          </li>
+        </ol>
+        <p>
+          and change the MOBILENAME part to the name of your phone as listed in Home Assistant\Settings\Devices &amp;
+          Services\ Devices tab
+        </p>
+        <ol>
+          <li>
+            <p>
+              Save and activate the automation.
+            </p>
+          </li>
+        </ol>
+        <p>
+          Samples of Home Assistant companion app notification with action buttons, and Home Assistant system
+          notification:
+        </p>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/08-notifications-for-hempy-bucket-b8ae0b1b.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="hempy-dashboard"></span>
+        <h1>
+          <a href="#hempy-dashboard">
+          </a>
+          Hempy dashboard
+        </h1>
+        <p>
+          set up your Gbox420 dashboard in Home Assistant:
+        </p>
+        <ol>
+          <li>
+            <p>
+              Go to Settings in Home Assistant.
+            </p>
+          </li>
+          <li>
+            <p>
+              Select Dashboards.
+            </p>
+          </li>
+          <li>
+            <p>
+              Click + ADD DASHBOARD.
+            </p>
+          </li>
+          <li>
+            <p>
+              Choose New dashboard from scratch.
+            </p>
+          </li>
+          <li>
+            <p>
+              Enter Gbox420 as the dashboard name.
+            </p>
+          </li>
+          <li>
+            <p>
+              Save and switch to the new dashboard
+            </p>
+          </li>
+          <li>
+            <p>
+              Click Edit Dashboard in the top-right corner.
+            </p>
+          </li>
+          <li>
+            <p>
+              Select the three dots menu and choose Raw configuration editor.
+            </p>
+          </li>
+          <li>
+            <p>
+              Paste the contents from
+              <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml">
+                https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempyDashboard.yaml
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              Save your changes.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Hempy dashboard gallery
+        </h3>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/09-hempy-dashboard-1b36d934.png" />
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/10-hempy-dashboard-0d18e506.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dashboard add-ons
+        </h3>
+        <span></span>
+        <p>
+          Important Note
+        </p>
+        <p>
+          The dashboard relies on the following
+          <a href="https://www.hacs.xyz/docs/use/">
+            HACS
+          </a>
+          add-ons:
+        </p>
+        <ul>
+          <li>
+            <p>
+              <a href="https://github.com/custom-cards/button-card">
+                button-card
+              </a>
+              ​
+              <a href="https://github.com/custom-cards/button-card?utm_source=chatgpt.com">
+                GitHub+3GitHub+3GitHub+3
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/thomasloven/lovelace-card-mod">
+                card-mod
+              </a>
+              ​
+              <a href="https://github.com/thomasloven/lovelace-card-mod?utm_source=chatgpt.com">
+                GitHub+8GitHub+8Home Assistant Community+8
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/benct/lovelace-multiple-entity-row">
+                Multiple Entity Row
+              </a>
+              ​
+              <a href="https://github.com/benct/lovelace-multiple-entity-row?utm_source=chatgpt.com">
+                Home Assistant Community+2GitHub+2GitHub+2
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/thomasloven/lovelace-slider-entity-row">
+                slider-entity-row
+              </a>
+              ​
+              <a href="https://github.com/thomasloven/lovelace-slider-entity-row?utm_source=chatgpt.com">
+                Home Assistant Community+8GitHub+8GitHub+8
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/thomasloven/lovelace-fold-entity-row">
+                fold-entity-row
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/iantrich/config-template-card">
+                Config Template Card
+              </a>
+              ​
+              <a href="https://github.com/iantrich/config-template-card?utm_source=chatgpt.com">
+                GitHub
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/thomasloven/lovelace-state-switch">
+                state-switch
+              </a>
+              ​
+              <a href="https://github.com/thomasloven/lovelace-state-switch?utm_source=chatgpt.com">
+                Home Assistant Community+8GitHub+8GitHub+8
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/custom-cards/stack-in-card">
+                Stack In Card
+              </a>
+              ​
+              <a
+                href="https://github.com/custom-cards/stack-in-card/blob/master/src/stack-in-card.ts?utm_source=chatgpt.com">
+                GitHub+3GitHub+3GitHub+3
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/junkfix/numberbox-card">
+                Number Box
+              </a>
+              ​
+              <a href="https://github.com/junkfix/numberbox-card?utm_source=chatgpt.com">
+                Home Assistant Community+2GitHub+2Home Assistant Community+2
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href="https://github.com/thomasloven/lovelace-hui-element">
+                hui-element
+              </a>
+              ​
+              <a href="https://github.com/thomasloven/lovelace-hui-element?utm_source=chatgpt.com">
+                GitHub
+              </a>
+            </p>
+          </li>
+        </ul>
+        <p>
+          Due to using these add-ons, whenever editing the dashboard or a card, use the SHOW CODE EDITOR button and edit
+          the YAML file directly:
+        </p>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/11-hempy-dashboard-5e6d76e6.png" />
+      </section>
+      <section>
+        <span id="installing-esphome-add-on"></span>
+        <h1>
+          <a href="#installing-esphome-add-on">
+          </a>
+          Install ESPHome add-on
+        </h1>
+        <p>
+          If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC.
+          Follow these steps:
+        </p>
+        <ol>
+          <li>
+            <p>
+              In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Find and install the <strong>ESPHome</strong> add-on, then start it.
+            </p>
+          </li>
+          <li>
+            <p>
+              Click <strong>Open web UI</strong> to open the ESPHome dashboard.
+            </p>
+          </li>
+          <li>
+            <p>
+              Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
+              <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/hempy.yaml">
+                hempy.yaml
+              </a>
+              .
+            </p>
+          </li>
+          <li>
+            <p>
+              Open the secrets editor (top right corner) and paste the contents of
+              <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
+                secrets_hempy.yaml
+              </a>
+              , then update your Wi-Fi credentials and passwords.
+            </p>
+          </li>
+          <li>
+            <p>
+              Click <strong>Install</strong> to compile and upload the firmware. The compiler will download the Hempy
+              component from GitHub automatically. For the first upload to a Pico W, use the USB method described below;
+              later updates can be uploaded over the air (OTA).
+            </p>
+          </li>
+        </ol>
+        <p>
+          More information:
+          <a href="https://esphome.io/guides/getting_started_hassio.html">
+            Home Assistant and ESPHome
+          </a>
+          .
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="freshly-compiled"></span>
+        <h1>
+          <a href="#freshly-compiled">
+          </a>
+          Building ESPHome image
+        </h1>
+        <p>
+          Install Python and ESPHome:
+        </p>
+        <ol>
+          <li>
+            <p>
+              Check if Python is installed:
+            </p>
+          </li>
+        </ol>
+        <p>
+          python --version
+        </p>
+        <p>
+          if not: Install it from the
+          <a href="https://www.python.org/downloads/">
+            Python website
+          </a>
+          , select "Add Python to PATH" and "Run as admin" during the installation, and restart once done.
+        </p>
+        <ol>
+          <li>
+            <p>
+              Check if the Python package manager is installed:
+            </p>
+          </li>
+        </ol>
+        <p>
+          pip --version
+          <br />
+          if not: Verify
+          <a href="https://www.computerhope.com/issues/ch000549.htm">
+            PATH variable
+          </a>
+          exists C:\Users\USERPROFILE\AppData\Local\Programs\Python\Python313\
+        </p>
+        <ol>
+          <li>
+            <p>
+              Install esphome:
+            </p>
+          </li>
+        </ol>
+        <p>
+          pip install esphome
+        </p>
+        <p>
+          Change passwords:
+        </p>
+        <p>
+          Rename
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/HempyStandalone/secrets_hempy.yaml">
+            secrets_hempy.yaml
+          </a>
+          to secrets.yaml (or merge into existing secrets.yaml) and update Wi-Fi SSID,  Wi-Fi password, Encryption key,
+          and OTA passwords.
+        </p>
+        <p>
+          Build image:
+        </p>
+        <ol>
+          <li>
+            <p>
+              In a terminal open the folder where you have downloaded
+              <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone">
+                https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone
+              </a>
+            </p>
+          </li>
+          <li>
+            <p>
+              Compile the esphome image:
+              <br />
+              esphome compile hempy.yaml
+            </p>
+          </li>
+        </ol>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/12-bulding-esphome-image-f3986626.png" />
+        <span></span>
+        <p>
+          Note: By default, the compiler will download the hempy component from the
+          <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/HempyStandalone/components/hempy">
+            Hempy GitHub repository
+          </a>
+          .
+        </p>
+        <p>
+          If you need to modify the watering logic inside __init__.py, hempy.cpp, or hempy.h, you must change the
+          external_components section in hempy.yaml to load the component from a local components folder instead of
+          GitHub.
+        </p>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/13-bulding-esphome-image-ac9b9bd3.png" />
+        <span></span>
+        <span id="uploading-firmware-image-to-pico-w"></span>
+        <h1>
+          <a href="#uploading-firmware-image-to-pico-w">
+          </a>
+          Uploading firmware image to Pico W
+        </h1>
+        <p>
+          The first time uploading you need to:
+        </p>
+        <ol>
+          <li>
+            <p>
+              Connect the Pico W to the PC while holding the Boot Select Button and verify it shows up as a storage
+              device
+            </p>
+          </li>
+          <li>
+            <p>
+              Locate the
+              <a href="esphome_hempy.html#freshly-compiled">
+                freshly compiled
+              </a>
+              firmware.uf2 image under the config\esphome\build\.pioenvs folder
+            </p>
+          </li>
+          <li>
+            <p>
+              Upload firmware.uf2 to the Pico W storage device
+            </p>
+          </li>
+        </ol>
+        <p>
+          Once the esphome firmware is running, you can upload new versions using:
+        </p>
+        <p>
+          esphome upload hempy.yaml
+        </p>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/14-uploading-firmware-image-to-pico-w-52593154.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="query-logs"></span>
+        <h1>
+          <a href="#query-logs">
+          </a>
+          Query logs
+        </h1>
+        <p>
+          You can verify the ESPHome firmware by accessing the logs generated by the Pico W by running the following
+          command:
+        </p>
+        <p>
+          esphome logs hempy.yaml
+        </p>
+        <span></span>
+        <img src="../images/esphome/esphome_hempy/15-query-logs-96369a3c.png" />
+      </section>
+
+    </main>
+  </div>
 </body>
+
 </html>

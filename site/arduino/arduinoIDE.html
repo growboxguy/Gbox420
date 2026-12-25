@@ -1,878 +1,902 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Arduino IDE</title>
-    <link rel="stylesheet" href="../theme.css">
-    <script src="../theme.js"></script>
-</head>
-<body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Arduino IDE</h1>
-            </div>
-            <section>
-       <span></span>
-          <span id="arduino-ide"></span>
-          <h1>
-              <a href="#arduino-ide">
-              </a>
-            Arduino IDE
-          </h1>
-          <p>
-           In this chapter, we will prepare the Arduino Integrated Development Environment for writing C++ code to run on the Arduino board. The Arduino IDE is great for learning the basics of programming an Arduino board and making smaller projects where code size is still manageable on a couple of tabs. This environment is optimal for uploading the
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/Test_Sketches">
-            test sketches included in the GitHub Gbox420 library
-           </a>
-           to verify individual components.
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/01-arduino-ide-bd83b555.png"/>
-       <span></span>
-          <p>
-           The sample steps are based on a Linux operating system, but the basics apply in any environment be it Windows, Mac, or Linux. I have used 64bit Linux Mint 19.2 (Tina), Cinnamon edition in the below steps, but the setup is similar for all platforms. Throughout the setup, I’m going to be assuming every component is installed under the User profile, inside the
-           <strong>
-            Apps folder.
-           </strong>
-           Create the Apps folder using the following command:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux - Terminal
-             </strong>
-             : mkdir
-             <em>
-              $HOME/Apps
-             </em>
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows - Command prompt
-             </strong>
-             : mkdir
-             <em>
-              %userprofile%\Apps
-             </em>
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Path settings
-          </h3>
-       <span></span>
-          <p>
-           <em>
-            PS: Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the full path. This you can get by running:
-           </em>
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :
-             <em>
-              echo $HOME/Apps
-             </em>
-             <em>
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           <em>
-            Expected output:
-           </em>
-           <em>
-            <strong>
-             /home/&lt;USERNAME&gt;/Apps
-            </strong>
-           </em>
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             :
-             <strong>
-             </strong>
-             <em>
-              echo %userprofile%\Apps
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           <em>
-            Expected output:
-           </em>
-           <em>
-            <strong>
-             C:\Users\&lt;USERNAME&gt;\Apps
-            </strong>
-           </em>
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/02-arduino-ide-f1f09b2f.png"/>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/03-arduino-ide-937749d6.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="setup"></span>
-          <h1>
-              <a href="#setup">
-              </a>
-            Setup
-          </h1>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Download Arduino IDE
-          </h3>
-       <span></span>
-          <p>
-           Download the Arduino IDE from:
-           <a href="https://www.arduino.cc/en/Main/Software">
-            https://www.arduino.cc/en/Main/Software
-           </a>
-           , it supports a wide range of operating systems:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               Windows
-              </p>
-             </li>
-             <li>
-              <p>
-               Mac OS X 10.8 Mountain Lion or newer
-              </p>
-             </li>
-             <li>
-              <p>
-               Linux 32 bits
-              </p>
-             </li>
-             <li>
-              <p>
-               Linux 64 bits
-              </p>
-             </li>
-             <li>
-              <p>
-               Linux ARM 32 bits
-              </p>
-             </li>
-             <li>
-              <p>
-               Linux ARM 64 bits
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-          <p>
-           Linux users should download
-           <strong>
-            Linux 64bit
-           </strong>
-           , Windows users the
-           <strong>
-            Windows Installer for Windows XP and up
-           </strong>
-           version. Proceed to extract the source files under the Apps folder:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                Linux
-               </strong>
-               :
-               <em>
-                $HOME/Apps/arduino-X.X.XX
-               </em>
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Windows
-               </strong>
-               :
-               <em>
-                %userprofile%\Apps\arduino-X.X.XX
-               </em>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-          <p>
-           <em>
-            Step by step guides:
-           </em>
-          </p>
-          <ul>
-           <li>
-            <p>
-             <a href="https://www.arduino.cc/en/Guide/Linux#toc7">
-              <em>
-               https://www.arduino.cc/en/Guide/Linux
-              </em>
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://www.arduino.cc/en/Guide/Windows">
-              <em>
-               https://www.arduino.cc/en/Guide/Windows
-              </em>
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://www.arduino.cc/en/Guide/MacOSX">
-              <em>
-               https://www.arduino.cc/en/Guide/MacOSX
-              </em>
-             </a>
-             <em>
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           Commands to extract the downloaded archive and install Arduino IDE on Linux:
-          </p>
-          <p>
-           <em>
-            mkdir $HOME/Apps
-           </em>
-          </p>
-          <p>
-           <em>
-            tar -xf $HOME/Downloads/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt; --directory $HOME/Apps
-           </em>
-          </p>
-          <p>
-           <em>
-            sudo $HOME/Apps/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt;/install.sh
-           </em>
-          </p>
-          <p>
-           Windows users just need to start the arduino-X.X.XX-Windows.exe installer and follow the on-screen steps.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Installation result
-          </h3>
-       <span></span>
-          <p>
-           The result should be an Arduino IDE icon in the Menu and Desktop:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/04-setup-aa2a8425.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="uploading-a-sketch"></span>
-          <h1>
-              <a href="#uploading-a-sketch">
-              </a>
-            Uploading a sketch
-          </h1>
-          <p>
-           Now we are going to set up and test the Arduino IDE by uploading the Blink.ino example on the Mega2560 board:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Open the
-             <strong>
-              Arduino IDE
-             </strong>
-             from the Start Menu.
-            </p>
-           </li>
-           <li>
-            <p>
-             Select
-             <strong>
-              File \ Examples \ 01.Basics \ Blink
-             </strong>
-            </p>
-           </li>
-          </ol>
-          <p>
-           <em>
-            Sample sketches are also available inside the IDE folder:
-           </em>
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                Linux
-               </strong>
-               :
-               <em>
-                $HOME/Apps/arduino-X.X.XX/examples/01.Basics/Blink/Blink.ino
-               </em>
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Windows
-               </strong>
-               :
-               <em>
-                %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\Blink\Blink.ino
-               </em>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Open Blink sketch
-          </h3>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/05-uploading-a-sketch-5fda5fcf.png"/>
-       <span></span>
-          <p>
-           Opening the Blink example sketch
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/06-uploading-a-sketch-3586ee5a.png"/>
-       <span></span>
-          <p>
-           The Blink.ino sketch
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Board and port settings
-          </h3>
-       <span></span>
-          <p>
-           Under the
-           <strong>
-            Tools
-           </strong>
-           tab make the following changes:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Board
-             </strong>
-             : Arduino/Genuino Mega or Mega 2560
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Processor
-             </strong>
-             : ATmega2560 (Mega 2560)
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Programmer
-             </strong>
-             : AVRISP mkII
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Port
-             </strong>
-             : Depending on which USB port is used to connect the board, something like
-             <strong>
-              /dev/ttyUSB*
-             </strong>
-             or
-             <strong>
-              /dev/ttyACM*
-             </strong>
-             on Linux and
-             <strong>
-              COM*
-             </strong>
-             on Windows. If you get multiple ports, run the below commands while the board is disconnected, and then when it is connected:
-            </p>
-           </li>
-          </ul>
-       <span></span>
-          <p>
-           <em>
-            <strong>
-             Finding the port on Linux:
-            </strong>
-           </em>
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <ul>
-               <li>
-                <p>
-                 <em>
-                  ls -l /dev/ttyU*
-                 </em>
-                </p>
-               </li>
-               <li>
-                <p>
-                 <em>
-                  ls -l /dev/ttyA*
-                 </em>
-                </p>
-               </li>
-              </ul>
-             </li>
-            </ul>
-           </li>
-          </ul>
-          <p>
-           Look for the new entry that pops up when the board is connected:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/07-uploading-a-sketch-abc5f294.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Find the serial port
-          </h3>
-       <span></span>
-          <p>
-           <em>
-            <strong>
-             Finding the port on Windows:
-            </strong>
-           </em>
-          </p>
-          <p>
-           Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
-           <strong>
-            COM*
-           </strong>
-           ).
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/08-uploading-a-sketch-e445ff21.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/09-uploading-a-sketch-285c4dc0.png"/>
-       <span></span>
-          <span id="arduino-board-configured"></span>
-          <h2>
-              <a href="#arduino-board-configured">
-              </a>
-            Arduino board configured
-          </h2>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Upload Blink sketch
-          </h3>
-       <span></span>
-          <p>
-           Now try uploading the Blink sketch from
-           <strong>
-            Sketch \ Upload
-           </strong>
-           ( Ctrl + U), if it succeeds the built-in LED on the board should start blinking.
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/10-arduino-board-configured-ef38563a.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="enabling-debugging"></span>
-          <h3>
-              <a href="#enabling-debugging">
-              </a>
-            Enabling debugging
-          </h3>
-          <p>
-           At this point, I highly recommend going to
-           <strong>
-            File \ Preferences
-           </strong>
-           and enabling verbose output and compiler warnings. This will generate a lot more output while the sketch is getting compiled and uploaded that will come in handy in debugging problems and optimizing.
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/11-enabling-debugging-3cc8a823.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Enable debugging
-          </h3>
-       <span></span>
-          <p>
-           Try to upload the sketch again, you should see a
-           <strong>
-            LOT
-           </strong>
-           more information:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/12-enabling-debugging-996d5ce9.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="typical-errors-on-linux"></span>
-          <h3>
-              <a href="#typical-errors-on-linux">
-              </a>
-            Typical errors on Linux
-          </h3>
-       <span></span>
-          <p>
-           <strong>
-            Possible error 1:
-           </strong>
-           If you try to upload the Blink sketch using Sketch\Upload the connection might fail with:
-           <em>
-            <strong>
-             “avrdude: ser_open(): can't open device "/dev/ttyUSB0": Permission denied”.
-            </strong>
-           </em>
-          </p>
-          <p>
-           To fix this open a Terminal window and assign the required permissions (Replace
-           <strong>
-            /deb/ttyUSB0
-           </strong>
-           with the port identified above):
-          </p>
-          <p>
-           <em>
-            sudo usermod -a -G dialout $USER
-           </em>
-          </p>
-          <p>
-           <em>
-            sudo chmod a+rw
-           </em>
-           <em>
-            <strong>
-             /dev/ttyUSB0
-            </strong>
-           </em>
-          </p>
-          <p>
-           <strong>
-            Possible error 2:
-           </strong>
-           Another possible error message when uploading is:
-           <em>
-            <strong>
-             “avrdude: usbdev_open(): did not find any USB device "usb"
-            </strong>
-           </em>
-          </p>
-          <p>
-           This is caused by Arduino IDE ignoring the Port settings. The workaround is to copy the entire upload command from the debug output and change the
-           <strong>
-            -Pusb
-           </strong>
-           parameter to
-           <strong>
-            -P /ttyUSB*
-           </strong>
-           (Where * is the USB port number), then running the command from a Terminal window.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="libraries"></span>
-          <h1>
-              <a href="#libraries">
-              </a>
-            Libraries
-          </h1>
-          <p>
-           The Arduino IDE has a built-in library manager where you can install/update third party libraries. It’s worth checking it out and updating out of date components under
-           <strong>
-            Tools \ Manage Libraries
-           </strong>
-           . More about the libraries:
-           <a href="https://www.arduino.cc/en/guide/libraries">
-            https://www.arduino.cc/en/guide/libraries
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/13-libraries-892dcf3f.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Missing libraries
-          </h3>
-       <span></span>
-          <p>
-           Without the required libraries you will get a “
-           <strong>
-            No such file or directory
-           </strong>
-           ” error in the Arduino IDE when trying to compile (Ctrl + R) code depending on an external library:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/14-libraries-6decc081.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Download project libraries
-          </h3>
-       <span></span>
-          <p>
-           The Gbox420 sketch requires quite a few external packages, so if you are a fresh starter I recommend downloading the entire project from the
-           <a href="https://github.com/growboxguy/Gbox420">
-            Gbox420 GitHub main page
-           </a>
-           , using the
-           <strong>
-            Code
-           </strong>
-           button -
-           <strong>
-            Download ZIP
-           </strong>
-           option. The ZIP file includes all samples and required libraries to get you started.
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/15-libraries-b3bfaecf.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Extract project files
-          </h3>
-       <span></span>
-          <p>
-           Extract the
-           <strong>
-            Gbox420-master folder
-           </strong>
-           from the zip file under the Apps folder created earlier:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :
-             <em>
-              $HOME/Apps/Gbox420-master
-             </em>
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             :
-             <em>
-              %userprofile%\Apps\Gbox420-master
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           Next, we are going to find the default folder where Arduino IDE stores the projects and loads library dependencies. To do this navigate to
-           <strong>
-            File \ Preferences
-           </strong>
-           and view the
-           <strong>
-            Sketchbook location
-           </strong>
-           under the Settings tab. Open this location and copy the content of
-           <strong>
-           </strong>
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/libraries">
-            <strong>
-             https://github.com/growboxguy/Gbox420/tree/master/libraries
-            </strong>
-           </a>
-           <strong>
-           </strong>
-           folder into the sketchbook location
-           <strong>
-            .
-           </strong>
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/16-libraries-fabc8caf.png"/>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/17-libraries-a0338bec.png"/>
-       <span></span>
-          <p>
-           <strong>
-            Note
-           </strong>
-           : If you already have other projects that use 3rd party libraries this can cause duplicate library load attempts, check for conflicting libraries before copying.  This is what you should end up after copying the libraries:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/18-libraries-54101b45.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="serial-monitor"></span>
-          <h1>
-              <a href="#serial-monitor">
-              </a>
-            Serial monitor
-          </h1>
-          <p>
-           Now let’s try to read the serial output from the Arduino board using the Serial Monitor. For this upload the
-           <strong>
-            File \ Examples \ 01.Basics \ ReadAnalogVoltage
-           </strong>
-           sample.
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/19-serial-monitor-8a379509.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Set serial rate
-          </h3>
-       <span></span>
-          <p>
-           Update the Serial rate within the code:
-           <strong>
-            Serial.begin(CARD’S BAUD RATE);
-           </strong>
-           and add a
-           <strong>
-            delay(1000);
-           </strong>
-           to slow down the rate of printing the analog reading result:
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/20-serial-monitor-67290786.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Open serial monitor
-          </h3>
-       <span></span>
-          <p>
-           Upload the sketch from
-           <strong>
-            Sketch \ Upload
-           </strong>
-           (Ctrl + U) then open the Serial Monitor (
-           <strong>
-            Tools\Serial Monitor
-           </strong>
-           or Ctrl + Shift + M). If you see garbage characters getting printed, adjust the baud rate to match your board’s rate. (115200 baud using the sample board)
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/21-serial-monitor-e34b091f.png"/>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/22-serial-monitor-3a4d6db6.png"/>
-       <span></span>
-          <p>
-           If you are not seeing any output double-check the selected port, baud rate both in the sketch Serial.begin() command and in the Serial Monitor window. Make sure multiple applications (like a second Arduino IDE or Visual Studio Code) are not using the Arduino board connection at the same time.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="putty"></span>
-          <h3>
-              <a href="#putty">
-              </a>
-            PuTTY
-          </h3>
-          <p>
-           Alternatively, the Serial output can be monitored using PuTTY, a free application with the ability to save session settings:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Windows:
-             <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">
-              https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             Linux: sudo apt install putty
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Connect with PuTTY
-          </h3>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/23-putty-32674fd5.png"/>
-       <span></span>
-          <p>
-           <strong>
-            Windows
-           </strong>
-           : Connecting to the COM* serial port with PuTTY
-          </p>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/24-putty-e9dde135.png"/>
-       <span></span>
-          <p>
-           <strong>
-            Linux
-           </strong>
-           : Connecting to /dev/ttyUSB* serial port with PuTTY
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            PuTTY gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/arduinoIDE/25-putty-1aca459d.png"/>
-</section>
 
-        </main>
-    </div>
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <title>Gbox420 - Arduino IDE</title>
+   <link rel="stylesheet" href="../theme.css">
+   <script src="../theme.js"></script>
+</head>
+
+<body>
+   <div class="container">
+      <aside class="sidebar">
+         <h2>Gbox420</h2>
+      </aside>
+      <main class="main-content">
+         <div class="header">
+            <h1>Arduino IDE</h1>
+         </div>
+         <section>
+            <span></span>
+            <span id="arduino-ide"></span>
+            <h1>
+               <a href="#arduino-ide">
+               </a>
+               Arduino IDE
+            </h1>
+            <p>
+               In this chapter, we will prepare the Arduino Integrated Development Environment for writing C++ code to
+               run on the Arduino board. The Arduino IDE is great for learning the basics of programming an Arduino
+               board and making smaller projects where code size is still manageable on a couple of tabs. This
+               environment is optimal for uploading the
+               <a href="https://github.com/growboxguy/Gbox420/tree/master/Test_Sketches">
+                  test sketches included in the GitHub Gbox420 library
+               </a>
+               to verify individual components.
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/01-arduino-ide-bd83b555.png" />
+            <span></span>
+            <p>
+               The sample steps are based on a Linux operating system, but the basics apply in any environment be it
+               Windows, Mac, or Linux. I have used 64bit Linux Mint 19.2 (Tina), Cinnamon edition in the below steps,
+               but the setup is similar for all platforms. Throughout the setup, I’m going to be assuming every
+               component is installed under the User profile, inside the
+               <strong>
+                  Apps folder.
+               </strong>
+               Create the Apps folder using the following command:
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <strong>
+                        Linux - Terminal
+                     </strong>
+                     : mkdir
+                     <em>
+                        $HOME/Apps
+                     </em>
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <strong>
+                        Windows - Command prompt
+                     </strong>
+                     : mkdir
+                     <em>
+                        %userprofile%\Apps
+                     </em>
+                  </p>
+               </li>
+            </ul>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Path settings
+            </h3>
+            <span></span>
+            <p>
+               <em>
+                  PS: Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the full
+                  path. This you can get by running:
+               </em>
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <strong>
+                        Linux
+                     </strong>
+                     :
+                     <em>
+                        echo $HOME/Apps
+                     </em>
+                     <em>
+                     </em>
+                  </p>
+               </li>
+            </ul>
+            <p>
+               <em>
+                  Expected output:
+               </em>
+               <em>
+                  <strong>
+                     /home/&lt;USERNAME&gt;/Apps
+                  </strong>
+               </em>
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <strong>
+                        Windows
+                     </strong>
+                     :
+                     <strong>
+                     </strong>
+                     <em>
+                        echo %userprofile%\Apps
+                     </em>
+                  </p>
+               </li>
+            </ul>
+            <p>
+               <em>
+                  Expected output:
+               </em>
+               <em>
+                  <strong>
+                     C:\Users\&lt;USERNAME&gt;\Apps
+                  </strong>
+               </em>
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/02-arduino-ide-f1f09b2f.png" />
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/03-arduino-ide-937749d6.png" />
+         </section>
+         <section>
+            <span></span>
+            <span id="setup"></span>
+            <h1>
+               <a href="#setup">
+               </a>
+               Setup
+            </h1>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Download Arduino IDE
+            </h3>
+            <span></span>
+            <p>
+               Download the Arduino IDE from:
+               <a href="https://www.arduino.cc/en/Main/Software">
+                  https://www.arduino.cc/en/Main/Software
+               </a>
+               , it supports a wide range of operating systems:
+            </p>
+            <ul>
+               <li>
+                  <ul>
+                     <li>
+                        <p>
+                           Windows
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           Mac OS X 10.8 Mountain Lion or newer
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           Linux 32 bits
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           Linux 64 bits
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           Linux ARM 32 bits
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           Linux ARM 64 bits
+                        </p>
+                     </li>
+                  </ul>
+               </li>
+            </ul>
+            <p>
+               Linux users should download
+               <strong>
+                  Linux 64bit
+               </strong>
+               , Windows users the
+               <strong>
+                  Windows Installer for Windows XP and up
+               </strong>
+               version. Proceed to extract the source files under the Apps folder:
+            </p>
+            <ul>
+               <li>
+                  <ul>
+                     <li>
+                        <p>
+                           <strong>
+                              Linux
+                           </strong>
+                           :
+                           <em>
+                              $HOME/Apps/arduino-X.X.XX
+                           </em>
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           <strong>
+                              Windows
+                           </strong>
+                           :
+                           <em>
+                              %userprofile%\Apps\arduino-X.X.XX
+                           </em>
+                        </p>
+                     </li>
+                  </ul>
+               </li>
+            </ul>
+            <p>
+               <em>
+                  Step by step guides:
+               </em>
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <a href="https://www.arduino.cc/en/Guide/Linux#toc7">
+                        <em>
+                           https://www.arduino.cc/en/Guide/Linux
+                        </em>
+                     </a>
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <a href="https://www.arduino.cc/en/Guide/Windows">
+                        <em>
+                           https://www.arduino.cc/en/Guide/Windows
+                        </em>
+                     </a>
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <a href="https://www.arduino.cc/en/Guide/MacOSX">
+                        <em>
+                           https://www.arduino.cc/en/Guide/MacOSX
+                        </em>
+                     </a>
+                     <em>
+                     </em>
+                  </p>
+               </li>
+            </ul>
+            <p>
+               Commands to extract the downloaded archive and install Arduino IDE on Linux:
+            </p>
+            <p>
+               <em>
+                  mkdir $HOME/Apps
+               </em>
+            </p>
+            <p>
+               <em>
+                  tar -xf $HOME/Downloads/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt; --directory $HOME/Apps
+               </em>
+            </p>
+            <p>
+               <em>
+                  sudo $HOME/Apps/arduino-&lt;PRESS TAB TO AUTOCOMPLETE&gt;/install.sh
+               </em>
+            </p>
+            <p>
+               Windows users just need to start the arduino-X.X.XX-Windows.exe installer and follow the on-screen steps.
+            </p>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Installation result
+            </h3>
+            <span></span>
+            <p>
+               The result should be an Arduino IDE icon in the Menu and Desktop:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/04-setup-aa2a8425.png" />
+         </section>
+         <section>
+            <span></span>
+            <span id="uploading-a-sketch"></span>
+            <h1>
+               <a href="#uploading-a-sketch">
+               </a>
+               Uploading a sketch
+            </h1>
+            <p>
+               Now we are going to set up and test the Arduino IDE by uploading the Blink.ino example on the Mega2560
+               board:
+            </p>
+            <ol>
+               <li>
+                  <p>
+                     Open the
+                     <strong>
+                        Arduino IDE
+                     </strong>
+                     from the Start Menu.
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     Select
+                     <strong>
+                        File \ Examples \ 01.Basics \ Blink
+                     </strong>
+                  </p>
+               </li>
+            </ol>
+            <p>
+               <em>
+                  Sample sketches are also available inside the IDE folder:
+               </em>
+            </p>
+            <ul>
+               <li>
+                  <ul>
+                     <li>
+                        <p>
+                           <strong>
+                              Linux
+                           </strong>
+                           :
+                           <em>
+                              $HOME/Apps/arduino-X.X.XX/examples/01.Basics/Blink/Blink.ino
+                           </em>
+                        </p>
+                     </li>
+                     <li>
+                        <p>
+                           <strong>
+                              Windows
+                           </strong>
+                           :
+                           <em>
+                              %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\Blink\Blink.ino
+                           </em>
+                        </p>
+                     </li>
+                  </ul>
+               </li>
+            </ul>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Open Blink sketch
+            </h3>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/05-uploading-a-sketch-5fda5fcf.png" />
+            <span></span>
+            <p>
+               Opening the Blink example sketch
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/06-uploading-a-sketch-3586ee5a.png" />
+            <span></span>
+            <p>
+               The Blink.ino sketch
+            </p>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Board and port settings
+            </h3>
+            <span></span>
+            <p>
+               Under the
+               <strong>
+                  Tools
+               </strong>
+               tab make the following changes:
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <strong>
+                        Board
+                     </strong>
+                     : Arduino/Genuino Mega or Mega 2560
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <strong>
+                        Processor
+                     </strong>
+                     : ATmega2560 (Mega 2560)
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <strong>
+                        Programmer
+                     </strong>
+                     : AVRISP mkII
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <strong>
+                        Port
+                     </strong>
+                     : Depending on which USB port is used to connect the board, something like
+                     <strong>
+                        /dev/ttyUSB*
+                     </strong>
+                     or
+                     <strong>
+                        /dev/ttyACM*
+                     </strong>
+                     on Linux and
+                     <strong>
+                        COM*
+                     </strong>
+                     on Windows. If you get multiple ports, run the below commands while the board is disconnected, and
+                     then when it is connected:
+                  </p>
+               </li>
+            </ul>
+            <span></span>
+            <p>
+               <em>
+                  <strong>
+                     Finding the port on Linux:
+                  </strong>
+               </em>
+            </p>
+            <ul>
+               <li>
+                  <ul>
+                     <li>
+                        <ul>
+                           <li>
+                              <p>
+                                 <em>
+                                    ls -l /dev/ttyU*
+                                 </em>
+                              </p>
+                           </li>
+                           <li>
+                              <p>
+                                 <em>
+                                    ls -l /dev/ttyA*
+                                 </em>
+                              </p>
+                           </li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+            </ul>
+            <p>
+               Look for the new entry that pops up when the board is connected:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/07-uploading-a-sketch-abc5f294.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Find the serial port
+            </h3>
+            <span></span>
+            <p>
+               <em>
+                  <strong>
+                     Finding the port on Windows:
+                  </strong>
+               </em>
+            </p>
+            <p>
+               Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
+               <strong>
+                  COM*
+               </strong>
+               ).
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/08-uploading-a-sketch-e445ff21.png" />
+         </section>
+         <section>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/09-uploading-a-sketch-285c4dc0.png" />
+            <span></span>
+            <span id="arduino-board-configured"></span>
+            <h2>
+               <a href="#arduino-board-configured">
+               </a>
+               Arduino board configured
+            </h2>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Upload Blink sketch
+            </h3>
+            <span></span>
+            <p>
+               Now try uploading the Blink sketch from
+               <strong>
+                  Sketch \ Upload
+               </strong>
+               ( Ctrl + U), if it succeeds the built-in LED on the board should start blinking.
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/10-arduino-board-configured-ef38563a.png" />
+         </section>
+         <section>
+            <span></span>
+            <span id="enabling-debugging"></span>
+            <h3>
+               <a href="#enabling-debugging">
+               </a>
+               Enabling debugging
+            </h3>
+            <p>
+               At this point, I highly recommend going to
+               <strong>
+                  File \ Preferences
+               </strong>
+               and enabling verbose output and compiler warnings. This will generate a lot more output while the sketch
+               is getting compiled and uploaded that will come in handy in debugging problems and optimizing.
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/11-enabling-debugging-3cc8a823.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Enable debugging
+            </h3>
+            <span></span>
+            <p>
+               Try to upload the sketch again, you should see a
+               <strong>
+                  LOT
+               </strong>
+               more information:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/12-enabling-debugging-996d5ce9.png" />
+         </section>
+         <section>
+            <span></span>
+            <span id="typical-errors-on-linux"></span>
+            <h3>
+               <a href="#typical-errors-on-linux">
+               </a>
+               Typical errors on Linux
+            </h3>
+            <span></span>
+            <p>
+               <strong>
+                  Possible error 1:
+               </strong>
+               If you try to upload the Blink sketch using Sketch\Upload the connection might fail with:
+               <em>
+                  <strong>
+                     “avrdude: ser_open(): can't open device "/dev/ttyUSB0": Permission denied”.
+                  </strong>
+               </em>
+            </p>
+            <p>
+               To fix this open a Terminal window and assign the required permissions (Replace
+               <strong>
+                  /deb/ttyUSB0
+               </strong>
+               with the port identified above):
+            </p>
+            <p>
+               <em>
+                  sudo usermod -a -G dialout $USER
+               </em>
+            </p>
+            <p>
+               <em>
+                  sudo chmod a+rw
+               </em>
+               <em>
+                  <strong>
+                     /dev/ttyUSB0
+                  </strong>
+               </em>
+            </p>
+            <p>
+               <strong>
+                  Possible error 2:
+               </strong>
+               Another possible error message when uploading is:
+               <em>
+                  <strong>
+                     “avrdude: usbdev_open(): did not find any USB device "usb"
+                  </strong>
+               </em>
+            </p>
+            <p>
+               This is caused by Arduino IDE ignoring the Port settings. The workaround is to copy the entire upload
+               command from the debug output and change the
+               <strong>
+                  -Pusb
+               </strong>
+               parameter to
+               <strong>
+                  -P /ttyUSB*
+               </strong>
+               (Where * is the USB port number), then running the command from a Terminal window.
+            </p>
+         </section>
+         <section>
+            <span></span>
+            <span id="libraries"></span>
+            <h1>
+               <a href="#libraries">
+               </a>
+               Libraries
+            </h1>
+            <p>
+               The Arduino IDE has a built-in library manager where you can install/update third party libraries. It’s
+               worth checking it out and updating out of date components under
+               <strong>
+                  Tools \ Manage Libraries
+               </strong>
+               . More about the libraries:
+               <a href="https://www.arduino.cc/en/guide/libraries">
+                  https://www.arduino.cc/en/guide/libraries
+               </a>
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/13-libraries-892dcf3f.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Missing libraries
+            </h3>
+            <span></span>
+            <p>
+               Without the required libraries you will get a “
+               <strong>
+                  No such file or directory
+               </strong>
+               ” error in the Arduino IDE when trying to compile (Ctrl + R) code depending on an external library:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/14-libraries-6decc081.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Download project libraries
+            </h3>
+            <span></span>
+            <p>
+               The Gbox420 sketch requires quite a few external packages, so if you are a fresh starter I recommend
+               downloading the entire project from the
+               <a href="https://github.com/growboxguy/Gbox420">
+                  Gbox420 GitHub main page
+               </a>
+               , using the
+               <strong>
+                  Code
+               </strong>
+               button -
+               <strong>
+                  Download ZIP
+               </strong>
+               option. The ZIP file includes all samples and required libraries to get you started.
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/15-libraries-b3bfaecf.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Extract project files
+            </h3>
+            <span></span>
+            <p>
+               Extract the
+               <strong>
+                  Gbox420-master folder
+               </strong>
+               from the zip file under the Apps folder created earlier:
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     <strong>
+                        Linux
+                     </strong>
+                     :
+                     <em>
+                        $HOME/Apps/Gbox420-master
+                     </em>
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     <strong>
+                        Windows
+                     </strong>
+                     :
+                     <em>
+                        %userprofile%\Apps\Gbox420-master
+                     </em>
+                  </p>
+               </li>
+            </ul>
+            <p>
+               Next, we are going to find the default folder where Arduino IDE stores the projects and loads library
+               dependencies. To do this navigate to
+               <strong>
+                  File \ Preferences
+               </strong>
+               and view the
+               <strong>
+                  Sketchbook location
+               </strong>
+               under the Settings tab. Open this location and copy the content of
+               <strong>
+               </strong>
+               <a href="https://github.com/growboxguy/Gbox420/tree/master/libraries">
+                  <strong>
+                     https://github.com/growboxguy/Gbox420/tree/master/libraries
+                  </strong>
+               </a>
+               <strong>
+               </strong>
+               folder into the sketchbook location
+               <strong>
+                  .
+               </strong>
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/16-libraries-fabc8caf.png" />
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/17-libraries-a0338bec.png" />
+            <span></span>
+            <p>
+               <strong>
+                  Note
+               </strong>
+               : If you already have other projects that use 3rd party libraries this can cause duplicate library load
+               attempts, check for conflicting libraries before copying. This is what you should end up after copying
+               the libraries:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/18-libraries-54101b45.png" />
+         </section>
+         <section>
+            <span></span>
+            <span id="serial-monitor"></span>
+            <h1>
+               <a href="#serial-monitor">
+               </a>
+               Serial monitor
+            </h1>
+            <p>
+               Now let’s try to read the serial output from the Arduino board using the Serial Monitor. For this upload
+               the
+               <strong>
+                  File \ Examples \ 01.Basics \ ReadAnalogVoltage
+               </strong>
+               sample.
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/19-serial-monitor-8a379509.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Set serial rate
+            </h3>
+            <span></span>
+            <p>
+               Update the Serial rate within the code:
+               <strong>
+                  Serial.begin(CARD’S BAUD RATE);
+               </strong>
+               and add a
+               <strong>
+                  delay(1000);
+               </strong>
+               to slow down the rate of printing the analog reading result:
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/20-serial-monitor-67290786.png" />
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Open serial monitor
+            </h3>
+            <span></span>
+            <p>
+               Upload the sketch from
+               <strong>
+                  Sketch \ Upload
+               </strong>
+               (Ctrl + U) then open the Serial Monitor (
+               <strong>
+                  Tools\Serial Monitor
+               </strong>
+               or Ctrl + Shift + M). If you see garbage characters getting printed, adjust the baud rate to match your
+               board’s rate. (115200 baud using the sample board)
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/21-serial-monitor-e34b091f.png" />
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/22-serial-monitor-3a4d6db6.png" />
+            <span></span>
+            <p>
+               If you are not seeing any output double-check the selected port, baud rate both in the sketch
+               Serial.begin() command and in the Serial Monitor window. Make sure multiple applications (like a second
+               Arduino IDE or Visual Studio Code) are not using the Arduino board connection at the same time.
+            </p>
+         </section>
+         <section>
+            <span></span>
+            <span id="putty"></span>
+            <h3>
+               <a href="#putty">
+               </a>
+               PuTTY
+            </h3>
+            <p>
+               Alternatively, the Serial output can be monitored using PuTTY, a free application with the ability to
+               save session settings:
+            </p>
+            <ul>
+               <li>
+                  <p>
+                     Windows:
+                     <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">
+                        https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+                     </a>
+                  </p>
+               </li>
+               <li>
+                  <p>
+                     Linux: sudo apt install putty
+                  </p>
+               </li>
+            </ul>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               Connect with PuTTY
+            </h3>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/23-putty-32674fd5.png" />
+            <span></span>
+            <p>
+               <strong>
+                  Windows
+               </strong>
+               : Connecting to the COM* serial port with PuTTY
+            </p>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/24-putty-e9dde135.png" />
+            <span></span>
+            <p>
+               <strong>
+                  Linux
+               </strong>
+               : Connecting to /dev/ttyUSB* serial port with PuTTY
+            </p>
+         </section>
+         <section>
+            <h3 class="toc-exclude">
+               PuTTY gallery
+            </h3>
+            <span></span>
+            <img src="../images/arduino/arduinoIDE/25-putty-1aca459d.png" />
+         </section>
+
+      </main>
+   </div>
 </body>
+
 </html>

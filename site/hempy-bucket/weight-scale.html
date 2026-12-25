@@ -1,553 +1,589 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Weight scale</title>
-    <link rel="stylesheet" href="../theme.css">
-    <script src="../theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gbox420 - Weight scale</title>
+  <link rel="stylesheet" href="../theme.css">
+  <script src="../theme.js"></script>
 </head>
+
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Weight scale</h1>
-            </div>
-            <section>
-       <span></span>
-          <span id="weight-scale"></span>
-          <h1>
-              <a href="#weight-scale">
-              </a>
-            Weight scale
-          </h1>
-          <p>
-           In this chapter, we build a 25 kg / 55 lbs rated weight scale to monitor the weight of a Hempy bucket. The scale is made out of two 35 cm / 14 inch round cutting boards with a full-bridge load cell sandwiched between them. The cutting boards have several layers of lacquer for waterproofing and anti-slip stickers on both sides to keep the bucket stable. The scale connects to the Hempy module with a 4-pin waterproof connector.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/01-weight-scale-96daa0cb.png"/>
-       <span></span>
-          <span id="this-component-is-replaced-by-the-weight-platform"></span>
-          <h2>
-              <a href="#this-component-is-replaced-by-the-weight-platform">
-              </a>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Gbox420</h2>
+    </aside>
+    <main class="main-content">
+      <div class="header">
+        <h1>Weight scale</h1>
+      </div>
+      <section>
+        <span></span>
+        <span id="weight-scale"></span>
+        <h1>
+          <a href="#weight-scale">
+          </a>
+          Weight scale
+        </h1>
+        <p>
+          In this chapter, we build a 25 kg / 55 lbs rated weight scale to monitor the weight of a Hempy bucket. The
+          scale is made out of two 35 cm / 14 inch round cutting boards with a full-bridge load cell sandwiched between
+          them. The cutting boards have several layers of lacquer for waterproofing and anti-slip stickers on both sides
+          to keep the bucket stable. The scale connects to the Hempy module with a 4-pin waterproof connector.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/01-weight-scale-96daa0cb.png" />
+        <span></span>
+        <span id="this-component-is-replaced-by-the-weight-platform"></span>
+        <h2>
+          <a href="#this-component-is-replaced-by-the-weight-platform">
+          </a>
 
-            <a href="weight-platform.html">Replaced by weight platform</a>
-          </h2>
-          <p>
-           The weight scale is still compatible with the Hempy module, but the weight platform has double the load capacity and is easier to build.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/02-this-component-is-replaced-by-the-weight-platform-71b79fdf.jpg"/>
-       <span></span>
-          <span id="weight-sensors-with-the-hempy-module"></span>
-          <h2>
-              <a href="#weight-sensors-with-the-hempy-module">
-              </a>
-            Weight sensors and Hempy module
-          </h2>
-          <p>
-           One Hempy module supports two Hempy buckets
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/03-weight-sensors-with-the-hempy-module-110caca0.jpg"/>
-       <span></span>
-          <span id="waterproof-lacquer-finishing"></span>
-          <h2>
-              <a href="#waterproof-lacquer-finishing">
-              </a>
-            Waterproof lacquer finishing
-          </h2>
-          <p>
-           Five layers of lacquer and anti-slip pads
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/04-waterproof-lacquer-finishing-5b9bd3e9.jpg"/>
-       <span></span>
-          <span id="top-view"></span>
-          <h2>
-              <a href="#top-view">
-              </a>
-            Top view
-          </h2>
-          <p>
-           Anti-slip pad at center, two countersunk screws holding the load cell (under the pad)
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/05-top-view-9661948b.jpg"/>
-       <span></span>
-          <span id="bottom-view"></span>
-          <h2>
-              <a href="#bottom-view">
-              </a>
-            Bottom view
-          </h2>
-          <p>
-           Three anti-slip pads, two countersunk screws for holding the load cell
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/06-bottom-view-cab2217e.png"/>
-       <span></span>
-          <span id="side-view"></span>
-          <h2>
-              <a href="#side-view">
-              </a>
-            Side view
-          </h2>
-          <p>
-           Load cell mounted with 2 x 2 screws and 3 mm thick washers.
-           <br/>
-           The 4-pin waterproof connector is held in place with two screws, two washers and two zip ties
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/07-side-view-81c79d38.png"/>
-       <span></span>
-          <span id="hx711-weight-cell"></span>
-          <h2>
-              <a href="#hx711-weight-cell">
-              </a>
-            HX711 + weight cell
-          </h2>
-          <small>
-           Rated to 20kb / 45lbs
-           <br/>
-           Requires soldering!
-          </small>
-          <br/>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=bd17c831be9f3c5df3d8992dd250a798&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=hx711%2020kg">
+          <a href="weight-platform.html">Replaced by weight platform</a>
+        </h2>
+        <p>
+          The weight scale is still compatible with the Hempy module, but the weight platform has double the load
+          capacity and is easier to build.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img
+          src="../images/hempy-bucket/weight-scale/02-this-component-is-replaced-by-the-weight-platform-71b79fdf.jpg" />
+        <span></span>
+        <span id="weight-sensors-with-the-hempy-module"></span>
+        <h2>
+          <a href="#weight-sensors-with-the-hempy-module">
+          </a>
+          Weight sensors and Hempy module
+        </h2>
+        <p>
+          One Hempy module supports two Hempy buckets
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/03-weight-sensors-with-the-hempy-module-110caca0.jpg" />
+        <span></span>
+        <span id="waterproof-lacquer-finishing"></span>
+        <h2>
+          <a href="#waterproof-lacquer-finishing">
+          </a>
+          Waterproof lacquer finishing
+        </h2>
+        <p>
+          Five layers of lacquer and anti-slip pads
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/04-waterproof-lacquer-finishing-5b9bd3e9.jpg" />
+        <span></span>
+        <span id="top-view"></span>
+        <h2>
+          <a href="#top-view">
+          </a>
+          Top view
+        </h2>
+        <p>
+          Anti-slip pad at center, two countersunk screws holding the load cell (under the pad)
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/05-top-view-9661948b.jpg" />
+        <span></span>
+        <span id="bottom-view"></span>
+        <h2>
+          <a href="#bottom-view">
+          </a>
+          Bottom view
+        </h2>
+        <p>
+          Three anti-slip pads, two countersunk screws for holding the load cell
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/06-bottom-view-cab2217e.png" />
+        <span></span>
+        <span id="side-view"></span>
+        <h2>
+          <a href="#side-view">
+          </a>
+          Side view
+        </h2>
+        <p>
+          Load cell mounted with 2 x 2 screws and 3 mm thick washers.
+          <br />
+          The 4-pin waterproof connector is held in place with two screws, two washers and two zip ties
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/07-side-view-81c79d38.png" />
+        <span></span>
+        <span id="hx711-weight-cell"></span>
+        <h2>
+          <a href="#hx711-weight-cell">
+          </a>
+          HX711 + weight cell
+        </h2>
+        <small>
+          Rated to 20kb / 45lbs
+          <br />
+          Requires soldering!
+        </small>
+        <br />
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=bd17c831be9f3c5df3d8992dd250a798&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=hx711%2020kg">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=f340f3adcd7f36f8cdee98953099ffb4&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=hx711%2020kg">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=f340f3adcd7f36f8cdee98953099ffb4&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=hx711%2020kg">
             Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/08-hx711-weight-cell-3ed06844.jpg"/>
-       <span></span>
-          <span id="heat-shrink-tube"></span>
-          <h2>
-              <a href="#heat-shrink-tube">
-              </a>
-            Heat shrink tube
-          </h2>
-          <br/>
-          <br/>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=901b0258a7922591ca5d8645176e26d4&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/08-hx711-weight-cell-3ed06844.jpg" />
+        <span></span>
+        <span id="heat-shrink-tube"></span>
+        <h2>
+          <a href="#heat-shrink-tube">
+          </a>
+          Heat shrink tube
+        </h2>
+        <br />
+        <br />
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=901b0258a7922591ca5d8645176e26d4&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e82078b46c8d5547877827e95dc263d2&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e82078b46c8d5547877827e95dc263d2&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=Heat%20Shrink%20Tube">
             Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/09-heat-shrink-tube-f7492e57.jpg"/>
-       <span></span>
-          <span id="section-4pin-waterproof-connector"></span>
-          <h2>
-              <a href="#section-4pin-waterproof-connector">
-              </a>
-            4-pin waterproof connector
-          </h2>
-          <br/>
-          <br/>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/Waterproof-Connector-connector%EF%BC%8Crgb-Cable%EF%BC%8Cled-waterproof/dp/B07KK9J6VC/ref=as_li_ss_tl?dchild=1&amp;keywords=4+pin+waterproof&amp;qid=1607544410&amp;sr=8-6&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=049a4ab1a5af77b62a52dfbf7eebcf24&amp;language=en_US">
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/09-heat-shrink-tube-f7492e57.jpg" />
+        <span></span>
+        <span id="section-4pin-waterproof-connector"></span>
+        <h2>
+          <a href="#section-4pin-waterproof-connector">
+          </a>
+          4-pin waterproof connector
+        </h2>
+        <br />
+        <br />
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/Waterproof-Connector-connector%EF%BC%8Crgb-Cable%EF%BC%8Cled-waterproof/dp/B07KK9J6VC/ref=as_li_ss_tl?dchild=1&amp;keywords=4+pin+waterproof&amp;qid=1607544410&amp;sr=8-6&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=049a4ab1a5af77b62a52dfbf7eebcf24&amp;language=en_US">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9e6a75ce520f32cb3b35d9ec9b4d07b3&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=4%20pin%20waterproof">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9e6a75ce520f32cb3b35d9ec9b4d07b3&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=4%20pin%20waterproof">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="measurements"></span>
-          <h3>
-              <a href="#measurements">
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="measurements"></span>
+        <h3>
+          <a href="#measurements">
+          </a>
+          Measurements
+        </h3>
+        <p>
+          As the first step, you need to measure the distances between the load cell mounting points. This will be
+          needed to determine the 2 x 2 drill points on the boards. The 25 kg / 55 lbs load cell used for this build
+          needs two 5 mm / 3/16-inch holes on the bottom side and two 4 mm / 1/8-inch holes on the top. On both sides,
+          the holes should be 20 mm and 35 mm from the center point of the board.
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/10-measurements-9f0169c7.png" />
+        <span></span>
+        <span id="section-25kg-55lbs-load-cell-measurements-metric"></span>
+        <h2>
+          <a href="#section-25kg-55lbs-load-cell-measurements-metric">
+          </a>
+          Load cell measurements
+        </h2>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/11-25kg-55lbs-load-cell-measurements-metric-e7496006.png" />
+        <span></span>
+        <span id="top-board-load-cell-mounting-points"></span>
+        <h2>
+          <a href="#top-board-load-cell-mounting-points">
+          </a>
+          Top board mounting points
+        </h2>
+        <p>
+          Two 4 mm diameter holes, 20 mm and 35 mm from the center
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/12-top-board-load-cell-mounting-points-f0ed5e9a.png" />
+        <span></span>
+        <span id="bottom-board-load-cell-mounting-points"></span>
+        <h2>
+          <a href="#bottom-board-load-cell-mounting-points">
+          </a>
+          Bottom board mounting points
+        </h2>
+        <p>
+          Two 5 mm diameter holes, 20 mm and 35 mm from the center
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="drilling-order-for-slightly-asymmetrical-boards"></span>
+        <h3>
+          <a href="#drilling-order-for-slightly-asymmetrical-boards">
+          </a>
+          Drilling order
+        </h3>
+        <p>
+          Cutting boards are not always perfectly round; simply measuring and drilling the load cell mounting holes
+          could result in misaligned  top and bottom boards. This process will help to counteract this problem:
+        </p>
+        <ol>
+          <li>
+            <p>
+              F
+              <a href="https://youtu.be/UdvPYzKypwc">
+                inding the center point
               </a>
-            Measurements
-          </h3>
-          <p>
-           As the first step, you need to measure the distances between the load cell mounting points. This will be needed to determine the 2 x 2 drill points on the boards. The 25 kg / 55 lbs load cell used for this build needs two 5 mm / 3/16-inch holes on the bottom side and two 4 mm / 1/8-inch holes on the top. On both sides, the holes should be 20 mm and 35 mm from the center point of the board.
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/10-measurements-9f0169c7.png"/>
-       <span></span>
-          <span id="section-25kg-55lbs-load-cell-measurements-metric"></span>
-          <h2>
-              <a href="#section-25kg-55lbs-load-cell-measurements-metric">
-              </a>
-            Load cell measurements
-          </h2>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/11-25kg-55lbs-load-cell-measurements-metric-e7496006.png"/>
-       <span></span>
-          <span id="top-board-load-cell-mounting-points"></span>
-          <h2>
-              <a href="#top-board-load-cell-mounting-points">
-              </a>
-            Top board mounting points
-          </h2>
-          <p>
-           Two 4 mm diameter holes, 20 mm and 35 mm from the center
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/12-top-board-load-cell-mounting-points-f0ed5e9a.png"/>
-       <span></span>
-          <span id="bottom-board-load-cell-mounting-points"></span>
-          <h2>
-              <a href="#bottom-board-load-cell-mounting-points">
-              </a>
-            Bottom board mounting points
-          </h2>
-          <p>
-           Two 5 mm diameter holes, 20 mm and 35 mm from the center
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="drilling-order-for-slightly-asymmetrical-boards"></span>
-          <h3>
-              <a href="#drilling-order-for-slightly-asymmetrical-boards">
-              </a>
-            Drilling order
-          </h3>
-          <p>
-           Cutting boards are not always perfectly round; simply measuring and drilling the load cell mounting holes could result in misaligned  top and bottom boards. This process will help to counteract this problem:
-          </p>
-          <ol>
-           <li>
-            <p>
-             F
-             <a href="https://youtu.be/UdvPYzKypwc">
-              inding the center point
-             </a>
-             of both boards
+              of both boards
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Measure out 20 mm and 35 mm from the center in one direction on the top board
+              Measure out 20 mm and 35 mm from the center in one direction on the top board
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Drill both 4 mm holes on the top board
+              Drill both 4 mm holes on the top board
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Temporarily attach the top board to the load cell with two screws
+              Temporarily attach the top board to the load cell with two screws
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             On the bottom side, measure and drill the 5 mm diameter hole 20 mm from the center
+              On the bottom side, measure and drill the 5 mm diameter hole 20 mm from the center
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Temporarily attach the top board to the load cell with one screw
+              Temporarily attach the top board to the load cell with one screw
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Align the top and bottom boards and tightly fasten the single screw holding the bottom board
+              Align the top and bottom boards and tightly fasten the single screw holding the bottom board
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Remove the two screws holding the top board to expose the load cell
+              Remove the two screws holding the top board to expose the load cell
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Mark the spot for the second hole using a small diameter drill bit (4 mm bit should fit the load cell's screw hole) and lightly tap it with a hammer to leave a mark in the wood
+              Mark the spot for the second hole using a small diameter drill bit (4 mm bit should fit the load cell's
+              screw hole) and lightly tap it with a hammer to leave a mark in the wood
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Remove the screw holding the bottom part and remove the load cell
+              Remove the screw holding the bottom part and remove the load cell
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Drill the 5 mm hole on the bottom board where you left the mark at step 9
+              Drill the 5 mm hole on the bottom board where you left the mark at step 9
             </p>
-           </li>
-          </ol>
-</section>
-<section>
-       <span></span>
-          <span id="applying-lacquer"></span>
-          <h3>
-              <a href="#applying-lacquer">
-              </a>
-            Applying lacquer
-          </h3>
-          <p>
-           The cutting boards are waterproofed using lacquer finish. Before applying the lacquer, make sure the boards have a smooth surface. Cutting boards are usually sanded so you can skip this step if the boards feel smooth to the touch. If not, sand them down and remove the dust with a vacuum cleaner / lint-free rag. Once the boards are clean, apply five layers of spray-on lacquer and let the boards dry for 30 minutes between each layer. Before applying the final fifth layer lightly sand the board using fine 300–500 grit sandpaper. For a quick 3 minute overview check out
-           <a href="https://youtu.be/CyVPkqrNph0">
+          </li>
+        </ol>
+      </section>
+      <section>
+        <span></span>
+        <span id="applying-lacquer"></span>
+        <h3>
+          <a href="#applying-lacquer">
+          </a>
+          Applying lacquer
+        </h3>
+        <p>
+          The cutting boards are waterproofed using lacquer finish. Before applying the lacquer, make sure the boards
+          have a smooth surface. Cutting boards are usually sanded so you can skip this step if the boards feel smooth
+          to the touch. If not, sand them down and remove the dust with a vacuum cleaner / lint-free rag. Once the
+          boards are clean, apply five layers of spray-on lacquer and let the boards dry for 30 minutes between each
+          layer. Before applying the final fifth layer lightly sand the board using fine 300–500 grit sandpaper. For a
+          quick 3 minute overview check out
+          <a href="https://youtu.be/CyVPkqrNph0">
             Steve Ramsey's video on using spray lacquer
-           </a>
-           .
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Lacquer video
-          </h3>
-       <span></span>
-            <iframe allowfullscreen="" src="https://www.youtube.com/embed/CyVPkqrNph0?embed_config=%7B%22enc%22:%22AR6je-laBIrJVQf5D7RruXjUUyWXCQGAHqGmx0c4CbfU6_HkG32-ht_XYwTM2m-xt7U5vsGGhKWQP5jmI6eXqGi6myIlPiPPtf1Pb3LC4whHrMyfqi8-5pdBZ-i4lKoqQu1R_hVpz5Vvtzd2heicmwhQqToPGtQO3GvZtEIjsMurKDSlqQo9BU1HR-G2ICk_KtNtCj5HHNQTr7nIYJCIG0u-rYLxnX6hZ2V3wn8-egG_m94baC4MstWXSfQ0Hnava4pufBJQCXLTnDC_A7phuHuA1n39PznmfkEGOFvAEgPb0SwEiojXD83e4-3CUqdyCIUyaEHPar0xC432citvm5GlTp-2g9PchmUk0o9SUPrNIw%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
-            </iframe>
-</section>
-<section>
-       <span></span>
-          <p>
-           PS: I used a brush to apply the lacquer and it turned out to be a pain. It kept leaving marks/bristles in the fresh lacquer layer, and I had to wrap the brush in a rag doused in paint thinner to keep it from drying out while the layers dried.  I highly recommend using the spray-can form of lacquer instead and spraying it in a well-ventilated room.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/13-applying-lacquer-75fcbdc8.jpg"/>
-       <span></span>
-          <span id="preparation-sanding"></span>
-          <h2>
-              <a href="#preparation-sanding">
-              </a>
-            Preparation - Sanding
-          </h2>
-          <p>
-           Use 120–200 grit paper if the surface feels rough to the touch.
-           <br/>
-           Once done, remove all dust from the surface
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/14-preparation-sanding-275fea84.jpg"/>
-       <span></span>
-          <span id="before-the-final-layer-500-grit-fine-sanding"></span>
-          <h2>
-              <a href="#before-the-final-layer-500-grit-fine-sanding">
-              </a>
-            Final fine sanding
-          </h2>
-          <p>
-           Lightly sand the boards to get a smooth finish
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/15-before-the-final-layer-500-grit-fine-sanding-e80a85e6.jpg"/>
-       <span></span>
-          <span id="first-layer-of-lacquer-applied"></span>
-          <h2>
-              <a href="#first-layer-of-lacquer-applied">
-              </a>
-            First layer of lacquer applied
-          </h2>
-          <p>
-           Lacquer will darken the wood instantly; apply it in an even layer and let it dry for 30 minutes between layers
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/16-first-layer-of-lacquer-applied-10837bcd.png"/>
-       <span></span>
-          <span id="lacquer-finished-waterproof-boards"></span>
-          <h2>
-              <a href="#lacquer-finished-waterproof-boards">
-              </a>
-            Lacquer finished waterproof boards
-          </h2>
-          <p>
-           After applying five layers, the boards are ready for assembly
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="wiring-the-load-cell"></span>
-          <h3>
-              <a href="#wiring-the-load-cell">
-              </a>
-            Wiring the load cell
-          </h3>
-          <p>
-           A load cell has 4 wires:
-          </p>
-          <ul>
-           <li>
+          </a>
+          .
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Lacquer video
+        </h3>
+        <span></span>
+        <iframe allowfullscreen=""
+          src="https://www.youtube.com/embed/CyVPkqrNph0?embed_config=%7B%22enc%22:%22AR6je-laBIrJVQf5D7RruXjUUyWXCQGAHqGmx0c4CbfU6_HkG32-ht_XYwTM2m-xt7U5vsGGhKWQP5jmI6eXqGi6myIlPiPPtf1Pb3LC4whHrMyfqi8-5pdBZ-i4lKoqQu1R_hVpz5Vvtzd2heicmwhQqToPGtQO3GvZtEIjsMurKDSlqQo9BU1HR-G2ICk_KtNtCj5HHNQTr7nIYJCIG0u-rYLxnX6hZ2V3wn8-egG_m94baC4MstWXSfQ0Hnava4pufBJQCXLTnDC_A7phuHuA1n39PznmfkEGOFvAEgPb0SwEiojXD83e4-3CUqdyCIUyaEHPar0xC432citvm5GlTp-2g9PchmUk0o9SUPrNIw%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+        </iframe>
+      </section>
+      <section>
+        <span></span>
+        <p>
+          PS: I used a brush to apply the lacquer and it turned out to be a pain. It kept leaving marks/bristles in the
+          fresh lacquer layer, and I had to wrap the brush in a rag doused in paint thinner to keep it from drying out
+          while the layers dried.  I highly recommend using the spray-can form of lacquer instead and spraying it in a
+          well-ventilated room.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/13-applying-lacquer-75fcbdc8.jpg" />
+        <span></span>
+        <span id="preparation-sanding"></span>
+        <h2>
+          <a href="#preparation-sanding">
+          </a>
+          Preparation - Sanding
+        </h2>
+        <p>
+          Use 120–200 grit paper if the surface feels rough to the touch.
+          <br />
+          Once done, remove all dust from the surface
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/14-preparation-sanding-275fea84.jpg" />
+        <span></span>
+        <span id="before-the-final-layer-500-grit-fine-sanding"></span>
+        <h2>
+          <a href="#before-the-final-layer-500-grit-fine-sanding">
+          </a>
+          Final fine sanding
+        </h2>
+        <p>
+          Lightly sand the boards to get a smooth finish
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/15-before-the-final-layer-500-grit-fine-sanding-e80a85e6.jpg" />
+        <span></span>
+        <span id="first-layer-of-lacquer-applied"></span>
+        <h2>
+          <a href="#first-layer-of-lacquer-applied">
+          </a>
+          First layer of lacquer applied
+        </h2>
+        <p>
+          Lacquer will darken the wood instantly; apply it in an even layer and let it dry for 30 minutes between layers
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/16-first-layer-of-lacquer-applied-10837bcd.png" />
+        <span></span>
+        <span id="lacquer-finished-waterproof-boards"></span>
+        <h2>
+          <a href="#lacquer-finished-waterproof-boards">
+          </a>
+          Lacquer finished waterproof boards
+        </h2>
+        <p>
+          After applying five layers, the boards are ready for assembly
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="wiring-the-load-cell"></span>
+        <h3>
+          <a href="#wiring-the-load-cell">
+          </a>
+          Wiring the load cell
+        </h3>
+        <p>
+          A load cell has 4 wires:
+        </p>
+        <ul>
+          <li>
             <p>
-             Red: Excitation +, connected to E+ pin on the HX711 load cell amplifier
+              Red: Excitation +, connected to E+ pin on the HX711 load cell amplifier
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Black: Excitation -, connected to E- pin on the HX711 load cell amplifier
+              Black: Excitation -, connected to E- pin on the HX711 load cell amplifier
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Gray: Signal -, connected to A- pin on the HX711 load cell amplifier
+              Gray: Signal -, connected to A- pin on the HX711 load cell amplifier
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Green: Signal +, connected to A+ pin on the HX711 load cell amplifier
-             <br/>
-             <br/>
+              Green: Signal +, connected to A+ pin on the HX711 load cell amplifier
+              <br />
+              <br />
             </p>
-           </li>
-          </ul>
-          <p>
-           At this point just connect the load cell to one side of the 4-pin connector using a soldering iron and shrink tube insulation, and note down which color wire from the load cell is connected to which wire in the connector.
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/17-wiring-the-load-cell-f0aeae43.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="assembly"></span>
-          <h3>
-              <a href="#assembly">
-              </a>
-            Assembly
-          </h3>
-          <p>
-           After the lacquer finish is dry, it is time to assemble the weight platforms. For this, you will need:
-          </p>
-          <ul>
-           <li>
+          </li>
+        </ul>
+        <p>
+          At this point just connect the load cell to one side of the 4-pin connector using a soldering iron and shrink
+          tube insulation, and note down which color wire from the load cell is connected to which wire in the
+          connector.
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/17-wiring-the-load-cell-f0aeae43.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="assembly"></span>
+        <h3>
+          <a href="#assembly">
+          </a>
+          Assembly
+        </h3>
+        <p>
+          After the lacquer finish is dry, it is time to assemble the weight platforms. For this, you will need:
+        </p>
+        <ul>
+          <li>
             <p>
-             2 pcs - 20 mm internal diameter washers, 3 mm thick
+              2 pcs - 20 mm internal diameter washers, 3 mm thick
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             2 pcs - M4 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk into the board)
-             <br/>
-             In the sample build this is:  15 + 3 + 13 - 2mm  , meaning a 30mm screw is ideal. The screw should not touch the board on the other side as that prevents the load cell from  flexing. The head of the screw will be countersunk into the board.
+              2 pcs - M4 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk
+              into the board)
+              <br />
+              In the sample build this is:  15 + 3 + 13 - 2mm  , meaning a 30mm screw is ideal. The screw should not
+              touch the board on the other side as that prevents the load cell from flexing. The head of the screw will
+              be countersunk into the board.
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             2 pcs - M5 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk into the board)
+              2 pcs - M5 screws, length equal to the board + washer + load cell thickness - screw head size (countersunk
+              into the board)
             </p>
-           </li>
-          </ul>
-          <p>
-           The washers are installed on both sides of the load cell to keep them from touching the boards and allow the load cell to flex.
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/18-assembly-a0d521b2.png"/>
-       <span></span>
-          <span id="washer-placed-on-the-top-and-bottom-side-of-the-load-cell"></span>
-          <h2>
-              <a href="#washer-placed-on-the-top-and-bottom-side-of-the-load-cell">
-              </a>
-            Load cell washers
-          </h2>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/19-washer-placed-on-the-top-and-bottom-side-of-the-load-cell-5439d95a.png"/>
-       <span></span>
-          <span id="parts-for-the-assembly"></span>
-          <h2>
-              <a href="#parts-for-the-assembly">
-              </a>
-            Parts for the assembly
-          </h2>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/20-parts-for-the-assembly-e5b2b7a9.jpg"/>
-       <span></span>
-          <span id="mounting-the-load-cell-bottom-side"></span>
-          <h2>
-              <a href="#mounting-the-load-cell-bottom-side">
-              </a>
-            Mount load cell: bottom
-          </h2>
-          <p>
-           The 4-pin connector is secured to the board using two screws with a washer and zip tie.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/21-mounting-the-load-cell-bottom-side-4decabe7.jpg"/>
-       <span></span>
-          <span id="mounting-the-load-cell-top-side"></span>
-          <h2>
-              <a href="#mounting-the-load-cell-top-side">
-              </a>
-            Mounting the load cell - Top side
-          </h2>
-          <p>
-           Place the second washer on top of the load cell and the screws into the top board
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/22-mounting-the-load-cell-top-side-ed53c11d.jpg"/>
-       <span></span>
-          <span id="fastening-the-screws-on-both-sides"></span>
-          <h2>
-              <a href="#fastening-the-screws-on-both-sides">
-              </a>
-            Fastening the screws on both sides
-          </h2>
-          <p>
-           Make sure the washers are centered around the screws before pulling them tight
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/weight-scale/23-fastening-the-screws-on-both-sides-8b94eb48.jpg"/>
-       <span></span>
-          <span id="stick-the-anti-slip-pads-on-the-bottom-and-top-boards"></span>
-          <h2>
-              <a href="#stick-the-anti-slip-pads-on-the-bottom-and-top-boards">
-              </a>
-            Add anti-slip pads
-          </h2>
-</section>
-<section>
-       <span></span>
-          <span id="calibration"></span>
-          <h3>
-              <a href="#calibration">
-              </a>
-            Calibration
-          </h3>
-          <p>
-           Calibrate the scales using the
-           <a href="hempy-module.html#weight-sensor">
+          </li>
+        </ul>
+        <p>
+          The washers are installed on both sides of the load cell to keep them from touching the boards and allow the
+          load cell to flex.
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/18-assembly-a0d521b2.png" />
+        <span></span>
+        <span id="washer-placed-on-the-top-and-bottom-side-of-the-load-cell"></span>
+        <h2>
+          <a href="#washer-placed-on-the-top-and-bottom-side-of-the-load-cell">
+          </a>
+          Load cell washers
+        </h2>
+      </section>
+      <section>
+        <span></span>
+        <img
+          src="../images/hempy-bucket/weight-scale/19-washer-placed-on-the-top-and-bottom-side-of-the-load-cell-5439d95a.png" />
+        <span></span>
+        <span id="parts-for-the-assembly"></span>
+        <h2>
+          <a href="#parts-for-the-assembly">
+          </a>
+          Parts for the assembly
+        </h2>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/20-parts-for-the-assembly-e5b2b7a9.jpg" />
+        <span></span>
+        <span id="mounting-the-load-cell-bottom-side"></span>
+        <h2>
+          <a href="#mounting-the-load-cell-bottom-side">
+          </a>
+          Mount load cell: bottom
+        </h2>
+        <p>
+          The 4-pin connector is secured to the board using two screws with a washer and zip tie.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/21-mounting-the-load-cell-bottom-side-4decabe7.jpg" />
+        <span></span>
+        <span id="mounting-the-load-cell-top-side"></span>
+        <h2>
+          <a href="#mounting-the-load-cell-top-side">
+          </a>
+          Mounting the load cell - Top side
+        </h2>
+        <p>
+          Place the second washer on top of the load cell and the screws into the top board
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/22-mounting-the-load-cell-top-side-ed53c11d.jpg" />
+        <span></span>
+        <span id="fastening-the-screws-on-both-sides"></span>
+        <h2>
+          <a href="#fastening-the-screws-on-both-sides">
+          </a>
+          Fastening the screws on both sides
+        </h2>
+        <p>
+          Make sure the washers are centered around the screws before pulling them tight
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/weight-scale/23-fastening-the-screws-on-both-sides-8b94eb48.jpg" />
+        <span></span>
+        <span id="stick-the-anti-slip-pads-on-the-bottom-and-top-boards"></span>
+        <h2>
+          <a href="#stick-the-anti-slip-pads-on-the-bottom-and-top-boards">
+          </a>
+          Add anti-slip pads
+        </h2>
+      </section>
+      <section>
+        <span></span>
+        <span id="calibration"></span>
+        <h3>
+          <a href="#calibration">
+          </a>
+          Calibration
+        </h3>
+        <p>
+          Calibrate the scales using the
+          <a href="hempy-module.html#weight-sensor">
             Gbox420 weight scale calibration sketch
-           </a>
-           .
-          </p>
-</section>
+          </a>
+          .
+        </p>
+      </section>
 
-        </main>
-    </div>
+    </main>
+  </div>
 </body>
+
 </html>

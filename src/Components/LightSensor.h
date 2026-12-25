@@ -45,8 +45,8 @@ protected:
   Module *Parent; ///< The module this component belongs to
 
 private:
-  uint8_t &DigitalPin; ///< D0 - LM393 digital output
-  uint8_t &AnalogPin;  ///< A0 - LM393 analog output
+  uint8_t &DigitalPin;  ///< D0 - LM393 digital output
+  uint8_t &AnalogPin;   ///< A0 - LM393 analog output
   int LightReading = 0; ///< Latest analog reading
   bool Dark = false;    ///< Latest digital reading: true = dark
 

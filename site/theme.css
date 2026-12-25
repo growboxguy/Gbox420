@@ -136,7 +136,8 @@ body {
     margin: 10px 0;
 }
 
-.main-content ul, .main-content ol {
+.main-content ul,
+.main-content ol {
     margin-top: 0;
     margin-bottom: 16px;
     padding-left: 2em;
@@ -221,6 +222,7 @@ body {
     .container {
         flex-direction: column;
     }
+
     .sidebar {
         width: 100%;
         height: auto;
@@ -233,9 +235,11 @@ body {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
     }
+
     .main-content {
         padding: 20px;
     }
+
     .main-content h1,
     .main-content h2,
     .main-content h3,
@@ -503,7 +507,7 @@ body .footer {
 
 /* Hide the exported footer until the shared footer has been inserted. */
 section.exported-footer,
-body > .container > main > .footer {
+body>.container>main>.footer {
     display: none;
 }
 
@@ -562,7 +566,7 @@ figcaption strong {
     margin-top: 40px;
 }
 
-.main-content > iframe {
+.main-content>iframe {
     display: block;
     width: 100%;
     aspect-ratio: 16/9;
@@ -613,16 +617,20 @@ figcaption strong {
     .sidebar .nav-toggle {
         display: inline-flex;
     }
+
     .sidebar:not(.nav-open) .sidebar-nav,
     .sidebar:not(.nav-open) .site-search {
         display: none;
     }
+
     .sidebar:not(.nav-open) {
         padding-bottom: 6px;
     }
+
     .sidebar:not(.nav-open) .sidebar-header {
         margin-bottom: 0;
     }
+
     body .search-results {
         top: 60px;
     }

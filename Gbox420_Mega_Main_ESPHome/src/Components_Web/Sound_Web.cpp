@@ -13,7 +13,7 @@ Sound_Web::Sound_Web(const __FlashStringHelper *Name, Module_Web *Parent, Settin
 
 void Sound_Web::refresh_Sec()
 {
-  Sound::refresh_Sec();  
+  Sound::refresh_Sec();
 }
 
 bool Sound_Web::commandEvent(char *Command, char *Data)
@@ -25,7 +25,7 @@ bool Sound_Web::commandEvent(char *Command, char *Data)
   {
     bool HasValue = Data != nullptr && Data[0] != '\0';
     setSoundOnOff(HasValue ? toBool(Data) : !Enabled); // No value: toggle
-  }  
+  }
   else
     return false;
 

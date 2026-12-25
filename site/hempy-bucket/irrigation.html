@@ -1,581 +1,626 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Irrigation</title>
-    <link rel="stylesheet" href="../theme.css">
-    <script src="../theme.js"></script>
-</head>
-<body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Irrigation</h1>
-            </div>
-            <section>
-       <span></span>
-          <span id="irrigation"></span>
-          <h1>
-              <a href="#irrigation">
-              </a>
-            Irrigation
-          </h1>
-          <p>
-           In this chapter, we are going to build the irrigation system for the Hempy buckets, where watering is controlled by the
-           <a href="hempy-module.html">
-            Hempy module
-           </a>
-           based on the weight of the buckets or by a timer. This setup consists of the following components:
-          </p>
-          <ul>
-           <li>
-            <p>
-             External nutrient reservoir on a rolling weight platform, monitored by the
-             <a href="../arduino/reservoir-module.html">
-              Reservoir module
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             Air pump and air stone for keeping the nutrient mix fresh
-            </p>
-           </li>
-           <li>
-            <p>
-             Dedicated self-priming pumps for each Hempy bucket
-            </p>
-           </li>
-           <li>
-            <p>
-             Four irrigation stakes / Hempy bucket
-            </p>
-           </li>
-           <li>
-            <p>
-             Dedicated waste reservoirs for each Hempy bucket  Not needed anymore, the drained water is calculated using the bucket's weight sensor
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/01-irrigation-d31b0cfe.png"/>
-       <span></span>
-          <span id="sketchup-3d-warehouse-gbox420-showroom"></span>
-          <h3>
-              <a href="#sketchup-3d-warehouse-gbox420-showroom">
-              </a>
 
-            <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">SketchUp showroom</a>
-          </h3>
-          <p>
-           Or visit the
-           <a href="https://github.com/growboxguy/Gbox420">
-            Gbox420 GitHub
-           </a>
-           page and download the entire project.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Showroom gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/02-sketchup-3d-warehouse-gbox420-showroom-3e8ec1ac.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Showroom gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/03-sketchup-3d-warehouse-gbox420-showroom-c0d1d4dd.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Showroom gallery 3
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/04-sketchup-3d-warehouse-gbox420-showroom-7b24ac1a.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/05-sketchup-3d-warehouse-gbox420-showroom-1ce4c9af.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/06-sketchup-3d-warehouse-gbox420-showroom-1df0a60c.jpg"/>
-</section>
-<section>
-       <span></span>
-          <span id="nutrient-reservoir"></span>
-          <h3>
-              <a href="#nutrient-reservoir">
-              </a>
-            Nutrient reservoir
-          </h3>
-          <p>
-           Any food-grade high-density polyethylene (HDPE) container should do as long as it's lightproof to prevent algae growth. Try to find a barrel with a lever-locking or snap-on lid as it is super annoying to twist off the lid once the sensors, water, and air hose are installed. Size the reservoir according to the plant’s daily maximum water requirement multiplied by the number of days the reservoir should last (I aimed for ~4 weeks with an average usage of 1 liter/plant/day or 1/4 gallon/plant/day and got a 60 L / 15 gal. barrel).
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/07-nutrient-reservoir-fc3976d9.jpg"/>
-       <span></span>
-          <p>
-           Barrel
-          </p>
-          <small>
-           60 liter / 15 gallon
-          </small>
-          <small>
-           Food grade
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/Eagle-1610MB-Polyethylene-Lever-lock-Capacity/dp/B0026GO5CA/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B0026GO5CA&amp;pd_rd_r=bb87cb12-7bd1-11e8-a784-d506e9271be2&amp;pd_rd_w=KqXBS&amp;pd_rd_wg=MGqLU&amp;pf_rd_i=desktop-dp-sims&amp;pf_rd_m=ATVPDKIKX0DER&amp;pf_rd_p=5825442648805390339&amp;pf_rd_r=VJXB7G3Y5EAASB026V3W&amp;pf_rd_s=desktop-dp-sims&amp;pf_rd_t=40701&amp;psc=1&amp;refRID=VJXB7G3Y5EAASB026V3W&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=517c4bd3553b00d25e5e58475399c741">
-            Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/dp/B07QMYZH51/ref=as_li_ss_tl?psc=1&amp;pd_rd_i=B07QMYZH51&amp;pd_rd_w=BwUAN&amp;pf_rd_p=907efdef-64f0-4d54-bac1-a1aa35942c8f&amp;pd_rd_wg=JrjpG&amp;pf_rd_r=H54864DJ0TZBPNW61MG8&amp;pd_rd_r=cd614f2c-fd3b-4643-a3a7-7d46f033d00f&amp;smid=AJ7DLSRSLPBT5&amp;spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUExNDNCT1M3WFBISzNVJmVuY3J5cHRlZElkPUEwNDMzOTkzMlhSNEoxRkY3MzdLOSZlbmNyeXB0ZWRBZElkPUEwMzA1NjI4MUw3OURQSFE4TEwzMCZ3aWRnZXROYW1lPXNwX2RldGFpbF90aGVtYXRpYyZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=dbb8e1d28e0ec5f70d099dc19e25df1b&amp;language=de_DE">
-            Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/08-nutrient-reservoir-524f0264.jpg"/>
-       <span></span>
-          <p>
-           Plastic tubing
-          </p>
-          <small>
-           7.5 meters / 25 feet, Non transparent
-          </small>
-          <small>
-           8mm / 5/16 ″" internal Ø
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/Abbott-Rubber-X1110-0381-25-Agricultural-25-Feet/dp/B0033CJKLM/ref=as_li_ss_tl?dchild=1&amp;keywords=hose+3/8+id&amp;qid=1608482487&amp;sr=8-16&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=89fc5b1a3a45b17a9f6e6cd69bd7ac88&amp;language=en_US">
-            Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/AUPROTEC-Isolierschlauch-Schutz-Schlauch-Auswahl-5m-Meter/dp/B00Q2Q0128/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=1WR73ANSCZ9F&amp;dchild=1&amp;keywords=8mm+schlauch&amp;qid=1608493913&amp;sprefix=8mm+s,aps,213&amp;sr=8-21&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ef5fcb876cdbf13962c1118c55bc936f&amp;language=de_DE">
-            Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/09-nutrient-reservoir-b10a68e8.jpg"/>
-       <span></span>
-          <p>
-           Line manifold
-          </p>
-          <small>
-           4 way, With control valve
-          </small>
-          <small>
-           5/16" Ø main connector, 3/16” Ø outlets
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
-            Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
-            Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Reservoir lid holes
-          </h3>
-       <span></span>
-          <p>
-           Holes on the lid:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Water line to the pumps: Slightly larger than the water hose diameter for easy removal
-            </p>
-           </li>
-           <li>
-            <p>
-             Temperature sensor: Shares the same hole as the water line
-            </p>
-           </li>
-           <li>
-            <p>
-             Hose for the air stone: Dedicated 4mm - 1/8"  hole for a single air stone. (I had a dual outlet air pump, but a single outlet pump should do fine)
-            </p>
-           </li>
-           <li>
-            <p>
-             pH sensor: Requires the largest hole on the lid to fit the probe body through.  - As you guys pointed out: Keeping the pH probe in the reservoir continuously is NOT recommended as it reduces the lifespan of the probe. I'm planning to add a small external pH probing container with two bi-directional dosing pumps to either fill the container with a probe storage solution or a sample of the reservoir.
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/10-nutrient-reservoir-b20ed92c.jpg"/>
-       <span></span>
-          <p>
-           Lid with the water line and temperature sensor routed through it
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/11-nutrient-reservoir-9f6e0210.jpg"/>
-       <span></span>
-          <p>
-           Reservoir module + Air pump on top of the reservoir
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="rolling-weight-platform"></span>
-          <h3>
-              <a href="#rolling-weight-platform">
-              </a>
-            Rolling weight platform
-          </h3>
-          <p>
-           To monitor the amount of nutrient solution remaining in the reservoir I built a
-           <a href="weight-platform.html">
-            weight platform
-           </a>
-           for it. As I did not want to break my back lifting a 60-liter / 15-gallon container full of water, I added a second platform with caster wheels below the weight platform. The plans are available under the
-           <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
-            SketchUp Showroom
-           </a>
-           - Rolling Platform section.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Rolling weight platform gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/12-rolling-weight-platform-3ad20cc7.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/13-rolling-weight-platform-4582bdd8.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Rolling platform
-          </h3>
-       <span></span>
-          <p>
-           The rolling platform is the same size as the weight platform and has four stop blocks on each edge to hold the weight platform in place. The stop blocks are mounted from the bottom using two pocket holes; they have 2 metal shims between the platform and the stop block to allow the weight platform to drop in from the top unrestricted.
-           <br/>
-           Note: Use marine plywood for the platforms as it is a lot more rigid than the pine boards I have used.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Rolling weight platform gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/14-rolling-weight-platform-bd0782fa.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/15-rolling-weight-platform-ff6017ce.jpg"/>
-</section>
-<section>
-       <span></span>
-          <span id="water-pumps"></span>
-          <h3>
-              <a href="#water-pumps">
-              </a>
-            Water pumps
-          </h3>
-          <p>
-           Each Hempy bucket has a dedicated 12V - 2A diaphragm pump mounted underneath. The pumps are controlled by the
-           <a href="hempy-module.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gbox420 - Irrigation</title>
+  <link rel="stylesheet" href="../theme.css">
+  <script src="../theme.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Gbox420</h2>
+    </aside>
+    <main class="main-content">
+      <div class="header">
+        <h1>Irrigation</h1>
+      </div>
+      <section>
+        <span></span>
+        <span id="irrigation"></span>
+        <h1>
+          <a href="#irrigation">
+          </a>
+          Irrigation
+        </h1>
+        <p>
+          In this chapter, we are going to build the irrigation system for the Hempy buckets, where watering is
+          controlled by the
+          <a href="hempy-module.html">
             Hempy module
-           </a>
-           based on the weight of the buckets.
-           <br/>
-           Before mounting the pumps under the Hempy buckets, we need to disassemble them and do the following steps:
-          </p>
-          <ul>
-           <li>
+          </a>
+          based on the weight of the buckets or by a timer. This setup consists of the following components:
+        </p>
+        <ul>
+          <li>
             <p>
-             Make sure the pump head and bearing have plenty of grease. Some manufacturers ship the pumps without any lubrication.
+              External nutrient reservoir on a rolling weight platform, monitored by the
+              <a href="../arduino/reservoir-module.html">
+                Reservoir module
+              </a>
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Install noise-filtering capacitors and a voltage-spike-removing flyback diode
+              Air pump and air stone for keeping the nutrient mix fresh
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Install a waterproof DC connector
+              Dedicated self-priming pumps for each Hempy bucket
             </p>
-           </li>
-          </ul>
-          <p>
-           Disassembly is pretty easy; the entire assembly is held together by two screws per pump:
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/16-water-pumps-638b32ca.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Solder pump components
-          </h3>
-       <span></span>
-          <p>
-           As the first step, we need to solder the following components:
-          </p>
-          <ul>
-           <li>
+          </li>
+          <li>
             <p>
-             Schottky diode across the positive and negative terminals with the white mark (cathode side) facing the positive terminal. I used a 1N5822 diode rated for 3 A forward current with 40 V reverse voltage. You can use any other Schottky diode as long as it can handle 2 A forward current and have at least 25 V blocking voltage. Check out
-             <a href="https://www.electronicshub.org/flyback-diode-or-freewheeling-diode/">
-              this Electronics Hub article
-             </a>
-             to understand why flyback diodes are a crucial part of DC motors.
+              Four irrigation stakes / Hempy bucket
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Ceramic capacitor (100 nF - number 104) between:
+              Dedicated waste reservoirs for each Hempy bucket  Not needed anymore, the drained water is calculated
+              using the bucket's weight sensor
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/01-irrigation-d31b0cfe.png" />
+        <span></span>
+        <span id="sketchup-3d-warehouse-gbox420-showroom"></span>
+        <h3>
+          <a href="#sketchup-3d-warehouse-gbox420-showroom">
+          </a>
+
+          <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">SketchUp
+            showroom</a>
+        </h3>
+        <p>
+          Or visit the
+          <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+          </a>
+          page and download the entire project.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Showroom gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/02-sketchup-3d-warehouse-gbox420-showroom-3e8ec1ac.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Showroom gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/03-sketchup-3d-warehouse-gbox420-showroom-c0d1d4dd.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Showroom gallery 3
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/04-sketchup-3d-warehouse-gbox420-showroom-7b24ac1a.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/05-sketchup-3d-warehouse-gbox420-showroom-1ce4c9af.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/06-sketchup-3d-warehouse-gbox420-showroom-1df0a60c.jpg" />
+      </section>
+      <section>
+        <span></span>
+        <span id="nutrient-reservoir"></span>
+        <h3>
+          <a href="#nutrient-reservoir">
+          </a>
+          Nutrient reservoir
+        </h3>
+        <p>
+          Any food-grade high-density polyethylene (HDPE) container should do as long as it's lightproof to prevent
+          algae growth. Try to find a barrel with a lever-locking or snap-on lid as it is super annoying to twist off
+          the lid once the sensors, water, and air hose are installed. Size the reservoir according to the plant’s daily
+          maximum water requirement multiplied by the number of days the reservoir should last (I aimed for ~4 weeks
+          with an average usage of 1 liter/plant/day or 1/4 gallon/plant/day and got a 60 L / 15 gal. barrel).
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/07-nutrient-reservoir-fc3976d9.jpg" />
+        <span></span>
+        <p>
+          Barrel
+        </p>
+        <small>
+          60 liter / 15 gallon
+        </small>
+        <small>
+          Food grade
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/Eagle-1610MB-Polyethylene-Lever-lock-Capacity/dp/B0026GO5CA/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B0026GO5CA&amp;pd_rd_r=bb87cb12-7bd1-11e8-a784-d506e9271be2&amp;pd_rd_w=KqXBS&amp;pd_rd_wg=MGqLU&amp;pf_rd_i=desktop-dp-sims&amp;pf_rd_m=ATVPDKIKX0DER&amp;pf_rd_p=5825442648805390339&amp;pf_rd_r=VJXB7G3Y5EAASB026V3W&amp;pf_rd_s=desktop-dp-sims&amp;pf_rd_t=40701&amp;psc=1&amp;refRID=VJXB7G3Y5EAASB026V3W&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=517c4bd3553b00d25e5e58475399c741">
+            Amazon.com
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/dp/B07QMYZH51/ref=as_li_ss_tl?psc=1&amp;pd_rd_i=B07QMYZH51&amp;pd_rd_w=BwUAN&amp;pf_rd_p=907efdef-64f0-4d54-bac1-a1aa35942c8f&amp;pd_rd_wg=JrjpG&amp;pf_rd_r=H54864DJ0TZBPNW61MG8&amp;pd_rd_r=cd614f2c-fd3b-4643-a3a7-7d46f033d00f&amp;smid=AJ7DLSRSLPBT5&amp;spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUExNDNCT1M3WFBISzNVJmVuY3J5cHRlZElkPUEwNDMzOTkzMlhSNEoxRkY3MzdLOSZlbmNyeXB0ZWRBZElkPUEwMzA1NjI4MUw3OURQSFE4TEwzMCZ3aWRnZXROYW1lPXNwX2RldGFpbF90aGVtYXRpYyZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU=&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=dbb8e1d28e0ec5f70d099dc19e25df1b&amp;language=de_DE">
+            Amazon.de
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/08-nutrient-reservoir-524f0264.jpg" />
+        <span></span>
+        <p>
+          Plastic tubing
+        </p>
+        <small>
+          7.5 meters / 25 feet, Non transparent
+        </small>
+        <small>
+          8mm / 5/16 ″" internal Ø
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/Abbott-Rubber-X1110-0381-25-Agricultural-25-Feet/dp/B0033CJKLM/ref=as_li_ss_tl?dchild=1&amp;keywords=hose+3/8+id&amp;qid=1608482487&amp;sr=8-16&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=89fc5b1a3a45b17a9f6e6cd69bd7ac88&amp;language=en_US">
+            Amazon.com
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/AUPROTEC-Isolierschlauch-Schutz-Schlauch-Auswahl-5m-Meter/dp/B00Q2Q0128/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=1WR73ANSCZ9F&amp;dchild=1&amp;keywords=8mm+schlauch&amp;qid=1608493913&amp;sprefix=8mm+s,aps,213&amp;sr=8-21&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ef5fcb876cdbf13962c1118c55bc936f&amp;language=de_DE">
+            Amazon.de
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/09-nutrient-reservoir-b10a68e8.jpg" />
+        <span></span>
+        <p>
+          Line manifold
+        </p>
+        <small>
+          4 way, With control valve
+        </small>
+        <small>
+          5/16" Ø main connector, 3/16” Ø outlets
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
+            Amazon.com
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
+            Amazon.de
+          </a>
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Reservoir lid holes
+        </h3>
+        <span></span>
+        <p>
+          Holes on the lid:
+        </p>
+        <ul>
+          <li>
+            <p>
+              Water line to the pumps: Slightly larger than the water hose diameter for easy removal
+            </p>
+          </li>
+          <li>
+            <p>
+              Temperature sensor: Shares the same hole as the water line
+            </p>
+          </li>
+          <li>
+            <p>
+              Hose for the air stone: Dedicated 4mm - 1/8"  hole for a single air stone. (I had a dual outlet air pump,
+              but a single outlet pump should do fine)
+            </p>
+          </li>
+          <li>
+            <p>
+              pH sensor: Requires the largest hole on the lid to fit the probe body through.  - As you guys pointed out:
+              Keeping the pH probe in the reservoir continuously is NOT recommended as it reduces the lifespan of the
+              probe. I'm planning to add a small external pH probing container with two bi-directional dosing pumps to
+              either fill the container with a probe storage solution or a sample of the reservoir.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/10-nutrient-reservoir-b20ed92c.jpg" />
+        <span></span>
+        <p>
+          Lid with the water line and temperature sensor routed through it
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/11-nutrient-reservoir-9f6e0210.jpg" />
+        <span></span>
+        <p>
+          Reservoir module + Air pump on top of the reservoir
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="rolling-weight-platform"></span>
+        <h3>
+          <a href="#rolling-weight-platform">
+          </a>
+          Rolling weight platform
+        </h3>
+        <p>
+          To monitor the amount of nutrient solution remaining in the reservoir I built a
+          <a href="weight-platform.html">
+            weight platform
+          </a>
+          for it. As I did not want to break my back lifting a 60-liter / 15-gallon container full of water, I added a
+          second platform with caster wheels below the weight platform. The plans are available under the
+          <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+            SketchUp Showroom
+          </a>
+          - Rolling Platform section.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Rolling weight platform gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/12-rolling-weight-platform-3ad20cc7.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/13-rolling-weight-platform-4582bdd8.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Rolling platform
+        </h3>
+        <span></span>
+        <p>
+          The rolling platform is the same size as the weight platform and has four stop blocks on each edge to hold the
+          weight platform in place. The stop blocks are mounted from the bottom using two pocket holes; they have 2
+          metal shims between the platform and the stop block to allow the weight platform to drop in from the top
+          unrestricted.
+          <br />
+          Note: Use marine plywood for the platforms as it is a lot more rigid than the pine boards I have used.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Rolling weight platform gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/14-rolling-weight-platform-bd0782fa.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/15-rolling-weight-platform-ff6017ce.jpg" />
+      </section>
+      <section>
+        <span></span>
+        <span id="water-pumps"></span>
+        <h3>
+          <a href="#water-pumps">
+          </a>
+          Water pumps
+        </h3>
+        <p>
+          Each Hempy bucket has a dedicated 12V - 2A diaphragm pump mounted underneath. The pumps are controlled by the
+          <a href="hempy-module.html">
+            Hempy module
+          </a>
+          based on the weight of the buckets.
+          <br />
+          Before mounting the pumps under the Hempy buckets, we need to disassemble them and do the following steps:
+        </p>
+        <ul>
+          <li>
+            <p>
+              Make sure the pump head and bearing have plenty of grease. Some manufacturers ship the pumps without any
+              lubrication.
+            </p>
+          </li>
+          <li>
+            <p>
+              Install noise-filtering capacitors and a voltage-spike-removing flyback diode
+            </p>
+          </li>
+          <li>
+            <p>
+              Install a waterproof DC connector
+            </p>
+          </li>
+        </ul>
+        <p>
+          Disassembly is pretty easy; the entire assembly is held together by two screws per pump:
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/16-water-pumps-638b32ca.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Solder pump components
+        </h3>
+        <span></span>
+        <p>
+          As the first step, we need to solder the following components:
+        </p>
+        <ul>
+          <li>
+            <p>
+              Schottky diode across the positive and negative terminals with the white mark (cathode side) facing the
+              positive terminal. I used a 1N5822 diode rated for 3 A forward current with 40 V reverse voltage. You can
+              use any other Schottky diode as long as it can handle 2 A forward current and have at least 25 V blocking
+              voltage. Check out
+              <a href="https://www.electronicshub.org/flyback-diode-or-freewheeling-diode/">
+                this Electronics Hub article
+              </a>
+              to understand why flyback diodes are a crucial part of DC motors.
+            </p>
+          </li>
+          <li>
+            <p>
+              Ceramic capacitor (100 nF - number 104) between:
             </p>
             <ul>
-             <li>
-              <p>
-               positive terminal and motor housing
-              </p>
-             </li>
-             <li>
-              <p>
-               negative terminal and motor housing
-              </p>
-             </li>
-             <li>
-              <p>
-               positive and negative terminal
-              </p>
-             </li>
+              <li>
+                <p>
+                  positive terminal and motor housing
+                </p>
+              </li>
+              <li>
+                <p>
+                  negative terminal and motor housing
+                </p>
+              </li>
+              <li>
+                <p>
+                  positive and negative terminal
+                </p>
+              </li>
             </ul>
-           </li>
-          </ul>
-          <p>
-           To find out more about the noise suppressing capacitors at
-           <a href="https://www.pololu.com/docs/0J15/9">
+          </li>
+        </ul>
+        <p>
+          To find out more about the noise suppressing capacitors at
+          <a href="https://www.pololu.com/docs/0J15/9">
             Pololu
-           </a>
-           .
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump components gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/17-water-pumps-087cdbf2.png"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/18-water-pumps-ae306809.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump components gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/19-water-pumps-79314369.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Route power connector
-          </h3>
-       <span></span>
-          <p>
-           Next, route the female end of a waterproof DC power connector through a hole drilled in the plastic motor case. Use a small cable tie at the very end of the cable to prevent it from sliding back out. Solder the red wire to the positive terminal of the motor and the black wire to the negative terminal.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Power connector gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/20-water-pumps-5b7f26f5.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/21-water-pumps-b50064c1.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Reassemble pump
-          </h3>
-       <span></span>
-          <p>
-           Apply a generous amount of grease to the motor bearing and inside the pump head, then fit the motor back to its housing and reattach the pump head. Make sure to check the flow direction arrow on the pump head and assemble the second pump in the opposite direction (rotated 180°) as the first one. This will be important when mounting the pumps.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump assembly gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/22-water-pumps-3dfe97f3.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/23-water-pumps-57544f4e.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump assembly gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/24-water-pumps-cd40412f.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/25-water-pumps-b2b7a7a3.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Mount pumps
-          </h3>
-       <span></span>
-          <p>
-           Mount the pumps at the bottom side of the
-           <a href="weight-platform.html">
+          </a>
+          .
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump components gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/17-water-pumps-087cdbf2.png" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/18-water-pumps-ae306809.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump components gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/19-water-pumps-79314369.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Route power connector
+        </h3>
+        <span></span>
+        <p>
+          Next, route the female end of a waterproof DC power connector through a hole drilled in the plastic motor
+          case. Use a small cable tie at the very end of the cable to prevent it from sliding back out. Solder the red
+          wire to the positive terminal of the motor and the black wire to the negative terminal.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Power connector gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/20-water-pumps-5b7f26f5.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/21-water-pumps-b50064c1.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Reassemble pump
+        </h3>
+        <span></span>
+        <p>
+          Apply a generous amount of grease to the motor bearing and inside the pump head, then fit the motor back to
+          its housing and reattach the pump head. Make sure to check the flow direction arrow on the pump head and
+          assemble the second pump in the opposite direction (rotated 180°) as the first one. This will be important
+          when mounting the pumps.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump assembly gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/22-water-pumps-3dfe97f3.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/23-water-pumps-57544f4e.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump assembly gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/24-water-pumps-cd40412f.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/25-water-pumps-b2b7a7a3.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Mount pumps
+        </h3>
+        <span></span>
+        <p>
+          Mount the pumps at the bottom side of the
+          <a href="weight-platform.html">
             Weight platform
-           </a>
-           s in a way that the intake sides face the back of the Hempy buckets. Connect both pumps' intakes using an 8 mm internal diameter hose to an 8 mm tee fitting. Connect the third side of the tee fitting to the tube coming from the reservoir.
-           <br/>
-           The output side of the pumps will be connected to the line manifold installed at the edge of each Hempy bucket in the next section.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump mounting gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/26-water-pumps-3b11e48d.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/27-water-pumps-da86ac1f.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pump mounting gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/28-water-pumps-e46eadd1.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/29-water-pumps-7d2f28c5.png"/>
-       <span></span>
-          <p>
-           Diaphragm water pump
-          </p>
-          <small>
-           12V DC, with pressure switch
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b951122cc4a2efcc3a1fa7831e5f85f2&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
+          </a>
+          s in a way that the intake sides face the back of the Hempy buckets. Connect both pumps' intakes using an 8 mm
+          internal diameter hose to an 8 mm tee fitting. Connect the third side of the tee fitting to the tube coming
+          from the reservoir.
+          <br />
+          The output side of the pumps will be connected to the line manifold installed at the edge of each Hempy bucket
+          in the next section.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump mounting gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/26-water-pumps-3b11e48d.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/27-water-pumps-da86ac1f.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pump mounting gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/28-water-pumps-e46eadd1.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/29-water-pumps-7d2f28c5.png" />
+        <span></span>
+        <p>
+          Diaphragm water pump
+        </p>
+        <small>
+          12V DC, with pressure switch
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b951122cc4a2efcc3a1fa7831e5f85f2&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=c871dcc0d4ac077d4393a29d81e04f65&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=c871dcc0d4ac077d4393a29d81e04f65&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=12v%20dc%20diaphragm%20water%20pump%20pressure%20Switch">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="manifold-drip-stakes"></span>
-          <h3>
-              <a href="#manifold-drip-stakes">
-              </a>
-            Manifold + Drip stakes
-          </h3>
-          <p>
-           Each bucket has a manifold with an 8 mm / 5/16" intake and four 4 mm / 3/16" outputs mounted on its top edge with zip ties.
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/30-manifold-drip-stakes-3e8ec1ac.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/31-manifold-drip-stakes-23c3ee7b.jpg"/>
-       <span></span>
-          <p>
-           Drip line
-          </p>
-          <small>
-           2 meter / 6 feet, ID: 4,5mm - 3/16” Ø
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4a79efeba4d568218842c3b09c30302f&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="manifold-drip-stakes"></span>
+        <h3>
+          <a href="#manifold-drip-stakes">
+          </a>
+          Manifold + Drip stakes
+        </h3>
+        <p>
+          Each bucket has a manifold with an 8 mm / 5/16" intake and four 4 mm / 3/16" outputs mounted on its top edge
+          with zip ties.
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/30-manifold-drip-stakes-3e8ec1ac.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/31-manifold-drip-stakes-23c3ee7b.jpg" />
+        <span></span>
+        <p>
+          Drip line
+        </p>
+        <small>
+          2 meter / 6 feet, ID: 4,5mm - 3/16” Ø
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=4a79efeba4d568218842c3b09c30302f&amp;camp=1789&amp;creative=9325&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=35928e84b9151334324917bae9a9781b&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=35928e84b9151334324917bae9a9781b&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=3%2016%20ID%20hose%20black">
             Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/32-manifold-drip-stakes-14e347d8.png"/>
-       <span></span>
-          <p>
-           Drip stake
-          </p>
-          <small>
-           Connector: 4,5mm - 3/16” Ø
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9b6c16653a1ce371b173eb997a5b4b1a&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=drip%20emitter%20stake%203%2016">
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/32-manifold-drip-stakes-14e347d8.png" />
+        <span></span>
+        <p>
+          Drip stake
+        </p>
+        <small>
+          Connector: 4,5mm - 3/16” Ø
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=9b6c16653a1ce371b173eb997a5b4b1a&amp;camp=1638&amp;creative=6742&amp;index=aps&amp;keywords=drip%20emitter%20stake%203%2016">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/Greatangle-Tropfbew%C3%A4sserung-Einstellbare-Gartenblumenbeete-Automatische/dp/B08LN63DZF/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=Tropfbew%C3%A4sserung+Strahler&amp;qid=1608595518&amp;sr=8-49&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=da1686581793234ec00eaf8b92683bfb&amp;language=de_DE">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/Greatangle-Tropfbew%C3%A4sserung-Einstellbare-Gartenblumenbeete-Automatische/dp/B08LN63DZF/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=Tropfbew%C3%A4sserung+Strahler&amp;qid=1608595518&amp;sr=8-49&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=da1686581793234ec00eaf8b92683bfb&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/33-manifold-drip-stakes-d78cdcc6.jpg"/>
-       <span></span>
-          <p>
-           Line manifold
-          </p>
-          <small>
-           4 way, With control valve
-          </small>
-          <small>
-           5/16" Ø main connector, 3/16” Ø outlets
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/33-manifold-drip-stakes-d78cdcc6.jpg" />
+        <span></span>
+        <p>
+          Line manifold
+        </p>
+        <small>
+          4 way, With control valve
+        </small>
+        <small>
+          5/16" Ø main connector, 3/16” Ø outlets
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/QMseller-Stainless-Aquarium-Splitter-Control/dp/B07PFPPFDK/ref=as_li_ss_tl?_encoding=UTF8&amp;pd_rd_i=B07PFPPFDK&amp;pd_rd_r=b4160715-6321-47dc-b2db-48961ae5cf38&amp;pd_rd_w=kzI6j&amp;pd_rd_wg=EulpV&amp;pf_rd_p=bdd201df-734f-454e-883c-73b0d8ccd4c3&amp;pf_rd_r=FPV5340EKDPS5BX0SHF0&amp;psc=1&amp;refRID=FPV5340EKDPS5BX0SHF0&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=49cb1791bc6fa5494bd8d7f311da53f8&amp;language=en_US">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/sourcingmap%C2%AE-Edelstahl-Aquarium-Luftstrom-Steuerventil/dp/B072X7GT4B/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=4+Weg+Luftstrom+Splitter&amp;qid=1580170964&amp;sr=8-5&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=580c189fe7c8f30dbc1f7d933cc64b8c&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Drip stakes gallery
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/34-manifold-drip-stakes-019a2722.jpg"/>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/35-manifold-drip-stakes-58fb07db.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Drip stakes gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/hempy-bucket/irrigation/36-manifold-drip-stakes-b9329c07.jpg"/>
-</section>
+          </a>
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Drip stakes gallery
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/34-manifold-drip-stakes-019a2722.jpg" />
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/35-manifold-drip-stakes-58fb07db.jpg" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Drip stakes gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/hempy-bucket/irrigation/36-manifold-drip-stakes-b9329c07.jpg" />
+      </section>
 
-        </main>
-    </div>
+    </main>
+  </div>
 </body>
+
 </html>

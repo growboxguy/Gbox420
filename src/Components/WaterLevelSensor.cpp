@@ -1,6 +1,6 @@
 #include "WaterLevelSensor.h"
 
-WaterLevelSensor::WaterLevelSensor(const __FlashStringHelper *Name, Module *Parent, Settings::WaterLevelSensorSettings *DefaultSettings) 
+WaterLevelSensor::WaterLevelSensor(const __FlashStringHelper *Name, Module *Parent, Settings::WaterLevelSensorSettings *DefaultSettings)
     : Common(Name), Parent(Parent),
       Pin_1(DefaultSettings->Pin_1),
       Pin_2(DefaultSettings->Pin_2),

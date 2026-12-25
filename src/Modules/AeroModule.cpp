@@ -13,11 +13,11 @@
 #include "../Components/WeightSensor.h"
 
 // Variables used during wireless communication
-static uint8_t NextSequenceID = AeroMessages::AeroModuleResponse1;                                    ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
-static struct AeroModuleResponse AeroModule1ResponseToSend = {AeroMessages::AeroModuleResponse1};    ///< Module response
-static struct AeroResponse_P1 Aero1Response1ToSend = {AeroMessages::AeroResponse1};                  ///< First response: state, sensor readings and confirmations
-static struct AeroResponse_P2 Aero1Response2ToSend = {AeroMessages::AeroResponse2};                  ///< Second response: confirmations
-static struct AeroCommonTemplate AeroResetToSend = {AeroMessages::AeroReset};                        ///< Reset message structure
+static uint8_t NextSequenceID = AeroMessages::AeroModuleResponse1;                                ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
+static struct AeroModuleResponse AeroModule1ResponseToSend = {AeroMessages::AeroModuleResponse1}; ///< Module response
+static struct AeroResponse_P1 Aero1Response1ToSend = {AeroMessages::AeroResponse1};               ///< First response: state, sensor readings and confirmations
+static struct AeroResponse_P2 Aero1Response2ToSend = {AeroMessages::AeroResponse2};               ///< Second response: confirmations
+static struct AeroCommonTemplate AeroResetToSend = {AeroMessages::AeroReset};                     ///< Reset message structure
 
 AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModuleSettings *DefaultSettings) : Common(Name), Module(Name)
 {
@@ -70,7 +70,7 @@ void AeroModule::processTimeCriticalStuff()
 bool AeroModule::processCommand(void *ReceivedCommand)
 {
   AeroMessages ReceivedSequenceID = ((AeroCommonTemplate *)ReceivedCommand)->SequenceID;
-  LastMessageReceived = millis();                                              // Store current time
+  LastMessageReceived = millis(); // Store current time
   if (*SerialReportWireless)
   {
     logToSerials(F("Received:"), false, 1);
@@ -185,7 +185,7 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  //saveSettings(ModuleSettings); // Store changes in EEPROM
+  // saveSettings(ModuleSettings); // Store changes in EEPROM
   return LastMessageReached;
 }
 

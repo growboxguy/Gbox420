@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,66 +8,168 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
             <h2>Gbox420</h2>
         </aside>
         <main class="main-content">
-            <div class="header"><h1>Data exchange</h1></div>
+            <div class="header">
+                <h1>Data exchange</h1>
+            </div>
 
             <section>
                 <h1 id="overview">Data exchange reference</h1>
-                <p>This page collects the serial and wireless data formats used by the current Gbox420 firmware. It covers the Main module, the ESPHome bridge, and the three autonomous Nano modules.</p>
+                <p>This page collects the serial and wireless data formats used by the current Gbox420 firmware. It
+                    covers the Main module, the ESPHome bridge, and the three autonomous Nano modules.</p>
                 <ul>
-                    <li><strong>Main module &harr; ESPHome:</strong> UART at 115200 baud, using <code>CMD:</code>, <code>TIME:</code>, JSON reports, and log lines.</li>
-                    <li><strong>Main module &harr; Nano modules:</strong> nRF24L01+ wireless packets with pre-cached acknowledgement (ACK) payloads.</li>
-                    <li><strong>Nano module &harr; serial monitor:</strong> local JSON reports and log messages for monitoring. These are not commands to the Nano.</li>
+                    <li><strong>Main module &harr; ESPHome:</strong> UART at 115200 baud, using <code>CMD:</code>,
+                        <code>TIME:</code>, JSON reports, and log lines.
+                    </li>
+                    <li><strong>Main module &harr; Nano modules:</strong> nRF24L01+ wireless packets with pre-cached
+                        acknowledgement (ACK) payloads.</li>
+                    <li><strong>Nano module &harr; serial monitor:</strong> local JSON reports and log messages for
+                        monitoring. These are not commands to the Nano.</li>
                 </ul>
-                <p class="note">The Nano modules run autonomously. They do <strong>not</strong> accept <code>CMD:</code> or <code>TIME:</code> serial commands. The Main module sends their control settings wirelessly, and the Nano returns its readings and command confirmations in ACK payloads.</p>
-                <p>Related guides: <a href="main-module.html">Main module</a>, <a href="../aeroponics/aero-module.html">Aeroponics module</a>, <a href="../hempy-bucket/hempy-module.html">Hempy module</a>, and <a href="reservoir-module.html">Reservoir module</a>.</p>
+                <p class="note">The Nano modules run autonomously. They do <strong>not</strong> accept <code>CMD:</code>
+                    or <code>TIME:</code> serial commands. The Main module sends their control settings wirelessly, and
+                    the Nano returns its readings and command confirmations in ACK payloads.</p>
+                <p>Related guides: <a href="main-module.html">Main module</a>, <a
+                        href="../aeroponics/aero-module.html">Aeroponics module</a>, <a
+                        href="../hempy-bucket/hempy-module.html">Hempy module</a>, and <a
+                        href="reservoir-module.html">Reservoir module</a>.</p>
             </section>
 
             <section>
                 <h2 id="serial">Main module &harr; ESPHome serial link</h2>
-                <p>Messages are printable ASCII, one per line, at 115200 baud. The Mega's Serial0 is shared with USB, so disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch.</p>
+                <p>Messages are printable ASCII, one per line, at 115200 baud. The Mega's Serial0 is shared with USB, so
+                    disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch.</p>
                 <table>
-                    <thead><tr><th>Direction</th><th>Message</th><th>Meaning</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Direction</th>
+                            <th>Message</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td>Mega &rarr; ESP</td><td><code>{...}</code></td><td>JSON report; ESPHome fires <code>esphome.gbox_main_json</code></td></tr>
-                        <tr><td>Mega &rarr; ESP</td><td>Other text</td><td>Log message; ESPHome fires <code>esphome.gbox_main_message</code></td></tr>
-                        <tr><td>Mega &rarr; ESP</td><td><code>Syncing time</code></td><td>Request the current time</td></tr>
-                        <tr><td>ESP &rarr; Mega</td><td><code>TIME:yyyy:mm:dd:hh:mm:ss</code></td><td>Set the Mega clock</td></tr>
-                        <tr><td>ESP &rarr; Mega</td><td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td><td>Run a Main module command</td></tr>
+                        <tr>
+                            <td>Mega &rarr; ESP</td>
+                            <td><code>{...}</code></td>
+                            <td>JSON report; ESPHome fires <code>esphome.gbox_main_json</code></td>
+                        </tr>
+                        <tr>
+                            <td>Mega &rarr; ESP</td>
+                            <td>Other text</td>
+                            <td>Log message; ESPHome fires <code>esphome.gbox_main_message</code></td>
+                        </tr>
+                        <tr>
+                            <td>Mega &rarr; ESP</td>
+                            <td><code>Syncing time</code></td>
+                            <td>Request the current time</td>
+                        </tr>
+                        <tr>
+                            <td>ESP &rarr; Mega</td>
+                            <td><code>TIME:yyyy:mm:dd:hh:mm:ss</code></td>
+                            <td>Set the Mega clock</td>
+                        </tr>
+                        <tr>
+                            <td>ESP &rarr; Mega</td>
+                            <td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td>
+                            <td>Run a Main module command</td>
+                        </tr>
                     </tbody>
                 </table>
 
                 <h3 id="commands">Commands</h3>
-                <p>Commands are case-sensitive and use <code>Name_Command</code> or <code>Name_Command:value</code>. For example, <code>CMD:Lt1_B:75</code> sets light 1 brightness to 75%. From Home Assistant, call <code>esphome.mainesp_send_command</code> with the fields <code>command</code> and <code>data</code>.</p>
+                <p>Commands are case-sensitive and use <code>Name_Command</code> or <code>Name_Command:value</code>. For
+                    example, <code>CMD:Lt1_B:75</code> sets light 1 brightness to 75%. From Home Assistant, call
+                    <code>esphome.mainesp_send_command</code> with the fields <code>command</code> and
+                    <code>data</code>.
+                </p>
                 <table>
-                    <thead><tr><th>Target</th><th>Commands</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Target</th>
+                            <th>Commands</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>Main1</code></td><td><code>D</code> debug, <code>U</code> metric/imperial, <code>R</code> report now, <code>RD</code> restore defaults and restart</td></tr>
-                        <tr><td><code>Lt1</code>, <code>Lt2</code></td><td><code>On</code>, <code>Of</code>, <code>S</code>, <code>TOn</code>, <code>TOf</code>, <code>T</code>, <code>OnH</code>, <code>OnM</code>, <code>OnT</code>, <code>OfH</code>, <code>OfM</code>, <code>OfT</code>, <code>D</code>, <code>B</code>, <code>DD</code></td></tr>
-                        <tr><td><code>FanI</code>, <code>FanE</code></td><td><code>O</code> off, <code>L</code> low, <code>H</code> high</td></tr>
-                        <tr><td><code>Ap1</code></td><td><code>On</code>, <code>Of</code>, <code>S</code> (0/1)</td></tr>
-                        <tr><td><code>Sound1</code></td><td><code>E</code> (0/1; no value toggles)</td></tr>
-                        <tr><td><code>Demo1</code></td><td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial, <code>R</code> report now</td></tr>
-                        <tr><td><code>DemoComp1</code></td><td><code>B</code> (0/1; no value toggles), <code>I</code> (integer), <code>F</code> (float), <code>S</code> (play test sound), <code>R</code> (report state)</td></tr>
-                        <tr><td><code>Hemp1</code></td><td>Bucket commands use <code>B1</code> or <code>B2</code>: <code>On</code>, <code>Off</code>, <code>Dis</code>, <code>TareB</code>, <code>TareDW</code>, <code>WI</code>, <code>SW</code>, <code>MW</code>, <code>DT</code>, <code>ET</code>, <code>PS</code>, <code>T</code>, <code>D</code>. Example: <code>CMD:Hemp1_B1On</code></td></tr>
-                        <tr><td><code>Aero1</code></td><td><code>SprayEn</code>, <code>SprayDis</code>, <code>SprayNow</code>, <code>SprayOff</code>, <code>PumpOn</code>, <code>PumpOff</code>, <code>PumpDis</code>, <code>Mix</code>, <code>T</code>, <code>Refill</code>, <code>Drain</code>, <code>Dur</code>, <code>PMn</code>, <code>PMx</code>, <code>DI</code>, <code>NI</code>, <code>PS</code>, <code>PT</code>, <code>PP</code></td></tr>
-                        <tr><td><code>Res1</code></td><td><code>T</code> tare reservoir scale, <code>TW</code> tare waste reservoir scale</td></tr>
+                        <tr>
+                            <td><code>Main1</code></td>
+                            <td><code>D</code> debug, <code>U</code> metric/imperial, <code>R</code> report now,
+                                <code>RD</code> restore defaults and restart
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Lt1</code>, <code>Lt2</code></td>
+                            <td><code>On</code>, <code>Of</code>, <code>S</code>, <code>TOn</code>, <code>TOf</code>,
+                                <code>T</code>, <code>OnH</code>, <code>OnM</code>, <code>OnT</code>, <code>OfH</code>,
+                                <code>OfM</code>, <code>OfT</code>, <code>D</code>, <code>B</code>, <code>DD</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>FanI</code>, <code>FanE</code></td>
+                            <td><code>O</code> off, <code>L</code> low, <code>H</code> high</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ap1</code></td>
+                            <td><code>On</code>, <code>Of</code>, <code>S</code> (0/1)</td>
+                        </tr>
+                        <tr>
+                            <td><code>Sound1</code></td>
+                            <td><code>E</code> (0/1; no value toggles)</td>
+                        </tr>
+                        <tr>
+                            <td><code>Demo1</code></td>
+                            <td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial, <code>R</code>
+                                report now</td>
+                        </tr>
+                        <tr>
+                            <td><code>DemoComp1</code></td>
+                            <td><code>B</code> (0/1; no value toggles), <code>I</code> (integer), <code>F</code>
+                                (float), <code>S</code> (play test sound), <code>R</code> (report state)</td>
+                        </tr>
+                        <tr>
+                            <td><code>Hemp1</code></td>
+                            <td>Bucket commands use <code>B1</code> or <code>B2</code>: <code>On</code>,
+                                <code>Off</code>, <code>Dis</code>, <code>TareB</code>, <code>TareDW</code>,
+                                <code>WI</code>, <code>SW</code>, <code>MW</code>, <code>DT</code>, <code>ET</code>,
+                                <code>PS</code>, <code>T</code>, <code>D</code>. Example: <code>CMD:Hemp1_B1On</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Aero1</code></td>
+                            <td><code>SprayEn</code>, <code>SprayDis</code>, <code>SprayNow</code>,
+                                <code>SprayOff</code>, <code>PumpOn</code>, <code>PumpOff</code>, <code>PumpDis</code>,
+                                <code>Mix</code>, <code>T</code>, <code>Refill</code>, <code>Drain</code>,
+                                <code>Dur</code>, <code>PMn</code>, <code>PMx</code>, <code>DI</code>, <code>NI</code>,
+                                <code>PS</code>, <code>PT</code>, <code>PP</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Res1</code></td>
+                            <td><code>T</code> tare reservoir scale, <code>TW</code> tare waste reservoir scale</td>
+                        </tr>
                     </tbody>
                 </table>
-                <p class="note">The Hempy command prefix is <code>Hemp1</code>, not <code>Hempy1</code>. Light timer commands use four digits (<code>OnT:0420</code>); the JSON report displays the same time as <code>04:20</code>.</p>
+                <p class="note">The Hempy command prefix is <code>Hemp1</code>, not <code>Hempy1</code>. Light timer
+                    commands use four digits (<code>OnT:0420</code>); the JSON report displays the same time as
+                    <code>04:20</code>.
+                </p>
 
                 <h3 id="time">Time synchronization</h3>
                 <p>The Mega asks for time with <code>Syncing time</code>. ESPHome answers with a line such as:</p>
                 <pre><code>TIME:2026:12:24:16:20:00</code></pre>
-                <p>The year must be 2020 or later; month, day, hour, minute, and second must be within their normal ranges. After the first successful sync, the Mega logs <code>Time synced</code>.</p>
+                <p>The year must be 2020 or later; month, day, hour, minute, and second must be within their normal
+                    ranges. After the first successful sync, the Mega logs <code>Time synced</code>.</p>
 
                 <h3 id="main-json">Main module JSON reports</h3>
-                <p>Each component sends one JSON object per report, normally every five seconds. All values are strings. ESPHome forwards the JSON to Home Assistant as the <code>raw_json</code> value of the <code>esphome.gbox_main_json</code> event.</p>
+                <p>Each component sends one JSON object per report, normally every five seconds. All values are strings.
+                    ESPHome forwards the JSON to Home Assistant as the <code>raw_json</code> value of the
+                    <code>esphome.gbox_main_json</code> event.
+                </p>
                 <pre><code>{"Main1":{"M":"1","D":"0","T":"2026/12/24-16:20:00","R":"3180"}}
 {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
 {"FanI":{"S":"2"}}
@@ -75,122 +178,430 @@
 {"Demo1":{"M":"1","D":"0"}}
 {"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}</code></pre>
                 <table>
-                    <thead><tr><th>Report</th><th>Fields</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Fields</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>Main1</code></td><td><code>M</code> metric/imperial, <code>D</code> debug, <code>T</code> clock, <code>R</code> free RAM</td></tr>
-                        <tr><td><code>Lt1</code>, <code>Lt2</code></td><td><code>S</code> on/off, <code>CB</code> current brightness, <code>B</code> target brightness, <code>T</code> timer, <code>On</code>/<code>Of</code> timer times, <code>DD</code> dim duration</td></tr>
-                        <tr><td><code>FanI</code>, <code>FanE</code></td><td><code>S</code> speed: 0 off, 1 low, 2 high</td></tr>
-                        <tr><td><code>Ap1</code>, <code>Sound1</code></td><td><code>S</code> state</td></tr>
-                        <tr><td><code>Demo1</code></td><td><code>M</code> metric/imperial, <code>D</code> debug</td></tr>
-                        <tr><td><code>DemoComp1</code></td><td><code>B</code> boolean value, <code>I</code> integer value, <code>F</code> float value, <code>T</code> simulated CPU temperature, <code>U</code> uptime in seconds</td></tr>
-                        <tr><td><code>DHT1</code></td><td><code>T</code> temperature, <code>H</code> humidity</td></tr>
-                        <tr><td><code>Ls1</code></td><td><code>R</code> analog reading, <code>D</code> dark (1) / bright (0)</td></tr>
-                        <tr><td><code>Pow1</code></td><td><code>P</code> W, <code>E</code> kWh, <code>V</code> V, <code>C</code> A, <code>F</code> Hz, <code>PF</code> power factor</td></tr>
-                        <tr><td><code>Hemp1_B1</code>, <code>Hemp1_B2</code></td><td><code>S</code> online; bucket number suffixes: <code>H1</code>/<code>H2</code> state, <code>P1</code>/<code>P2</code> pump state, <code>PS1</code>/<code>PS2</code> speed, <code>PT1</code>/<code>PT2</code> timeout, <code>D1</code>/<code>D2</code> drain wait, <code>WB1</code>/<code>WB2</code> bucket weight, <code>DW1</code>/<code>DW2</code> dry weight, <code>WW1</code>/<code>WW2</code> wet weight, <code>WI1</code>/<code>WI2</code> increment, <code>SW1</code>/<code>SW2</code> start weight, <code>MW1</code>/<code>MW2</code> max weight, <code>ET1</code>/<code>ET2</code> evaporation target, <code>OT1</code>/<code>OT2</code> drain target</td></tr>
-                        <tr><td><code>Aero1</code></td><td><code>S</code> online, <code>P</code> pressure, <code>W</code> weight, <code>Ma</code>/<code>Mi</code> max/min pressure, <code>AS</code> controller state, <code>LS</code> last spray pressure, <code>PSt</code> pump state, <code>PS</code> pump speed, <code>PT</code> pump timeout, <code>PP</code> priming time, <code>SE</code> spray enabled, <code>D</code> duration, <code>DI</code>/<code>NI</code> day/night interval</td></tr>
-                        <tr><td><code>Res1</code></td><td><code>S</code> online, <code>P</code> pH, <code>T</code> TDS, <code>W</code> reservoir weight, <code>WR</code> waste weight, <code>WT</code> water temperature, <code>AT</code> air temperature, <code>H</code> humidity</td></tr>
+                        <tr>
+                            <td><code>Main1</code></td>
+                            <td><code>M</code> metric/imperial, <code>D</code> debug, <code>T</code> clock,
+                                <code>R</code> free RAM
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Lt1</code>, <code>Lt2</code></td>
+                            <td><code>S</code> on/off, <code>CB</code> current brightness, <code>B</code> target
+                                brightness, <code>T</code> timer, <code>On</code>/<code>Of</code> timer times,
+                                <code>DD</code> dim duration
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>FanI</code>, <code>FanE</code></td>
+                            <td><code>S</code> speed: 0 off, 1 low, 2 high</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ap1</code>, <code>Sound1</code></td>
+                            <td><code>S</code> state</td>
+                        </tr>
+                        <tr>
+                            <td><code>Demo1</code></td>
+                            <td><code>M</code> metric/imperial, <code>D</code> debug</td>
+                        </tr>
+                        <tr>
+                            <td><code>DemoComp1</code></td>
+                            <td><code>B</code> boolean value, <code>I</code> integer value, <code>F</code> float value,
+                                <code>T</code> simulated CPU temperature, <code>U</code> uptime in seconds
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>DHT1</code></td>
+                            <td><code>T</code> temperature, <code>H</code> humidity</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ls1</code></td>
+                            <td><code>R</code> analog reading, <code>D</code> dark (1) / bright (0)</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pow1</code></td>
+                            <td><code>P</code> W, <code>E</code> kWh, <code>V</code> V, <code>C</code> A, <code>F</code>
+                                Hz, <code>PF</code> power factor</td>
+                        </tr>
+                        <tr>
+                            <td><code>Hemp1_B1</code>, <code>Hemp1_B2</code></td>
+                            <td><code>S</code> online; bucket number suffixes: <code>H1</code>/<code>H2</code> state,
+                                <code>P1</code>/<code>P2</code> pump state, <code>PS1</code>/<code>PS2</code> speed,
+                                <code>PT1</code>/<code>PT2</code> timeout, <code>D1</code>/<code>D2</code> drain wait,
+                                <code>WB1</code>/<code>WB2</code> bucket weight, <code>DW1</code>/<code>DW2</code> dry
+                                weight, <code>WW1</code>/<code>WW2</code> wet weight, <code>WI1</code>/<code>WI2</code>
+                                increment, <code>SW1</code>/<code>SW2</code> start weight,
+                                <code>MW1</code>/<code>MW2</code> max weight, <code>ET1</code>/<code>ET2</code>
+                                evaporation target, <code>OT1</code>/<code>OT2</code> drain target
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Aero1</code></td>
+                            <td><code>S</code> online, <code>P</code> pressure, <code>W</code> weight,
+                                <code>Ma</code>/<code>Mi</code> max/min pressure, <code>AS</code> controller state,
+                                <code>LS</code> last spray pressure, <code>PSt</code> pump state, <code>PS</code> pump
+                                speed, <code>PT</code> pump timeout, <code>PP</code> priming time, <code>SE</code> spray
+                                enabled, <code>D</code> duration, <code>DI</code>/<code>NI</code> day/night interval
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>Res1</code></td>
+                            <td><code>S</code> online, <code>P</code> pH, <code>T</code> TDS, <code>W</code> reservoir
+                                weight, <code>WR</code> waste weight, <code>WT</code> water temperature, <code>AT</code>
+                                air temperature, <code>H</code> humidity</td>
+                        </tr>
                     </tbody>
                 </table>
-                <p class="note">The Main module's <code>Aero1</code>, <code>Hemp1_B1</code>, <code>Hemp1_B2</code>, and <code>Res1</code> reports are combined wireless-proxy reports. They are different from the individual component reports printed by a Nano's local serial monitor.</p>
+                <p class="note">The Main module's <code>Aero1</code>, <code>Hemp1_B1</code>, <code>Hemp1_B2</code>, and
+                    <code>Res1</code> reports are combined wireless-proxy reports. They are different from the
+                    individual component reports printed by a Nano's local serial monitor.
+                </p>
             </section>
 
             <section>
                 <h2 id="wireless">Wireless protocol</h2>
-                <p>The Main module is always the transmitter. Each Nano is a receiver and answers with a pre-cached ACK payload. The radio uses 250 kbps, 16-bit CRC, maximum power, and a maximum payload of 32 bytes. Pipe addresses are <code>Hemp1</code>, <code>Aero1</code>, and <code>Res1</code>.</p>
-                <p>Every packet starts with a one-byte <code>SequenceID</code>. The structs are packed. On the AVR boards, <code>bool</code> and the state enums are one byte, <code>int</code> is two bytes, and <code>float</code> and the wireless <code>time_t</code> are four bytes. Multi-byte values are little-endian. The Main module zero-pads the transmitted packet to 32 bytes; the sizes below are the actual packed struct sizes.</p>
-                <p>An exchange starts with a Reset message, followed by the module command and the module-specific command packets. The Nano loads the next response after processing each command. Request flags remain set until the Main module receives the corresponding confirmation. If a follow-up command does not arrive within the wireless message timeout, the Nano returns to the module response.</p>
+                <p>The Main module is always the transmitter. Each Nano is a receiver and answers with a pre-cached ACK
+                    payload. The radio uses 250 kbps, 16-bit CRC, maximum power, and a maximum payload of 32 bytes. Pipe
+                    addresses are <code>Hemp1</code>, <code>Aero1</code>, and <code>Res1</code>.</p>
+                <p>Every packet starts with a one-byte <code>SequenceID</code>. The structs are packed. On the AVR
+                    boards, <code>bool</code> and the state enums are one byte, <code>int</code> is two bytes, and
+                    <code>float</code> and the wireless <code>time_t</code> are four bytes. Multi-byte values are
+                    little-endian. The Main module zero-pads the transmitted packet to 32 bytes; the sizes below are the
+                    actual packed struct sizes.
+                </p>
+                <p>An exchange starts with a Reset message, followed by the module command and the module-specific
+                    command packets. The Nano loads the next response after processing each command. Request flags
+                    remain set until the Main module receives the corresponding confirmation. If a follow-up command
+                    does not arrive within the wireless message timeout, the Nano returns to the module response.</p>
 
                 <h3 id="common-packets">Common module packets</h3>
-                <p>These layouts are shared by Aero, Hempy, and Reservoir. The SequenceID value depends on the module.</p>
+                <p>These layouts are shared by Aero, Hempy, and Reservoir. The SequenceID value depends on the module.
+                </p>
                 <table>
-                    <thead><tr><th>Packet</th><th>Size</th><th>Byte layout</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Packet</th>
+                            <th>Size</th>
+                            <th>Byte layout</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td>Module command<br><code>AMC1</code> / <code>HMC1</code> / <code>RMC1</code></td><td>12 bytes</td><td><code>0</code> SequenceID<br><code>1-4</code> Time<br><code>5</code> Debug<br><code>6</code> Metric<br><code>7</code> SerialReportDate<br><code>8</code> SerialReportMemory<br><code>9</code> SerialReportJSONFriendly<br><code>10</code> SerialReportJSON<br><code>11</code> SerialReportWireless</td></tr>
-                        <tr><td>Module response<br><code>AMR1</code> / <code>HMR1</code> / <code>RMR1</code></td><td>2 bytes</td><td><code>0</code> SequenceID<br><code>1</code> Status</td></tr>
+                        <tr>
+                            <td>Module command<br><code>AMC1</code> / <code>HMC1</code> / <code>RMC1</code></td>
+                            <td>12 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1-4</code> Time<br><code>5</code>
+                                Debug<br><code>6</code> Metric<br><code>7</code> SerialReportDate<br><code>8</code>
+                                SerialReportMemory<br><code>9</code> SerialReportJSONFriendly<br><code>10</code>
+                                SerialReportJSON<br><code>11</code> SerialReportWireless</td>
+                        </tr>
+                        <tr>
+                            <td>Module response<br><code>AMR1</code> / <code>HMR1</code> / <code>RMR1</code></td>
+                            <td>2 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> Status</td>
+                        </tr>
                     </tbody>
                 </table>
 
                 <h3 id="aero">Aeroponics module (<code>Aero1</code>)</h3>
-                <p>Sequence IDs: <code>AMC1</code>=0, <code>AMR1</code>=1, <code>AC1</code>=2, <code>AR1</code>=3, <code>AC2</code>=4, <code>AR2</code>=5, <code>AR</code>=6.</p>
+                <p>Sequence IDs: <code>AMC1</code>=0, <code>AMR1</code>=1, <code>AC1</code>=2, <code>AR1</code>=3,
+                    <code>AC2</code>=4, <code>AR2</code>=5, <code>AR</code>=6.
+                </p>
                 <table>
-                    <thead><tr><th>Main sends</th><th>Nano ACK</th><th>Content</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Main sends</th>
+                            <th>Nano ACK</th>
+                            <th>Content</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>AR</code> Reset</td><td><code>AMR1</code></td><td>Starts/resets the exchange and preloads the module response</td></tr>
-                        <tr><td><code>AMC1</code></td><td><code>AMR1</code></td><td>Time, Debug, Metric, and serial logging settings</td></tr>
-                        <tr><td><code>AC1</code></td><td><code>AR1</code></td><td>Spray schedule, pressure limits, state, readings, and spray confirmations</td></tr>
-                        <tr><td><code>AC2</code></td><td><code>AR2</code></td><td>Pump settings and pump/mix/refill/drain/tare confirmations</td></tr>
+                        <tr>
+                            <td><code>AR</code> Reset</td>
+                            <td><code>AMR1</code></td>
+                            <td>Starts/resets the exchange and preloads the module response</td>
+                        </tr>
+                        <tr>
+                            <td><code>AMC1</code></td>
+                            <td><code>AMR1</code></td>
+                            <td>Time, Debug, Metric, and serial logging settings</td>
+                        </tr>
+                        <tr>
+                            <td><code>AC1</code></td>
+                            <td><code>AR1</code></td>
+                            <td>Spray schedule, pressure limits, state, readings, and spray confirmations</td>
+                        </tr>
+                        <tr>
+                            <td><code>AC2</code></td>
+                            <td><code>AR2</code></td>
+                            <td>Pump settings and pump/mix/refill/drain/tare confirmations</td>
+                        </tr>
                     </tbody>
                 </table>
                 <table>
-                    <thead><tr><th>Packet</th><th>Size</th><th>Byte layout</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Packet</th>
+                            <th>Size</th>
+                            <th>Byte layout</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>AC1</code> / <code>AeroCommand_P1</code></td><td>22 bytes</td><td><code>0</code> SequenceID<br><code>1</code> DayMode<br><code>2</code> SprayEnabled request<br><code>3</code> SprayDisabled request<br><code>4</code> SprayNow request<br><code>5</code> SprayOff request<br><code>6-9</code> Duration (float, seconds)<br><code>10-11</code> DayInterval (int, minutes)<br><code>12-13</code> NightInterval (int, minutes)<br><code>14-17</code> MinPressure (float)<br><code>18-21</code> MaxPressure (float)</td></tr>
-                        <tr><td><code>AR1</code> / <code>AeroResponse_P1</code></td><td>20 bytes</td><td><code>0</code> SequenceID<br><code>1-4</code> ConfirmSprayEnabled, ConfirmSprayDisabled, ConfirmSprayNow, ConfirmSprayOff<br><code>5</code> AeroState<br><code>6</code> SprayEnabled<br><code>7-10</code> Pressure (float)<br><code>11</code> PumpState<br><code>12-15</code> LastSprayPressure (float)<br><code>16-19</code> Weight (float)</td></tr>
-                        <tr><td><code>AC2</code> / <code>AeroCommand_P2</code></td><td>13 bytes</td><td><code>0</code> SequenceID<br><code>1</code> PumpOn request<br><code>2</code> PumpOff request<br><code>3</code> PumpDisable request<br><code>4</code> MixReservoir request<br><code>5</code> RefillPressureTank request<br><code>6</code> DrainPressureTank request<br><code>7</code> TareWeight request<br><code>8</code> PumpSpeed<br><code>9-10</code> PumpPrimingTime (int, seconds)<br><code>11-12</code> PumpTimeOut (uint16, seconds)</td></tr>
-                        <tr><td><code>AR2</code> / <code>AeroResponse_P2</code></td><td>8 bytes</td><td><code>0</code> SequenceID<br><code>1-7</code> ConfirmPumpOn, ConfirmPumpOff, ConfirmPumpDisable, ConfirmMixReservoir, ConfirmRefillPressureTank, ConfirmDrainPressureTank, ConfirmTareWeight</td></tr>
-                        <tr><td><code>AR</code> Reset</td><td>1 byte</td><td><code>0</code> SequenceID = 6</td></tr>
+                        <tr>
+                            <td><code>AC1</code> / <code>AeroCommand_P1</code></td>
+                            <td>22 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> DayMode<br><code>2</code> SprayEnabled
+                                request<br><code>3</code> SprayDisabled request<br><code>4</code> SprayNow
+                                request<br><code>5</code> SprayOff request<br><code>6-9</code> Duration (float,
+                                seconds)<br><code>10-11</code> DayInterval (int, minutes)<br><code>12-13</code>
+                                NightInterval (int, minutes)<br><code>14-17</code> MinPressure
+                                (float)<br><code>18-21</code> MaxPressure (float)</td>
+                        </tr>
+                        <tr>
+                            <td><code>AR1</code> / <code>AeroResponse_P1</code></td>
+                            <td>20 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1-4</code> ConfirmSprayEnabled, ConfirmSprayDisabled,
+                                ConfirmSprayNow, ConfirmSprayOff<br><code>5</code> AeroState<br><code>6</code>
+                                SprayEnabled<br><code>7-10</code> Pressure (float)<br><code>11</code>
+                                PumpState<br><code>12-15</code> LastSprayPressure (float)<br><code>16-19</code> Weight
+                                (float)</td>
+                        </tr>
+                        <tr>
+                            <td><code>AC2</code> / <code>AeroCommand_P2</code></td>
+                            <td>13 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> PumpOn request<br><code>2</code> PumpOff
+                                request<br><code>3</code> PumpDisable request<br><code>4</code> MixReservoir
+                                request<br><code>5</code> RefillPressureTank request<br><code>6</code> DrainPressureTank
+                                request<br><code>7</code> TareWeight request<br><code>8</code>
+                                PumpSpeed<br><code>9-10</code> PumpPrimingTime (int, seconds)<br><code>11-12</code>
+                                PumpTimeOut (uint16, seconds)</td>
+                        </tr>
+                        <tr>
+                            <td><code>AR2</code> / <code>AeroResponse_P2</code></td>
+                            <td>8 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1-7</code> ConfirmPumpOn, ConfirmPumpOff,
+                                ConfirmPumpDisable, ConfirmMixReservoir, ConfirmRefillPressureTank,
+                                ConfirmDrainPressureTank, ConfirmTareWeight</td>
+                        </tr>
+                        <tr>
+                            <td><code>AR</code> Reset</td>
+                            <td>1 byte</td>
+                            <td><code>0</code> SequenceID = 6</td>
+                        </tr>
                     </tbody>
                 </table>
-                <p>Aero tank states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>SPRAY</code>=2, <code>STOPSPRAY</code>=3, <code>RELEASE</code>=4, <code>REFILL</code>=5, <code>DRAIN</code>=6, <code>MIX</code>=7. Pressure pump states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>PRIMING</code>=2, <code>RUNNING</code>=3, <code>BLOWOFF</code>=4, <code>MIX</code>=5, <code>BYPASSCLOSE</code>=6, <code>BYPASSOPEN</code>=7.</p>
+                <p>Aero tank states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>SPRAY</code>=2,
+                    <code>STOPSPRAY</code>=3, <code>RELEASE</code>=4, <code>REFILL</code>=5, <code>DRAIN</code>=6,
+                    <code>MIX</code>=7. Pressure pump states are <code>DISABLED</code>=0, <code>IDLE</code>=1,
+                    <code>PRIMING</code>=2, <code>RUNNING</code>=3, <code>BLOWOFF</code>=4, <code>MIX</code>=5,
+                    <code>BYPASSCLOSE</code>=6, <code>BYPASSOPEN</code>=7.
+                </p>
 
                 <h3 id="hempy">Hempy module (<code>Hemp1</code>)</h3>
-                <p>Sequence IDs: <code>HMC1</code>=0, <code>HMR1</code>=1, <code>H1C1</code>=2, <code>H1R1</code>=3, <code>H1C2</code>=4, <code>H1R2</code>=5, <code>H2C1</code>=6, <code>H2R1</code>=7, <code>H2C2</code>=8, <code>H2R2</code>=9, <code>HR</code>=10.</p>
+                <p>Sequence IDs: <code>HMC1</code>=0, <code>HMR1</code>=1, <code>H1C1</code>=2, <code>H1R1</code>=3,
+                    <code>H1C2</code>=4, <code>H1R2</code>=5, <code>H2C1</code>=6, <code>H2R1</code>=7,
+                    <code>H2C2</code>=8, <code>H2R2</code>=9, <code>HR</code>=10.
+                </p>
                 <table>
-                    <thead><tr><th>Main sends</th><th>Nano ACK</th><th>Content</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Main sends</th>
+                            <th>Nano ACK</th>
+                            <th>Content</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>HR</code> Reset</td><td><code>HMR1</code></td><td>Starts/resets the exchange</td></tr>
-                        <tr><td><code>HMC1</code></td><td><code>HMR1</code></td><td>Time, Debug, Metric, and serial logging settings</td></tr>
-                        <tr><td><code>H1C1</code></td><td><code>H1R1</code></td><td>Bucket 1 pump settings, requests, state, and weights</td></tr>
-                        <tr><td><code>H1C2</code></td><td><code>H1R2</code></td><td>Bucket 1 watering targets</td></tr>
-                        <tr><td><code>H2C1</code></td><td><code>H2R1</code></td><td>Bucket 2 pump settings, requests, state, and weights</td></tr>
-                        <tr><td><code>H2C2</code></td><td><code>H2R2</code></td><td>Bucket 2 watering targets</td></tr>
+                        <tr>
+                            <td><code>HR</code> Reset</td>
+                            <td><code>HMR1</code></td>
+                            <td>Starts/resets the exchange</td>
+                        </tr>
+                        <tr>
+                            <td><code>HMC1</code></td>
+                            <td><code>HMR1</code></td>
+                            <td>Time, Debug, Metric, and serial logging settings</td>
+                        </tr>
+                        <tr>
+                            <td><code>H1C1</code></td>
+                            <td><code>H1R1</code></td>
+                            <td>Bucket 1 pump settings, requests, state, and weights</td>
+                        </tr>
+                        <tr>
+                            <td><code>H1C2</code></td>
+                            <td><code>H1R2</code></td>
+                            <td>Bucket 1 watering targets</td>
+                        </tr>
+                        <tr>
+                            <td><code>H2C1</code></td>
+                            <td><code>H2R1</code></td>
+                            <td>Bucket 2 pump settings, requests, state, and weights</td>
+                        </tr>
+                        <tr>
+                            <td><code>H2C2</code></td>
+                            <td><code>H2R2</code></td>
+                            <td>Bucket 2 watering targets</td>
+                        </tr>
                     </tbody>
                 </table>
                 <table>
-                    <thead><tr><th>Packet</th><th>Size</th><th>Byte layout</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Packet</th>
+                            <th>Size</th>
+                            <th>Byte layout</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>H1C1</code> / <code>H2C1</code><br><code>HempyBucketCommand1</code></td><td>11 bytes</td><td><code>0</code> SequenceID<br><code>1</code> PumpSpeed<br><code>2-3</code> PumpTimeOut (uint16, seconds)<br><code>4-5</code> DrainWaitTime (uint16, seconds)<br><code>6</code> Disable request<br><code>7</code> StartWatering request<br><code>8</code> StopWatering request<br><code>9</code> TareWeightB request<br><code>10</code> TareWeightDW request</td></tr>
-                        <tr><td><code>H1R1</code> / <code>H2R1</code><br><code>HempyBucketResponse1</code></td><td>20 bytes</td><td><code>0</code> SequenceID<br><code>1</code> HempyState<br><code>2</code> PumpState<br><code>3-7</code> ConfirmDisable, ConfirmStartWatering, ConfirmStopWatering, ConfirmTareWeightB, ConfirmTareWeightDW<br><code>8-11</code> WeightB (float)<br><code>12-15</code> DryWeight (float)<br><code>16-19</code> WetWeight (float)</td></tr>
-                        <tr><td><code>H1C2</code> / <code>H2C2</code><br><code>HempyBucketCommand2</code></td><td>21 bytes</td><td><code>0</code> SequenceID<br><code>1-4</code> StartWeight (float)<br><code>5-8</code> WateringIncrement (float)<br><code>9-12</code> EvaporationTarget (float)<br><code>13-16</code> DrainTargetWeight (float)<br><code>17-20</code> MaxWeight (float)</td></tr>
-                        <tr><td><code>H1R2</code> / <code>H2R2</code><br><code>HempyBucketResponse2</code></td><td>1 byte</td><td><code>0</code> SequenceID; no additional fields</td></tr>
-                        <tr><td><code>HR</code> Reset</td><td>1 byte</td><td><code>0</code> SequenceID = 10</td></tr>
+                        <tr>
+                            <td><code>H1C1</code> / <code>H2C1</code><br><code>HempyBucketCommand1</code></td>
+                            <td>11 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> PumpSpeed<br><code>2-3</code> PumpTimeOut
+                                (uint16, seconds)<br><code>4-5</code> DrainWaitTime (uint16, seconds)<br><code>6</code>
+                                Disable request<br><code>7</code> StartWatering request<br><code>8</code> StopWatering
+                                request<br><code>9</code> TareWeightB request<br><code>10</code> TareWeightDW request
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>H1R1</code> / <code>H2R1</code><br><code>HempyBucketResponse1</code></td>
+                            <td>20 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> HempyState<br><code>2</code>
+                                PumpState<br><code>3-7</code> ConfirmDisable, ConfirmStartWatering, ConfirmStopWatering,
+                                ConfirmTareWeightB, ConfirmTareWeightDW<br><code>8-11</code> WeightB
+                                (float)<br><code>12-15</code> DryWeight (float)<br><code>16-19</code> WetWeight (float)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>H1C2</code> / <code>H2C2</code><br><code>HempyBucketCommand2</code></td>
+                            <td>21 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1-4</code> StartWeight (float)<br><code>5-8</code>
+                                WateringIncrement (float)<br><code>9-12</code> EvaporationTarget
+                                (float)<br><code>13-16</code> DrainTargetWeight (float)<br><code>17-20</code> MaxWeight
+                                (float)</td>
+                        </tr>
+                        <tr>
+                            <td><code>H1R2</code> / <code>H2R2</code><br><code>HempyBucketResponse2</code></td>
+                            <td>1 byte</td>
+                            <td><code>0</code> SequenceID; no additional fields</td>
+                        </tr>
+                        <tr>
+                            <td><code>HR</code> Reset</td>
+                            <td>1 byte</td>
+                            <td><code>0</code> SequenceID = 10</td>
+                        </tr>
                     </tbody>
                 </table>
-                <p>Hempy states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>WATERING</code>=2, <code>DRAINING</code>=3, <code>DRY</code>=4. Water pump states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>RUNNING</code>=2.</p>
+                <p>Hempy states are <code>DISABLED</code>=0, <code>IDLE</code>=1, <code>WATERING</code>=2,
+                    <code>DRAINING</code>=3, <code>DRY</code>=4. Water pump states are <code>DISABLED</code>=0,
+                    <code>IDLE</code>=1, <code>RUNNING</code>=2.
+                </p>
 
                 <h3 id="reservoir">Reservoir module (<code>Res1</code>)</h3>
-                <p>Sequence IDs: <code>RMC1</code>=0, <code>RMR1</code>=1, <code>RC1</code>=2, <code>RR1</code>=3, <code>RR</code>=4.</p>
+                <p>Sequence IDs: <code>RMC1</code>=0, <code>RMR1</code>=1, <code>RC1</code>=2, <code>RR1</code>=3,
+                    <code>RR</code>=4.
+                </p>
                 <table>
-                    <thead><tr><th>Main sends</th><th>Nano ACK</th><th>Content</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Main sends</th>
+                            <th>Nano ACK</th>
+                            <th>Content</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>RR</code> Reset</td><td><code>RMR1</code></td><td>Starts/resets the exchange</td></tr>
-                        <tr><td><code>RMC1</code></td><td><code>RMR1</code></td><td>Time, Debug, Metric, and serial logging settings</td></tr>
-                        <tr><td><code>RC1</code></td><td><code>RR1</code></td><td>Tare requests, sensor readings, and tare confirmations</td></tr>
+                        <tr>
+                            <td><code>RR</code> Reset</td>
+                            <td><code>RMR1</code></td>
+                            <td>Starts/resets the exchange</td>
+                        </tr>
+                        <tr>
+                            <td><code>RMC1</code></td>
+                            <td><code>RMR1</code></td>
+                            <td>Time, Debug, Metric, and serial logging settings</td>
+                        </tr>
+                        <tr>
+                            <td><code>RC1</code></td>
+                            <td><code>RR1</code></td>
+                            <td>Tare requests, sensor readings, and tare confirmations</td>
+                        </tr>
                     </tbody>
                 </table>
                 <table>
-                    <thead><tr><th>Packet</th><th>Size</th><th>Byte layout</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Packet</th>
+                            <th>Size</th>
+                            <th>Byte layout</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>RC1</code> / <code>ReservoirCommand</code></td><td>3 bytes</td><td><code>0</code> SequenceID<br><code>1</code> TareWeight request<br><code>2</code> TareWeightWR request</td></tr>
-                        <tr><td><code>RR1</code> / <code>ReservoirResponse</code></td><td>31 bytes</td><td><code>0</code> SequenceID<br><code>1-4</code> pH (float)<br><code>5-8</code> TDS (float)<br><code>9-12</code> Weight (float)<br><code>13-16</code> WeightWR (float)<br><code>17-20</code> WaterTemperature (float)<br><code>21-24</code> AirTemperature (float)<br><code>25-28</code> Humidity (float)<br><code>29</code> ConfirmTareWeight<br><code>30</code> ConfirmTareWeightWR</td></tr>
-                        <tr><td><code>RR</code> Reset</td><td>1 byte</td><td><code>0</code> SequenceID = 4</td></tr>
+                        <tr>
+                            <td><code>RC1</code> / <code>ReservoirCommand</code></td>
+                            <td>3 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1</code> TareWeight request<br><code>2</code>
+                                TareWeightWR request</td>
+                        </tr>
+                        <tr>
+                            <td><code>RR1</code> / <code>ReservoirResponse</code></td>
+                            <td>31 bytes</td>
+                            <td><code>0</code> SequenceID<br><code>1-4</code> pH (float)<br><code>5-8</code> TDS
+                                (float)<br><code>9-12</code> Weight (float)<br><code>13-16</code> WeightWR
+                                (float)<br><code>17-20</code> WaterTemperature (float)<br><code>21-24</code>
+                                AirTemperature (float)<br><code>25-28</code> Humidity (float)<br><code>29</code>
+                                ConfirmTareWeight<br><code>30</code> ConfirmTareWeightWR</td>
+                        </tr>
+                        <tr>
+                            <td><code>RR</code> Reset</td>
+                            <td>1 byte</td>
+                            <td><code>0</code> SequenceID = 4</td>
+                        </tr>
                     </tbody>
                 </table>
             </section>
 
             <section>
                 <h2 id="nano-json">Nano local JSON reports</h2>
-                <p>Each Nano prints one JSON object per component to its own serial monitor, normally every five seconds. These reports are for local monitoring; the Main module receives the corresponding data through the wireless response packets instead.</p>
+                <p>Each Nano prints one JSON object per component to its own serial monitor, normally every five
+                    seconds. These reports are for local monitoring; the Main module receives the corresponding data
+                    through the wireless response packets instead.</p>
 
                 <h3 id="aero-json">Aeroponics Nano</h3>
                 <table>
-                    <thead><tr><th>Report</th><th>Fields</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Fields</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>Sound1</code></td><td><code>S</code> sound enabled</td></tr>
-                        <tr><td><code>Pres1</code></td><td><code>P</code> latest tank pressure</td></tr>
-                        <tr><td><code>Pump1</code></td><td><code>S</code> pump state, <code>T</code> pump timeout, <code>P</code> priming time</td></tr>
-                        <tr><td><code>Weight1</code></td><td><code>W</code> tote weight</td></tr>
-                        <tr><td><code>Aero1</code></td><td><code>S</code> controller state, <code>LS</code> last spray pressure, <code>Mn</code>/<code>Mx</code> min/max pressure, <code>SE</code> spray enabled, <code>DM</code> day mode, <code>D</code> duration, <code>DI</code>/<code>NI</code> day/night interval</td></tr>
+                        <tr>
+                            <td><code>Sound1</code></td>
+                            <td><code>S</code> sound enabled</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pres1</code></td>
+                            <td><code>P</code> latest tank pressure</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pump1</code></td>
+                            <td><code>S</code> pump state, <code>T</code> pump timeout, <code>P</code> priming time</td>
+                        </tr>
+                        <tr>
+                            <td><code>Weight1</code></td>
+                            <td><code>W</code> tote weight</td>
+                        </tr>
+                        <tr>
+                            <td><code>Aero1</code></td>
+                            <td><code>S</code> controller state, <code>LS</code> last spray pressure,
+                                <code>Mn</code>/<code>Mx</code> min/max pressure, <code>SE</code> spray enabled,
+                                <code>DM</code> day mode, <code>D</code> duration, <code>DI</code>/<code>NI</code>
+                                day/night interval
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
                 <pre><code>{"Sound1":{"S":"1"}}
@@ -201,12 +612,32 @@
 
                 <h3 id="hempy-json">Hempy Nano</h3>
                 <table>
-                    <thead><tr><th>Report</th><th>Fields</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Fields</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>Sound1</code></td><td><code>S</code> sound enabled</td></tr>
-                        <tr><td><code>WeightB1</code>, <code>WeightB2</code></td><td><code>W</code> bucket weight</td></tr>
-                        <tr><td><code>Pump1</code>, <code>Pump2</code></td><td><code>S</code> pump state, <code>T</code> pump timeout</td></tr>
-                        <tr><td><code>Bucket1</code>, <code>Bucket2</code></td><td><code>S</code> bucket state, <code>D</code> dry weight, <code>W</code> wet weight, <code>M</code> max weight, <code>WI</code> watering increment, <code>ET</code> evaporation target, <code>DT</code> drain target, <code>DW</code> drain wait</td></tr>
+                        <tr>
+                            <td><code>Sound1</code></td>
+                            <td><code>S</code> sound enabled</td>
+                        </tr>
+                        <tr>
+                            <td><code>WeightB1</code>, <code>WeightB2</code></td>
+                            <td><code>W</code> bucket weight</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pump1</code>, <code>Pump2</code></td>
+                            <td><code>S</code> pump state, <code>T</code> pump timeout</td>
+                        </tr>
+                        <tr>
+                            <td><code>Bucket1</code>, <code>Bucket2</code></td>
+                            <td><code>S</code> bucket state, <code>D</code> dry weight, <code>W</code> wet weight,
+                                <code>M</code> max weight, <code>WI</code> watering increment, <code>ET</code>
+                                evaporation target, <code>DT</code> drain target, <code>DW</code> drain wait
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
                 <pre><code>{"Sound1":{"S":"1"}}
@@ -216,15 +647,41 @@
 
                 <h3 id="reservoir-json">Reservoir Nano</h3>
                 <table>
-                    <thead><tr><th>Report</th><th>Fields</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Fields</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><code>Sound1</code></td><td><code>S</code> sound enabled</td></tr>
-                        <tr><td><code>DHT1</code></td><td><code>T</code> air temperature, <code>H</code> humidity</td></tr>
-                        <tr><td><code>WTemp1</code></td><td><code>T</code> water temperature</td></tr>
-                        <tr><td><code>PHSen1</code></td><td><code>P</code> pH</td></tr>
-                        <tr><td><code>TDS1</code></td><td><code>T</code> TDS in ppm</td></tr>
-                        <tr><td><code>WeightWR</code></td><td><code>W</code> waste reservoir weight</td></tr>
-                        <tr><td><code>Weight1</code></td><td><code>W</code> reservoir weight</td></tr>
+                        <tr>
+                            <td><code>Sound1</code></td>
+                            <td><code>S</code> sound enabled</td>
+                        </tr>
+                        <tr>
+                            <td><code>DHT1</code></td>
+                            <td><code>T</code> air temperature, <code>H</code> humidity</td>
+                        </tr>
+                        <tr>
+                            <td><code>WTemp1</code></td>
+                            <td><code>T</code> water temperature</td>
+                        </tr>
+                        <tr>
+                            <td><code>PHSen1</code></td>
+                            <td><code>P</code> pH</td>
+                        </tr>
+                        <tr>
+                            <td><code>TDS1</code></td>
+                            <td><code>T</code> TDS in ppm</td>
+                        </tr>
+                        <tr>
+                            <td><code>WeightWR</code></td>
+                            <td><code>W</code> waste reservoir weight</td>
+                        </tr>
+                        <tr>
+                            <td><code>Weight1</code></td>
+                            <td><code>W</code> reservoir weight</td>
+                        </tr>
                     </tbody>
                 </table>
                 <pre><code>{"Sound1":{"S":"1"}}
@@ -234,23 +691,37 @@
 {"TDS1":{"T":"850.00"}}
 {"WeightWR":{"W":"2.30"}}
 {"Weight1":{"W":"12.50"}}</code></pre>
-                <p class="note">All JSON values are strings. Text formatting commonly reports an invalid sensor reading as <code>-1.00</code>; the Reservoir wireless response can contain the raw <code>NaN</code> value for a disconnected water-temperature sensor.</p>
+                <p class="note">All JSON values are strings. Text formatting commonly reports an invalid sensor reading
+                    as <code>-1.00</code>; the Reservoir wireless response can contain the raw <code>NaN</code> value
+                    for a disconnected water-temperature sensor.</p>
             </section>
 
             <section>
                 <h2 id="source">Source references</h2>
                 <ul>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md">Main module README</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h">Aero wireless structs</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Hempy.h">Hempy wireless structs</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Reservoir.h">Reservoir wireless structs</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/README.md">Aeroponics module README</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/README.md">Hempy module README</a></li>
-                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Reservoir/README.md">Reservoir module README</a></li>
+                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md">Main
+                            module README</a></li>
+                    <li><a
+                            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h">Aero
+                            wireless structs</a></li>
+                    <li><a
+                            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Hempy.h">Hempy
+                            wireless structs</a></li>
+                    <li><a
+                            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Reservoir.h">Reservoir
+                            wireless structs</a></li>
+                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/README.md">Aeroponics
+                            module README</a></li>
+                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/README.md">Hempy
+                            module README</a></li>
+                    <li><a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Reservoir/README.md">Reservoir
+                            module README</a></li>
                 </ul>
-                <p><a href="../docs/index.html">Back to documentation</a> &middot; <a href="../index.html">Back to Gbox420 home</a></p>
+                <p><a href="../docs/index.html">Back to documentation</a> &middot; <a href="../index.html">Back to
+                        Gbox420 home</a></p>
             </section>
         </main>
     </div>
 </body>
+
 </html>

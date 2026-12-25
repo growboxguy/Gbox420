@@ -54,7 +54,7 @@ private:
   unsigned long LastResponseReceived = 0;        ///< Timestamp of the last response received
 
 protected:
-  MainModule *Parent;                                  ///< The Main module that owns the wireless transmitter
-  byte WirelessChannel[6];                             ///< Wireless pipe address of the module (5 bytes + null terminator), copied from the Name
-  Settings::ReservoirModuleSettings *DefaultSettings;  ///< Stored settings of the Reservoir module
+  MainModule *Parent;                                 ///< The Main module that owns the wireless transmitter
+  byte WirelessChannel[6];                            ///< Wireless pipe address of the module (5 bytes + null terminator), copied from the Name
+  Settings::ReservoirModuleSettings *DefaultSettings; ///< Stored settings of the Reservoir module
 };

@@ -20,8 +20,8 @@ void PowerSensor::refresh_FiveSec()
 }
 
 /**
-* @brief Report current state in a JSON format to the LongMessage buffer
-*/
+ * @brief Report current state in a JSON format to the LongMessage buffer
+ */
 void PowerSensor::report(bool FriendlyFormat)
 {
 

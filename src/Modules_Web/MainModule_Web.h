@@ -37,14 +37,14 @@ public:
    *  \param Wireless        Pointer to the NRF24L01 wireless transmitter */
   MainModule(const __FlashStringHelper *Name, Settings::MainModuleSettings *DefaultSettings, RF24 *Wireless);
 
-  RF24 *Wireless = nullptr;                        ///< Pointer to NRF24L01 wireless transmitter
-  Sound_Web *Sound1 = nullptr;                     ///< Pointer to a Piezo speaker - sound feedback
-  Fan_Web *FanI = nullptr;                         ///< Internal fan
-  Fan_Web *FanE = nullptr;                         ///< Exhaust fan
-  AirPump_Web *Ap1 = nullptr;                      ///< Air pump
-  Lights_Web *Lt1 = nullptr;                       ///< Pointer to a Light assembly No1
-  Lights_Web *Lt2 = nullptr;                       ///< Pointer to a Light assembly No2
-  LightSensor *Ls1 = nullptr;                      ///< Pointer to a Light Sensor object measuring light intensity in the grow box
+  RF24 *Wireless = nullptr;    ///< Pointer to NRF24L01 wireless transmitter
+  Sound_Web *Sound1 = nullptr; ///< Pointer to a Piezo speaker - sound feedback
+  Fan_Web *FanI = nullptr;     ///< Internal fan
+  Fan_Web *FanE = nullptr;     ///< Exhaust fan
+  AirPump_Web *Ap1 = nullptr;  ///< Air pump
+  Lights_Web *Lt1 = nullptr;   ///< Pointer to a Light assembly No1
+  Lights_Web *Lt2 = nullptr;   ///< Pointer to a Light assembly No2
+  LightSensor *Ls1 = nullptr;  ///< Pointer to a Light Sensor object measuring light intensity in the grow box
   // PowerSensor_Web *Pow1 = nullptr;              // For PZEM004T V1.0 or PZEM004T V2.0
   PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
   DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box

@@ -37,8 +37,8 @@ public:
    *  \param DefaultSettings Stored settings of the demo component */
   DemoComponent(const __FlashStringHelper *Name, Module *Parent, Settings::DemoComponentSettings *DefaultSettings);
 
-  void report() override;         ///< Log the current state in JSON format
-  void refresh_Sec() override;    ///< Called every second
+  void report() override;          ///< Log the current state in JSON format
+  void refresh_Sec() override;     ///< Called every second
   void refresh_FiveSec() override; ///< Called every five seconds
 
   /** \brief Sets the boolean value
@@ -92,9 +92,9 @@ protected:
   Module *Parent; ///< The module this component belongs to
 
   // Demo values (not stored in EEPROM, just for testing)
-  bool BoolValue = false;   ///< Demo boolean value
-  int IntValue = 0;         ///< Demo integer value
-  float FloatValue = 0.0f;  ///< Demo float value
+  bool BoolValue = false;      ///< Demo boolean value
+  int IntValue = 0;            ///< Demo integer value
+  float FloatValue = 0.0f;     ///< Demo float value
   unsigned long StartTime = 0; ///< Timestamp when the component was created
 
   /** \brief Plays a sound using the module's sound feedback

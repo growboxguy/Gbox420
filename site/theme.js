@@ -26,51 +26,63 @@
         { label: 'Home', path: 'index.html' },
         { label: 'Announcements', path: 'announcements.html' },
         { label: 'Grow tent', path: 'box.html' },
-        { label: 'Arduino automation', path: 'arduino.html', children: [
-            { label: 'Main module', path: 'arduino/main-module.html' },
-            { label: 'Reservoir module', path: 'arduino/reservoir-module.html' },
-            { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
-            { label: 'Aeroponics module', path: 'aeroponics/aero-module.html' },
-            { label: 'Data exchange', path: 'arduino/data-exchange.html' },
-            { label: 'Arduino IDE', path: 'arduino/arduinoIDE.html' },
-            { label: 'Visual Studio Code', path: 'arduino/visual-studio-code.html' }
-        ] },
-        { label: 'Home Assistant', path: 'home-assistant.html', children: [
-            { label: 'Installation', path: 'home-assistant/installation.html' },
-            { label: 'Add-ons', path: 'home-assistant/add-ons.html' },
-            { label: 'Dashboards', path: 'home-assistant/dashboards.html' },
-            { label: 'Router', path: 'home-assistant/router.html' }
-        ] },
-        { label: 'LED lights', path: 'lights.html', children: [
-            { label: 'LED strips', path: 'lights/led-strips.html' },
-            { label: 'Simple LED COB', path: 'lights/simple-led-cob.html' }
-        ] },
-        { label: 'Hempy buckets', path: 'hempy-bucket.html', children: [
-            { label: 'Bucket', path: 'hempy-bucket/bucket.html' },
-            { label: 'Grow medium', path: 'hempy-bucket/grow-medium.html' },
-            { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
-            { label: 'Hempy table', path: 'hempy-bucket/hempy-table.html' },
-            { label: 'Irrigation', path: 'hempy-bucket/irrigation.html' },
-            { label: 'Weight platform', path: 'hempy-bucket/weight-platform.html' },
-            { label: 'Weight scale', path: 'hempy-bucket/weight-scale.html' }
-        ] },
-        { label: 'Aeroponics', path: 'aeroponics.html', children: [
-            { label: 'Aero module', path: 'aeroponics/aero-module.html' },
-            { label: 'Maintenance', path: 'aeroponics/maintenance.html' },
-            { label: 'Misting loop', path: 'aeroponics/misting-loop.html' },
-            { label: 'Pressure pump', path: 'aeroponics/pressure-pump.html' },
-            { label: 'Spray bypass', path: 'aeroponics/spray-bypass.html' },
-            { label: 'Tank', path: 'aeroponics/tank.html' },
-            { label: 'Tote', path: 'aeroponics/tote.html' }
-        ] },
+        {
+            label: 'Arduino automation', path: 'arduino.html', children: [
+                { label: 'Main module', path: 'arduino/main-module.html' },
+                { label: 'Reservoir module', path: 'arduino/reservoir-module.html' },
+                { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
+                { label: 'Aeroponics module', path: 'aeroponics/aero-module.html' },
+                { label: 'Data exchange', path: 'arduino/data-exchange.html' },
+                { label: 'Arduino IDE', path: 'arduino/arduinoIDE.html' },
+                { label: 'Visual Studio Code', path: 'arduino/visual-studio-code.html' }
+            ]
+        },
+        {
+            label: 'Home Assistant', path: 'home-assistant.html', children: [
+                { label: 'Installation', path: 'home-assistant/installation.html' },
+                { label: 'Add-ons', path: 'home-assistant/add-ons.html' },
+                { label: 'Dashboards', path: 'home-assistant/dashboards.html' },
+                { label: 'Router', path: 'home-assistant/router.html' }
+            ]
+        },
+        {
+            label: 'LED lights', path: 'lights.html', children: [
+                { label: 'LED strips', path: 'lights/led-strips.html' },
+                { label: 'Simple LED COB', path: 'lights/simple-led-cob.html' }
+            ]
+        },
+        {
+            label: 'Hempy buckets', path: 'hempy-bucket.html', children: [
+                { label: 'Bucket', path: 'hempy-bucket/bucket.html' },
+                { label: 'Grow medium', path: 'hempy-bucket/grow-medium.html' },
+                { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
+                { label: 'Hempy table', path: 'hempy-bucket/hempy-table.html' },
+                { label: 'Irrigation', path: 'hempy-bucket/irrigation.html' },
+                { label: 'Weight platform', path: 'hempy-bucket/weight-platform.html' },
+                { label: 'Weight scale', path: 'hempy-bucket/weight-scale.html' }
+            ]
+        },
+        {
+            label: 'Aeroponics', path: 'aeroponics.html', children: [
+                { label: 'Aero module', path: 'aeroponics/aero-module.html' },
+                { label: 'Maintenance', path: 'aeroponics/maintenance.html' },
+                { label: 'Misting loop', path: 'aeroponics/misting-loop.html' },
+                { label: 'Pressure pump', path: 'aeroponics/pressure-pump.html' },
+                { label: 'Spray bypass', path: 'aeroponics/spray-bypass.html' },
+                { label: 'Tank', path: 'aeroponics/tank.html' },
+                { label: 'Tote', path: 'aeroponics/tote.html' }
+            ]
+        },
         { label: 'Nutrients', path: 'nutrients.html' },
         { label: 'Power and UPS', path: 'power-and-ups.html' },
         { label: 'Ventilation', path: 'ventilation.html' },
-        { label: 'ESPHome other', path: 'esphome.html', children: [
-            { label: 'Gate opener', path: 'esphome/esphome_gate.html' },
-            { label: 'Hempy Standalone', path: 'esphome/esphome_hempy.html' },
-            { label: 'Serial Relay', path: 'esphome/esphome_serialrelay.html' }
-        ] }
+        {
+            label: 'ESPHome other', path: 'esphome.html', children: [
+                { label: 'Gate opener', path: 'esphome/esphome_gate.html' },
+                { label: 'Hempy Standalone', path: 'esphome/esphome_hempy.html' },
+                { label: 'Serial Relay', path: 'esphome/esphome_serialrelay.html' }
+            ]
+        }
     ];
 
     // Build the search manifest from the navigation so new guides are included
@@ -166,7 +178,7 @@
     }
 
     function parseSearchPage(doc, path) {
-        var isRedirect = Array.prototype.some.call(doc.querySelectorAll('meta[http-equiv]'), function(meta) {
+        var isRedirect = Array.prototype.some.call(doc.querySelectorAll('meta[http-equiv]'), function (meta) {
             return (meta.getAttribute('http-equiv') || '').toLowerCase() === 'refresh';
         });
         if (isRedirect) return null;
@@ -174,18 +186,18 @@
         var main = doc.querySelector('main.main-content') || doc.body;
         if (!main) return null;
         var copy = main.cloneNode(true);
-        Array.prototype.forEach.call(copy.querySelectorAll('script, style, noscript, iframe, .sidebar, .site-footer, .footer, .toc'), function(element) {
+        Array.prototype.forEach.call(copy.querySelectorAll('script, style, noscript, iframe, .sidebar, .site-footer, .footer, .toc'), function (element) {
             element.remove();
         });
 
         var headings = [];
-        Array.prototype.forEach.call(copy.querySelectorAll('h1, h2, h3, h4, h5, h6'), function(heading) {
+        Array.prototype.forEach.call(copy.querySelectorAll('h1, h2, h3, h4, h5, h6'), function (heading) {
             var text = cleanSearchText(heading.textContent);
             if (text) headings.push({ text: text, id: searchHeadingId(heading) });
         });
         var title = searchPageTitle(doc);
         var text = cleanSearchText(copy.textContent);
-        var headingText = headings.map(function(heading) { return heading.text; }).join(' ');
+        var headingText = headings.map(function (heading) { return heading.text; }).join(' ');
         return {
             path: path,
             url: siteUrl(path),
@@ -204,11 +216,11 @@
             return Promise.reject(new Error('Search indexing is unavailable.'));
         }
         return window.fetch(siteUrl(path), { credentials: 'same-origin' })
-            .then(function(response) {
+            .then(function (response) {
                 if (!response.ok) throw new Error('Unable to load ' + path);
                 return response.text();
             })
-            .then(function(html) {
+            .then(function (html) {
                 return parseSearchPage(new DOMParser().parseFromString(html, 'text/html'), path);
             });
     }
@@ -223,19 +235,19 @@
                 if (!queue.length) return Promise.resolve();
                 var path = queue.shift();
                 return Promise.resolve()
-                    .then(function() { return indexSearchPage(path); })
-                    .catch(function() {
+                    .then(function () { return indexSearchPage(path); })
+                    .catch(function () {
                         searchIndexErrors += 1;
                         return null;
                     })
-                    .then(function(page) {
+                    .then(function (page) {
                         if (page) searchIndex.push(page);
                         return worker();
                     });
             }()));
         }
-        searchIndexPromise = Promise.all(workers).then(function() {
-            searchIndex.sort(function(a, b) { return a.title.localeCompare(b.title); });
+        searchIndexPromise = Promise.all(workers).then(function () {
+            searchIndex.sort(function (a, b) { return a.title.localeCompare(b.title); });
             return searchIndex;
         });
         return searchIndexPromise;
@@ -244,7 +256,7 @@
     function searchSnippet(text, terms) {
         var lower = text.toLowerCase();
         var position = -1;
-        terms.forEach(function(term) {
+        terms.forEach(function (term) {
             var index = lower.indexOf(term);
             if (index !== -1 && (position === -1 || index < position)) position = index;
         });
@@ -257,31 +269,31 @@
     }
 
     function findSearchMatches(query) {
-        var terms = query.toLowerCase().split(/\s+/).filter(function(term) { return term; });
+        var terms = query.toLowerCase().split(/\s+/).filter(function (term) { return term; });
         var matches = [];
-        searchIndex.forEach(function(page) {
-            var matchesAll = terms.every(function(term) { return page.searchText.indexOf(term) !== -1; });
+        searchIndex.forEach(function (page) {
+            var matchesAll = terms.every(function (term) { return page.searchText.indexOf(term) !== -1; });
             if (!matchesAll) return;
 
             var score = 0;
             var title = page.title.toLowerCase();
-            var headings = page.headings.map(function(heading) { return heading.text; }).join(' ').toLowerCase();
+            var headings = page.headings.map(function (heading) { return heading.text; }).join(' ').toLowerCase();
             var text = page.text.toLowerCase();
             var matchedHeading = null;
-            terms.forEach(function(term) {
+            terms.forEach(function (term) {
                 if (title.indexOf(term) !== -1) score += 12;
                 if (headings.indexOf(term) !== -1) score += 6;
                 if (text.indexOf(term) !== -1) score += 1;
             });
-            page.headings.forEach(function(heading) {
+            page.headings.forEach(function (heading) {
                 var headingText = heading.text.toLowerCase();
-                if (!matchedHeading && terms.every(function(term) { return headingText.indexOf(term) !== -1; })) {
+                if (!matchedHeading && terms.every(function (term) { return headingText.indexOf(term) !== -1; })) {
                     matchedHeading = heading;
                 }
             });
             matches.push({ page: page, score: score, heading: matchedHeading, terms: terms });
         });
-        matches.sort(function(a, b) {
+        matches.sort(function (a, b) {
             return b.score - a.score || a.page.title.localeCompare(b.page.title);
         });
         return matches.slice(0, 8);
@@ -294,7 +306,7 @@
 
     function setActiveSearchResult(index) {
         var links = getSearchLinks();
-        links.forEach(function(link) { link.classList.remove('active'); });
+        links.forEach(function (link) { link.classList.remove('active'); });
         activeSearchResult = index;
         if (links[index]) links[index].classList.add('active');
     }
@@ -319,7 +331,7 @@
         }
         searchStatus.textContent = matches.length + (matches.length === 1 ? ' result' : ' results') + (searchIndexErrors ? ' · some pages unavailable' : '');
 
-        matches.forEach(function(match, index) {
+        matches.forEach(function (match, index) {
             var link = document.createElement('a');
             link.className = 'search-result';
             var anchor = match.heading && match.heading.id ? '#' + match.heading.id : '';
@@ -335,7 +347,7 @@
             snippet.textContent = match.heading ? match.page.title + ' · ' + text : text;
             link.appendChild(title);
             link.appendChild(snippet);
-            link.addEventListener('focus', function() { setActiveSearchResult(index); });
+            link.addEventListener('focus', function () { setActiveSearchResult(index); });
             link.addEventListener('click', hideSearchResults);
             searchResultList.appendChild(link);
         });
@@ -369,11 +381,11 @@
         searchResultList.innerHTML = '';
         Promise.resolve()
             .then(loadSearchIndex)
-            .then(function() {
+            .then(function () {
                 if (request !== searchRequest) return;
                 renderSearchResults(query, navigateFirst);
             })
-            .catch(function() {
+            .catch(function () {
                 if (request !== searchRequest) return;
                 searchStatus.textContent = 'Search is unavailable in this browser.';
             });
@@ -418,14 +430,14 @@
         sidebar.insertBefore(searchForm, navigationElement || null);
         document.body.appendChild(searchResults);
 
-        searchInput.addEventListener('input', function() {
+        searchInput.addEventListener('input', function () {
             if (searchTimer) clearTimeout(searchTimer);
-            searchTimer = setTimeout(function() { performSearch(false); }, 150);
+            searchTimer = setTimeout(function () { performSearch(false); }, 150);
         });
-        searchInput.addEventListener('focus', function() {
+        searchInput.addEventListener('focus', function () {
             if (cleanSearchText(searchInput.value)) performSearch(false);
         });
-        searchInput.addEventListener('keydown', function(event) {
+        searchInput.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 var links = getSearchLinks();
                 if (!links.length) return;
@@ -443,7 +455,7 @@
                 performSearch(true);
             }
         });
-        searchResults.addEventListener('keydown', function(event) {
+        searchResults.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 var links = getSearchLinks();
                 if (!links.length) return;
@@ -460,15 +472,15 @@
                 searchInput.focus();
             }
         });
-        searchForm.addEventListener('submit', function(event) {
+        searchForm.addEventListener('submit', function (event) {
             event.preventDefault();
             performSearch(true);
         });
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             if (searchResults.hidden || searchResults.contains(event.target) || event.target === searchInput) return;
             hideSearchResults();
         });
-        window.addEventListener('pageshow', function(event) {
+        window.addEventListener('pageshow', function (event) {
             if (event.persisted) hideSearchResults();
         });
     }

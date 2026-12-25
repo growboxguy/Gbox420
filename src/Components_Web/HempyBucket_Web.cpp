@@ -13,24 +13,24 @@ void HempyBucket_Web::websiteEvent_Load(__attribute__((unused)) char *Url)
   WebServer.setArgString(getName(F("OF"), true), getDrainTargetWeightText());
   WebServer.setArgInt(getName(F("D"), true), getDrainWaitTime());
   WebServer.setArgString(getName(F("DW"), true), getDryWeightText());
-  //WebServer.setArgInt(getName(F("PS"),true), HempyBucket1Command1ToSend.PumpSpeed);
-  //WebServer.setArgInt(getName(F("T"),true), HempyBucket1Command1ToSend.PumpTimeOut);
+  // WebServer.setArgInt(getName(F("PS"),true), HempyBucket1Command1ToSend.PumpSpeed);
+  // WebServer.setArgInt(getName(F("T"),true), HempyBucket1Command1ToSend.PumpTimeOut);
 }
 
 void HempyBucket_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url)
 {
-  //WebServer.setArgFloat(getName(F("W"),true), BucketWeightSensor->getWeightText());
-  //WebServer.setArgString(getName(F("W"),true), toText_weight(HempyBucket1Response1Received.WeightB));
+  // WebServer.setArgFloat(getName(F("W"),true), BucketWeightSensor->getWeightText());
+  // WebServer.setArgString(getName(F("W"),true), toText_weight(HempyBucket1Response1Received.WeightB));
   WebServer.setArgString(getName(F("DWW"), true), toText(getDryWeight(), "/", getWetWeight()));
   WebServer.setArgString(getName(F("S"), true), getStateText(true));
-  //WebServer.setArgString(getName(F("P"),true), toText_waterPumpState(HempyBucket1Response1Received.PumpState));
-  //WebServer.setArgString(getName(F("OS"),true), toText(*BucketWeightSensor->Offset));
-  //WebServer.setArgString(getName(F("SC"),true), toText(*BucketWeightSensor->Scale));
+  // WebServer.setArgString(getName(F("P"),true), toText_waterPumpState(HempyBucket1Response1Received.PumpState));
+  // WebServer.setArgString(getName(F("OS"),true), toText(*BucketWeightSensor->Offset));
+  // WebServer.setArgString(getName(F("SC"),true), toText(*BucketWeightSensor->Scale));
 }
 
 /**
-* @brief Process commands received from MQTT subscription or from the ESP-link website
-*/
+ * @brief Process commands received from MQTT subscription or from the ESP-link website
+ */
 
 bool HempyBucket_Web::commandEvent(__attribute__((unused)) char *Command, __attribute__((unused)) char *Data)
 {
@@ -81,7 +81,7 @@ bool HempyBucket_Web::commandEvent(__attribute__((unused)) char *Command, __attr
       setWateringIncrement(toFloat(Data));
       Parent->addToLog(F("Watering increment updated"), false);
     }
-   
-    return true; //Match found
+
+    return true; // Match found
   }
 }

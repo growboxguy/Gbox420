@@ -43,12 +43,12 @@ public:
   char *getPressureText(bool ReturnAverage = true, bool FriendlyFormat = false);
 
 protected:
-  Module *Parent;               ///< The module this component belongs to
-  float Pressure = 0.0;         ///< Latest reading
-  movingAvg AveragePressure;    ///< Moving average of the latest readings (stored as pressure * 100)
-  const uint8_t &Pin;           ///< Reference to the stored analog pin of the sensor
-  float &Offset;                ///< Reference to the stored calibration value: voltage reading at 0 pressure
-  float &Ratio;                 ///< Reference to the stored calibration value: voltage to pressure ratio
+  Module *Parent;            ///< The module this component belongs to
+  float Pressure = 0.0;      ///< Latest reading
+  movingAvg AveragePressure; ///< Moving average of the latest readings (stored as pressure * 100)
+  const uint8_t &Pin;        ///< Reference to the stored analog pin of the sensor
+  float &Offset;             ///< Reference to the stored calibration value: voltage reading at 0 pressure
+  float &Ratio;              ///< Reference to the stored calibration value: voltage to pressure ratio
 
   /** \brief Logs the current voltage for Offset calibration
    *  \details Should only be called when there is zero pressure. */

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -17,304 +19,352 @@
                 <h1>Router</h1>
             </div>
             <section>
-       <span></span>
-          <span id="router-setup"></span>
-          <h1>
-              <a href="#router-setup">
-              </a>
-            Router setup
-          </h1>
-          <p>
-           Home Assistant OS and its Add-ons (like VPN or DNS server) require changes to your local network. Most home routers should support these, although each brand's user interface and feature-set are different. Due to this, I'll only be able to give a bit of guidance on what needs to be set.
-          </p>
-          <p>
-           I'm going to base this guide on a router running
-           <a href="https://openwrt.org/">
-            OpenWrt
-           </a>
-           , an open-source Linux-based operating system primarily used on embedded devices to route network traffic. OpenWrt replaces the factory firmware and provides a unified user interface,
-           <a href="https://openwrt.org/packages/start">
-            third-party package
-           </a>
-           management, and a set of advanced routing features to a wide range of devices. Check out the list of supported devices in the
-           <a href="https://openwrt.org/toh/start">
-            OpenWrt Table of Hardware
-           </a>
-           if you would like to install it too.
-          </p>
-</section>
-<section>
-       <span></span>
-          <div class="toc"></div>
-</section>
-<section>
-       <span></span>
-          <span id="initial-steps"></span>
-          <h1>
-              <a href="#initial-steps">
-              </a>
-            Initial steps
-          </h1>
-          <p>
-           Start with
-           <a href="https://www.howtogeek.com/233952/how-to-find-your-routers-ip-address-on-any-computer-smartphone-or-tablet/">
-            finding out your router's IP address
-           </a>
-           and enter it into a browser window to bring up the router's user interface. If the username and password are unknown, search for the keywords: "&lt;ROUTER MAKE AND MODEL&gt; default login" or check the label on the router's back. OpenWrt's default IP address is 192.168.1.1, and the username is root with a blank password. The login page hosted on http://192.168.1.1 looks like this:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/01-initial-steps-23556dc9.png"/>
-       <span></span>
-          <p>
-           Once logged in you'll get an overview of the current Status:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/02-initial-steps-571a2cda.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="re-addressing-local-network"></span>
-          <h3>
-              <a href="#re-addressing-local-network">
-              </a>
-            Re-addressing local network
-          </h3>
-          <p>
-           Update: This step is not necessary, you can use your own IP range instead of 192.168.9.0 used in this guide.
-          </p>
-          <p>
-           By default, most home networks use the Class C private IP range of 192.168.0.0/24 or 192.168.1.0/24. When a VPN client connects to Home Assistant from a network that uses the same network range it creates routing issues where either traffic intended for Home Assistant is not routed into the VPN tunnel or local devices become inaccessible. The easiest solution is changing the IP range of your home network to a less-common range.
-          </p>
-       <span></span>
-          <p>
-           Navigate to Network - Interfaces and select the Edit button of the LAN interface. (On other routers look for the keywords: Network, LAN, Local network, IPv4 address, address range)
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/03-re-addressing-local-network-cfde383f.png"/>
-       <span></span>
-          <p>
-           In this example, I'm going to be using the 192.168.9.0/24 network range, where the connected devices can get an IP between 192.168.9.1 - 192.168.9.254. You may select a different network address by changing the third number(9) between 2 - 254 (Avoid the common 0 and 1).
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/04-re-addressing-local-network-ae7833a5.png"/>
-       <span></span>
-          <p>
-           After applying the change you will need to
-           <a href="https://geeksadvice.com/release-and-renew-ip-address/">
-            force a DHCP update
-           </a>
-           or disconnect and reconnect all network devices to ensure they receive a new IP address from the updated range. The router's web interface address will also change, update the URL in the browser and reload the router's interface.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="post-ha-installation"></span>
-          <h1>
-              <a href="#post-ha-installation">
-              </a>
-            Post HA installation
-          </h1>
-          <p>
-           The below steps require Home Assistant OS already
-           <a href="installation.html">
-            installed
-           </a>
-           and some
-           <a href="add-ons.html">
-            Add-ons
-           </a>
-           already configured (I'll link back to certain sections of this guide during the setup).
-          </p>
-          <span id="dhcp-reserved-ip-address"></span>
-          <h3>
-              <a href="#dhcp-reserved-ip-address">
-              </a>
-            IP reservation (Static DHCP lease)
-          </h3>
-          <p>
-           When using DHCP IP reservation, you're telling your router to assign the same IP address to a specific device whenever that device connects to the network. This is done by pairing the device's physical address (
-           <a href="https://itssc.rpi.edu/hc/en-us/articles/360001995831-How-to-find-your-MAC-Address-for-MacOS-Linux-Windows">
-            MAC address
-           </a>
-           ) to an IP. Create the following reservations in the router configuration:
-          </p>
-          <ul>
-           <li>
-            <p>
-             192.168.9.99 - Hypervisor: The physical server hosting the Home Assistant OS virtual machine
-            </p>
-           </li>
-           <li>
-            <p>
-             192.168.9.100 - HomeAssistant: The Virtual Machine running the Home Assistant OS image
-            </p>
-           </li>
-           <li>
-            <p>
-             192.168.9.101 - Gbox420: The ESP8266 chip connecting the Gbox420 Arduino sketch to the local network
-            </p>
-           </li>
-          </ul>
-          <p>
-           The easiest way to figure out the MAC address of a device is from the router's Status page, or under Network - DHCP and DNS - Static Leases
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/05-ip-reservation-static-dhcp-lease-6acc6e3c.png"/>
-       <span></span>
-          <p>
-           Under Network - DHCP and DNS - Static Leases use the Add button to add new static leases with an infinite lease time:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/06-ip-reservation-static-dhcp-lease-e89e8834.png"/>
-       <span></span>
-          <p>
-           Historical ESP-link firmware screenshot: the old ESP-link interface displayed the ESP8266 MAC address on the Wi-Fi Station tab. The current Main module uses ESPHome instead.
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/07-ip-reservation-static-dhcp-lease-2652c929.png"/>
-       <span></span>
-          <p>
-           VirtualBox displays the MAC address of a Virtual Machine under: Settings - Network - Advanced - MAC Address
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/08-ip-reservation-static-dhcp-lease-be5fb313.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="dns-server"></span>
-          <h3>
-              <a href="#dns-server">
-              </a>
-            DNS server
-          </h3>
-          <p>
-           Requires AdGuard Home add-on installed! Since we are going to use Home Assistant as a DNS server it is recommended to distribute its IP address to all DHCP clients using the router.  Only do this after installing the AdGuard Home Add-on in Home Assistant, else devices on your network will not be able to resolve DNS names!
-          </p>
-          <p>
-           DNS forwarding
-           <br/>
-           Forwarding DNS requests received by the router is a quick and easy way to divert all DNS traffic to a specific server without making changes to each network device individually.
-           <br/>
-           Under Network - DHCP and DNS - General Settings it is possible to list DNS servers to forward requests to:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/09-dns-server-6732440a.png"/>
-       <span></span>
-          <p>
-           Temporarily you can enable Log queries to print DNS lookups to syslog. To view syslog connect to the router's IP using SSH (authenticate as root user + router password) and run the following command:  logread -f. Now if you do a DNS lookup it should get logged:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/10-dns-server-d2104476.png"/>
-       <span></span>
-          <p>
-           In case Home Assistant or the AdGuard add-on crashes and you need to quickly fix DNS lookups you can change the IP to one of the following public IP addresses:
-           <br/>
-           Cloudflare: 1.1.1.1, 1.0.0.1; Google Public DNS: 8.8.4.4, 8.8.8.8; Quad9: 9.9.9.9, 149.112.112.112.
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/11-dns-server-e19c7278.png"/>
-       <span></span>
-          <p>
-           After Home Assistant is working again you need to remove the temporary forwarding to ensure all DNS traffic goes through AdGuard Home.
-          </p>
-       <span></span>
-          <p>
-           DHCP option 6
-           <br/>
-           Using DHCP option 6, we can pass one or more DNS server address(es) to devices on the network when they request an IP address. Not all routers support this option.
-           <br/>
-           Open the Network - Interfaces page, and edit the LAN interface:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/12-dns-server-fc48cde6.png"/>
-       <span></span>
-          <p>
-           Select DHCP Server - Advanced settings. Under the DHCP-Options specify the
-           <a href="https://www.efficientip.com/glossary/dhcp-option/#:~:text=Common%20Options&amp;text=DHCP%20option%201%3A%20subnet%20mask,time%20for%20this%20IP%20address">
-            DHCP option
-           </a>
-           for DNS servers (6) and list the IPs to distribute as DNS servers:
-           <br/>
-           6,&lt;HomeAssistant IP&gt;,&lt;Router IP&gt;
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/13-dns-server-7b52611e.png"/>
-       <span></span>
-          <p>
-           Normally we need to direct all DNS traffic to Home Assistant since we will be rewriting DNS entries using AdGuard. The reasons for adding the router's IP as a secondary DNS server are:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Android tends to add a Google Public DNS (8.8.8.8) as a secondary DNS server if the DHCP server does not specify one
-            </p>
-           </li>
-           <li>
-            <p>
-             The router is configured to redirect DNS traffic to the Home Assistant by default
-            </p>
-           </li>
-           <li>
-            <p>
-             In case Home Assistant goes down the Router can be temporarily reconfigured to direct traffic to a public DNS server
-            </p>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Change DNS server
-          </h3>
-       <span></span>
-          <p>
-           Changing the DNS server
-           <br/>
-           This option is supported on all routers, check out this
-           <a href="https://www.howtogeek.com/167533/the-ultimate-guide-to-changing-your-dns-server/">
-            howtogeek.com article
-           </a>
-           on Changing Your DNS Server. Not needed if DNS forwarding and DHCP Options are supported and configured.
-           <br/>
-           Open the Network - Interfaces page, and edit the WAN and WAN6 interfaces:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/14-dns-server-3042df95.png"/>
-       <span></span>
-          <p>
-           Un-check the "Use DNS servers advertised by peer" option, and add the Home Assistant server's IP as a Custom DNS server (Do not forget to click the green + after entering the IP)
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/15-dns-server-0106a1b1.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="port-forwarding-vpn-tunnel"></span>
-          <h3>
-              <a href="#port-forwarding-vpn-tunnel">
-              </a>
-            Port forwarding - VPN tunnel
-          </h3>
-          <p>
-           Home Assistant acts as a VPN server and clients on the Internet need to reach it. We are going to open a single port on the router's WAN interface and direct incoming traffic to the Home Assistant server. For a general overview check out
-           <a href="https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/">
-            this noip.com article on Port Forwarding
-           </a>
-           .
-          </p>
-          <p>
-           Setup a Port Forward rule on the local router from Network - Firewall - Port forwards tab by clicking the Add button:
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/16-port-forwarding-vpn-tunnel-6f76de60.png"/>
-       <span></span>
-          <p>
-           Use the UDP protocol and external port 51820, the source of the traffic is the WAN and the destination is the LAN interface. Redirect the incoming traffic to the Home Assistant server's IP address and set the internal port to the listening port of the WireGuard add-on (default 51820).
-          </p>
-       <span></span>
-           <img src="../images/home-assistant/router/17-port-forwarding-vpn-tunnel-3d3bcee0.png"/>
-</section>
+                <span></span>
+                <span id="router-setup"></span>
+                <h1>
+                    <a href="#router-setup">
+                    </a>
+                    Router setup
+                </h1>
+                <p>
+                    Home Assistant OS and its Add-ons (like VPN or DNS server) require changes to your local network.
+                    Most home routers should support these, although each brand's user interface and feature-set are
+                    different. Due to this, I'll only be able to give a bit of guidance on what needs to be set.
+                </p>
+                <p>
+                    I'm going to base this guide on a router running
+                    <a href="https://openwrt.org/">
+                        OpenWrt
+                    </a>
+                    , an open-source Linux-based operating system primarily used on embedded devices to route network
+                    traffic. OpenWrt replaces the factory firmware and provides a unified user interface,
+                    <a href="https://openwrt.org/packages/start">
+                        third-party package
+                    </a>
+                    management, and a set of advanced routing features to a wide range of devices. Check out the list of
+                    supported devices in the
+                    <a href="https://openwrt.org/toh/start">
+                        OpenWrt Table of Hardware
+                    </a>
+                    if you would like to install it too.
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <div class="toc"></div>
+            </section>
+            <section>
+                <span></span>
+                <span id="initial-steps"></span>
+                <h1>
+                    <a href="#initial-steps">
+                    </a>
+                    Initial steps
+                </h1>
+                <p>
+                    Start with
+                    <a
+                        href="https://www.howtogeek.com/233952/how-to-find-your-routers-ip-address-on-any-computer-smartphone-or-tablet/">
+                        finding out your router's IP address
+                    </a>
+                    and enter it into a browser window to bring up the router's user interface. If the username and
+                    password are unknown, search for the keywords: "&lt;ROUTER MAKE AND MODEL&gt; default login" or
+                    check the label on the router's back. OpenWrt's default IP address is 192.168.1.1, and the username
+                    is root with a blank password. The login page hosted on http://192.168.1.1 looks like this:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/01-initial-steps-23556dc9.png" />
+                <span></span>
+                <p>
+                    Once logged in you'll get an overview of the current Status:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/02-initial-steps-571a2cda.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="re-addressing-local-network"></span>
+                <h3>
+                    <a href="#re-addressing-local-network">
+                    </a>
+                    Re-addressing local network
+                </h3>
+                <p>
+                    Update: This step is not necessary, you can use your own IP range instead of 192.168.9.0 used in
+                    this guide.
+                </p>
+                <p>
+                    By default, most home networks use the Class C private IP range of 192.168.0.0/24 or 192.168.1.0/24.
+                    When a VPN client connects to Home Assistant from a network that uses the same network range it
+                    creates routing issues where either traffic intended for Home Assistant is not routed into the VPN
+                    tunnel or local devices become inaccessible. The easiest solution is changing the IP range of your
+                    home network to a less-common range.
+                </p>
+                <span></span>
+                <p>
+                    Navigate to Network - Interfaces and select the Edit button of the LAN interface. (On other routers
+                    look for the keywords: Network, LAN, Local network, IPv4 address, address range)
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/03-re-addressing-local-network-cfde383f.png" />
+                <span></span>
+                <p>
+                    In this example, I'm going to be using the 192.168.9.0/24 network range, where the connected devices
+                    can get an IP between 192.168.9.1 - 192.168.9.254. You may select a different network address by
+                    changing the third number(9) between 2 - 254 (Avoid the common 0 and 1).
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/04-re-addressing-local-network-ae7833a5.png" />
+                <span></span>
+                <p>
+                    After applying the change you will need to
+                    <a href="https://geeksadvice.com/release-and-renew-ip-address/">
+                        force a DHCP update
+                    </a>
+                    or disconnect and reconnect all network devices to ensure they receive a new IP address from the
+                    updated range. The router's web interface address will also change, update the URL in the browser
+                    and reload the router's interface.
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="post-ha-installation"></span>
+                <h1>
+                    <a href="#post-ha-installation">
+                    </a>
+                    Post HA installation
+                </h1>
+                <p>
+                    The below steps require Home Assistant OS already
+                    <a href="installation.html">
+                        installed
+                    </a>
+                    and some
+                    <a href="add-ons.html">
+                        Add-ons
+                    </a>
+                    already configured (I'll link back to certain sections of this guide during the setup).
+                </p>
+                <span id="dhcp-reserved-ip-address"></span>
+                <h3>
+                    <a href="#dhcp-reserved-ip-address">
+                    </a>
+                    IP reservation (Static DHCP lease)
+                </h3>
+                <p>
+                    When using DHCP IP reservation, you're telling your router to assign the same IP address to a
+                    specific device whenever that device connects to the network. This is done by pairing the device's
+                    physical address (
+                    <a
+                        href="https://itssc.rpi.edu/hc/en-us/articles/360001995831-How-to-find-your-MAC-Address-for-MacOS-Linux-Windows">
+                        MAC address
+                    </a>
+                    ) to an IP. Create the following reservations in the router configuration:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            192.168.9.99 - Hypervisor: The physical server hosting the Home Assistant OS virtual machine
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            192.168.9.100 - HomeAssistant: The Virtual Machine running the Home Assistant OS image
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            192.168.9.101 - Gbox420: The ESP8266 chip connecting the Gbox420 Arduino sketch to the local
+                            network
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    The easiest way to figure out the MAC address of a device is from the router's Status page, or under
+                    Network - DHCP and DNS - Static Leases
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/05-ip-reservation-static-dhcp-lease-6acc6e3c.png" />
+                <span></span>
+                <p>
+                    Under Network - DHCP and DNS - Static Leases use the Add button to add new static leases with an
+                    infinite lease time:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/06-ip-reservation-static-dhcp-lease-e89e8834.png" />
+                <span></span>
+                <p>
+                    Historical ESP-link firmware screenshot: the old ESP-link interface displayed the ESP8266 MAC
+                    address on the Wi-Fi Station tab. The current Main module uses ESPHome instead.
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/07-ip-reservation-static-dhcp-lease-2652c929.png" />
+                <span></span>
+                <p>
+                    VirtualBox displays the MAC address of a Virtual Machine under: Settings - Network - Advanced - MAC
+                    Address
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/08-ip-reservation-static-dhcp-lease-be5fb313.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="dns-server"></span>
+                <h3>
+                    <a href="#dns-server">
+                    </a>
+                    DNS server
+                </h3>
+                <p>
+                    Requires AdGuard Home add-on installed! Since we are going to use Home Assistant as a DNS server it
+                    is recommended to distribute its IP address to all DHCP clients using the router.  Only do this
+                    after installing the AdGuard Home Add-on in Home Assistant, else devices on your network will not be
+                    able to resolve DNS names!
+                </p>
+                <p>
+                    DNS forwarding
+                    <br />
+                    Forwarding DNS requests received by the router is a quick and easy way to divert all DNS traffic to
+                    a specific server without making changes to each network device individually.
+                    <br />
+                    Under Network - DHCP and DNS - General Settings it is possible to list DNS servers to forward
+                    requests to:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/09-dns-server-6732440a.png" />
+                <span></span>
+                <p>
+                    Temporarily you can enable Log queries to print DNS lookups to syslog. To view syslog connect to the
+                    router's IP using SSH (authenticate as root user + router password) and run the following command: 
+                    logread -f. Now if you do a DNS lookup it should get logged:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/10-dns-server-d2104476.png" />
+                <span></span>
+                <p>
+                    In case Home Assistant or the AdGuard add-on crashes and you need to quickly fix DNS lookups you can
+                    change the IP to one of the following public IP addresses:
+                    <br />
+                    Cloudflare: 1.1.1.1, 1.0.0.1; Google Public DNS: 8.8.4.4, 8.8.8.8; Quad9: 9.9.9.9, 149.112.112.112.
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/11-dns-server-e19c7278.png" />
+                <span></span>
+                <p>
+                    After Home Assistant is working again you need to remove the temporary forwarding to ensure all DNS
+                    traffic goes through AdGuard Home.
+                </p>
+                <span></span>
+                <p>
+                    DHCP option 6
+                    <br />
+                    Using DHCP option 6, we can pass one or more DNS server address(es) to devices on the network when
+                    they request an IP address. Not all routers support this option.
+                    <br />
+                    Open the Network - Interfaces page, and edit the LAN interface:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/12-dns-server-fc48cde6.png" />
+                <span></span>
+                <p>
+                    Select DHCP Server - Advanced settings. Under the DHCP-Options specify the
+                    <a
+                        href="https://www.efficientip.com/glossary/dhcp-option/#:~:text=Common%20Options&amp;text=DHCP%20option%201%3A%20subnet%20mask,time%20for%20this%20IP%20address">
+                        DHCP option
+                    </a>
+                    for DNS servers (6) and list the IPs to distribute as DNS servers:
+                    <br />
+                    6,&lt;HomeAssistant IP&gt;,&lt;Router IP&gt;
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/13-dns-server-7b52611e.png" />
+                <span></span>
+                <p>
+                    Normally we need to direct all DNS traffic to Home Assistant since we will be rewriting DNS entries
+                    using AdGuard. The reasons for adding the router's IP as a secondary DNS server are:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            Android tends to add a Google Public DNS (8.8.8.8) as a secondary DNS server if the DHCP
+                            server does not specify one
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The router is configured to redirect DNS traffic to the Home Assistant by default
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            In case Home Assistant goes down the Router can be temporarily reconfigured to direct
+                            traffic to a public DNS server
+                        </p>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Change DNS server
+                </h3>
+                <span></span>
+                <p>
+                    Changing the DNS server
+                    <br />
+                    This option is supported on all routers, check out this
+                    <a href="https://www.howtogeek.com/167533/the-ultimate-guide-to-changing-your-dns-server/">
+                        howtogeek.com article
+                    </a>
+                    on Changing Your DNS Server. Not needed if DNS forwarding and DHCP Options are supported and
+                    configured.
+                    <br />
+                    Open the Network - Interfaces page, and edit the WAN and WAN6 interfaces:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/14-dns-server-3042df95.png" />
+                <span></span>
+                <p>
+                    Un-check the "Use DNS servers advertised by peer" option, and add the Home Assistant server's IP as
+                    a Custom DNS server (Do not forget to click the green + after entering the IP)
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/15-dns-server-0106a1b1.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="port-forwarding-vpn-tunnel"></span>
+                <h3>
+                    <a href="#port-forwarding-vpn-tunnel">
+                    </a>
+                    Port forwarding - VPN tunnel
+                </h3>
+                <p>
+                    Home Assistant acts as a VPN server and clients on the Internet need to reach it. We are going to
+                    open a single port on the router's WAN interface and direct incoming traffic to the Home Assistant
+                    server. For a general overview check out
+                    <a href="https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/">
+                        this noip.com article on Port Forwarding
+                    </a>
+                    .
+                </p>
+                <p>
+                    Setup a Port Forward rule on the local router from Network - Firewall - Port forwards tab by
+                    clicking the Add button:
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/16-port-forwarding-vpn-tunnel-6f76de60.png" />
+                <span></span>
+                <p>
+                    Use the UDP protocol and external port 51820, the source of the traffic is the WAN and the
+                    destination is the LAN interface. Redirect the incoming traffic to the Home Assistant server's IP
+                    address and set the internal port to the listening port of the WireGuard add-on (default 51820).
+                </p>
+                <span></span>
+                <img src="../images/home-assistant/router/17-port-forwarding-vpn-tunnel-3d3bcee0.png" />
+            </section>
 
         </main>
     </div>
 </body>
+
 </html>

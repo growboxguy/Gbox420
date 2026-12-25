@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -17,569 +19,598 @@
                 <h1>Gate opener</h1>
             </div>
             <p>
-                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
-                 <br>GitHub:<a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener"> https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
-           </a>
+                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box
+                project.
+                <br>GitHub:<a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
+                    https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
+                </a>
             </p>
             <section>
-</section>
-<section>
-       <span></span>
-          <span id="gate-opener"></span>
-          <h1>
-              <a href="#gate-opener">
-              </a>
-            Gate opener
-          </h1>
-          <p>
-           This project allows you to control your gate or garage door using a virtual button in Home Assistant. It simulates a physical button press through a relay controlled by a Raspberry Pi Pico W running ESPHome. More information on:
-           <a href="https://esphome.io/guides/getting_started_hassio.html">
-            Home Assistant and ESPHome
-           </a>
-           .
-           <br/>
-           <br/>
-           Here are the 3 key files in the GitHub repo:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
-              gate.yaml
-             </a>
-             :  ESPHome configuration for the gate opener
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
-              gateDashboard.yaml
-             </a>
-             : Sample Home Assistant dashboard setup
-            </p>
-           </li>
-           <li>
-            <p>
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
-              secrets_gate.yaml
-             </a>
-             : Example secrets.yaml section. You can either:
-            </p>
-            <ul>
-             <li>
-              <p>
-               Append it to your existing ESPHome secrets.yaml, or
-              </p>
-             </li>
-             <li>
-              <p>
-               Rename it to secrets.yaml if this is your first project, and then update the values accordingly.
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/02-gate-opener-e2b913ee.jpg"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dashboard controls
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/03-gate-opener-1abe74a3.png"/>
-       <span></span>
-          <p>
-           Home Assistant dashboard card
-          </p>
-          <small>
-           Button that cycles through: Opening → Stop → Closing → Stop
-          </small>
-          <small>
-           Internal temperature sensor (needs calibration)
-          </small>
-          <small>
-           Graph with past week's readings
-          </small>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/04-gate-opener-180d44fa.png"/>
-       <span></span>
-          <p>
-           Raspberry Pi Pico W
-          </p>
-          <small>
-           2 Mb flash
-          </small>
-          <small>
-           26 × multi-function GPIO pins:
-          </small>
-          <small>
-           3  x Analog pins,
-           <br/>
-           2× UART,
-          </small>
-          <small>
-           2× SPI controllers,
-          </small>
-          <small>
-           2× I2C controllers,
-          </small>
-          <small>
-           16× PWM channels
-          </small>
-          <br/>
-          <small>
-           <a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">
-            Datasheet
-           </a>
-          </small>
-</section>
-<section>
-       <span></span>
-          <span id="motor-controller"></span>
-          <h3>
-              <a href="#motor-controller">
-              </a>
-            Motor controller
-          </h3>
-          <p>
-           In the gate or garage door opener's manual, locate the terminal pins and identify the one that starts/stops the motor, usually labeled as the Wall Control or Start/Stop button. Briefly shorting this pin to Common (Neutral) should start the motor. If successful, short the pin to Common again for a few seconds to verify that it stops the motor. If your garage door already has a manual open/close wall switch, connect the relay in parallel with it.
-          </p>
-          <p>
-           The provided code assumes the gate cycles through the following states: OPENING → STOP → CLOSING → STOP, then repeats.
-          </p>
-          <p>
-           Also, locate the neutral and phase wires of the incoming power line. These can be used to power a USB charger that runs the Pico W.
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/05-motor-controller-3e711597.png"/>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/06-motor-controller-6a46a580.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="gate-dashboard"></span>
-          <h1>
-              <a href="#gate-dashboard">
-              </a>
-            Gate dashboard
-          </h1>
-          <p>
-           Follow these steps to set up your Gbox420_Gate dashboard in Home Assistant:
-          </p>
-          <p>
-           0. If you already have a dashboard, skip to step 9 and use only the cards section from the gateDashboard.yaml file
-          </p>
-          <ol>
-           <li>
-            <p>
-             Go to Settings in Home Assistant.
-            </p>
-           </li>
-           <li>
-            <p>
-             Select Dashboards.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click + ADD DASHBOARD.
-            </p>
-           </li>
-           <li>
-            <p>
-             Choose New dashboard from scratch.
-            </p>
-           </li>
-           <li>
-            <p>
-             Enter Gbox420_Gate as the dashboard name.
-            </p>
-           </li>
-           <li>
-            <p>
-             Save and switch to the new dashboard
-            </p>
-           </li>
-           <li>
-            <p>
-             Click Edit Dashboard in the top-right corner.
-            </p>
-           </li>
-           <li>
-            <p>
-             Select the three dots menu and choose Raw configuration editor.
-            </p>
-           </li>
-           <li>
-            <p>
-             Paste the contents from
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
-              https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml
-             </a>
-            </p>
-           </li>
-           <li>
-            <p>
-             Save your changes.
-            </p>
-           </li>
-          </ol>
-          <p>
-           <br/>
-           <br/>
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Gate dashboard gallery
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/07-gate-dashboard-1b36d934.png"/>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/08-gate-dashboard-4190859b.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Gate dashboard gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/09-gate-dashboard-5a23cbd0.png"/>
-</section>
-<section>
-          <span id="installing-esphome-add-on"></span>
-          <h1>
-              <a href="#installing-esphome-add-on">
-              </a>
-            Install ESPHome add-on
-          </h1>
-          <p>
-           If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
-          </p>
-          <ol>
-           <li>
-            <p>
-             In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
-            </p>
-           </li>
-           <li>
-            <p>
-             Find and install the <strong>ESPHome</strong> add-on, then start it.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>Open web UI</strong> to open the ESPHome dashboard.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
-              gate.yaml
-             </a>
-             .
-            </p>
-           </li>
-           <li>
-            <p>
-             Open the secrets editor (top right corner) and paste the contents of
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
-              secrets_gate.yaml
-             </a>
-             , then update your Wi-Fi credentials and passwords.
-            </p>
-           </li>
-           <li>
-            <p>
-             Click <strong>Install</strong> to compile and upload the firmware. For the first upload to a Pico W, use the USB method described below; later updates can be uploaded over the air (OTA).
-            </p>
-           </li>
-          </ol>
-          <p>
-           More information:
-           <a href="https://esphome.io/guides/getting_started_hassio.html">
-            Home Assistant and ESPHome
-           </a>
-           .
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="installing-esphome"></span>
-          <h1>
-              <a href="#installing-esphome">
-              </a>
-            Install ESPHome with CLI
-          </h1>
-          <p>
-           Install Python and ESPHome:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Check if Python is installed:
-            </p>
-           </li>
-          </ol>
-          <p>
-           python --version
-          </p>
-          <p>
-           if not: Install it from the
-           <a href="https://www.python.org/downloads/">
-            Python website
-           </a>
-           , select "Add Python to PATH" and "Run as admin" during the installation, and restart once done.
-          </p>
-          <ol>
-           <li>
-            <p>
-             Check if the Python package manager is installed:
-            </p>
-           </li>
-          </ol>
-          <p>
-           pip --version
-           <br/>
-           if not: Verify
-           <a href="https://www.computerhope.com/issues/ch000549.htm">
-            PATH variable
-           </a>
-           exists C:\Users\USERPROFILE\AppData\Local\Programs\Python\Python313\
-          </p>
-          <ol>
-           <li>
-            <p>
-             Install esphome:
-            </p>
-           </li>
-          </ol>
-          <p>
-           pip install esphome
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="esphome-dashboard"></span>
-          <h1>
-              <a href="#esphome-dashboard">
-              </a>
-            ESPHome dashboard
-          </h1>
-          <p>
-           While the below command is running  it will host the
-           <a href="https://esphome.io/guides/cli.html#dashboard-command">
-            ESPHome dashboard
-           </a>
-           under localhost:
-           <a href="http://127.0.0.1:65420/">
-            http://127.0.0.1:65420/
-           </a>
-          </p>
-          <p>
-           esphome dashboard ./ --port 65420 --open-ui
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/10-esphome-dashboard-60ca44d8.png"/>
-       <span></span>
-          <p>
-           The dashboard can be used to:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Edit secrets.yaml
-            </p>
-           </li>
-           <li>
-            <p>
-             Create/Edit Devices
-            </p>
-           </li>
-           <li>
-            <p>
-             Verify Device YAML configuration
-            </p>
-           </li>
-           <li>
-            <p>
-             Compile firmware
-            </p>
-           </li>
-           <li>
-            <p>
-             Upload firmware via USB (first time) or Wirelessly (OTA update)
-            </p>
-           </li>
-           <li>
-            <p>
-             Check for updates (ESPHome or GitHub updates for external components)
-            </p>
-           </li>
-          </ul>
-          <p>
-           If you run the above commands in the folder where
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
-            https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
-           </a>
-           was downloaded, it will load every YAML file within the folder. The gateDashboard.yaml file is for the Home Assistant Dashboard, which includes the button card, and secrets_gate.yaml should be pasted into the SECRETS section (top right corner). After that, you can remove all other files and only keep the device configuration file gate.yaml.
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/11-esphome-dashboard-f4f6a877.png"/>
-       <span></span>
-          <p>
-           In this guide I'll focus on compiling and uploading the device firmwares using
-           <a href="https://esphome.io/guides/cli.html">
-            ESPHome CLI
-           </a>
-           instead of the ESPHome dashboard.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="freshly-compiled"></span>
-          <h1>
-              <a href="#freshly-compiled">
-              </a>
-            Building ESPHome image
-          </h1>
-          <ol>
-           <li>
-            <p>
-             Change passwords:
-            </p>
-           </li>
-          </ol>
-          <ul>
-           <li>
-            <p>
-             Rename
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
-              secrets_gate.yaml
-             </a>
-             to secrets.yaml (or merge into existing secrets.yaml)
-            </p>
-           </li>
-           <li>
-            <p>
-             Update Wi-Fi SSID,  Wi-Fi password, Encryption key, and OTA passwords.
-            </p>
-           </li>
-          </ul>
-          <ol>
-           <li>
-            <p>
-             Set static IP (optional):
-            </p>
-           </li>
-          </ol>
-          <ul>
-           <li>
-            <p>
-             In
-             <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
-              gate.yaml
-             </a>
-             under the wifi section uncomment the manual_ip  rows to manually specify an IP, subnet, and gateway
-            </p>
-           </li>
-           <li>
-            <p>
-             If your device already has a different IP address, also uncomment the use_address row. This IP will be used to upload the firmware, then the device should boot with the manual_ip specified.
-            </p>
-           </li>
-          </ul>
-          <ol>
-           <li>
-            <p>
-             Build image:
-             <br/>
-             In a terminal open the folder where you have downloaded
-             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
-              https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
-             </a>
-             and run the following command:
-            </p>
-           </li>
-          </ol>
-          <p>
-           esphome compile gate.yaml
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/12-bulding-esphome-image-2e0ec94b.png"/>
-       <span></span>
-          <span id="uploading-firmware-image-to-pico-w"></span>
-          <h1>
-              <a href="#uploading-firmware-image-to-pico-w">
-              </a>
-            Uploading firmware image to Pico W
-          </h1>
-          <p>
-           The first time uploading you need to:
-          </p>
-          <ol>
-           <li>
-            <p>
-             Connect the Pico W to the PC while holding the Boot Select Button and verify it shows up as a storage device
-            </p>
-           </li>
-           <li>
-            <p>
-             Locate the
-             <a href="#freshly-compiled">
-              freshly compiled
-             </a>
-             firmware.uf2 image under the config\esphome\build\.pioenvs folder
-            </p>
-           </li>
-           <li>
-            <p>
-             Upload firmware.uf2 to the Pico W storage device
-            </p>
-           </li>
-          </ol>
-          <p>
-           Once the esphome firmware is running, you can  upload the latest compiled firmware using:
-           <br/>
-           esphome upload gate.yaml
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/13-uploading-firmware-image-to-pico-w-94aa9f68.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="query-logs"></span>
-          <h1>
-              <a href="#query-logs">
-              </a>
-            Query logs
-          </h1>
-          <p>
-           You can verify the ESPHome firmware by accessing the logs generated by the Pico W by running the following command:
-          </p>
-          <p>
-           esphome logs gate.yaml
-          </p>
-       <span></span>
-           <img src="../images/esphome/esphome_gate/14-query-logs-96369a3c.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="all-in-one-command"></span>
-          <h1>
-              <a href="#all-in-one-command">
-              </a>
-            All in one command
-          </h1>
-          <p>
-           To compile, upload, and open the logs using a single command:
-           <br/>
-           esphome run gate.yaml
-          </p>
-</section>
+            </section>
+            <section>
+                <span></span>
+                <span id="gate-opener"></span>
+                <h1>
+                    <a href="#gate-opener">
+                    </a>
+                    Gate opener
+                </h1>
+                <p>
+                    This project allows you to control your gate or garage door using a virtual button in Home
+                    Assistant. It simulates a physical button press through a relay controlled by a Raspberry Pi Pico W
+                    running ESPHome. More information on:
+                    <a href="https://esphome.io/guides/getting_started_hassio.html">
+                        Home Assistant and ESPHome
+                    </a>
+                    .
+                    <br />
+                    <br />
+                    Here are the 3 key files in the GitHub repo:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
+                                gate.yaml
+                            </a>
+                            :  ESPHome configuration for the gate opener
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
+                                gateDashboard.yaml
+                            </a>
+                            : Sample Home Assistant dashboard setup
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
+                                secrets_gate.yaml
+                            </a>
+                            : Example secrets.yaml section. You can either:
+                        </p>
+                        <ul>
+                            <li>
+                                <p>
+                                    Append it to your existing ESPHome secrets.yaml, or
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Rename it to secrets.yaml if this is your first project, and then update the values
+                                    accordingly.
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/02-gate-opener-e2b913ee.jpg" />
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Dashboard controls
+                </h3>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/03-gate-opener-1abe74a3.png" />
+                <span></span>
+                <p>
+                    Home Assistant dashboard card
+                </p>
+                <small>
+                    Button that cycles through: Opening → Stop → Closing → Stop
+                </small>
+                <small>
+                    Internal temperature sensor (needs calibration)
+                </small>
+                <small>
+                    Graph with past week's readings
+                </small>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/04-gate-opener-180d44fa.png" />
+                <span></span>
+                <p>
+                    Raspberry Pi Pico W
+                </p>
+                <small>
+                    2 Mb flash
+                </small>
+                <small>
+                    26 × multi-function GPIO pins:
+                </small>
+                <small>
+                    3  x Analog pins,
+                    <br />
+                    2× UART,
+                </small>
+                <small>
+                    2× SPI controllers,
+                </small>
+                <small>
+                    2× I2C controllers,
+                </small>
+                <small>
+                    16× PWM channels
+                </small>
+                <br />
+                <small>
+                    <a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">
+                        Datasheet
+                    </a>
+                </small>
+            </section>
+            <section>
+                <span></span>
+                <span id="motor-controller"></span>
+                <h3>
+                    <a href="#motor-controller">
+                    </a>
+                    Motor controller
+                </h3>
+                <p>
+                    In the gate or garage door opener's manual, locate the terminal pins and identify the one that
+                    starts/stops the motor, usually labeled as the Wall Control or Start/Stop button. Briefly shorting
+                    this pin to Common (Neutral) should start the motor. If successful, short the pin to Common again
+                    for a few seconds to verify that it stops the motor. If your garage door already has a manual
+                    open/close wall switch, connect the relay in parallel with it.
+                </p>
+                <p>
+                    The provided code assumes the gate cycles through the following states: OPENING → STOP → CLOSING →
+                    STOP, then repeats.
+                </p>
+                <p>
+                    Also, locate the neutral and phase wires of the incoming power line. These can be used to power a
+                    USB charger that runs the Pico W.
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/05-motor-controller-3e711597.png" />
+                <span></span>
+                <img src="../images/esphome/esphome_gate/06-motor-controller-6a46a580.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="gate-dashboard"></span>
+                <h1>
+                    <a href="#gate-dashboard">
+                    </a>
+                    Gate dashboard
+                </h1>
+                <p>
+                    Follow these steps to set up your Gbox420_Gate dashboard in Home Assistant:
+                </p>
+                <p>
+                    0. If you already have a dashboard, skip to step 9 and use only the cards section from the
+                    gateDashboard.yaml file
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            Go to Settings in Home Assistant.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Select Dashboards.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Click + ADD DASHBOARD.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Choose New dashboard from scratch.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Enter Gbox420_Gate as the dashboard name.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Save and switch to the new dashboard
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Click Edit Dashboard in the top-right corner.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Select the three dots menu and choose Raw configuration editor.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Paste the contents from
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml">
+                                https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gateDashboard.yaml
+                            </a>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Save your changes.
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    <br />
+                    <br />
+                </p>
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Gate dashboard gallery
+                </h3>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/07-gate-dashboard-1b36d934.png" />
+                <span></span>
+                <img src="../images/esphome/esphome_gate/08-gate-dashboard-4190859b.png" />
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Gate dashboard gallery 2
+                </h3>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/09-gate-dashboard-5a23cbd0.png" />
+            </section>
+            <section>
+                <span id="installing-esphome-add-on"></span>
+                <h1>
+                    <a href="#installing-esphome-add-on">
+                    </a>
+                    Install ESPHome add-on
+                </h1>
+                <p>
+                    If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your
+                    PC. Follow these steps:
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            In Home Assistant, go to <strong>Settings → Add-ons → Add-on store</strong>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Find and install the <strong>ESPHome</strong> add-on, then start it.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Click <strong>Open web UI</strong> to open the ESPHome dashboard.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
+                                gate.yaml
+                            </a>
+                            .
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Open the secrets editor (top right corner) and paste the contents of
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
+                                secrets_gate.yaml
+                            </a>
+                            , then update your Wi-Fi credentials and passwords.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Click <strong>Install</strong> to compile and upload the firmware. For the first upload to a
+                            Pico W, use the USB method described below; later updates can be uploaded over the air
+                            (OTA).
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    More information:
+                    <a href="https://esphome.io/guides/getting_started_hassio.html">
+                        Home Assistant and ESPHome
+                    </a>
+                    .
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="installing-esphome"></span>
+                <h1>
+                    <a href="#installing-esphome">
+                    </a>
+                    Install ESPHome with CLI
+                </h1>
+                <p>
+                    Install Python and ESPHome:
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            Check if Python is installed:
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    python --version
+                </p>
+                <p>
+                    if not: Install it from the
+                    <a href="https://www.python.org/downloads/">
+                        Python website
+                    </a>
+                    , select "Add Python to PATH" and "Run as admin" during the installation, and restart once done.
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            Check if the Python package manager is installed:
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    pip --version
+                    <br />
+                    if not: Verify
+                    <a href="https://www.computerhope.com/issues/ch000549.htm">
+                        PATH variable
+                    </a>
+                    exists C:\Users\USERPROFILE\AppData\Local\Programs\Python\Python313\
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            Install esphome:
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    pip install esphome
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="esphome-dashboard"></span>
+                <h1>
+                    <a href="#esphome-dashboard">
+                    </a>
+                    ESPHome dashboard
+                </h1>
+                <p>
+                    While the below command is running  it will host the
+                    <a href="https://esphome.io/guides/cli.html#dashboard-command">
+                        ESPHome dashboard
+                    </a>
+                    under localhost:
+                    <a href="http://127.0.0.1:65420/">
+                        http://127.0.0.1:65420/
+                    </a>
+                </p>
+                <p>
+                    esphome dashboard ./ --port 65420 --open-ui
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/10-esphome-dashboard-60ca44d8.png" />
+                <span></span>
+                <p>
+                    The dashboard can be used to:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            Edit secrets.yaml
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Create/Edit Devices
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Verify Device YAML configuration
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Compile firmware
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Upload firmware via USB (first time) or Wirelessly (OTA update)
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Check for updates (ESPHome or GitHub updates for external components)
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    If you run the above commands in the folder where
+                    <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
+                        https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
+                    </a>
+                    was downloaded, it will load every YAML file within the folder. The gateDashboard.yaml file is for
+                    the Home Assistant Dashboard, which includes the button card, and secrets_gate.yaml should be pasted
+                    into the SECRETS section (top right corner). After that, you can remove all other files and only
+                    keep the device configuration file gate.yaml.
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/11-esphome-dashboard-f4f6a877.png" />
+                <span></span>
+                <p>
+                    In this guide I'll focus on compiling and uploading the device firmwares using
+                    <a href="https://esphome.io/guides/cli.html">
+                        ESPHome CLI
+                    </a>
+                    instead of the ESPHome dashboard.
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="freshly-compiled"></span>
+                <h1>
+                    <a href="#freshly-compiled">
+                    </a>
+                    Building ESPHome image
+                </h1>
+                <ol>
+                    <li>
+                        <p>
+                            Change passwords:
+                        </p>
+                    </li>
+                </ol>
+                <ul>
+                    <li>
+                        <p>
+                            Rename
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/secrets_gate.yaml">
+                                secrets_gate.yaml
+                            </a>
+                            to secrets.yaml (or merge into existing secrets.yaml)
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Update Wi-Fi SSID,  Wi-Fi password, Encryption key, and OTA passwords.
+                        </p>
+                    </li>
+                </ul>
+                <ol>
+                    <li>
+                        <p>
+                            Set static IP (optional):
+                        </p>
+                    </li>
+                </ol>
+                <ul>
+                    <li>
+                        <p>
+                            In
+                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/GateOpener/gate.yaml">
+                                gate.yaml
+                            </a>
+                            under the wifi section uncomment the manual_ip  rows to manually specify an IP, subnet, and
+                            gateway
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            If your device already has a different IP address, also uncomment the use_address row. This
+                            IP will be used to upload the firmware, then the device should boot with the manual_ip
+                            specified.
+                        </p>
+                    </li>
+                </ul>
+                <ol>
+                    <li>
+                        <p>
+                            Build image:
+                            <br />
+                            In a terminal open the folder where you have downloaded
+                            <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener">
+                                https://github.com/growboxguy/Gbox420/tree/master/ESPHome/GateOpener
+                            </a>
+                            and run the following command:
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    esphome compile gate.yaml
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/12-bulding-esphome-image-2e0ec94b.png" />
+                <span></span>
+                <span id="uploading-firmware-image-to-pico-w"></span>
+                <h1>
+                    <a href="#uploading-firmware-image-to-pico-w">
+                    </a>
+                    Uploading firmware image to Pico W
+                </h1>
+                <p>
+                    The first time uploading you need to:
+                </p>
+                <ol>
+                    <li>
+                        <p>
+                            Connect the Pico W to the PC while holding the Boot Select Button and verify it shows up as
+                            a storage device
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Locate the
+                            <a href="#freshly-compiled">
+                                freshly compiled
+                            </a>
+                            firmware.uf2 image under the config\esphome\build\.pioenvs folder
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Upload firmware.uf2 to the Pico W storage device
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    Once the esphome firmware is running, you can  upload the latest compiled firmware using:
+                    <br />
+                    esphome upload gate.yaml
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/13-uploading-firmware-image-to-pico-w-94aa9f68.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="query-logs"></span>
+                <h1>
+                    <a href="#query-logs">
+                    </a>
+                    Query logs
+                </h1>
+                <p>
+                    You can verify the ESPHome firmware by accessing the logs generated by the Pico W by running the
+                    following command:
+                </p>
+                <p>
+                    esphome logs gate.yaml
+                </p>
+                <span></span>
+                <img src="../images/esphome/esphome_gate/14-query-logs-96369a3c.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="all-in-one-command"></span>
+                <h1>
+                    <a href="#all-in-one-command">
+                    </a>
+                    All in one command
+                </h1>
+                <p>
+                    To compile, upload, and open the logs using a single command:
+                    <br />
+                    esphome run gate.yaml
+                </p>
+            </section>
 
         </main>
     </div>
 </body>
+
 </html>

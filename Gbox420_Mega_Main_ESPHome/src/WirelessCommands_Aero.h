@@ -16,13 +16,13 @@
  */
 enum AeroMessages : uint8_t
 {
-   AeroModuleCommand1,   ///< Syncs module-level variables: Time, Debug, Serial logging settings
-   AeroModuleResponse1,  ///< Reply to AeroModuleCommand1
-   AeroCommand1,         ///< First command package of the aeroponics controller (see AeroCommand_P1)
-   AeroResponse1,        ///< Reply to AeroCommand1 (see AeroResponse_P1)
-   AeroCommand2,         ///< Second command package of the aeroponics controller (see AeroCommand_P2)
-   AeroResponse2,        ///< Reply to AeroCommand2 (see AeroResponse_P2)
-   AeroReset             ///< Special command sent at the start and end of a multi-message exchange
+   AeroModuleCommand1,  ///< Syncs module-level variables: Time, Debug, Serial logging settings
+   AeroModuleResponse1, ///< Reply to AeroModuleCommand1
+   AeroCommand1,        ///< First command package of the aeroponics controller (see AeroCommand_P1)
+   AeroResponse1,       ///< Reply to AeroCommand1 (see AeroResponse_P1)
+   AeroCommand2,        ///< Second command package of the aeroponics controller (see AeroCommand_P2)
+   AeroResponse2,       ///< Reply to AeroCommand2 (see AeroResponse_P2)
+   AeroReset            ///< Special command sent at the start and end of a multi-message exchange
 };
 
 /** \brief Converts an Aero sequence ID to a short text for logging
@@ -67,14 +67,14 @@ struct __attribute__((packed)) AeroModuleCommand : AeroCommonTemplate
    /** \brief Constructs a module-level command
     *  \param SequenceID Identifies the message type */
    AeroModuleCommand(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
-   time_t Time = 0;                         ///< Current time of the Main module
-   bool Debug = true;                       ///< Enable extra log messages
-   bool Metric = true;                      ///< true - metric units, false - imperial units
-   bool SerialReportDate = true;            ///< Include the date in the serial log
-   bool SerialReportMemory = true;          ///< Include the free memory in the serial log
-   bool SerialReportJSONFriendly = true;    ///< Use a JSON friendly serial log format
-   bool SerialReportJSON = true;            ///< Report JSON formatted data on the serial port
-   bool SerialReportWireless = true;        ///< Report the wireless communication on the serial port
+   time_t Time = 0;                      ///< Current time of the Main module
+   bool Debug = true;                    ///< Enable extra log messages
+   bool Metric = true;                   ///< true - metric units, false - imperial units
+   bool SerialReportDate = true;         ///< Include the date in the serial log
+   bool SerialReportMemory = true;       ///< Include the free memory in the serial log
+   bool SerialReportJSONFriendly = true; ///< Use a JSON friendly serial log format
+   bool SerialReportJSON = true;         ///< Report JSON formatted data on the serial port
+   bool SerialReportWireless = true;     ///< Report the wireless communication on the serial port
 };
 
 /** \brief Module-level response (sequence ID: AeroModuleResponse1) */
@@ -92,16 +92,16 @@ struct __attribute__((packed)) AeroCommand_P1 : AeroCommonTemplate
    /** \brief Constructs the first command package
     *  \param SequenceID Identifies the message type */
    AeroCommand_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
-   bool DayMode = true;         ///< true - use the day spray interval, false - use the night spray interval
-   bool SprayEnabled = false;   ///< Request: enable spraying
-   bool SprayDisabled = false;  ///< Request: disable spraying
-   bool SprayNow = false;       ///< Request: start a spray immediately
-   bool SprayOff = false;       ///< Request: stop the spray
-   float Duration = 0.0;        ///< Duration of a spray
-   int DayInterval = 0;         ///< Time between sprays during the day
-   int NightInterval = 0;       ///< Time between sprays during the night
-   float MinPressure = 0.0;     ///< Pressure at which the pump starts refilling the tank
-   float MaxPressure = 0.0;     ///< Pressure at which the pump stops
+   bool DayMode = true;        ///< true - use the day spray interval, false - use the night spray interval
+   bool SprayEnabled = false;  ///< Request: enable spraying
+   bool SprayDisabled = false; ///< Request: disable spraying
+   bool SprayNow = false;      ///< Request: start a spray immediately
+   bool SprayOff = false;      ///< Request: stop the spray
+   float Duration = 0.0;       ///< Duration of a spray
+   int DayInterval = 0;        ///< Time between sprays during the day
+   int NightInterval = 0;      ///< Time between sprays during the night
+   float MinPressure = 0.0;    ///< Pressure at which the pump starts refilling the tank
+   float MaxPressure = 0.0;    ///< Pressure at which the pump stops
 };
 
 /** \brief First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: AeroResponse1) */
@@ -110,16 +110,16 @@ struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
    /** \brief Constructs the first response package
     *  \param SequenceID Identifies the message type */
    AeroResponse_P1(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
-   bool ConfirmSprayEnabled = false;  ///< The SprayEnabled request was received
-   bool ConfirmSprayDisabled = false; ///< The SprayDisabled request was received
-   bool ConfirmSprayNow = false;      ///< The SprayNow request was received
-   bool ConfirmSprayOff = false;      ///< The SprayOff request was received
-   uint8_t AeroState = 0;             ///< Current state of the controller (AeroTankStates or AeroNoTankStates)
-   bool SprayEnabled = false;         ///< Current spray enabled setting of the Aero module
-   float Pressure = 0.0;              ///< Current pressure
+   bool ConfirmSprayEnabled = false;                            ///< The SprayEnabled request was received
+   bool ConfirmSprayDisabled = false;                           ///< The SprayDisabled request was received
+   bool ConfirmSprayNow = false;                                ///< The SprayNow request was received
+   bool ConfirmSprayOff = false;                                ///< The SprayOff request was received
+   uint8_t AeroState = 0;                                       ///< Current state of the controller (AeroTankStates or AeroNoTankStates)
+   bool SprayEnabled = false;                                   ///< Current spray enabled setting of the Aero module
+   float Pressure = 0.0;                                        ///< Current pressure
    PressurePumpStates PumpState = PressurePumpStates::DISABLED; ///< Current state of the pressure pump
-   float LastSprayPressure = 0.0;     ///< Tank pressure at the end of the last spray
-   float Weight = 0.0;                ///< Weight of the reservoir
+   float LastSprayPressure = 0.0;                               ///< Tank pressure at the end of the last spray
+   float Weight = 0.0;                                          ///< Weight of the reservoir
 };
 
 /** \brief Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2) */
@@ -128,16 +128,16 @@ struct __attribute__((packed)) AeroCommand_P2 : AeroCommonTemplate
    /** \brief Constructs the second command package
     *  \param SequenceID Identifies the message type */
    AeroCommand_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
-   bool PumpOn = false;              ///< Request: turn the pump on
-   bool PumpOff = false;             ///< Request: turn the pump off
-   bool PumpDisable = false;         ///< Request: disable the pump
-   bool MixReservoir = false;        ///< Request: mix the reservoir
-   bool RefillPressureTank = false;  ///< Request: refill the pressure tank
-   bool DrainPressureTank = false;   ///< Request: drain the pressure tank
-   bool TareWeight = false;          ///< Request: tare the weight scale
-   uint8_t PumpSpeed = 0;            ///< Pump speed setting
-   int PumpPrimingTime = 0;          ///< Time the pump spends priming
-   uint16_t PumpTimeOut = 0;         ///< Maximum time the pump is allowed to run
+   bool PumpOn = false;             ///< Request: turn the pump on
+   bool PumpOff = false;            ///< Request: turn the pump off
+   bool PumpDisable = false;        ///< Request: disable the pump
+   bool MixReservoir = false;       ///< Request: mix the reservoir
+   bool RefillPressureTank = false; ///< Request: refill the pressure tank
+   bool DrainPressureTank = false;  ///< Request: drain the pressure tank
+   bool TareWeight = false;         ///< Request: tare the weight scale
+   uint8_t PumpSpeed = 0;           ///< Pump speed setting
+   int PumpPrimingTime = 0;         ///< Time the pump spends priming
+   uint16_t PumpTimeOut = 0;        ///< Maximum time the pump is allowed to run
 };
 
 /** \brief Second response package of the aeroponics controller: confirmations (sequence ID: AeroResponse2) */
@@ -146,13 +146,13 @@ struct __attribute__((packed)) AeroResponse_P2 : AeroCommonTemplate
    /** \brief Constructs the second response package
     *  \param SequenceID Identifies the message type */
    AeroResponse_P2(AeroMessages SequenceID) : AeroCommonTemplate(SequenceID) {}
-   bool ConfirmPumpOn = false;              ///< The PumpOn request was received
-   bool ConfirmPumpOff = false;             ///< The PumpOff request was received
-   bool ConfirmPumpDisable = false;         ///< The PumpDisable request was received
-   bool ConfirmMixReservoir = false;        ///< The MixReservoir request was received
-   bool ConfirmRefillPressureTank = false;  ///< The RefillPressureTank request was received
-   bool ConfirmDrainPressureTank = false;   ///< The DrainPressureTank request was received
-   bool ConfirmTareWeight = false;          ///< The TareWeight request was received
+   bool ConfirmPumpOn = false;             ///< The PumpOn request was received
+   bool ConfirmPumpOff = false;            ///< The PumpOff request was received
+   bool ConfirmPumpDisable = false;        ///< The PumpDisable request was received
+   bool ConfirmMixReservoir = false;       ///< The MixReservoir request was received
+   bool ConfirmRefillPressureTank = false; ///< The RefillPressureTank request was received
+   bool ConfirmDrainPressureTank = false;  ///< The DrainPressureTank request was received
+   bool ConfirmTareWeight = false;         ///< The TareWeight request was received
 };
 
 static_assert(sizeof(AeroModuleCommand) <= 32 && sizeof(AeroCommand_P1) <= 32 && sizeof(AeroResponse_P1) <= 32 &&

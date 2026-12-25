@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -17,10 +19,11 @@
                 <h1>Serial Relay</h1>
             </div>
             <p>
-                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box project.
-                <br/>GitHub:
+                <strong>Note:</strong> This is a stand-alone ESPHome project and is not related to the Gbox420 grow box
+                project.
+                <br />GitHub:
                 <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay">
-                 https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
+                    https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
                 </a>
             </p>
             <section>
@@ -32,7 +35,8 @@
                 <p>
                     This project is a Wi-Fi serial relay for the
                     <a href="https://github.com/ParadoxAlarmInterface/pai">Paradox Alarm Interface (PAI)</a>.
-                    It runs on an ESP8266 (Wemos D1 mini Pro) with ESPHome and exposes the UART stream of a Paradox alarm panel over Wi-Fi (TCP port 2323), so PAI in Home Assistant can communicate with the panel.
+                    It runs on an ESP8266 (Wemos D1 mini Pro) with ESPHome and exposes the UART stream of a Paradox
+                    alarm panel over Wi-Fi (TCP port 2323), so PAI in Home Assistant can communicate with the panel.
                 </p>
                 <p>
                     It uses the
@@ -49,16 +53,18 @@
                 <ul>
                     <li>
                         <p>
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
-                             serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                                serialRelay.yaml
                             </a>
                             : ESPHome configuration for the serial relay
                         </p>
                     </li>
                     <li>
                         <p>
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
-                             secrets_serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                                secrets_serialRelay.yaml
                             </a>
                             : Example secrets.yaml section. You can either:
                         </p>
@@ -67,7 +73,8 @@
                                 <p>Append it to your existing ESPHome secrets.yaml, or</p>
                             </li>
                             <li>
-                                <p>Rename it to secrets.yaml if this is your first project, and then update the values accordingly.</p>
+                                <p>Rename it to secrets.yaml if this is your first project, and then update the values
+                                    accordingly.</p>
                             </li>
                         </ul>
                     </li>
@@ -80,7 +87,8 @@
                     Install ESPHome add-on
                 </h1>
                 <p>
-                    If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your PC. Follow these steps:
+                    If ESPHome is installed as a Home Assistant add-on, you don't need Python or the ESPHome CLI on your
+                    PC. Follow these steps:
                 </p>
                 <ol>
                     <li>
@@ -95,8 +103,9 @@
                     <li>
                         <p>
                             Click <strong>+ ADD NEW DEVICE → Create new configuration</strong> and paste the contents of
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
-                             serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                                serialRelay.yaml
                             </a>
                             .
                         </p>
@@ -104,8 +113,9 @@
                     <li>
                         <p>
                             Open the secrets editor (top right corner) and paste the contents of
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
-                             secrets_serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                                secrets_serialRelay.yaml
                             </a>
                             , then update your Wi-Fi credentials and passwords.
                         </p>
@@ -130,9 +140,9 @@
                     <li>
                         <p>
                             Check if Python is installed:
-                            <br/>
+                            <br />
                             python --version
-                            <br/>
+                            <br />
                             if not: Install it from the
                             <a href="https://www.python.org/downloads/">Python website</a>
                             , select "Add Python to PATH" during the installation, and restart once done.
@@ -141,7 +151,7 @@
                     <li>
                         <p>
                             Install ESPHome:
-                            <br/>
+                            <br />
                             pip install esphome
                         </p>
                     </li>
@@ -151,8 +161,9 @@
                     <li>
                         <p>
                             Rename
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
-                             secrets_serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/secrets_serialRelay.yaml">
+                                secrets_serialRelay.yaml
                             </a>
                             to secrets.yaml (or merge into existing secrets.yaml)
                         </p>
@@ -166,10 +177,12 @@
                     <li>
                         <p>
                             In
-                            <a href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
-                             serialRelay.yaml
+                            <a
+                                href="https://github.com/growboxguy/Gbox420/blob/master/ESPHome/SerialRelay/serialRelay.yaml">
+                                serialRelay.yaml
                             </a>
-                            under the wifi section uncomment the manual_ip rows to manually specify an IP, subnet, and gateway
+                            under the wifi section uncomment the manual_ip rows to manually specify an IP, subnet, and
+                            gateway
                         </p>
                     </li>
                     <li>
@@ -182,7 +195,7 @@
                         <p>
                             In a terminal open the folder where you have downloaded
                             <a href="https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay">
-                             https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
+                                https://github.com/growboxguy/Gbox420/tree/master/ESPHome/SerialRelay
                             </a>
                             and run the following command:
                         </p>
@@ -204,10 +217,13 @@
                     Paradox Alarm Interface (PAI)
                 </h1>
                 <p>
-                    Once the SerialRelay device is online, configure PAI in Home Assistant to connect to the device's IP address on TCP port 2323 (the port set by <code>stream_server: port:</code> in serialRelay.yaml). The UART stream is then available to PAI just like a direct serial connection.
+                    Once the SerialRelay device is online, configure PAI in Home Assistant to connect to the device's IP
+                    address on TCP port 2323 (the port set by <code>stream_server: port:</code> in serialRelay.yaml).
+                    The UART stream is then available to PAI just like a direct serial connection.
                 </p>
             </section>
         </main>
     </div>
 </body>
+
 </html>

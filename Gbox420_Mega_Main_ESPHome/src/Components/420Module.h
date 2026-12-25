@@ -76,14 +76,14 @@ protected:
    *  \param MetricEnabled New value: true - metric units, false - imperial units */
   void setMetric(bool MetricEnabled);
 
-  Common *ReportQueue[QueueDepth] = {}; ///< Components called by runReport(). {} initializes every item to a null pointer
-  Common *RefreshQueue_Sec[QueueDepth] = {};       ///< Components called by run1sec()
-  Common *RefreshQueue_FiveSec[QueueDepth] = {};   ///< Components called by run5sec()
-  Common *RefreshQueue_Minute[QueueDepth] = {};    ///< Components called by run1min()
-  uint8_t ReportQueueItemCount = 0;                ///< Number of items in ReportQueue
-  uint8_t RefreshQueueItemCount_Sec = 0;           ///< Number of items in RefreshQueue_Sec
-  uint8_t RefreshQueueItemCount_FiveSec = 0;       ///< Number of items in RefreshQueue_FiveSec
-  uint8_t RefreshQueueItemCount_Minute = 0;        ///< Number of items in RefreshQueue_Minute
+  Common *ReportQueue[QueueDepth] = {};          ///< Components called by runReport(). {} initializes every item to a null pointer
+  Common *RefreshQueue_Sec[QueueDepth] = {};     ///< Components called by run1sec()
+  Common *RefreshQueue_FiveSec[QueueDepth] = {}; ///< Components called by run5sec()
+  Common *RefreshQueue_Minute[QueueDepth] = {};  ///< Components called by run1min()
+  uint8_t ReportQueueItemCount = 0;              ///< Number of items in ReportQueue
+  uint8_t RefreshQueueItemCount_Sec = 0;         ///< Number of items in RefreshQueue_Sec
+  uint8_t RefreshQueueItemCount_FiveSec = 0;     ///< Number of items in RefreshQueue_FiveSec
+  uint8_t RefreshQueueItemCount_Minute = 0;      ///< Number of items in RefreshQueue_Minute
 
 private:
   /** \brief Adds a component to a queue

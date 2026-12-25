@@ -13,10 +13,10 @@
 #include "../Components/WeightSensor.h"
 
 // Variables used during wireless communication
-static uint8_t NextSequenceID = ReservoirMessages::ReservoirModuleResponse1;                                              ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
-static struct ReservoirModuleResponse ReservoirModuleResponse1ToSend = {ReservoirMessages::ReservoirModuleResponse1};    ///< Module response
-static struct ReservoirResponse ReservoirResponse1ToSend = {ReservoirMessages::ReservoirResponse1};                      ///< Sensor readings and confirmations
-static struct ReservoirCommonTemplate ReservoirResetToSend = {ReservoirMessages::ReservoirReset};                        ///< Special response signaling the end of a message exchange to the Transmitter
+static uint8_t NextSequenceID = ReservoirMessages::ReservoirModuleResponse1;                                          ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
+static struct ReservoirModuleResponse ReservoirModuleResponse1ToSend = {ReservoirMessages::ReservoirModuleResponse1}; ///< Module response
+static struct ReservoirResponse ReservoirResponse1ToSend = {ReservoirMessages::ReservoirResponse1};                   ///< Sensor readings and confirmations
+static struct ReservoirCommonTemplate ReservoirResetToSend = {ReservoirMessages::ReservoirReset};                     ///< Special response signaling the end of a message exchange to the Transmitter
 
 ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::ReservoirModuleSettings *DefaultSettings) : Common(Name), Module(Name)
 {

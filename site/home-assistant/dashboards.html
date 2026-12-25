@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,49 +8,74 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
             <h2>Gbox420</h2>
         </aside>
         <main class="main-content current-guide">
-        <div class="header"><h1>Home Assistant dashboard</h1></div>
-        <p>The current Gbox420 dashboard is a native Home Assistant dashboard. ESPHome receives the Main module's serial JSON and log messages, and Home Assistant template entities turn them into sensors, numbers, switches, and buttons. Node-RED, Grafana, InfluxDB, and Google Sheets are not required.</p>
+            <div class="header">
+                <h1>Home Assistant dashboard</h1>
+            </div>
+            <p>The current Gbox420 dashboard is a native Home Assistant dashboard. ESPHome receives the Main module's
+                serial JSON and log messages, and Home Assistant template entities turn them into sensors, numbers,
+                switches, and buttons. Node-RED, Grafana, InfluxDB, and Google Sheets are not required.</p>
 
-        <h2 id="gbox420-dashboard">Gbox420 dashboard</h2>
-        <p>The repository contains <code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code>. Import that file as a dashboard in Home Assistant, or copy its cards into an existing dashboard. The dashboard provides controls and status for lights, fans, Hempy buckets, and the other Main module components.</p>
-        <p>Before importing it, install the HACS cards used by the file:</p>
-        <ul>
-            <li><code>multiple-entity-row</code></li>
-            <li><code>fold-entity-row</code></li>
-            <li><code>numberbox-card</code></li>
-            <li><code>stack-in-card</code></li>
-            <li><code>decluttering-card</code></li>
-            <li><code>mini-graph-card</code></li>
-            <li><code>card-mod</code></li>
-        </ul>
-        <p>After installing the cards, reload Home Assistant and import the dashboard. If a card is missing, Home Assistant will show an unknown custom card instead of the dashboard.</p>
+            <h2 id="gbox420-dashboard">Gbox420 dashboard</h2>
+            <p>The repository contains <code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code>. Import that
+                file as a dashboard in Home Assistant, or copy its cards into an existing dashboard. The dashboard
+                provides controls and status for lights, fans, Hempy buckets, and the other Main module components.</p>
+            <p>Before importing it, install the HACS cards used by the file:</p>
+            <ul>
+                <li><code>multiple-entity-row</code></li>
+                <li><code>fold-entity-row</code></li>
+                <li><code>numberbox-card</code></li>
+                <li><code>stack-in-card</code></li>
+                <li><code>decluttering-card</code></li>
+                <li><code>mini-graph-card</code></li>
+                <li><code>card-mod</code></li>
+            </ul>
+            <p>After installing the cards, reload Home Assistant and import the dashboard. If a card is missing, Home
+                Assistant will show an unknown custom card instead of the dashboard.</p>
 
-        <h2 id="templates">Template entities</h2>
-        <p>Copy <code>configuration_gbox420_main.yaml</code> next to your Home Assistant <code>configuration.yaml</code>. Add the include to the existing <code>template:</code> section; do not create a second top-level <code>template:</code> key:</p>
-        <pre><code>template: !include configuration_gbox420_main.yaml</code></pre>
-        <p>Check the configuration and restart Home Assistant. The file creates the Gbox420 entities from the JSON reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the <a href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
+            <h2 id="templates">Template entities</h2>
+            <p>Copy <code>configuration_gbox420_main.yaml</code> next to your Home Assistant
+                <code>configuration.yaml</code>. Add the include to the existing <code>template:</code> section; do not
+                create a second top-level <code>template:</code> key:
+            </p>
+            <pre><code>template: !include configuration_gbox420_main.yaml</code></pre>
+            <p>Check the configuration and restart Home Assistant. The file creates the Gbox420 entities from the JSON
+                reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the <a
+                    href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
 
-        <h2 id="logging">Logging</h2>
-        <p>ESPHome fires <code>esphome.gbox_main_json</code> for JSON reports and <code>esphome.gbox_main_message</code> for other serial text. The template file uses those events to create the Gbox420 sensors and a <code>Gbox420 Main Message</code> log sensor. The log sensor keeps a short history in its <code>history</code> attribute; it does not require a database or an external logging service.</p>
-        <p>To inspect the raw events, open Home Assistant Developer Tools and listen for <code>esphome.gbox_main_json</code> and <code>esphome.gbox_main_message</code>. If no events arrive, check the ESP8266 UART wiring, the 115200 baud setting on both sides, and the ESPHome logs.</p>
+            <h2 id="logging">Logging</h2>
+            <p>ESPHome fires <code>esphome.gbox_main_json</code> for JSON reports and
+                <code>esphome.gbox_main_message</code> for other serial text. The template file uses those events to
+                create the Gbox420 sensors and a <code>Gbox420 Main Message</code> log sensor. The log sensor keeps a
+                short history in its <code>history</code> attribute; it does not require a database or an external
+                logging service.
+            </p>
+            <p>To inspect the raw events, open Home Assistant Developer Tools and listen for
+                <code>esphome.gbox_main_json</code> and <code>esphome.gbox_main_message</code>. If no events arrive,
+                check the ESP8266 UART wiring, the 115200 baud setting on both sides, and the ESPHome logs.
+            </p>
 
-        <h2 id="optional-tools">Optional and historical tools</h2>
-        <p>Node-RED, Grafana, InfluxDB, Mosquitto, and Google Sheets were used by older Gbox420 setups. They are optional for this project and are not part of the current ESPHome-to-Home Assistant pipeline. The old dashboard and add-on instructions are retained only as historical material.</p>
-        <p class="note">The Main module remains autonomous: it controls the grow box even if Home Assistant is offline. Home Assistant is used for monitoring, settings, and commands.</p>
+            <h2 id="optional-tools">Optional and historical tools</h2>
+            <p>Node-RED, Grafana, InfluxDB, Mosquitto, and Google Sheets were used by older Gbox420 setups. They are
+                optional for this project and are not part of the current ESPHome-to-Home Assistant pipeline. The old
+                dashboard and add-on instructions are retained only as historical material.</p>
+            <p class="note">The Main module remains autonomous: it controls the grow box even if Home Assistant is
+                offline. Home Assistant is used for monitoring, settings, and commands.</p>
 
-        <h2 id="related">Related guides</h2>
-        <ul>
-            <li><a href="../arduino/main-module.html">Main module: hardware and ESPHome integration</a></li>
-            <li><a href="../home-assistant/add-ons.html">Home Assistant add-ons</a></li>
-        </ul>
-        <p><a href="../index.html">Back to Gbox420 home</a></p>
+            <h2 id="related">Related guides</h2>
+            <ul>
+                <li><a href="../arduino/main-module.html">Main module: hardware and ESPHome integration</a></li>
+                <li><a href="../home-assistant/add-ons.html">Home Assistant add-ons</a></li>
+            </ul>
+            <p><a href="../index.html">Back to Gbox420 home</a></p>
         </main>
     </div>
 </body>
+
 </html>

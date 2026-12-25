@@ -1,92 +1,100 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Main module</title>
-    <link rel="stylesheet" href="../theme.css">
-    <script src="../theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gbox420 - Main module</title>
+  <link rel="stylesheet" href="../theme.css">
+  <script src="../theme.js"></script>
 </head>
+
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Main module</h1>
-            </div>
-            <section>
-       <span></span>
-          <span id="main-module"></span>
-          <h1>
-              <a href="#main-module">
-              </a>
-            Main module
-          </h1>
-       <span></span>
-          <p>
-           In this chapter, we are setting up the main module, which consists of an Arduino Mega2560 and an ESP8266 Wi-Fi chip. The module is the central hub of the automation and is responsible for the following tasks:
-          </p>
-          <ul>
-           <li>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Gbox420</h2>
+    </aside>
+    <main class="main-content">
+      <div class="header">
+        <h1>Main module</h1>
+      </div>
+      <section>
+        <span></span>
+        <span id="main-module"></span>
+        <h1>
+          <a href="#main-module">
+          </a>
+          Main module
+        </h1>
+        <span></span>
+        <p>
+          In this chapter, we are setting up the main module, which consists of an Arduino Mega2560 and an ESP8266 Wi-Fi
+          chip. The module is the central hub of the automation and is responsible for the following tasks:
+        </p>
+        <ul>
+          <li>
             <p>
-             Wirelessly communicating with the other modules, collecting sensor readings, and sending commands
+              Wirelessly communicating with the other modules, collecting sensor readings, and sending commands
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Exchanging JSON reports and commands with ESPHome over Serial0 at 115200 baud
+              Exchanging JSON reports and commands with ESPHome over Serial0 at 115200 baud
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Controlling AC power and measuring power usage
+              Controlling AC power and measuring power usage
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Measuring temperature, humidity, and light intensity
+              Measuring temperature, humidity, and light intensity
             </p>
-           </li>
-          </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Project links
-          </h3>
-       <span></span>
-          <p>
-           Gbox420 sketch:
-           <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main_ESPHome">
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Project links
+        </h3>
+        <span></span>
+        <p>
+          Gbox420 sketch:
+          <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main_ESPHome">
             Gbox420_Mega_Main_ESPHome
-            <br/>
-           </a>
-           Or visit the
-           <a href="https://github.com/growboxguy/Gbox420">
+            <br />
+          </a>
+          Or visit the
+          <a href="https://github.com/growboxguy/Gbox420">
             Gbox420 GitHub
-           </a>
-           page and download the entire project.
-          </p>
-          <p>
-           The ESP8266 runs ESPHome and exchanges JSON reports and commands with the Mega over Serial0 at 115200 baud. Serial0 is shared with USB: disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch. Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V). See the <a href="#esp8266">ESP8266 and ESPHome section</a> for wiring and configuration.
-          </p>
-</section>
-<section>
-       <span></span>
-          <div class="toc"></div>
-</section>
-<section>
-       <span></span>
-          <h2 id="architecture">
-              <a href="#architecture">
-              </a>
-            Current architecture
-          </h2>
-          <p>
-           The current Gbox420 Main module uses an Arduino Mega 2560 and an ESP8266 running ESPHome. The Mega controls the grow box and wireless modules; ESPHome connects that serial data to Home Assistant. ESP-link, MQTT, Node-RED, and the embedded Gbox420 web interface are no longer used.
-          </p>
-          <pre><code>Home Assistant
+          </a>
+          page and download the entire project.
+        </p>
+        <p>
+          The ESP8266 runs ESPHome and exchanges JSON reports and commands with the Mega over Serial0 at 115200 baud.
+          Serial0 is shared with USB: disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch. Use a level
+          shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V). See the <a
+            href="#esp8266">ESP8266 and ESPHome section</a> for wiring and configuration.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <div class="toc"></div>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="architecture">
+          <a href="#architecture">
+          </a>
+          Current architecture
+        </h2>
+        <p>
+          The current Gbox420 Main module uses an Arduino Mega 2560 and an ESP8266 running ESPHome. The Mega controls
+          the grow box and wireless modules; ESPHome connects that serial data to Home Assistant. ESP-link, MQTT,
+          Node-RED, and the embedded Gbox420 web interface are no longer used.
+        </p>
+        <pre><code>Home Assistant
     ^  esphome.gbox_main_json / esphome.gbox_main_message
     |  esphome.mainesp_send_command
 ESP8266 (ESPHome, mainesp)
@@ -94,135 +102,199 @@ ESP8266 (ESPHome, mainesp)
 Arduino Mega 2560 (Main1)
     |  nRF24L01+ radio
 Hemp1 (two buckets) | Aero1 | Res1</code></pre>
-          <p>
-           The Mega remains the controller. The ESP8266 does not host the grow-box web UI or process MQTT messages.
-          </p>
-</section>
-<section>
-       <span></span>
-          <h2 id="files">
-              <a href="#files">
-              </a>
-            Current project files
-          </h2>
-          <ul>
-           <li><code>Gbox420_Mega_Main_ESPHome/Gbox420_Mega_Main_ESPHome.ino</code> — Main module sketch</li>
-           <li><code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code> — ESP8266 ESPHome configuration</li>
-           <li><code>Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml</code> — Home Assistant template entities</li>
-           <li><code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code> — Home Assistant dashboard</li>
-           <li><code>Gbox420_Nano_Hempy</code>, <code>Gbox420_Nano_Aero</code>, and <code>Gbox420_Nano_Reservoir</code> — wireless Nano modules</li>
-          </ul>
-          <p>
-           Use the <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main_ESPHome">Main module folder on GitHub</a> for the latest files.
-          </p>
-</section>
-<section>
-       <span></span>
-          <h2 id="esp8266">
-              <a href="#esp8266">
-              </a>
-            ESP8266 and ESPHome
-          </h2>
-          <p>
-           The configuration targets an ESP-12E board. It uses UART GPIO1/GPIO3 at 115200 baud and the ESPHome device name <code>mainesp</code>. The example configuration includes a static IP of <code>192.168.9.40</code>; adjust or remove that block for your network.
-          </p>
-          <p>
-           Create these secrets in your ESPHome <code>secrets.yaml</code>:
-          </p>
-          <ul>
-           <li><code>mainesp_wifi_ssid</code></li>
-           <li><code>mainesp_wifi_password</code></li>
-           <li><code>mainesp_encryption_key</code></li>
-          </ul>
-          <p class="note">
-           The repository also contains <code>ESPHome/mainESP.yaml</code>, an older web-server/telnet configuration. It is not the serial bridge used by the current Main module. Use <code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code>.
-          </p>
-</section>
-<section>
-       <span></span>
-          <h2 id="configuration">
-              <a href="#configuration">
-              </a>
-            Installation and configuration
-          </h2>
-          <ol>
-           <li>Flash <code>ESPHome_MainESP.yaml</code> to the ESP8266 with ESPHome.</li>
-           <li>Upload <code>Gbox420_Mega_Main_ESPHome.ino</code> to the Mega 2560. Disconnect the ESP8266 from Mega RX0/TX0 during upload because Serial0 is shared with USB.</li>
-           <li>Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V).</li>
-           <li>Upload the current Hempy, Aeroponics, and Reservoir sketches to their Nanos. Their radio addresses must be <code>Hemp1</code>, <code>Aero1</code>, and <code>Res1</code>.</li>
-           <li>Configure Home Assistant as described in the <a href="../home-assistant/dashboards.html#gbox420-dashboard">dashboard guide</a>.</li>
-          </ol>
-</section>
-<section>
-       <span></span>
-          <h2 id="serial-protocol">
-              <a href="#serial-protocol">
-              </a>
-            Serial protocol
-          </h2>
-          <p>
-           Messages are printable ASCII, one per line, at 115200 baud.
-          </p>
-          <table>
-           <thead><tr><th>Direction</th><th>Message</th><th>Meaning</th></tr></thead>
-           <tbody>
-            <tr><td>Mega to ESP</td><td><code>{...}</code></td><td>JSON report; ESPHome fires <code>esphome.gbox_main_json</code></td></tr>
-            <tr><td>Mega to ESP</td><td>Other text</td><td>Log message; ESPHome fires <code>esphome.gbox_main_message</code></td></tr>
-            <tr><td>Mega to ESP</td><td><code>Syncing time</code></td><td>Request the current time</td></tr>
-            <tr><td>ESP to Mega</td><td><code>TIME:yyyy:mm:dd:hh:mm:ss</code></td><td>Set the Mega clock</td></tr>
-            <tr><td>ESP to Mega</td><td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td><td>Run a Main module command</td></tr>
-           </tbody>
-          </table>
-          <p>
-           From Home Assistant, call <code>esphome.mainesp_send_command</code> with <code>command</code> and <code>data</code>. For example, <code>command: Lt1_B</code> and <code>data: "75"</code> sets light 1 brightness to 75%.
-          </p>
-</section>
-<section>
-       <span></span>
-          <h2 id="commands">
-              <a href="#commands">
-              </a>
-            Commands and reports
-          </h2>
-          <p>
-           Commands use <code>Name_Command</code> or <code>Name_Command:value</code>. Common examples include <code>Lt1_B:75</code>, <code>FanI_H</code>, <code>Ap1_On</code>, <code>Hemp1_B1On</code>, <code>Aero1_SprayNow</code>, and <code>Res1_T</code>. The <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md#commands">Main module README</a> contains the complete command reference.
-          </p>
-          <p>
-           Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>, <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>, <code>Aero1</code>, and <code>Res1</code>. Home Assistant template entities in <code>configuration_gbox420_main.yaml</code> turn these reports into sensors, numbers, switches, and buttons.
-          </p>
-          <p>See the <a href="data-exchange.html">data exchange reference</a> for the complete command, time, JSON, and wireless packet formats.</p>
-</section>
-<section>
-       <span></span>
-          <h2 id="demo-module">
-              <a href="#demo-module">
-              </a>
-            Demo Module
-          </h2>
-          <p>
-           The <strong>Demo Module</strong> is a sample module and component that demonstrates the Gbox420 architecture. It is useful for third-party developers learning the component/module pattern, testing new features, and debugging the ESPHome/Home Assistant integration.
-          </p>
-          <h3>Features</h3>
-          <ul>
-           <li><strong>Sound feedback</strong> - Plays on/off sounds and test sound sequences through the piezo buzzer</li>
-           <li><strong>Debug logging</strong> - Detailed log messages when debug mode is enabled</li>
-           <li><strong>Data type handling</strong> - Demonstrates bool, int, and float value handling</li>
-           <li><strong>JSON reporting</strong> - Reports all values including simulated CPU temperature and uptime</li>
-           <li><strong>Home Assistant integration</strong> - Full dashboard with controls, sensors, and graphs</li>
-          </ul>
-          <h3>Commands</h3>
-          <table>
-           <thead><tr><th>Target</th><th>Commands</th></tr></thead>
-           <tbody>
-            <tr><td>Demo module (<code>Demo1</code>)</td><td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial units, <code>R</code> report everything now</td></tr>
-            <tr><td>Demo component (<code>DemoComp1</code>)</td><td><code>B</code> (0/1, no value toggles), <code>I</code> (integer), <code>F</code> (float), <code>S</code> (play test sound), <code>R</code> (report state)</td></tr>
-           </tbody>
-          </table>
-          <h3>JSON Report Example</h3>
-          <pre><code>{"Demo1":{"M":"1","D":"0"}}
+        <p>
+          The Mega remains the controller. The ESP8266 does not host the grow-box web UI or process MQTT messages.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="files">
+          <a href="#files">
+          </a>
+          Current project files
+        </h2>
+        <ul>
+          <li><code>Gbox420_Mega_Main_ESPHome/Gbox420_Mega_Main_ESPHome.ino</code> — Main module sketch</li>
+          <li><code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code> — ESP8266 ESPHome configuration</li>
+          <li><code>Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml</code> — Home Assistant template entities
+          </li>
+          <li><code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code> — Home Assistant dashboard</li>
+          <li><code>Gbox420_Nano_Hempy</code>, <code>Gbox420_Nano_Aero</code>, and <code>Gbox420_Nano_Reservoir</code> —
+            wireless Nano modules</li>
+        </ul>
+        <p>
+          Use the <a href="https://github.com/growboxguy/Gbox420/tree/master/Gbox420_Mega_Main_ESPHome">Main module
+            folder on GitHub</a> for the latest files.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="esp8266">
+          <a href="#esp8266">
+          </a>
+          ESP8266 and ESPHome
+        </h2>
+        <p>
+          The configuration targets an ESP-12E board. It uses UART GPIO1/GPIO3 at 115200 baud and the ESPHome device
+          name <code>mainesp</code>. The example configuration includes a static IP of <code>192.168.9.40</code>; adjust
+          or remove that block for your network.
+        </p>
+        <p>
+          Create these secrets in your ESPHome <code>secrets.yaml</code>:
+        </p>
+        <ul>
+          <li><code>mainesp_wifi_ssid</code></li>
+          <li><code>mainesp_wifi_password</code></li>
+          <li><code>mainesp_encryption_key</code></li>
+        </ul>
+        <p class="note">
+          The repository also contains <code>ESPHome/mainESP.yaml</code>, an older web-server/telnet configuration. It
+          is not the serial bridge used by the current Main module. Use
+          <code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code>.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="configuration">
+          <a href="#configuration">
+          </a>
+          Installation and configuration
+        </h2>
+        <ol>
+          <li>Flash <code>ESPHome_MainESP.yaml</code> to the ESP8266 with ESPHome.</li>
+          <li>Upload <code>Gbox420_Mega_Main_ESPHome.ino</code> to the Mega 2560. Disconnect the ESP8266 from Mega
+            RX0/TX0 during upload because Serial0 is shared with USB.</li>
+          <li>Use a level shifter or voltage divider between the Mega TX (5 V) and ESP8266 RX (3.3 V).</li>
+          <li>Upload the current Hempy, Aeroponics, and Reservoir sketches to their Nanos. Their radio addresses must be
+            <code>Hemp1</code>, <code>Aero1</code>, and <code>Res1</code>.
+          </li>
+          <li>Configure Home Assistant as described in the <a
+              href="../home-assistant/dashboards.html#gbox420-dashboard">dashboard guide</a>.</li>
+        </ol>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="serial-protocol">
+          <a href="#serial-protocol">
+          </a>
+          Serial protocol
+        </h2>
+        <p>
+          Messages are printable ASCII, one per line, at 115200 baud.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Direction</th>
+              <th>Message</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mega to ESP</td>
+              <td><code>{...}</code></td>
+              <td>JSON report; ESPHome fires <code>esphome.gbox_main_json</code></td>
+            </tr>
+            <tr>
+              <td>Mega to ESP</td>
+              <td>Other text</td>
+              <td>Log message; ESPHome fires <code>esphome.gbox_main_message</code></td>
+            </tr>
+            <tr>
+              <td>Mega to ESP</td>
+              <td><code>Syncing time</code></td>
+              <td>Request the current time</td>
+            </tr>
+            <tr>
+              <td>ESP to Mega</td>
+              <td><code>TIME:yyyy:mm:dd:hh:mm:ss</code></td>
+              <td>Set the Mega clock</td>
+            </tr>
+            <tr>
+              <td>ESP to Mega</td>
+              <td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td>
+              <td>Run a Main module command</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          From Home Assistant, call <code>esphome.mainesp_send_command</code> with <code>command</code> and
+          <code>data</code>. For example, <code>command: Lt1_B</code> and <code>data: "75"</code> sets light 1
+          brightness to 75%.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="commands">
+          <a href="#commands">
+          </a>
+          Commands and reports
+        </h2>
+        <p>
+          Commands use <code>Name_Command</code> or <code>Name_Command:value</code>. Common examples include
+          <code>Lt1_B:75</code>, <code>FanI_H</code>, <code>Ap1_On</code>, <code>Hemp1_B1On</code>,
+          <code>Aero1_SprayNow</code>, and <code>Res1_T</code>. The <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md#commands">Main
+            module README</a> contains the complete command reference.
+        </p>
+        <p>
+          Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>,
+          <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>,
+          <code>Aero1</code>, and <code>Res1</code>. Home Assistant template entities in
+          <code>configuration_gbox420_main.yaml</code> turn these reports into sensors, numbers, switches, and buttons.
+        </p>
+        <p>See the <a href="data-exchange.html">data exchange reference</a> for the complete command, time, JSON, and
+          wireless packet formats.</p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="demo-module">
+          <a href="#demo-module">
+          </a>
+          Demo Module
+        </h2>
+        <p>
+          The <strong>Demo Module</strong> is a sample module and component that demonstrates the Gbox420 architecture.
+          It is useful for third-party developers learning the component/module pattern, testing new features, and
+          debugging the ESPHome/Home Assistant integration.
+        </p>
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Sound feedback</strong> - Plays on/off sounds and test sound sequences through the piezo buzzer
+          </li>
+          <li><strong>Debug logging</strong> - Detailed log messages when debug mode is enabled</li>
+          <li><strong>Data type handling</strong> - Demonstrates bool, int, and float value handling</li>
+          <li><strong>JSON reporting</strong> - Reports all values including simulated CPU temperature and uptime</li>
+          <li><strong>Home Assistant integration</strong> - Full dashboard with controls, sensors, and graphs</li>
+        </ul>
+        <h3>Commands</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Commands</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Demo module (<code>Demo1</code>)</td>
+              <td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial units, <code>R</code> report
+                everything now</td>
+            </tr>
+            <tr>
+              <td>Demo component (<code>DemoComp1</code>)</td>
+              <td><code>B</code> (0/1, no value toggles), <code>I</code> (integer), <code>F</code> (float),
+                <code>S</code> (play test sound), <code>R</code> (report state)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>JSON Report Example</h3>
+        <pre><code>{"Demo1":{"M":"1","D":"0"}}
 {"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}</code></pre>
-          <h3>File Structure</h3>
-          <pre><code>src/
+        <h3>File Structure</h3>
+        <pre><code>src/
 ├── Components/
 │   ├── DemoComponent.h          # Base component class
 │   ├── DemoComponent.cpp        # Component implementation
@@ -236,1441 +308,1582 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
     ├── DemoModule_Web.h         # Web module with commands
     ├── DemoModule_Web.cpp       # Web module implementation
     ├── DemoModule_README.md     # Detailed documentation</code></pre>
-          <p>
-           See the <a href="https://github.com/growboxguy/Gbox420/blob/master/src/Modules_Web/DemoModule_README.md">Demo Module README</a> on GitHub for detailed documentation and examples of creating your own modules.
-          </p>
-</section>
-<section>
-       <span></span>
-          <h2 id="related">
-              <a href="#related">
-              </a>
-            Related guides
-          </h2>
-          <ul>
-           <li><a href="#main-module">Main module hardware</a></li>
-           <li><a href="../home-assistant/dashboards.html#gbox420-dashboard">Home Assistant dashboard</a></li>
-           <li><a href="../esphome/esphome_gate.html">Gate opener (stand-alone)</a></li>
-           <li><a href="../esphome/esphome_hempy.html">Hempy Standalone</a></li>
-           <li><a href="../esphome/esphome_serialrelay.html">Serial Relay</a></li>
-          </ul>
-          <p><a href="../index.html">Back to Gbox420 home</a></p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Pin layout
-          </h3>
-       <span></span>
-          <p>
-           If you decide to use a different pin layout from what is shown below,  update the
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/Settings.h">
+        <p>
+          See the <a href="https://github.com/growboxguy/Gbox420/blob/master/src/Modules_Web/DemoModule_README.md">Demo
+            Module README</a> on GitHub for detailed documentation and examples of creating your own modules.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <h2 id="related">
+          <a href="#related">
+          </a>
+          Related guides
+        </h2>
+        <ul>
+          <li><a href="#main-module">Main module hardware</a></li>
+          <li><a href="../home-assistant/dashboards.html#gbox420-dashboard">Home Assistant dashboard</a></li>
+          <li><a href="../esphome/esphome_gate.html">Gate opener (stand-alone)</a></li>
+          <li><a href="../esphome/esphome_hempy.html">Hempy Standalone</a></li>
+          <li><a href="../esphome/esphome_serialrelay.html">Serial Relay</a></li>
+        </ul>
+        <p><a href="../index.html">Back to Gbox420 home</a></p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Pin layout
+        </h3>
+        <span></span>
+        <p>
+          If you decide to use a different pin layout from what is shown below,  update the
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/Settings.h">
             Settings.h
-           </a>
-           file, look for variables ending with Pin
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Main module gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/main-module/01-main-module-37816e4d.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="physical-layout"></span>
-          <h1>
-              <a href="#physical-layout">
-              </a>
-            Physical layout
-          </h1>
-          <p>
-           A junction box with 12 holes was used to house the components of the Main module. These boxes are very easy to work with; you just need to drill a slightly smaller hole than the cable diameter in the rubber cap covering the holes.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Physical layout gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/main-module/02-physical-layout-932edc63.jpg"/>
-       <span></span>
-           <img src="../images/arduino/main-module/03-physical-layout-76ef6ac1.jpg"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/04-physical-layout-29e0a7e2.png"/>
-       <span></span>
-          <p>
-           Junction box
-          </p>
-          <small>
-           255x200x80 mm / 10x7.9x3.1 inch
-          </small>
-          <small>
-           12 holes
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/Sunnyglade-Waterproof-Dustproof-Junction-Enclosure/dp/B07KR4PCD8/ref=as_li_ss_tl?crid=3VCC60G7XBIAF&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594543396&amp;sprefix=jonction+box,aps,234&amp;sr=8-4&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=dc4e14b1a7a3a0e54d237b66b5c846f9&amp;language=en_US">
+          </a>
+          file, look for variables ending with Pin
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Main module gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/main-module/01-main-module-37816e4d.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="physical-layout"></span>
+        <h1>
+          <a href="#physical-layout">
+          </a>
+          Physical layout
+        </h1>
+        <p>
+          A junction box with 12 holes was used to house the components of the Main module. These boxes are very easy to
+          work with; you just need to drill a slightly smaller hole than the cable diameter in the rubber cap covering
+          the holes.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Physical layout gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/main-module/02-physical-layout-932edc63.jpg" />
+        <span></span>
+        <img src="../images/arduino/main-module/03-physical-layout-76ef6ac1.jpg" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/04-physical-layout-29e0a7e2.png" />
+        <span></span>
+        <p>
+          Junction box
+        </p>
+        <small>
+          255x200x80 mm / 10x7.9x3.1 inch
+        </small>
+        <small>
+          12 holes
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/Sunnyglade-Waterproof-Dustproof-Junction-Enclosure/dp/B07KR4PCD8/ref=as_li_ss_tl?crid=3VCC60G7XBIAF&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594543396&amp;sprefix=jonction+box,aps,234&amp;sr=8-4&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=dc4e14b1a7a3a0e54d237b66b5c846f9&amp;language=en_US">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/Voltman-dio013095-Wasserdicht-240-190-IP55/dp/B00HW0OMKU/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594544053&amp;sr=8-58&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ca97c0bd58ab0e04afa75070211439fd&amp;language=de_DE">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/Voltman-dio013095-Wasserdicht-240-190-IP55/dp/B00HW0OMKU/ref=as_li_ss_tl?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=junction+box&amp;qid=1594544053&amp;sr=8-58&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=ca97c0bd58ab0e04afa75070211439fd&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="buzzer"></span>
-          <h1>
-              <a href="#buzzer">
-              </a>
-            Buzzer
-          </h1>
-          <p>
-           When a module starts up or receives a command, a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current, make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud, use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
-          </p>
-          <p>
-           + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) - 1kΩ(quiet)
-          </p>
-          <p>
-           - pin: Arduino GND (Ground)
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-Buzzer/Test-Buzzer.ino">
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="buzzer"></span>
+        <h1>
+          <a href="#buzzer">
+          </a>
+          Buzzer
+        </h1>
+        <p>
+          When a module starts up or receives a command, a piezoelectric buzzer provides audio feedback. To protect the
+          buzzer from excess current, make sure to have a minimum 200Ω resistor between the Arduino port and the + side
+          of the buzzer. If you find the volume too loud, use a larger resistor. I took a few sound intensity
+          measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are
+          inaudible.
+        </p>
+        <p>
+          + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) -
+          1kΩ(quiet)
+        </p>
+        <p>
+          - pin: Arduino GND (Ground)
+        </p>
+        <p>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-Buzzer/Test-Buzzer.ino">
             Test-Buzzer sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Plays the Star Wars theme song
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/05-buzzer-d0a1ef16.png"/>
-       <span></span>
-          <p>
-           Piezo buzzer
-          </p>
-          <small>
-           5V, 25 mA
-          </small>
-          <br/>
-          <small>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=649ae08b16bb90f9dec0cbdba2e7b75f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=piezo%20buzzer%205v">
+          </a>
+        </p>
+        <p>
+          Expected test result: Plays the Star Wars theme song
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/05-buzzer-d0a1ef16.png" />
+        <span></span>
+        <p>
+          Piezo buzzer
+        </p>
+        <small>
+          5V, 25 mA
+        </small>
+        <br />
+        <small>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=649ae08b16bb90f9dec0cbdba2e7b75f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=piezo%20buzzer%205v">
             Amazon.com
-           </a>
-          </small>
-       <span></span>
-           <img src="../images/arduino/main-module/06-buzzer-2392a62c.png"/>
-       <span></span>
-          <p>
-           Metal film resistor
-          </p>
-          <small>
-           200 Ω - 1 kΩ  , 0.25 W
-          </small>
-          <br/>
-          <small>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=a7f7f65bad68669e05b372062cc053e9&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=metal%20film%20resistor%20kit%200%2025W">
+          </a>
+        </small>
+        <span></span>
+        <img src="../images/arduino/main-module/06-buzzer-2392a62c.png" />
+        <span></span>
+        <p>
+          Metal film resistor
+        </p>
+        <small>
+          200 Ω - 1 kΩ  , 0.25 W
+        </small>
+        <br />
+        <small>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=a7f7f65bad68669e05b372062cc053e9&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=metal%20film%20resistor%20kit%200%2025W">
             Amazon.com
-           </a>
-          </small>
-          <br/>
-</section>
-<section>
-       <span></span>
-          <span id="bypass-capacitors"></span>
-          <h1>
-              <a href="#bypass-capacitors">
-              </a>
-            Bypass capacitors
-          </h1>
-          <p>
-           Bypass capacitors or decoupling capacitors are added between each power and ground line to filter out noise from the power supply and make the entire circuit more stable. Here is an excellent
-           <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
+          </a>
+        </small>
+        <br />
+      </section>
+      <section>
+        <span></span>
+        <span id="bypass-capacitors"></span>
+        <h1>
+          <a href="#bypass-capacitors">
+          </a>
+          Bypass capacitors
+        </h1>
+        <p>
+          Bypass capacitors or decoupling capacitors are added between each power and ground line to filter out noise
+          from the power supply and make the entire circuit more stable. Here is an excellent
+          <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
             video from EEVblog
-           </a>
-           that explains bypass capacitors.
-          </p>
-          <p>
-           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol; connect this to Ground (or the more negative line). Do not mix up the polarity, as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity; they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long as they support a minimum of 16V voltage.
-          </p>
-          <p>
-           DC input 12V
-           <br/>
-           2200 uF - 16V Electrolytic capacitor + pin: +12V DC
-          </p>
-          <p>
-           2200 uF - 16V Electrolytic capacitor - pin: Ground
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: +12V DC
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 2: Ground
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           DC step-down output 7V
-           <br/>
-           1000 uF - 16V Electrolytic capacitor + pin: DC step-down Vo+ output
-          </p>
-          <p>
-           1000 uF - 16V Electrolytic capacitor - pin: Ground
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: DC step-down Vo+ output
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 2: Ground
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           Arduino 5V
-          </p>
-          <p>
-           470 uF - 16V Electrolytic capacitor + pin: Arduino 5V
-          </p>
-          <p>
-           470 uF - 16V Electrolytic capacitor - pin: Ground
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: Arduino 5V
-          </p>
-          <p>
-           0.1 uF - 50V Ceramic capacitor pin 2: Ground
-          </p>
-          <p>
-           Arduino 3.3V
-           <br/>
-           10 uF - 16V Electrolytic capacitor + pin: Arduino 3.3V
-           <br/>
-           10 uF - 16V Electrolytic capacitor - pin: Ground
-           <br/>
-           0.1 uF - 50V Ceramic capacitor pin 1: Arduino 3.3V
-           <br/>
-           0.1 uF - 50V Ceramic capacitor pin 2: Ground
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/07-bypass-capacitors-7051b9b6.png"/>
-       <span></span>
-          <p>
-           Electrolytic capacitor
-          </p>
-          <small>
-           470 - 2200 uF, 16 V or above
-          </small>
-          <br/>
-          <small>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ba821ee142dd2cfc383ea2e5c4179f4f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=electrolytic%20capacitor%20kit%2016V">
+          </a>
+          that explains bypass capacitors.
+        </p>
+        <p>
+          Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a
+          circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol; connect this to
+          Ground (or the more negative line). Do not mix up the polarity, as this will heat up and destroy the capacitor
+          in a few seconds. Ceramic capacitors have no polarity; they can be connected in any direction. The capacitance
+          of both capacitors can be changed based on the power needs, as long as they support a minimum of 16V voltage.
+        </p>
+        <p>
+          DC input 12V
+          <br />
+          2200 uF - 16V Electrolytic capacitor + pin: +12V DC
+        </p>
+        <p>
+          2200 uF - 16V Electrolytic capacitor - pin: Ground
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 1: +12V DC
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 2: Ground
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          DC step-down output 7V
+          <br />
+          1000 uF - 16V Electrolytic capacitor + pin: DC step-down Vo+ output
+        </p>
+        <p>
+          1000 uF - 16V Electrolytic capacitor - pin: Ground
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 1: DC step-down Vo+ output
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 2: Ground
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          Arduino 5V
+        </p>
+        <p>
+          470 uF - 16V Electrolytic capacitor + pin: Arduino 5V
+        </p>
+        <p>
+          470 uF - 16V Electrolytic capacitor - pin: Ground
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 1: Arduino 5V
+        </p>
+        <p>
+          0.1 uF - 50V Ceramic capacitor pin 2: Ground
+        </p>
+        <p>
+          Arduino 3.3V
+          <br />
+          10 uF - 16V Electrolytic capacitor + pin: Arduino 3.3V
+          <br />
+          10 uF - 16V Electrolytic capacitor - pin: Ground
+          <br />
+          0.1 uF - 50V Ceramic capacitor pin 1: Arduino 3.3V
+          <br />
+          0.1 uF - 50V Ceramic capacitor pin 2: Ground
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/07-bypass-capacitors-7051b9b6.png" />
+        <span></span>
+        <p>
+          Electrolytic capacitor
+        </p>
+        <small>
+          470 - 2200 uF, 16 V or above
+        </small>
+        <br />
+        <small>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=ba821ee142dd2cfc383ea2e5c4179f4f&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=electrolytic%20capacitor%20kit%2016V">
             Amazon.com
-           </a>
-          </small>
-          <br/>
-          <br/>
-       <span></span>
-           <img src="../images/arduino/main-module/08-bypass-capacitors-907f2591.png"/>
-       <span></span>
-          <p>
-           Ceramic capacitor
-          </p>
-          <small>
-           0.1 - 100 uF, 16V or above rated
-          </small>
-          <br/>
-          <small>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
+          </a>
+        </small>
+        <br />
+        <br />
+        <span></span>
+        <img src="../images/arduino/main-module/08-bypass-capacitors-907f2591.png" />
+        <span></span>
+        <p>
+          Ceramic capacitor
+        </p>
+        <small>
+          0.1 - 100 uF, 16V or above rated
+        </small>
+        <br />
+        <small>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=e1879501875063d7f18a1414a7f88a97&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=ceramic%20capacitor%20kit%2016v%20104">
             Amazon.com
-           </a>
-          </small>
-</section>
-<section>
-       <span></span>
-          <span id="dc-step-down-power-supply"></span>
-          <h1>
-              <a href="#dc-step-down-power-supply">
-              </a>
-            DC step-down power supply
-          </h1>
-          <p>
-           To convert the 12V power input and feed the Arduino and the 8 port Relay module two DC-to-DC step-down power supplies are used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage, you will need a multimeter to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse-polarity protection diode like the barrel jack; never mix up GND and Vo+ from the power supply!
-          </p>
-          <p>
-           Arduino: Using a step-down power supply to power the Arduino Mega2560 is optional because it already supports 12V through either the Vin pin or the barrel jack connector. The reason I opted for using the buck converter to provide 7V to the Vin pin is to reduce the heat generated by the  Arduino's voltage regulator.
-          </p>
-          <p>
-           Relay module: The relay module needs 5V to operate. When a single relay is active, it uses ~60 mA; when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual power supply adjusted to 5V and connect it to the JD-VCC pin of the relay module.
-          </p>
-          <p>
-           Arduino - DC step-down power supply
-          </p>
-          <p>
-           VO+ pin: Arduino Vin. Adjusted to 7 volts.
-          </p>
-          <p>
-           GND pin: Arduino GND (Ground) + Power input ground (Common ground)
-          </p>
-          <p>
-           In+: Positive power input (12V)
-          </p>
-          <p>
-           EN pin: Not connected
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           Relay module - DC step-down power supply
-          </p>
-          <p>
-           VO+ pin: Relay module JD-VCC. Adjusted to 5 volts.
-          </p>
-          <p>
-           GND pin: Relay module GND (Ground) + Power input ground (Common ground)
-          </p>
-          <p>
-           In+: Positive power input (12V)
-          </p>
-          <p>
-           EN pin: Not connected
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/09-dc-step-down-power-supply-4b5dc4cf.png"/>
-       <span></span>
-          <p>
-           DC-DC Buck Converter
-          </p>
-          <small>
-           Input voltage: DC 4.5 to 24V
-          </small>
-          <small>
-           Output voltage: Adjustable DC 0.8 to 17V
-          </small>
-          <small>
-           Output current: Max 3A
-          </small>
-          <br/>
-          <small>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2c8259697fbaef7e97f1d49786626e15&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Mini%20DC-DC%20Buck%20Converter%203A">
+          </a>
+        </small>
+      </section>
+      <section>
+        <span></span>
+        <span id="dc-step-down-power-supply"></span>
+        <h1>
+          <a href="#dc-step-down-power-supply">
+          </a>
+          DC step-down power supply
+        </h1>
+        <p>
+          To convert the 12V power input and feed the Arduino and the 8 port Relay module two DC-to-DC step-down power
+          supplies are used. These buck converters are cheap, power-efficient, have a small physical size, and support a
+          wide range of DC input voltages. To adjust the output voltage, you will need a multimeter to monitor the
+          output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse-polarity
+          protection diode like the barrel jack; never mix up GND and Vo+ from the power supply!
+        </p>
+        <p>
+          Arduino: Using a step-down power supply to power the Arduino Mega2560 is optional because it already supports
+          12V through either the Vin pin or the barrel jack connector. The reason I opted for using the buck converter
+          to provide 7V to the Vin pin is to reduce the heat generated by the  Arduino's voltage regulator.
+        </p>
+        <p>
+          Relay module: The relay module needs 5V to operate. When a single relay is active, it uses ~60 mA; when all 8
+          relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA the Arduino Mega2560
+          can provide on its 5V output pin. This is why we need to use an individual power supply adjusted to 5V and
+          connect it to the JD-VCC pin of the relay module.
+        </p>
+        <p>
+          Arduino - DC step-down power supply
+        </p>
+        <p>
+          VO+ pin: Arduino Vin. Adjusted to 7 volts.
+        </p>
+        <p>
+          GND pin: Arduino GND (Ground) + Power input ground (Common ground)
+        </p>
+        <p>
+          In+: Positive power input (12V)
+        </p>
+        <p>
+          EN pin: Not connected
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          Relay module - DC step-down power supply
+        </p>
+        <p>
+          VO+ pin: Relay module JD-VCC. Adjusted to 5 volts.
+        </p>
+        <p>
+          GND pin: Relay module GND (Ground) + Power input ground (Common ground)
+        </p>
+        <p>
+          In+: Positive power input (12V)
+        </p>
+        <p>
+          EN pin: Not connected
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/09-dc-step-down-power-supply-4b5dc4cf.png" />
+        <span></span>
+        <p>
+          DC-DC Buck Converter
+        </p>
+        <small>
+          Input voltage: DC 4.5 to 24V
+        </small>
+        <small>
+          Output voltage: Adjustable DC 0.8 to 17V
+        </small>
+        <small>
+          Output current: Max 3A
+        </small>
+        <br />
+        <small>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=2c8259697fbaef7e97f1d49786626e15&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=Mini%20DC-DC%20Buck%20Converter%203A">
             Amazon.com
-           </a>
-          </small>
-          <br/>
-</section>
-<section>
-       <span></span>
-          <span id="dimming"></span>
-          <h1>
-              <a href="#dimming">
-              </a>
-            Dimming
-          </h1>
-          <p>
-           The B variant of the Mean Well HLG LED driver's dimming circuit supports three different dimming options:
-          </p>
-          <ul>
-           <li>
+          </a>
+        </small>
+        <br />
+      </section>
+      <section>
+        <span></span>
+        <span id="dimming"></span>
+        <h1>
+          <a href="#dimming">
+          </a>
+          Dimming
+        </h1>
+        <p>
+          The B variant of the Mean Well HLG LED driver's dimming circuit supports three different dimming options:
+        </p>
+        <ul>
+          <li>
             <p>
-             100 kΩ adjustable resistor
+              100 kΩ adjustable resistor
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             10 V PWM signal
+              10 V PWM signal
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             1-10 V DC voltage.
+              1-10 V DC voltage.
             </p>
-           </li>
-          </ul>
-          <p>
-           We are going to use PWM dimming, which works by varying the duty cycle of an Arduino-generated
-           <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/">
+          </li>
+        </ul>
+        <p>
+          We are going to use PWM dimming, which works by varying the duty cycle of an Arduino-generated
+          <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/">
             PWM signal
-           </a>
-           and modulating the voltage between the LED driver's DIM+ and DIM- cables with it. As the HLG LED drivers use 10V signals it cannot be directly controlled by the 5V Arduino,  an electrically isolated switch called an optocoupler is required to interconnect the two systems using different voltage signals.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dimming gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/main-module/10-dimming-f3017d1d.png"/>
-       <span></span>
-           <img src="../images/arduino/main-module/11-dimming-76901ed8.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            LED driver wiring
-          </h3>
-       <span></span>
-          <p>
-           LED driver 1
-          </p>
-          <p>
-           Anode(1) pin: Arduino 11 (digital output). Connected through a 680Ω resistor to limit current.
-          </p>
-          <p>
-           Cathode(2) pin: Arduino GND (Ground)
-          </p>
-          <p>
-           Emitter(3) pin: LED driver 1 DIM-
-          </p>
-          <p>
-           Collector(4) pin: LED driver 1 DIM+
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           LED driver 2 (Optional)
-          </p>
-          <p>
-           Anode(1) pin: Arduino 12 (digital output). Connected through a 680Ω resistor to limit current.
-          </p>
-          <p>
-           Cathode(2) pin: Arduino GND (Ground)
-          </p>
-          <p>
-           Emitter(3) pin: LED driver 2 DIM-
-          </p>
-          <p>
-           Collector(4) pin: LED driver 2 DIM+
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DimmingPWM/Test-DimmingPWM.ino">
+          </a>
+          and modulating the voltage between the LED driver's DIM+ and DIM- cables with it. As the HLG LED drivers use
+          10V signals it cannot be directly controlled by the 5V Arduino,  an electrically isolated switch called an
+          optocoupler is required to interconnect the two systems using different voltage signals.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dimming gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/main-module/10-dimming-f3017d1d.png" />
+        <span></span>
+        <img src="../images/arduino/main-module/11-dimming-76901ed8.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          LED driver wiring
+        </h3>
+        <span></span>
+        <p>
+          LED driver 1
+        </p>
+        <p>
+          Anode(1) pin: Arduino 11 (digital output). Connected through a 680Ω resistor to limit current.
+        </p>
+        <p>
+          Cathode(2) pin: Arduino GND (Ground)
+        </p>
+        <p>
+          Emitter(3) pin: LED driver 1 DIM-
+        </p>
+        <p>
+          Collector(4) pin: LED driver 1 DIM+
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          LED driver 2 (Optional)
+        </p>
+        <p>
+          Anode(1) pin: Arduino 12 (digital output). Connected through a 680Ω resistor to limit current.
+        </p>
+        <p>
+          Cathode(2) pin: Arduino GND (Ground)
+        </p>
+        <p>
+          Emitter(3) pin: LED driver 2 DIM-
+        </p>
+        <p>
+          Collector(4) pin: LED driver 2 DIM+
+        </p>
+        <p>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DimmingPWM/Test-DimmingPWM.ino">
             Test-DimmingPWM sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Increase the brightness of Light 1 from 0% to 100% in 20 seconds, wait 5 seconds, and decrease the brightness back to 0% in 20 seconds. After 5 seconds, the cycle restarts.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dimming gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/arduino/main-module/12-dimming-2d025604.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            PWM dimming notes
-          </h3>
-       <span></span>
-          <p>
-           Note 1: The HLG dimming circuit can measure the duty cycle of PWM signals in the 100 Hz - 3 kHz frequency range. The Arduino Mega2560 supports PWM output on ports 2 to 13 with the default frequency of 490Hz, except for ports 4 and 13  where the frequency is 980Hz. Check out
-           <a href="https://forum.arduino.cc/index.php?topic=72092.msg541587#msg541587">
+          </a>
+        </p>
+        <p>
+          Expected test result: Increase the brightness of Light 1 from 0% to 100% in 20 seconds, wait 5 seconds, and
+          decrease the brightness back to 0% in 20 seconds. After 5 seconds, the cycle restarts.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dimming gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/arduino/main-module/12-dimming-2d025604.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          PWM dimming notes
+        </h3>
+        <span></span>
+        <p>
+          Note 1: The HLG dimming circuit can measure the duty cycle of PWM signals in the 100 Hz - 3 kHz frequency
+          range. The Arduino Mega2560 supports PWM output on ports 2 to 13 with the default frequency of 490Hz, except
+          for ports 4 and 13  where the frequency is 980Hz. Check out
+          <a href="https://forum.arduino.cc/index.php?topic=72092.msg541587#msg541587">
             this Arduino Forum entry
-           </a>
-           to customize PWM frequency. By default, the Main sketch depends on Timer 1, which controls ports 12 and 11 to generate the 490 Hz PWM frequency for dimming.
-          </p>
-          <p>
-           Note 2: Most drivers do not allow dimming to 0%. For example, HLG does not recommend going below 6%. This limit can be adjusted in
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/Settings.h">
+          </a>
+          to customize PWM frequency. By default, the Main sketch depends on Timer 1, which controls ports 12 and 11 to
+          generate the 490 Hz PWM frequency for dimming.
+        </p>
+        <p>
+          Note 2: Most drivers do not allow dimming to 0%. For example, HLG does not recommend going below 6%. This
+          limit can be adjusted in
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/Settings.h">
             Settings.h
-           </a>
-           by changing the DimmingLimit in the LightsSettings section.
-          </p>
-          <p>
-           Note 3: When the Arduino PWM signal is HIGH, the collector and emitter on the Output legs are shorted, signaling LOW. This HIGH - LOW difference is called an inverting output, meaning the HLG dimming will measure the inverse of the PWM duty cycle ( Arduino duty cycle: 90% ➞  HLG measures 10% duty cycle, Arduino duty cycle 20% ➞ HLG measures 80% duty cycle). This is compensated in the Arduino sketch.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dimming gallery 3
-          </h3>
-       <span></span>
-           <img src="../images/arduino/main-module/13-dimming-a0934c6c.png"/>
-       <span></span>
-           <img src="../images/arduino/main-module/14-dimming-61b7aa91.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="light-sensor"></span>
-          <h1>
-              <a href="#light-sensor">
-              </a>
-            Light sensor
-          </h1>
-          <p>
-           The LM393 light sensor used in this project has one digital and one analog output. The digital output signals when the screw-adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value means stronger light. To make more sense of the readings, the test sketch inverts them, making 0 the darkest analog reading and 1023 the brightest.
-          </p>
-          <p>
-           A0 pin: Arduino A0 (analog input)
-          </p>
-          <p>
-           D0 pin: Arduino 4 (digital input)
-          </p>
-          <p>
-           VCC pin: Arduino 5V
-          </p>
-          <p>
-           GND pin: Arduino GND (Ground)
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-LightSensor/Test-LightSensor.ino">
+          </a>
+          by changing the DimmingLimit in the LightsSettings section.
+        </p>
+        <p>
+          Note 3: When the Arduino PWM signal is HIGH, the collector and emitter on the Output legs are shorted,
+          signaling LOW. This HIGH - LOW difference is called an inverting output, meaning the HLG dimming will measure
+          the inverse of the PWM duty cycle ( Arduino duty cycle: 90% ➞  HLG measures 10% duty cycle, Arduino duty cycle
+          20% ➞ HLG measures 80% duty cycle). This is compensated in the Arduino sketch.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dimming gallery 3
+        </h3>
+        <span></span>
+        <img src="../images/arduino/main-module/13-dimming-a0934c6c.png" />
+        <span></span>
+        <img src="../images/arduino/main-module/14-dimming-61b7aa91.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="light-sensor"></span>
+        <h1>
+          <a href="#light-sensor">
+          </a>
+          Light sensor
+        </h1>
+        <p>
+          The LM393 light sensor used in this project has one digital and one analog output. The digital output signals
+          when the screw-adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light
+          is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value
+          means stronger light. To make more sense of the readings, the test sketch inverts them, making 0 the darkest
+          analog reading and 1023 the brightest.
+        </p>
+        <p>
+          A0 pin: Arduino A0 (analog input)
+        </p>
+        <p>
+          D0 pin: Arduino 4 (digital input)
+        </p>
+        <p>
+          VCC pin: Arduino 5V
+        </p>
+        <p>
+          GND pin: Arduino GND (Ground)
+        </p>
+        <p>
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-LightSensor/Test-LightSensor.ino">
             Test-LightSensor sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Analog and digital readings displayed every 2 seconds.
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/15-light-sensor-de6b00c8.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/16-light-sensor-caa8d733.png"/>
-       <span></span>
-          <p>
-           LM393 light sensor
-          </p>
-          <small>
-           5V power, With digital and analog outputs
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=9889a19a51e754aa90d256cb10489b7a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor%205v">
+          </a>
+        </p>
+        <p>
+          Expected test result: Analog and digital readings displayed every 2 seconds.
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/15-light-sensor-de6b00c8.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/16-light-sensor-caa8d733.png" />
+        <span></span>
+        <p>
+          LM393 light sensor
+        </p>
+        <small>
+          5V power, With digital and analog outputs
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=9889a19a51e754aa90d256cb10489b7a&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor%205v">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=3028d5763694a8bacfa9b9eebe4f4e71&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=3028d5763694a8bacfa9b9eebe4f4e71&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=LM393%20light%20sensor">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="test-dimmingpwm-sketch"></span>
-          <h3>
-              <a href="#test-dimmingpwm-sketch">
-              </a>
-            <a href="https://docs.google.com/uc?export=download&amp;id=1sRaG06glhO5VlZJ06V1sdYliIAE6heyM">
-             Test-DimmingPWM sketch
-            </a>
-          </h3>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Test results
-          </h3>
-       <span></span>
-          <p>
-           <strong>
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="test-dimmingpwm-sketch"></span>
+        <h3>
+          <a href="#test-dimmingpwm-sketch">
+          </a>
+          <a href="https://docs.google.com/uc?export=download&amp;id=1sRaG06glhO5VlZJ06V1sdYliIAE6heyM">
+            Test-DimmingPWM sketch
+          </a>
+        </h3>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Test results
+        </h3>
+        <span></span>
+        <p>
+          <strong>
             Expected test result:
-           </strong>
-           LED brightness cycles between 8% and 100%, pausing for 10 seconds on Max and Min values.
-          </p>
-          <p>
-           Using an LM393 light sensor, I have taken measurements every 10% over the course of 6 full loops; as the graph shows, the light intensity was pretty consistent at the different dimming stages. At 100% output, the Arduino PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+ voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Mean Well does not recommend dimming below 6%; this is the reason the duty cycle is maxed out at 92% on the Arduino side providing dimming to 8%.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dimming test gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/51-test-dimmingpwm-sketch-e6d4b854.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Dimming test gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/52-test-dimmingpwm-sketch-e047d828.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/53-test-dimmingpwm-sketch-f5584537.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Brightness note
-          </h3>
-       <span></span>
-          <p>
-           Fun fact: The photo where the light looks stronger is the fully dimmed state; the camera could not handle the maximum brightness.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="power-sensor"></span>
-          <h1>
-              <a href="#power-sensor">
-              </a>
-            Power sensor
-          </h1>
-          <small>
-           Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
-          </small>
-          <p>
-           To measure the total power consumption, a PZEM-004T V3.0 energy monitor is used. It communicates with the Arduino over TTL serial data and measures Voltage, Current, Power Consumption, and Total Energy Usage with a
-           <a href="https://www.electronics-tutorials.ws/transformer/current-transformer.html">
+          </strong>
+          LED brightness cycles between 8% and 100%, pausing for 10 seconds on Max and Min values.
+        </p>
+        <p>
+          Using an LM393 light sensor, I have taken measurements every 10% over the course of 6 full loops; as the graph
+          shows, the light intensity was pretty consistent at the different dimming stages. At 100% output, the Arduino
+          PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic
+          of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+
+          voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Mean Well does not
+          recommend dimming below 6%; this is the reason the duty cycle is maxed out at 92% on the Arduino side
+          providing dimming to 8%.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dimming test gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/51-test-dimmingpwm-sketch-e6d4b854.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Dimming test gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/52-test-dimmingpwm-sketch-e047d828.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/53-test-dimmingpwm-sketch-f5584537.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Brightness note
+        </h3>
+        <span></span>
+        <p>
+          Fun fact: The photo where the light looks stronger is the fully dimmed state; the camera could not handle the
+          maximum brightness.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="power-sensor"></span>
+        <h1>
+          <a href="#power-sensor">
+          </a>
+          Power sensor
+        </h1>
+        <small>
+          Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
+        </small>
+        <p>
+          To measure the total power consumption, a PZEM-004T V3.0 energy monitor is used. It communicates with the
+          Arduino over TTL serial data and measures Voltage, Current, Power Consumption, and Total Energy Usage with a
+          <a href="https://www.electronics-tutorials.ws/transformer/current-transformer.html">
             Current Transformer (CT)
-           </a>
-           .
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/17-power-sensor-4a5fa885.png"/>
-       <span></span>
-          <p>
-           <h3>Reset counter</h3>
-           Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total power usage even when the power is lost. To clear the counter, you need to disconnect the TR and RX lines, hold down the CLR button for 5 seconds, release it, and press it briefly one more time. Do not forget to disconnect the AC power before doing this procedure; parts of the sensor are exposed to AC power!
-          </p>
-          <p>
-           DC side
-          </p>
-          <p>
-           TX pin: Arduino RX2 17 (digital output)
-          </p>
-          <p>
-           RX pin: Arduino TX2 16 (digital input)
-          </p>
-          <p>
-           5V pin: Arduino 5V
-          </p>
-          <p>
-           GND pin: Arduino GND (Ground)
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           AC side
-          </p>
-          <p>
-           1 port: AC Neutral(ACN) power line
-          </p>
-          <p>
-           2 port: AC Live(ACL) power line
-          </p>
-          <p>
-           3 port: CT ring black wire
-          </p>
-          <p>
-           4 port: CT ring red wire
-          </p>
-          <p>
-           There are multiple hardware revisions of the PZEM-004T sensor that can be identified by the model number printed on the circuit board. By default, the Main module uses the V3.0 version, but you can enable V1.0 or V2.0 by uncommenting the lines tagged with //For PZEM004T V1.0 or PZEM004T V2.0 in
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.cpp">
+          </a>
+          .
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/17-power-sensor-4a5fa885.png" />
+        <span></span>
+        <p>
+        <h3>Reset counter</h3>
+        Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total
+        power usage even when the power is lost. To clear the counter, you need to disconnect the TR and RX lines, hold
+        down the CLR button for 5 seconds, release it, and press it briefly one more time. Do not forget to disconnect
+        the AC power before doing this procedure; parts of the sensor are exposed to AC power!
+        </p>
+        <p>
+          DC side
+        </p>
+        <p>
+          TX pin: Arduino RX2 17 (digital output)
+        </p>
+        <p>
+          RX pin: Arduino TX2 16 (digital input)
+        </p>
+        <p>
+          5V pin: Arduino 5V
+        </p>
+        <p>
+          GND pin: Arduino GND (Ground)
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          AC side
+        </p>
+        <p>
+          1 port: AC Neutral(ACN) power line
+        </p>
+        <p>
+          2 port: AC Live(ACL) power line
+        </p>
+        <p>
+          3 port: CT ring black wire
+        </p>
+        <p>
+          4 port: CT ring red wire
+        </p>
+        <p>
+          There are multiple hardware revisions of the PZEM-004T sensor that can be identified by the model number
+          printed on the circuit board. By default, the Main module uses the V3.0 version, but you can enable V1.0 or
+          V2.0 by uncommenting the lines tagged with //For PZEM004T V1.0 or PZEM004T V2.0 in
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.cpp">
             MainModule_Web.cpp
-           </a>
-           and
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h">
+          </a>
+          and
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h">
             MainModule_Web.h
-           </a>
-           .
-          </p>
-          <p>
-           For V1.0 and V2.0 use the following test sketch:
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor/Test-PowerSensor.ino">
+          </a>
+          .
+        </p>
+        <p>
+          For V1.0 and V2.0 use the following test sketch:
+        </p>
+        <p>
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor/Test-PowerSensor.ino">
             Test-PowerSensor sketch
-           </a>
-          </p>
-          <p>
-           For V3.0 use:
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor_V3/Test-PowerSensor_V3.ino">
+          </a>
+        </p>
+        <p>
+          For V3.0 use:
+        </p>
+        <p>
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-PowerSensor_V3/Test-PowerSensor_V3.ino">
             Test-PowerSensor_V3 sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Turns on Light1 and displays power readings every 5 seconds.
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/18-power-sensor-c919070a.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/19-power-sensor-e54c13e2.png"/>
-       <span></span>
-          <p>
-           PZEM-004T-100A sensor
-          </p>
-          <small>
-           Hardware Rev V3.0
-          </small>
-          <small>
-           Supported voltage: 80 - 260 VAC
-          </small>
-          <small>
-           Power rating: 100A / 22kW, Frequency support: 45 - 65 Hz
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=6deb1648e644f5b3378d42c77bd61e35&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=PZEM-004T-100A%20sensor">
+          </a>
+        </p>
+        <p>
+          Expected test result: Turns on Light1 and displays power readings every 5 seconds.
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/18-power-sensor-c919070a.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/19-power-sensor-e54c13e2.png" />
+        <span></span>
+        <p>
+          PZEM-004T-100A sensor
+        </p>
+        <small>
+          Hardware Rev V3.0
+        </small>
+        <small>
+          Supported voltage: 80 - 260 VAC
+        </small>
+        <small>
+          Power rating: 100A / 22kW, Frequency support: 45 - 65 Hz
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=6deb1648e644f5b3378d42c77bd61e35&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=PZEM-004T-100A%20sensor">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=10afcfe2237c6793d400b095d856d3ce&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=PZEM-004T-100A">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=10afcfe2237c6793d400b095d856d3ce&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=PZEM-004T-100A">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="relay-module"></span>
-          <h1>
-              <a href="#relay-module">
-              </a>
-            Relay module
-          </h1>
-          <small>
-           Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
-          </small>
-          <p>
-           An 8-channel relay module is used to control AC power to LED drivers 1 and 2, a two-speed internal fan, a two-speed exhaust fan, the reservoir air pump, and one other device of your choice. Multi-channel relays tend to use negative logic, where HIGH = relay OFF and LOW = relay ON. You can find more details of how relays work at
-           <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="relay-module"></span>
+        <h1>
+          <a href="#relay-module">
+          </a>
+          Relay module
+        </h1>
+        <small>
+          Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
+        </small>
+        <p>
+          An 8-channel relay module is used to control AC power to LED drivers 1 and 2, a two-speed internal fan, a
+          two-speed exhaust fan, the reservoir air pump, and one other device of your choice. Multi-channel relays tend
+          to use negative logic, where HIGH = relay OFF and LOW = relay ON. You can find more details of how relays work
+          at
+          <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
             lastminuteengineers.com
-           </a>
-           .
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/20-relay-module-659d85ab.png"/>
-       <span></span>
-          <ul>
-           <li>
+          </a>
+          .
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/20-relay-module-659d85ab.png" />
+        <span></span>
+        <ul>
+          <li>
             <p>
-             NC: Normally Closed. When the relay is off or has no power, this pin is connected to COM. When the relay is on, this pin is not connected.
+              NC: Normally Closed. When the relay is off or has no power, this pin is connected to COM. When the relay
+              is on, this pin is not connected.
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             COM: Common. The incoming power cable connects here, based on the relay's state, the power is directed to the NC or NO ports.
+              COM: Common. The incoming power cable connects here, based on the relay's state, the power is directed to
+              the NC or NO ports.
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             NO: Normally Open. When the relay is off or has no power, this pin is not connected. When the relay is on, this port is connected to COM.
+              NO: Normally Open. When the relay is off or has no power, this pin is not connected. When the relay is on,
+              this port is connected to COM.
             </p>
-           </li>
-          </ul>
-</section>
-<section>
-       <span></span>
-          <p>
-           8 port Relay - Long pin group
-          </p>
-          <p>
-           GND pin: Not connected
-          </p>
-          <p>
-           In1 pin: Arduino 22 (digital output) - Free
-          </p>
-          <p>
-           In2 pin: Arduino 23 (digital output) - Reservoir Air pump
-          </p>
-          <p>
-           In3 pin: Arduino 24 (digital output) - LED driver 2 On/Off (Optional)
-          </p>
-          <p>
-           In4 pin: Arduino 25 (digital output) - Internal fan On/Off
-          </p>
-          <p>
-           In5 pin: Arduino 26 (digital output) - Internal fan Low(Default)/High speed
-          </p>
-          <p>
-           In6 pin: Arduino 27 (digital output) - Exhaust fan On/Off
-          </p>
-          <p>
-           In7 pin: Arduino 28 (digital output) - Exhaust fan Low(Default)/High speed
-          </p>
-          <p>
-           In8 pin: Arduino 29 (digital output) - LED driver 1 On/Off
-          </p>
-          <p>
-           VCC pin: Not connected
-          </p>
-          <p>
-           <br/>
-          </p>
-          <p>
-           8 port Relay - Short pin group
-          </p>
-          <p>
-           GND pin: 5V from the dedicated power supply
-          </p>
-          <p>
-           VCC pin: Not connected
-          </p>
-          <p>
-           JD-VCC pin: Ground from the dedicated power supply
-          </p>
-          <p>
-           When a single relay is active, the module uses ~60 mA; when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA current the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual 5V power supply for the relay module; without it, only a limited number of relays (3) can be active at the same time.
-          </p>
-       <span></span>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-8ChannelRelay/Test-8ChannelRelay.ino">
+          </li>
+        </ul>
+      </section>
+      <section>
+        <span></span>
+        <p>
+          8 port Relay - Long pin group
+        </p>
+        <p>
+          GND pin: Not connected
+        </p>
+        <p>
+          In1 pin: Arduino 22 (digital output) - Free
+        </p>
+        <p>
+          In2 pin: Arduino 23 (digital output) - Reservoir Air pump
+        </p>
+        <p>
+          In3 pin: Arduino 24 (digital output) - LED driver 2 On/Off (Optional)
+        </p>
+        <p>
+          In4 pin: Arduino 25 (digital output) - Internal fan On/Off
+        </p>
+        <p>
+          In5 pin: Arduino 26 (digital output) - Internal fan Low(Default)/High speed
+        </p>
+        <p>
+          In6 pin: Arduino 27 (digital output) - Exhaust fan On/Off
+        </p>
+        <p>
+          In7 pin: Arduino 28 (digital output) - Exhaust fan Low(Default)/High speed
+        </p>
+        <p>
+          In8 pin: Arduino 29 (digital output) - LED driver 1 On/Off
+        </p>
+        <p>
+          VCC pin: Not connected
+        </p>
+        <p>
+          <br />
+        </p>
+        <p>
+          8 port Relay - Short pin group
+        </p>
+        <p>
+          GND pin: 5V from the dedicated power supply
+        </p>
+        <p>
+          VCC pin: Not connected
+        </p>
+        <p>
+          JD-VCC pin: Ground from the dedicated power supply
+        </p>
+        <p>
+          When a single relay is active, the module uses ~60 mA; when all 8 relays are active the total power
+          consumption is ~480 mA. This exceeds the maximum 200 mA current the Arduino Mega2560 can provide on its 5V
+          output pin. This is why we need to use an individual 5V power supply for the relay module; without it, only a
+          limited number of relays (3) can be active at the same time.
+        </p>
+        <span></span>
+        <p>
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-8ChannelRelay/Test-8ChannelRelay.ino">
             Test-8ChannelRelay sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Turning all relays on with a 2-second delay until all relays are on. After 10 seconds, turn off all relays, then turn on each relay for 2 seconds individually.
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/21-relay-module-af489173.png"/>
-       <span></span>
-           <img src="../images/arduino/main-module/22-relay-module-abffeb54.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/23-relay-module-9b8bef65.png"/>
-       <span></span>
-          <p>
-           8-channel relay
-          </p>
-          <small>
-           5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=fe09b35feee2ffbc2e712b4de4da7649&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
+          </a>
+        </p>
+        <p>
+          Expected test result: Turning all relays on with a 2-second delay until all relays are on. After 10 seconds,
+          turn off all relays, then turn on each relay for 2 seconds individually.
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/21-relay-module-af489173.png" />
+        <span></span>
+        <img src="../images/arduino/main-module/22-relay-module-abffeb54.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/23-relay-module-9b8bef65.png" />
+        <span></span>
+        <p>
+          8-channel relay
+        </p>
+        <small>
+          5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=fe09b35feee2ffbc2e712b4de4da7649&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=ccd6de751cd11edde9de4548811c49c1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=ccd6de751cd11edde9de4548811c49c1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=8%20channel%20relay%205v">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="temp-and-humidity-sensor"></span>
-          <h1>
-              <a href="#temp-and-humidity-sensor">
-              </a>
-            Temp &amp; Humidity sensor
-          </h1>
-          <p>
-           Temperature and humidity are monitored using a DHT22 sensor that communicates with the Arduino over a single digital data line.
-          </p>
-          <p>
-           Specs
-          </p>
-          <ul>
-           <li>
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="temp-and-humidity-sensor"></span>
+        <h1>
+          <a href="#temp-and-humidity-sensor">
+          </a>
+          Temp &amp; Humidity sensor
+        </h1>
+        <p>
+          Temperature and humidity are monitored using a DHT22 sensor that communicates with the Arduino over a single
+          digital data line.
+        </p>
+        <p>
+          Specs
+        </p>
+        <ul>
+          <li>
             <p>
-             5 V power and I/O
+              5 V power and I/O
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             2.5 mA max current use
+              2.5 mA max current use
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             0 to 100 % humidity readings with 2-5% accuracy
+              0 to 100 % humidity readings with 2-5% accuracy
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             -40 to 80 °C /  -40 to 176 °F  temperature readings with ±0.5° accuracy
+              -40 to 80 °C /  -40 to 176 °F  temperature readings with ±0.5° accuracy
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             0.5 Hz max sampling rate (once every 2 seconds)
+              0.5 Hz max sampling rate (once every 2 seconds)
             </p>
-           </li>
-          </ul>
-          <p>
-           DAT pin: Arduino 3 (digital input)
-          </p>
-          <p>
-           VCC pin: Arduino 5V
-          </p>
-          <p>
-           GND pin: Arduino GND (Ground)
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DHTSensor/Test-DHTSensor.ino">
+          </li>
+        </ul>
+        <p>
+          DAT pin: Arduino 3 (digital input)
+        </p>
+        <p>
+          VCC pin: Arduino 5V
+        </p>
+        <p>
+          GND pin: Arduino GND (Ground)
+        </p>
+        <p>
+          <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-DHTSensor/Test-DHTSensor.ino">
             Test-DHTSensor sketch
-           </a>
-          </p>
-          <p>
-           Expected test result: Temperature and humidity readings are printed to the serial output every 5 seconds.
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/24-temp-humidity-sensor-4baa1c2d.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/25-temp-humidity-sensor-81755b1e.png"/>
-       <span></span>
-          <p>
-           DHT22 sensor
-          </p>
-          <small>
-           <a href="https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf">
+          </a>
+        </p>
+        <p>
+          Expected test result: Temperature and humidity readings are printed to the serial output every 5 seconds.
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/24-temp-humidity-sensor-4baa1c2d.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/25-temp-humidity-sensor-81755b1e.png" />
+        <span></span>
+        <p>
+          DHT22 sensor
+        </p>
+        <small>
+          <a href="https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf">
             DataSheet
-           </a>
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b41894d0a2a972bfe2247746bbd7d906&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dht22">
+          </a>
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=b41894d0a2a972bfe2247746bbd7d906&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=dht22">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=524f41829c1c38f3b7c17724ddc8a5d9&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dht22">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=524f41829c1c38f3b7c17724ddc8a5d9&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=dht22">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="internal-sensor-box"></span>
-          <h1>
-              <a href="#internal-sensor-box">
-              </a>
-            Internal sensor box
-          </h1>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box overview
-          </h3>
-       <span></span>
-          <p>
-           In an attempt to keep the wiring modular, I have used UTP cables to connect remote sensors back to the Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these containers are cheap, pretty easy to work with and come in various sizes,  you just need a large enough box to fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as common power lines (VCC, GND) and 6 can act as data lines. In the first box I'm going to place the DHT and a light sensor; later on, there will be a second box that will house the water level, water temperature and pressure sensors.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/dc-side/13-internal-sensor-box-9011d362.png"/>
-       <span></span>
-          <p>
-           <strong>
+          </a>
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="internal-sensor-box"></span>
+        <h1>
+          <a href="#internal-sensor-box">
+          </a>
+          Internal sensor box
+        </h1>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box overview
+        </h3>
+        <span></span>
+        <p>
+          In an attempt to keep the wiring modular, I have used UTP cables to connect remote sensors back to the
+          Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these
+          containers are cheap, pretty easy to work with and come in various sizes, you just need a large enough box to
+          fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and
+          relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as
+          common power lines (VCC, GND) and 6 can act as data lines. In the first box I'm going to place the DHT and a
+          light sensor; later on, there will be a second box that will house the water level, water temperature and
+          pressure sensors.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/dc-side/13-internal-sensor-box-9011d362.png" />
+        <span></span>
+        <p>
+          <strong>
             RJ45 keystone jack
-           </strong>
-          </p>
-          <p>
-           2 pcs
-          </p>
-          <p>
-           8 punch down
-          </p>
-          <p>
-           connectors
-          </p>
-          <p>
-           <strong>
+          </strong>
+        </p>
+        <p>
+          2 pcs
+        </p>
+        <p>
+          8 punch down
+        </p>
+        <p>
+          connectors
+        </p>
+        <p>
+          <strong>
             Plastic container
-           </strong>
-          </p>
-          <p>
-           300–350 ml
-          </p>
-          <p>
-           <strong>
+          </strong>
+        </p>
+        <p>
+          300–350 ml
+        </p>
+        <p>
+          <strong>
             Velcro tape
-           </strong>
-          </p>
-          <p>
-           Self adhesive
-          </p>
-          <p>
-           <strong>
+          </strong>
+        </p>
+        <p>
+          Self adhesive
+        </p>
+        <p>
+          <strong>
             UTP cable
-           </strong>
-          </p>
-          <p>
-           CAT5 or CAT6
-          </p>
-          <p>
-           <strong>
+          </strong>
+        </p>
+        <p>
+          CAT5 or CAT6
+        </p>
+        <p>
+          <strong>
             Jumper wires
-           </strong>
-          </p>
-          <p>
-           10 cm / 4 inch
-          </p>
-          <p>
-           1 set of 120 cables
-          </p>
-          <p>
-           Male to male
-          </p>
-          <p>
-           Male to female
-          </p>
-          <p>
-           Female to female
-          </p>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/TENINYU-Keystone-Connector-Adapter-Compatible/dp/B071X9LZZK/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=82b63afecb129eb86216e68944bf469d&amp;language=en_US">
+          </strong>
+        </p>
+        <p>
+          10 cm / 4 inch
+        </p>
+        <p>
+          1 set of 120 cables
+        </p>
+        <p>
+          Male to male
+        </p>
+        <p>
+          Male to female
+        </p>
+        <p>
+          Female to female
+        </p>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/TENINYU-Keystone-Connector-Adapter-Compatible/dp/B071X9LZZK/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=82b63afecb129eb86216e68944bf469d&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/RDEXP-Kupplung-Keystone-Adapter-Ethernet/dp/B016UBPAWU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1546551138&amp;sr=8-11&amp;keywords=rj45+keystone+jack&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2b85258501d9b3b2b85f2fa1e4fa30e&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/RDEXP-Kupplung-Keystone-Adapter-Ethernet/dp/B016UBPAWU/ref=as_li_ss_tl?ie=UTF8&amp;qid=1546551138&amp;sr=8-11&amp;keywords=rj45+keystone+jack&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=d2b85258501d9b3b2b85f2fa1e4fa30e&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.com/Fit-Fresh-Container-BPA-Free-Containers/dp/B00KRBM9RE/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6619b58ede00f96d67a66cdbc8de3d5e&amp;language=en_US">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.com/Fit-Fresh-Container-BPA-Free-Containers/dp/B00KRBM9RE/ref=as_li_ss_tl?ie=UTF8&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=6619b58ede00f96d67a66cdbc8de3d5e&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p id="amazon-com">
-           <a href="https://www.amazon.com/Strenco-Adhesive-Sticky-Fabric-Fastener/dp/B00H3REJ9G/ref=as_li_ss_tl?keywords=velcro+tape&amp;qid=1552137629&amp;s=gateway&amp;sr=8-42&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=66459e7b9fce54d1eff64adad6c0f5f4&amp;language=en_US">
+          </a>
+        </p>
+        <p id="amazon-com">
+          <a
+            href="https://www.amazon.com/Strenco-Adhesive-Sticky-Fabric-Fastener/dp/B00H3REJ9G/ref=as_li_ss_tl?keywords=velcro+tape&amp;qid=1552137629&amp;s=gateway&amp;sr=8-42&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=66459e7b9fce54d1eff64adad6c0f5f4&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/VELCRO-Strips-schwarz-Klettband-Aufkleben/dp/B001786DAK/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552137353&amp;sr=8-13&amp;keywords=velcro+tape&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=7689a9f9f722b3486f13f6bf620ce206&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/VELCRO-Strips-schwarz-Klettband-Aufkleben/dp/B001786DAK/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552137353&amp;sr=8-13&amp;keywords=velcro+tape&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=7689a9f9f722b3486f13f6bf620ce206&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.com/InstallerParts-Ethernet-Cable-CAT6-Booted/dp/B01DEX5KD6/ref=as_li_ss_tl?keywords=utp+cable+12ft&amp;qid=1552063039&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=30a69cb07fda9b0a3795efc1b8523417&amp;language=en_US">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.com/InstallerParts-Ethernet-Cable-CAT6-Booted/dp/B01DEX5KD6/ref=as_li_ss_tl?keywords=utp+cable+12ft&amp;qid=1552063039&amp;s=gateway&amp;sr=8-3&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=30a69cb07fda9b0a3795efc1b8523417&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/1aTTack-81211-Netzwerkkabel-Patchkabel-Ethernetkabel/dp/B004WCKWTQ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552063570&amp;sr=8-34-spons&amp;keywords=utp+cable+3m&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0831e950db5f2fe32b2406253b8747ae&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/1aTTack-81211-Netzwerkkabel-Patchkabel-Ethernetkabel/dp/B004WCKWTQ/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552063570&amp;sr=8-34-spons&amp;keywords=utp+cable+3m&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=0831e950db5f2fe32b2406253b8747ae&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.com/GenBasic-Female-Solderless-Breadboard-Prototyping/dp/B07842993V/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120&amp;qid=1552130375&amp;s=gateway&amp;sr=8-5&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=db0307cddd76fef99a713daf3fa96032&amp;language=en_US">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.com/GenBasic-Female-Solderless-Breadboard-Prototyping/dp/B07842993V/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120&amp;qid=1552130375&amp;s=gateway&amp;sr=8-5&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=db0307cddd76fef99a713daf3fa96032&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/Almencla-Steckbrett-Jumper-Mehrfarbig-Arduino/dp/B07MM2FC4L/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552130902&amp;sr=8-3&amp;keywords=jumper+wire+120+10&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=963d7b639c7a11c5360848ec09410d37&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/Almencla-Steckbrett-Jumper-Mehrfarbig-Arduino/dp/B07MM2FC4L/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552130902&amp;sr=8-3&amp;keywords=jumper+wire+120+10&amp;th=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=963d7b639c7a11c5360848ec09410d37&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="http://s.click.aliexpress.com/e/brR7esUo">
+          </a>
+        </p>
+        <p>
+          <a href="http://s.click.aliexpress.com/e/brR7esUo">
             AliExpress
-           </a>
-          </p>
-          <p>
-           30 cm:
-          </p>
-          <p>
-           <a href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
+          </a>
+        </p>
+        <p>
+          30 cm:
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/haljia-120-30-Stecker-Breadboard-Wires-Bandkabel/dp/B06W9HL7LB/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552131894&amp;sr=8-4&amp;keywords=jumper+wire+30cm&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=8f1caf51dcb48495ce41fc488df7518d&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/haljia-120-30-Stecker-Breadboard-Wires-Bandkabel/dp/B06W9HL7LB/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552131894&amp;sr=8-4&amp;keywords=jumper+wire+30cm&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=8f1caf51dcb48495ce41fc488df7518d&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box assembly gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/14-internal-sensor-box-b0f82300.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box wiring gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/15-internal-sensor-box-592e0e7c.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box assembly gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/16-internal-sensor-box-baf808da.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box assembly gallery 3
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/17-internal-sensor-box-c3c88a2a.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Sensor box assembly gallery 4
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/18-internal-sensor-box-bc4d46fd.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/19-internal-sensor-box-8cd6db5b.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Prepare container
-          </h3>
-       <span></span>
-          <p>
-           First, we need to prepare the plastic container by:
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Drill sensor holes
-          </h3>
-       <span></span>
+          </a>
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box assembly gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/14-internal-sensor-box-b0f82300.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box wiring gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/15-internal-sensor-box-592e0e7c.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box assembly gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/16-internal-sensor-box-baf808da.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box assembly gallery 3
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/17-internal-sensor-box-c3c88a2a.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Sensor box assembly gallery 4
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/18-internal-sensor-box-bc4d46fd.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/19-internal-sensor-box-8cd6db5b.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Prepare container
+        </h3>
+        <span></span>
+        <p>
+          First, we need to prepare the plastic container by:
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Drill sensor holes
+        </h3>
+        <span></span>
+        <ul>
           <ul>
-           <ul>
             <li>
-             Drilling ventilation holes for the DHT sensor
+              Drilling ventilation holes for the DHT sensor
             </li>
             <li>
-             Drilling a 5 mm / 3/16-inch diameter hole for the light sensor
+              Drilling a 5 mm / 3/16-inch diameter hole for the light sensor
             </li>
             <li>
-             Cutting a rectangle for the UTP connector
+              Cutting a rectangle for the UTP connector
             </li>
-           </ul>
           </ul>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Ventilation holes
-          </h3>
-       <span></span>
-          <p>
-           Besides using a drill, an old soldering iron or a heated up nail could be used to melt the ventilation holes, just make sure to do this in a well ventilated area as plastic fumes are definitely not healthy. For the light sensor make the hole on the downwards facing side of the sensor box, the photo sensor will be poking out here directed towards the lights.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Ventilation holes gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/20-internal-sensor-box-74f8a5f8.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/21-internal-sensor-box-85012862.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Cut connector opening
-          </h3>
-       <span></span>
-          <p>
-           Second step was to prepare the plastic box by cutting a rectangle outlet for the RJ45 connector, for this I used a sharp utility knife, running the blade multiple times along the edges to cut the wall through. Be careful not to apply too much pressure to avoid cracking the plastic like I did.. Heating up the blade would probably ease cutting the plastic. Once you have the hole ready you need to cut off the latch on the bottom side of the keystone jack to allow it to fit through the hole.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Connector opening gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/22-internal-sensor-box-6bd8c900.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/23-internal-sensor-box-0d467d5c.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Connector opening gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/24-internal-sensor-box-07fd24e1.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Add bypass capacitors
-          </h3>
-       <span></span>
-          <p>
-           Bypass capacitors were added between the 5V power input and ground pins to compensate for the internal resistance/inductance of the UTP cable. (Here is an excellent
-           <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
+        </ul>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Ventilation holes
+        </h3>
+        <span></span>
+        <p>
+          Besides using a drill, an old soldering iron or a heated up nail could be used to melt the ventilation holes,
+          just make sure to do this in a well ventilated area as plastic fumes are definitely not healthy. For the light
+          sensor make the hole on the downwards facing side of the sensor box, the photo sensor will be poking out here
+          directed towards the lights.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Ventilation holes gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/20-internal-sensor-box-74f8a5f8.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/21-internal-sensor-box-85012862.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Cut connector opening
+        </h3>
+        <span></span>
+        <p>
+          Second step was to prepare the plastic box by cutting a rectangle outlet for the RJ45 connector, for this I
+          used a sharp utility knife, running the blade multiple times along the edges to cut the wall through. Be
+          careful not to apply too much pressure to avoid cracking the plastic like I did.. Heating up the blade would
+          probably ease cutting the plastic. Once you have the hole ready you need to cut off the latch on the bottom
+          side of the keystone jack to allow it to fit through the hole.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Connector opening gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/22-internal-sensor-box-6bd8c900.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/23-internal-sensor-box-0d467d5c.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Connector opening gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/24-internal-sensor-box-07fd24e1.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Add bypass capacitors
+        </h3>
+        <span></span>
+        <p>
+          Bypass capacitors were added between the 5V power input and ground pins to compensate for the internal
+          resistance/inductance of the UTP cable. (Here is an excellent
+          <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
             video from EEVblog
-           </a>
-           that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor's power needs as long as they support 5V voltage or above.
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/dc-side/25-internal-sensor-box-0b5d6c05.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/26-internal-sensor-box-4e23fef7.png"/>
-       <span></span>
-          <p>
-           <strong>
+          </a>
+          that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this
+          example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be
+          connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and
+          fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them
+          up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor's power
+          needs as long as they support 5V voltage or above.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/dc-side/25-internal-sensor-box-0b5d6c05.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/26-internal-sensor-box-4e23fef7.png" />
+        <span></span>
+        <p>
+          <strong>
             Electrolytic capacitor
-           </strong>
-          </p>
-          <p>
-           470uF - 2200uF
-          </p>
-          <p>
-           16V or above
-          </p>
-          <p>
-           <strong>
+          </strong>
+        </p>
+        <p>
+          470uF - 2200uF
+        </p>
+        <p>
+          16V or above
+        </p>
+        <p>
+          <strong>
             Ceramic capacitor
-           </strong>
-          </p>
-          <p>
-           470pF - 100nF
-          </p>
-          <p>
-           16V or above
-          </p>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/Aluminium-Electrolytic-Capacitor-Chargers-Electronic/dp/B01G2XZC56/ref=sr_1_1?crid=3RRAQUATHF84Q&amp;keywords=electrolytic+capacitor+assortment&amp;qid=1552133806&amp;s=gateway&amp;sprefix=capacitor+electrolytic+a%2Caps%2C252&amp;sr=8-1">
+          </strong>
+        </p>
+        <p>
+          470pF - 100nF
+        </p>
+        <p>
+          16V or above
+        </p>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/Aluminium-Electrolytic-Capacitor-Chargers-Electronic/dp/B01G2XZC56/ref=sr_1_1?crid=3RRAQUATHF84Q&amp;keywords=electrolytic+capacitor+assortment&amp;qid=1552133806&amp;s=gateway&amp;sprefix=capacitor+electrolytic+a%2Caps%2C252&amp;sr=8-1">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/Foxnovo-Elektrolytkondensatoren-Sortiment-2200uF-schwarz/dp/B01B7JND8I/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135081&amp;sr=8-52-spons&amp;keywords=Elektrolytkondensatoren+sortiment&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=82a1035ac740f450b62564b0bfebcb40&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/Foxnovo-Elektrolytkondensatoren-Sortiment-2200uF-schwarz/dp/B01B7JND8I/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135081&amp;sr=8-52-spons&amp;keywords=Elektrolytkondensatoren+sortiment&amp;psc=1&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=82a1035ac740f450b62564b0bfebcb40&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="http://s.click.aliexpress.com/e/bxkFY1EY">
+          </a>
+        </p>
+        <p>
+          <a href="http://s.click.aliexpress.com/e/bxkFY1EY">
             AliExpress
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.com/1pf-100nf-30value-Capacitor-Assorted-Assortment/dp/B00XT0P5YY/ref=as_li_ss_tl?crid=1AWORJRMVZ58A&amp;keywords=ceramic+capacitor+kit&amp;qid=1552135378&amp;s=gateway&amp;sprefix=ceramic+capa,aps,398&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=aae5878d18ec2a859c1f5a3d61011335&amp;language=en_US">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.com/1pf-100nf-30value-Capacitor-Assorted-Assortment/dp/B00XT0P5YY/ref=as_li_ss_tl?crid=1AWORJRMVZ58A&amp;keywords=ceramic+capacitor+kit&amp;qid=1552135378&amp;s=gateway&amp;sprefix=ceramic+capa,aps,398&amp;sr=8-1&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=aae5878d18ec2a859c1f5a3d61011335&amp;language=en_US">
             Amazon.com
-           </a>
-          </p>
-          <p>
-           <a href="https://www.amazon.de/Generic-Keramikkondensator-sortierten-Sortiment-Set%EF%BC%881pf-100nf/dp/B00W2VV4LO/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135925&amp;sr=8-1&amp;keywords=kondensator+set+ceramic&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4ef44c7495f10c806b5fdea7e65097c8&amp;language=de_DE">
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://www.amazon.de/Generic-Keramikkondensator-sortierten-Sortiment-Set%EF%BC%881pf-100nf/dp/B00W2VV4LO/ref=as_li_ss_tl?ie=UTF8&amp;qid=1552135925&amp;sr=8-1&amp;keywords=kondensator+set+ceramic&amp;linkCode=ll1&amp;tag=growboxguy-21&amp;linkId=4ef44c7495f10c806b5fdea7e65097c8&amp;language=de_DE">
             Amazon.de
-           </a>
-          </p>
-          <p>
-           <a href="http://s.click.aliexpress.com/e/snfDdsM">
+          </a>
+        </p>
+        <p>
+          <a href="http://s.click.aliexpress.com/e/snfDdsM">
             AliExpress
-           </a>
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Capacitor installation gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/27-internal-sensor-box-3aa4df51.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/28-internal-sensor-box-4358f6f6.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/29-internal-sensor-box-3a60d04e.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Install capacitors
-          </h3>
-       <span></span>
-          <p>
-           Shorten the legs of the capacitors and using a flat head screwdriver push the ceramic and electrolytic (polarized!) capacitor legs into the UTP keystone jack connectors, then place the jumper wires on top. You only need to put bypass capacitors on the sensor side of the UTP cable, the other end can connect directly to the Arduino power lines. Use short 10cm / 4inch jumper wires to connect the sensors, choose male or female cable connectors depending on the sensor pins. When the jumper cables are pushed into the UTP keystone connectors the small blades inside the connector cut into the insulating plastic of the cable and make electrical contact with the wire inside. Once the cable is fitted it is hard to remove it without damaging the internal wires.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Capacitor installation gallery 2
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/30-internal-sensor-box-d963148a.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/31-internal-sensor-box-e0130879.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Mount sensor box
-          </h3>
-       <span></span>
-          <p>
-           When the wiring is complete place the sensors into the plastic container, use a small blob of hot glue to keep them in place if needed. Mount the sensor box inside the grow box using self adhesive velcro tape.
-          </p>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Completed sensor box gallery
-          </h3>
-       <span></span>
-           <img src="../images/arduino/dc-side/32-internal-sensor-box-d2e12f42.png"/>
-       <span></span>
-           <img src="../images/arduino/dc-side/33-internal-sensor-box-0237367e.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="wireless-transceiver"></span>
-          <h1>
-              <a href="#wireless-transceiver">
-              </a>
-            Wireless transceiver
-          </h1>
-          <p>
-           To relay data between the Main module and all other modules, nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter; all other modules are receivers. When a receiver gets a package from the Main module, it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
-           <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
+          </a>
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Capacitor installation gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/27-internal-sensor-box-3aa4df51.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/28-internal-sensor-box-4358f6f6.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/29-internal-sensor-box-3a60d04e.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Install capacitors
+        </h3>
+        <span></span>
+        <p>
+          Shorten the legs of the capacitors and using a flat head screwdriver push the ceramic and electrolytic
+          (polarized!) capacitor legs into the UTP keystone jack connectors, then place the jumper wires on top. You
+          only need to put bypass capacitors on the sensor side of the UTP cable, the other end can connect directly to
+          the Arduino power lines. Use short 10cm / 4inch jumper wires to connect the sensors, choose male or female
+          cable connectors depending on the sensor pins. When the jumper cables are pushed into the UTP keystone
+          connectors the small blades inside the connector cut into the insulating plastic of the cable and make
+          electrical contact with the wire inside. Once the cable is fitted it is hard to remove it without damaging the
+          internal wires.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Capacitor installation gallery 2
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/30-internal-sensor-box-d963148a.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/31-internal-sensor-box-e0130879.png" />
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Mount sensor box
+        </h3>
+        <span></span>
+        <p>
+          When the wiring is complete place the sensors into the plastic container, use a small blob of hot glue to keep
+          them in place if needed. Mount the sensor box inside the grow box using self adhesive velcro tape.
+        </p>
+      </section>
+      <section>
+        <h3 class="toc-exclude">
+          Completed sensor box gallery
+        </h3>
+        <span></span>
+        <img src="../images/arduino/dc-side/32-internal-sensor-box-d2e12f42.png" />
+        <span></span>
+        <img src="../images/arduino/dc-side/33-internal-sensor-box-0237367e.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="wireless-transceiver"></span>
+        <h1>
+          <a href="#wireless-transceiver">
+          </a>
+          Wireless transceiver
+        </h1>
+        <p>
+          To relay data between the Main module and all other modules, nRF24L01+ wireless transceivers are used. The
+          Main module always acts as a transmitter; all other modules are receivers. When a receiver gets a package from
+          the Main module, it sends back a pre-cached Acknowledgement package to report its current status. You can find
+          a great in-depth overview of the wireless module at
+          <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
             lastminuteengineers.com
-           </a>
-           .
-          </p>
-          <p>
-           Specs
-          </p>
-          <ul>
-           <li>
+          </a>
+          .
+        </p>
+        <p>
+          Specs
+        </p>
+        <ul>
+          <li>
             <p>
-             Power supply voltage: 1.9V to 3.6V   (Use the Arduino's 3.3V pin to power the module, do not connect the VCC pin to 5V! )
+              Power supply voltage: 1.9V to 3.6V   (Use the Arduino's 3.3V pin to power the module, do not connect the
+              VCC pin to 5V! )
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             I/O pins tolerate 5V logic (Arduino can directly communicate with the module)
+              I/O pins tolerate 5V logic (Arduino can directly communicate with the module)
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Communicates over a 4-pin Serial Peripheral Interface (SPI)
+              Communicates over a 4-pin Serial Peripheral Interface (SPI)
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Draws 12 mA during a transmit, 0.026 mA in standby, and 0.0009 mA at power down
+              Draws 12 mA during a transmit, 0.026 mA in standby, and 0.0009 mA at power down
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Maximum 125 channels
+              Maximum 125 channels
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Operates using 2.4 GHz frequency band
+              Operates using 2.4 GHz frequency band
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Maximum range: 100 meters / 330 feet outdoors with internal antenna, 1000 meters / 3300 feet with external antenna
+              Maximum range: 100 meters / 330 feet outdoors with internal antenna, 1000 meters / 3300 feet with external
+              antenna
             </p>
-           </li>
-           <li>
+          </li>
+          <li>
             <p>
-             Supported data rates: 250 kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
+              Supported data rates: 250 kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
             </p>
-           </li>
-          </ul>
-          <p>
-           GND pin: Arduino GND (Ground)
-          </p>
-          <p>
-           VCC pin: Arduino 3.3V
-          </p>
-          <p>
-           CSN pin: Arduino 49 (digital output)
-          </p>
-          <p>
-           MISO pin: Arduino 50 (digital input)
-          </p>
-          <p>
-           MOSI pin: Arduino 51 (digital output)
-          </p>
-          <p>
-           SCK pin: Arduino 52 (digital output)
-          </p>
-          <p>
-           CE pin: Arduino 53 (digital output)
-          </p>
-          <p>
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessConnection_Mega/Test-WirelessConnection_Mega.ino">
+          </li>
+        </ul>
+        <p>
+          GND pin: Arduino GND (Ground)
+        </p>
+        <p>
+          VCC pin: Arduino 3.3V
+        </p>
+        <p>
+          CSN pin: Arduino 49 (digital output)
+        </p>
+        <p>
+          MISO pin: Arduino 50 (digital input)
+        </p>
+        <p>
+          MOSI pin: Arduino 51 (digital output)
+        </p>
+        <p>
+          SCK pin: Arduino 52 (digital output)
+        </p>
+        <p>
+          CE pin: Arduino 53 (digital output)
+        </p>
+        <p>
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessConnection_Mega/Test-WirelessConnection_Mega.ino">
             Test-WirelessConnection_Mega sketch
-           </a>
-          </p>
-          <p>
-           This sketch will verify the connectivity between the Arduino and the nRF24L01+ wireless transceiver.
-          </p>
-          <p>
-           Expected test result: Successful update of the "Data Rate" field
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/26-wireless-transceiver-560e8a9e.png"/>
-       <span></span>
-          <p id="main-module-test-wirelesstransmitter-sketch">
-           <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessTransmitter/Test-WirelessTransmitter.ino">
+          </a>
+        </p>
+        <p>
+          This sketch will verify the connectivity between the Arduino and the nRF24L01+ wireless transceiver.
+        </p>
+        <p>
+          Expected test result: Successful update of the "Data Rate" field
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/26-wireless-transceiver-560e8a9e.png" />
+        <span></span>
+        <p id="main-module-test-wirelesstransmitter-sketch">
+          <a
+            href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessTransmitter/Test-WirelessTransmitter.ino">
             Test-WirelessTransmitter sketch
-           </a>
-          </p>
-          <p>
-           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano a Receiver.  Requires an Arduino Nano to be set up as a Receiver, check out the
-           <a href="../aeroponics/aero-module.html#wireless-transceiver">
+          </a>
+        </p>
+        <p>
+          This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the
+          Transmitter, and an Arduino Nano a Receiver.  Requires an Arduino Nano to be set up as a Receiver, check out
+          the
+          <a href="../aeroponics/aero-module.html#wireless-transceiver">
             Aero module - Wireless transceiver section
-           </a>
-           for more details on setting up the Transmitter.
-          </p>
-          <p>
-           Expected test result: Getting an Acknowledgement from the receiver when a command message is sent out and displaying the response data:
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/27-wireless-transceiver-17d5e891.png"/>
-</section>
-<section>
-       <span></span>
-           <img src="../images/arduino/main-module/28-wireless-transceiver-9efb7066.png"/>
-       <span></span>
-          <p>
-           nRF24L01+ wireless transceiver
-          </p>
-          <small>
-           100m / 330 ft range with integrated antenna.
-           <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
+          </a>
+          for more details on setting up the Transmitter.
+        </p>
+        <p>
+          Expected test result: Getting an Acknowledgement from the receiver when a command message is sent out and
+          displaying the response data:
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/27-wireless-transceiver-17d5e891.png" />
+      </section>
+      <section>
+        <span></span>
+        <img src="../images/arduino/main-module/28-wireless-transceiver-9efb7066.png" />
+        <span></span>
+        <p>
+          nRF24L01+ wireless transceiver
+        </p>
+        <small>
+          100m / 330 ft range with integrated antenna.
+          <a
+            href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
-           </a>
-           ,
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
+          </a>
+          ,
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=dc53b406805abc9d05432d33ad8f8ffe&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e5cc6c18e8aad4705e50152e0a9d8edc&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=e5cc6c18e8aad4705e50152e0a9d8edc&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01">
             Amazon.de
-           </a>
-          </p>
-       <span></span>
-           <img src="../images/arduino/main-module/29-wireless-transceiver-722325ab.png"/>
-       <span></span>
-          <p>
-           nRF24L01+ wireless transceiver
-          </p>
-          <small>
-           1000m / 3300 ft range external antenna.
-           <a href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
+          </a>
+        </p>
+        <span></span>
+        <img src="../images/arduino/main-module/29-wireless-transceiver-722325ab.png" />
+        <span></span>
+        <p>
+          nRF24L01+ wireless transceiver
+        </p>
+        <small>
+          1000m / 3300 ft range external antenna.
+          <a
+            href="https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf">
             DataSheet
-           </a>
-          </small>
-       <span></span>
-          <p>
-           <a href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
+          </a>
+        </small>
+        <span></span>
+        <p>
+          <a
+            href="https://www.amazon.com/gp/search?ie=UTF8&amp;tag=growboxguy-20&amp;linkCode=ur2&amp;linkId=7e409aaea0fe5bfdc5bcfa4be30214dc&amp;camp=1789&amp;creative=9325&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
             Amazon.com
-           </a>
-           ,
-           <a href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=68571f6e51641744ef223c1ac42f83b1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
+          </a>
+          ,
+          <a
+            href="https://www.amazon.de/gp/search?ie=UTF8&amp;tag=growboxguy-21&amp;linkCode=ur2&amp;linkId=68571f6e51641744ef223c1ac42f83b1&amp;camp=1638&amp;creative=6742&amp;index=electronics&amp;keywords=nRF24L01%20antenna">
             Amazon.de
-           </a>
-          </p>
-</section>
+          </a>
+        </p>
+      </section>
 
-        </main>
-    </div>
+    </main>
+  </div>
 </body>
+
 </html>

@@ -195,9 +195,9 @@ private:
   float WetWeight = 0.0;               ///< Bucket wet weight
 
 protected:
-  Module *Parent;                   ///< The module this component belongs to
-  WeightSensor &BucketWeightSensor; ///< Reference to the weight sensor
-  WaterPump &BucketPump;            ///< Reference to the water pump
+  Module *Parent;                        ///< The module this component belongs to
+  WeightSensor &BucketWeightSensor;      ///< Reference to the weight sensor
+  WaterPump &BucketPump;                 ///< Reference to the water pump
   HempyStates State = HempyStates::IDLE; ///< Current state of the watering logic
 
   /** \brief Plays the on or off sound, if the module has a Sound component

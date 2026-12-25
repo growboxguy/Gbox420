@@ -37,13 +37,13 @@ public:
    *  \param DefaultSettings Pointer to the stored settings of the module, loaded from the EEPROM. Defined in Settings.h */
   ReservoirModule(const __FlashStringHelper *Name, Settings::ReservoirModuleSettings *DefaultSettings);
 
-  Sound *Sound1 = nullptr;          ///< Pointer to a Piezo speaker - sound feedback
-  DHTSensor *DHT1 = nullptr;        ///< Pointer to a Digital Humidity Sensor object measuring the air temperature and humidity around the reservoir
-  PHSensor *PHSen1 = nullptr;       ///< pH sensor
-  TDSSensor *TDS1 = nullptr;        ///< TDS sensor
+  Sound *Sound1 = nullptr;           ///< Pointer to a Piezo speaker - sound feedback
+  DHTSensor *DHT1 = nullptr;         ///< Pointer to a Digital Humidity Sensor object measuring the air temperature and humidity around the reservoir
+  PHSensor *PHSen1 = nullptr;        ///< pH sensor
+  TDSSensor *TDS1 = nullptr;         ///< TDS sensor
   WaterTempSensor *WTemp1 = nullptr; ///< Water temperature sensor
-  WeightSensor *Weight1 = nullptr;  ///< Reservoir weight sensor
-  WeightSensor *WeightWR = nullptr; ///< Waste reservoir weight sensor
+  WeightSensor *Weight1 = nullptr;   ///< Reservoir weight sensor
+  WeightSensor *WeightWR = nullptr;  ///< Waste reservoir weight sensor
 
   void report() override {}        ///< Nothing to report: the components report themselves
   void refresh_Sec() override;     ///< Drops a message exchange that stalled and reloads the first response

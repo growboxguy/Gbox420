@@ -2,12 +2,12 @@
  *  \brief     Two speed fan controlled by two relays
  *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
- 
+
 #pragma once
- 
+
 #include "420Common.h"
 #include "420Module.h"
- 
+
 /**
   \brief Two speed fan controlled by two relays
   \details One relay switches the fan on/off, the other selects the speed. Both are active LOW.
@@ -21,7 +21,7 @@ public:
    *  \param Parent          The module this component belongs to
    *  \param DefaultSettings Stored settings of the fan (state, speed and relay pins) */
   Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings *DefaultSettings);
- 
+
   void report() override;         ///< Log the current speed in JSON format
   void refresh_Minute() override; ///< Re-applies the state to the relays
 
@@ -44,11 +44,10 @@ protected:
   uint8_t &OnOffPin;     ///< Relay pin: power
   uint8_t &SpeedPin;     ///< Relay pin: speed
   void checkFanStatus(); ///< Sets the relays according to State and HighSpeed
- 
+
 private:
   /** \brief Stores the new state, applies it to the relays, logs it and plays a sound
    *  \param NewState     true - On, false - Off
    *  \param NewHighSpeed true - High speed, false - Low speed */
   void setSpeed(bool NewState, bool NewHighSpeed);
 };
- 

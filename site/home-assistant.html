@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="theme.css">
     <script src="theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -17,150 +19,173 @@
                 <h1>Home Assistant</h1>
             </div>
             <section>
-       <span></span>
-          <span id="home-assistant-os"></span>
-          <h1>
-              <a href="#home-assistant-os">
-              </a>
-            Home Assistant OS
-          </h1>
-          <p>
-           Home Assistant OS is the central system for local control and privacy. The current Gbox420 Main module connects through an ESP8266 running ESPHome: the Mega sends serial JSON reports and log messages to ESPHome, and Home Assistant template entities turn them into sensors, controls, graphs, and a dashboard. Node-RED, Grafana, InfluxDB, Mosquitto, and Google Sheets are optional or historical, not required for the current setup.
-          </p>
-</section>
-<section>
-       <span></span>
-          <p>
-           Key devices:
-          </p>
-          <ul>
-           <li>
-            <p>
-             Home router: Providing internet access to devices on the local network
-            </p>
-           </li>
-           <li>
-            <p>
-             ESP8266 with ESPHome: Runs the current ESPHome_MainESP.yaml configuration and bridges the Main module's Serial0 JSON and log messages to Home Assistant. See the <a href="arduino/main-module.html#esp8266">Main module ESPHome guide</a>.
-            </p>
-           </li>
-           <li>
-            <p>
-             Home Assistant OS: Virtual(recommended) or Physical server running the
-             <a href="https://www.home-assistant.io/installation">
-              Home Assistant Operating System
-             </a>
-             . Among other roles, it will act as a DNS, VPN, MQTT, database, and web server. Created in the
-             <a href="home-assistant/installation.html">
-              Installation chapter
-             </a>
-             .
-            </p>
-           </li>
-           <li>
-            <p>
-             Hypervisor (only when Home Assistant OS is virtual): Physical server hosting the Home Assistant OS virtual machine. Can be either an old laptop or desktop PC with
-             <a href="https://www.virtualbox.org/wiki/Downloads">
-              VirtualBox
-             </a>
-             installed, or a QNAP/Synology NAS with virtualization support.
-            </p>
-           </li>
-          </ul>
-       <span></span>
-           <img src="images/home-assistant/01-home-assistant-os-742e2676.jpg"/>
-       <span></span>
-          <p>
-           Hypervisors options: Linux Mint + VirtualBox, Windows 10 + VirtualBox, QNAP NAS + Virtualization Station
-          </p>
-       <span></span>
-          <span id="supervisor-add-ons"></span>
-          <h3>
-              <a href="#supervisor-add-ons">
-              </a>
-            Supervisor - Add-ons
-          </h3>
-       <span></span>
-           <img src="images/home-assistant/02-supervisor-a-dd-ons-b3c12453.png"/>
-       <span></span>
-          <ul>
-           <li>
-            <p>
-             AdGuard Home:  Used for DNS redirection, securing DNS communication, and blocking ads/malware on all PCs connected to the local Wi-Fi.
-            </p>
-           </li>
-           <li>
-            <p>
-             Duck DNS: Free DNS service needed for remote access, also used for retrieving Let's Encrypt SSL certificates automatically - Needed for securing access to Home Assistant.
-            </p>
-           </li>
-           <li>
-            <p>
-             Grafana: Optional historical charts and alerts; not required by the current dashboard.
-            </p>
-           </li>
-           <li>
-            <p>
-             Home Assistant Google Drive Backup: Backing up snapshots of the entire Home Assistant setup, including installed add-ons and setting to Google Drive.  This should be the first add-on to install.
-            </p>
-           </li>
-           <li>
-            <p>
-             InfluxDB: Optional historical time-series database; not required by the current ESPHome-to-Home Assistant pipeline.
-            </p>
-           </li>
-           <li>
-            <p>
-             Mosquitto broker: Optional MQTT broker for other integrations; the current Main module uses ESPHome serial events instead of MQTT.
-            </p>
-           </li>
-           <li>
-            <p>
-             Node-RED: Optional historical automation tool; not required for the current Gbox420 dashboard or controls.
-            </p>
-           </li>
-           <li>
-            <p>
-             Samba share: Accessing the system files of Home Assistant as a remote file share. Useful for editing configuration files; Node-RED integration is optional and historical.
-            </p>
-           </li>
-           <li>
-            <p>
-             Visual Studio Code: Source-code editor, perfect for editing configuration files directly from a browser window.
-            </p>
-           </li>
-           <li>
-            <p>
-             WireGuard: VPN service to access Home Assistant from anywhere on the internet. This is a highly recommended component for remote management. Using an encrypted VPN tunnel back to your home network is a lot more secure than opening up ports from your local network toward the internet.
-            </p>
-           </li>
-          </ul>
-          <p>
-           Current Gbox420 dashboard and template entities
-          </p>
-       <span></span>
-           <img src="images/home-assistant/03-supervisor-a-dd-ons-0e3799b4.png"/>
-       <span></span>
-          <p>
-            Historical Node-RED dashboard (not required for the current setup)
-          </p>
-       <span></span>
-           <img src="images/home-assistant/04-supervisor-a-dd-ons-eb83c0db.png"/>
-       <span></span>
-          <p>
-            Historical Node-RED flow (not required for the current setup)
-          </p>
-       <span></span>
-           <img src="images/home-assistant/05-supervisor-a-dd-ons-f97cc836.png"/>
-       <span></span>
-          <p>
-            Current Home Assistant entities are created by the Gbox420 template configuration from ESPHome serial events.
-          </p>
-       <span></span>
-           <img src="images/home-assistant/06-supervisor-a-dd-ons-8dc406a2.png"/>
-</section>
+                <span></span>
+                <span id="home-assistant-os"></span>
+                <h1>
+                    <a href="#home-assistant-os">
+                    </a>
+                    Home Assistant OS
+                </h1>
+                <p>
+                    Home Assistant OS is the central system for local control and privacy. The current Gbox420 Main
+                    module connects through an ESP8266 running ESPHome: the Mega sends serial JSON reports and log
+                    messages to ESPHome, and Home Assistant template entities turn them into sensors, controls, graphs,
+                    and a dashboard. Node-RED, Grafana, InfluxDB, Mosquitto, and Google Sheets are optional or
+                    historical, not required for the current setup.
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <p>
+                    Key devices:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            Home router: Providing internet access to devices on the local network
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            ESP8266 with ESPHome: Runs the current ESPHome_MainESP.yaml configuration and bridges the
+                            Main module's Serial0 JSON and log messages to Home Assistant. See the <a
+                                href="arduino/main-module.html#esp8266">Main module ESPHome guide</a>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Home Assistant OS: Virtual(recommended) or Physical server running the
+                            <a href="https://www.home-assistant.io/installation">
+                                Home Assistant Operating System
+                            </a>
+                            . Among other roles, it will act as a DNS, VPN, MQTT, database, and web server. Created in
+                            the
+                            <a href="home-assistant/installation.html">
+                                Installation chapter
+                            </a>
+                            .
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Hypervisor (only when Home Assistant OS is virtual): Physical server hosting the Home
+                            Assistant OS virtual machine. Can be either an old laptop or desktop PC with
+                            <a href="https://www.virtualbox.org/wiki/Downloads">
+                                VirtualBox
+                            </a>
+                            installed, or a QNAP/Synology NAS with virtualization support.
+                        </p>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="images/home-assistant/01-home-assistant-os-742e2676.jpg" />
+                <span></span>
+                <p>
+                    Hypervisors options: Linux Mint + VirtualBox, Windows 10 + VirtualBox, QNAP NAS + Virtualization
+                    Station
+                </p>
+                <span></span>
+                <span id="supervisor-add-ons"></span>
+                <h3>
+                    <a href="#supervisor-add-ons">
+                    </a>
+                    Supervisor - Add-ons
+                </h3>
+                <span></span>
+                <img src="images/home-assistant/02-supervisor-a-dd-ons-b3c12453.png" />
+                <span></span>
+                <ul>
+                    <li>
+                        <p>
+                            AdGuard Home:  Used for DNS redirection, securing DNS communication, and blocking
+                            ads/malware on all PCs connected to the local Wi-Fi.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Duck DNS: Free DNS service needed for remote access, also used for retrieving Let's Encrypt
+                            SSL certificates automatically - Needed for securing access to Home Assistant.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Grafana: Optional historical charts and alerts; not required by the current dashboard.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Home Assistant Google Drive Backup: Backing up snapshots of the entire Home Assistant setup,
+                            including installed add-ons and setting to Google Drive.  This should be the first add-on to
+                            install.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            InfluxDB: Optional historical time-series database; not required by the current
+                            ESPHome-to-Home Assistant pipeline.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Mosquitto broker: Optional MQTT broker for other integrations; the current Main module uses
+                            ESPHome serial events instead of MQTT.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Node-RED: Optional historical automation tool; not required for the current Gbox420
+                            dashboard or controls.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Samba share: Accessing the system files of Home Assistant as a remote file share. Useful for
+                            editing configuration files; Node-RED integration is optional and historical.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Visual Studio Code: Source-code editor, perfect for editing configuration files directly
+                            from a browser window.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            WireGuard: VPN service to access Home Assistant from anywhere on the internet. This is a
+                            highly recommended component for remote management. Using an encrypted VPN tunnel back to
+                            your home network is a lot more secure than opening up ports from your local network toward
+                            the internet.
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    Current Gbox420 dashboard and template entities
+                </p>
+                <span></span>
+                <img src="images/home-assistant/03-supervisor-a-dd-ons-0e3799b4.png" />
+                <span></span>
+                <p>
+                    Historical Node-RED dashboard (not required for the current setup)
+                </p>
+                <span></span>
+                <img src="images/home-assistant/04-supervisor-a-dd-ons-eb83c0db.png" />
+                <span></span>
+                <p>
+                    Historical Node-RED flow (not required for the current setup)
+                </p>
+                <span></span>
+                <img src="images/home-assistant/05-supervisor-a-dd-ons-f97cc836.png" />
+                <span></span>
+                <p>
+                    Current Home Assistant entities are created by the Gbox420 template configuration from ESPHome
+                    serial events.
+                </p>
+                <span></span>
+                <img src="images/home-assistant/06-supervisor-a-dd-ons-8dc406a2.png" />
+            </section>
 
         </main>
     </div>
 </body>
+
 </html>

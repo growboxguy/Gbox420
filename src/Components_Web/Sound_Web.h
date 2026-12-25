@@ -29,5 +29,4 @@ public:
   bool commandEvent(char *Command, char *Data) override;
 
   void refresh_Sec() override; ///< Plays the queued sounds
-
 };

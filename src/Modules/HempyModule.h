@@ -34,13 +34,13 @@ public:
    *  \param DefaultSettings Stored settings of the module, loaded from the EEPROM. Defined in Settings.h */
   HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleSettings &DefaultSettings);
 
-  Sound *Sound1 = nullptr;           ///< Pointer to a Piezo speaker - sound feedback
-  WeightSensor *WeightB1 = nullptr;  ///< Weight sensor under Bucket 1
-  WeightSensor *WeightB2 = nullptr;  ///< Weight sensor under Bucket 2
-  HempyBucket *Bucket1 = nullptr;    ///< Watering logic of Bucket 1
-  HempyBucket *Bucket2 = nullptr;    ///< Watering logic of Bucket 2
-  WaterPump *Pump1 = nullptr;        ///< Pump watering Bucket 1
-  WaterPump *Pump2 = nullptr;        ///< Pump watering Bucket 2
+  Sound *Sound1 = nullptr;          ///< Pointer to a Piezo speaker - sound feedback
+  WeightSensor *WeightB1 = nullptr; ///< Weight sensor under Bucket 1
+  WeightSensor *WeightB2 = nullptr; ///< Weight sensor under Bucket 2
+  HempyBucket *Bucket1 = nullptr;   ///< Watering logic of Bucket 1
+  HempyBucket *Bucket2 = nullptr;   ///< Watering logic of Bucket 2
+  WaterPump *Pump1 = nullptr;       ///< Pump watering Bucket 1
+  WaterPump *Pump2 = nullptr;       ///< Pump watering Bucket 2
 
   /** \brief Does nothing: the components report themselves */
   void report() override {}

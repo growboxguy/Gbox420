@@ -1,5 +1,5 @@
-//GrowBoxGuy - https://growboxguy.github.io/Gbox420/
-//Message definitions shared by the Test-WirelessTransmitter_MultiPackets and Test-WirelessReceiver_MultiPackets sketches. The two copies must be identical.
+// GrowBoxGuy - https://growboxguy.github.io/Gbox420/
+// Message definitions shared by the Test-WirelessTransmitter_MultiPackets and Test-WirelessReceiver_MultiPackets sketches. The two copies must be identical.
 
 #pragma once
 
@@ -18,7 +18,7 @@ enum HempyMessage
    DHT1Response,
    Reset
 }; ///< An enum has an underlying integer type (the type used to store the value of the enum), and the enum value can be implicitly converted to that integer type's value. https://stackoverflow.com/questions/10644754/is-passing-an-enum-value-to-an-int-parameter-non-standard/10644824
-//enum MessageType { Command, Response };
+// enum MessageType { Command, Response };
 
 const __FlashStringHelper *sequenceIDToText(uint8_t SequenceID)
 {
@@ -67,7 +67,7 @@ struct CommonTemplate ///< Shared between Command and Response packages
 ///< Both the Transmitter and the Receiver needs to know these structures
 
 ///< Commands are sent by the Main module
-struct ModuleCommand : CommonTemplate //Max 32bytes. Module command sent by the Main module
+struct ModuleCommand : CommonTemplate // Max 32bytes. Module command sent by the Main module
 {
    ModuleCommand(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
    ModuleCommand(HempyMessage SequenceID, time_t Time, bool Debug, bool Metric) : CommonTemplate(SequenceID), Time(Time), Debug(Debug), Metric(Metric) {}
@@ -76,7 +76,7 @@ struct ModuleCommand : CommonTemplate //Max 32bytes. Module command sent by the 
    bool Metric = true;
 };
 
-struct BucketCommand : CommonTemplate //Max 32bytes. Command to control one hempy bucket
+struct BucketCommand : CommonTemplate // Max 32bytes. Command to control one hempy bucket
 {
    BucketCommand(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
    BucketCommand(HempyMessage SequenceID, bool DisablePump, bool TurnOnPump, bool TurnOffPump, int TimeOutPump, float StartWeight, float StopWeight) : CommonTemplate(SequenceID), DisablePump(DisablePump), TurnOnPump(TurnOnPump), TurnOffPump(TurnOffPump), TimeOutPump(TimeOutPump), StartWeight(StartWeight), StopWeight(StopWeight) {}
@@ -90,14 +90,14 @@ struct BucketCommand : CommonTemplate //Max 32bytes. Command to control one hemp
 
 ///< Responses are sent by all other modules, except Main
 
-struct ModuleResponse : CommonTemplate //Max 32bytes. Module response sent back to the Main module
+struct ModuleResponse : CommonTemplate // Max 32bytes. Module response sent back to the Main module
 {
    ModuleResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
    ModuleResponse(HempyMessage SequenceID, bool Status) : CommonTemplate(SequenceID), Status(Status) {}
    bool Status = true;
 };
 
-struct BucketResponse : CommonTemplate //Max 32bytes. Response from one hempy bucket
+struct BucketResponse : CommonTemplate // Max 32bytes. Response from one hempy bucket
 {
    BucketResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
    BucketResponse(HempyMessage SequenceID, bool PumpOn, bool PumpEnabled, float Weight) : CommonTemplate(SequenceID), PumpOn(PumpOn), PumpEnabled(PumpEnabled), Weight(Weight) {}
@@ -106,7 +106,7 @@ struct BucketResponse : CommonTemplate //Max 32bytes. Response from one hempy bu
    float Weight = 0.0;
 };
 
-struct DHTResponse : CommonTemplate //Max 32bytes. Response from a DHT sensor
+struct DHTResponse : CommonTemplate // Max 32bytes. Response from a DHT sensor
 {
    DHTResponse(HempyMessage SequenceID) : CommonTemplate(SequenceID) {}
    DHTResponse(HempyMessage SequenceID, float Temp, float Humidity) : CommonTemplate(SequenceID), Temp(Temp), Humidity(Humidity) {}

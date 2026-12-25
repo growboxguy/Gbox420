@@ -35,11 +35,11 @@ public:
    *  \param DefaultSettings Pointer to the stored serial-reporting settings of the module, loaded from the EEPROM. Defined in Settings.h */
   AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModuleSettings *DefaultSettings);
 
-  Sound *Sound1 = nullptr;          ///< Piezo speaker - sound feedback
-  PressureSensor *Pres1 = nullptr;  ///< Pressure sensor
-  PressurePump *Pump1 = nullptr;    ///< High pressure pump
-  Aeroponics *Aero1 = nullptr;      ///< Logic to control the Aeroponics system with a pressure tank
-  WeightSensor *Weight1 = nullptr;  ///< Tote weight sensor
+  Sound *Sound1 = nullptr;         ///< Piezo speaker - sound feedback
+  PressureSensor *Pres1 = nullptr; ///< Pressure sensor
+  PressurePump *Pump1 = nullptr;   ///< High pressure pump
+  Aeroponics *Aero1 = nullptr;     ///< Logic to control the Aeroponics system with a pressure tank
+  WeightSensor *Weight1 = nullptr; ///< Tote weight sensor
 
   void report() override {}        ///< Nothing to report: the components report themselves
   void refresh_Sec() override;     ///< Drops a message exchange that stalled and reloads the first response

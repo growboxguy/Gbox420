@@ -25,7 +25,7 @@ bool WasteReservoir_Web::commandEvent(__attribute__((unused)) char *Command, __a
   }
   else
   {
-    if (strcmp_P(ShortMessage, (PGM_P)F("L")) == 0) ///TODO: Handle waste limit from multiple buckets to a single waste reservoir
+    if (strcmp_P(ShortMessage, (PGM_P)F("L")) == 0) /// TODO: Handle waste limit from multiple buckets to a single waste reservoir
     {
       setWasteLimit(toFloat(Data));
       Parent->addToLog(F("Waste limit updated"), false);

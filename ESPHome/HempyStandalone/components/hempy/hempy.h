@@ -43,12 +43,12 @@ namespace esphome
       float update_average(float NewValue);                    // Calculate the average of floats passed as NewValue. AverageQueueSize defines how many historical readings to keep
       float get_average_weight();                              // Returns current Average weight as a float number
       HempyStates State{HempyStates::IDLE};                    // Stores the current state of the hempy bucket
-      //static void set_active_waterings_limit(uint32_t limit) { ActiveWateringsLimit = limit;}
-      //static void set_active_waterings_limit(uint32_t limit);  // Called once at boot
+      // static void set_active_waterings_limit(uint32_t limit) { ActiveWateringsLimit = limit;}
+      // static void set_active_waterings_limit(uint32_t limit);  // Called once at boot
 
     private:
-      //static uint32_t ActiveWaterings;               // Tracks how many Hempy objects are watering simultaneously
-      //static uint32_t ActiveWateringsLimit;          // Max simultaneously running pumps
+      // static uint32_t ActiveWaterings;               // Tracks how many Hempy objects are watering simultaneously
+      // static uint32_t ActiveWateringsLimit;          // Max simultaneously running pumps
       std::string Name;                              // Name of the object
       text_sensor::TextSensor *StateSensor;          // Register a sensor to publish current state: IDLE/WATERING/DRAINING/DISABLED
       hx711::HX711Sensor *WeightSensor;              // Weight sensor object

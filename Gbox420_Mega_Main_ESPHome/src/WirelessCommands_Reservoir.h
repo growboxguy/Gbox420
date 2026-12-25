@@ -60,14 +60,14 @@ struct __attribute__((packed)) ReservoirModuleCommand : ReservoirCommonTemplate
    /** \brief Constructor
     *  \param SequenceID Identifies the message type */
    ReservoirModuleCommand(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
-   time_t Time = 0;                         ///< Current time of the Main module
-   bool Debug = true;                       ///< Enable extra log messages
-   bool Metric = true;                      ///< true - metric units, false - imperial units
-   bool SerialReportDate = true;            ///< Include the date in the serial log
-   bool SerialReportMemory = true;          ///< Include the free memory in the serial log
-   bool SerialReportJSONFriendly = true;    ///< Use a JSON friendly serial log format
-   bool SerialReportJSON = true;            ///< Report JSON formatted data on the serial port
-   bool SerialReportWireless = true;        ///< Report the wireless communication on the serial port
+   time_t Time = 0;                      ///< Current time of the Main module
+   bool Debug = true;                    ///< Enable extra log messages
+   bool Metric = true;                   ///< true - metric units, false - imperial units
+   bool SerialReportDate = true;         ///< Include the date in the serial log
+   bool SerialReportMemory = true;       ///< Include the free memory in the serial log
+   bool SerialReportJSONFriendly = true; ///< Use a JSON friendly serial log format
+   bool SerialReportJSON = true;         ///< Report JSON formatted data on the serial port
+   bool SerialReportWireless = true;     ///< Report the wireless communication on the serial port
 };
 
 /** \brief Module-level response (sequence ID: ReservoirModuleResponse1) */
@@ -97,15 +97,15 @@ struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate
    /** \brief Constructor
     *  \param SequenceID Identifies the message type */
    ReservoirResponse(ReservoirMessages SequenceID) : ReservoirCommonTemplate(SequenceID) {}
-   float PH = 0.0;                    ///< pH of the nutrient solution
-   float TDS = 0.0;                   ///< Total dissolved solids of the nutrient solution
-   float Weight = 0.0;                ///< Weight of the reservoir
-   float WeightWR = 0.0;              ///< Weight of the waste reservoir
-   float WaterTemperature = 0.0;      ///< Temperature of the nutrient solution
-   float AirTemperature = 0.0;        ///< Air temperature around the reservoir
-   float Humidity = 0.0;              ///< Relative humidity of the air around the reservoir
-   bool ConfirmTareWeight = false;    ///< The TareWeight request was accepted and queued
-   bool ConfirmTareWeightWR = false;  ///< The TareWeightWR request was accepted and queued
+   float PH = 0.0;                   ///< pH of the nutrient solution
+   float TDS = 0.0;                  ///< Total dissolved solids of the nutrient solution
+   float Weight = 0.0;               ///< Weight of the reservoir
+   float WeightWR = 0.0;             ///< Weight of the waste reservoir
+   float WaterTemperature = 0.0;     ///< Temperature of the nutrient solution
+   float AirTemperature = 0.0;       ///< Air temperature around the reservoir
+   float Humidity = 0.0;             ///< Relative humidity of the air around the reservoir
+   bool ConfirmTareWeight = false;   ///< The TareWeight request was accepted and queued
+   bool ConfirmTareWeightWR = false; ///< The TareWeightWR request was accepted and queued
 };
 
 static_assert(sizeof(ReservoirModuleCommand) <= 32 && sizeof(ReservoirResponse) <= 32, "Reservoir message exceeds 32 bytes");

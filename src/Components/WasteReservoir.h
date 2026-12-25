@@ -16,12 +16,12 @@ public:
   void updateState(WasteReservoirStates NewState);
   WasteReservoirStates getState();
   char *getStateText(bool FriendlyFormat = false); ///< Retuns the numerical or text state of the Hempy bucket
-  bool setReserved(); ///< Returns true if the reservation is successful, false means the Waste Reservoir is busy measuring the run-off of another bucket
-  void clearReservation(); ///< NEEDS TO BE CALLED at the end if the watering, makes the Waste Reservoir available
-  void checkFull();        ///< Compares the waste reservoir weight against the WasteLimit. Sets Full flag once the limit is reached
+  bool setReserved();                              ///< Returns true if the reservation is successful, false means the Waste Reservoir is busy measuring the run-off of another bucket
+  void clearReservation();                         ///< NEEDS TO BE CALLED at the end if the watering, makes the Waste Reservoir available
+  void checkFull();                                ///< Compares the waste reservoir weight against the WasteLimit. Sets Full flag once the limit is reached
   void setWasteLimit(float Weight);
   char *getWasteLimitText(bool FriendlyFormat = false);
-  bool checkTarget(float DrainTargetWeight); ///<Check if the DrainTargetWeight is reached
+  bool checkTarget(float DrainTargetWeight); ///< Check if the DrainTargetWeight is reached
   float getWeightIncrease();
 
 private:

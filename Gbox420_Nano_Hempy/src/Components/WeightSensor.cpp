@@ -75,7 +75,7 @@ void WeightSensor::tareRequest()
 
 void WeightSensor::tare()
 {
-  TareRequested = false; // Clear the flag requesting a tare
+  TareRequested = false;                // Clear the flag requesting a tare
   if (!Sensor.wait_ready_timeout(1000)) // tare() would wait forever for a missing HX711 and the watchdog would reset the Arduino
   {
     logToSerials(getName(F("tare timeout")), true, 1);

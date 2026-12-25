@@ -50,14 +50,14 @@ enum class HempyStates : uint8_t
 /** \brief States of a pressure pump */
 enum class PressurePumpStates : uint8_t
 {
-  DISABLED,   ///< The pump is disabled and will not start
-  IDLE,       ///< The pump is enabled, but not running
-  PRIMING,    ///< The pump is running with the bypass open to remove air from the lines
-  RUNNING,    ///< The pump is building pressure
-  BLOWOFF,    ///< The pressure is being released
-  MIX,        ///< The pump is circulating the reservoir to mix it
+  DISABLED,    ///< The pump is disabled and will not start
+  IDLE,        ///< The pump is enabled, but not running
+  PRIMING,     ///< The pump is running with the bypass open to remove air from the lines
+  RUNNING,     ///< The pump is building pressure
+  BLOWOFF,     ///< The pressure is being released
+  MIX,         ///< The pump is circulating the reservoir to mix it
   BYPASSCLOSE, ///< The bypass valve is closing
-  BYPASSOPEN  ///< The bypass valve is opening
+  BYPASSOPEN   ///< The bypass valve is opening
 };
 
 /** \brief States of an aeroponics system that has a pressure tank */

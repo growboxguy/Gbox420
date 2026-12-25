@@ -23,12 +23,12 @@ constexpr uint8_t ShortMessageLength = 64;  ///< Default char * buffer length fo
 constexpr uint16_t LongMessageLength = 168; ///< Default char * buffer length for storing a long text. Uses RAM!
 constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Hempy module reports 7 components (Sound, 2 weight sensors, 2 pumps, 2 buckets). Uses RAM!
 
-constexpr float MaxWeightMetric = 100.0f;      ///< (kg) Upper limit of the weight settings. Keep it the same as in the Main module
-constexpr float MaxWeightImperial = 220.0f;    ///< (lbs) Upper limit of the weight settings
-constexpr float MaxSmallWeightMetric = 10.0f;  ///< (kg) Upper limit of the watering increment, evaporation and drain targets
+constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Upper limit of the weight settings. Keep it the same as in the Main module
+constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Upper limit of the weight settings
+constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Upper limit of the watering increment, evaporation and drain targets
 constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Upper limit of the watering increment, evaporation and drain targets
-constexpr float MaxPressureMetric = 12.0f;     ///< (bar) Upper limit of the pressure settings; the Hempy module has no pressure sensor
-constexpr float MaxPressureImperial = 174.0f;  ///< (psi) Upper limit of the pressure settings; the Hempy module has no pressure sensor
+constexpr float MaxPressureMetric = 12.0f;      ///< (bar) Upper limit of the pressure settings; the Hempy module has no pressure sensor
+constexpr float MaxPressureImperial = 174.0f;   ///< (psi) Upper limit of the pressure settings; the Hempy module has no pressure sensor
 /** \} */
 
 /** \name Global variables

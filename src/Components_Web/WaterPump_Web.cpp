@@ -19,8 +19,8 @@ void WaterPump_Web::websiteEvent_Refresh(__attribute__((unused)) char *Url)
 }
 
 /**
-* @brief Process commands received from MQTT subscription or from the ESP-link website
-*/
+ * @brief Process commands received from MQTT subscription or from the ESP-link website
+ */
 
 bool WaterPump_Web::commandEvent(char *Command, char *Data)
 {

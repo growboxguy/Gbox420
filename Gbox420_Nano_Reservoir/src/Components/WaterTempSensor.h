@@ -38,9 +38,9 @@ public:
   float Temp = 0.0; ///< Latest reading, °C if Metric, otherwise °F. NaN if the sensor is not connected
 
 private:
-  OneWire TempSensorWire;          ///< The 1-Wire bus of the sensor
-  DallasTemperature TempSensor;    ///< The DS18B20 library object
-  void updateTemp();               ///< Reads the latest finished conversion into Temp
+  OneWire TempSensorWire;       ///< The 1-Wire bus of the sensor
+  DallasTemperature TempSensor; ///< The DS18B20 library object
+  void updateTemp();            ///< Reads the latest finished conversion into Temp
 
 protected:
   Module *Parent; ///< The module this component belongs to

@@ -12,7 +12,7 @@
 #include "../Components/HempyBucket.h"
 
 // Variables used during wireless communication
-static uint8_t NextSequenceID = HempyMessages::HempyModuleResponse1;                                      ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
+static uint8_t NextSequenceID = HempyMessages::HempyModuleResponse1;                                     ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
 static struct HempyModuleResponse HempyModuleResponse1ToSend = {HempyMessages::HempyModuleResponse1};    ///< Module response
 static struct HempyBucketResponse1 HempyBucket1Response1ToSend = {HempyMessages::HempyBucket1Response1}; ///< Bucket 1 response: state, confirmations and weights
 static struct HempyBucketResponse2 HempyBucket1Response2ToSend = {HempyMessages::HempyBucket1Response2}; ///< Bucket 1 second response, nothing extra to report
@@ -47,7 +47,7 @@ HempyModule::HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleS
 void HempyModule::refresh_Sec()
 {
   if (NextSequenceID != HempyMessages::HempyModuleResponse1 && millis() - LastMessageReceived >= WirelessMessageTimeout)
-  { // If there is a package exchange in progress, but a followup command was not received within the timeout
+  {                      // If there is a package exchange in progress, but a followup command was not received within the timeout
     Wireless.flush_tx(); // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
     updateAckData(HempyMessages::HempyModuleResponse1);
   }
@@ -77,7 +77,7 @@ void HempyModule::updateResponse()
 bool HempyModule::processCommand(void *ReceivedCommand)
 {
   HempyMessages ReceivedSequenceID = ((HempyCommonTemplate *)ReceivedCommand)->SequenceID;
-  LastMessageReceived = millis();                                                         // Store current time
+  LastMessageReceived = millis();                                              // Store current time
   bool LogWireless = SerialReportWireless != nullptr && *SerialReportWireless; // SerialReportWireless is a pointer to the setting: check the setting, not the pointer
   if (LogWireless)
   {
@@ -130,9 +130,9 @@ bool HempyModule::processCommand(void *ReceivedCommand)
       logBucketCommand2((HempyBucketCommand2 *)ReceivedCommand);
     processBucketCommand2((HempyBucketCommand2 *)ReceivedCommand, Bucket2);
     break;
-  case HempyMessages::HempyReset: // Used to get all Responses that do not have a corresponding Command
-    Wireless.flush_tx();          // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
-    Wireless.flush_rx();          // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
+  case HempyMessages::HempyReset:                       // Used to get all Responses that do not have a corresponding Command
+    Wireless.flush_tx();                                // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
+    Wireless.flush_rx();                                // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     updateAckData(HempyMessages::HempyModuleResponse1); // Load the first response for the next message exchange
     if (LogWireless)
     {
@@ -144,7 +144,7 @@ bool HempyModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  //saveSettings(ModuleSettings); // Store changes in EEPROM
+  // saveSettings(ModuleSettings); // Store changes in EEPROM
   return LastMessageReached;
 }
 

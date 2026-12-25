@@ -86,14 +86,14 @@ typedef struct __attribute__((packed))
   /** \brief Default settings of the Aeroponics module (sent to the module wirelessly) */
   struct AeroModuleSettings
   {
-    float Duration;           ///< Spray length in seconds (Actual duration is ~0.5sec longer due to thread + solenoid execution overhead)
-    float MaxPressure;        ///< Upper cut-off pressure point where the pump motor disengages
-    float MinPressure;        ///< Lower cut-in pressure point where the pump motor engages
-    uint16_t DayInterval;     ///< Misting interval in minutes while the daytime lighting profile runs
-    uint16_t NightInterval;   ///< Misting interval in minutes while the nighttime lighting profile runs
-    uint16_t PumpTimeOut;     ///< (Sec) Maximum continuous run time of a single pump cycle
-    uint16_t PrimingTime;     ///< (Sec) How long the bypass solenoid opens at startup to bleed air pockets
-    uint8_t PumpSpeed;        ///< PWM duty cycle of the pump motor
+    float Duration;         ///< Spray length in seconds (Actual duration is ~0.5sec longer due to thread + solenoid execution overhead)
+    float MaxPressure;      ///< Upper cut-off pressure point where the pump motor disengages
+    float MinPressure;      ///< Lower cut-in pressure point where the pump motor engages
+    uint16_t DayInterval;   ///< Misting interval in minutes while the daytime lighting profile runs
+    uint16_t NightInterval; ///< Misting interval in minutes while the nighttime lighting profile runs
+    uint16_t PumpTimeOut;   ///< (Sec) Maximum continuous run time of a single pump cycle
+    uint16_t PrimingTime;   ///< (Sec) How long the bypass solenoid opens at startup to bleed air pockets
+    uint8_t PumpSpeed;      ///< PWM duty cycle of the pump motor
   };
   struct AeroModuleSettings AeroModule1 = {.Duration = 3.0, .MaxPressure = 7.0, .MinPressure = 5.0, .DayInterval = 6, .NightInterval = 10, .PumpTimeOut = 420, .PrimingTime = 10, .PumpSpeed = 100}; ///< Aeroponics module defaults
 
@@ -204,11 +204,11 @@ typedef struct __attribute__((packed))
   /** \brief DemoModule default settings */
   struct DemoModuleSettings
   {
-    bool SerialReportDate;   ///< Enable/disable printing timestamps to the Serial monitor output
-    bool SerialReportMemory; ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
+    bool SerialReportDate;         ///< Enable/disable printing timestamps to the Serial monitor output
+    bool SerialReportMemory;       ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
     bool SerialReportJSONFriendly; ///< Enable/disable JSON friendly text reports
-    bool SerialReportJSON;   ///< Enable/disable JSON formatted reports
-    bool SerialReportWireless; ///< Enable/disable wireless package exchange logging
+    bool SerialReportJSON;         ///< Enable/disable JSON formatted reports
+    bool SerialReportWireless;     ///< Enable/disable wireless package exchange logging
   };
   struct DemoModuleSettings DemoMod1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true}; ///< Demo module defaults
 

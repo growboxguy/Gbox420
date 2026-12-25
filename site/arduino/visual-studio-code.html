@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
 </head>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -17,750 +19,773 @@
                 <h1>Visual Studio Code</h1>
             </div>
             <section>
-       <span></span>
-          <span id="visual-studio-code"></span>
-          <h1>
-              <a href="#visual-studio-code">
-              </a>
-            Visual Studio Code
-          </h1>
-          <p>
-           In this chapter, we will install Visual Studio Code with the Arduino extension for writing C++ code to run on the Arduino board. This development environment is optimal for larger projects.  As a sketch grows larger and gets more complex it will be increasingly difficult to navigate and search the codebase without a proper code editor. This is where Microsoft’s free Visual Studio Code comes in handy. It supports Windows, Linux, and Mac and can handle many programming languages using Extensions. If you would like to customize the Gbox420 sketch from the
-           <a href="https://github.com/growboxguy/Gbox420">
-            GitHub Gbox420 library
-           </a>
-           , you should consider using this dev environment.
-          </p>
-          <p>
-           <strong>
-            Note
-           </strong>
-           : You still need the
-           <a href="arduinoIDE.html">
-            Arduino IDE
-           </a>
-           installed along with Visual Studio Code.
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/01-visual-studio-code-9a590704.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Setup overview
-          </h3>
-       <span></span>
-          <p>
-           The sample steps are based on a Linux operating system, but the basics apply in any environment be it Windows, Linux, or Mac. Throughout the setup I’m going to be assuming every component is installed under the User profile, inside the Apps folder:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :
-             <em>
-              $HOME/Apps/
-             </em>
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             :
-             <em>
-              %userprofile%\Apps\
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           <em>
-            Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the full path. This you can get by running:
-           </em>
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             <em>
-              : echo $HOME/Apps/
-             </em>
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             <em>
-              : echo %userprofile%\Apps\
-             </em>
-            </p>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/02-visual-studio-code-44d29c97.png"/>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/03-visual-studio-code-cdd2f825.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="setup"></span>
-          <h1>
-              <a href="#setup">
-              </a>
-            Setup
-          </h1>
-          <p>
-           Visual Studio Code can be downloaded from:
-           <a href="https://code.visualstudio.com/download">
-            https://code.visualstudio.com/download
-           </a>
-          </p>
-          <p>
-           Platform-specific install guides:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <a href="https://code.visualstudio.com/docs/setup/mac">
-                https://code.visualstudio.com/docs/setup/mac
-               </a>
-              </p>
-             </li>
-             <li>
-              <p>
-               <a href="https://code.visualstudio.com/docs/setup/linux">
-                https://code.visualstudio.com/docs/setup/linux
-               </a>
-              </p>
-             </li>
-             <li>
-              <p>
-               <a href="https://code.visualstudio.com/docs/setup/windows">
-                https://code.visualstudio.com/docs/setup/windows
-               </a>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-          <p>
-           Overview of the user interface:
-           <a href="https://code.visualstudio.com/docs/getstarted/userinterface">
-            https://code.visualstudio.com/docs/getstarted/userinterface
-           </a>
-          </p>
-          <p>
-           <strong>
-            Important note:
-           </strong>
-           You also need the Arduino IDE installed on the computer where Visual Studio Code is running. If you have not done this, please complete the Setup section in the
-           <a href="arduinoIDE.html">
-            Arduino IDE
-           </a>
-           chapter. Going forward I’ll assume the Arduino IDE environment is installed to:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                Linux
-               </strong>
-               :  $HOME/Apps/arduino-X.X.XX
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Windows
-               </strong>
-               : %userprofile%\Apps\arduino-X.X.XX
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-</section>
-<section>
-       <span></span>
-          <span id="arduino-extension"></span>
-          <h2>
-              <a href="#arduino-extension">
-              </a>
-            Arduino extension
-          </h2>
-          <p>
-           Visual Studio (VS) utilizes extensions to add support for different programming languages / platforms. To program an Arduino board you need to install the Arduino extension from Microsoft. Go to the
-           <strong>
-            Extensions icon
-           </strong>
-           (Ctrl + Shift + X) on the left side Activity Bar and search for the “
-           <em>
-            <strong>
-             arduino microsoft
-            </strong>
-           </em>
-           ”. I recommend reading the short guide displayed in the
-           <strong>
-            Details
-           </strong>
-           tab.
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/04-arduino-extension-8fcf9e65.png"/>
-       <span></span>
-          <p>
-           Once the extension is installed open the
-           <strong>
-            Command Palette (Ctrl + Shift + P)
-           </strong>
-           and search for Arduino.
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/05-arduino-extension-da8fc656.png"/>
-       <span></span>
-          <p>
-           A list of Arduino-specific commands should appear. Some frequently used options have keyboard combinations next to their name, like
-           <strong>
-            Verify (Ctrl + Alt + R
-           </strong>
-           ) and
-           <strong>
-            Upload (Ctrl + Alt + U)
-           </strong>
-           . Before we can use these commands first we must generate a few important configuration files that we will need to use in each Arduino sketch we build with Visual Studio.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="environment-settings"></span>
-          <h2>
-              <a href="#environment-settings">
-              </a>
-            Environment settings
-          </h2>
-          <p>
-           Create an empty folder under the Apps folder called
-           <strong>
-            Environment
-           </strong>
-           , then in Visual Studio code select
-           <strong>
-            File \ Open Folder
-           </strong>
-           and select the empty folder:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :  $HOME/Apps/Environment
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             : %userprofile%\Apps\Environment
-            </p>
-           </li>
-          </ul>
-          <p>
-           This should look something like this initially, a blank ENVIRONMENT folder:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/06-environment-settings-17b1a5be.png"/>
-       <span></span>
-          <p>
-           Bring up the Command Palette by pressing
-           <strong>
-            Ctrl + Shift + P
-           </strong>
-           , and search for the Arduino Initialize command:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/07-environment-settings-51e9c09a.png"/>
-       <span></span>
-          <p>
-           Leave the default suggested app.ino sketch name and press enter to generate a sample Arduino sketch:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/08-environment-settings-38f19abb.png"/>
-       <span></span>
-          <p>
-           You should end up it the most basic
-           <strong>
-            app.ino
-           </strong>
-           sketch consisting of a setup() and main() functions:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/09-environment-settings-50ea8918.png"/>
-       <span></span>
-          <p>
-           We will be more interested in the
-           <strong>
-            .vscode
-           </strong>
-           folder that contains the Visual Studio specific settings.  As we proceed with the environment setup changes will be saved under this folder:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/10-environment-settings-c2463815.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="setting-up-the-arduino-board"></span>
-          <h2>
-              <a href="#setting-up-the-arduino-board">
-              </a>
-            Setting up the Arduino board
-          </h2>
-          <p>
-           Check out the Status bar at the bottom, you will see clickable
-           <strong>
-            &lt;Select&gt;
-           </strong>
-           options for setting up the board type, programmer, and the serial port:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/11-setting-up-the-arduino-board-b3700320.png"/>
-       <span></span>
-          <p>
-           Configure them by clicking each:
-          </p>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                Board
-               </strong>
-               : Arduino/Genuino Mega or Mega 2560
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Processor
-               </strong>
-               : ATmega2560 (Mega 2560)
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Programmer
-               </strong>
-               : AVRISP mkII
-              </p>
-             </li>
-             <li>
-              <p>
-               <strong>
-                Port
-               </strong>
-               : Depends on the USB port the Arduino board is connected to.  On Windows
-               <strong>
-                COM*,
-               </strong>
-               on Linux:  /
-               <strong>
-                dev/ttyUSB*
-               </strong>
-               or
-               <strong>
-                /dev/ttyACM*
-               </strong>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-          <p>
-           <strong>
-            Finding the port on Linux:
-           </strong>
-           Run the below commands while the board is disconnected, and then when it is connected, look for the new entry that pops up:
-          </p>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <em>
-                ls -l /dev/ttyU*
-               </em>
-              </p>
-             </li>
-             <li>
-              <p>
-               <em>
-                ls -l /dev/ttyA*
-               </em>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/12-setting-up-the-arduino-board-abc5f294.png"/>
-       <span></span>
-          <p>
-           <strong>
-            Finding the port on Windows:
-           </strong>
-           Open Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
-           <strong>
-            COM*
-           </strong>
-           )
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/13-setting-up-the-arduino-board-88991017.png"/>
-</section>
-<section>
-          <h3 class="toc-exclude">
-            Board settings
-          </h3>
-       <span></span>
-          <p>
-           Status bar on a configured Linux:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/14-setting-up-the-arduino-board-3b548c8d.png"/>
-       <span></span>
-          <p>
-           Status bar on a configured Windows:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/15-setting-up-the-arduino-board-385b4649.png"/>
-       <span></span>
-          <p>
-           These settings will be stored under the
-           <strong>
-            .\vscode
-           </strong>
-           folder:
-          </p>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                arduino.json
-               </strong>
-               : Stores the Arduino board-specific settings, like board type, port, baud rate..etc
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/16-setting-up-the-arduino-board-e1b10954.png"/>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               <strong>
-                c_cpp_properties.json
-               </strong>
-               : Stores compiler settings, most importantly the location of the Arduino libraries under “includepath”
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/17-setting-up-the-arduino-board-c0ca783a.png"/>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               On Windows the path is different:
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/18-setting-up-the-arduino-board-1ba2b349.png"/>
-       <span></span>
-          <p>
-           We will get back to these files when uploading the Gbox420 sketch, for now just
-           <strong>
-            remember that these files are unique to your system and you will need them for compiling and uploading a sketch from Visual Studio Code.
-           </strong>
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="uploading-a-sketch"></span>
-          <h1>
-              <a href="#uploading-a-sketch">
-              </a>
-            Uploading a sketch
-          </h1>
-          <p>
-           Once the Arduino extension is installed and configured click
-           <strong>
-            Files \ Open
-           </strong>
-           <strong>
-            file
-           </strong>
-           (Ctrl + O) and navigate to the location where you installed the Arduino IDE and select the
-           <em>
-            /examples/01.Basics/BareMinimum/BareMinimum.ino
-           </em>
-           (or any other sample sketch).
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :
-             <em>
-              $HOME/Apps/arduino-X.X.XX/examples/01.Basics/BareMinimum/BareMinimum.ino
-             </em>
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             :
-             <em>
-              %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\BareMinimum\BareMinimum.ino
-             </em>
-            </p>
-           </li>
-          </ul>
-          <p>
-           Now open the
-           <strong>
-            Explorer icon
-           </strong>
-           (Ctrl + Shift + E) icon on the left side Activity Bar, you should see a list of all example sketches that got loaded under ARDUINO EXAMPLES category:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/19-uploading-a-sketch-abd148c0.png"/>
-       <span></span>
-          <p>
-           Open ARDUINO EXAMPLES\ Built-in Examples \ 01.Basics\ Blink:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/20-uploading-a-sketch-59db18fb.png"/>
-       <span></span>
-          <p>
-           You will probably notice on the bottom right status bar that Visual Studio forgot the board-specific settings as soon as a new sketch is opened:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/21-uploading-a-sketch-b3700320.png"/>
-       <span></span>
-          <p>
-           This is because VS stores these settings for each sketch under the
-           <strong>
-            .vscode\ arduino.json
-           </strong>
-           subfolder. Copy the content of the
-           <strong>
-            .vscode
-           </strong>
-           folder from the Environment folder created earlier into the example sketch from:
-          </p>
-          <ul>
-           <li>
-            <p>
-             <strong>
-              Linux
-             </strong>
-             :  $HOME/Apps/Environment
-            </p>
-           </li>
-           <li>
-            <p>
-             <strong>
-              Windows
-             </strong>
-             : %userprofile%\Apps\Environment
-            </p>
-           </li>
-          </ul>
-       <span></span>
-          <p>
-           Now you just need to update the sketch name in the
-           <strong>
-            arduino.json
-           </strong>
-           file. Update the file to match the main sketch ino file and save it using
-           <strong>
-            File \ Save (Ctrl + S)
-           </strong>
-           :
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/22-uploading-a-sketch-601c6218.png"/>
-       <span></span>
-          <p>
-           Open the
-           <strong>
-            Command Palette (Ctrl + Shift + P)
-           </strong>
-           and try to upload the sketch by selecting
-           <strong>
-            Arduino: Upload
-           </strong>
-           or pressing
-           <strong>
-            Ctrl + Alt + U
-           </strong>
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/23-uploading-a-sketch-b57a6642.png"/>
-       <span></span>
-          <p>
-           Output tab at the bottom you should see something like:
-           <em>
-            <strong>
-             [Done] Uploaded the sketch: SKETCHNAME.ino
-            </strong>
-           </em>
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/24-uploading-a-sketch-958d8c93.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="serial-monitor-output"></span>
-          <h2>
-              <a href="#serial-monitor-output">
-              </a>
-            Serial monitor output
-          </h2>
-          <p>
-           Next, let’s try uploading a sketch that prints something on the Serial Monitor and check how we can view the output. From the Arduino Examples open the
-           <strong>
-            Built-in Examples \ 01.Basics \ ReadAnalogVoltage
-           </strong>
-           .
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/25-serial-monitor-output-b76770f1.png"/>
-       <span></span>
-          <p>
-           Once the sketch is open replace the Environment configuration files under the
-           <strong>
-            .vscode
-           </strong>
-           folder, and update the sketch file name, just like in the previous section.
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/26-serial-monitor-output-6921e6a2.png"/>
-       <span></span>
-          <p>
-           Next, we need to set the Serial port baud rate to match our board. Using the sample board this value is 115200. Set this in two places:
-          </p>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               Inside the example sketch ReadAnalogVoltage.ino:
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/27-serial-monitor-output-e4e85dfc.png"/>
-       <span></span>
-          <ul>
-           <li>
-            <ul>
-             <li>
-              <p>
-               In the Arduino settings under Command Palette (Ctrl + Shift + P) -
-               <strong>
-                Arduino: Change Baud Rate
-               </strong>
-              </p>
-             </li>
-            </ul>
-           </li>
-          </ul>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/28-serial-monitor-output-1b336fa3.png"/>
-       <span></span>
-          <p>
-           Select the board's baud rate, for the sample board this is 115200:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/29-serial-monitor-output-55be476b.png"/>
-       <span></span>
-          <p>
-           With the
-           <strong>
-            arduino.json
-           </strong>
-           and the
-           <strong>
-            ReadAnalogVoltage.ino
-           </strong>
-           files updated and saved try uploading the sketch (
-           <strong>
-            Ctrl + Alt + U
-           </strong>
-           ):
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/30-serial-monitor-output-ead230d2.png"/>
-       <span></span>
-          <p>
-           Now open the Serial Monitor by opening the
-           <strong>
-            Command Palette (Ctrl + Shift + P)
-           </strong>
-           and searching for
-           <strong>
-            Arduino: Open Serial Monitor
-           </strong>
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/31-serial-monitor-output-3d0f58d0.png"/>
-       <span></span>
-          <p>
-           You should now see the output of the Arduino board presented on the Serial monitor at the bottom of the screen:
-          </p>
-       <span></span>
-           <img src="../images/arduino/visual-studio-code/32-serial-monitor-output-c171458c.png"/>
-</section>
+                <span></span>
+                <span id="visual-studio-code"></span>
+                <h1>
+                    <a href="#visual-studio-code">
+                    </a>
+                    Visual Studio Code
+                </h1>
+                <p>
+                    In this chapter, we will install Visual Studio Code with the Arduino extension for writing C++ code
+                    to run on the Arduino board. This development environment is optimal for larger projects. As a
+                    sketch grows larger and gets more complex it will be increasingly difficult to navigate and search
+                    the codebase without a proper code editor. This is where Microsoft’s free Visual Studio Code comes
+                    in handy. It supports Windows, Linux, and Mac and can handle many programming languages using
+                    Extensions. If you would like to customize the Gbox420 sketch from the
+                    <a href="https://github.com/growboxguy/Gbox420">
+                        GitHub Gbox420 library
+                    </a>
+                    , you should consider using this dev environment.
+                </p>
+                <p>
+                    <strong>
+                        Note
+                    </strong>
+                    : You still need the
+                    <a href="arduinoIDE.html">
+                        Arduino IDE
+                    </a>
+                    installed along with Visual Studio Code.
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/01-visual-studio-code-9a590704.png" />
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Setup overview
+                </h3>
+                <span></span>
+                <p>
+                    The sample steps are based on a Linux operating system, but the basics apply in any environment be
+                    it Windows, Linux, or Mac. Throughout the setup I’m going to be assuming every component is
+                    installed under the User profile, inside the Apps folder:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <strong>
+                                Linux
+                            </strong>
+                            :
+                            <em>
+                                $HOME/Apps/
+                            </em>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <strong>
+                                Windows
+                            </strong>
+                            :
+                            <em>
+                                %userprofile%\Apps\
+                            </em>
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    <em>
+                        Some settings do not support the $HOME or %userprofile% shortcuts, there you need to use the
+                        full path. This you can get by running:
+                    </em>
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <strong>
+                                Linux
+                            </strong>
+                            <em>
+                                : echo $HOME/Apps/
+                            </em>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <strong>
+                                Windows
+                            </strong>
+                            <em>
+                                : echo %userprofile%\Apps\
+                            </em>
+                        </p>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/02-visual-studio-code-44d29c97.png" />
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/03-visual-studio-code-cdd2f825.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="setup"></span>
+                <h1>
+                    <a href="#setup">
+                    </a>
+                    Setup
+                </h1>
+                <p>
+                    Visual Studio Code can be downloaded from:
+                    <a href="https://code.visualstudio.com/download">
+                        https://code.visualstudio.com/download
+                    </a>
+                </p>
+                <p>
+                    Platform-specific install guides:
+                </p>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <a href="https://code.visualstudio.com/docs/setup/mac">
+                                        https://code.visualstudio.com/docs/setup/mac
+                                    </a>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <a href="https://code.visualstudio.com/docs/setup/linux">
+                                        https://code.visualstudio.com/docs/setup/linux
+                                    </a>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <a href="https://code.visualstudio.com/docs/setup/windows">
+                                        https://code.visualstudio.com/docs/setup/windows
+                                    </a>
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>
+                    Overview of the user interface:
+                    <a href="https://code.visualstudio.com/docs/getstarted/userinterface">
+                        https://code.visualstudio.com/docs/getstarted/userinterface
+                    </a>
+                </p>
+                <p>
+                    <strong>
+                        Important note:
+                    </strong>
+                    You also need the Arduino IDE installed on the computer where Visual Studio Code is running. If you
+                    have not done this, please complete the Setup section in the
+                    <a href="arduinoIDE.html">
+                        Arduino IDE
+                    </a>
+                    chapter. Going forward I’ll assume the Arduino IDE environment is installed to:
+                </p>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Linux
+                                    </strong>
+                                    : $HOME/Apps/arduino-X.X.XX
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Windows
+                                    </strong>
+                                    : %userprofile%\Apps\arduino-X.X.XX
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <span></span>
+                <span id="arduino-extension"></span>
+                <h2>
+                    <a href="#arduino-extension">
+                    </a>
+                    Arduino extension
+                </h2>
+                <p>
+                    Visual Studio (VS) utilizes extensions to add support for different programming languages /
+                    platforms. To program an Arduino board you need to install the Arduino extension from Microsoft. Go
+                    to the
+                    <strong>
+                        Extensions icon
+                    </strong>
+                    (Ctrl + Shift + X) on the left side Activity Bar and search for the “
+                    <em>
+                        <strong>
+                            arduino microsoft
+                        </strong>
+                    </em>
+                    ”. I recommend reading the short guide displayed in the
+                    <strong>
+                        Details
+                    </strong>
+                    tab.
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/04-arduino-extension-8fcf9e65.png" />
+                <span></span>
+                <p>
+                    Once the extension is installed open the
+                    <strong>
+                        Command Palette (Ctrl + Shift + P)
+                    </strong>
+                    and search for Arduino.
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/05-arduino-extension-da8fc656.png" />
+                <span></span>
+                <p>
+                    A list of Arduino-specific commands should appear. Some frequently used options have keyboard
+                    combinations next to their name, like
+                    <strong>
+                        Verify (Ctrl + Alt + R
+                    </strong>
+                    ) and
+                    <strong>
+                        Upload (Ctrl + Alt + U)
+                    </strong>
+                    . Before we can use these commands first we must generate a few important configuration files that
+                    we will need to use in each Arduino sketch we build with Visual Studio.
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="environment-settings"></span>
+                <h2>
+                    <a href="#environment-settings">
+                    </a>
+                    Environment settings
+                </h2>
+                <p>
+                    Create an empty folder under the Apps folder called
+                    <strong>
+                        Environment
+                    </strong>
+                    , then in Visual Studio code select
+                    <strong>
+                        File \ Open Folder
+                    </strong>
+                    and select the empty folder:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <strong>
+                                Linux
+                            </strong>
+                            : $HOME/Apps/Environment
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <strong>
+                                Windows
+                            </strong>
+                            : %userprofile%\Apps\Environment
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    This should look something like this initially, a blank ENVIRONMENT folder:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/06-environment-settings-17b1a5be.png" />
+                <span></span>
+                <p>
+                    Bring up the Command Palette by pressing
+                    <strong>
+                        Ctrl + Shift + P
+                    </strong>
+                    , and search for the Arduino Initialize command:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/07-environment-settings-51e9c09a.png" />
+                <span></span>
+                <p>
+                    Leave the default suggested app.ino sketch name and press enter to generate a sample Arduino sketch:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/08-environment-settings-38f19abb.png" />
+                <span></span>
+                <p>
+                    You should end up it the most basic
+                    <strong>
+                        app.ino
+                    </strong>
+                    sketch consisting of a setup() and main() functions:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/09-environment-settings-50ea8918.png" />
+                <span></span>
+                <p>
+                    We will be more interested in the
+                    <strong>
+                        .vscode
+                    </strong>
+                    folder that contains the Visual Studio specific settings. As we proceed with the environment setup
+                    changes will be saved under this folder:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/10-environment-settings-c2463815.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="setting-up-the-arduino-board"></span>
+                <h2>
+                    <a href="#setting-up-the-arduino-board">
+                    </a>
+                    Setting up the Arduino board
+                </h2>
+                <p>
+                    Check out the Status bar at the bottom, you will see clickable
+                    <strong>
+                        &lt;Select&gt;
+                    </strong>
+                    options for setting up the board type, programmer, and the serial port:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/11-setting-up-the-arduino-board-b3700320.png" />
+                <span></span>
+                <p>
+                    Configure them by clicking each:
+                </p>
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Board
+                                    </strong>
+                                    : Arduino/Genuino Mega or Mega 2560
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Processor
+                                    </strong>
+                                    : ATmega2560 (Mega 2560)
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Programmer
+                                    </strong>
+                                    : AVRISP mkII
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <strong>
+                                        Port
+                                    </strong>
+                                    : Depends on the USB port the Arduino board is connected to. On Windows
+                                    <strong>
+                                        COM*,
+                                    </strong>
+                                    on Linux: /
+                                    <strong>
+                                        dev/ttyUSB*
+                                    </strong>
+                                    or
+                                    <strong>
+                                        /dev/ttyACM*
+                                    </strong>
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>
+                    <strong>
+                        Finding the port on Linux:
+                    </strong>
+                    Run the below commands while the board is disconnected, and then when it is connected, look for the
+                    new entry that pops up:
+                </p>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <em>
+                                        ls -l /dev/ttyU*
+                                    </em>
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    <em>
+                                        ls -l /dev/ttyA*
+                                    </em>
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/12-setting-up-the-arduino-board-abc5f294.png" />
+                <span></span>
+                <p>
+                    <strong>
+                        Finding the port on Windows:
+                    </strong>
+                    Open Control Panel -&gt; Device Manager -&gt; Ports(COM &amp; LPT) -&gt; USB-SERIAL CH340 (
+                    <strong>
+                        COM*
+                    </strong>
+                    )
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/13-setting-up-the-arduino-board-88991017.png" />
+            </section>
+            <section>
+                <h3 class="toc-exclude">
+                    Board settings
+                </h3>
+                <span></span>
+                <p>
+                    Status bar on a configured Linux:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/14-setting-up-the-arduino-board-3b548c8d.png" />
+                <span></span>
+                <p>
+                    Status bar on a configured Windows:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/15-setting-up-the-arduino-board-385b4649.png" />
+                <span></span>
+                <p>
+                    These settings will be stored under the
+                    <strong>
+                        .\vscode
+                    </strong>
+                    folder:
+                </p>
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <strong>
+                                        arduino.json
+                                    </strong>
+                                    : Stores the Arduino board-specific settings, like board type, port, baud rate..etc
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/16-setting-up-the-arduino-board-e1b10954.png" />
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    <strong>
+                                        c_cpp_properties.json
+                                    </strong>
+                                    : Stores compiler settings, most importantly the location of the Arduino libraries
+                                    under “includepath”
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/17-setting-up-the-arduino-board-c0ca783a.png" />
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    On Windows the path is different:
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/18-setting-up-the-arduino-board-1ba2b349.png" />
+                <span></span>
+                <p>
+                    We will get back to these files when uploading the Gbox420 sketch, for now just
+                    <strong>
+                        remember that these files are unique to your system and you will need them for compiling and
+                        uploading a sketch from Visual Studio Code.
+                    </strong>
+                </p>
+            </section>
+            <section>
+                <span></span>
+                <span id="uploading-a-sketch"></span>
+                <h1>
+                    <a href="#uploading-a-sketch">
+                    </a>
+                    Uploading a sketch
+                </h1>
+                <p>
+                    Once the Arduino extension is installed and configured click
+                    <strong>
+                        Files \ Open
+                    </strong>
+                    <strong>
+                        file
+                    </strong>
+                    (Ctrl + O) and navigate to the location where you installed the Arduino IDE and select the
+                    <em>
+                        /examples/01.Basics/BareMinimum/BareMinimum.ino
+                    </em>
+                    (or any other sample sketch).
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <strong>
+                                Linux
+                            </strong>
+                            :
+                            <em>
+                                $HOME/Apps/arduino-X.X.XX/examples/01.Basics/BareMinimum/BareMinimum.ino
+                            </em>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <strong>
+                                Windows
+                            </strong>
+                            :
+                            <em>
+                                %userprofile%\Apps\arduino-X.X.XX\examples\01.Basics\BareMinimum\BareMinimum.ino
+                            </em>
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    Now open the
+                    <strong>
+                        Explorer icon
+                    </strong>
+                    (Ctrl + Shift + E) icon on the left side Activity Bar, you should see a list of all example sketches
+                    that got loaded under ARDUINO EXAMPLES category:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/19-uploading-a-sketch-abd148c0.png" />
+                <span></span>
+                <p>
+                    Open ARDUINO EXAMPLES\ Built-in Examples \ 01.Basics\ Blink:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/20-uploading-a-sketch-59db18fb.png" />
+                <span></span>
+                <p>
+                    You will probably notice on the bottom right status bar that Visual Studio forgot the board-specific
+                    settings as soon as a new sketch is opened:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/21-uploading-a-sketch-b3700320.png" />
+                <span></span>
+                <p>
+                    This is because VS stores these settings for each sketch under the
+                    <strong>
+                        .vscode\ arduino.json
+                    </strong>
+                    subfolder. Copy the content of the
+                    <strong>
+                        .vscode
+                    </strong>
+                    folder from the Environment folder created earlier into the example sketch from:
+                </p>
+                <ul>
+                    <li>
+                        <p>
+                            <strong>
+                                Linux
+                            </strong>
+                            : $HOME/Apps/Environment
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <strong>
+                                Windows
+                            </strong>
+                            : %userprofile%\Apps\Environment
+                        </p>
+                    </li>
+                </ul>
+                <span></span>
+                <p>
+                    Now you just need to update the sketch name in the
+                    <strong>
+                        arduino.json
+                    </strong>
+                    file. Update the file to match the main sketch ino file and save it using
+                    <strong>
+                        File \ Save (Ctrl + S)
+                    </strong>
+                    :
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/22-uploading-a-sketch-601c6218.png" />
+                <span></span>
+                <p>
+                    Open the
+                    <strong>
+                        Command Palette (Ctrl + Shift + P)
+                    </strong>
+                    and try to upload the sketch by selecting
+                    <strong>
+                        Arduino: Upload
+                    </strong>
+                    or pressing
+                    <strong>
+                        Ctrl + Alt + U
+                    </strong>
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/23-uploading-a-sketch-b57a6642.png" />
+                <span></span>
+                <p>
+                    Output tab at the bottom you should see something like:
+                    <em>
+                        <strong>
+                            [Done] Uploaded the sketch: SKETCHNAME.ino
+                        </strong>
+                    </em>
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/24-uploading-a-sketch-958d8c93.png" />
+            </section>
+            <section>
+                <span></span>
+                <span id="serial-monitor-output"></span>
+                <h2>
+                    <a href="#serial-monitor-output">
+                    </a>
+                    Serial monitor output
+                </h2>
+                <p>
+                    Next, let’s try uploading a sketch that prints something on the Serial Monitor and check how we can
+                    view the output. From the Arduino Examples open the
+                    <strong>
+                        Built-in Examples \ 01.Basics \ ReadAnalogVoltage
+                    </strong>
+                    .
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/25-serial-monitor-output-b76770f1.png" />
+                <span></span>
+                <p>
+                    Once the sketch is open replace the Environment configuration files under the
+                    <strong>
+                        .vscode
+                    </strong>
+                    folder, and update the sketch file name, just like in the previous section.
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/26-serial-monitor-output-6921e6a2.png" />
+                <span></span>
+                <p>
+                    Next, we need to set the Serial port baud rate to match our board. Using the sample board this value
+                    is 115200. Set this in two places:
+                </p>
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    Inside the example sketch ReadAnalogVoltage.ino:
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/27-serial-monitor-output-e4e85dfc.png" />
+                <span></span>
+                <ul>
+                    <li>
+                        <ul>
+                            <li>
+                                <p>
+                                    In the Arduino settings under Command Palette (Ctrl + Shift + P) -
+                                    <strong>
+                                        Arduino: Change Baud Rate
+                                    </strong>
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/28-serial-monitor-output-1b336fa3.png" />
+                <span></span>
+                <p>
+                    Select the board's baud rate, for the sample board this is 115200:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/29-serial-monitor-output-55be476b.png" />
+                <span></span>
+                <p>
+                    With the
+                    <strong>
+                        arduino.json
+                    </strong>
+                    and the
+                    <strong>
+                        ReadAnalogVoltage.ino
+                    </strong>
+                    files updated and saved try uploading the sketch (
+                    <strong>
+                        Ctrl + Alt + U
+                    </strong>
+                    ):
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/30-serial-monitor-output-ead230d2.png" />
+                <span></span>
+                <p>
+                    Now open the Serial Monitor by opening the
+                    <strong>
+                        Command Palette (Ctrl + Shift + P)
+                    </strong>
+                    and searching for
+                    <strong>
+                        Arduino: Open Serial Monitor
+                    </strong>
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/31-serial-monitor-output-3d0f58d0.png" />
+                <span></span>
+                <p>
+                    You should now see the output of the Arduino board presented on the Serial monitor at the bottom of
+                    the screen:
+                </p>
+                <span></span>
+                <img src="../images/arduino/visual-studio-code/32-serial-monitor-output-c171458c.png" />
+            </section>
 
         </main>
     </div>
 </body>
+
 </html>

@@ -28,7 +28,7 @@ constexpr float MaxWeightMetric = 100.0f;       ///< (kg) Weight limit constant;
 constexpr float MaxWeightImperial = 220.0f;     ///< (lbs) Weight limit constant; currently unused by the Nano components
 constexpr float MaxSmallWeightMetric = 10.0f;   ///< (kg) Small-weight limit constant; currently unused by the Nano components
 constexpr float MaxSmallWeightImperial = 22.0f; ///< (lbs) Small-weight limit constant; currently unused by the Nano components
-constexpr float MaxPressureMetric = 8.0f;      ///< (bar) Pressure limit constant; currently unused by the Nano components
+constexpr float MaxPressureMetric = 8.0f;       ///< (bar) Pressure limit constant; currently unused by the Nano components
 constexpr float MaxPressureImperial = 116.0f;   ///< (psi) Pressure limit constant; currently unused by the Nano components
 /** \} */
 
@@ -63,7 +63,7 @@ typedef struct __attribute__((packed))
   bool Metric = true; ///< Switch between Imperial and Metric units. If changed, manually update the default pressure values below.
 
   /** \brief Aeroponics module default settings */
-  //TODO: Send these values from HA Dashboard
+  // TODO: Send these values from HA Dashboard
   struct AeroponicsModuleSettings
   {
     bool SerialReportDate;         ///< Stored serial-reporting option; currently unused by the Nano logging code
@@ -74,7 +74,7 @@ typedef struct __attribute__((packed))
   };
   struct AeroponicsModuleSettings AeroModule1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true}; ///< Aeroponics module defaults
 
-   //TODO: CheckTankDrainingTimeout
+  // TODO: CheckTankDrainingTimeout
   /** \brief Aeroponics default settings */
   struct AeroponicsSettings
   {

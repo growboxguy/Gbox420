@@ -1,540 +1,579 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gbox420 - Announcements</title>
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js"></script>
-</head>
-<body>
-    <div class="container">
-        <aside class="sidebar">
-            <h2>Gbox420</h2>
-        </aside>
-        <main class="main-content">
-            <div class="header">
-                <h1>Announcements</h1>
-            </div>
-            <section>
-       <span></span>
-          <span id="ongoing-changes"></span>
-          <h1>
-              <a href="#ongoing-changes">
-              </a>
-            Ongoing changes
-          </h1>
-</section>
-<section>
-          <span id="main-module-migration-to-esphome"></span>
-          <h2>
-              <a href="#main-module-migration-to-esphome">
-              </a>
-            ESPHome migration
-          </h2>
-          <p>
-           The Main module is being migrated from ESP-link to ESPHome. The ESP8266 now runs ESPHome and connects the Main module directly to Home Assistant, which provides the sensors, controls, graphs, and dashboard. ESP-link, MQTT, Node-RED, Grafana and the embedded web interface are no longer required.
-          </p>
-          <p>
-           <strong>The Main module guide now includes both the hardware and ESPHome setup.</strong> The legacy ESP-link pages have been removed; historical screenshots and sections remain in the relevant guides.
-          </p>
-          <p>
-           The Reservoir, Hempy, and Aeroponics modules must be re-flashed with the latest sketches. The wireless messages have changed, so modules running old firmware will not communicate with the new Main module.
-          </p>
-          <p>
-           Follow the <a href="arduino/main-module.html#esp8266">Main module ESPHome guide</a> and the <a href="home-assistant/dashboards.html">Home Assistant dashboard guide</a> for the current setup.
-          </p>
-          <span id="reduced-flash-and-memory-usage"></span>
-          <h3>
-              <a href="#reduced-flash-and-memory-usage">
-              </a>
-            Reduced flash and memory usage
-          </h3>
-          <p>
-           Flash and memory usage have been reduced across the modules. Current compile statistics:
-          </p>
-          <table>
-            <tr>
-              <th>Module</th>
-              <th>Program storage (flash)</th>
-              <th>Dynamic memory (RAM)</th>
-            </tr>
-            <tr>
-              <td>Hempy</td>
-              <td>23864 bytes (77%) of 30720 bytes</td>
-              <td>996 bytes (48%), leaving 1052 bytes</td>
-            </tr>
-            <tr>
-              <td>Main module (Mega 2560)</td>
-              <td>41494 bytes (16%) of 253952 bytes</td>
-              <td>2533 bytes (30%), leaving 5659 bytes</td>
-            </tr>
-            <tr>
-              <td>Aeroponics</td>
-              <td>25036 bytes (81%) of 30720 bytes</td>
-              <td>1093 bytes (53%), leaving 955 bytes</td>
-            </tr>
-            <tr>
-              <td>Reservoir</td>
-              <td>23580 bytes (76%) of 30720 bytes</td>
-              <td>1044 bytes (50%), leaving 1004 bytes</td>
-            </tr>
-          </table>
-</section>
-<section>
-       <span></span>
-          <span id="gate-opener-using-esphome-on-a-raspberry-pi-pico-w"></span>
-          <h2>
-              <a href="#gate-opener-using-esphome-on-a-raspberry-pi-pico-w">
-              </a>
-            Gate opener with Pico W
-          </h2>
-          <p>
-           Recently, I needed a way to open an automatic gate. I used a Raspberry Pi Pico W along with a relay to simulate a 1-second button press, which triggers the gate motor to start or stop. I'm documenting the setup here:
-           <a href="esphome/esphome_gate.html">
-            https://growboxguy.github.io/Gbox420/esphome/esphome_gate.html
-           </a>
-          </p>
-       <span></span>
-           <img src="images/announcements/01-gate-opener-using-esphome-on-a-raspberry-pi-pico-w-1abe74a3.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w"></span>
-          <h2>
-              <a href="#new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w">
-              </a>
-            Hempy module with Pico W
-          </h2>
-          <p>
-           With the Pico W’s built-in Wi-Fi, each module connects directly to Home Assistant, removing the need for the Main module
-          </p>
-          <p>
-           I'll keep track of the progress here:
-           <a href="esphome/esphome_hempy.html">
-            https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html
-           </a>
-          </p>
-       <span></span>
-           <img src="images/announcements/02-new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w-26e5e6ac.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="recent-changes"></span>
-          <h1>
-              <a href="#recent-changes">
-              </a>
-            Recent changes
-          </h1>
-</section>
-<section>
-       <span></span>
-          <span id="historical-announcement"></span>
-          <h2>
-              <a href="#historical-announcement">
-              </a>
-            Historical dashboard
-          </h2>
-          <p>
-           This historical announcement describes an earlier MQTT-based dashboard. The current dashboard uses ESPHome serial events and Home Assistant template entities; Node-RED and MQTT are not required. See the <a href="home-assistant/dashboards.html">current dashboard guide</a>.
-          </p>
-       <span></span>
-           <img src="images/announcements/03-interactive-home-assistant-dashboard-for-the-main-module-ba50f27f.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="dashboard-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#dashboard-gallery">
-              </a>
-            Dashboard gallery
-          </h3>
-           <img src="images/announcements/04-interactive-home-assistant-dashboard-for-the-main-module-be5468a2.png"/>
-       <span></span>
-           <img src="images/announcements/05-interactive-home-assistant-dashboard-for-the-main-module-fdf69390.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="moved-waste-reservoir-weight-sensor"></span>
-          <h2>
-              <a href="#moved-waste-reservoir-weight-sensor">
-              </a>
-            Waste reservoir sensor
-          </h2>
-          <p>
-           Due to memory limitations on the Hempy module, the waste reservoir weight sensor has been relocated to the Reservoir module. The Hempy module now features updated watering logic that exclusively relies on the bucket weight sensor to calculate the amount of water drained during watering.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="aeroponics-update"></span>
-          <h2>
-              <a href="#aeroponics-update">
-              </a>
-            Aeroponics update
-          </h2>
-          <p>
-           I recently combined the Spray and Bypass solenoids to a single assembly and updated the misting loop to quick-connect fittings.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="aeroponics-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#aeroponics-gallery">
-              </a>
-            Aeroponics gallery
-          </h3>
-           <img src="images/announcements/06-aeroponics-update-6d023c76.jpg"/>
-       <span></span>
-           <img src="images/announcements/07-aeroponics-update-28da87dd.png"/>
-       <span></span>
-           <img src="images/announcements/08-aeroponics-update-84d5a7bf.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="misting-loop-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#misting-loop-gallery">
-              </a>
-            Misting loop gallery
-          </h3>
-           <img src="images/announcements/09-aeroponics-update-13628a91.png"/>
-       <span></span>
-           <img src="images/announcements/10-aeroponics-update-21335dfa.jpg"/>
-</section>
-<section>
-       <span></span>
-          <span id="home-assistant"></span>
-          <h2>
-              <a href="#home-assistant">
-              </a>
-            <a href="home-assistant.html">
-             Home Assistant
-            </a>
-          </h2>
-          <p>
-           This historical announcement describes the older Home Assistant, Grafana, and Node-RED setup. The current setup uses ESPHome and native Home Assistant templates and dashboards.
-          </p>
-          <br/>
-          <p>
-           Home Assistant Supervised - Add-ons
-          </p>
-       <span></span>
-           <img src="images/announcements/11-home-assistant-1d686e2c.png"/>
-       <span></span>
-          <p>
-           Historical Grafana dashboard (not required for the current setup)
-          </p>
-       <span></span>
-           <img src="images/announcements/12-home-assistant-8b9c44ec.png"/>
-       <span></span>
-          <p>
-           Historical Node-RED flow: logic that controlled data processing and displayed the old dashboard
-          </p>
-       <span></span>
-           <img src="images/announcements/13-home-assistant-f97cc836.png"/>
-       <span></span>
-          <p>
-           Historical Node-RED dashboard for controlling the Gbox420 Arduino modules (not required for the current setup)
-          </p>
-       <span></span>
-           <img src="images/announcements/14-home-assistant-6318a780.png"/>
-       <span></span>
-          <p>
-           Historical Home Assistant entities: the old Node-RED setup created and updated these sensor entities; the current setup uses ESPHome events and Home Assistant templates.
-          </p>
-       <span></span>
-           <img src="images/announcements/15-home-assistant-8dc406a2.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="historical-announcement-2"></span>
-          <h2>
-              <a href="#historical-announcement-2">
-              </a>
-            Legacy MQTT and Node-RED
-          </h2>
-          <p>
-           This announcement describes the older MQTT and Node-RED integration. The current Main module uses ESPHome serial events and native Home Assistant templates instead.
-          </p>
-          <p>
-           One example is a custom dashboard using Node-RED:
-          </p>
-       <span></span>
-           <img src="images/announcements/16-mqtt-and-node-red-support-21bb019b.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="migrating-to-a-grow-tent"></span>
-          <h2>
-              <a href="#migrating-to-a-grow-tent">
-              </a>
-            Migrating to a grow tent
-          </h2>
-          <p>
-           After many years I'm letting go of the idea of using a wardrobe as the base of the grow operation and moving every component to a 100x100x200cm / 40x40x78inch grow tent.  You can find my virtual showroom for the migration in the SketchUp 3D Warehouse:
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="images/announcements/17-migrating-to-a-grow-tent-d31b0cfe.png"/>
-       <span></span>
-          <span id="sketchup-3d-warehouse-gbox420-showroom"></span>
-          <h3>
-              <a href="#sketchup-3d-warehouse-gbox420-showroom">
-              </a>
-            <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
-             SketchUp showroom
-            </a>
-          </h3>
-          <p>
-           Or visit the
-           <a href="https://github.com/growboxguy/Gbox420">
-            Gbox420 GitHub
-           </a>
-           page and download the entire project.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="showroom-gallery"></span>
-          <h4 class="toc-exclude">
-              <a href="#showroom-gallery">
-              </a>
-            Showroom gallery
-          </h4>
-           <img src="images/announcements/18-sketchup-3d-warehouse-gbox420-showroom-908edd85.png"/>
-       <span></span>
-           <img src="images/announcements/19-sketchup-3d-warehouse-gbox420-showroom-a3084cdb.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="new-hempy-bucket-ui-and-watering-logic"></span>
-          <h2>
-              <a href="#new-hempy-bucket-ui-and-watering-logic">
-              </a>
-            Hempy watering logic
-          </h2>
-          <p>
-           Weight-based watering now displays the measured Wet weight and the calculated Dry Weight for the next watering. Check out the
-           <a href="hempy-bucket.html#overview-of-the-new-watering-logic-here">
-            Overview of the new watering logic here.
-           </a>
-          </p>
-       <span></span>
-           <img src="images/announcements/20-new-hempy-bucket-ui-and-watering-logic-1065bfcc.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="migrated-the-hempy-and-aero-modules-to-finite-state-machine"></span>
-          <h2>
-              <a href="#migrated-the-hempy-and-aero-modules-to-finite-state-machine">
-              </a>
-            Hempy and Aero state machines
-          </h2>
-          <p>
-           Instead of having a jungle of if-else conditions to track the state of each module, I'm now using the
-           <a href="https://en.wikipedia.org/wiki/Finite-state_machine">
-            Finite-state machine
-           </a>
-           concept where the modules have predefined states represented by
-           <a href="https://www.geeksforgeeks.org/enum-classes-in-c-and-their-advantage-over-enum-datatype/#:~:text=C%2B%2B11%20has%20introduced,class%20keyword%20after%20enum%20keyword.">
-            Enum classes
-           </a>
-           .
-          </p>
-       <span></span>
-           <img src="images/announcements/21-migrated-the-hempy-and-aero-modules-to-finite-state-machine-62f0d779.png"/>
-       <span></span>
-           <img src="images/announcements/22-migrated-the-hempy-and-aero-modules-to-finite-state-machine-fc507110.png"/>
-       <span></span>
-           <img src="images/announcements/23-migrated-the-hempy-and-aero-modules-to-finite-state-machine-6291c51b.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="hempy-bucket-irrigation-update"></span>
-          <h2>
-              <a href="#hempy-bucket-irrigation-update">
-              </a>
-            <a href="hempy-bucket/irrigation.html">
-             Irrigation update
-            </a>
-          </h2>
-          <p>
-           Replaced the drip lines with drip spikes and updated the pumps to 12V - 2A diaphragm pumps.
-          </p>
-       <span></span>
-           <img src="images/announcements/24-hempy-bucket-irrigation-update-b9329c07.jpg"/>
-       <span></span>
-           <img src="images/announcements/25-hempy-bucket-irrigation-update-3e8ec1ac.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="car-battery-ups"></span>
-          <h2>
-              <a href="#car-battery-ups">
-              </a>
-            <a href="power-and-ups.html">
-             Car battery UPS
-            </a>
-          </h2>
-          <p>
-           I finally installed an Uninterruptible Power Supply to power all DC equipment in the grow tent. I opted for an old 400VA UPS with broken batteries and hooked up a car battery to it. It should be able to power the Arduino automation, Aeroponics, and the Hempy pumps for 24 hours after losing AC power. This was especially crucial with Aeroponics where plants die in a matter of hours without regular watering. This also meant upgrading to a 180W - 12V DC power supply to power every DC component from the same source.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="ups-installation-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#ups-installation-gallery">
-              </a>
-            UPS installation gallery
-          </h3>
-           <img src="images/announcements/26-car-battery-ups-695be8b8.jpg"/>
-       <span></span>
-           <img src="images/announcements/27-car-battery-ups-e9b0640c.jpg"/>
-</section>
-<section>
-       <span></span>
-          <span id="ups-wiring-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#ups-wiring-gallery">
-              </a>
-            UPS wiring gallery
-          </h3>
-           <img src="images/announcements/28-car-battery-ups-5e7a0635.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="spray-duration-tweaks"></span>
-          <h2>
-              <a href="#spray-duration-tweaks">
-              </a>
-            Spray duration tweaks
-          </h2>
-          <p>
-           Added a new thread to the Aeroponics module that runs every 0.1 seconds to check if it is time to stop spraying. Before this tweak, the spraying could continue up to 1 second longer than scheduled. I captured several spray cycles using an oscilloscope to demonstrate this. Check out the difference of the spray solenoid ON time (HIGH signal) when the spray duration is set to 1 second. Notice that before the tweak the spray could run for up to 2 seconds:
-          </p>
-</section>
-<section>
-       <span></span>
-           <img src="images/announcements/29-spray-duration-tweaks-0e6f55ab.jpg"/>
-       <span></span>
-          <span id="before-spray-interval-tweaks"></span>
-          <h2>
-              <a href="#before-spray-interval-tweaks">
-              </a>
-            Before spray interval tweaks
-          </h2>
-       <span></span>
-           <img src="images/announcements/30-before-spray-interval-tweaks-a60cc9a3.jpg"/>
-       <span></span>
-          <span id="after-spray-interval-tweaks"></span>
-          <h2>
-              <a href="#after-spray-interval-tweaks">
-              </a>
-            After spray interval tweaks
-          </h2>
-</section>
-<section>
-       <span></span>
-          <span id="pwm-pump-speed-control"></span>
-          <h2>
-              <a href="#pwm-pump-speed-control">
-              </a>
-            PWM pump speed control
-          </h2>
-          <p>
-           Adjusting the pump motor speed is now possible using the Hempy and Aeroponics modules using Transistor-based relays.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="pump-control-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#pump-control-gallery">
-              </a>
-            Pump control gallery
-          </h3>
-           <img src="images/announcements/31-pwm-pump-speed-control-d6f9f5e4.png"/>
-       <span></span>
-           <img src="images/announcements/32-pwm-pump-speed-control-35de5981.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="aeroponics-day-and-night-spray-interval"></span>
-          <h2>
-              <a href="#aeroponics-day-and-night-spray-interval">
-              </a>
-            Day/night spray intervals
-          </h2>
-          <p>
-           Now you can define different spray intervals for when the lights are ON and when they are OFF. The current state is determined by the state of the lights and the light sensor feedback. If any of the lights are on OR the light sensor detects light the Main module signals to the Aeroponics module to enable Day mode, in darkness the Night interval is applied.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="day-night-spray-gallery"></span>
-          <h3 class="toc-exclude">
-              <a href="#day-night-spray-gallery">
-              </a>
-            Day/night spray gallery
-          </h3>
-           <img src="images/announcements/33-aeroponics-day-and-night-spray-interval-a8bb820e.png"/>
-</section>
-<section>
-       <span></span>
-          <span id="lights-fade-in-out-option-when-turning-the-lights-on-off"></span>
-          <h2>
-              <a href="#lights-fade-in-out-option-when-turning-the-lights-on-off">
-              </a>
-            Light fade in/out
-          </h2>
-          <p>
-           With Fade in/out enabled the lights slowly transition from ON to OFF and from OFF to ON state using PWM dimming. On the Gbox420 interface now you can set the brightness increase/decrease rate in 1% increments, and how often to make a change in seconds.
-          </p>
-          <p>
-           PS: Pressing the ON or OFF button a second time instantly changes the light state and skips the fading part.
-          </p>
-          <p>
-           Feature removed, plants do not need a slow transition of light:
-           <a href="https://youtu.be/ID9rE5JewVg?t=1678">
-            https://youtu.be/ID9rE5JewVg?t=1678
-           </a>
-           <br/>
-           I highly recommend watching the entire video, but the key point regarding the unnecessary fade-in and out is at the 27:58 timestamp.
-          </p>
-</section>
-<section>
-       <span></span>
-          <span id="fade-video"></span>
-          <h3 class="toc-exclude">
-              <a href="#fade-video">
-              </a>
-            Fade in/out video
-          </h3>
-            <iframe allowfullscreen="" src="https://www.youtube.com/embed/ID9rE5JewVg?embed_config=%7B%22enc%22:%22AR6je-kDav2q7d4mEG1BNbS-llG2qyW9Vm6bMGlf6CaCfqvuH_HJGk0SNZex64nOmkmcmDXMpJNJKZYtCTLhPgOE8toHpSblNkhdbuuel5MDLNdxqWL-oI4oZbF_QBGgIjX3hoUBfe1OgIJjq92Yr732ZkUanu7lfttZOh4uxPW1gUhL73p3smvUbX5N-uQ1CtwC1p8FOa5ezhkeTO16dUvDY3lkIfVjc9D-70ra8v7KQQpjo54xnj65gyWkNLXV7WUj99QXtTKeHFc_jKD-eCX8ngchm9TZs60s-DImRVwrejVG7BGi2B7zKIe3uNi21oS02vXsoI0z1xc4oEvliMXgGh_kV7y63KJXNsbzMkIZPQ%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
-            </iframe>
-</section>
-<section>
-       <span></span>
-          <span id="recommended-video"></span>
-          <h3 class="toc-exclude">
-              <a href="#recommended-video">
-              </a>
-            Recommended video
-          </h3>
-          <p>
-           Another recommended video is:
-           <br/>
-           <a href="https://www.youtube.com/watch?v=JwtkHxv_3pU">
-            Maximizing Cannabis Yields with Dr. Bruce Bugbee
-           </a>
-          </p>
-</section>
 
-        </main>
-    </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gbox420 - Announcements</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Gbox420</h2>
+    </aside>
+    <main class="main-content">
+      <div class="header">
+        <h1>Announcements</h1>
+      </div>
+      <section>
+        <span></span>
+        <span id="ongoing-changes"></span>
+        <h1>
+          <a href="#ongoing-changes">
+          </a>
+          Ongoing changes
+        </h1>
+      </section>
+      <section>
+        <span id="main-module-migration-to-esphome"></span>
+        <h2>
+          <a href="#main-module-migration-to-esphome">
+          </a>
+          ESPHome migration
+        </h2>
+        <p>
+          The Main module is being migrated from ESP-link to ESPHome. The ESP8266 now runs ESPHome and connects the Main
+          module directly to Home Assistant, which provides the sensors, controls, graphs, and dashboard. ESP-link,
+          MQTT, Node-RED, Grafana and the embedded web interface are no longer required.
+        </p>
+        <p>
+          <strong>The Main module guide now includes both the hardware and ESPHome setup.</strong> The legacy ESP-link
+          pages have been removed; historical screenshots and sections remain in the relevant guides.
+        </p>
+        <p>
+          The Reservoir, Hempy, and Aeroponics modules must be re-flashed with the latest sketches. The wireless
+          messages have changed, so modules running old firmware will not communicate with the new Main module.
+        </p>
+        <p>
+          Follow the <a href="arduino/main-module.html#esp8266">Main module ESPHome guide</a> and the <a
+            href="home-assistant/dashboards.html">Home Assistant dashboard guide</a> for the current setup.
+        </p>
+        <span id="reduced-flash-and-memory-usage"></span>
+        <h3>
+          <a href="#reduced-flash-and-memory-usage">
+          </a>
+          Reduced flash and memory usage
+        </h3>
+        <p>
+          Flash and memory usage have been reduced across the modules. Current compile statistics:
+        </p>
+        <table>
+          <tr>
+            <th>Module</th>
+            <th>Program storage (flash)</th>
+            <th>Dynamic memory (RAM)</th>
+          </tr>
+          <tr>
+            <td>Hempy</td>
+            <td>23864 bytes (77%) of 30720 bytes</td>
+            <td>996 bytes (48%), leaving 1052 bytes</td>
+          </tr>
+          <tr>
+            <td>Main module (Mega 2560)</td>
+            <td>41494 bytes (16%) of 253952 bytes</td>
+            <td>2533 bytes (30%), leaving 5659 bytes</td>
+          </tr>
+          <tr>
+            <td>Aeroponics</td>
+            <td>25036 bytes (81%) of 30720 bytes</td>
+            <td>1093 bytes (53%), leaving 955 bytes</td>
+          </tr>
+          <tr>
+            <td>Reservoir</td>
+            <td>23580 bytes (76%) of 30720 bytes</td>
+            <td>1044 bytes (50%), leaving 1004 bytes</td>
+          </tr>
+        </table>
+      </section>
+      <section>
+        <span></span>
+        <span id="gate-opener-using-esphome-on-a-raspberry-pi-pico-w"></span>
+        <h2>
+          <a href="#gate-opener-using-esphome-on-a-raspberry-pi-pico-w">
+          </a>
+          Gate opener with Pico W
+        </h2>
+        <p>
+          Recently, I needed a way to open an automatic gate. I used a Raspberry Pi Pico W along with a relay to
+          simulate a 1-second button press, which triggers the gate motor to start or stop. I'm documenting the setup
+          here:
+          <a href="esphome/esphome_gate.html">
+            https://growboxguy.github.io/Gbox420/esphome/esphome_gate.html
+          </a>
+        </p>
+        <span></span>
+        <img src="images/announcements/01-gate-opener-using-esphome-on-a-raspberry-pi-pico-w-1abe74a3.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w"></span>
+        <h2>
+          <a href="#new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w">
+          </a>
+          Hempy module with Pico W
+        </h2>
+        <p>
+          With the Pico W’s built-in Wi-Fi, each module connects directly to Home Assistant, removing the need for the
+          Main module
+        </p>
+        <p>
+          I'll keep track of the progress here:
+          <a href="esphome/esphome_hempy.html">
+            https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html
+          </a>
+        </p>
+        <span></span>
+        <img src="images/announcements/02-new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w-26e5e6ac.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="recent-changes"></span>
+        <h1>
+          <a href="#recent-changes">
+          </a>
+          Recent changes
+        </h1>
+      </section>
+      <section>
+        <span></span>
+        <span id="historical-announcement"></span>
+        <h2>
+          <a href="#historical-announcement">
+          </a>
+          Historical dashboard
+        </h2>
+        <p>
+          This historical announcement describes an earlier MQTT-based dashboard. The current dashboard uses ESPHome
+          serial events and Home Assistant template entities; Node-RED and MQTT are not required. See the <a
+            href="home-assistant/dashboards.html">current dashboard guide</a>.
+        </p>
+        <span></span>
+        <img src="images/announcements/03-interactive-home-assistant-dashboard-for-the-main-module-ba50f27f.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="dashboard-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#dashboard-gallery">
+          </a>
+          Dashboard gallery
+        </h3>
+        <img src="images/announcements/04-interactive-home-assistant-dashboard-for-the-main-module-be5468a2.png" />
+        <span></span>
+        <img src="images/announcements/05-interactive-home-assistant-dashboard-for-the-main-module-fdf69390.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="moved-waste-reservoir-weight-sensor"></span>
+        <h2>
+          <a href="#moved-waste-reservoir-weight-sensor">
+          </a>
+          Waste reservoir sensor
+        </h2>
+        <p>
+          Due to memory limitations on the Hempy module, the waste reservoir weight sensor has been relocated to the
+          Reservoir module. The Hempy module now features updated watering logic that exclusively relies on the bucket
+          weight sensor to calculate the amount of water drained during watering.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="aeroponics-update"></span>
+        <h2>
+          <a href="#aeroponics-update">
+          </a>
+          Aeroponics update
+        </h2>
+        <p>
+          I recently combined the Spray and Bypass solenoids to a single assembly and updated the misting loop to
+          quick-connect fittings.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="aeroponics-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#aeroponics-gallery">
+          </a>
+          Aeroponics gallery
+        </h3>
+        <img src="images/announcements/06-aeroponics-update-6d023c76.jpg" />
+        <span></span>
+        <img src="images/announcements/07-aeroponics-update-28da87dd.png" />
+        <span></span>
+        <img src="images/announcements/08-aeroponics-update-84d5a7bf.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="misting-loop-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#misting-loop-gallery">
+          </a>
+          Misting loop gallery
+        </h3>
+        <img src="images/announcements/09-aeroponics-update-13628a91.png" />
+        <span></span>
+        <img src="images/announcements/10-aeroponics-update-21335dfa.jpg" />
+      </section>
+      <section>
+        <span></span>
+        <span id="home-assistant"></span>
+        <h2>
+          <a href="#home-assistant">
+          </a>
+          <a href="home-assistant.html">
+            Home Assistant
+          </a>
+        </h2>
+        <p>
+          This historical announcement describes the older Home Assistant, Grafana, and Node-RED setup. The current
+          setup uses ESPHome and native Home Assistant templates and dashboards.
+        </p>
+        <br />
+        <p>
+          Home Assistant Supervised - Add-ons
+        </p>
+        <span></span>
+        <img src="images/announcements/11-home-assistant-1d686e2c.png" />
+        <span></span>
+        <p>
+          Historical Grafana dashboard (not required for the current setup)
+        </p>
+        <span></span>
+        <img src="images/announcements/12-home-assistant-8b9c44ec.png" />
+        <span></span>
+        <p>
+          Historical Node-RED flow: logic that controlled data processing and displayed the old dashboard
+        </p>
+        <span></span>
+        <img src="images/announcements/13-home-assistant-f97cc836.png" />
+        <span></span>
+        <p>
+          Historical Node-RED dashboard for controlling the Gbox420 Arduino modules (not required for the current setup)
+        </p>
+        <span></span>
+        <img src="images/announcements/14-home-assistant-6318a780.png" />
+        <span></span>
+        <p>
+          Historical Home Assistant entities: the old Node-RED setup created and updated these sensor entities; the
+          current setup uses ESPHome events and Home Assistant templates.
+        </p>
+        <span></span>
+        <img src="images/announcements/15-home-assistant-8dc406a2.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="historical-announcement-2"></span>
+        <h2>
+          <a href="#historical-announcement-2">
+          </a>
+          Legacy MQTT and Node-RED
+        </h2>
+        <p>
+          This announcement describes the older MQTT and Node-RED integration. The current Main module uses ESPHome
+          serial events and native Home Assistant templates instead.
+        </p>
+        <p>
+          One example is a custom dashboard using Node-RED:
+        </p>
+        <span></span>
+        <img src="images/announcements/16-mqtt-and-node-red-support-21bb019b.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="migrating-to-a-grow-tent"></span>
+        <h2>
+          <a href="#migrating-to-a-grow-tent">
+          </a>
+          Migrating to a grow tent
+        </h2>
+        <p>
+          After many years I'm letting go of the idea of using a wardrobe as the base of the grow operation and moving
+          every component to a 100x100x200cm / 40x40x78inch grow tent.  You can find my virtual showroom for the
+          migration in the SketchUp 3D Warehouse:
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="images/announcements/17-migrating-to-a-grow-tent-d31b0cfe.png" />
+        <span></span>
+        <span id="sketchup-3d-warehouse-gbox420-showroom"></span>
+        <h3>
+          <a href="#sketchup-3d-warehouse-gbox420-showroom">
+          </a>
+          <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
+            SketchUp showroom
+          </a>
+        </h3>
+        <p>
+          Or visit the
+          <a href="https://github.com/growboxguy/Gbox420">
+            Gbox420 GitHub
+          </a>
+          page and download the entire project.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="showroom-gallery"></span>
+        <h4 class="toc-exclude">
+          <a href="#showroom-gallery">
+          </a>
+          Showroom gallery
+        </h4>
+        <img src="images/announcements/18-sketchup-3d-warehouse-gbox420-showroom-908edd85.png" />
+        <span></span>
+        <img src="images/announcements/19-sketchup-3d-warehouse-gbox420-showroom-a3084cdb.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="new-hempy-bucket-ui-and-watering-logic"></span>
+        <h2>
+          <a href="#new-hempy-bucket-ui-and-watering-logic">
+          </a>
+          Hempy watering logic
+        </h2>
+        <p>
+          Weight-based watering now displays the measured Wet weight and the calculated Dry Weight for the next
+          watering. Check out the
+          <a href="hempy-bucket.html#overview-of-the-new-watering-logic-here">
+            Overview of the new watering logic here.
+          </a>
+        </p>
+        <span></span>
+        <img src="images/announcements/20-new-hempy-bucket-ui-and-watering-logic-1065bfcc.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="migrated-the-hempy-and-aero-modules-to-finite-state-machine"></span>
+        <h2>
+          <a href="#migrated-the-hempy-and-aero-modules-to-finite-state-machine">
+          </a>
+          Hempy and Aero state machines
+        </h2>
+        <p>
+          Instead of having a jungle of if-else conditions to track the state of each module, I'm now using the
+          <a href="https://en.wikipedia.org/wiki/Finite-state_machine">
+            Finite-state machine
+          </a>
+          concept where the modules have predefined states represented by
+          <a
+            href="https://www.geeksforgeeks.org/enum-classes-in-c-and-their-advantage-over-enum-datatype/#:~:text=C%2B%2B11%20has%20introduced,class%20keyword%20after%20enum%20keyword.">
+            Enum classes
+          </a>
+          .
+        </p>
+        <span></span>
+        <img src="images/announcements/21-migrated-the-hempy-and-aero-modules-to-finite-state-machine-62f0d779.png" />
+        <span></span>
+        <img src="images/announcements/22-migrated-the-hempy-and-aero-modules-to-finite-state-machine-fc507110.png" />
+        <span></span>
+        <img src="images/announcements/23-migrated-the-hempy-and-aero-modules-to-finite-state-machine-6291c51b.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="hempy-bucket-irrigation-update"></span>
+        <h2>
+          <a href="#hempy-bucket-irrigation-update">
+          </a>
+          <a href="hempy-bucket/irrigation.html">
+            Irrigation update
+          </a>
+        </h2>
+        <p>
+          Replaced the drip lines with drip spikes and updated the pumps to 12V - 2A diaphragm pumps.
+        </p>
+        <span></span>
+        <img src="images/announcements/24-hempy-bucket-irrigation-update-b9329c07.jpg" />
+        <span></span>
+        <img src="images/announcements/25-hempy-bucket-irrigation-update-3e8ec1ac.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="car-battery-ups"></span>
+        <h2>
+          <a href="#car-battery-ups">
+          </a>
+          <a href="power-and-ups.html">
+            Car battery UPS
+          </a>
+        </h2>
+        <p>
+          I finally installed an Uninterruptible Power Supply to power all DC equipment in the grow tent. I opted for an
+          old 400VA UPS with broken batteries and hooked up a car battery to it. It should be able to power the Arduino
+          automation, Aeroponics, and the Hempy pumps for 24 hours after losing AC power. This was especially crucial
+          with Aeroponics where plants die in a matter of hours without regular watering. This also meant upgrading to a
+          180W - 12V DC power supply to power every DC component from the same source.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="ups-installation-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#ups-installation-gallery">
+          </a>
+          UPS installation gallery
+        </h3>
+        <img src="images/announcements/26-car-battery-ups-695be8b8.jpg" />
+        <span></span>
+        <img src="images/announcements/27-car-battery-ups-e9b0640c.jpg" />
+      </section>
+      <section>
+        <span></span>
+        <span id="ups-wiring-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#ups-wiring-gallery">
+          </a>
+          UPS wiring gallery
+        </h3>
+        <img src="images/announcements/28-car-battery-ups-5e7a0635.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="spray-duration-tweaks"></span>
+        <h2>
+          <a href="#spray-duration-tweaks">
+          </a>
+          Spray duration tweaks
+        </h2>
+        <p>
+          Added a new thread to the Aeroponics module that runs every 0.1 seconds to check if it is time to stop
+          spraying. Before this tweak, the spraying could continue up to 1 second longer than scheduled. I captured
+          several spray cycles using an oscilloscope to demonstrate this. Check out the difference of the spray solenoid
+          ON time (HIGH signal) when the spray duration is set to 1 second. Notice that before the tweak the spray could
+          run for up to 2 seconds:
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <img src="images/announcements/29-spray-duration-tweaks-0e6f55ab.jpg" />
+        <span></span>
+        <span id="before-spray-interval-tweaks"></span>
+        <h2>
+          <a href="#before-spray-interval-tweaks">
+          </a>
+          Before spray interval tweaks
+        </h2>
+        <span></span>
+        <img src="images/announcements/30-before-spray-interval-tweaks-a60cc9a3.jpg" />
+        <span></span>
+        <span id="after-spray-interval-tweaks"></span>
+        <h2>
+          <a href="#after-spray-interval-tweaks">
+          </a>
+          After spray interval tweaks
+        </h2>
+      </section>
+      <section>
+        <span></span>
+        <span id="pwm-pump-speed-control"></span>
+        <h2>
+          <a href="#pwm-pump-speed-control">
+          </a>
+          PWM pump speed control
+        </h2>
+        <p>
+          Adjusting the pump motor speed is now possible using the Hempy and Aeroponics modules using Transistor-based
+          relays.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="pump-control-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#pump-control-gallery">
+          </a>
+          Pump control gallery
+        </h3>
+        <img src="images/announcements/31-pwm-pump-speed-control-d6f9f5e4.png" />
+        <span></span>
+        <img src="images/announcements/32-pwm-pump-speed-control-35de5981.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="aeroponics-day-and-night-spray-interval"></span>
+        <h2>
+          <a href="#aeroponics-day-and-night-spray-interval">
+          </a>
+          Day/night spray intervals
+        </h2>
+        <p>
+          Now you can define different spray intervals for when the lights are ON and when they are OFF. The current
+          state is determined by the state of the lights and the light sensor feedback. If any of the lights are on OR
+          the light sensor detects light the Main module signals to the Aeroponics module to enable Day mode, in
+          darkness the Night interval is applied.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="day-night-spray-gallery"></span>
+        <h3 class="toc-exclude">
+          <a href="#day-night-spray-gallery">
+          </a>
+          Day/night spray gallery
+        </h3>
+        <img src="images/announcements/33-aeroponics-day-and-night-spray-interval-a8bb820e.png" />
+      </section>
+      <section>
+        <span></span>
+        <span id="lights-fade-in-out-option-when-turning-the-lights-on-off"></span>
+        <h2>
+          <a href="#lights-fade-in-out-option-when-turning-the-lights-on-off">
+          </a>
+          Light fade in/out
+        </h2>
+        <p>
+          With Fade in/out enabled the lights slowly transition from ON to OFF and from OFF to ON state using PWM
+          dimming. On the Gbox420 interface now you can set the brightness increase/decrease rate in 1% increments, and
+          how often to make a change in seconds.
+        </p>
+        <p>
+          PS: Pressing the ON or OFF button a second time instantly changes the light state and skips the fading part.
+        </p>
+        <p>
+          Feature removed, plants do not need a slow transition of light:
+          <a href="https://youtu.be/ID9rE5JewVg?t=1678">
+            https://youtu.be/ID9rE5JewVg?t=1678
+          </a>
+          <br />
+          I highly recommend watching the entire video, but the key point regarding the unnecessary fade-in and out is
+          at the 27:58 timestamp.
+        </p>
+      </section>
+      <section>
+        <span></span>
+        <span id="fade-video"></span>
+        <h3 class="toc-exclude">
+          <a href="#fade-video">
+          </a>
+          Fade in/out video
+        </h3>
+        <iframe allowfullscreen=""
+          src="https://www.youtube.com/embed/ID9rE5JewVg?embed_config=%7B%22enc%22:%22AR6je-kDav2q7d4mEG1BNbS-llG2qyW9Vm6bMGlf6CaCfqvuH_HJGk0SNZex64nOmkmcmDXMpJNJKZYtCTLhPgOE8toHpSblNkhdbuuel5MDLNdxqWL-oI4oZbF_QBGgIjX3hoUBfe1OgIJjq92Yr732ZkUanu7lfttZOh4uxPW1gUhL73p3smvUbX5N-uQ1CtwC1p8FOa5ezhkeTO16dUvDY3lkIfVjc9D-70ra8v7KQQpjo54xnj65gyWkNLXV7WUj99QXtTKeHFc_jKD-eCX8ngchm9TZs60s-DImRVwrejVG7BGi2B7zKIe3uNi21oS02vXsoI0z1xc4oEvliMXgGh_kV7y63KJXNsbzMkIZPQ%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
+        </iframe>
+      </section>
+      <section>
+        <span></span>
+        <span id="recommended-video"></span>
+        <h3 class="toc-exclude">
+          <a href="#recommended-video">
+          </a>
+          Recommended video
+        </h3>
+        <p>
+          Another recommended video is:
+          <br />
+          <a href="https://www.youtube.com/watch?v=JwtkHxv_3pU">
+            Maximizing Cannabis Yields with Dr. Bruce Bugbee
+          </a>
+        </p>
+      </section>
+
+    </main>
+  </div>
 </body>
+
 </html>

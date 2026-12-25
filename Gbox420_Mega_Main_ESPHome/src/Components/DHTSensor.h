@@ -43,7 +43,7 @@ public:
   char *getHumidityText();
 
 protected:
-  DHT Sensor;            ///< The DHT library object
-  float Temp = 0.0;      ///< Last temperature reading, °C if Metric, otherwise °F
-  float Humidity = 0.0;  ///< Last relative humidity reading in %
+  DHT Sensor;           ///< The DHT library object
+  float Temp = 0.0;     ///< Last temperature reading, °C if Metric, otherwise °F
+  float Humidity = 0.0; ///< Last relative humidity reading in %
 };

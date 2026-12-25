@@ -40,11 +40,11 @@ public:
   char *getTDSText(bool FriendlyFormat = false);
 
 protected:
-  Module *Parent;                           ///< The module this component belongs to
+  Module *Parent;                              ///< The module this component belongs to
   WaterTempSensor *WaterTempSensor1 = nullptr; ///< Optional water temperature sensor used for the temperature compensation
-  uint8_t &Pin;                             ///< A port - Analog TDS reading
-  uint8_t &PowerPin;                        ///< + port - Power to the module is provided by an Arduino I/O pin (analog or digital). Up to 40mA supported (KS0429 needs 6mA). The module is only powered on while taking a reading - Else it messes with pH readings
-  float TDS = 0.0;                          ///< Latest TDS in ppm
+  uint8_t &Pin;                                ///< A port - Analog TDS reading
+  uint8_t &PowerPin;                           ///< + port - Power to the module is provided by an Arduino I/O pin (analog or digital). Up to 40mA supported (KS0429 needs 6mA). The module is only powered on while taking a reading - Else it messes with pH readings
+  float TDS = 0.0;                             ///< Latest TDS in ppm
 
   /** \brief Powers the sensor, takes a reading and calculates the TDS
    *  \param ShowRaw true - also log the raw analog reading */
