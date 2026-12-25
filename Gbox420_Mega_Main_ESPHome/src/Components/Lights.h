@@ -74,15 +74,15 @@ public:
   char *getCurrentBrightnessText();
 
   /** \brief Gets the timer state as text
-   *  \return "1" or "0", stored in ShortMessage */
+   *  \return Timer state, stored in ShortMessage */
   char *getTimerOnOffText();
 
   /** \brief Gets the light status as text
-   *  \return "1" or "0", stored in ShortMessage */
+   *  \return Light status, stored in ShortMessage */
   char *getStatusText();
 
   /** \brief Gets the light state as text
-   *  \return "ON", "OFF" or "DIMMED", stored in the shared label buffer */
+   *  \return "ON", "OFF" or "DIMMED", stored in the label buffer */
   char *getStateText();
 
   /** \brief Gets the timer ON time as text

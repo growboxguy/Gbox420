@@ -7,25 +7,23 @@
 
 PowerSensorV3::PowerSensorV3(const __FlashStringHelper *Name, Module *Parent, HardwareSerial *SerialPort)
     : Common(Name),
-      PowerSensor(*SerialPort)
+      PowerSensor(*SerialPort) // add a second argument for a specific address, e.g. (*SerialPort, 0x01)
 {
   SerialPort->begin(9600);
-  SerialPort->setTimeout(150);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_FiveSec(this);
 }
 
 void PowerSensorV3::refresh_FiveSec()
 {
-  // Probe with a single read. The PZEM is powered by the mains it measures, so no voltage means
+  // Probe with a single read (fetches all 6 readings). The PZEM is powered by the mains it measures, so no voltage means
   // no answer (or nothing to measure) and the other five reads would only wait for timeouts.
-  float NewVoltage = PowerSensor.getVoltage();
-  if (isnan(NewVoltage) || NewVoltage <= 0.0f)
+  if (!PowerSensor.read())
   {
-    Voltage = Current = Power = Frequency = PowerFactor = NAN; // Reported as -1, Energy keeps its last total
+    Voltage = Current = Power = Frequency = PowerFactor = NAN; // Energy keeps its last total
     return;
   }
-  Voltage = NewVoltage;
+  Voltage = PowerSensor.getVoltage();
   Current = PowerSensor.getCurrent();
   Power = PowerSensor.getPower();
   Energy = PowerSensor.getEnergy();
