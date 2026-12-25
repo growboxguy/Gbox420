@@ -5,6 +5,13 @@
 #   1. Arduino Mega (Main module)  <->  ESPHome MainESP  (UART, 115200 baud)
 #   2. Arduino Mega (Main module)  <->  Nano modules     (nRF24L01+ wireless, 32 bytes max)
 #
+# Modules covered:
+#   - Main module (Mega)
+#   - Demo module (Mega) - for testing and development
+#   - Aeroponics module (Nano)
+#   - Hempy module (Nano)
+#   - Reservoir module (Nano)
+#
 # Four communication layers are covered:
 #   A. CMD: commands sent FROM ESPHome/Home Assistant TO the Arduino
 #   B. TIME: time synchronization messages
@@ -80,6 +87,20 @@ CMD:Sound1_E                # Toggle sound on/off (no value = toggle)
 CMD:Sound1_E:1              # Sound ON
 CMD:Sound1_E:0              # Sound OFF
 
+# --- DEMO MODULE COMMANDS (prefix: Demo1_) ---
+CMD:Demo1_D                 # Toggle Debug mode on/off
+CMD:Demo1_U                 # Toggle Metric/Imperial units
+CMD:Demo1_R                 # Report everything now
+
+# --- DEMO COMPONENT COMMANDS (prefix: DemoComp1_) ---
+CMD:DemoComp1_B             # Toggle boolean value (no value = toggle)
+CMD:DemoComp1_B:1           # Set boolean to true
+CMD:DemoComp1_B:0           # Set boolean to false
+CMD:DemoComp1_I:42          # Set integer value to 42
+CMD:DemoComp1_F:3.14        # Set float value to 3.14
+CMD:DemoComp1_S             # Play test sound
+CMD:DemoComp1_R             # Report state now
+
 # --- AEROPONICS MODULE COMMANDS (prefix: Aero1_) ---
 # Spray control
 CMD:Aero1_SprayEn           # Enable spraying
@@ -104,37 +125,37 @@ CMD:Aero1_PS:100            # Set pump speed to 100%
 CMD:Aero1_PT:420            # Set pump timeout to 420 seconds
 CMD:Aero1_PP:10             # Set priming time to 10 seconds
 
-# --- HEMPY MODULE COMMANDS (prefix: Hempy1_B1_ or Hempy1_B2_) ---
+# --- HEMPY MODULE COMMANDS (prefix: Hemp1_B1_ or Hemp1_B2_) ---
 # Bucket 1 actions
-CMD:Hempy1_B1On             # Start watering bucket 1
-CMD:Hempy1_B1Off            # Stop watering bucket 1
-CMD:Hempy1_B1Dis            # Disable bucket 1
-CMD:Hempy1_B1TareB          # Tare bucket 1 weight scale
-CMD:Hempy1_B1TareDW         # Tare bucket 1 dry/wet weight
+CMD:Hemp1_B1On             # Start watering bucket 1
+CMD:Hemp1_B1Off            # Stop watering bucket 1
+CMD:Hemp1_B1Dis            # Disable bucket 1
+CMD:Hemp1_B1TareB          # Tare bucket 1 weight scale
+CMD:Hemp1_B1TareDW         # Tare bucket 1 dry/wet weight
 # Bucket 1 settings
-CMD:Hempy1_B1WI:0.1         # Set watering increment to 0.1 kg
-CMD:Hempy1_B1SW:18          # Set start weight to 18 kg
-CMD:Hempy1_B1MW:20          # Set max weight to 20 kg
-CMD:Hempy1_B1DT:0.1         # Set drain target weight to 0.1 kg
-CMD:Hempy1_B1ET:0.4         # Set evaporation target to 0.4 kg
-CMD:Hempy1_B1PS:40          # Set pump speed to 40%
-CMD:Hempy1_B1T:30           # Set pump timeout to 30 seconds
-CMD:Hempy1_B1D:300          # Set drain wait time to 300 seconds
+CMD:Hemp1_B1WI:0.1         # Set watering increment to 0.1 kg
+CMD:Hemp1_B1SW:18          # Set start weight to 18 kg
+CMD:Hemp1_B1MW:20          # Set max weight to 20 kg
+CMD:Hemp1_B1DT:0.1         # Set drain target weight to 0.1 kg
+CMD:Hemp1_B1ET:0.4         # Set evaporation target to 0.4 kg
+CMD:Hemp1_B1PS:40          # Set pump speed to 40%
+CMD:Hemp1_B1T:30           # Set pump timeout to 30 seconds
+CMD:Hemp1_B1D:300          # Set drain wait time to 300 seconds
 # Bucket 2 actions (same pattern as B1)
-CMD:Hempy1_B2On
-CMD:Hempy1_B2Off
-CMD:Hempy1_B2Dis
-CMD:Hempy1_B2TareB
-CMD:Hempy1_B2TareDW
+CMD:Hemp1_B2On
+CMD:Hemp1_B2Off
+CMD:Hemp1_B2Dis
+CMD:Hemp1_B2TareB
+CMD:Hemp1_B2TareDW
 # Bucket 2 settings
-CMD:Hempy1_B2WI:0.3
-CMD:Hempy1_B2SW:16
-CMD:Hempy1_B2MW:20
-CMD:Hempy1_B2DT:0.1
-CMD:Hempy1_B2ET:0.4
-CMD:Hempy1_B2PS:40
-CMD:Hempy1_B2T:30
-CMD:Hempy1_B2D:300
+CMD:Hemp1_B2WI:0.3
+CMD:Hemp1_B2SW:16
+CMD:Hemp1_B2MW:20
+CMD:Hemp1_B2DT:0.1
+CMD:Hemp1_B2ET:0.4
+CMD:Hemp1_B2PS:40
+CMD:Hemp1_B2T:30
+CMD:Hemp1_B2D:300
 
 # --- RESERVOIR MODULE COMMANDS (prefix: Res1_) ---
 CMD:Res1_T                  # Tare the reservoir weight scale
@@ -197,6 +218,23 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   R = Free RAM in bytes
 
 {"Main1":{"M":"1","D":"1","T":"2026/12/24-16:20:00","R":"2048"}}
+
+# --- DEMO MODULE ---
+# {"Demo1":{"M":"1","D":"0"}}
+#   M = Metric (1=metric, 0=imperial)
+#   D = Debug (1=on, 0=off)
+
+{"Demo1":{"M":"1","D":"0"}}
+
+# --- DEMO COMPONENT ---
+# {"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}
+#   B = Boolean value (0=false, 1=true)
+#   I = Integer value
+#   F = Float value
+#   T = Simulated CPU temperature (Celsius)
+#   U = Uptime in seconds
+
+{"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}
 
 # --- FANS ---
 # {"FanI":{"S":"2"}}

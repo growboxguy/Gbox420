@@ -51,6 +51,8 @@
                         <tr><td><code>FanI</code>, <code>FanE</code></td><td><code>O</code> off, <code>L</code> low, <code>H</code> high</td></tr>
                         <tr><td><code>Ap1</code></td><td><code>On</code>, <code>Of</code>, <code>S</code> (0/1)</td></tr>
                         <tr><td><code>Sound1</code></td><td><code>E</code> (0/1; no value toggles)</td></tr>
+                        <tr><td><code>Demo1</code></td><td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial, <code>R</code> report now</td></tr>
+                        <tr><td><code>DemoComp1</code></td><td><code>B</code> (0/1; no value toggles), <code>I</code> (integer), <code>F</code> (float), <code>S</code> (play test sound), <code>R</code> (report state)</td></tr>
                         <tr><td><code>Hemp1</code></td><td>Bucket commands use <code>B1</code> or <code>B2</code>: <code>On</code>, <code>Off</code>, <code>Dis</code>, <code>TareB</code>, <code>TareDW</code>, <code>WI</code>, <code>SW</code>, <code>MW</code>, <code>DT</code>, <code>ET</code>, <code>PS</code>, <code>T</code>, <code>D</code>. Example: <code>CMD:Hemp1_B1On</code></td></tr>
                         <tr><td><code>Aero1</code></td><td><code>SprayEn</code>, <code>SprayDis</code>, <code>SprayNow</code>, <code>SprayOff</code>, <code>PumpOn</code>, <code>PumpOff</code>, <code>PumpDis</code>, <code>Mix</code>, <code>T</code>, <code>Refill</code>, <code>Drain</code>, <code>Dur</code>, <code>PMn</code>, <code>PMx</code>, <code>DI</code>, <code>NI</code>, <code>PS</code>, <code>PT</code>, <code>PP</code></td></tr>
                         <tr><td><code>Res1</code></td><td><code>T</code> tare reservoir scale, <code>TW</code> tare waste reservoir scale</td></tr>
@@ -69,7 +71,9 @@
 {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
 {"FanI":{"S":"2"}}
 {"DHT1":{"T":"24.50","H":"55.00"}}
-{"Pow1":{"P":"180.00","E":"12.30","V":"230.00","C":"0.80","F":"50.00","PF":"0.99"}}</code></pre>
+{"Pow1":{"P":"180.00","E":"12.30","V":"230.00","C":"0.80","F":"50.00","PF":"0.99"}}
+{"Demo1":{"M":"1","D":"0"}}
+{"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}</code></pre>
                 <table>
                     <thead><tr><th>Report</th><th>Fields</th></tr></thead>
                     <tbody>
@@ -77,6 +81,8 @@
                         <tr><td><code>Lt1</code>, <code>Lt2</code></td><td><code>S</code> on/off, <code>CB</code> current brightness, <code>B</code> target brightness, <code>T</code> timer, <code>On</code>/<code>Of</code> timer times, <code>DD</code> dim duration</td></tr>
                         <tr><td><code>FanI</code>, <code>FanE</code></td><td><code>S</code> speed: 0 off, 1 low, 2 high</td></tr>
                         <tr><td><code>Ap1</code>, <code>Sound1</code></td><td><code>S</code> state</td></tr>
+                        <tr><td><code>Demo1</code></td><td><code>M</code> metric/imperial, <code>D</code> debug</td></tr>
+                        <tr><td><code>DemoComp1</code></td><td><code>B</code> boolean value, <code>I</code> integer value, <code>F</code> float value, <code>T</code> simulated CPU temperature, <code>U</code> uptime in seconds</td></tr>
                         <tr><td><code>DHT1</code></td><td><code>T</code> temperature, <code>H</code> humidity</td></tr>
                         <tr><td><code>Ls1</code></td><td><code>R</code> analog reading, <code>D</code> dark (1) / bright (0)</td></tr>
                         <tr><td><code>Pow1</code></td><td><code>P</code> W, <code>E</code> kWh, <code>V</code> V, <code>C</code> A, <code>F</code> Hz, <code>PF</code> power factor</td></tr>

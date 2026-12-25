@@ -31,6 +31,7 @@
             { label: 'Reservoir module', path: 'arduino/reservoir-module.html' },
             { label: 'Hempy module', path: 'hempy-bucket/hempy-module.html' },
             { label: 'Aeroponics module', path: 'aeroponics/aero-module.html' },
+            { label: 'Data exchange', path: 'arduino/data-exchange.html' },
             { label: 'Arduino IDE', path: 'arduino/arduinoIDE.html' },
             { label: 'Visual Studio Code', path: 'arduino/visual-studio-code.html' }
         ] },

@@ -31,6 +31,7 @@ The information presented here was gathered from forums, articles and videos, co
 * **Wireless modules**: Hempy, Aeroponics and Reservoir modules run on their own and report to the Main module over an nRF24L01+ radio link
 * **Sensors**: temperature and humidity (DHT11 / DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), reservoir pH, TDS, weight and temperatures
 * **Home Assistant**: an ESP8266 running ESPHome relays the Main module to Home Assistant, which provides sensors, controls, graphs and a ready made dashboard
+* **Demo module**: a sample module and component for testing and third-party development, with sound, debug logging, data type handling and JSON reporting
 * **Safe by design**: watchdog on every module, pump timeouts, request flags that are only cleared when a module confirms them, and commands that are dropped for offline modules
 * **Metric and imperial units**: switchable at runtime
 * **Documented code**: the complete source is documented with Doxygen and published automatically
@@ -176,6 +177,8 @@ Components that can be controlled remotely handle commands named `Name_Command`,
 | `Fan` (`FanI`, `FanE`) | `O` off, `L` low speed, `H` high speed |
 | `AirPump` (`Ap1`) | `On`, `Of`, `S` (0/1) |
 | `Sound` (`Sound1`) | `E` (0/1, no value toggles), `EE` easter egg |
+| Demo module (`Demo1`) | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now |
+| Demo component (`DemoComp1`) | `B` (0/1, no value toggles), `I` (integer), `F` (float), `S` play test sound, `R` report state |
 | Reservoir module (`Res1`) | `T` tare the reservoir scale, `TW` tare the waste reservoir scale |
 | Aeroponics module (`Aero1`) | `SprayEn`, `SprayDis`, `SprayNow`, `SprayOff`, `PumpOn`, `PumpOff`, `PumpDis`, `Mix`, `T` tare, `Refill`, `Drain`; settings: `Dur`, `PMn`, `PMx`, `DI`, `NI`, `PS`, `PT`, `PP` |
 | Hempy module (`Hemp1`) | Per bucket (`B1...` or `B2...`): `On`, `Off`, `Dis`, `TareB`, `TareDW`; settings: `WI`, `SW`, `MW`, `DT`, `ET`, `PS`, `T`, `D`. Example: `Hemp1_B1On` |
@@ -204,6 +207,72 @@ Every part of the grow box is a C++ class.
 | Reservoir | `PHSensor`, `TDSSensor` | Analog pH and TDS sensors (TDS is temperature compensated) |
 | Reservoir | `WaterTempSensor` | DS18B20 waterproof temperature sensor |
 | All wireless modules | `DHTSensor` (Reservoir only), `Sound` | Air temperature and humidity, buzzer |
+| Main (Demo) | `DemoComponent` | Sample component: bool/int/float values, sound, debug logging, JSON reporting, simulated CPU temperature |
+
+## Demo Module
+
+The **Demo Module** is a sample module and component that demonstrates the Gbox420 architecture. It is useful for:
+
+- **Third-party developers** learning the component/module pattern
+- **Testing** new features and components
+- **Debugging** the ESPHome/Home Assistant integration
+- **Learning** how to create custom modules
+
+### Features
+
+- **Sound feedback** - Plays on/off sounds and test sound sequences through the piezo buzzer
+- **Debug logging** - Detailed log messages when debug mode is enabled
+- **Data type handling** - Demonstrates bool, int, and float value handling
+- **JSON reporting** - Reports all values including simulated CPU temperature and uptime
+- **Home Assistant integration** - Full dashboard with controls, sensors, and graphs
+
+### Commands
+
+| Target | Commands |
+|---|---|
+| Demo module (`Demo1`) | `D` toggle debug, `U` toggle metric/imperial units, `R` report everything now |
+| Demo component (`DemoComp1`) | `B` (0/1, no value toggles), `I` (integer), `F` (float), `S` (play test sound), `R` (report state) |
+
+### JSON Report Example
+
+```json
+{"Demo1":{"M":"1","D":"0"}}
+{"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}
+```
+
+### File Structure
+
+```
+src/
+├── Components/
+│   ├── DemoComponent.h          # Base component class
+│   └── DemoComponent.cpp        # Component implementation
+├── Components_Web/
+│   ├── DemoComponent_Web.h      # Web component with commands
+│   └── DemoComponent_Web.cpp    # Web component implementation
+├── Modules/
+│   ├── DemoModule.h             # Base module class
+│   └── DemoModule.cpp           # Module implementation
+└── Modules_Web/
+    ├── DemoModule_Web.h         # Web module with commands
+    ├── DemoModule_Web.cpp       # Web module implementation
+    └── DemoModule_README.md     # Detailed documentation
+```
+
+### Creating Your Own Module
+
+To create a custom module, follow the Demo Module pattern:
+
+1. Create the base component in `src/Components/`
+2. Create the web component in `src/Components_Web/`
+3. Create the base module in `src/Modules/`
+4. Create the web module in `src/Modules_Web/`
+5. Add settings to `Settings.h` (and increment `Version`)
+6. Integrate into `MainModule_Web`
+7. Add Home Assistant sensors to `configuration_gbox420_main.yaml`
+8. Add dashboard cards to `HomeAssistant_Dashboard.yaml`
+
+See [DemoModule_README.md](src/Modules_Web/DemoModule_README.md) for detailed documentation.
 
 ## Source code
 
@@ -214,13 +283,15 @@ Common                       name, report(), refresh_Sec/FiveSec/Minute()
  |- Module                   queues of components, runs their report and refresh functions
  |   |- Module_Web           adds the command queue for remote commands
  |   |   '- MainModule       owns every component and the wireless transmitter
+ |   |   '- DemoModule_Web   sample module for testing and development
  |   '- HempyModule, AeroModule, ReservoirModule    the wireless modules (run on the Nanos)
  |- Common_Web               interface: commandEvent() handles a remote command
  |   |- AeroModule_Web, HempyModule_Web, ReservoirModule_Web    wireless module proxies (Main side)
+ |   |- DemoModule_Web, DemoComponent_Web                       demo module and component
  |   '- Lights_Web, Fan_Web, AirPump_Web, Sound_Web             Main components with remote commands
  '- Lights, Fan, AirPump, DHTSensor, LightSensor, PowerSensorV3, Sound,
     WeightSensor, WaterPump, HempyBucket, PressureSensor, PressurePump, Aeroponics,
-    PHSensor, TDSSensor, WaterTempSensor                  the components
+    PHSensor, TDSSensor, WaterTempSensor, DemoComponent          the components
 ```
 
 Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`. The wireless message layouts are in `WirelessCommands_Aero.h`, `WirelessCommands_Hempy.h` and `WirelessCommands_Reservoir.h`, included by both sides of the link.
@@ -232,6 +303,10 @@ Gbox420_Mega_Main_ESPHome/     Main module sketch, ESPHome and Home Assistant fi
 Gbox420_Nano_Aero/             Aeroponics module sketch
 Gbox420_Nano_Hempy/            Hempy module sketch
 Gbox420_Nano_Reservoir/        Reservoir module sketch
+src/Components/                Component classes (including DemoComponent)
+src/Components_Web/            Web components with remote commands (including DemoComponent_Web)
+src/Modules/                   Module classes (including DemoModule)
+src/Modules_Web/               Web modules with remote commands (including DemoModule_Web)
 Test_Sketches/                 Calibration sketches (weight sensors..)
 ```
 

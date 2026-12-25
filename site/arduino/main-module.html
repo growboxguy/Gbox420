@@ -107,6 +107,11 @@
             </a>
            </li>
            <li>
+            <a href="#demo-module">
+             Demo Module
+            </a>
+           </li>
+           <li>
             <a href="#physical-layout">
              Physical layout
             </a>
@@ -279,6 +284,54 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>, <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>, <code>Aero1</code>, and <code>Res1</code>. Home Assistant template entities in <code>configuration_gbox420_main.yaml</code> turn these reports into sensors, numbers, switches, and buttons.
           </p>
           <p>See the <a href="data-exchange.html">data exchange reference</a> for the complete command, time, JSON, and wireless packet formats.</p>
+</section>
+<section>
+       <span></span>
+          <h2 id="demo-module">
+              <a href="#demo-module">
+              </a>
+            Demo Module
+          </h2>
+          <p>
+           The <strong>Demo Module</strong> is a sample module and component that demonstrates the Gbox420 architecture. It is useful for third-party developers learning the component/module pattern, testing new features, and debugging the ESPHome/Home Assistant integration.
+          </p>
+          <h3>Features</h3>
+          <ul>
+           <li><strong>Sound feedback</strong> - Plays on/off sounds and test sound sequences through the piezo buzzer</li>
+           <li><strong>Debug logging</strong> - Detailed log messages when debug mode is enabled</li>
+           <li><strong>Data type handling</strong> - Demonstrates bool, int, and float value handling</li>
+           <li><strong>JSON reporting</strong> - Reports all values including simulated CPU temperature and uptime</li>
+           <li><strong>Home Assistant integration</strong> - Full dashboard with controls, sensors, and graphs</li>
+          </ul>
+          <h3>Commands</h3>
+          <table>
+           <thead><tr><th>Target</th><th>Commands</th></tr></thead>
+           <tbody>
+            <tr><td>Demo module (<code>Demo1</code>)</td><td><code>D</code> toggle debug, <code>U</code> toggle metric/imperial units, <code>R</code> report everything now</td></tr>
+            <tr><td>Demo component (<code>DemoComp1</code>)</td><td><code>B</code> (0/1, no value toggles), <code>I</code> (integer), <code>F</code> (float), <code>S</code> (play test sound), <code>R</code> (report state)</td></tr>
+           </tbody>
+          </table>
+          <h3>JSON Report Example</h3>
+          <pre><code>{"Demo1":{"M":"1","D":"0"}}
+{"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}</code></pre>
+          <h3>File Structure</h3>
+          <pre><code>src/
+├── Components/
+│   ├── DemoComponent.h          # Base component class
+│   ├── DemoComponent.cpp        # Component implementation
+├── Components_Web/
+│   ├── DemoComponent_Web.h      # Web component with commands
+│   ├── DemoComponent_Web.cpp    # Web component implementation
+├── Modules/
+│   ├── DemoModule.h             # Base module class
+│   ├── DemoModule.cpp           # Module implementation
+├── Modules_Web/
+    ├── DemoModule_Web.h         # Web module with commands
+    ├── DemoModule_Web.cpp       # Web module implementation
+    ├── DemoModule_README.md     # Detailed documentation</code></pre>
+          <p>
+           See the <a href="https://github.com/growboxguy/Gbox420/blob/master/src/Modules_Web/DemoModule_README.md">Demo Module README</a> on GitHub for detailed documentation and examples of creating your own modules.
+          </p>
 </section>
 <section>
        <span></span>
@@ -831,6 +884,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <img src="../images/arduino/main-module/17-power-sensor-4a5fa885.png"/>
        <span></span>
           <p>
+           <h3>Reset counter</h3>
            Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total power usage even when the power is lost. To clear the counter you need to disconnect the TR and RX lines, hold down the CLR button for 5 seconds, release and press it shortly one more time. Do not forget to disconnect the AC power before doing this procedure, parts of the sensor are exposed to AC power!
           </p>
           <p>
