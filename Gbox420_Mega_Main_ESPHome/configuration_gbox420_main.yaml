@@ -1658,3 +1658,176 @@
           data:
             command: Ap1_S
             data: "false"
+
+    # DEMO MODULE STATE
+    - name: "Gbox420 Demo1 ModuleState"
+      unique_id: gbox420_demo1_modulestate
+      default_entity_id: sensor.gbox420_demo1_modulestate
+      icon: mdi:flask-outline
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set m = j.get('M') %}
+        {{ 'ONLINE' if m is not none else this.state }}
+      attributes:
+        metric: >
+          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {{ j.get('M', this.attributes.get('metric')) }}
+        debug: >
+          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {{ j.get('D', this.attributes.get('debug')) }}
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {{ now().isoformat() if j else this.attributes.get('timestamp') }}
+
+    # DEMO MODULE DEBUG
+    - name: "Gbox420 Demo1 Debug"
+      unique_id: gbox420_demo1_debug
+      default_entity_id: sensor.gbox420_demo1_debug
+      icon: mdi:bug
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set d = j.get('D') %}
+        {{ 'ENABLED' if d | int(0) == 1 else 'DISABLED' if d is not none else this.state }}
+
+    # DEMO MODULE METRIC
+    - name: "Gbox420 Demo1 Metric"
+      unique_id: gbox420_demo1_metric
+      default_entity_id: sensor.gbox420_demo1_metric
+      icon: mdi:ruler
+      state: >
+        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set m = j.get('M') %}
+        {{ 'METRIC' if m | int(0) == 1 else 'IMPERIAL' if m is not none else this.state }}
+
+    # DEMO COMPONENT BOOLEAN VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Bool"
+      unique_id: gbox420_demo1_demo_comp1_bool
+      default_entity_id: sensor.gbox420_demo1_demo_comp1_bool
+      icon: mdi:toggle-switch
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set b = j.get('B') %}
+        {{ 'ON' if b | int(0) == 1 else 'OFF' if b is not none else this.state }}
+      attributes:
+        value: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ j.get('B', this.attributes.get('value')) }}
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ now().isoformat() if 'B' in j else this.attributes.get('timestamp') }}
+
+    # DEMO COMPONENT INTEGER VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Int"
+      unique_id: gbox420_demo1_demo_comp1_int
+      default_entity_id: sensor.gbox420_demo1_demo_comp1_int
+      icon: mdi:counter
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('I', this.state) | int(0) }}
+      attributes:
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ now().isoformat() if 'I' in j else this.attributes.get('timestamp') }}
+
+    # DEMO COMPONENT FLOAT VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Float"
+      unique_id: gbox420_demo1_demo_comp1_float
+      default_entity_id: sensor.gbox420_demo1_demo_comp1_float
+      icon: mdi:chart-bell-curve
+      state_class: measurement
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('F', this.state) | float(0) }}
+      attributes:
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ now().isoformat() if 'F' in j else this.attributes.get('timestamp') }}
+
+    # DEMO COMPONENT CPU TEMPERATURE
+    - name: "Gbox420 Demo1 DemoComp1 Temp"
+      unique_id: gbox420_demo1_demo_comp1_temp
+      default_entity_id: sensor.gbox420_demo1_demo_comp1_temp
+      icon: mdi:thermometer
+      device_class: temperature
+      state_class: measurement
+      unit_of_measurement: "°C"
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('T', this.state) | float(0) }}
+      attributes:
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ now().isoformat() if 'T' in j else this.attributes.get('timestamp') }}
+
+    # DEMO COMPONENT UPTIME
+    - name: "Gbox420 Demo1 DemoComp1 Uptime"
+      unique_id: gbox420_demo1_demo_comp1_uptime
+      default_entity_id: sensor.gbox420_demo1_demo_comp1_uptime
+      icon: mdi:timer-outline
+      unit_of_measurement: "s"
+      state_class: measurement
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('U', this.state) | int(0) }}
+      attributes:
+        timestamp: >
+          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {{ now().isoformat() if 'U' in j else this.attributes.get('timestamp') }}
+
+  number:
+    # DEMO COMPONENT INTEGER VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Int"
+      unique_id: gbox420_demo1_demo_comp1_int_number
+      default_entity_id: number.gbox420_demo1_demo_comp1_int
+      icon: mdi:counter
+      min: -1000
+      max: 1000
+      step: 1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('I', this.state) | int(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: DemoComp1_I
+            data: "{{ value }}"
+
+    # DEMO COMPONENT FLOAT VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Float"
+      unique_id: gbox420_demo1_demo_comp1_float_number
+      default_entity_id: number.gbox420_demo1_demo_comp1_float
+      icon: mdi:chart-bell-curve
+      min: -100
+      max: 100
+      step: 0.1
+      optimistic: false
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {{ j.get('F', this.state) | float(0) }}
+      set_value:
+        - action: esphome.mainesp_send_command
+          data:
+            command: DemoComp1_F
+            data: "{{ value }}"
+
+  switch:
+    # DEMO COMPONENT BOOLEAN VALUE
+    - name: "Gbox420 Demo1 DemoComp1 Bool"
+      unique_id: gbox420_demo1_demo_comp1_bool_switch
+      default_entity_id: switch.gbox420_demo1_demo_comp1_bool
+      icon: mdi:toggle-switch
+      state: >
+        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set b = j.get('B') %}
+        {{ b | int(0) == 1 if b is not none else this.state == 'on' }}
+      turn_on:
+        - action: esphome.mainesp_send_command
+          data:
+            command: DemoComp1_B
+            data: "true"
+      turn_off:
+        - action: esphome.mainesp_send_command
+          data:
+            command: DemoComp1_B
+            data: "false"

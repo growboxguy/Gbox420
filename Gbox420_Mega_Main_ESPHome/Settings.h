@@ -19,7 +19,7 @@
  * \brief Version of the settings layout stored in the EEPROM
  * \details Increment this after changing the SAVED TO EEPROM section (the Settings struct) to force overwriting the stored settings in the Arduino's EEPROM.
  */
-static const uint8_t Version = 1;
+static const uint8_t Version = 2;
 
 // NOT SAVED TO EEPROM
 
@@ -193,6 +193,24 @@ typedef struct __attribute__((packed))
     bool Enabled; ///< Enable/Disable audible alerts
   };
   struct SoundSettings Sound1 = {.Pin = 2, .Enabled = true}; ///< Sound feedback defaults
+
+  /** \brief DemoComponent default settings */
+  struct DemoComponentSettings
+  {
+    bool Enabled; ///< Enable/disable the demo component
+  };
+  struct DemoComponentSettings DemoComponent1 = {.Enabled = true}; ///< Demo component defaults
+
+  /** \brief DemoModule default settings */
+  struct DemoModuleSettings
+  {
+    bool SerialReportDate;   ///< Enable/disable printing timestamps to the Serial monitor output
+    bool SerialReportMemory; ///< Enable/disable printing available dynamic free memory status to the Serial monitor output
+    bool SerialReportJSONFriendly; ///< Enable/disable JSON friendly text reports
+    bool SerialReportJSON;   ///< Enable/disable JSON formatted reports
+    bool SerialReportWireless; ///< Enable/disable wireless package exchange logging
+  };
+  struct DemoModuleSettings DemoMod1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true}; ///< Demo module defaults
 
   uint8_t CompatibilityVersion = Version; ///< Layout validation. Must remain the last variable in the struct.
 } Settings;

@@ -21,6 +21,7 @@ class LightSensor;
 class HempyModule_Web;
 class AeroModule_Web;
 class ReservoirModule_Web;
+class DemoModule_Web;
 
 /**
   \brief Complete MainModule with all of its components
@@ -50,6 +51,7 @@ public:
   AeroModule_Web *AeroModule1 = nullptr;           ///< ESPHome/Home Assistant command interface for an AeroModule
   ReservoirModule_Web *ReservoirModule1 = nullptr; ///< ESPHome/Home Assistant command interface for a ReservoirModule
   HempyModule_Web *HempyModule1 = nullptr;         ///< ESPHome/Home Assistant command interface for a HempyModule
+  DemoModule_Web *DemoModule1 = nullptr;           ///< ESPHome/Home Assistant command interface for a DemoModule
 
   /** \brief Processes a command received from ESPHome or Home Assistant
    *  \param Command Command text in the form Name_Command

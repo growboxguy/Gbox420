@@ -1041,3 +1041,211 @@ views:
         variables:
           - bucket: '2'
           - title: Hempy 2
+  - path: Demo
+    title: Demo Module
+    icon: mdi:flask
+    badges: []
+    cards:
+      - type: entities
+        title: Demo Module Status
+        show_header_toggle: false
+        state_color: true
+        entities:
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_demo1_modulestate
+            name: Demo Module
+            secondary_info: last-updated
+            icon: mdi:flask-outline
+            show_state: false
+            entities:
+              - entity: sensor.gbox420_demo1_modulestate
+                name: State
+              - entity: sensor.gbox420_demo1_debug
+                name: Debug
+              - entity: sensor.gbox420_demo1_metric
+                name: Metric Units
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_demo1_demo_comp1_state
+            name: Demo Component
+            secondary_info: last-updated
+            icon: mdi:test-tube
+            show_state: false
+            entities:
+              - entity: sensor.gbox420_demo1_demo_comp1_bool
+                name: Boolean Value
+              - entity: sensor.gbox420_demo1_demo_comp1_int
+                name: Integer Value
+              - entity: sensor.gbox420_demo1_demo_comp1_float
+                name: Float Value
+              - entity: sensor.gbox420_demo1_demo_comp1_temp
+                name: CPU Temp
+              - entity: sensor.gbox420_demo1_demo_comp1_uptime
+                name: Uptime
+      - type: vertical-stack
+        cards:
+          - type: entities
+            title: Demo Component Controls
+            show_header_toggle: false
+            state_color: true
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_demo1_demo_comp1_bool
+                name: Boolean Control
+                icon: mdi:toggle-switch
+                show_state: false
+                entities:
+                  - icon: mdi:toggle-switch-off
+                    name: 'OFF'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_B
+                        data: '0'
+                  - icon: mdi:toggle-switch
+                    name: 'ON'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_B
+                        data: '1'
+                  - icon: mdi:swap-vertical
+                    name: Toggle
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_B
+                        data: ''
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_demo1_demo_comp1_int
+                name: Integer Control
+                icon: mdi:counter
+                show_state: false
+                entities:
+                  - type: button
+                    icon: mdi:minus
+                    name: '-1'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_I
+                        data: '-1'
+                  - type: button
+                    icon: mdi:plus
+                    name: '+1'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_I
+                        data: '1'
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_demo1_demo_comp1_int
+                    name: Set Value
+                    delay: 5000
+                    speed: 250
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_demo1_demo_comp1_float
+                name: Float Control
+                icon: mdi:chart-bell-curve
+                show_state: false
+                entities:
+                  - type: button
+                    icon: mdi:minus
+                    name: '-0.1'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_F
+                        data: '-0.1'
+                  - type: button
+                    icon: mdi:plus
+                    name: '+0.1'
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: DemoComp1_F
+                        data: '0.1'
+                  - type: custom:numberbox-card
+                    entity: number.gbox420_demo1_demo_comp1_float
+                    name: Set Value
+                    delay: 5000
+                    speed: 250
+          - type: entities
+            title: Actions
+            show_header_toggle: false
+            entities:
+              - icon: mdi:volume-high
+                name: Play Test Sound
+                tap_action:
+                  action: perform-action
+                  perform_action: esphome.mainesp_send_command
+                  data:
+                    command: DemoComp1_S
+                    data: ''
+              - icon: mdi:refresh
+                name: Report Now
+                tap_action:
+                  action: perform-action
+                  perform_action: esphome.mainesp_send_command
+                  data:
+                    command: Demo1_R
+                    data: ''
+              - icon: mdi:bug
+                name: Toggle Debug
+                tap_action:
+                  action: perform-action
+                  perform_action: esphome.mainesp_send_command
+                  data:
+                    command: Demo1_D
+                    data: ''
+              - icon: mdi:ruler
+                name: Toggle Units
+                tap_action:
+                  action: perform-action
+                  perform_action: esphome.mainesp_send_command
+                  data:
+                    command: Demo1_U
+                    data: ''
+      - type: custom:mini-graph-card
+        title: Demo Values History
+        entities:
+          - entity: sensor.gbox420_demo1_demo_comp1_float
+            name: Float Value
+            color: '#ff9800'
+          - entity: sensor.gbox420_demo1_demo_comp1_temp
+            name: CPU Temp
+            color: '#f44336'
+          - entity: sensor.gbox420_demo1_demo_comp1_int
+            name: Integer Value
+            color: '#2196f3'
+            y_axis: secondary
+        line_width: 2
+        hours_to_show: 24
+        smoothing: false
+        show:
+          name: false
+          icon: false
+          state: false
+          legend: true
+          fill: false
+        card_mod:
+          style: |
+            ha-card {
+              border-top-left-radius: 0px;
+              border-top-right-radius: 0px;
+              margin-top: -16px;
+            }
+            .header {
+              display: none;
+            }
+            .graph__legend {
+              font-size: 10px;
+              margin-top: -10px;
+              padding-bottom: 8px;
+            }

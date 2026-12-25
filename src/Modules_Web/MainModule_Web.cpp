@@ -7,6 +7,7 @@
 #include "HempyModule_Web.h"
 #include "AeroModule_Web.h"
 #include "ReservoirModule_Web.h"
+#include "DemoModule_Web.h"
 #include "../Components_Web/Sound_Web.h"
 #include "../Components/DHTSensor.h"
 #include "../Components_Web/Lights_Web.h"
@@ -36,6 +37,7 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Relays ESPHome/Home Assistant commands to the Hempy module and receives sensor readings
   AeroModule1 = new AeroModule_Web(F("Aero1"), this, &ModuleSettings->AeroModule1);            // Relays ESPHome/Home Assistant commands to the Aeroponics module and receives sensor readings
   ReservoirModule1 = new ReservoirModule_Web(F("Res1"), this, &ModuleSettings->ReservoirMod1); // Relays ESPHome/Home Assistant commands to the Reservoir module and receives sensor readings
+  DemoModule1 = new DemoModule_Web(F("Demo1"), this, &ModuleSettings->DemoMod1);               // Demo module for testing and development
   addToReportQueue(this);                                                                      //< Attach to the report event: When triggered the module reports to the serial output
   addToRefreshQueue_FiveSec(this);                                                             //< Attach to a trigger that fires every five seconds and calls refresh_FiveSec()
   addToCommandQueue(this);
