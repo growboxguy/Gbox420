@@ -63,6 +63,9 @@
           </ul>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Wireless settings
+          </h3>
        <span></span>
           <p>
            The Nano uses wireless pipe address <code>Hemp1</code>; keep <code>WirelessChannel</code> in <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">Settings.h</a> matched to the Main module. The serial monitor uses 115200 baud.
@@ -88,6 +91,9 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Component overview
+          </h3>
        <span></span>
            <a href="#hempy-module">
             Hempy module
@@ -124,6 +130,9 @@
            </a>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Pin layout
+          </h3>
        <span></span>
            <img src="../images/hempy-bucket/hempy-module/01-hempy-module-767c2629.png"/>
        <span></span>
@@ -138,6 +147,9 @@
            <img src="../images/hempy-bucket/hempy-module/02-hempy-module-c2d6d9dd.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Hempy module gallery
+          </h3>
        <span></span>
            <img src="../images/hempy-bucket/hempy-module/03-hempy-module-f4627662.jpg"/>
        <span></span>
@@ -159,7 +171,7 @@
           <h3>
               <a href="#verify-the-arduino-and-nrf24l01-connection">
               </a>
-            Verify the Arduino and nRF24L01+ connection
+            Verify wireless connection
           </h3>
           <p>
            By updating the wireless transmission rate:
@@ -176,7 +188,7 @@
           <h3>
               <a href="#relay-data-between-two-nrf24l01-transceivers">
               </a>
-            Relay data between two nRF24L01+ transceivers
+            Relay data between transceivers
           </h3>
           <p>
            You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined struct (group of different data types) known by both parties. One device will initiate the communication (Transmitter) by passing the commandTemplate struct. When the Receiver gets this command, it returns it to the transmitter with a pre-cached responseTemplate struct. A maximum of 32 bytes of data can be exchanged in one transmission.
@@ -199,7 +211,7 @@
           <h3>
               <a href="#relay-multiple-packets-of-data-between-two-nrf24l01">
               </a>
-            Relay multiple packets of data between two nRF24L01+ transceivers
+            Relay multiple data packets
           </h3>
           <p>
            When you need to transfer data larger than 32 bytes, it must be split into multiple transmissions. The transmitter will send multiple commands in a fixed order containing different pre-defined
@@ -585,6 +597,9 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Noise filter gallery
+          </h3>
        <span></span>
            <img src="../images/hempy-bucket/hempy-module/13-noise-filter-087cdbf2.png"/>
        <span></span>

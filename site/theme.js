@@ -174,7 +174,7 @@
         var main = doc.querySelector('main.main-content') || doc.body;
         if (!main) return null;
         var copy = main.cloneNode(true);
-        Array.prototype.forEach.call(copy.querySelectorAll('script, style, noscript, iframe, .sidebar, .site-footer, .footer'), function(element) {
+        Array.prototype.forEach.call(copy.querySelectorAll('script, style, noscript, iframe, .sidebar, .site-footer, .footer, .toc'), function(element) {
             element.remove();
         });
 
@@ -564,6 +564,141 @@
         updateButton();
     }
 
+    function isHeadingExcludedFromToc(heading, main) {
+        if (heading.classList && heading.classList.contains('toc-exclude')) return true;
+        var element = heading.parentNode;
+        while (element && element !== main) {
+            if (element.classList && (element.classList.contains('header') || element.classList.contains('toc') || element.classList.contains('toc-exclude'))) {
+                return true;
+            }
+            element = element.parentNode;
+        }
+        return false;
+    }
+
+    function tocHeadingId(heading, main) {
+        var id = heading.id;
+        var anchor = heading.querySelector('a[href^="#"]');
+        if (!id && anchor) {
+            id = anchor.getAttribute('href').slice(1);
+        }
+        if (!id) {
+            var sibling = heading.previousElementSibling;
+            while (sibling) {
+                if (/^H[1-6]$/.test(sibling.tagName)) break;
+                if (sibling.id) {
+                    id = sibling.id;
+                    break;
+                }
+                sibling = sibling.previousElementSibling;
+            }
+        }
+        if (!id) {
+            var parent = heading.parentElement;
+            while (parent && parent !== main) {
+                if (parent.id && parent.querySelector('h1, h2, h3, h4, h5, h6') === heading) {
+                    id = parent.id;
+                    break;
+                }
+                parent = parent.parentElement;
+            }
+        }
+        if (id) {
+            if (!document.getElementById(id)) heading.id = id;
+            return id;
+        }
+
+        var base = cleanSearchText(heading.textContent).toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'section';
+        id = base;
+        var suffix = 2;
+        while (document.getElementById(id)) {
+            id = base + '-' + suffix;
+            suffix += 1;
+        }
+        heading.id = id;
+        return id;
+    }
+
+    function buildTocTree(items) {
+        var root = { level: 0, children: [] };
+        var stack = [root];
+        items.forEach(function (item) {
+            while (stack.length > 1 && item.level <= stack[stack.length - 1].level) {
+                stack.pop();
+            }
+            var node = { level: item.level, item: item, children: [] };
+            stack[stack.length - 1].children.push(node);
+            stack.push(node);
+        });
+        return root.children;
+    }
+
+    function renderTocList(nodes) {
+        var list = document.createElement('ul');
+        nodes.forEach(function (node) {
+            var listItem = document.createElement('li');
+            var link = document.createElement('a');
+            link.href = '#' + node.item.id;
+            link.textContent = node.item.text;
+            listItem.appendChild(link);
+            if (node.children.length) {
+                var sublist = renderTocList(node.children);
+                sublist.className = 'toc-sublist';
+                listItem.appendChild(sublist);
+            }
+            list.appendChild(listItem);
+        });
+        return list;
+    }
+
+    function createTableOfContents() {
+        var main = document.querySelector('main.main-content');
+        if (!main) return;
+        var headings = Array.prototype.filter.call(
+            main.querySelectorAll('h1, h2, h3, h4, h5, h6'),
+            function (heading) {
+                return !isHeadingExcludedFromToc(heading, main) && cleanSearchText(heading.textContent);
+            }
+        );
+        if (!headings.length) return;
+
+        var items = headings.map(function (heading) {
+            return {
+                level: parseInt(heading.tagName.charAt(1), 10),
+                id: tocHeadingId(heading, main),
+                text: cleanSearchText(heading.textContent)
+            };
+        });
+        var toc = main.querySelector('.toc');
+        if (!toc) {
+            toc = document.createElement('nav');
+            toc.className = 'toc';
+            var header = main.querySelector('.header');
+            if (header) {
+                header.parentNode.insertBefore(toc, header.nextSibling);
+            } else {
+                main.insertBefore(toc, main.firstChild);
+            }
+        }
+
+        var previous = toc.previousElementSibling;
+        if (previous && previous.tagName === 'P' &&
+            cleanSearchText(previous.textContent).toLowerCase() === 'table of contents') {
+            previous.parentNode.removeChild(previous);
+        }
+        toc.innerHTML = '';
+        toc.setAttribute('aria-label', 'Table of contents');
+        if (toc.tagName !== 'NAV') toc.setAttribute('role', 'navigation');
+        var title = document.createElement('p');
+        title.className = 'toc-title';
+        title.textContent = 'Table of contents';
+        toc.appendChild(title);
+        toc.appendChild(renderTocList(buildTocTree(items)));
+        toc.setAttribute('data-toc-generated', 'true');
+    }
+
     function createFooter() {
         var main = document.querySelector('main.main-content');
         if (!main || main.querySelector('.site-footer')) {
@@ -626,6 +761,7 @@
     function initializePage() {
         createNavigation();
         createSidebarControls();
+        createTableOfContents();
         createFooter();
     }
 

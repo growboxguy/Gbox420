@@ -517,6 +517,15 @@ body > .container > main > .footer {
     margin-bottom: 0.25em;
 }
 
+.toc-title {
+    font-weight: 600;
+}
+
+.toc .toc-sublist {
+    list-style: none;
+    padding-left: 1.25em;
+}
+
 @media (max-width: 600px) {
     .footer-icons {
         gap: 8px;

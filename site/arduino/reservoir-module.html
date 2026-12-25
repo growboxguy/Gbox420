@@ -60,6 +60,9 @@
           </ul>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Wireless settings
+          </h3>
        <span></span>
           <p>
            The Nano uses wireless pipe address <code>Res1</code>; keep <code>WirelessChannel</code> in <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Reservoir/Settings.h">Settings.h</a> matched to the Main module. The serial monitor uses 115200 baud.
@@ -86,65 +89,12 @@
 </section>
 <section>
        <span></span>
-          <p>
-           Table of contents
-          </p>
-       <div class="toc">
-          <ul>
-           <li>
-            <a href="#rf-nano">
-             RF-Nano
-            </a>
-           </li>
-           <li>
-            <a href="#buzzer">
-             Buzzer
-            </a>
-           </li>
-           <li>
-            <a href="#bypass-capacitors">
-             Bypass capacitors
-            </a>
-           </li>
-           <li>
-            <a href="#dc-step-down-power-supply">
-             DC step down power supply
-            </a>
-           </li>
-           <li>
-            <a href="#ph-sensor">
-             pH sensor
-            </a>
-           </li>
-           <li>
-            <a href="#temp-and-humidity-sensor">
-             Temp &amp; Humidity sensor
-            </a>
-           </li>
-           <li>
-            <a href="#water-temp-sensor">
-             Water temp sensor
-            </a>
-           </li>
-           <li>
-            <a href="#weight-sensor">
-             Weight sensor
-            </a>
-           </li>
-           <li>
-            <a href="#hx711-4-weight-cells">
-             HX711 + 4 weight cells
-            </a>
-           </li>
-           <li>
-            <a href="#wireless-transceiver">
-             Wireless transceiver
-            </a>
-           </li>
-          </ul>
-       </div>
+          <div class="toc"></div>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Pin layout
+          </h3>
        <span></span>
           <p>
            If you decide to use a different pin layout from what is shown below,  update the
@@ -156,10 +106,16 @@
           <br/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Reservoir module gallery
+          </h3>
        <span></span>
            <img src="../images/arduino/reservoir-module/01-reservoir-module-b9311036.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Reservoir module gallery 2
+          </h3>
        <span></span>
            <img src="../images/arduino/reservoir-module/02-reservoir-module-14279da8.jpg"/>
        <span></span>
@@ -181,7 +137,7 @@
           <h3>
               <a href="#verify-the-arduino-and-nrf24l01-connection">
               </a>
-            Verify the Arduino and nRF24L01+ connection
+            Verify wireless connection
           </h3>
           <p>
            By updating the wireless transmission rate:
@@ -198,7 +154,7 @@
           <h3>
               <a href="#relay-data-between-two-nrf24l01-transceivers">
               </a>
-            Relay data between two nRF24L01+ transceivers
+            Relay data between transceivers
           </h3>
           <p>
            You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined
@@ -225,7 +181,7 @@
           <h3>
               <a href="#relay-multiple-packets-of-data-between-two-nrf24l01">
               </a>
-            Relay multiple packets of data between two nRF24L01+ transceivers
+            Relay multiple data packets
           </h3>
           <p>
            When you need to transfer data larger than 32 bytes, it must be split into multiple transmissions. The transmitter will send multiple commands in a fixed order containing different pre-defined
@@ -573,12 +529,18 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            pH sensor gallery
+          </h3>
        <span></span>
            <img src="../images/arduino/reservoir-module/10-ph-sensor-52919c50.png"/>
        <span></span>
            <img src="../images/arduino/reservoir-module/11-ph-sensor-304f868e.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            pH calibration
+          </h3>
        <span></span>
           <p>
            pH calibration: Re-connect the pH probe  and follow the below process to gather two readings to complete the calibration.
@@ -607,6 +569,9 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            pH sensor gallery 2
+          </h3>
        <span></span>
            <img src="../images/arduino/reservoir-module/12-ph-sensor-67988e18.png"/>
        <span></span>

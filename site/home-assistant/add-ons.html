@@ -85,123 +85,7 @@
 </section>
 <section>
        <span></span>
-          <p>
-           Table of contents
-          </p>
-       <div class="toc">
-          <ul>
-           <li>
-            <a href="#visual-studio-code">
-             Visual Studio Code
-            </a>
-           </li>
-           <li>
-            <a href="#home-assistant-google-drive-backup">
-             Home Assistant Google Drive Backup
-            </a>
-           </li>
-           <li>
-            <a href="#duck-dns">
-             Duck DNS
-            </a>
-           </li>
-           <li>
-            <a href="#adguard-home">
-             AdGuard Home
-            </a>
-           </li>
-           <li>
-            <a href="#settings-dns-settings">
-             Settings - DNS settings
-            </a>
-           </li>
-           <li>
-            <a href="#settings-encryption-settings">
-             Settings - Encryption settings
-            </a>
-           </li>
-           <li>
-            <a href="#filters-dns-blocklist">
-             Filters - DNS blocklist
-            </a>
-           </li>
-           <li>
-            <a href="#filters-dns-rewrites">
-             Filters - DNS rewrites
-            </a>
-           </li>
-           <li>
-            <a href="#testing-dns-server">
-             Testing DNS server
-            </a>
-           </li>
-           <li>
-            <a href="#samba-share">
-             Samba share
-            </a>
-           </li>
-           <li>
-            <a href="#wireguard-vpn-server">
-             WireGuard VPN server
-            </a>
-           </li>
-           <li>
-            <a href="#client-setup">
-             Client setup
-            </a>
-           </li>
-           <li>
-            <a href="#vpn-client-android">
-             VPN client - Android
-            </a>
-           </li>
-           <li>
-            <a href="#vpn-client-windows">
-             VPN client - Windows
-            </a>
-           </li>
-           <li>
-            <a href="#node-red">
-             Node-RED
-            </a>
-           </li>
-           <li>
-            <a href="#node-red-companion-integration">
-             Node-RED companion integration
-            </a>
-           </li>
-           <li>
-            <a href="#node-red-add-on">
-             Node-RED add-on
-            </a>
-           </li>
-           <li>
-            <a href="#mosquitto-broker">
-             Mosquitto broker
-            </a>
-           </li>
-           <li>
-            <a href="#influxdb">
-             InfluxDB
-            </a>
-           </li>
-           <li>
-            <a href="#grafana">
-             Grafana
-            </a>
-           </li>
-           <li>
-            <a href="#ssh-and-web-terminal-optional">
-             SSH &amp; Web Terminal (optional)
-            </a>
-           </li>
-           <li>
-            <a href="#using-authorized-keys">
-             Using Authorized_keys
-            </a>
-           </li>
-          </ul>
-       </div>
+          <div class="toc"></div>
 </section>
 <section>
        <span></span>
@@ -1054,6 +938,9 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            VPN client gallery
+          </h3>
        <span></span>
            <img src="../images/home-assistant/add-ons/54-vpn-client-android-a0b47882.png"/>
        <span></span>
@@ -1062,6 +949,9 @@
            <img src="../images/home-assistant/add-ons/56-vpn-client-android-e17bf467.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Generate VPN keys
+          </h3>
        <span></span>
           <p>
            The last step is securing the setup by generating new public and private keys in the WireGuard app and storing the new public key in Home Assistant's
@@ -1072,12 +962,18 @@
           </p>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            VPN client gallery 2
+          </h3>
        <span></span>
            <img src="../images/home-assistant/add-ons/57-vpn-client-android-b82730f5.png"/>
        <span></span>
            <img src="../images/home-assistant/add-ons/58-vpn-client-android-ca7804e1.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Configure VPN keys
+          </h3>
        <span></span>
           <p>
            On the in Home Assistant server store the new public key in the
@@ -1388,7 +1284,7 @@
           <h1>
               <a href="#mosquitto-broker">
               </a>
-            Mosquitto broker (historical, optional)
+            Mosquitto broker (legacy)
           </h1>
           <p>
            The following MQTT instructions describe the older ESP-link and Node-RED integration. They are not required for the current ESPHome-based Main module.
@@ -1675,6 +1571,9 @@
            <img src="../images/home-assistant/add-ons/98-grafana-9440aad8.png"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Import dashboards
+          </h3>
        <span></span>
           <p>
            At this point, all the required Add-ons are installed and we are ready to import the
@@ -1848,6 +1747,9 @@
            <img src="https://sites.google.com/sitesv-images-rt/APXyLQcREQxWj5b8a_5DzMVObkf4lSYR5v2I4q39et3cJFGOydtN671NoF4WApddHsc6mye5vAw21UixwUzvepXjTSKOqEAPz3l0ZxOFdSzqIKc7sKmElAx4LpybiQ99834syW7C6tslaR7ILa7Ku4wQQQZNKlduTOFNFCjSMrpk9BKOTCDgBodwUbrJkILMEp1aEQW0hZjgPYDBkKt8voT_7OPamdIV_j18mQXIyF4C=w1280"/>
 </section>
 <section>
+          <h3 class="toc-exclude">
+            Remove debug settings
+          </h3>
        <span></span>
           <p>
            Once SSH login using keys is working delete the 'log_level: debug' line from the configuration and remove the secrets.yaml TerminalAccess entry.

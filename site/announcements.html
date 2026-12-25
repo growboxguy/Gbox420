@@ -30,7 +30,7 @@
           <h2>
               <a href="#main-module-migration-to-esphome">
               </a>
-            Main module migration to ESPHome
+            ESPHome migration
           </h2>
           <p>
            The Main module is being migrated from ESP-link to ESPHome. The ESP8266 now runs ESPHome and connects the Main module directly to Home Assistant, which provides the sensors, controls, graphs, and dashboard. ESP-link, MQTT, Node-RED, Grafana and the embedded web interface are no longer required.
@@ -87,7 +87,7 @@
           <h2>
               <a href="#gate-opener-using-esphome-on-a-raspberry-pi-pico-w">
               </a>
-            Gate opener using ESPHome on a Raspberry Pi Pico W
+            Gate opener with Pico W
           </h2>
           <p>
            Recently, I needed a way to open an automatic gate. I used a Raspberry Pi Pico W along with a relay to simulate a 1-second button press, which triggers the gate motor to start or stop. I'm documenting the setup here:
@@ -104,7 +104,7 @@
           <h2>
               <a href="#new-hempy-module-using-esphome-on-a-raspberry-pi-pico-w">
               </a>
-            New Hempy Standalone module using ESPHome on a Raspberry Pi Pico W
+            Hempy module with Pico W
           </h2>
           <p>
            With the Pico W’s built-in WiFi, each module connects directly to Home Assistant, removing the need for the Main module
@@ -133,7 +133,7 @@
           <h2>
               <a href="#historical-announcement">
               </a>
-            Historical announcement: Interactive Home Assistant dashboard for the Main module
+            Historical dashboard
           </h2>
           <p>
            This historical announcement describes an earlier MQTT-based dashboard. The current dashboard uses ESPHome serial events and Home Assistant template entities; Node-RED and MQTT are not required. See the <a href="home-assistant/dashboards.html">current dashboard guide</a>.
@@ -143,6 +143,12 @@
 </section>
 <section>
        <span></span>
+          <span id="dashboard-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#dashboard-gallery">
+              </a>
+            Dashboard gallery
+          </h3>
            <img src="images/announcements/04-interactive-home-assistant-dashboard-for-the-main-module-be5468a2.png"/>
        <span></span>
            <img src="images/announcements/05-interactive-home-assistant-dashboard-for-the-main-module-fdf69390.png"/>
@@ -153,7 +159,7 @@
           <h2>
               <a href="#moved-waste-reservoir-weight-sensor">
               </a>
-            Moved waste reservoir weight sensor
+            Waste reservoir sensor
           </h2>
           <p>
            Due to memory limitations on the Hempy module, the waste reservoir weight sensor has been relocated to the Reservoir module. The Hempy module now features updated watering logic that exclusively relies on the bucket weight sensor to calculate the amount of water drained during watering.
@@ -173,6 +179,12 @@
 </section>
 <section>
        <span></span>
+          <span id="aeroponics-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#aeroponics-gallery">
+              </a>
+            Aeroponics gallery
+          </h3>
            <img src="images/announcements/06-aeroponics-update-6d023c76.jpg"/>
        <span></span>
            <img src="images/announcements/07-aeroponics-update-28da87dd.png"/>
@@ -181,6 +193,12 @@
 </section>
 <section>
        <span></span>
+          <span id="misting-loop-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#misting-loop-gallery">
+              </a>
+            Misting loop gallery
+          </h3>
            <img src="images/announcements/09-aeroponics-update-13628a91.png"/>
        <span></span>
            <img src="images/announcements/10-aeroponics-update-21335dfa.jpg"/>
@@ -235,7 +253,7 @@
           <h2>
               <a href="#historical-announcement-2">
               </a>
-            Historical announcement: MQTT and Node-RED support (superseded)
+            Legacy MQTT and Node-RED
           </h2>
           <p>
            This announcement describes the older MQTT and Node-RED integration. The current Main module uses ESPHome serial events and native Home Assistant templates instead.
@@ -266,9 +284,8 @@
           <h3>
               <a href="#sketchup-3d-warehouse-gbox420-showroom">
               </a>
-            SketchUp 3D Warehouse:
             <a href="https://3dwarehouse.sketchup.com/model/81174bd3-0bef-41d9-aa38-e04fa700114c/Gbox420-ShowRoom">
-             Gbox420 - ShowRoom
+             SketchUp showroom
             </a>
           </h3>
           <p>
@@ -281,6 +298,12 @@
 </section>
 <section>
        <span></span>
+          <span id="showroom-gallery"></span>
+          <h4 class="toc-exclude">
+              <a href="#showroom-gallery">
+              </a>
+            Showroom gallery
+          </h4>
            <img src="images/announcements/18-sketchup-3d-warehouse-gbox420-showroom-908edd85.png"/>
        <span></span>
            <img src="images/announcements/19-sketchup-3d-warehouse-gbox420-showroom-a3084cdb.png"/>
@@ -291,7 +314,7 @@
           <h2>
               <a href="#new-hempy-bucket-ui-and-watering-logic">
               </a>
-            New Hempy Bucket UI and watering logic
+            Hempy watering logic
           </h2>
           <p>
            Weight-based watering now displays the measured Wet weight and the calculated Dry Weight for the next watering. Check out the
@@ -308,7 +331,7 @@
           <h2>
               <a href="#migrated-the-hempy-and-aero-modules-to-finite-state-machine">
               </a>
-            Migrated the Hempy and Aero modules to finite-state machine logic
+            Hempy and Aero state machines
           </h2>
           <p>
            Instead of having a jungle of if-else conditions to track the state of each module, I'm now using the
@@ -335,7 +358,7 @@
               <a href="#hempy-bucket-irrigation-update">
               </a>
             <a href="hempy-bucket/irrigation.html">
-             Hempy bucket - Irrigation update
+             Irrigation update
             </a>
           </h2>
           <p>
@@ -362,12 +385,24 @@
 </section>
 <section>
        <span></span>
+          <span id="ups-installation-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#ups-installation-gallery">
+              </a>
+            UPS installation gallery
+          </h3>
            <img src="images/announcements/26-car-battery-ups-695be8b8.jpg"/>
        <span></span>
            <img src="images/announcements/27-car-battery-ups-e9b0640c.jpg"/>
 </section>
 <section>
        <span></span>
+          <span id="ups-wiring-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#ups-wiring-gallery">
+              </a>
+            UPS wiring gallery
+          </h3>
            <img src="images/announcements/28-car-battery-ups-5e7a0635.png"/>
 </section>
 <section>
@@ -416,6 +451,12 @@
 </section>
 <section>
        <span></span>
+          <span id="pump-control-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#pump-control-gallery">
+              </a>
+            Pump control gallery
+          </h3>
            <img src="images/announcements/31-pwm-pump-speed-control-d6f9f5e4.png"/>
        <span></span>
            <img src="images/announcements/32-pwm-pump-speed-control-35de5981.png"/>
@@ -426,7 +467,7 @@
           <h2>
               <a href="#aeroponics-day-and-night-spray-interval">
               </a>
-            Aeroponics - Day and Night spray interval
+            Day/night spray intervals
           </h2>
           <p>
            Now you can define different spray intervals for when the lights are ON and when they are OFF. The current state is determined by the state of the lights and the light sensor feedback. If any of the lights are on OR the light sensor detects light the Main module signals to the Aeroponics module to enable Day mode, in darkness the Night interval is applied.
@@ -434,6 +475,12 @@
 </section>
 <section>
        <span></span>
+          <span id="day-night-spray-gallery"></span>
+          <h3 class="toc-exclude">
+              <a href="#day-night-spray-gallery">
+              </a>
+            Day/night spray gallery
+          </h3>
            <img src="images/announcements/33-aeroponics-day-and-night-spray-interval-a8bb820e.png"/>
 </section>
 <section>
@@ -442,7 +489,7 @@
           <h2>
               <a href="#lights-fade-in-out-option-when-turning-the-lights-on-off">
               </a>
-            Lights - Fade in/out option when turning the lights ON/OFF
+            Light fade in/out
           </h2>
           <p>
            With Fade in/out enabled the lights slowly transition from ON to OFF and from OFF to ON state using PWM dimming. On the Gbox420 interface now you can set the brightness increase/decrease rate in 1% increments, and how often to make a change in seconds.
@@ -461,11 +508,23 @@
 </section>
 <section>
        <span></span>
+          <span id="fade-video"></span>
+          <h3 class="toc-exclude">
+              <a href="#fade-video">
+              </a>
+            Fade in/out video
+          </h3>
             <iframe allowfullscreen="" src="https://www.youtube.com/embed/ID9rE5JewVg?embed_config=%7B%22enc%22:%22AR6je-kDav2q7d4mEG1BNbS-llG2qyW9Vm6bMGlf6CaCfqvuH_HJGk0SNZex64nOmkmcmDXMpJNJKZYtCTLhPgOE8toHpSblNkhdbuuel5MDLNdxqWL-oI4oZbF_QBGgIjX3hoUBfe1OgIJjq92Yr732ZkUanu7lfttZOh4uxPW1gUhL73p3smvUbX5N-uQ1CtwC1p8FOa5ezhkeTO16dUvDY3lkIfVjc9D-70ra8v7KQQpjo54xnj65gyWkNLXV7WUj99QXtTKeHFc_jKD-eCX8ngchm9TZs60s-DImRVwrejVG7BGi2B7zKIe3uNi21oS02vXsoI0z1xc4oEvliMXgGh_kV7y63KJXNsbzMkIZPQ%3D%3D%22%7D&amp;enablejsapi=1&amp;errorlinks=1&amp;origin=https://sites.google.com&amp;vl=1">
             </iframe>
 </section>
 <section>
        <span></span>
+          <span id="recommended-video"></span>
+          <h3 class="toc-exclude">
+              <a href="#recommended-video">
+              </a>
+            Recommended video
+          </h3>
           <p>
            Another recommended video is:
            <br/>
