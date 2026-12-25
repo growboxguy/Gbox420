@@ -33,7 +33,7 @@
           <ul>
            <li>
             <p>
-             AdGuard Home:  Required for DNS redirection when connecting from the local WiFi network and using SSL certificates with HTTPS. Also super useful for blocking ads/malware on devices connected to the local WiFi.
+             AdGuard Home:  Required for DNS redirection when connecting from the local Wi-Fi network and using SSL certificates with HTTPS. Also super useful for blocking ads/malware on devices connected to the local Wi-Fi.
             </p>
            </li>
            <li>
@@ -257,7 +257,7 @@
             Home Assistant Google Drive Backup
           </h1>
           <p>
-           One of the most important addons: making sure we have regular full backups of Home Assistant OS using
+           One of the most important add-ons: making sure we have regular full backups of Home Assistant OS using
            <a href="https://github.com/sabeechen/hassio-google-drive-backup">
             Home Assistant Google Drive Backup
            </a>
@@ -336,7 +336,7 @@
                <a href="https://www.duckdns.org/">
                 DuckDNS.org
                </a>
-               and create an account by logging in through any of the available account services (Google, Github, Twitter, Persona)
+               and create an account by logging in through any of the available account services (Google, GitHub, Twitter, Persona)
               </p>
              </li>
              <li>
@@ -404,7 +404,7 @@
           <ul>
            <li>
             <p>
-             /ssl/fullchain.pem : Contains your server's public certificate along with intermediate certificates for DuckDNS servers
+             /ssl/fullchain.pem: Contains your server's public certificate along with intermediate certificates for DuckDNS servers
             </p>
            </li>
            <li>
@@ -719,7 +719,7 @@
             Samba share
           </h1>
           <p>
-           Home Assistant stores its configuration files, addons, media, and SSL certificates in folders.  Samba share makes these accessible via a file share.
+           Home Assistant stores its configuration files, add-ons, media, and SSL certificates in folders.  Samba share makes these accessible via a file share.
            <br/>
            Only needed during the setup of WireGuard VPN and Node-RED add-ons, no need to set it to start on boot.
           </p>
@@ -904,17 +904,17 @@
           <ul>
            <li>
             <p>
-             Address: This is the next free IP address from the VPN IP range configured on the server-side. The first client should have the IP ending with  .2 , additional clients should increment this.
+             Address: This is the next free IP address from the VPN IP range configured on the server-side. The first client should have the IP ending with  .2, additional clients should increment this.
             </p>
            </li>
            <li>
             <p>
-             DNS: Since we are using AdGuard Home as a private DNS server for DNS redirection and Ad-blocking set this to the Home Assistant server`s IP.
+             DNS: Since we are using AdGuard Home as a private DNS server for DNS redirection and Ad-blocking set this to the Home Assistant server's IP.
             </p>
            </li>
            <li>
             <p>
-             PublicKey: This is the VPN server`s Public key
+             PublicKey: This is the VPN server's Public key
             </p>
            </li>
            <li>
@@ -1219,7 +1219,7 @@
            <a href="https://github.com/zachowj/hass-node-red">
             hass-node-red GitHub library
            </a>
-           as a ZIP file. Inside the ZIP file locate the /hass-node-red-main/custom_components/nodered/ folder and upload its contents to Home Assistant under the config/custom_components/nodered folder (create the custom_components/nodered folder) . Requires the
+           as a ZIP file. Inside the ZIP file locate the /hass-node-red-main/custom_components/nodered/ folder and upload its contents to Home Assistant under the config/custom_components/nodered folder (create the custom_components/nodered folder). Requires the
            <a href="add-ons.html#samba-share">
             Samba share add-on
            </a>
@@ -1356,7 +1356,7 @@
            <img src="../images/home-assistant/add-ons/81-connecting-esp-link-d42dedb4.png"/>
        <span></span>
           <p>
-           Click the Update server settings! button and restart the ESP-link firmware from the Debug log tab using the Reset esp-link button.  Wait a few seconds for the ESP-link firmware to reload, then restart the Gbox420 Arduino sketch using the: μC Console tab - Reset μC button. After this go back to the REST/MQTT tab where the MQTT client state should now display connected state. If it still displays disconnected double-check the server details, make sure SLIP and MQTT are enabled, and verify that the ESP-Link is connected to a WiFi network.
+           Click the Update server settings! button and restart the ESP-link firmware from the Debug log tab using the Reset esp-link button.  Wait a few seconds for the ESP-link firmware to reload, then restart the Gbox420 Arduino sketch using the: μC Console tab - Reset μC button. After this go back to the REST/MQTT tab where the MQTT client state should now display connected state. If it still displays disconnected double-check the server details, make sure SLIP and MQTT are enabled, and verify that the ESP-Link is connected to a Wi-Fi network.
           </p>
           <p>
            On the Home Assistant server you should see the MQTT client registering under Supervisor - Mosquitto broker - Log tab:
@@ -1670,7 +1670,7 @@
            <img src="../images/home-assistant/add-ons/105-using-authorized-keys-f0a84d51.png"/>
        <span></span>
           <p>
-           Add the key under Supervisor - Dashboard - SSH &amp; Web Terminal - Config tab as the ssh authorized_keys attribute and blank out the password attribute :
+           Add the key under Supervisor - Dashboard - SSH &amp; Web Terminal - Config tab as the ssh authorized_keys attribute and blank out the password attribute:
           </p>
           <p>
            ssh:

@@ -26,7 +26,7 @@
           </h1>
        <span></span>
           <p>
-           In this chapter, we are setting up the main module consisting of an Arduino Mega2560 and an ESP8266 WiFi chip, which are the central hub of the automation and responsible for the following tasks:
+           In this chapter, we are setting up the main module, which consists of an Arduino Mega2560 and an ESP8266 Wi-Fi chip. The module is the central hub of the automation and is responsible for the following tasks:
           </p>
           <ul>
            <li>
@@ -285,7 +285,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
             Physical layout
           </h1>
           <p>
-           A junction box with 12 holes was used to house the components of the Main module. These boxes are very easy to work with, you just need to drill a slightly smaller hole than the cable diameter in the rubber cap covering the holes.
+           A junction box with 12 holes was used to house the components of the Main module. These boxes are very easy to work with; you just need to drill a slightly smaller hole than the cable diameter in the rubber cap covering the holes.
           </p>
 </section>
 <section>
@@ -330,7 +330,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
             Buzzer
           </h1>
           <p>
-           When a module starts up or receives a command a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
+           When a module starts up or receives a command, a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current, make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud, use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
           </p>
           <p>
            + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) - 1kΩ(quiet)
@@ -396,7 +396,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            that explains bypass capacitors.
           </p>
           <p>
-           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol, connect this to Ground (or the more negative line). Do not mix up the polarity as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity, they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long they support a minimum of 16V voltage.
+           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol; connect this to Ground (or the more negative line). Do not mix up the polarity, as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity; they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long as they support a minimum of 16V voltage.
           </p>
           <p>
            DC input 12V
@@ -416,15 +416,15 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <br/>
           </p>
           <p>
-           DC step down output 7V
+           DC step-down output 7V
            <br/>
-           1000 uF - 16V Electrolytic capacitor + pin: DC step down Vo+ output
+           1000 uF - 16V Electrolytic capacitor + pin: DC step-down Vo+ output
           </p>
           <p>
            1000 uF - 16V Electrolytic capacitor - pin: Ground
           </p>
           <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: DC step down Vo+ output
+           0.1 uF - 50V Ceramic capacitor pin 1: DC step-down Vo+ output
           </p>
           <p>
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
@@ -499,19 +499,19 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           <h1>
               <a href="#dc-step-down-power-supply">
               </a>
-            DC step down power supply
+            DC step-down power supply
           </h1>
           <p>
-           To convert the 12V power input and feed the Arduino and the 8 port Relay module two DC to DC step down power supplies are used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage you will need to have a multimeter tool to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse polarity protection diode like the barrel jack, never mix up GND and Vo+ from the power supply!
+           To convert the 12V power input and feed the Arduino and the 8 port Relay module two DC-to-DC step-down power supplies are used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage, you will need a multimeter to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse-polarity protection diode like the barrel jack; never mix up GND and Vo+ from the power supply!
           </p>
           <p>
-           Arduino: Using a step down-power supply to power the Arduino Mega2560 is optional as it already supports 12V through either the Vin pin or the barrel jack connector. The reason I opted for using the buck converter to provide 7V to the Vin pin is to reduce the heat generated by the  Arduino's voltage regulator.
+           Arduino: Using a step-down power supply to power the Arduino Mega2560 is optional because it already supports 12V through either the Vin pin or the barrel jack connector. The reason I opted for using the buck converter to provide 7V to the Vin pin is to reduce the heat generated by the  Arduino's voltage regulator.
           </p>
           <p>
-           Relay module: The relay module needs 5V to operate. When a single relay is active it uses ~60 mA, when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual power supply adjusted to 5V and connect it to the JD-VCC pin of the relay module.
+           Relay module: The relay module needs 5V to operate. When a single relay is active, it uses ~60 mA; when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual power supply adjusted to 5V and connect it to the JD-VCC pin of the relay module.
           </p>
           <p>
-           Arduino - DC step down power supply
+           Arduino - DC step-down power supply
           </p>
           <p>
            VO+ pin: Arduino Vin. Adjusted to 7 volts.
@@ -529,7 +529,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <br/>
           </p>
           <p>
-           Relay module - DC step down power supply
+           Relay module - DC step-down power supply
           </p>
           <p>
            VO+ pin: Relay module JD-VCC. Adjusted to 5 volts.
@@ -577,7 +577,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
             Dimming
           </h1>
           <p>
-           The B variant of the Meanwell HLG LED driver`s dimming circuit supports 3 different dimming options:
+           The B variant of the Mean Well HLG LED driver's dimming circuit supports three different dimming options:
           </p>
           <ul>
            <li>
@@ -601,7 +601,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <a href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/">
             PWM signal
            </a>
-           and modulating the voltage between the LED driver`s DIM+ and DIM- cables with it. As the HLG LED drivers use 10V signals it cannot be directly controlled by the 5V Arduino,  an electrically isolated switch called an optocoupler is required to interconnect the two systems using different voltage signals.
+           and modulating the voltage between the LED driver's DIM+ and DIM- cables with it. As the HLG LED drivers use 10V signals it cannot be directly controlled by the 5V Arduino,  an electrically isolated switch called an optocoupler is required to interconnect the two systems using different voltage signals.
           </p>
 </section>
 <section>
@@ -657,7 +657,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </a>
           </p>
           <p>
-           Expected test result: Increase brightness of Light 1 from 0% to 100% in 20 seconds, waiting 5 seconds, and decreasing the brightness back to 0% in 20 sec. After 5 sec the cycle restarts.
+           Expected test result: Increase the brightness of Light 1 from 0% to 100% in 20 seconds, wait 5 seconds, and decrease the brightness back to 0% in 20 seconds. After 5 seconds, the cycle restarts.
           </p>
 </section>
 <section>
@@ -677,7 +677,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <a href="https://forum.arduino.cc/index.php?topic=72092.msg541587#msg541587">
             this Arduino Forum entry
            </a>
-           to customize PWM frequency. The Main sketch by default depends on Timer 1 that controls ports 12 and 11 to generate the 490Hz PWM frequency for dimming.
+           to customize PWM frequency. By default, the Main sketch depends on Timer 1, which controls ports 12 and 11 to generate the 490 Hz PWM frequency for dimming.
           </p>
           <p>
            Note 2: Most drivers do not allow dimming to 0%. For example, HLG does not recommend going below 6%. This limit can be adjusted in
@@ -687,7 +687,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            by changing the DimmingLimit in the LightsSettings section.
           </p>
           <p>
-           Note 3: When the Arduino PWM signal is HIGH the collector and emitter on the Output legs are shorted, signaling LOW. This HIGH - LOW difference is called an inverting output, meaning the HLG dimming will measure the inverse of the PWM duty cycle ( Arduino duty cycle: 90% ➞  HLG measures 10% duty cycle, Arduino duty cycle 20% ➞ HLG measures 80% duty cycle). This is compensated in the Arduino sketch.
+           Note 3: When the Arduino PWM signal is HIGH, the collector and emitter on the Output legs are shorted, signaling LOW. This HIGH - LOW difference is called an inverting output, meaning the HLG dimming will measure the inverse of the PWM duty cycle ( Arduino duty cycle: 90% ➞  HLG measures 10% duty cycle, Arduino duty cycle 20% ➞ HLG measures 80% duty cycle). This is compensated in the Arduino sketch.
           </p>
 </section>
 <section>
@@ -708,7 +708,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
             Light sensor
           </h1>
           <p>
-           The LM393 light sensor used in this project has one digital and one analog output. The digital output signals if the screw adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value means stronger light. To make more sense the test sketch inverts the readings, making 0 the darkest analog reading and 1023 the brightest.
+           The LM393 light sensor used in this project has one digital and one analog output. The digital output signals when the screw-adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value means stronger light. To make more sense of the readings, the test sketch inverts them, making 0 the darkest analog reading and 1023 the brightest.
           </p>
           <p>
            A0 pin: Arduino A0 (analog input)
@@ -777,7 +777,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            LED brightness cycles between 8% and 100%, pausing for 10 seconds on Max and Min values.
           </p>
           <p>
-           Using an LM393 light sensor I have taken measurements every 10% over the course of 6 full loops, as the graph shows the light intensity was pretty consistent at the different dimming stages. At 100% output the Arduino PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+ voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Meanwell does not recommend dimming below 6%, this is the reason the duty cycle is maxed out at 92% on the Arduino side providing dimming to 8%.
+           Using an LM393 light sensor, I have taken measurements every 10% over the course of 6 full loops; as the graph shows, the light intensity was pretty consistent at the different dimming stages. At 100% output, the Arduino PWM signal duty cycle is 0% and the maximum dimming is at 92% duty cycle. This is due to the inverting logic of the optocoupler: When the Arduino signal is high(5V) the optocoupler outputs are shorted pulling DIM+ voltage to DIM- (0V), when the Arduino output is low (0V), the DIM+ cable is high (10V). Mean Well does not recommend dimming below 6%; this is the reason the duty cycle is maxed out at 92% on the Arduino side providing dimming to 8%.
           </p>
 </section>
 <section>
@@ -802,7 +802,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           </h3>
        <span></span>
           <p>
-           Fun fact: The photo where the light looks stronger is the fully dimmed state, the camera could not handle the maximum brightness
+           Fun fact: The photo where the light looks stronger is the fully dimmed state; the camera could not handle the maximum brightness.
           </p>
 </section>
 <section>
@@ -817,7 +817,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
           </small>
           <p>
-           To measure the total power consumption a PZEM-004T V3.0 energy monitor is used. It communicates with Arduino over TTL serial data and measures Voltage, Current, Power Consumption, and Total Energy Usage with a
+           To measure the total power consumption, a PZEM-004T V3.0 energy monitor is used. It communicates with the Arduino over TTL serial data and measures Voltage, Current, Power Consumption, and Total Energy Usage with a
            <a href="https://www.electronics-tutorials.ws/transformer/current-transformer.html">
             Current Transformer (CT)
            </a>
@@ -828,7 +828,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
        <span></span>
           <p>
            <h3>Reset counter</h3>
-           Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total power usage even when the power is lost. To clear the counter you need to disconnect the TR and RX lines, hold down the CLR button for 5 seconds, release and press it shortly one more time. Do not forget to disconnect the AC power before doing this procedure, parts of the sensor are exposed to AC power!
+           Resetting the total power consumption counter: The power meter uses non-volatile flash storage to keep the total power usage even when the power is lost. To clear the counter, you need to disconnect the TR and RX lines, hold down the CLR button for 5 seconds, release it, and press it briefly one more time. Do not forget to disconnect the AC power before doing this procedure; parts of the sensor are exposed to AC power!
           </p>
           <p>
            DC side
@@ -935,7 +935,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
           </small>
           <p>
-           An 8 channel relay module is used to control AC power to the LED driver 1 and 2, a two-speed internal fan, a two-speed exhaust fan, reservoir air pump and one other devices of your choice. Multi-channel relays tend to use negative logic, where: HIGH = relay OFF, LOW = relay ON. You can find more details of how relays work at
+           An 8-channel relay module is used to control AC power to LED drivers 1 and 2, a two-speed internal fan, a two-speed exhaust fan, the reservoir air pump, and one other device of your choice. Multi-channel relays tend to use negative logic, where HIGH = relay OFF and LOW = relay ON. You can find more details of how relays work at
            <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
             lastminuteengineers.com
            </a>
@@ -949,17 +949,17 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           <ul>
            <li>
             <p>
-             NC: Normally Closed. When the relay is off or has no power this pin is connected to COM. When the relay is on this pin is not connected.
+             NC: Normally Closed. When the relay is off or has no power, this pin is connected to COM. When the relay is on, this pin is not connected.
             </p>
            </li>
            <li>
             <p>
-             COM: Common. The incoming power cable connects here, based on the relay's state the power is directed to the NC or NO ports.
+             COM: Common. The incoming power cable connects here, based on the relay's state, the power is directed to the NC or NO ports.
             </p>
            </li>
            <li>
             <p>
-             NO: Normally Open. When the relay is off or has no power this pin is not connected. When the relay is on this port is connected to COM.
+             NO: Normally Open. When the relay is off or has no power, this pin is not connected. When the relay is on, this port is connected to COM.
             </p>
            </li>
           </ul>
@@ -1015,7 +1015,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            JD-VCC pin: Ground from the dedicated power supply
           </p>
           <p>
-           When a single relay is active the module uses ~60 mA, when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200mA current the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual 5V power supply for the relay module, without it only a limited number of relays(3) can be active at the same time.
+           When a single relay is active, the module uses ~60 mA; when all 8 relays are active the total power consumption is ~480 mA. This exceeds the maximum 200 mA current the Arduino Mega2560 can provide on its 5V output pin. This is why we need to use an individual 5V power supply for the relay module; without it, only a limited number of relays (3) can be active at the same time.
           </p>
        <span></span>
           <p>
@@ -1024,7 +1024,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </a>
           </p>
           <p>
-           Expected test result: Turning all relays on with a 2-second delay until all relays are on. After 10 seconds turn off all relays, then turn on each relay for 2 seconds individually.
+           Expected test result: Turning all relays on with a 2-second delay until all relays are on. After 10 seconds, turn off all relays, then turn on each relay for 2 seconds individually.
           </p>
        <span></span>
            <img src="../images/arduino/main-module/21-relay-module-af489173.png"/>
@@ -1036,7 +1036,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <img src="../images/arduino/main-module/23-relay-module-9b8bef65.png"/>
        <span></span>
           <p>
-           8 channel relay
+           8-channel relay
           </p>
           <small>
            5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
@@ -1151,7 +1151,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           </h3>
        <span></span>
           <p>
-           In an attempt to keep the wiring modular I have used UTP cables to connect remote sensors back to the Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these containers are cheap, pretty easy to work with and come in various sizes,  you just need a large enough box to fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as common power lines (VCC,GND) and 6 can act as data lines. In the first box I`m going to place the DHT and a Light sensor, later on there will be a second box that will house the water level, water temperature and pressure sensors.
+           In an attempt to keep the wiring modular, I have used UTP cables to connect remote sensors back to the Arduino. Plastic food containers were used to provide the sensors and cabling with physical support, these containers are cheap, pretty easy to work with and come in various sizes,  you just need a large enough box to fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as common power lines (VCC, GND) and 6 can act as data lines. In the first box I'm going to place the DHT and a light sensor; later on, there will be a second box that will house the water level, water temperature and pressure sensors.
           </p>
 </section>
 <section>
@@ -1164,7 +1164,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </strong>
           </p>
           <p>
-           2pcs
+           2 pcs
           </p>
           <p>
            8 punch down
@@ -1178,7 +1178,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </strong>
           </p>
           <p>
-           300 - 350ml
+           300–350 ml
           </p>
           <p>
            <strong>
@@ -1205,7 +1205,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            10 cm / 4 inch
           </p>
           <p>
-           1set of 120 cables
+           1 set of 120 cables
           </p>
           <p>
            Male to male
@@ -1268,7 +1268,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </a>
           </p>
           <p>
-           30cm:
+           30 cm:
           </p>
           <p>
            <a href="https://www.amazon.com/RoboGets-120pcs-Breadboard-Arduino-Multicolored/dp/B07KV2PPGK/ref=as_li_ss_tl?keywords=jumper+cable+male+female+120+30cm&amp;qid=1552131549&amp;s=gateway&amp;sr=8-1-fkmrnull&amp;linkCode=ll1&amp;tag=growboxguy-20&amp;linkId=a202cf6402b2fce3dc479184ed2d86fe&amp;language=en_US">
@@ -1324,7 +1324,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           </h3>
        <span></span>
           <p>
-           First we need to prepare the plastic container by:
+           First, we need to prepare the plastic container by:
           </p>
 </section>
 <section>
@@ -1338,7 +1338,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
              Drilling ventilation holes for the DHT sensor
             </li>
             <li>
-             Drilling a 5 mm - 3/16 Inch diameter hole for the light sensor
+             Drilling a 5 mm / 3/16-inch diameter hole for the light sensor
             </li>
             <li>
              Cutting a rectangle for the UTP connector
@@ -1399,7 +1399,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            <a href="https://www.youtube.com/watch?v=BcJ6UdDx1vg">
             video from EEVblog
            </a>
-           that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor`s power needs as long they support 5V voltage or above.
+           that explains bypass capacitors). I have added a 470uF electrolytic and a 0.1 uF ceramic capacitor in this example. Be mindful that electrolytic capacitors are polarized, meaning the negative leg that needs to be connected to GND, and a positive leg to 5V, do not mix the two up as that causes the capacitor to heat up and fail. Ceramic capacitors have no polarity, you cannot connect them the wrong way and accidentally blow them up. You can vary the capacitance of both the electrolytic and ceramic capacitors based on the sensor's power needs as long as they support 5V voltage or above.
           </p>
 </section>
 <section>
@@ -1518,7 +1518,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
             Wireless transceiver
           </h1>
           <p>
-           To relay data between the Main module and all other modules nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter, all other modules are receivers. When a receiver gets a package from the Main module it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
+           To relay data between the Main module and all other modules, nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter; all other modules are receivers. When a receiver gets a package from the Main module, it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
            <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
             lastminuteengineers.com
            </a>
@@ -1540,7 +1540,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </li>
            <li>
             <p>
-             Communicates over a 4 pin Serial Peripheral Interface (SPI)
+             Communicates over a 4-pin Serial Peripheral Interface (SPI)
             </p>
            </li>
            <li>
@@ -1560,12 +1560,12 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
            </li>
            <li>
             <p>
-             Maximum range: 100 meter / 330 feet outdoors with internal antenna, 1000 meter / 3300 feet with external antenna
+             Maximum range: 100 meters / 330 feet outdoors with internal antenna, 1000 meters / 3300 feet with external antenna
             </p>
            </li>
            <li>
             <p>
-             Supported data rates: 250kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
+             Supported data rates: 250 kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
             </p>
            </li>
           </ul>

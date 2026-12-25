@@ -29,7 +29,7 @@
            <a href="https://buildroot.org/">
             Linux-based
            </a>
-           system managed by Home Assistant.  It comes with a Supervisor pre-installed to manage Add-ons, the Home Assistant Core, and the entire underlying Linux system through a browser window. Home Assistant OS can be installed on a wide range of devices (Raspberry Pi, Odroid, Linux, Windows, macOS, VirtualBox, VMware..etc), check out
+           system managed by Home Assistant.  It comes with a Supervisor preinstalled to manage Add-ons, the Home Assistant Core, and the entire underlying Linux system through a browser window. Home Assistant OS can be installed on a wide range of devices (Raspberry Pi, Odroid, Linux, Windows, macOS, VirtualBox, VMware, etc.), check out
            <a href="https://www.home-assistant.io/installation/">
             https://www.home-assistant.io/installation/
            </a>
@@ -52,11 +52,11 @@
             Hypervisor Operating System
           </h1>
           <p>
-           When re-using an old laptop to host Home Assistant OS it is best to start out with a clean, fresh operating system. I recommend using
+           When reusing an old laptop to host Home Assistant OS, it is best to start with a clean, fresh operating system. I recommend using
            <a href="https://linuxmint.com/download.php">
             Linux Mint - Cinnamon
            </a>
-           for its low system requirements, user-friendly interface, and built-in Software-manager.
+           for its low system requirements, user-friendly interface, and built-in software manager.
           </p>
        <span></span>
            <img src="../images/home-assistant/installation/01-hypervisor-operating-system-2a97c657.png"/>
@@ -94,16 +94,20 @@
            sudo apt-get update
           </p>
           <p>
-           sudo apt-get install Virtualbox
+           sudo apt-get install virtualbox
           </p>
           <p>
-           sudo apt-get install virtualbox—ext–pack
+           sudo apt-get install virtualbox-ext-pack
           </p>
           <p>
-           Download the Home Assistant VirtualBox (.vdi) image, extract it under $Home/VirtualBoxVMs
+           Download the Home Assistant VirtualBox (.vdi) image and extract it in $HOME/Downloads.
           </p>
           <p>
-           sudo apt install xz-utilscd $HOME/Downloadsxz --decompress hassos_ova-5.13.vdi.xzmkdir $HOME/VirtualBoxVMsmv $HOME/Downloads/hassos_ova-5.13.vdi $HOME/VirtualBoxVMs
+           sudo apt install xz-utils<br>
+           cd $HOME/Downloads<br>
+           xz --decompress hassos_ova-5.13.vdi.xz<br>
+           mkdir $HOME/VirtualBoxVMs<br>
+           mv $HOME/Downloads/hassos_ova-5.13.vdi $HOME/VirtualBoxVMs
           </p>
 </section>
 <section>
@@ -119,7 +123,7 @@
            <a href="https://www.home-assistant.io/installation/alternative">
             Home Assistant OS image
            </a>
-           under a wide range of devices without the need to make any changes within the Home Assistant OS. The always-on physical server (Hypervisor) running VirtualBox can be an old laptop/desktop with at least 4GB RAM, 60GB storage space, and a dual-core CPU running Linux, Windows, or OSX. Great low-budget option.
+           under a wide range of devices without the need to make any changes within the Home Assistant OS. The always-on physical server (Hypervisor) running VirtualBox can be an old laptop/desktop with at least 4GB RAM, 60GB storage space, and a dual-core CPU running Linux, Windows, or macOS. Great low-budget option.
           </p>
           <p>
            Download the latest
@@ -152,7 +156,7 @@
            <img src="../images/home-assistant/installation/02-virtual-machine-setup-ede9f528.png"/>
        <span></span>
           <p>
-           Start VirtualBox and create a new Virtual Machine: Press the Expert mode button
+           Start VirtualBox and create a new virtual machine. Press the Expert mode button.
           </p>
           <ul>
            <li>
@@ -180,7 +184,7 @@
            <img src="../images/home-assistant/installation/03-virtual-machine-setup-b71c73ec.png"/>
        <span></span>
           <p>
-           After clicking the Create button the Virtual Machine is created. Before starting it go to the Settings and change the following:
+           After clicking the Create button, the virtual machine is created. Before starting it, go to the settings and change the following:
           </p>
           <ul>
            <li>
@@ -220,7 +224,7 @@
           <ul>
            <li>
             <p>
-             Reserve a DHCP IP: Find the virtual machine's network card MAC address is under the VirtualBox VM Settings - Network - Advanced option and create a
+             Reserve a DHCP IP: Find the virtual machine's network card MAC address under VirtualBox VM Settings - Network - Advanced and create a
              <a href="router.html#dhcp-reserved-ip-address">
               DHCP reservation in your router
              </a>
@@ -232,7 +236,7 @@
            <img src="../images/home-assistant/installation/07-virtual-machine-setup-94052d78.png"/>
        <span></span>
           <p>
-           After saving the settings Start the virtual machine:
+           After saving the settings, start the virtual machine:
           </p>
        <span></span>
            <img src="../images/home-assistant/installation/08-virtual-machine-setup-852ae314.png"/>
@@ -275,9 +279,9 @@
           <p>
            Download the latest
            <a href="https://www.home-assistant.io/installation/linux">
-            Vmware Workstation (.vmdk) image of Home Assistant Operating System
+            VMware Workstation (.vmdk) image of Home Assistant Operating System
            </a>
-           , extract VMDK file from the XZ archive and upload it to the new QNAP share. Next create a folder called HomeAssistant under the VMs share.
+           , extract the VMDK file from the XZ archive and upload it to the new QNAP share. Next, create a folder called HomeAssistant under the VM's share.
           </p>
        <span></span>
            <img src="../images/home-assistant/installation/11-qnap-nas-virtualization-station-62778276.png"/>

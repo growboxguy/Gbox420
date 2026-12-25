@@ -134,7 +134,7 @@
             RF-Nano
           </h1>
           <p>
-           Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
+           The Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
           </p>
           <br/>
           <span id="verify-the-arduino-and-nrf24l01-connection"></span>
@@ -144,7 +144,7 @@
             Verify wireless connection
           </h3>
           <p>
-           By updating the wireless transmission rate:
+           Update the wireless transmission rate:
           </p>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessConnection_Nano/Test-WirelessConnection_Nano.ino">
@@ -152,7 +152,7 @@
            </a>
           </p>
           <p>
-           Expected test result: 'Data Rate' row should have changed from 1MBPS to 250KBPS
+           Expected test result: The 'Data Rate' row should have changed from 1 Mbps to 250 kbps
           </p>
           <span id="relay-data-between-two-nrf24l01-transceivers"></span>
           <h3>
@@ -161,7 +161,7 @@
             Relay data between transceivers
           </h3>
           <p>
-           You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined struct (group of different data types) known by both parties. One device will initiate the communication (Transmitter) by passing the commandTemplate struct. When the Receiver gets this command, it returns it to the transmitter with a pre-cached responseTemplate struct. A maximum of 32 bytes of data can be exchanged in one transmission.
+           You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined structs (groups of different data types) known by both parties. One device will initiate the communication (Transmitter) by passing the commandTemplate struct. When the Receiver gets this command, it returns it to the transmitter with a pre-cached responseTemplate struct. A maximum of 32 bytes of data can be exchanged in one transmission.
           </p>
           <p>
            Transmitter:
@@ -188,7 +188,7 @@
            <a href="https://www.w3schools.com/cpp/cpp_structs.asp">
             structs
            </a>
-           known by both parties. When the Receiver gets this command it confirms it back to the transmitter with a pre-cached response and based on the current command's SequenceID it loads the next response into the ACK cache. Templates of the data exchanged:
+           known by both parties. When the receiver gets this command, it confirms it back to the transmitter with a pre-cached response and, based on the current command's SequenceID, loads the next response into the ACK cache. Templates for the data exchanged:
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessTransmitter_MultiPackets/WirelessCommands_Test.h">
             WirelessCommands_Test.h
            </a>
@@ -213,7 +213,7 @@
            <img src="../images/aeroponics/aero-module/05-relay-multiple-packets-of-data-between-two-nrf24l01-transcei-ca222029.png"/>
        <span></span>
           <p>
-           Rf-Nano
+           RF-Nano
           </p>
           <small>
            ATmega328P microcontroller integrated with NRF24L01 transceiver
@@ -247,7 +247,7 @@
             Buzzer
           </h1>
           <p>
-           When a module starts up or receives a command a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
+           When a module starts up or receives a command, a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current, make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud, use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
           </p>
           <p>
            + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) - 1kΩ(quiet)
@@ -313,7 +313,7 @@
            that explains bypass capacitors.
           </p>
           <p>
-           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol, connect this to Ground (or the more negative line). Do not mix up the polarity as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity, they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long they support a minimum of 16V voltage.
+           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol; connect this to Ground (or the more negative line). Do not mix up the polarity, as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity; they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long as they support a minimum of 16V voltage.
           </p>
           <p>
            DC input 12V
@@ -333,15 +333,15 @@
            <br/>
           </p>
           <p>
-           DC step down output 7V
+           DC step-down output 7V
            <br/>
-           1000 uF - 16V Electrolytic capacitor + pin: DC step down Vo+ output
+           1000 uF - 16V Electrolytic capacitor + pin: DC step-down Vo+ output
           </p>
           <p>
            1000 uF - 16V Electrolytic capacitor - pin: Ground
           </p>
           <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: DC step down Vo+ output
+           0.1 uF - 50V Ceramic capacitor pin 1: DC step-down Vo+ output
           </p>
           <p>
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
@@ -419,7 +419,7 @@
             DC-DC Buck Converter
           </h1>
           <p>
-           To convert the 12V power input and feed the Arduino Nano a DC to DC step down power supply is used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage you will need to have a multimeter tool to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse polarity protection diode like the barrel jack, never mix up GND and Vo+ from the power supply!
+           To convert the 12V power input and feed the Arduino Nano a DC-to-DC step-down power supply is used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage, you will need a multimeter to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse-polarity protection diode like the barrel jack; never mix up GND and Vo+ from the power supply!
           </p>
           <p>
            VO+ pin: Arduino Vin. Adjusted to 7 volts.
@@ -481,12 +481,12 @@
            of the process.
           </p>
           <p>
-           Schottky diodes have low power consumption and support fast switching frequencies making them ideal flyback diodes for PWM- controlled motors. When selecting a diode check the following parameters:
+           Schottky diodes have low power consumption and support fast switching frequencies making them ideal flyback diodes for PWM-controlled motors. When selecting a diode, check the following parameters:
           </p>
           <ul>
            <li>
             <p>
-             blocking voltage:  At least double of the voltage needed by the device it protects (e.g. Load 12V -&gt; Diode 24V )
+             blocking voltage:  At least twice the voltage needed by the device it protects (e.g. Load 12V -&gt; Diode 24V )
             </p>
            </li>
            <li>
@@ -549,7 +549,7 @@
             Noise filter
           </h1>
           <p>
-           Running motors generate electrical noise, this needs to be filtered using capacitors connected between:
+           Running motors generate electrical noise, which needs to be filtered using capacitors connected between:
           </p>
           <ul>
            <li>
@@ -569,7 +569,7 @@
            </li>
           </ul>
           <p>
-           Add the filter capacitors to the high-pressure pump motor. To find out more about this technique check out
+           Add the filter capacitors to the high-pressure pump motor. To find out more about this technique, check out
            <a href="https://www.pololu.com/docs/0J15/9">
             Pololu
            </a>
@@ -594,7 +594,7 @@
            Ceramic capacitor
           </p>
           <small>
-           For each motor: 3 x 0.1 uF ,  16V or above rated
+           For each motor: 3 x 0.1 uF,  16V or above rated
           </small>
        <span></span>
           <p>
@@ -637,22 +637,22 @@
           <ul>
            <li>
             <p>
-             In+ : Max 24V /10A DC power in
+             In+: Max 24V /10A DC power in
             </p>
            </li>
            <li>
             <p>
-             In- : Ground in
+             In-: Ground in
             </p>
            </li>
            <li>
             <p>
-             Out+ : DC power out
+             Out+: DC power out
             </p>
            </li>
            <li>
             <p>
-             Out- : Ground out
+             Out-: Ground out
             </p>
            </li>
           </ul>
@@ -673,7 +673,7 @@
            </a>
           </p>
           <p>
-           Expected test result: Starting from 0% the motor speed gradually increases to 100%, then decreases back to 0%. Note the point where the motor stalls and starts back again, update the SpeedLowLimit in the
+           Expected test result: Starting from 0%, the motor speed gradually increases to 100%, then decreases back to 0%. Note the point where the motor stalls and starts back again; update the SpeedLowLimit in the
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/Settings.h">
             Settings.h
            </a>
@@ -707,7 +707,7 @@
             Pressure sensor
           </h1>
           <p>
-           This component is used to monitor the pressure in the pressure tank by providing an analog signal linearly changing with the pressure. As every sensor is different they need to be calibrated, for this, you need two values:
+           This component is used to monitor the pressure in the pressure tank by providing an analog signal linearly changing with the pressure. As every sensor is different, they need to be calibrated. For this, you need two values:
           </p>
           <ul>
            <li>
@@ -807,14 +807,14 @@
             Relay modules
           </h1>
           <p>
-           A two-channel relay module controls the bypass and spray solenoids. Single-channel relays tend to use positive logic, where: HIGH = relay ON, LOW = relay OFF. Multi-channel relays tend to use negative logic, where: HIGH = relay OFF, LOW = relay ON. You can find more details of how relays work at
+           A two-channel relay module controls the bypass and spray solenoids. Single-channel relays tend to use positive logic, where: HIGH = relay ON, LOW = relay OFF. Multi-channel relays tend to use negative logic, where HIGH = relay OFF and LOW = relay ON. You can find more details of how relays work at
            <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
             lastminuteengineers.com
            </a>
            .
            <br/>
            <br/>
-           The default settings assume you are using a Negative logic relay for the solenoids. If you notice that your spray or bypass solenoid is ON most of the time and heats up, you need to edit the Settings.h file the following way:
+           The default settings assume you are using a negative-logic relay for the solenoids. If you notice that your spray or bypass solenoid is ON most of the time and heats up, you need to edit the Settings.h file the following way:
           </p>
           <ul>
            <li>
@@ -824,7 +824,7 @@
            </li>
            <li>
             <p>
-             Set the .BypassSolenoidNegativeLogic = false to use positive logic.
+             Set BypassSolenoidNegativeLogic = false to use positive logic.
             </p>
            </li>
           </ul>
@@ -836,17 +836,17 @@
           <ul>
            <li>
             <p>
-             NC: Normally Closed. When the relay is off or has no power this pin is connected to COM. When the relay is on this pin is not connected.
+             NC: Normally Closed. When the relay is off or has no power, this pin is connected to COM. When the relay is on, this pin is not connected.
             </p>
            </li>
            <li>
             <p>
-             COM: Common. The incoming power cable connects here, based on the relay's state the power is directed to the NC or NO ports.
+             COM: Common. The incoming power cable connects here, based on the relay's state, the power is directed to the NC or NO ports.
             </p>
            </li>
            <li>
             <p>
-             NO: Normally Open. When the relay is off or has no power this pin is not connected. When the relay is on this port is connected to COM.
+             NO: Normally Open. When the relay is off or has no power, this pin is not connected. When the relay is on, this port is connected to COM.
             </p>
            </li>
           </ul>
@@ -854,7 +854,7 @@
 <section>
        <span></span>
           <p>
-           2 channel relay
+           2-channel relay
           </p>
           <p>
            GND pin: Arduino GND (Ground)
@@ -869,7 +869,7 @@
            VCC pin: Arduino 5V
           </p>
           <p>
-           When a single relay is active it uses ~60 mA, when both relays are active the total power consumption is ~120 mA. This is still within the supported range of the 5V output on the Arduino Nano, where the 5V regulators are rated for 500mA.
+           When a single relay is active, it uses ~60 mA; when both relays are active the total power consumption is ~120 mA. This is still within the supported range of the 5V output on the Arduino Nano, where the 5V regulators are rated for 500mA.
           </p>
        <span></span>
           <p>
@@ -878,7 +878,7 @@
            </a>
           </p>
           <p>
-           Expected test result: Turning both relays on with a 10-second delay. After 10 seconds turn off all relays, then turn on each relay on for 10 seconds individually.
+           Expected test result: Turning both relays on with a 10-second delay. After 10 seconds, turn off all relays, then turn on each relay for 10 seconds individually.
           </p>
        <span></span>
            <img src="../images/aeroponics/aero-module/25-relay-modules-5ec63d44.png"/>
@@ -899,7 +899,7 @@
            <img src="../images/aeroponics/aero-module/27-relay-modules-4350a5d6.png"/>
        <span></span>
           <p>
-           1 channel relay for pressure pump (Optional)
+           1-channel relay for pressure pump (Optional)
           </p>
           <small>
            5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
@@ -921,7 +921,7 @@
            <img src="../images/aeroponics/aero-module/28-relay-modules-1cd279c4.png"/>
        <span></span>
           <p>
-           2 channel relay for Spray and Bypass solenoids
+           2-channel relay for Spray and Bypass solenoids
           </p>
           <small>
            5V power, Supports switching up to 250V - 10A AC, 30V - 10A DC power
@@ -950,11 +950,11 @@
            <a href="../hempy-bucket/weight-platform.html">
             weight platform
            </a>
-           that measures the weight of the remaining nutrient solution. Before using a weight sensor it needs to be calibrated using the sketch from the bottom of this section. The sketch will return two parameters that need to be written in the Aeroponics module's
+           that measures the weight of the remaining nutrient solution. Before using a weight sensor, it needs to be calibrated using the sketch from the bottom of this section. The sketch will return two parameters that need to be written in the Aeroponics module's
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/Settings.h">
             Settings.h
            </a>
-           file under WeightSensorSettings - Scale and Offset variables.
+           file under WeightSensorSettings; update the Scale and Offset variables.
           </p>
           <ul>
            <li>
@@ -964,7 +964,7 @@
            </li>
            <li>
             <p>
-             Scale: The offset adjusted raw reading is divided by the scale factor to get the weight of the item on the scale in the calibrated units (kg or lbs usually)
+             Scale: The offset-adjusted raw reading is divided by the scale factor to get the weight of the item on the scale in the calibrated units (usually kg or lbs)
             </p>
            </li>
           </ul>
@@ -1027,12 +1027,12 @@
            </li>
            <li>
             <p>
-             Place the known weight on the scale and wait for a few calibration cycles to run (Runs every 10 seconds).
+             Place the known weight on the scale and wait for a few calibration cycles to run (runs every 10 seconds).
             </p>
            </li>
            <li>
             <p>
-             Once the calibrated reading matches the calibration weight send any Serial input using the Send button on top of the Serial Monitor, I sent "ok" in the test run shown below. The sketch will display the Offset and Scale calibration values for the scale.
+             Once the calibrated reading matches the calibration weight, send any serial input using the Send button on top of the Serial Monitor. I sent "ok" in the test run shown below. The sketch will display the Offset and Scale calibration values for the scale.
             </p>
            </li>
            <li>
@@ -1041,7 +1041,7 @@
              <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Aero/Settings.h">
               Settings.h
              </a>
-             file under WeightSensorSettings update the Scale and Offset variables with the calibrated values:
+             file under WeightSensorSettings; update the Scale and Offset variables with the calibrated values:
             </p>
            </li>
           </ol>
@@ -1049,7 +1049,7 @@
            <img src="../images/aeroponics/aero-module/29-weight-sensor-0396426e.png"/>
        <span></span>
           <p>
-           7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch it will skip the calibration part and just show the current weight on the scale.
+           7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch, it will skip the calibration part and just show the current weight on the scale.
           </p>
           <p>
            Expected calibration output:
@@ -1068,7 +1068,7 @@
             HX711 + 4 weight cells
           </h2>
           <p>
-           4 set (4x4 cells) Rated to 50kb / 110lbs
+           4 sets (4x4 cells), rated to 50 kg / 110 lbs
           </p>
           <p>
            Requires soldering!
@@ -1093,7 +1093,7 @@
             Wireless transceiver
           </h1>
           <p>
-           To relay data between the Main module and all other modules nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter, all other modules are receivers. When a receiver gets a package from the Main module it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
+           To relay data between the Main module and all other modules, nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter; all other modules are receivers. When a receiver gets a package from the Main module, it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
            <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
             lastminuteengineers.com
            </a>
@@ -1115,7 +1115,7 @@
            </li>
            <li>
             <p>
-             Communicates over a 4 pin Serial Peripheral Interface (SPI)
+             Communicates over a 4-pin Serial Peripheral Interface (SPI)
             </p>
            </li>
            <li>
@@ -1135,12 +1135,12 @@
            </li>
            <li>
             <p>
-             Maximum range: 100 meter / 330 feet outdoors with internal antenna, 1000 meter / 3300 feet with external antenna
+             Maximum range: 100 meters / 330 feet outdoors with internal antenna, 1000 meters / 3300 feet with external antenna
             </p>
            </li>
            <li>
             <p>
-             Supported data rates: 250kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
+             Supported data rates: 250 kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
             </p>
            </li>
           </ul>
@@ -1185,7 +1185,7 @@
            </a>
           </p>
           <p>
-           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano as a Receiver. Requires an Arduino Mega to be set up as a Transmitter, check out the
+           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega acting as the transmitter and an Arduino Nano acting as the receiver. Requires an Arduino Mega to be set up as a transmitter; check out the
            <a href="../arduino/main-module.html#main-module-test-wirelesstransmitter-sketch">
             Main module - Test-WirelessTransmitter sketch
            </a>

@@ -30,7 +30,7 @@
            <a href="../hempy-bucket.html">
             Hempy  buckets
            </a>
-           based on an Arduino Nano V3 and nRF24L01+ wireless transceiver. Optionally an Arduino RF-Nano could be used, that has the wireless transceiver already integrated.
+           based on an Arduino Nano V3 and nRF24L01+ wireless transceiver. Optionally, an Arduino RF-Nano could be used; it has the wireless transceiver already integrated.
           </p>
           <p>
            The module is responsible for:
@@ -43,7 +43,7 @@
            </li>
            <li>
             <p>
-             Determine when and how long to water based on the bucket weight
+             Determining when and how long to water based on the bucket weight
             </p>
            </li>
            <li>
@@ -108,7 +108,7 @@
             Bypass capacitors
            </a>
            <a href="#dc-step-down-power-supply">
-            DC step down power supply
+            DC step-down power supply
            </a>
            <a href="#flyback-diode">
             Flyback diode
@@ -164,7 +164,7 @@
             RF-Nano
           </h1>
           <p>
-           Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
+           The Arduino RF-Nano has the nRF24L01 wireless transceiver already integrated. Here are a few test scripts you can run to make sure the wireless communication works:
           </p>
           <br/>
           <span id="verify-the-arduino-and-nrf24l01-connection"></span>
@@ -174,7 +174,7 @@
             Verify wireless connection
           </h3>
           <p>
-           By updating the wireless transmission rate:
+           Update the wireless transmission rate:
           </p>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessConnection_Nano/Test-WirelessConnection_Nano.ino">
@@ -182,7 +182,7 @@
            </a>
           </p>
           <p>
-           Expected test result: 'Data Rate' row should have changed from 1MBPS to 250KBPS
+           Expected test result: The 'Data Rate' row should have changed from 1 Mbps to 250 kbps
           </p>
           <span id="relay-data-between-two-nrf24l01-transceivers"></span>
           <h3>
@@ -191,7 +191,7 @@
             Relay data between transceivers
           </h3>
           <p>
-           You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined struct (group of different data types) known by both parties. One device will initiate the communication (Transmitter) by passing the commandTemplate struct. When the Receiver gets this command, it returns it to the transmitter with a pre-cached responseTemplate struct. A maximum of 32 bytes of data can be exchanged in one transmission.
+           You will need a second RF-Nano or an Arduino board with an nRF24L01+ transceiver for this test. It tests the two-way communication between a Transmitter and a Receiver by exchanging a set of pre-defined structs (groups of different data types) known by both parties. One device will initiate the communication (Transmitter) by passing the commandTemplate struct. When the Receiver gets this command, it returns it to the transmitter with a pre-cached responseTemplate struct. A maximum of 32 bytes of data can be exchanged in one transmission.
           </p>
           <p>
            Transmitter:
@@ -218,7 +218,7 @@
            <a href="https://www.w3schools.com/cpp/cpp_structs.asp">
             structs
            </a>
-           known by both parties. When the Receiver gets this command it confirms it back to the transmitter with a pre-cached response and based on the current command's SequenceID it loads the next response into the ACK cache. Templates of the data exchanged:
+           known by both parties. When the receiver gets this command, it confirms it back to the transmitter with a pre-cached response and, based on the current command's SequenceID, loads the next response into the ACK cache. Templates for the data exchanged:
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WirelessTransmitter_MultiPackets/WirelessCommands_Test.h">
             WirelessCommands_Test.h
            </a>
@@ -243,7 +243,7 @@
            <img src="../images/hempy-bucket/hempy-module/05-relay-multiple-packets-of-data-between-two-nrf24l01-transcei-ca222029.png"/>
        <span></span>
           <p>
-           Rf-Nano
+           RF-Nano
           </p>
           <small>
            ATmega328P microcontroller integrated with NRF24L01 transceiver
@@ -277,7 +277,7 @@
             Buzzer
           </h1>
           <p>
-           When a module starts up or receives a command a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
+           When a module starts up or receives a command, a piezoelectric buzzer provides audio feedback. To protect the buzzer from excess current, make sure to have a minimum 200Ω resistor between the Arduino port and the + side of the buzzer. If you find the volume too loud, use a larger resistor. I took a few sound intensity measurements using different resistance values: 220Ω - 71dB, 330Ω - 69dB, 1kΩ - 59dB, 3kΩ and above are inaudible.
           </p>
           <p>
            + pin: Arduino 2 (digital output). Connected through a resistor to limit current and volume: 200Ω(loud) - 1kΩ(quiet)
@@ -343,7 +343,7 @@
            that explains bypass capacitors.
           </p>
           <p>
-           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol, connect this to Ground (or the more negative line). Do not mix up the polarity as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity, they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long they support a minimum of 16V voltage.
+           Be mindful that electrolytic capacitors are polarized, meaning they can only be connected one way in a circuit. The negative lead is generally marked on the capacitor with a bar or "-" symbol; connect this to Ground (or the more negative line). Do not mix up the polarity, as this will heat up and destroy the capacitor in a few seconds. Ceramic capacitors have no polarity; they can be connected in any direction. The capacitance of both capacitors can be changed based on the power needs, as long as they support a minimum of 16V voltage.
           </p>
           <p>
            DC input 12V
@@ -363,15 +363,15 @@
            <br/>
           </p>
           <p>
-           DC step down output 7V
+           DC step-down output 7V
            <br/>
-           1000 uF - 16V Electrolytic capacitor + pin: DC step down Vo+ output
+           1000 uF - 16V Electrolytic capacitor + pin: DC step-down Vo+ output
           </p>
           <p>
            1000 uF - 16V Electrolytic capacitor - pin: Ground
           </p>
           <p>
-           0.1 uF - 50V Ceramic capacitor pin 1: DC step down Vo+ output
+           0.1 uF - 50V Ceramic capacitor pin 1: DC step-down Vo+ output
           </p>
           <p>
            0.1 uF - 50V Ceramic capacitor pin 2: Ground
@@ -446,10 +446,10 @@
           <h1>
               <a href="#dc-step-down-power-supply">
               </a>
-            DC step down power supply
+            DC step-down power supply
           </h1>
           <p>
-           To convert the 12V power input and feed the Arduino Nano a DC to DC step down power supply is used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage you will need to have a multimeter tool to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse polarity protection diode like the barrel jack, never mix up GND and Vo+ from the power supply!
+           To convert the 12V power input and feed the Arduino Nano a DC-to-DC step-down power supply is used. These buck converters are cheap, power-efficient, have a small physical size, and support a wide range of DC input voltages. To adjust the output voltage, you will need a multimeter to monitor the output voltage while changing the adjuster screw. Be careful: The Vin pin does not have a reverse-polarity protection diode like the barrel jack; never mix up GND and Vo+ from the power supply!
           </p>
           <p>
            VO+ pin: Arduino Vin. Adjusted to 7 volts.
@@ -511,12 +511,12 @@
            of the process.
           </p>
           <p>
-           Schottky diodes have low power consumption and support fast switching frequencies making them ideal flyback diodes for PWM- controlled motors. When selecting a diode check the following parameters:
+           Schottky diodes have low power consumption and support fast switching frequencies making them ideal flyback diodes for PWM-controlled motors. When selecting a diode, check the following parameters:
           </p>
           <ul>
            <li>
             <p>
-             blocking voltage:  At least double of the voltage needed by the device it protects (e.g. Load 12V -&gt; Diode 24V )
+             blocking voltage:  At least twice the voltage needed by the device it protects (e.g. Load 12V -&gt; Diode 24V )
             </p>
            </li>
            <li>
@@ -569,7 +569,7 @@
             Noise filter
           </h1>
           <p>
-           Running motors generate electrical noise, this needs to be filtered using capacitors connected between:
+           Running motors generate electrical noise, which needs to be filtered using capacitors connected between:
           </p>
           <ul>
            <li>
@@ -613,7 +613,7 @@
            Ceramic capacitor
           </p>
           <small>
-           For each motor: 3 x 0.1 uF ,  16V or above rated
+           For each motor: 3 x 0.1 uF,  16V or above rated
           </small>
        <span></span>
           <p>
@@ -656,22 +656,22 @@
           <ul>
            <li>
             <p>
-             In+ : Max 24V /10A DC power in
+             In+: Max 24V /10A DC power in
             </p>
            </li>
            <li>
             <p>
-             In- : Ground in
+             In-: Ground in
             </p>
            </li>
            <li>
             <p>
-             Out+ : DC power out
+             Out+: DC power out
             </p>
            </li>
            <li>
             <p>
-             Out- : Ground out
+             Out-: Ground out
             </p>
            </li>
           </ul>
@@ -704,7 +704,7 @@
            </a>
           </p>
           <p>
-           Expected test result: Starting from 0% the motor speed gradually increases to 100%, then decreases back to 0%. Note the point where the motor stalls and starts back again, update the SpeedLowLimit in the
+           Expected test result: Starting from 0%, the motor speed gradually increases to 100%, then decreases back to 0%. Note the point where the motor stalls and starts back again; update the SpeedLowLimit in the
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">
             Settings.h
            </a>
@@ -738,7 +738,7 @@
             Weight sensor
           </h1>
           <p>
-           There are a total of four weight sensors in the Hempy module. They build based on the
+           There are four weight sensors in the Hempy module. They build based on the
            <a href="weight-platform.html">
             building a Weight platform
            </a>
@@ -802,7 +802,7 @@
            VCC pin: Arduino 5V
           </p>
           <p>
-           Before using the weight platforms they need to be calibrated using the sketch from the bottom of this section.
+           Before using the weight platforms, they need to be calibrated using the sketch from the bottom of this section.
           </p>
           <p>
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WeightSensor_HempyBucketPlatforms/Test-WeightSensor_HempyBucketPlatforms.ino">
@@ -815,11 +815,11 @@
            </a>
           </p>
           <p>
-           The sketch will return two parameters for each weight sensor that needs to be written in the Hempy module's
+           The sketch will return two parameters for each weight sensor; these need to be written in the Hempy module's
            <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">
-            Setting.h
+            Settings.h
            </a>
-           file under WeightSensorSettings - Scale and Offset variables.
+           file under WeightSensorSettings; update the Scale and Offset variables.
           </p>
           <ul>
            <li>
@@ -829,7 +829,7 @@
            </li>
            <li>
             <p>
-             Scale: The offset adjusted raw reading is divided by the scale factor to get the weight of the item on the scale in the calibrated units (kg or lbs)
+             Scale: The offset-adjusted raw reading is divided by the scale factor to get the weight of the item on the scale in the calibrated units (kg or lbs)
             </p>
            </li>
           </ul>
@@ -839,7 +839,7 @@
           <ol>
            <li>
             <p>
-             Find two objects with known weights and update the WeightSensor1_CalibrationWeight and WeightSensor2_CalibrationWeight variables in the test sketch. For example, I used two 2kg dumbbell weights.
+             Find two objects with known weights and update the WeightSensor1_CalibrationWeight and WeightSensor2_CalibrationWeight variables in the test sketch. For example, I used two 2 kg dumbbell weights.
             </p>
            </li>
            <li>
@@ -854,21 +854,21 @@
            </li>
            <li>
             <p>
-             Place the known weights on the scales and wait for a calibration cycle to run (Runs every 10 seconds).
+             Place the known weights on the scales and wait for a calibration cycle to run (runs every 10 seconds).
             </p>
            </li>
            <li>
             <p>
-             Once the calibration runs the sensor reading should match the calibration weight. At this point send any Serial input using the Send button on top of the Serial Monitor, I sent "ok" in the test run shown below. The sketch will display the Offset and Scale calibration values for both scales.
+             Once the calibration runs, the sensor reading should match the calibration weight. At this point, send any serial input using the Send button on top of the Serial Monitor. I sent "ok" in the test run shown below. The sketch will display the Offset and Scale calibration values for both scales.
             </p>
            </li>
            <li>
             <p>
              In the Hempy module's
              <a href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Nano_Hempy/Settings.h">
-              Setting.h
+              Settings.h
              </a>
-             file under WeightSensorSettings update the Scale and Offset variables with the calibrated values:
+             file under WeightSensorSettings; update the Scale and Offset variables with the calibrated values:
             </p>
            </li>
           </ol>
@@ -876,7 +876,7 @@
            <img src="../images/hempy-bucket/hempy-module/19-weight-sensor-36d48a87.png"/>
        <span></span>
           <p>
-           7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch it will skip the calibration part and just show the current weight on the scales.
+           7. (Optional) You can also update the test sketch Offset and Scale variables and change the CalibrationComplete variable to true. After uploading the sketch, it will skip the calibration part and just show the current weight on the scales.
           </p>
           <p>
            Expected calibration output:
@@ -901,7 +901,7 @@
             HX711 + 4 weight cells
           </h2>
           <p>
-           4 set (4x4 cells) Rated to 50kg / 110lbs
+           4 sets (4x4 cells), rated to 50 kg / 110 lbs
           </p>
           <p>
            Requires soldering!
@@ -926,7 +926,7 @@
             Wireless transceiver
           </h1>
           <p>
-           To relay data between the Main module and all other modules nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter, all other modules are receivers. When a receiver gets a package from the Main module it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
+           To relay data between the Main module and all other modules, nRF24L01+ wireless transceivers are used. The Main module always acts as a transmitter; all other modules are receivers. When a receiver gets a package from the Main module, it sends back a pre-cached Acknowledgement package to report its current status. You can find a great in-depth overview of the wireless module at
            <a href="https://lastminuteengineers.com/nrf24l01-arduino-wireless-communication/">
             lastminuteengineers.com
            </a>
@@ -948,7 +948,7 @@
            </li>
            <li>
             <p>
-             Communicates over a 4 pin Serial Peripheral Interface (SPI)
+             Communicates over a 4-pin Serial Peripheral Interface (SPI)
             </p>
            </li>
            <li>
@@ -968,12 +968,12 @@
            </li>
            <li>
             <p>
-             Maximum range: 100 meter / 330 feet outdoors with internal antenna, 1000 meter / 3300 feet with external antenna
+             Maximum range: 100 meters / 330 feet outdoors with internal antenna, 1000 meters / 3300 feet with external antenna
             </p>
            </li>
            <li>
             <p>
-             Supported data rates: 250kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
+             Supported data rates: 250 kbps (Largest range) / 1 Mbps / 2 Mbps (Fastest data transfer speed)
             </p>
            </li>
           </ul>
@@ -1018,7 +1018,7 @@
            </a>
           </p>
           <p>
-           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega as the Transmitter, and an Arduino Nano as a Receiver. Requires an Arduino Mega to be set up as a Transmitter, check out the
+           This sketch will verify the nRF24L01+ wireless transceiver communication between an Arduino Mega acting as the transmitter and an Arduino Nano acting as the receiver. Requires an Arduino Mega to be set up as a transmitter; check out the
            <a href="../arduino/main-module.html#main-module-test-wirelesstransmitter-sketch">
             Main module - Test-WirelessTransmitter sketch
            </a>
