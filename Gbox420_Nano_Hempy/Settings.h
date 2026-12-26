@@ -11,7 +11,7 @@
 
 #include <Arduino.h> // Defines the analog pin names (A0, A1..) and the integer types used below, so this header works no matter what is included before it
 
-constexpr uint8_t Version = 1; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
+constexpr uint8_t Version = 3; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
 
 // NOT SAVED TO EEPROM
 
@@ -70,9 +70,9 @@ typedef struct __attribute__((packed))
     uint8_t SCKPin; ///< Weight sensor SCK pin
   };
   /** Bucket 1 Weight Sensor - Generate the calibration values using: https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WeightSensor_HempyBucketPlatforms/Test-WeightSensor_HempyBucketPlatforms.ino */
-  struct WeightSensorSettings WeightB1 = {.Offset = -176962, .Scale = -22654.00, .DTPin = 4, .SCKPin = 6};
+  struct WeightSensorSettings WeightB1 = {.Offset = 373099, .Scale = -22485.43, .DTPin = 4, .SCKPin = 6};
   /** Bucket 2 Weight Sensor - Generate the calibration values using: https://github.com/growboxguy/Gbox420/blob/master/Test_Sketches/Test-WeightSensor_HempyBucketPlatforms/Test-WeightSensor_HempyBucketPlatforms.ino */
-  struct WeightSensorSettings WeightB2 = {.Offset = 377473, .Scale = -21506.86, .DTPin = 7, .SCKPin = 8};
+  struct WeightSensorSettings WeightB2 = {.Offset = -173695, .Scale = -21962.8, .DTPin = 7, .SCKPin = 8};
 
   /** \brief Hempy bucket default settings */
   struct HempyBucketSettings
