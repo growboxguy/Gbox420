@@ -93,7 +93,7 @@
       default_entity_id: sensor.gbox420_main_clock
       icon: mdi:clock-check-outline
       state: >
-        {% set t = trigger.event.data.raw_json.get('Main1', {}).get('T') %}
+        {% set t = (trigger.event.data['raw_json'] | from_json).get('Main1', {}).get('T') %}
         {% if t is none %}
           {{ this.state }}
         {% else %}
@@ -113,7 +113,7 @@
       unique_id: gbox420_internal_fan
       icon: mdi:fan
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {% if 'FanI' in j %}
           {% set speed = j['FanI'].get('S', 0) | int(0) %}
           {{ {0: 'OFF', 1: 'LOW', 2: 'HIGH'}.get(speed, 'UNKNOWN') }}
@@ -122,10 +122,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json %}
+          {% set j = (trigger.event.data['raw_json'] | from_json) %}
           {{ j['FanI'].get('S', 0) | int(0) if 'FanI' in j else this.attributes.get('value') }}
         timestamp: >
-          {{ now().isoformat() if 'FanI' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'FanI' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # EXTERNAL FAN
     - name: "Gbox420 Exhaust Fan"
@@ -133,7 +133,7 @@
       unique_id: gbox420_exhaust_fan
       icon: mdi:fan
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {% if 'FanE' in j %}
           {% set speed = j['FanE'].get('S', 0) | int(0) %}
           {{ {0: 'OFF', 1: 'LOW', 2: 'HIGH'}.get(speed, 'UNKNOWN') }}
@@ -142,10 +142,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json %}
+          {% set j = (trigger.event.data['raw_json'] | from_json) %}
           {{ j['FanE'].get('S', 0) | int(0) if 'FanE' in j else this.attributes.get('value') }}
         timestamp: >
-          {{ now().isoformat() if 'FanE' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'FanE' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # LIGHT SENSOR ANALOG READING
     - name: "Gbox420 Main LightSensor1 Reading"
@@ -153,11 +153,11 @@
       unique_id: gbox420_main_lightsensor1_reading
       icon: mdi:brightness-7
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {{ j['Ls1'].get('R', 0) | int(0) if 'Ls1' in j else this.state }}
       attributes:
         timestamp: >
-          {{ now().isoformat() if 'Ls1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'Ls1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # LIGHT SENSOR DIGITAL READING
     - name: "Gbox420 Main LightSensor1 DarkBright"
@@ -165,7 +165,7 @@
       unique_id: gbox420_main_lightsensor1_darkbright
       icon: mdi:theme-light-dark
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {% if 'Ls1' in j %}
           {{ 'DARK' if j['Ls1'].get('D', 0) | int(0) == 1 else 'BRIGHT' }}
         {% else %}
@@ -173,10 +173,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json %}
+          {% set j = (trigger.event.data['raw_json'] | from_json) %}
           {{ j['Ls1'].get('D', 0) | int(0) == 1 if 'Ls1' in j else this.attributes.get('value') }}
         timestamp: >
-          {{ now().isoformat() if 'Ls1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'Ls1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # INTERNAL TEMPERATURE (DHT1)
     - name: "Gbox420 Internal Temp"
@@ -187,11 +187,11 @@
       state_class: measurement
       unit_of_measurement: "°C"
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {{ j['DHT1'].get('T', 0) | float(0) if 'DHT1' in j else this.state }}
       attributes:
         timestamp: >
-          {{ now().isoformat() if 'DHT1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'DHT1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # INTERNAL HUMIDITY (DHT1)
     - name: "Gbox420 Internal Humidity"
@@ -202,11 +202,11 @@
       state_class: measurement
       unit_of_measurement: "%"
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {{ j['DHT1'].get('H', 0) | float(0) if 'DHT1' in j else this.state }}
       attributes:
         timestamp: >
-          {{ now().isoformat() if 'DHT1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'DHT1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # EXTERNAL TEMPERATURE (Res1)
     - name: "Gbox420 External Temp"
@@ -217,11 +217,11 @@
       state_class: measurement
       unit_of_measurement: "°C"
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {{ j['Res1'].get('AT', 0) | float(0) if 'Res1' in j else this.state }}
       attributes:
         timestamp: >
-          {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'Res1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # EXTERNAL HUMIDITY (Res1)
     - name: "Gbox420 External Humidity"
@@ -232,11 +232,11 @@
       state_class: measurement
       unit_of_measurement: "%"
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {{ j['Res1'].get('H', 0) | float(0) if 'Res1' in j else this.state }}
       attributes:
         timestamp: >
-          {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+          {{ now().isoformat() if 'Res1' in (trigger.event.data['raw_json'] | from_json) else this.attributes.get('timestamp') }}
 
     # BUCKET 1 WEIGHT
     - name: "Gbox420 Bucket1 Weight"
@@ -246,11 +246,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('WB1', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ now().isoformat() if 'WB1' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 1 WET WEIGHT
@@ -261,11 +261,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('WW1', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ now().isoformat() if 'WW1' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 1 DRY WEIGHT
@@ -276,11 +276,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('DW1', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ now().isoformat() if 'DW1' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 1 NEXT WATERING
@@ -291,7 +291,7 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {% set wet = b.get('WB1', this.attributes.get('weight')) | float(none) %}
         {% set dry = b.get('DW1', this.attributes.get('dry_weight')) | float(none) %}
         {% if wet is not none and dry is not none %}
@@ -301,10 +301,10 @@
         {% endif %}
       attributes:
         weight: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ b.get('WB1', this.attributes.get('weight')) | float(none) }}
         dry_weight: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ b.get('DW1', this.attributes.get('dry_weight')) | float(none) }}
 
     # BUCKET 1 STATE
@@ -313,7 +313,7 @@
       unique_id: gbox420_bucket1_state
       icon: mdi:sprout
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {% if 'H1' in b %}
           {% set s = b['H1'] | int(-1) %}
           {{ {0: 'DISABLED', 1: 'IDLE', 2: 'WATERING', 3: 'DRAINING', 4: 'DRY'}.get(s, 'UNKNOWN') }}
@@ -322,10 +322,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ b['H1'] | int(-1) if 'H1' in b else this.attributes.get('value') }}
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ now().isoformat() if 'H1' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 1 PUMP STATE
@@ -334,7 +334,7 @@
       unique_id: gbox420_bucket1_pumpstate
       icon: mdi:pump
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {% if 'P1' in b %}
           {% set s = b['P1'] | int(-1) %}
           {{ {0: 'DISABLED', 1: 'IDLE', 2: 'RUNNING'}.get(s, 'UNKNOWN') }}
@@ -343,10 +343,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ b['P1'] | int(-1) if 'P1' in b else this.attributes.get('value') }}
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ now().isoformat() if 'P1' in b else this.attributes.get('timestamp') }}
 
     # HEMPY MODULE STATE
@@ -355,7 +355,7 @@
       default_entity_id: sensor.gbox420_hempy_modulestate
       icon: mdi:access-point
       state: >
-        {% set j = trigger.event.data.raw_json %}
+        {% set j = (trigger.event.data['raw_json'] | from_json) %}
         {% set b1 = j.get('Hemp1_B1', {}) %}
         {% set b2 = j.get('Hemp1_B2', {}) %}
         {% set s = b1.get('S', b2.get('S')) %}
@@ -366,12 +366,12 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json %}
+          {% set j = (trigger.event.data['raw_json'] | from_json) %}
           {% set b1 = j.get('Hemp1_B1', {}) %}
           {% set b2 = j.get('Hemp1_B2', {}) %}
           {{ b1.get('S', b2.get('S', this.attributes.get('value'))) }}
         timestamp: >
-          {% set j = trigger.event.data.raw_json %}
+          {% set j = (trigger.event.data['raw_json'] | from_json) %}
           {% set b1 = j.get('Hemp1_B1', {}) %}
           {% set b2 = j.get('Hemp1_B2', {}) %}
           {% if 'S' in b1 or 'S' in b2 %}
@@ -386,7 +386,7 @@
       default_entity_id: sensor.gbox420_bucket1_lastwatered
       icon: mdi:calendar-clock
       state: >
-        {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {% set h = j.get('H1') %}
         {% set previous = this.attributes.get('last_h1') %}
         {% if h is not none and h | int(-1) in [2, 3]
@@ -399,7 +399,7 @@
         {% endif %}
       attributes:
         last_h1: >
-          {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
           {{ j['H1'] | int(-1) if 'H1' in j else this.attributes.get('last_h1') }}
 
     # BUCKET 2 WEIGHT
@@ -410,11 +410,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('WB2', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ now().isoformat() if 'WB2' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 2 WET WEIGHT
@@ -425,11 +425,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('WW2', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ now().isoformat() if 'WW2' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 2 DRY WEIGHT
@@ -440,11 +440,11 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('DW2', this.state) | float(none) }}
       attributes:
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ now().isoformat() if 'DW2' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 2 NEXT WATERING
@@ -455,7 +455,7 @@
       unit_of_measurement: "kg"
       state_class: measurement
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {% set wet = b.get('WB2', this.attributes.get('weight')) | float(none) %}
         {% set dry = b.get('DW2', this.attributes.get('dry_weight')) | float(none) %}
         {% if wet is not none and dry is not none %}
@@ -465,10 +465,10 @@
         {% endif %}
       attributes:
         weight: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ b.get('WB2', this.attributes.get('weight')) | float(none) }}
         dry_weight: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ b.get('DW2', this.attributes.get('dry_weight')) | float(none) }}
 
     # BUCKET 2 STATE
@@ -477,7 +477,7 @@
       unique_id: gbox420_bucket2_state
       icon: mdi:sprout
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {% if 'H2' in b %}
           {% set s = b['H2'] | int(-1) %}
           {{ {0: 'DISABLED', 1: 'IDLE', 2: 'WATERING', 3: 'DRAINING', 4: 'DRY'}.get(s, 'UNKNOWN') }}
@@ -486,10 +486,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ b['H2'] | int(-1) if 'H2' in b else this.attributes.get('value') }}
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ now().isoformat() if 'H2' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 2 PUMP STATE
@@ -498,7 +498,7 @@
       unique_id: gbox420_bucket2_pumpstate
       icon: mdi:pump
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {% if 'P2' in b %}
           {% set s = b['P2'] | int(-1) %}
           {{ {0: 'DISABLED', 1: 'IDLE', 2: 'RUNNING'}.get(s, 'UNKNOWN') }}
@@ -507,10 +507,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ b['P2'] | int(-1) if 'P2' in b else this.attributes.get('value') }}
         timestamp: >
-          {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ now().isoformat() if 'P2' in b else this.attributes.get('timestamp') }}
 
     # BUCKET 2 LAST WATERED
@@ -519,7 +519,7 @@
       default_entity_id: sensor.gbox420_bucket2_lastwatered
       icon: mdi:calendar-clock
       state: >
-        {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {% set h = j.get('H2') %}
         {% set previous = this.attributes.get('last_h2') %}
         {% if h is not none and h | int(-1) in [2, 3]
@@ -532,7 +532,7 @@
         {% endif %}
       attributes:
         last_h2: >
-          {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
           {{ j['H2'] | int(-1) if 'H2' in j else this.attributes.get('last_h2') }}
 
     # LIGHT 1 CURRENT BRIGHTNESS
@@ -542,7 +542,7 @@
       icon: mdi:brightness-7
       unit_of_measurement: "%"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {{ j.get('CB', this.state) | float(none) }}
 
     # LIGHT 1 ON TIME
@@ -551,7 +551,7 @@
       default_entity_id: sensor.gbox420_light1_ontime
       icon: mdi:clock-time-three-outline
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('On') %}
         {{ t if t is not none else this.state }}
 
@@ -561,7 +561,7 @@
       default_entity_id: sensor.gbox420_light1_offtime
       icon: mdi:clock-time-nine
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('Of') %}
         {{ t if t is not none else this.state }}
 
@@ -572,7 +572,7 @@
       icon: mdi:brightness-7
       unit_of_measurement: "%"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {{ j.get('CB', this.state) | float(none) }}
 
     # LIGHT 2 ON TIME
@@ -581,7 +581,7 @@
       default_entity_id: sensor.gbox420_light2_ontime
       icon: mdi:clock-time-three-outline
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('On') %}
         {{ t if t is not none else this.state }}
 
@@ -591,7 +591,7 @@
       default_entity_id: sensor.gbox420_light2_offtime
       icon: mdi:clock-time-nine
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('Of') %}
         {{ t if t is not none else this.state }}
 
@@ -602,7 +602,7 @@
       icon: mdi:current-ac
       unit_of_measurement: "A"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Pow1', {}) %}
         {{ j.get('C', this.state) | float(none) }}
 
     # POWER 1 POWER
@@ -612,7 +612,7 @@
       icon: mdi:lightning-bolt
       unit_of_measurement: "W"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Pow1', {}) %}
         {{ j.get('P', this.state) | float(none) }}
 
     # POWER 1 ENERGY
@@ -622,7 +622,7 @@
       icon: mdi:lightning-bolt
       unit_of_measurement: "kWh"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Pow1', {}) %}
         {{ j.get('E', this.state) | float(none) }}
 
     # POWER 1 VOLTAGE
@@ -632,7 +632,7 @@
       icon: mdi:sine-wave
       unit_of_measurement: "V"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Pow1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Pow1', {}) %}
         {{ j.get('V', this.state) | float(none) }}
 
     # RESERVOIR WEIGHT
@@ -642,7 +642,7 @@
       icon: mdi:scale
       unit_of_measurement: "kg"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {{ j.get('W', this.state) | float(none) }}
 
     # RESERVOIR WATER TEMP
@@ -652,7 +652,7 @@
       icon: mdi:coolant-temperature
       unit_of_measurement: "°C"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {{ j.get('WT', this.state) | float(none) }}
 
     # RESERVOIR TDS
@@ -662,7 +662,7 @@
       icon: mdi:bottle-tonic-plus
       unit_of_measurement: "ppm"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {{ j.get('T', this.state) | float(none) }}
 
     # RESERVOIR PH
@@ -671,7 +671,7 @@
       default_entity_id: sensor.gbox420_reservoir_ph
       icon: mdi:cup-water
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {{ j.get('P', this.state) | float(none) }}
 
     # WASTE WEIGHT
@@ -681,7 +681,7 @@
       icon: mdi:scale
       unit_of_measurement: "kg"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {{ j.get('WR', this.state) | float(none) }}
 
     # RESERVOIR MODULE STATE
@@ -690,7 +690,7 @@
       default_entity_id: sensor.gbox420_reservoir_modulestate
       icon: mdi:access-point
       state: >
-        {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
         {% set s = j.get('S') %}
         {% if s is not none %}
           {{ 'ONLINE' if s | int(0) == 1 else 'OFFLINE' }}
@@ -699,10 +699,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json.get('Res1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Res1', {}) %}
           {{ j.get('S', this.attributes.get('value')) }}
         timestamp: >
-          {% if 'Res1' in trigger.event.data.raw_json %}
+          {% if 'Res1' in (trigger.event.data['raw_json'] | from_json) %}
             {{ now().isoformat() }}
           {% else %}
             {{ this.attributes.get('timestamp') }}
@@ -715,7 +715,7 @@
       icon: mdi:scale
       unit_of_measurement: "kg"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('W', this.state) | float(none) }}
 
     # AEROPONICS PRESSURE
@@ -725,7 +725,7 @@
       icon: mdi:gauge
       unit_of_measurement: "bar"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('P', this.state) | float(none) }}
 
     # AEROPONICS LAST SPRAY
@@ -735,7 +735,7 @@
       icon: mdi:water
       unit_of_measurement: "bar"
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('LS', this.state) | float(none) }}
 
     # AEROPONICS STATE
@@ -744,7 +744,7 @@
       default_entity_id: sensor.gbox420_aero1_state
       icon: mdi:state-machine
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {% set s = j.get('AS') %}
         {% if s is not none %}
           {% if j.get('TP', '1') | int(1) == 1 %}
@@ -763,7 +763,7 @@
       default_entity_id: sensor.gbox420_aero1_pumpstate
       icon: mdi:water-pump
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {% set s = j.get('PSt') %}
         {% if s is not none %}
           {{ {
@@ -786,7 +786,7 @@
       default_entity_id: sensor.gbox420_aero1_modulestate
       icon: mdi:access-point
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {% set s = j.get('S') %}
         {% if s is not none %}
           {{ 'ONLINE' if s | int(0) == 1 else 'OFFLINE' }}
@@ -795,10 +795,10 @@
         {% endif %}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
           {{ j.get('S', this.attributes.get('value')) }}
         timestamp: >
-          {% if 'Aero1' in trigger.event.data.raw_json %}
+          {% if 'Aero1' in (trigger.event.data['raw_json'] | from_json) %}
             {{ now().isoformat() }}
           {% else %}
             {{ this.attributes.get('timestamp') }}
@@ -810,7 +810,7 @@
       default_entity_id: sensor.gbox420_aero1_lastsraytime
       icon: mdi:clock-outline
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {% set s = j.get('AS') %}
         {% set previous = this.attributes.get('last_spray_timestamp') %}
         {% if s is not none and s | int(-1) in [2, 3, 4] %}
@@ -822,7 +822,7 @@
         {% endif %}
       attributes:
         last_spray_timestamp: >
-          {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
           {% set s = j.get('AS') %}
           {% if s is not none and s | int(-1) in [2, 3, 4] %}
             {{ now().isoformat() }}
@@ -838,12 +838,12 @@
       unit_of_measurement: "B"
       state_class: measurement
       state: >
-        {% set j = trigger.event.data.raw_json.get('Main1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Main1', {}) %}
         {{ j.get('R', this.state) | int(none) }}
       attributes:
         timestamp: >
-          {% if 'Main1' in trigger.event.data.raw_json
-                and 'R' in trigger.event.data.raw_json['Main1'] %}
+          {% if 'Main1' in (trigger.event.data['raw_json'] | from_json)
+                and 'R' in (trigger.event.data['raw_json'] | from_json)['Main1'] %}
             {{ now().isoformat() }}
           {% else %}
             {{ this.attributes.get('timestamp') }}
@@ -861,7 +861,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('WI1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -880,7 +880,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('SW1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -899,7 +899,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('MW1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -918,7 +918,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('OT1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -937,7 +937,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('ET1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -956,7 +956,7 @@
       unit_of_measurement: "%"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('PS1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -975,7 +975,7 @@
       unit_of_measurement: "sec"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('PT1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -994,7 +994,7 @@
       unit_of_measurement: "sec"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B1', {}) %}
         {{ b.get('D1', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1013,7 +1013,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('WI2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1032,7 +1032,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('SW2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1051,7 +1051,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('MW2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1070,7 +1070,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('OT2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1089,7 +1089,7 @@
       unit_of_measurement: "kg"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('ET2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1108,7 +1108,7 @@
       unit_of_measurement: "%"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('PS2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1127,7 +1127,7 @@
       unit_of_measurement: "sec"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('PT2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1146,7 +1146,7 @@
       unit_of_measurement: "sec"
       optimistic: false
       state: >
-        {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+        {% set b = (trigger.event.data['raw_json'] | from_json).get('Hemp1_B2', {}) %}
         {{ b.get('D2', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1165,7 +1165,7 @@
       unit_of_measurement: "%"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {{ j.get('B', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1183,7 +1183,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('On', '') | string %}
         {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1204,7 +1204,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('On', '') | string %}
         {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1226,7 +1226,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('Of', '') | string %}
         {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1247,7 +1247,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('Of', '') | string %}
         {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1268,7 +1268,7 @@
       unit_of_measurement: "min"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {{ j.get('DD', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1287,7 +1287,7 @@
       unit_of_measurement: "%"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {{ j.get('B', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1305,7 +1305,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('On', '') | string %}
         {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1327,7 +1327,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('On', '') | string %}
         {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1349,7 +1349,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('Of', '') | string %}
         {{ t.split(':')[0] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1371,7 +1371,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('Of', '') | string %}
         {{ t.split(':')[1] | int(0) if ':' in t else this.state | int(0) }}
       set_value:
@@ -1394,7 +1394,7 @@
       unit_of_measurement: "min"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {{ j.get('DD', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1413,7 +1413,7 @@
       unit_of_measurement: "bar"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('Mi', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1432,7 +1432,7 @@
       unit_of_measurement: "bar"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('Ma', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1451,7 +1451,7 @@
       unit_of_measurement: "s"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('D', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1470,7 +1470,7 @@
       unit_of_measurement: "min"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('DI', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1489,7 +1489,7 @@
       unit_of_measurement: "min"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('NI', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1508,7 +1508,7 @@
       unit_of_measurement: "%"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('PS', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1527,7 +1527,7 @@
       unit_of_measurement: "s"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('PT', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1546,7 +1546,7 @@
       unit_of_measurement: "s"
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Aero1', {}) %}
         {{ j.get('PP', this.state) | float(none) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1561,7 +1561,7 @@
       default_entity_id: switch.gbox420_light1_state
       icon: mdi:lightbulb
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {{ j.get('S', this.state == 'on' and '1' or '0') | int(0) == 1 }}
       turn_on:
         - action: esphome.mainesp_send_command
@@ -1579,7 +1579,7 @@
       default_entity_id: switch.gbox420_light1_timer
       icon: mdi:timer
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt1', {}) %}
         {% set t = j.get('T') %}
         {% if t is not none %}
           {{ t | int(0) == 1 }}
@@ -1603,7 +1603,7 @@
       default_entity_id: switch.gbox420_light2_state
       icon: mdi:lightbulb
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set s = j.get('S') %}
         {{ s | int(0) == 1 if s is not none else this.state == 'on' }}
       turn_on:
@@ -1623,7 +1623,7 @@
       default_entity_id: switch.gbox420_light2_timer
       icon: mdi:timer
       state: >
-        {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Lt2', {}) %}
         {% set t = j.get('T') %}
         {{ t | int(0) == 1 if t is not none else this.state == 'on' }}
       turn_on:
@@ -1643,7 +1643,7 @@
       default_entity_id: switch.gbox420_airpump
       icon: mdi:chart-bubble
       state: >
-        {% set j = trigger.event.data.raw_json.get('Ap1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Ap1', {}) %}
         {% set s = j.get('S') %}
         {{ s | int(0) == 1 if s is not none else this.state == 'on' }}
       turn_on:
@@ -1663,18 +1663,18 @@
       default_entity_id: sensor.gbox420_demo1_modulestate
       icon: mdi:flask-outline
       state: >
-        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
         {% set m = j.get('M') %}
         {{ 'ONLINE' if m is not none else this.state }}
       attributes:
         metric: >
-          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
           {{ j.get('M', this.attributes.get('metric')) }}
         debug: >
-          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
           {{ j.get('D', this.attributes.get('debug')) }}
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
           {{ now().isoformat() if j else this.attributes.get('timestamp') }}
 
     # DEMO MODULE DEBUG
@@ -1683,7 +1683,7 @@
       default_entity_id: sensor.gbox420_demo1_debug
       icon: mdi:bug
       state: >
-        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
         {% set d = j.get('D') %}
         {{ 'ENABLED' if d | int(0) == 1 else 'DISABLED' if d is not none else this.state }}
 
@@ -1693,7 +1693,7 @@
       default_entity_id: sensor.gbox420_demo1_metric
       icon: mdi:ruler
       state: >
-        {% set j = trigger.event.data.raw_json.get('Demo1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('Demo1', {}) %}
         {% set m = j.get('M') %}
         {{ 'METRIC' if m | int(0) == 1 else 'IMPERIAL' if m is not none else this.state }}
 
@@ -1703,15 +1703,15 @@
       default_entity_id: sensor.gbox420_demo1_demo_comp1_bool
       icon: mdi:toggle-switch
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {% set b = j.get('B') %}
         {{ 'ON' if b | int(0) == 1 else 'OFF' if b is not none else this.state }}
       attributes:
         value: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ j.get('B', this.attributes.get('value')) }}
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ now().isoformat() if 'B' in j else this.attributes.get('timestamp') }}
 
     # DEMO COMPONENT INTEGER VALUE
@@ -1720,11 +1720,11 @@
       default_entity_id: sensor.gbox420_demo1_demo_comp1_int
       icon: mdi:counter
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('I', this.state) | int(0) }}
       attributes:
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ now().isoformat() if 'I' in j else this.attributes.get('timestamp') }}
 
     # DEMO COMPONENT FLOAT VALUE
@@ -1734,11 +1734,11 @@
       icon: mdi:chart-bell-curve
       state_class: measurement
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('F', this.state) | float(0) }}
       attributes:
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ now().isoformat() if 'F' in j else this.attributes.get('timestamp') }}
 
     # DEMO COMPONENT CPU TEMPERATURE
@@ -1750,11 +1750,11 @@
       state_class: measurement
       unit_of_measurement: "°C"
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('T', this.state) | float(0) }}
       attributes:
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ now().isoformat() if 'T' in j else this.attributes.get('timestamp') }}
 
     # DEMO COMPONENT UPTIME
@@ -1765,12 +1765,18 @@
       unit_of_measurement: "s"
       state_class: measurement
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('U', this.state) | int(0) }}
       attributes:
         timestamp: >
-          {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+          {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
           {{ now().isoformat() if 'U' in j else this.attributes.get('timestamp') }}
+
+# DEMO MODULE CONTROLS
+# Keep these in a separate trigger block so the YAML keys are not duplicated.
+- trigger:
+    - trigger: event
+      event_type: esphome.gbox_main_json
 
   number:
     # DEMO COMPONENT INTEGER VALUE
@@ -1783,7 +1789,7 @@
       step: 1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('I', this.state) | int(0) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1801,7 +1807,7 @@
       step: 0.1
       optimistic: false
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {{ j.get('F', this.state) | float(0) }}
       set_value:
         - action: esphome.mainesp_send_command
@@ -1816,7 +1822,7 @@
       default_entity_id: switch.gbox420_demo1_demo_comp1_bool
       icon: mdi:toggle-switch
       state: >
-        {% set j = trigger.event.data.raw_json.get('DemoComp1', {}) %}
+        {% set j = (trigger.event.data['raw_json'] | from_json).get('DemoComp1', {}) %}
         {% set b = j.get('B') %}
         {{ b | int(0) == 1 if b is not none else this.state == 'on' }}
       turn_on:
