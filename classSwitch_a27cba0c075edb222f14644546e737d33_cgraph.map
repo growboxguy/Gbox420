@@ -1,0 +1,5 @@
+<map id="Switch::turnOff_Wait" name="Switch::turnOff_Wait">
+<area shape="rect" id="Node000001" title="Turns the switch off and waits for it to flip." alt="" coords="5,5,159,33"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#a3f10d75adaf6a110de455d1f7bb49fc0" title="Turns the switch off without waiting for it to flip physically." alt="" coords="207,5,324,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,17,194,19,188,19,159,22"/>
+</map>

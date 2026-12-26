@@ -1,0 +1,7 @@
+<map id="DemoComponent" name="DemoComponent">
+<area shape="rect" id="Node000001" title="Demo component for testing and development." alt="" coords="16,662,181,1181"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html" title="Demo component &#45; remote commands from ESPHome." alt="" coords="5,1229,191,1323"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="100,1193,101,1230,96,1228,97,1198"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="28,5,168,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,626,101,662,96,662,98,631"/>
+</map>

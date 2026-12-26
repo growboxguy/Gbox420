@@ -1,0 +1,20 @@
+<map id="Module" name="Module">
+<area shape="rect" id="Node000001" title="Forward declaration, avoids a circular include." alt="" coords="326,662,550,2555"/>
+<area shape="rect" id="Node000003" href="$classAeroModule.html" title="Autonomous module controlling an Aeroponics tote with a pressure tank, controlled wirelessly by the M..." alt="" coords="5,2636,201,3044"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="322,2038,161,2637,156,2636,322,2032"/>
+<area shape="rect" id="Node000004" href="$classHempyModule.html" title="Autonomous module supporting two Hempy buckets, controlled wirelessly by the Main module." alt="" coords="226,2603,432,3077"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="353,2567,352,2603,347,2602,352,2572"/>
+<area shape="rect" id="Node000005" href="$classModule__Web.html" title="Extends the Module class with command handling for ESPHome and Home Assistant." alt="" coords="455,2714,639,2965"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="524,2567,539,2715,534,2714,523,2572"/>
+<area shape="rect" id="Node000008" href="$classReservoirModule.html" title="Autonomous module monitoring a nutrient reservoir, controlled wirelessly by the Main module." alt="" coords="664,2636,836,3044"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="555,2063,701,2636,696,2636,553,2068"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="368,5,508,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,626,416,662,411,661,414,631"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="430,626,433,662,427,661,430,631"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="446,626,449,662,443,661,446,631"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="462,626,465,662,460,662,461,631"/>
+<area shape="rect" id="Node000006" href="$classDemoModule__Web.html" title="Demo module with ESPHome/Home Assistant command interface." alt="" coords="376,3292,535,3454"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="525,2979,472,3294,467,3292,521,2982"/>
+<area shape="rect" id="Node000007" href="$classMainModule.html" title="Complete MainModule with all of its components." alt="" coords="559,3125,719,3622"/>
+<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="573,2978,599,3126,594,3125,570,2983"/>
+</map>

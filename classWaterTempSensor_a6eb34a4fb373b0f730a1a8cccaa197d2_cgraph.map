@@ -1,0 +1,7 @@
+<map id="WaterTempSensor::refresh_FiveSec" name="WaterTempSensor::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Reads the previous conversion and starts the next one." alt="" coords="5,5,198,50"/>
+<area shape="rect" id="Node000002" href="$classWaterTempSensor.html#a13f3f5a2503ac05a9a1cf90baacd19be" title="Reads the result of the previous conversion into Temp and starts the next conversion." alt="" coords="246,14,465,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,25,233,27,227,28,198,30"/>
+<area shape="rect" id="Node000003" href="$classWaterTempSensor.html#a8ad670f8c9694734c596dbb8093e8c45" title="Reads the latest finished conversion into Temp." alt="" coords="513,14,739,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="465,25,500,28,495,28,465,30"/>
+</map>

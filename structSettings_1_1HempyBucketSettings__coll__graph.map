@@ -1,0 +1,9 @@
+<map id="Settings::HempyBucketSettings" name="Settings::HempyBucketSettings">
+<area shape="rect" id="Node000001" title="Hempy bucket default settings." alt="" coords="91,240,306,312"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,45,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="21,75,22,110,25,146,34,182,52,214,78,238,73,240,48,218,30,184,20,147,17,110,21,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="167,5,230,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,76,201,224,196,222,196,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="352,5,391,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="377,75,378,110,374,147,364,184,345,218,322,239,319,234,340,214,359,182,369,146,373,109,374,80"/>
+</map>

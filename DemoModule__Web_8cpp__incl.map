@@ -1,0 +1,55 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/DemoModule_Web.cpp" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/DemoModule_Web.cpp">
+<area shape="rect" id="Node000001" title="Implementation of the DemoModule_Web class, documented in DemoModule_Web.h." alt="" coords="428,5,659,67"/>
+<area shape="rect" id="Node000002" href="$DemoModule__Web_8h.html" title="Demo module with ESPHome/Home Assistant command interface." alt="" coords="234,115,389,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,69,361,111,358,107,468,66"/>
+<area shape="rect" id="Node000016" href="$DemoComponent__Web_8h.html" title="Demo component with remote commands from ESPHome." alt="" coords="410,191,678,235"/>
+<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="545,65,546,176,541,174,543,70"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Mega__Main__ESPHome_2src_2Components_2Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="729,283,900,311"/>
+<area shape="poly" id="edge33_Node000001_Node000018" title=" " alt="" coords="576,65,793,272,788,273,575,70"/>
+<area shape="rect" id="Node000003" href="$420Module__Web_8h.html" title="Extends the Module class with command handling for ESPHome and Home Assistant." alt="" coords="130,283,270,311"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="281,145,254,165,227,192,211,230,204,268,199,267,206,228,223,189,251,161,285,141"/>
+<area shape="rect" id="Node000014" href="$MainModule__Web_8h.html" title="Complete Main module with all of its components." alt="" coords="238,199,386,227"/>
+<area shape="poly" id="edge24_Node000002_Node000014" title=" " alt="" coords="312,141,314,184,309,183,311,146"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="258,679,341,706"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="146,314,103,332,61,361,37,385,21,407,12,431,9,464,9,542,11,591,18,609,34,629,48,638,69,647,123,663,245,683,241,687,122,668,67,652,45,643,30,633,13,612,5,592,4,543,4,464,7,430,16,404,33,381,58,357,101,328,149,309"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="44,603,129,631"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="147,314,113,332,97,345,85,360,71,389,63,419,60,482,68,541,80,588,74,588,63,542,55,482,58,418,66,387,80,358,93,341,110,328,150,309"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="94,368,148,395"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="186,314,146,358,142,355,188,309"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2Settings_8h.html" title="Default settings for each component within the module." alt="" coords="153,603,263,631"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="202,310,210,588,204,587,198,313"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="324,527,419,555"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="207,309,232,352,263,402,310,463,353,516,347,516,305,467,259,405,227,355,206,314"/>
+<area shape="rect" id="Node000011" href="$420Common__Web_8h.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="273,359,510,404"/>
+<area shape="poly" id="edge15_Node000003_Node000011" title=" " alt="" coords="230,309,329,351,324,354,231,314"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Mega__Main__ESPHome_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="534,368,737,395"/>
+<area shape="poly" id="edge22_Node000003_Node000013" title=" " alt="" coords="270,309,553,362,549,366,270,314"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="225,629,274,669,269,669,223,634"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="362,554,344,578,327,604,315,635,307,665,303,662,310,633,323,602,340,575,357,557"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="323,557,145,603,143,598,325,552"/>
+<area shape="poly" id="edge14_Node000008_Node000007" title=" " alt="" coords="340,557,252,599,250,594,345,554"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="337,603,420,631"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="374,553,378,589,374,586,371,558"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="443,603,548,631"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="394,553,463,595,458,595,393,558"/>
+<area shape="poly" id="edge13_Node000010_Node000004" title=" " alt="" coords="463,631,349,676,348,670,458,632"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="389,452,603,479"/>
+<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="419,401,470,442,465,442,419,407"/>
+<area shape="poly" id="edge17_Node000012_Node000004" title=" " alt="" coords="510,477,536,507,562,547,571,569,576,591,574,612,563,632,549,644,529,654,476,670,415,681,357,689,356,683,414,676,475,665,527,649,546,640,559,629,568,611,570,591,566,570,558,549,532,510,508,482"/>
+<area shape="poly" id="edge18_Node000012_Node000005" title=" " alt="" coords="430,481,353,503,267,530,189,564,123,598,121,593,187,559,265,525,352,497,435,479"/>
+<area shape="poly" id="edge19_Node000012_Node000007" title=" " alt="" coords="435,481,376,502,313,530,268,561,231,595,228,590,265,557,310,525,374,497,439,479"/>
+<area shape="poly" id="edge21_Node000012_Node000008" title=" " alt="" coords="476,479,408,521,406,517,471,481"/>
+<area shape="poly" id="edge20_Node000012_Node000010" title=" " alt="" coords="498,478,498,588,493,586,494,481"/>
+<area shape="poly" id="edge23_Node000013_Node000012" title=" " alt="" coords="616,395,532,446,530,441,611,397"/>
+<area shape="poly" id="edge25_Node000014_Node000003" title=" " alt="" coords="292,230,232,276,228,272,295,225"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="295,283,361,311"/>
+<area shape="poly" id="edge26_Node000014_Node000015" title=" " alt="" coords="315,225,325,269,320,268,314,230"/>
+<area shape="poly" id="edge29_Node000016_Node000003" title=" " alt="" coords="451,238,271,282,268,277,454,234"/>
+<area shape="poly" id="edge28_Node000016_Node000011" title=" " alt="" coords="505,237,478,259,450,285,427,315,409,347,405,344,423,312,446,282,475,255,509,234"/>
+<area shape="rect" id="Node000017" href="$DemoComponent_8h.html" title="Demo component for testing and development." alt="" coords="460,283,705,311"/>
+<area shape="poly" id="edge30_Node000016_Node000017" title=" " alt="" coords="555,233,572,270,567,269,553,238"/>
+<area shape="poly" id="edge31_Node000017_Node000012" title=" " alt="" coords="677,309,718,327,736,341,751,358,761,381,758,393,751,405,731,421,699,434,619,452,618,447,698,428,728,416,747,402,753,391,755,382,747,360,733,345,716,332,677,314"/>
+<area shape="poly" id="edge32_Node000017_Node000013" title=" " alt="" coords="592,309,622,355,617,354,590,314"/>
+<area shape="poly" id="edge34_Node000018_Node000012" title=" " alt="" coords="815,309,804,358,792,384,773,406,748,420,710,432,619,451,617,446,709,427,745,415,770,402,788,381,799,356,811,313"/>
+<area shape="poly" id="edge35_Node000018_Node000013" title=" " alt="" coords="783,313,679,363,677,358,788,310"/>
+</map>

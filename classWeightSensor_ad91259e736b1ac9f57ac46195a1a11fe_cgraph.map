@@ -1,0 +1,5 @@
+<map id="WeightSensor::triggerCalibration" name="WeightSensor::triggerCalibration">
+<area shape="rect" id="Node000001" title="Request to calibrate the scale with a known weight on it, applied at the next five second refresh." alt="" coords="5,5,238,33"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a58ce2e56e958cc79810e8775c95aa031" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="286,5,472,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,17,273,19,267,19,238,22"/>
+</map>

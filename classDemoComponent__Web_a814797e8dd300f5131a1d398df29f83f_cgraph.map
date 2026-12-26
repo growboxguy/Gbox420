@@ -1,0 +1,49 @@
+<map id="DemoComponent_Web::commandEvent" name="DemoComponent_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Handles the commands of the demo component." alt="" coords="5,257,184,302"/>
+<area shape="rect" id="Node000002" href="$classDemoComponent.html#a717f5d18214ead2c4114842f36ed8e07" title="Gets the boolean value." alt="" coords="236,5,465,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,256,116,210,142,153,180,94,203,67,230,44,242,38,239,42,233,48,207,71,184,97,147,155,121,212,105,257"/>
+<area shape="rect" id="Node000003" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="268,57,432,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,256,123,220,150,176,186,132,230,96,255,85,252,89,233,100,190,136,155,179,127,223,108,258"/>
+<area shape="rect" id="Node000004" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="271,317,430,345"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,295,266,312,262,315,185,300"/>
+<area shape="rect" id="Node000007" href="$classDemoComponent.html#abc03326c83ed998b8341d5a6c75053e6" title="Plays a test sound sequence." alt="" coords="232,265,469,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="183,277,218,278,214,281,185,282"/>
+<area shape="rect" id="Node000009" href="$classDemoComponent.html#a6e61240c8e9d2a3402855f1460bce3e6" title="Log the current state in JSON format." alt="" coords="259,369,442,397"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="129,299,178,328,233,354,258,364,253,365,231,359,176,333,130,305"/>
+<area shape="rect" id="Node000013" href="$classDemoComponent.html#ac1c72cca02cf4de55cc490581dd00ce1" title="Sets the boolean value." alt="" coords="236,161,464,189"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="128,254,176,226,231,199,258,192,254,195,233,204,178,230,131,258"/>
+<area shape="rect" id="Node000015" href="$classDemoComponent.html#a105e9b3e1a7865b85d8accae655dc01f" title="Sets the float value." alt="" coords="234,213,466,241"/>
+<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="183,259,266,243,262,246,185,263"/>
+<area shape="rect" id="Node000016" href="$classDemoComponent.html#a19ebec66a7e32b1a3ad78a2c14b82798" title="Sets the integer value." alt="" coords="242,109,458,137"/>
+<area shape="poly" id="edge22_Node000001_Node000016" title=" " alt="" coords="111,255,160,200,194,172,230,148,249,141,245,145,233,152,197,176,164,204,115,258"/>
+<area shape="rect" id="Node000017" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title="Text to boolean." alt="" coords="319,421,382,449"/>
+<area shape="poly" id="edge26_Node000001_Node000017" title=" " alt="" coords="113,299,164,354,197,382,233,406,268,420,306,430,301,431,266,425,230,411,194,387,160,358,113,304"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title="Text to float." alt="" coords="317,473,384,501"/>
+<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="106,299,127,336,155,379,190,422,233,458,267,473,304,484,299,484,265,479,230,463,186,426,150,382,123,338,106,304"/>
+<area shape="rect" id="Node000019" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title="Text to int." alt="" coords="325,525,376,553"/>
+<area shape="poly" id="edge28_Node000001_Node000019" title=" " alt="" coords="103,299,121,346,147,403,184,462,207,488,233,510,271,528,312,538,307,538,269,533,230,515,203,492,180,465,142,406,116,348,102,305"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="603,265,702,293"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="429,315,590,289,585,291,431,320"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="836,265,929,293"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="702,277,823,279,818,280,703,282"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="469,277,590,278,585,280,470,282"/>
+<area shape="rect" id="Node000008" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="578,213,727,241"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="434,262,565,241,560,244,436,267"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="440,366,468,354,482,342,491,330,500,316,516,304,551,289,590,283,585,285,553,294,518,308,504,320,495,333,486,346,470,359,442,371"/>
+<area shape="rect" id="Node000010" href="$classDemoComponent.html#ad876f4e365950b8e8242067823387135" title="Gets a simulated CPU temperature." alt="" coords="517,317,788,345"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="434,366,555,347,550,349,436,371"/>
+<area shape="rect" id="Node000011" href="$classDemoComponent.html#aa2bcbea220b0734dd3a97d09bb10bf0e" title="Gets the uptime in seconds." alt="" coords="546,369,759,397"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="442,381,533,383,528,384,442,386"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="622,421,683,449"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="435,395,609,427,604,428,435,400"/>
+<area shape="poly" id="edge16_Node000013_Node000005" title=" " alt="" coords="441,187,470,200,486,212,495,226,504,239,518,250,553,264,591,274,585,275,551,269,516,255,500,242,491,229,482,216,468,204,441,192"/>
+<area shape="poly" id="edge15_Node000013_Node000008" title=" " alt="" coords="435,187,565,211,560,213,435,192"/>
+<area shape="rect" id="Node000014" href="$classDemoComponent.html#a61555b7f29a11fa2bb490b4e120f8e94" title="Plays a sound using the module&#39;s sound feedback." alt="" coords="547,161,758,189"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="464,173,534,174,529,176,466,178"/>
+<area shape="poly" id="edge20_Node000015_Node000005" title=" " alt="" coords="435,239,590,267,585,269,435,244"/>
+<area shape="poly" id="edge19_Node000015_Node000008" title=" " alt="" coords="466,225,565,226,560,228,468,230"/>
+<area shape="poly" id="edge21_Node000015_Node000014" title=" " alt="" coords="434,210,555,191,551,193,436,215"/>
+<area shape="poly" id="edge24_Node000016_Node000005" title=" " alt="" coords="448,135,471,148,483,160,490,174,495,201,501,227,507,239,519,250,552,268,590,278,585,279,550,273,515,255,503,242,496,229,490,202,485,176,479,164,467,152,449,140"/>
+<area shape="poly" id="edge23_Node000016_Node000008" title=" " alt="" coords="441,135,470,148,486,160,495,174,504,187,518,198,566,217,561,218,516,203,500,190,491,177,482,164,468,152,441,140"/>
+<area shape="poly" id="edge25_Node000016_Node000014" title=" " alt="" coords="435,135,555,157,550,159,436,140"/>
+</map>

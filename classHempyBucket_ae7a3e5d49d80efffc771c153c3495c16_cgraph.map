@@ -1,0 +1,5 @@
+<map id="HempyBucket::setMaxWeight" name="HempyBucket::setMaxWeight">
+<area shape="rect" id="Node000001" title="Sets the maximum bucket weight: the watering stops above it." alt="" coords="5,5,219,33"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="267,5,455,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,17,254,19,248,19,219,22"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="DemoComponent::setIntValue" name="DemoComponent::setIntValue">
+<area shape="rect" id="Node000001" title="Sets the integer value." alt="" coords="5,57,222,85"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="301,5,450,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,54,290,36,285,38,188,59"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="326,57,425,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,69,313,71,308,72,222,74"/>
+<area shape="rect" id="Node000005" href="$classDemoComponent.html#a61555b7f29a11fa2bb490b4e120f8e94" title="Plays a sound using the module&#39;s sound feedback." alt="" coords="270,109,481,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="187,83,290,105,285,106,187,88"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="529,57,621,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,69,516,71,511,71,426,74"/>
+</map>

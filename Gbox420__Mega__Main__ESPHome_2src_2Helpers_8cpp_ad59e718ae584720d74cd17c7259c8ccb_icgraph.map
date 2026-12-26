@@ -1,0 +1,11 @@
+<map id="toBool" name="toBool">
+<area shape="rect" id="Node000001" title="Text to boolean." alt="" coords="275,96,338,124"/>
+<area shape="rect" id="Node000002" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="5,5,227,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,85,255,66,225,47,199,36,199,31,228,42,258,61,284,85"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="27,57,205,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="257,103,206,96,205,91,262,102"/>
+<area shape="rect" id="Node000004" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="13,125,219,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,118,211,127,209,122,261,116"/>
+<area shape="rect" id="Node000005" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="13,177,219,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="279,133,228,167,193,179,192,174,226,162,274,134"/>
+</map>

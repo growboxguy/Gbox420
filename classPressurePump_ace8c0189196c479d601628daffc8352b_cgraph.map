@@ -1,0 +1,8 @@
+<map id="PressurePump::turnBypassOn" name="PressurePump::turnBypassOn">
+<area shape="rect" id="Node000001" title="Opens the bypass solenoid." alt="" coords="5,44,219,72"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="272,5,462,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,41,259,35,254,37,208,46"/>
+<area shape="rect" id="Node000003" href="$classPressurePump.html#ab130a8634bac5f6a1e5010a8be0da009" title="Refreshes the current state and checks its timer." alt="" coords="267,81,468,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,70,256,78,250,79,211,75"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="324,80,317,72,322,63,340,57,367,55,397,57,415,66,410,66,396,62,367,60,341,62,326,67,322,72,329,82"/>
+</map>

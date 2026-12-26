@@ -1,0 +1,48 @@
+<map id="DemoModule_Web::commandEvent" name="DemoModule_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,203,259,231"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#a7f5cab0d9ec0d877d785f6cf9edb8d14" title="Dispatches an incoming command to the subscribed components." alt="" coords="307,5,521,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,201,211,138,256,100,305,67,332,55,328,58,308,71,259,105,214,142,149,204"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="632,124,731,152"/>
+<area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="148,201,214,153,258,129,306,110,347,102,389,97,473,97,552,106,619,121,614,122,551,111,473,102,389,102,348,107,307,116,261,133,217,158,152,205"/>
+<area shape="rect" id="Node000006" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="340,280,488,308"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="181,229,307,265,342,276,336,277,306,270,181,234"/>
+<area shape="rect" id="Node000007" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="332,332,496,360"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="153,229,221,272,263,296,308,317,331,327,326,328,306,322,261,301,218,277,153,234"/>
+<area shape="rect" id="Node000008" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="335,124,493,152"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="178,200,306,162,341,155,336,158,307,168,181,205"/>
+<area shape="rect" id="Node000009" href="$classDemoModule__Web.html#aad05650152964d9076c0a78b89f494f3" title="Refreshes all components and sends their status to the Serial output." alt="" coords="319,384,508,412"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="146,229,211,297,257,336,308,369,325,379,319,379,305,374,254,340,207,301,145,234"/>
+<area shape="rect" id="Node000016" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="327,176,501,204"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="258,203,313,199,309,201,260,207"/>
+<area shape="rect" id="Node000020" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="327,228,500,256"/>
+<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="258,226,314,232,309,234,260,231"/>
+<area shape="rect" id="Node000003" href="$classCommon__Web.html#afa15a35fdd673820cda2185cbda459b2" title="Called when an external command arrives from ESPHome." alt="" coords="569,14,794,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="521,25,556,27,551,29,522,30"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="475,48,522,67,637,117,632,118,520,71,475,53"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="892,124,984,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="731,136,879,138,874,139,732,141"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="493,136,619,137,614,139,494,141"/>
+<area shape="rect" id="Node000010" href="$classModule.html#a4919fab3f319c503da8423c144d30b43" title="Calls refresh_Minute() on every subscribed component." alt="" coords="616,332,747,360"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="489,381,598,362,603,361,490,386"/>
+<area shape="rect" id="Node000012" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="618,384,746,412"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="509,396,604,398,599,399,509,401"/>
+<area shape="rect" id="Node000014" href="$classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component." alt="" coords="618,436,746,464"/>
+<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="489,410,605,435,600,435,489,415"/>
+<area shape="rect" id="Node000011" href="$classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1" title="Called every minute." alt="" coords="845,332,1031,360"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="747,344,832,346,826,347,748,349"/>
+<area shape="rect" id="Node000013" href="$classCommon.html#aa7add0429096fbb9059a341e677d7a32" title="Called every second." alt="" coords="856,384,1020,412"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="746,396,843,398,838,398,746,401"/>
+<area shape="rect" id="Node000015" href="$classCommon.html#adeb42683b28c16201527f5e2f4083922" title="Called every five seconds." alt="" coords="842,436,1034,464"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="746,448,830,450,824,450,746,453"/>
+<area shape="poly" id="edge18_Node000016_Node000004" title=" " alt="" coords="488,173,619,150,614,152,490,178"/>
+<area shape="rect" id="Node000017" href="$classModule.html#a968e188d99c28e44f18adee34fd3b70a" title="Changes the Debug setting, plays an on/off sound when it changed." alt="" coords="612,176,751,204"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="501,188,599,190,594,191,502,193"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="Converts a boolean to an enabled/disabled label." alt="" coords="593,228,770,256"/>
+<area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="489,202,594,224,589,225,489,207"/>
+<area shape="rect" id="Node000019" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="903,228,973,256"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="770,240,890,242,885,243,771,245"/>
+<area shape="poly" id="edge23_Node000020_Node000004" title=" " alt="" coords="492,226,520,213,534,202,543,189,552,175,568,163,591,152,619,146,614,148,593,157,570,167,556,179,547,192,538,205,522,218,495,230"/>
+<area shape="poly" id="edge25_Node000020_Node000018" title=" " alt="" coords="500,240,580,242,575,243,501,245"/>
+<area shape="rect" id="Node000021" href="$classModule.html#a966279a6ac1ac3f0dcd17859a94e18c9" title="Changes the Metric setting, plays an on/off sound when it changed." alt="" coords="612,280,751,308"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="489,254,600,278,594,278,489,259"/>
+</map>

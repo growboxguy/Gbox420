@@ -1,0 +1,23 @@
+<map id="Common::isThisMine" name="Common::isThisMine">
+<area shape="rect" id="Node000001" title="Checks if lookupName has the form Name_Command." alt="" coords="307,260,465,288"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="10,5,254,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="375,245,360,202,336,148,302,93,281,69,257,48,238,36,236,31,260,44,285,65,306,90,341,145,365,200,380,246"/>
+<area shape="rect" id="Node000003" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="21,57,243,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="370,246,353,212,328,172,296,132,257,99,238,88,236,83,260,94,300,128,333,169,358,210,376,246"/>
+<area shape="rect" id="Node000004" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="43,109,221,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="359,249,315,208,287,187,257,168,222,153,221,148,260,163,290,182,318,204,364,248"/>
+<area shape="rect" id="Node000005" href="$classDemoModule__Web.html#a74b10f324af5dac7e1589b6ef4743e3d" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,177,259,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="341,254,258,220,214,208,213,203,260,215,346,252"/>
+<area shape="rect" id="Node000006" href="$classFan__Web.html#a29b87aa7c230f243462e368419fdde36" title="Handles the commands of the fan." alt="" coords="38,229,226,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="289,264,227,257,226,252,293,261"/>
+<area shape="rect" id="Node000007" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="20,281,244,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="289,286,246,293,244,288,294,283"/>
+<area shape="rect" id="Node000008" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="29,349,235,377"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="346,297,307,320,260,340,222,351,219,346,258,335,305,315,350,294"/>
+<area shape="rect" id="Node000009" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="26,401,238,429"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="366,298,321,348,292,371,260,391,229,403,226,398,257,386,288,367,317,344,362,301"/>
+<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html#adf8e9021b7aeb6a3df218a78bca60ed7" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="49,453,215,498"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="373,300,330,373,298,411,260,443,217,463,215,458,257,438,294,407,325,370,369,303"/>
+<area shape="rect" id="Node000011" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="29,521,235,549"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="379,301,366,350,342,407,307,464,285,490,260,512,236,525,234,520,257,508,282,486,303,461,337,404,361,348,376,305"/>
+</map>

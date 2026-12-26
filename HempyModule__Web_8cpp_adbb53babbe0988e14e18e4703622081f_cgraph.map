@@ -1,0 +1,11 @@
+<map id="reportBucket" name="reportBucket">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,110,85"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="158,5,258,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,54,153,37,149,40,101,59"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="158,57,258,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,69,145,70,140,72,111,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="177,109,238,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="100,83,165,107,160,109,100,88"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="306,57,398,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="258,69,293,71,288,72,258,74"/>
+</map>

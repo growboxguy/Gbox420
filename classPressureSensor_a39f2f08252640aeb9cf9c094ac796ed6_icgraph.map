@@ -1,0 +1,7 @@
+<map id="PressureSensor::getPressure" name="PressureSensor::getPressure">
+<area shape="rect" id="Node000001" title="Latest pressure, without reading the sensor." alt="" coords="503,5,709,33"/>
+<area shape="rect" id="Node000002" href="$classPressureSensor.html#a6e1896fefa9311a854b20552fdd6f023" title="Latest pressure as text." alt="" coords="222,5,455,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="485,19,455,22,455,17,490,19"/>
+<area shape="rect" id="Node000003" href="$classPressureSensor.html#a080f8f85f3e44f13bcba478b386af6a1" title="Log the pressure in JSON format." alt="" coords="5,5,174,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,19,174,22,174,17,209,19"/>
+</map>

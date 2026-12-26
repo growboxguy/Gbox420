@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Hempy/src/Modules/HempyModule.h" name="Gbox420_Nano_Hempy/src/Modules/HempyModule.h">
+<area shape="rect" id="Node000001" title="Hempy module: an autonomous module with an Arduino Nano that supports two Hempy buckets." alt="" coords="117,5,331,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_8ino.html" title="Hempy module for Nano." alt="" coords="5,98,206,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,59,135,100,132,95,181,60"/>
+<area shape="rect" id="Node000003" href="$HempyModule_8cpp.html" title="Implementation of the HempyModule class, documented in HempyModule.h." alt="" coords="230,98,459,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="266,57,318,98,313,97,264,62"/>
+</map>

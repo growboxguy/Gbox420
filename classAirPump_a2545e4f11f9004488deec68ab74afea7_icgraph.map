@@ -1,0 +1,5 @@
+<map id="AirPump::TurnOn" name="AirPump::TurnOn">
+<area shape="rect" id="Node000001" title="Turns the pump on." alt="" coords="275,5,404,33"/>
+<area shape="rect" id="Node000002" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="5,5,227,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,19,227,22,227,17,262,19"/>
+</map>

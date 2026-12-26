@@ -1,0 +1,7 @@
+<map id="updateTime" name="updateTime">
+<area shape="rect" id="Node000001" title="Syncs the clock with the time sent by the Main module." alt="" coords="280,5,379,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_8ino.html#a16c49958e5626b4e9844870a44edf469" title="Checks for a message from the Main module and processes it." alt="" coords="103,5,232,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="262,19,233,22,232,17,267,19"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Hempy_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Runs repeatedly: triggers the timed threads and checks for wireless messages." alt="" coords="5,5,55,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,20,55,22,55,17,90,18"/>
+</map>

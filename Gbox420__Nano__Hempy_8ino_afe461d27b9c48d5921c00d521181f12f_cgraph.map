@@ -1,0 +1,14 @@
+<map id="loop" name="loop">
+<area shape="rect" id="Node000001" title="Runs repeatedly: triggers the timed threads and checks for wireless messages." alt="" coords="5,32,55,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_8ino.html#a16c49958e5626b4e9844870a44edf469" title="Checks for a message from the Main module and processes it." alt="" coords="103,32,232,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,43,89,44,85,47,55,48"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Hempy_8ino.html#a95db03d1e7e16b28a065a97809c55551" title="(Re)initializes the nRF24L01+ wireless transceiver and starts listening for the Main module" alt="" coords="280,5,413,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,34,267,31,262,32,233,39"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Hempy_8ino.html#a82a77128f231eac657525d7eb3014b01" title="Syncs the clock with the time sent by the Main module." alt="" coords="297,57,396,85"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="233,52,284,62,279,62,232,58"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="461,32,561,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="414,27,448,35,443,35,414,33"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="609,32,701,60"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="561,43,596,46,590,46,561,48"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="397,61,444,56,449,56,397,66"/>
+</map>

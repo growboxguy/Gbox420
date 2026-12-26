@@ -1,0 +1,5 @@
+<map id="Sound::Sound" name="Sound::Sound">
+<area shape="rect" id="Node000001" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="233,5,342,33"/>
+<area shape="rect" id="Node000002" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,5,185,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,19,185,22,185,17,220,19"/>
+</map>

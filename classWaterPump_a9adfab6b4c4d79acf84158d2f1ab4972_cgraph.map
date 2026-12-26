@@ -1,0 +1,8 @@
+<map id="WaterPump::stopPump" name="WaterPump::stopPump">
+<area shape="rect" id="Node000001" title="Turn the pump OFF." alt="" coords="5,44,175,72"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a589968a7c782b251b48c33cd1a494fb9" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="228,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,41,218,35,213,37,175,46"/>
+<area shape="rect" id="Node000003" href="$classWaterPump.html#ad49490d14ff72071df88dc177ff0b3c6" title="Refreshes the current state (checks the timeout)." alt="" coords="223,81,406,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,69,215,78,210,78,175,75"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="276,80,270,72,275,63,290,57,314,55,341,57,356,66,351,66,339,62,314,60,291,62,278,67,275,72,281,82"/>
+</map>

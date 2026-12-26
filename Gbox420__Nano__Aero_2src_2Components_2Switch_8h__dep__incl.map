@@ -1,0 +1,21 @@
+<map id="Gbox420_Nano_Aero/src/Components/Switch.h" name="Gbox420_Nano_Aero/src/Components/Switch.h">
+<area shape="rect" id="Node000001" title="Electronic switch like a Relay or MOSFET." alt="" coords="230,5,410,50"/>
+<area shape="rect" id="Node000002" href="$Aeroponics_8h.html" title="Aeroponics tote with a pressure tank." alt="" coords="100,283,295,328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,61,237,78,219,99,208,122,200,147,193,198,193,246,196,284,191,282,187,246,187,198,195,146,203,120,215,97,233,74,259,57"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Nano__Aero_2src_2Components_2Switch_8cpp.html" title="Implementation of the Switch class, documented in Switch.h." alt="" coords="229,98,410,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="321,63,322,99,317,97,319,68"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Aero_2src_2Components_2Switch__PWM_8h.html" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="434,98,640,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="386,54,488,97,483,98,386,59"/>
+<area shape="rect" id="Node000003" href="$Aeroponics_8cpp.html" title="Implementation of the Aeroponics class, documented in Aeroponics.h." alt="" coords="5,376,216,421"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="169,338,133,378,129,374,164,340"/>
+<area shape="rect" id="Node000004" href="$AeroModule_8cpp.html" title="Implementation of the AeroModule class, documented in AeroModule.h." alt="" coords="240,376,429,421"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="243,334,305,376,299,376,242,339"/>
+<area shape="rect" id="Node000007" href="$PressurePump_8h.html" title="High pressure pump with a bypass solenoid." alt="" coords="229,191,445,235"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="473,151,386,193,384,188,478,148"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Nano__Aero_2src_2Components_2Switch__PWM_8cpp.html" title="Implementation of the Switch_PWM class, documented in Switch_PWM.h." alt="" coords="469,191,690,235"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="555,154,572,191,567,190,553,159"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="293,243,232,285,229,281,289,245"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="339,249,337,377,332,375,335,252"/>
+<area shape="rect" id="Node000008" href="$PressurePump_8cpp.html" title="Implementation of the PressurePump class, documented in PressurePump.h." alt="" coords="372,283,604,328"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="387,241,455,283,449,283,386,246"/>
+</map>

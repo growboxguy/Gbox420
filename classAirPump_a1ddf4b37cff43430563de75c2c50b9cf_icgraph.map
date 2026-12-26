@@ -1,0 +1,19 @@
+<map id="AirPump::checkStatus" name="AirPump::checkStatus">
+<area shape="rect" id="Node000001" title="Sets the relay according to State." alt="" coords="762,57,926,85"/>
+<area shape="rect" id="Node000002" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="554,5,693,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="764,53,685,36,685,31,770,53"/>
+<area shape="rect" id="Node000004" href="$classAirPump.html#a3af4c6adc7592dd1fb29830c35a7918d" title="Re&#45;applies the state to the relay." alt="" coords="532,57,714,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="744,71,715,74,715,69,750,71"/>
+<area shape="rect" id="Node000005" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title="Turns the pump on or off, plays a sound and logs the change." alt="" coords="554,109,692,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="770,89,686,111,685,106,764,90"/>
+<area shape="rect" id="Node000003" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="275,5,484,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="536,20,485,22,484,17,541,19"/>
+<area shape="rect" id="Node000006" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="5,109,227,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="539,106,484,100,379,95,275,100,192,111,191,106,274,95,379,89,484,95,544,106"/>
+<area shape="rect" id="Node000007" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title="Turns the pump off." alt="" coords="314,109,444,137"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="536,123,445,126,445,121,541,123"/>
+<area shape="rect" id="Node000008" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title="Turns the pump on." alt="" coords="315,161,444,189"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="542,141,445,164,444,159,537,141"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="296,124,227,126,227,121,301,123"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="297,160,189,140,190,135,302,159"/>
+</map>

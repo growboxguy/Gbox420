@@ -1,0 +1,5 @@
+<map id="Aeroponics::sprayNow" name="Aeroponics::sprayNow">
+<area shape="rect" id="Node000001" title="Start spraying right away." alt="" coords="227,5,393,33"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a48fdf99e443acb35f28acc87fe6ca40f" title="Constructor: creates the spray solenoid switch, subscribes to the report and one second refresh queue..." alt="" coords="5,5,179,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,19,179,22,179,17,214,19"/>
+</map>

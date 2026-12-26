@@ -1,0 +1,21 @@
+<map id="AeroModule_Web::refresh_FiveSec" name="AeroModule_Web::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Starts a message exchange with the module." alt="" coords="5,128,194,172"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="242,136,480,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,147,228,149,223,151,195,152"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="538,109,779,137"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="480,137,525,135,520,136,481,142"/>
+<area shape="rect" id="Node000010" href="$classAeroModule__Web.html#ac7dff4137986e2704ec0039b8b81fa52" title="Updates the content of the commands sent to the module: time, logging settings, day mode,..." alt="" coords="528,161,789,189"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="480,157,515,163,510,163,481,163"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="printf style append to LongMessage" alt="" coords="859,5,990,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="689,106,756,76,836,43,857,39,862,37,838,48,758,81,691,111"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="876,57,973,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="733,106,859,84,864,83,734,111"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="875,109,974,137"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="779,121,862,123,857,123,779,126"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="894,161,955,189"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="734,135,881,166,876,166,733,140"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2WirelessCommands__Aero_8h.html#a8b25a3b015e02ca338524e347965ee00" title="Converts an Aero sequence ID to a short text for logging." alt="" coords="837,213,1012,241"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="761,135,791,148,806,160,816,173,825,186,839,198,851,207,846,206,836,203,821,190,811,176,803,164,788,152,761,140"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1060,109,1152,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="975,121,1047,123,1042,123,975,126"/>
+</map>

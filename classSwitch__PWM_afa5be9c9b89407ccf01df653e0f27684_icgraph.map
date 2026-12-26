@@ -1,0 +1,5 @@
+<map id="Switch_PWM::turnOff" name="Switch_PWM::turnOff">
+<area shape="rect" id="Node000001" title="Turns the switch off and stops the PWM signal." alt="" coords="249,5,406,33"/>
+<area shape="rect" id="Node000002" href="$classSwitch__PWM.html#a37f96b8a22409b8f530f8e2946aa3bcf" title="Constructor: sets the pin to the OFF level first, then enables the output." alt="" coords="5,5,201,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,19,201,22,201,17,236,19"/>
+</map>

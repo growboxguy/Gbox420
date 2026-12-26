@@ -1,0 +1,14 @@
+<map id="Aeroponics::refresh_Sec" name="Aeroponics::refresh_Sec">
+<area shape="rect" id="Node000001" title="Runs the state machine." alt="" coords="5,32,183,60"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="231,32,411,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,43,218,45,213,46,184,48"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="283,31,277,23,282,13,297,7,321,5,347,8,362,17,357,16,345,13,321,11,298,13,286,17,283,23,288,32"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="490,5,589,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="411,32,478,27,472,27,412,37"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="459,57,620,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="411,54,446,60,441,60,411,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="668,5,761,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="590,17,655,19,650,19,590,22"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="680,57,749,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="621,69,667,71,662,71,621,74"/>
+</map>

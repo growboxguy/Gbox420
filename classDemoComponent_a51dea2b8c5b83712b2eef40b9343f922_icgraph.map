@@ -1,0 +1,5 @@
+<map id="DemoComponent::DemoComponent" name="DemoComponent::DemoComponent">
+<area shape="rect" id="Node000001" title="Constructor: subscribes to report and refresh queues." alt="" coords="232,14,489,42"/>
+<area shape="rect" id="Node000002" href="$classDemoComponent__Web.html#a7a34649f68ada440e7e194acc9dd821b" title="Constructor: creates the DemoComponent and subscribes to the command queue." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,28,184,30,184,25,219,27"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/WeightSensor.h" name="Gbox420_Nano_Reservoir/src/Components/WeightSensor.h">
+<area shape="rect" id="Node000001" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="148,5,382,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8cpp.html" title="Implementation of the WeightSensor class, documented in WeightSensor.h." alt="" coords="5,98,255,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,58,163,100,161,95,217,60"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="278,98,523,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="311,56,371,98,366,97,309,62"/>
+</map>

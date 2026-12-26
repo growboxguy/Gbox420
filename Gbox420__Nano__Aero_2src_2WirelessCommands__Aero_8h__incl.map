@@ -1,0 +1,5 @@
+<map id="Gbox420_Nano_Aero/src/WirelessCommands_Aero.h" name="Gbox420_Nano_Aero/src/WirelessCommands_Aero.h">
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive..." alt="" coords="5,5,210,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="65,98,150,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,48,110,83,105,81,106,52"/>
+</map>

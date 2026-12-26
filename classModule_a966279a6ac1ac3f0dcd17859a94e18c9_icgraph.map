@@ -1,0 +1,15 @@
+<map id="Module::setMetric" name="Module::setMetric">
+<area shape="rect" id="Node000001" title="Changes the Metric setting, plays an on/off sound when it changed." alt="" coords="596,88,734,116"/>
+<area shape="rect" id="Node000002" href="$classAeroModule.html#abccf9c5e1cd968004cafd7d8efe2ec43" title="Processes a command received from the Main module." alt="" coords="315,5,540,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="622,80,547,48,506,36,506,31,549,43,628,80"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="307,57,548,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="578,91,540,88,539,83,584,91"/>
+<area shape="rect" id="Node000004" href="$classReservoirModule.html#acb4372e3a979154538b63434bb252bfe" title="Processes a command received from the Main module." alt="" coords="333,109,522,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="578,113,523,122,522,117,584,112"/>
+<area shape="rect" id="Node000005" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="341,177,514,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="632,123,592,149,549,168,513,179,512,174,547,163,590,144,627,125"/>
+<area shape="rect" id="Node000006" href="$classDemoModule__Web.html#a74b10f324af5dac7e1589b6ef4743e3d" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,151,259,178"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="322,182,259,179,259,173,328,182"/>
+<area shape="rect" id="Node000007" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="26,203,238,230"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="323,200,238,210,238,205,328,200"/>
+</map>

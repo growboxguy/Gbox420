@@ -1,0 +1,27 @@
+var Gbox420__Nano__Reservoir_2Settings_8h =
+[
+    [ "Settings", "structSettings.html", "structSettings" ],
+    [ "Settings::ReservoirModuleSettings", "structSettings_1_1ReservoirModuleSettings.html", "structSettings_1_1ReservoirModuleSettings" ],
+    [ "Settings::DHTSensorSettings", "structSettings_1_1DHTSensorSettings.html", "structSettings_1_1DHTSensorSettings" ],
+    [ "Settings::PHSensorSettings", "structSettings_1_1PHSensorSettings.html", "structSettings_1_1PHSensorSettings" ],
+    [ "Settings::TDSSensorSettings", "structSettings_1_1TDSSensorSettings.html", "structSettings_1_1TDSSensorSettings" ],
+    [ "Settings::SoundSettings", "structSettings_1_1SoundSettings.html", "structSettings_1_1SoundSettings" ],
+    [ "Settings::WaterTempSensorSettings", "structSettings_1_1WaterTempSensorSettings.html", "structSettings_1_1WaterTempSensorSettings" ],
+    [ "Settings::WeightSensorSettings", "structSettings_1_1WeightSensorSettings.html", "structSettings_1_1WeightSensorSettings" ],
+    [ "saveSettings", "Gbox420__Nano__Reservoir_2Settings_8h.html#ac0ce9cbac65602e667e78fe16e0d51fe", null ],
+    [ "loadSettings", "Gbox420__Nano__Reservoir_2Settings_8h.html#a1316c677406ba96aeb40c06cab27c1ff", null ],
+    [ "restoreDefaults", "Gbox420__Nano__Reservoir_2Settings_8h.html#a1e64e2a81ba79fa159ec927aa0e538d8", null ],
+    [ "Version", "Gbox420__Nano__Reservoir_2Settings_8h.html#a01937197911f21a710b172ba8d9bee6c", null ],
+    [ "WordLength", "Gbox420__Nano__Reservoir_2Settings_8h.html#a9b5fc05e0c0dbf28cb7094bd409f2297", null ],
+    [ "ShortMessageLength", "Gbox420__Nano__Reservoir_2Settings_8h.html#a41e199c3189826b2fbc90bfe55111452", null ],
+    [ "LongMessageLength", "Gbox420__Nano__Reservoir_2Settings_8h.html#a2682dc1e7603d576e99aba9a54d4025a", null ],
+    [ "QueueDepth", "Gbox420__Nano__Reservoir_2Settings_8h.html#a44ca1abf5442fd9110c54c229baaf668", null ],
+    [ "LongMessage", "Gbox420__Nano__Reservoir_2Settings_8h.html#ad60b6e9d831fa83acd3a31e6171d760f", null ],
+    [ "ShortMessage", "Gbox420__Nano__Reservoir_2Settings_8h.html#ac6cc713e349ef5024adc92bc2cd6fb5e", null ],
+    [ "WirelessCSNPin", "Gbox420__Nano__Reservoir_2Settings_8h.html#add540a4518d5b355c44162a78f77d3ca", null ],
+    [ "WirelessCEPin", "Gbox420__Nano__Reservoir_2Settings_8h.html#a36998953e7287c8768a69e5879d3b430", null ],
+    [ "WirelessChannel", "Gbox420__Nano__Reservoir_2Settings_8h.html#aeae7a79d6988aea20eb1101ed633d1a6", null ],
+    [ "WirelessPayloadSize", "Gbox420__Nano__Reservoir_2Settings_8h.html#a2523e43a85c8c9e188962ff209910f93", null ],
+    [ "WirelessMessageTimeout", "Gbox420__Nano__Reservoir_2Settings_8h.html#a125bdd85a0203edb8cc2aadf17683164", null ],
+    [ "WirelessReceiveTimeout", "Gbox420__Nano__Reservoir_2Settings_8h.html#add3ca66102f6b4d9b272c6809ceccc9b", null ]
+];

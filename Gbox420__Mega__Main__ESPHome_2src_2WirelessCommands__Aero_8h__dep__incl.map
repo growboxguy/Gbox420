@@ -1,0 +1,9 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h" name="Gbox420_Mega_Main_ESPHome/src/WirelessCommands_Aero.h">
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Aero module using an nRF24L01+ transceive..." alt="" coords="133,5,365,50"/>
+<area shape="rect" id="Node000002" href="$AeroModule__Web_8h.html" title="ESPHome/Home Assistant command interface for an Aeroponics module." alt="" coords="115,98,383,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,63,251,99,247,97,248,68"/>
+<area shape="rect" id="Node000003" href="$AeroModule__Web_8cpp.html" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="5,191,237,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,151,161,192,158,188,207,153"/>
+<area shape="rect" id="Node000004" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="261,191,493,252"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="290,150,341,190,335,190,288,155"/>
+</map>

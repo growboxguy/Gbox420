@@ -1,0 +1,5 @@
+<map id="HempyModule::updateResponse" name="HempyModule::updateResponse">
+<area shape="rect" id="Node000001" title="Updates the status values in the responses sent to the Main module." alt="" coords="224,14,456,42"/>
+<area shape="rect" id="Node000002" href="$classHempyModule.html#a439e6a1cddd304d621e3d74ea4e91b3d" title="Reports every component and updates the response sent to the Main module." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,28,176,30,176,25,211,27"/>
+</map>

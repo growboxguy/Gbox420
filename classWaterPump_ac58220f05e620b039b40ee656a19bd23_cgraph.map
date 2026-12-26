@@ -1,0 +1,16 @@
+<map id="WaterPump::updateState" name="WaterPump::updateState">
+<area shape="rect" id="Node000001" title="Applies a new state and runs the logic of it." alt="" coords="5,84,189,112"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="254,5,402,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,81,236,43,263,37,259,39,238,48,136,86"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="279,57,378,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,85,266,77,261,80,189,90"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" title="Converts a water pump state to text." alt="" coords="240,109,416,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="188,105,227,111,222,113,189,110"/>
+<area shape="rect" id="Node000007" href="$classWaterPump.html#ad49490d14ff72071df88dc177ff0b3c6" title="Refreshes the current state (checks the timeout)." alt="" coords="237,185,420,213"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="131,110,283,177,279,180,130,115"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="468,57,560,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="378,69,455,71,450,72,379,74"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="480,109,549,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="417,121,467,123,462,123,417,126"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="296,184,291,176,295,167,308,161,328,159,350,161,364,170,358,170,349,166,328,164,309,166,299,171,296,176,301,186"/>
+</map>

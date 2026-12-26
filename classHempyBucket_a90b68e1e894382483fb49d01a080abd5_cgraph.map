@@ -1,0 +1,5 @@
+<map id="HempyBucket::setDrainTargetWeight" name="HempyBucket::setDrainTargetWeight">
+<area shape="rect" id="Node000001" title="Sets the amount of water that should drain out of the bucket after a watering." alt="" coords="5,5,221,50"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="269,14,457,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,25,256,28,250,28,221,30"/>
+</map>

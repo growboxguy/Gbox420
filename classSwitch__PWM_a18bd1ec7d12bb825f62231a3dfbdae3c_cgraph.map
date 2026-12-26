@@ -1,0 +1,9 @@
+<map id="Switch_PWM::getDutyCycleText" name="Switch_PWM::getDutyCycleText">
+<area shape="rect" id="Node000001" title="Text representation of the duty cycle." alt="" coords="5,32,233,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="321,5,382,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,30,308,24,303,25,234,35"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#aefadc96b122c256b8dee67f4413757eb" title="Converts a float to a percentage." alt="" coords="281,57,422,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,56,268,62,263,62,233,61"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="470,57,546,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,69,457,71,452,71,423,74"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="WeightSensor::refresh_FiveSec" name="WeightSensor::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Runs the requested tare / calibration, then takes a new reading." alt="" coords="5,49,170,94"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a7718da9f72a6f354ea19550567d42fbf" title="Calibrates the scale using KnownWeight." alt="" coords="226,57,402,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,69,213,71,208,72,171,74"/>
+<area shape="rect" id="Node000007" href="$classWeightSensor.html#af4355945278269debe3847d50c00ea10" title="Reads the sensor." alt="" coords="218,109,410,137"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="170,87,239,105,233,106,170,93"/>
+<area shape="rect" id="Node000008" href="$classWeightSensor.html#a02fe54254ed51deefc115fad34053061" title="Tares the scale." alt="" coords="242,5,386,33"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="169,50,239,36,234,38,171,55"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="458,57,606,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="401,69,445,71,440,71,402,74"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="482,5,582,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="375,54,465,35,470,34,376,59"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="502,109,563,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="376,83,489,112,484,113,375,88"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="654,5,747,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="582,17,642,19,636,19,583,22"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="375,31,459,53,453,53,375,36"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="386,17,470,19,464,20,387,22"/>
+</map>

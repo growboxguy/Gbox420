@@ -1,0 +1,11 @@
+<map id="WeightSensor::playSound" name="WeightSensor::playSound">
+<area shape="rect" id="Node000001" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="841,40,1028,68"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a537ea2f1d9b8c6fe99dd8f731584c6a5" title="Requests a tare at the next five&#45;second refresh." alt="" coords="578,14,776,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="823,43,776,41,777,35,829,43"/>
+<area shape="rect" id="Node000005" href="$classWeightSensor.html#ad91259e736b1ac9f57ac46195a1a11fe" title="Request to calibrate the scale with a known weight on it, applied at the next five second refresh." alt="" coords="561,66,793,94"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="828,65,794,71,794,66,823,65"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="295,5,513,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="560,28,513,30,513,25,566,27"/>
+<area shape="rect" id="Node000004" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,14,247,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="276,28,247,30,247,25,282,27"/>
+</map>

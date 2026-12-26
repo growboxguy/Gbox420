@@ -1,0 +1,12 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/WaterTempSensor.h" name="Gbox420_Nano_Reservoir/src/Components/WaterTempSensor.h">
+<area shape="rect" id="Node000001" title="Waterproof temperature sensor (DS18B20)." alt="" coords="251,5,513,50"/>
+<area shape="rect" id="Node000002" href="$TDSSensor_8h.html" title="TDS (total dissolved solids) sensor with an analog output." alt="" coords="129,98,344,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="336,57,272,100,270,95,332,60"/>
+<area shape="rect" id="Node000004" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="260,191,504,235"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="384,64,384,192,379,189,380,67"/>
+<area shape="rect" id="Node000005" href="$WaterTempSensor_8cpp.html" title="Implementation of the WaterTempSensor class, documented in WaterTempSensor.h." alt="" coords="419,98,696,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="438,55,519,98,513,98,437,60"/>
+<area shape="rect" id="Node000003" href="$TDSSensor_8cpp.html" title="Implementation of the TDSSensor class, documented in TDSSensor.h." alt="" coords="5,191,236,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,151,150,192,147,188,195,153"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="285,149,350,190,345,190,284,154"/>
+</map>

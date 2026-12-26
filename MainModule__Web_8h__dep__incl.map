@@ -1,0 +1,27 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Modules_Web/MainModule_Web.h">
+<area shape="rect" id="Node000001" title="Complete Main module with all of its components." alt="" coords="672,5,942,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html" title="Grow tent monitoring and controlling sketch." alt="" coords="5,98,265,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="656,50,278,101,266,102,264,97,277,95,658,45"/>
+<area shape="rect" id="Node000003" href="$AeroModule__Web_8h.html" title="ESPHome/Home Assistant command interface for an Aeroponics module." alt="" coords="289,98,557,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="698,55,516,100,514,95,703,53"/>
+<area shape="rect" id="Node000005" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="779,191,1011,252"/>
+<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="844,59,872,97,889,145,895,192,891,189,883,146,867,99,842,64"/>
+<area shape="rect" id="Node000006" href="$DemoModule__Web_8h.html" title="Demo module with ESPHome/Home Assistant command interface." alt="" coords="581,98,857,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="778,60,741,100,738,96,773,62"/>
+<area shape="rect" id="Node000008" href="$HempyModule__Web_8h.html" title="ESPHome/Home Assistant command interface for a Hempy module." alt="" coords="933,98,1217,143"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="886,53,1014,97,1008,97,885,58"/>
+<area shape="rect" id="Node000010" href="$ReservoirModule__Web_8h.html" title="ESPHome/Home Assistant command interface for the Reservoir Module." alt="" coords="1241,98,1541,143"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="957,49,1253,97,1248,98,957,55"/>
+<area shape="rect" id="Node000004" href="$AeroModule__Web_8cpp.html" title="Implementation of the AeroModule_Web class, documented in AeroModule_Web.h." alt="" coords="267,191,499,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="411,155,397,192,393,188,406,159"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="550,144,768,188,782,193,776,193,766,193,550,149"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="771,148,844,190,838,190,770,153"/>
+<area shape="rect" id="Node000007" href="$DemoModule__Web_8cpp.html" title="Implementation of the DemoModule_Web class, documented in DemoModule_Web.h." alt="" coords="523,191,755,252"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="694,154,665,193,662,188,690,156"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="1025,150,951,193,949,187,1020,151"/>
+<area shape="rect" id="Node000009" href="$HempyModule__Web_8cpp.html" title="Implementation of the HempyModule_Web class, documented in HempyModule_Web.h." alt="" coords="1035,191,1272,252"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1103,152,1132,191,1127,189,1100,157"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="1256,146,1024,193,1011,196,1011,191,1022,188,1251,146"/>
+<area shape="rect" id="Node000011" href="$ReservoirModule__Web_8cpp.html" title="Implementation of the ReservoirModule_Web class, documented in ReservoirModule_Web...." alt="" coords="1297,191,1549,252"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="1404,155,1416,192,1411,189,1401,160"/>
+</map>

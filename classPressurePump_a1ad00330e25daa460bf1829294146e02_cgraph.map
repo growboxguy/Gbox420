@@ -1,0 +1,5 @@
+<map id="PressurePump::setPrimingTime" name="PressurePump::setPrimingTime">
+<area shape="rect" id="Node000001" title="Sets how long the bypass stays open when the pump starts." alt="" coords="5,5,231,33"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="279,5,469,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,17,266,19,260,19,231,22"/>
+</map>

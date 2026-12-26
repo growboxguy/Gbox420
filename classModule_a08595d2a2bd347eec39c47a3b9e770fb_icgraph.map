@@ -1,0 +1,13 @@
+<map id="Module::addToRefreshQueue_Sec" name="Module::addToRefreshQueue_Sec">
+<area shape="rect" id="Node000001" title="Subscribes a component to refresh_Sec() calls." alt="" coords="500,88,737,116"/>
+<area shape="rect" id="Node000002" href="$classAeroModule.html#a156dea07441e5e093615e225a02e678e" title="Constructor: creates the components and subscribes to the one and five second refresh queues." alt="" coords="250,5,435,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,83,451,48,406,36,406,31,453,43,566,82"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#afff54b8d2a7445ed665341cac521e759" title="Constructor: creates the components, loads the stored settings and subscribes to the one and five sec..." alt="" coords="233,57,452,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="482,87,453,86,452,81,487,87"/>
+<area shape="rect" id="Node000004" href="$classReservoirModule.html#ab8bca3ce3768c3d800d21806d76d3aeb" title="Constructor: creates the components and subscribes this module to the one and five second refresh que..." alt="" coords="242,109,443,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="482,116,444,123,443,118,487,116"/>
+<area shape="rect" id="Node000005" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="288,177,397,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="573,122,453,168,398,183,397,178,451,163,567,123"/>
+<area shape="rect" id="Node000006" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,177,185,205"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="269,191,185,194,185,189,275,191"/>
+</map>

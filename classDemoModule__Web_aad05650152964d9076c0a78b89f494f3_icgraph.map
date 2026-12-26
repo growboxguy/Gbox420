@@ -1,0 +1,5 @@
+<map id="DemoModule_Web::runAll" name="DemoModule_Web::runAll">
+<area shape="rect" id="Node000001" title="Refreshes all components and sends their status to the Serial output." alt="" coords="307,5,496,33"/>
+<area shape="rect" id="Node000002" href="$classDemoModule__Web.html#a74b10f324af5dac7e1589b6ef4743e3d" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,5,259,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="288,19,259,22,259,17,294,19"/>
+</map>

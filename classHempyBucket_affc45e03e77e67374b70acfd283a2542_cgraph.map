@@ -1,0 +1,5 @@
+<map id="HempyBucket::setWateringIncrement" name="HempyBucket::setWateringIncrement">
+<area shape="rect" id="Node000001" title="Sets the amount of water to add in one watering cycle." alt="" coords="5,5,204,50"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="252,14,440,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,25,239,27,233,28,204,30"/>
+</map>

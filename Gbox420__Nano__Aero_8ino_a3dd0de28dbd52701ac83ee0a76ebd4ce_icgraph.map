@@ -1,0 +1,5 @@
+<map id="processTimeCriticalStuff" name="processTimeCriticalStuff">
+<area shape="rect" id="Node000001" title="Runs every 100ms: handles the parts of the module that need precise timing (pressure monitoring,..." alt="" coords="111,5,291,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Aero_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Runs once at startup: sets up serial output, the wireless link, threads and the Aeroponics module." alt="" coords="5,5,63,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,20,63,22,63,17,98,19"/>
+</map>

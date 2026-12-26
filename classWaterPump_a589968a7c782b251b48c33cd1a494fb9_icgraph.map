@@ -1,0 +1,19 @@
+<map id="WaterPump::playSound" name="WaterPump::playSound">
+<area shape="rect" id="Node000001" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="797,84,970,112"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a95644a76e18a9449d48d7a955de27b42" title="Disable the pump: it will not start until it is re&#45;enabled." alt="" coords="561,5,749,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="831,78,748,48,710,36,710,31,750,43,837,78"/>
+<area shape="rect" id="Node000004" href="$classWaterPump.html#a9f8f58380706dcd12c719ed363c09d48" title="Sets the maximum time the pump is allowed to run." alt="" coords="565,161,745,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="835,117,750,151,710,163,709,158,748,146,830,118"/>
+<area shape="rect" id="Node000007" href="$classWaterPump.html#ac5ad910ece76068fcb0c321aabc19a6f" title="Turn the pump ON." alt="" coords="570,57,741,85"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="779,86,741,84,741,79,784,86"/>
+<area shape="rect" id="Node000008" href="$classWaterPump.html#a9adfab6b4c4d79acf84158d2f1ab4972" title="Turn the pump OFF." alt="" coords="570,109,740,137"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="779,109,741,116,740,111,785,109"/>
+<area shape="rect" id="Node000003" href="$classWaterPump.html#a0557bf7edf836a584ec1bd4d0cbe467d" title="Checks the pump runtime and applies the requested start / stop / disable." alt="" coords="314,57,494,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="567,37,475,59,474,54,572,36"/>
+<area shape="rect" id="Node000005" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="295,153,513,198"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="547,175,513,178,513,173,552,175"/>
+<area shape="rect" id="Node000006" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,161,247,189"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="276,175,247,178,247,173,282,175"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="551,72,495,74,494,69,557,71"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="567,106,474,88,475,83,572,105"/>
+</map>

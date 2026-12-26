@@ -1,0 +1,28 @@
+<map id="toText_aeroTankState" name="toText_aeroTankState">
+<area shape="rect" id="Node000001" title="Converts an Aeroponics tank state to text." alt="" coords="736,192,898,220"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a087e0edda436bddc6540243579de0e93" title="Returns the controller state as text." alt="" coords="505,80,688,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="772,185,626,111,626,106,777,184"/>
+<area shape="rect" id="Node000004" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="506,229,687,257"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="718,223,683,231,682,226,723,221"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="272,5,412,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="541,75,456,48,410,36,409,31,458,43,546,74"/>
+<area shape="poly" id="edge13_Node000004_Node000004" title=" " alt="" coords="633,214,621,210,597,208,574,210,561,215,558,220,564,230,559,228,553,220,558,211,573,205,597,203,623,205,638,214"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#a163f072c6443ee81a263d58a9a4fa68d" title="Release pressure from the tank." alt="" coords="260,57,424,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="575,216,526,157,493,125,456,99,425,86,424,80,458,94,497,121,530,153,580,217"/>
+<area shape="rect" id="Node000006" href="$classAeroponics.html#afc9e2f6a890bc183ec9dcd9839cd537e" title="Process things that cannot wait or need precise timing: called every 0.1 sec, runs the state machine ..." alt="" coords="227,109,457,154"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="558,221,511,195,456,168,426,157,426,151,458,163,513,191,563,221"/>
+<area shape="rect" id="Node000007" href="$classAeroponics.html#a5bb1fa3b080aada0377e4b29c99bf435" title="Recharge the pressure tank." alt="" coords="262,177,422,205"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="508,226,414,208,413,203,513,225"/>
+<area shape="rect" id="Node000008" href="$classAeroponics.html#ab91120b6f3652dd0078a33c022f03ef2" title="Runs the state machine." alt="" coords="253,229,430,257"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="488,244,432,246,431,241,494,242"/>
+<area shape="rect" id="Node000009" href="$classAeroponics.html#a5ec8b5b5060bda97ee5f4b98e91afd6b" title="Enables or disables the spray cycle." alt="" coords="244,281,440,309"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="508,262,414,283,413,278,513,260"/>
+<area shape="rect" id="Node000010" href="$classAeroponics.html#a50995247da955d3c45d63897b875d978" title="Start spraying right away." alt="" coords="259,333,425,361"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="564,265,514,296,458,323,419,335,417,330,456,318,512,292,559,267"/>
+<area shape="rect" id="Node000012" href="$classAeroponics.html#a3a919f0aebc05476ebdc67e9eacfbe70" title="Stop spraying." alt="" coords="264,385,420,413"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="577,268,527,324,494,352,458,375,421,389,420,384,456,370,491,347,523,320,573,270"/>
+<area shape="rect" id="Node000013" href="$classAeroponics.html#abd56c319bed8c528faad57c2396c29c1" title="Mix the reservoir with the pump." alt="" coords="254,437,430,465"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="584,270,564,308,536,350,501,392,458,427,430,440,429,435,456,422,497,388,532,347,560,306,580,273"/>
+<area shape="rect" id="Node000011" href="$classAeroponics.html#a48fdf99e443acb35f28acc87fe6ca40f" title="Constructor: creates the spray solenoid switch, subscribes to the report and one second refresh queue..." alt="" coords="5,333,179,361"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="241,348,180,350,179,345,245,346"/>
+</map>

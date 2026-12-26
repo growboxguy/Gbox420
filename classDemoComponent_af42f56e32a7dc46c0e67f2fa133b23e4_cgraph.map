@@ -1,0 +1,9 @@
+<map id="DemoComponent::refresh_Sec" name="DemoComponent::refresh_Sec">
+<area shape="rect" id="Node000001" title="Called every second." alt="" coords="5,32,225,60"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="273,5,421,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,31,260,29,255,30,226,36"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="297,57,396,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,55,285,64,279,64,225,61"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="469,57,561,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="397,69,456,71,451,71,397,74"/>
+</map>

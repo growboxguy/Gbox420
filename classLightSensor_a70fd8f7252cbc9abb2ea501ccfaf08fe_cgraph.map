@@ -1,0 +1,9 @@
+<map id="LightSensor::getDarkText" name="LightSensor::getDarkText">
+<area shape="rect" id="Node000001" title="Digital output as text." alt="" coords="5,32,190,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="262,5,323,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,31,249,25,244,26,190,36"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#abde6875850650aacd217217377d6d343" title="Converts a boolean to a yes/no label." alt="" coords="238,57,347,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,55,225,62,220,62,190,60"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="395,57,464,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="348,69,382,71,377,71,348,74"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="PressurePump" name="PressurePump">
+<area shape="rect" id="Node000001" title="High pressure diaphragm pump with PWM speed control and a bypass solenoid." alt="" coords="5,662,230,1471"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="48,5,188,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,626,120,662,115,662,118,631"/>
+</map>

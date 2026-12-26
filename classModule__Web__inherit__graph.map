@@ -1,0 +1,17 @@
+<map id="Module_Web" name="Module_Web">
+<area shape="rect" id="Node000001" title="Extends the Module class with command handling for ESPHome and Home Assistant." alt="" coords="86,2603,270,2854"/>
+<area shape="rect" id="Node000005" href="$classDemoModule__Web.html" title="Demo module with ESPHome/Home Assistant command interface." alt="" coords="6,3069,165,3231"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="148,2866,106,3070,100,3069,146,2871"/>
+<area shape="rect" id="Node000006" href="$classMainModule.html" title="Complete MainModule with all of its components." alt="" coords="190,2902,350,3398"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="208,2866,218,2902,213,2902,208,2871"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="5,1550,144,1667"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,1679,112,2055,159,2554,164,2603,159,2603,154,2555,107,2056,80,1684"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="210,5,350,614"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,498,181,578,159,662,135,789,116,920,92,1175,80,1396,77,1550,72,1550,75,1395,86,1174,111,919,130,788,154,661,175,577,206,493"/>
+<area shape="rect" id="Node000004" href="$classModule.html" title="Forward declaration, avoids a circular include." alt="" coords="168,662,392,2555"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="257,626,259,662,253,662,256,631"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="272,626,275,662,269,662,272,631"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="288,626,291,662,286,662,288,631"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="304,626,307,662,302,662,304,631"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,2567,192,2603,186,2602,192,2572"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="HempyBucket::setDrainWaitTime" name="HempyBucket::setDrainWaitTime">
+<area shape="rect" id="Node000001" title="Sets how long to wait after watering for the water to drain." alt="" coords="5,5,243,33"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="291,5,479,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,17,278,19,272,19,243,22"/>
+</map>

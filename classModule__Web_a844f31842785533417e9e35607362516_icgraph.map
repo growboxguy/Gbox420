@@ -1,0 +1,9 @@
+<map id="Module_Web::addToCommandQueue" name="Module_Web::addToCommandQueue">
+<area shape="rect" id="Node000001" title="Subscribes a component to external commands from ESPHome and Home Assistant." alt="" coords="327,49,544,94"/>
+<area shape="rect" id="Node000002" href="$classDemoModule__Web.html#a722b5a89f42f13d69240ff3629b87a7d" title="Constructor: creates the components and subscribes to queues." alt="" coords="5,5,279,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="309,50,224,36,224,31,314,48"/>
+<area shape="rect" id="Node000003" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="47,57,237,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="308,72,237,74,237,69,314,71"/>
+<area shape="rect" id="Node000004" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="52,109,232,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="314,93,225,111,224,106,309,93"/>
+</map>

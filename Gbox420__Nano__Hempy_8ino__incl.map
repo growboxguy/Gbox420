@@ -1,0 +1,49 @@
+<map id="Gbox420_Nano_Hempy/Gbox420_Nano_Hempy.ino" name="Gbox420_Nano_Hempy/Gbox420_Nano_Hempy.ino">
+<area shape="rect" id="Node000001" title="Hempy module for Nano." alt="" coords="315,5,515,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="664,493,747,521"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="515,28,643,34,787,46,919,65,972,79,1011,96,1041,115,1063,135,1077,160,1081,194,1081,357,1079,380,1071,397,1058,409,1042,418,1003,432,958,448,909,467,857,482,763,501,762,496,855,477,907,462,957,443,1001,427,1040,413,1055,405,1066,394,1074,378,1076,357,1076,195,1072,162,1059,138,1038,119,1008,100,970,84,918,71,787,51,643,39,516,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="535,418,617,445"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="312,40,247,50,179,63,121,79,99,89,83,100,66,121,59,142,59,195,58,280,72,287,110,300,238,337,522,414,518,417,237,342,109,305,69,292,54,283,53,195,54,141,62,118,80,96,96,85,119,74,178,57,246,45,316,37"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="94,98,181,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="339,53,197,96,194,91,343,49"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="205,98,259,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="364,53,275,94,272,90,368,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="360,182,427,210"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="368,52,344,73,324,99,321,119,328,138,343,155,362,173,357,173,339,159,323,140,315,119,319,97,341,69,371,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="333,98,400,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="404,48,384,86,380,83,401,53"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="425,98,503,126"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="428,48,451,85,446,84,427,53"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="527,98,705,126"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="468,48,572,91,567,93,468,53"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Nano__Hempy_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="852,418,945,445"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="515,28,636,33,771,45,893,65,941,79,976,96,1002,116,1019,137,1028,162,1031,195,1031,282,1028,303,1021,323,998,359,968,389,936,412,934,407,964,385,994,356,1017,321,1023,302,1025,281,1025,195,1023,163,1014,140,998,120,973,100,939,84,891,70,770,50,636,39,516,33"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Hempy_2Settings_8h.html" title="Default Settings for each component within the Hempy module." alt="" coords="425,418,511,445"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="312,38,236,47,155,60,85,77,58,88,39,100,20,121,11,141,8,165,8,195,8,281,9,309,12,331,21,349,39,368,66,383,105,395,206,413,315,422,412,429,407,430,315,428,205,418,104,400,64,388,36,372,17,352,7,332,3,309,3,282,3,195,3,164,6,140,16,118,36,96,56,83,83,72,154,54,235,42,316,34"/>
+<area shape="rect" id="Node000012" href="$HempyModule_8h.html" title="Hempy module: an autonomous module with an Arduino Nano that supports two Hempy buckets." alt="" coords="730,98,940,126"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="515,46,755,93,750,96,516,51"/>
+<area shape="rect" id="Node000017" href="$Gbox420__Nano__Hempy_2src_2WirelessCommands__Hempy_8h.html" title="Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiv..." alt="" coords="828,174,991,218"/>
+<area shape="poly" id="edge30_Node000001_Node000017" title=" " alt="" coords="515,32,642,42,779,55,893,73,932,84,954,96,962,112,961,130,954,147,943,164,939,160,949,145,956,129,957,113,950,100,930,89,892,78,778,61,642,47,516,37"/>
+<area shape="poly" id="edge10_Node000010_Node000002" title=" " alt="" coords="867,445,754,490,753,485,862,446"/>
+<area shape="poly" id="edge12_Node000011_Node000002" title=" " alt="" coords="511,443,652,488,646,488,510,449"/>
+<area shape="poly" id="edge14_Node000012_Node000006" title=" " alt="" coords="762,128,443,188,441,183,766,125"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Nano__Hempy_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="594,266,809,294"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="727,127,644,147,611,160,590,175,584,186,582,195,590,217,612,241,642,260,637,260,609,245,586,220,577,196,579,184,586,172,608,156,643,142,732,125"/>
+<area shape="rect" id="Node000016" href="$Gbox420__Nano__Hempy_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="600,182,803,210"/>
+<area shape="poly" id="edge26_Node000012_Node000016" title=" " alt="" coords="816,125,737,176,735,171,811,128"/>
+<area shape="poly" id="edge28_Node000012_Node000017" title=" " alt="" coords="847,124,882,162,877,162,846,129"/>
+<area shape="poly" id="edge16_Node000013_Node000002" title=" " alt="" coords="704,292,707,479,703,476,700,296"/>
+<area shape="poly" id="edge19_Node000013_Node000010" title=" " alt="" coords="719,292,872,408,867,408,718,297"/>
+<area shape="poly" id="edge18_Node000013_Node000011" title=" " alt="" coords="663,294,612,317,562,344,523,375,490,408,488,404,519,371,559,340,610,312,658,296"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="743,418,828,445"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="710,292,773,405,768,403,707,296"/>
+<area shape="rect" id="Node000015" href="$Gbox420__Nano__Hempy_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="572,342,668,370"/>
+<area shape="poly" id="edge20_Node000013_Node000015" title=" " alt="" coords="689,293,647,334,644,329,685,296"/>
+<area shape="poly" id="edge21_Node000015_Node000002" title=" " alt="" coords="629,368,693,480,688,479,626,372"/>
+<area shape="poly" id="edge23_Node000015_Node000003" title=" " alt="" coords="614,369,593,406,590,402,610,372"/>
+<area shape="poly" id="edge24_Node000015_Node000010" title=" " alt="" coords="668,367,840,414,834,414,668,372"/>
+<area shape="poly" id="edge25_Node000015_Node000011" title=" " alt="" coords="596,369,510,413,508,408,590,371"/>
+<area shape="poly" id="edge22_Node000015_Node000014" title=" " alt="" coords="650,368,745,411,740,411,649,373"/>
+<area shape="poly" id="edge27_Node000016_Node000013" title=" " alt="" coords="703,208,704,252,699,249,700,213"/>
+<area shape="poly" id="edge29_Node000017_Node000014" title=" " alt="" coords="900,218,801,406,798,402,896,220"/>
+</map>

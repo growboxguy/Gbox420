@@ -1,0 +1,21 @@
+<map id="HempyBucket::refresh_FiveSec" name="HempyBucket::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Runs the watering logic." alt="" coords="5,101,172,146"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#aa534fb9169c4a572eb248970410f1fc3" title="Runs the state machine." alt="" coords="220,109,419,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,121,206,122,201,124,173,126"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="467,5,615,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="344,106,399,76,466,43,486,38,481,40,468,48,402,81,347,111"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="492,57,591,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="381,106,479,85,474,87,382,111"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="510,109,572,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="419,121,498,123,493,124,420,126"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" title="Converts a Hempy bucket state to text." alt="" coords="468,161,615,189"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="382,135,467,157,461,157,382,140"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" title="Converts a weight to text with a unit." alt="" coords="485,213,597,241"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="346,135,402,166,468,198,486,208,481,207,466,203,399,170,345,140"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="663,57,756,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="591,69,651,71,645,72,592,74"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="675,161,744,189"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="615,173,662,175,657,175,615,178"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="671,213,748,241"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="598,225,659,227,653,227,598,230"/>
+</map>

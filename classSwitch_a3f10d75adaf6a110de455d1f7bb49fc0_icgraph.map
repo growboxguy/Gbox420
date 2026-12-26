@@ -1,0 +1,11 @@
+<map id="Switch::turnOff" name="Switch::turnOff">
+<area shape="rect" id="Node000001" title="Turns the switch off without waiting for it to flip physically." alt="" coords="450,57,567,85"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#ac745d091a2f78b4905d0bd7e2992497c" title="Constructor: sets the pin to the OFF level first, then enables the output (avoids a relay glitch at s..." alt="" coords="268,5,383,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,53,377,36,377,31,445,52"/>
+<area shape="rect" id="Node000004" href="$classSwitch.html#a7783960e9e4926350b20ce0002d5c489" title="Inverts the current switch state." alt="" coords="279,57,372,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="432,71,372,74,372,69,437,71"/>
+<area shape="rect" id="Node000005" href="$classSwitch.html#a27cba0c075edb222f14644546e737d33" title="Turns the switch off and waits for it to flip." alt="" coords="249,109,402,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="445,89,377,111,376,106,440,90"/>
+<area shape="rect" id="Node000003" href="$classSwitch__PWM.html#a37f96b8a22409b8f530f8e2946aa3bcf" title="Constructor: sets the pin to the OFF level first, then enables the output." alt="" coords="5,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,20,202,22,201,17,255,18"/>
+</map>

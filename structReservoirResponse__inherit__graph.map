@@ -1,0 +1,6 @@
+<map id="ReservoirResponse" name="ReservoirResponse">
+<area shape="rect" id="Node000001" title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1..." alt="" coords="28,148,200,421"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,5,223,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,112,108,149,103,148,106,118"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="123,112,126,149,121,148,122,118"/>
+</map>

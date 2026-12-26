@@ -1,0 +1,5 @@
+<map id="PressureSensor::refresh_FiveSec" name="PressureSensor::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Takes a new reading." alt="" coords="5,5,181,50"/>
+<area shape="rect" id="Node000002" href="$classPressureSensor.html#aab2344165db5283ba8203dc45cb97688" title="Takes a reading from the sensor." alt="" coords="229,14,443,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,25,216,27,210,28,181,30"/>
+</map>

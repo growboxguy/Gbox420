@@ -1,0 +1,35 @@
+<map id="DemoModule_Web::DemoModule_Web" name="DemoModule_Web::DemoModule_Web">
+<area shape="rect" id="Node000001" title="Constructor: creates the components and subscribes to queues." alt="" coords="5,179,279,206"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="857,229,1005,257"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,204,327,212,459,229,592,240,723,244,845,245,840,246,723,249,592,246,459,234,326,218,258,210"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="1053,124,1152,152"/>
+<area shape="poly" id="edge22_Node000001_Node000003" title=" " alt="" coords="151,177,176,142,216,97,266,53,295,34,326,19,357,10,395,5,487,4,592,12,702,27,900,64,1006,89,1066,116,1061,116,1004,94,899,69,702,32,592,18,487,9,395,11,358,16,328,24,298,39,270,57,220,101,180,145,155,180"/>
+<area shape="rect" id="Node000005" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title="Constructor, only child classes can construct it." alt="" coords="592,103,809,130"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="185,176,251,156,326,139,455,123,579,118,574,120,455,129,327,144,252,161,187,180"/>
+<area shape="rect" id="Node000006" href="$classModule.html#adf4a084034c267a6c916dbc6cb36adbf" title="Constructs a module." alt="" coords="638,204,763,232"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="279,196,624,212,621,216,279,201"/>
+<area shape="rect" id="Node000007" href="$classModule__Web.html#a9cf00409b3377f1fd14fe9fb2ebf8dd2" title="Constructor." alt="" coords="338,153,533,181"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="278,178,324,176,320,178,280,183"/>
+<area shape="rect" id="Node000008" href="$classModule__Web.html#a844f31842785533417e9e35607362516" title="Subscribes a component to external commands from ESPHome and Home Assistant." alt="" coords="327,34,544,79"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="167,176,238,138,326,95,359,83,355,86,328,100,241,143,171,180"/>
+<area shape="rect" id="Node000009" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribes a component to refresh_FiveSec() calls." alt="" coords="332,306,539,351"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="169,204,241,242,328,285,360,300,354,300,326,290,238,247,169,209"/>
+<area shape="rect" id="Node000011" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribes a component to report() calls." alt="" coords="335,375,536,402"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="154,204,183,237,223,280,272,324,328,361,341,369,336,368,325,365,269,328,219,284,179,241,154,209"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="954,226,1063,161,1068,159,957,231"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1200,124,1292,152"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1152,135,1187,137,1182,138,1153,140"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="765,128,811,146,863,180,907,219,902,218,860,185,808,151,765,134"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="763,222,844,233,839,234,764,227"/>
+<area shape="poly" id="edge9_Node000007_Node000002" title=" " alt="" coords="533,162,666,168,738,176,810,190,852,203,892,222,887,222,850,208,809,195,738,182,665,173,534,168"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="511,179,625,202,620,203,512,184"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="544,62,810,88,1040,126,1034,127,809,94,545,67"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="537,77,624,98,619,99,537,82"/>
+<area shape="poly" id="edge15_Node000009_Node000002" title=" " alt="" coords="539,321,669,309,739,298,809,285,881,264,886,262,810,290,740,304,669,314,540,326"/>
+<area shape="rect" id="Node000010" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title="Adds a component to a queue." alt="" coords="622,356,779,384"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="539,342,609,355,604,355,539,347"/>
+<area shape="poly" id="edge17_Node000010_Node000002" title=" " alt="" coords="764,353,808,335,898,268,903,266,811,340,766,358"/>
+<area shape="poly" id="edge18_Node000010_Node000003" title=" " alt="" coords="779,355,832,342,890,324,949,299,1003,266,1029,243,1052,216,1085,167,1089,164,1056,219,1033,247,1006,271,951,304,892,329,833,347,780,360"/>
+<area shape="poly" id="edge20_Node000011_Node000002" title=" " alt="" coords="486,400,554,414,636,422,680,422,724,418,767,408,808,393,844,368,874,336,898,301,915,273,919,270,902,304,878,339,848,372,811,397,769,413,725,423,680,428,636,428,553,419,486,405"/>
+<area shape="poly" id="edge21_Node000011_Node000010" title=" " alt="" coords="536,379,609,376,604,377,536,384"/>
+</map>

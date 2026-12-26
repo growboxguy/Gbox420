@@ -1,0 +1,9 @@
+<map id="Settings::WaterPumpSettings" name="Settings::WaterPumpSettings">
+<area shape="rect" id="Node000001" title="Water pump default settings." alt="" coords="80,218,280,290"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,69,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="35,75,42,135,50,165,65,192,77,207,72,207,60,195,45,167,36,136,34,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="152,5,208,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,76,182,201,177,200,178,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="314,5,352,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="337,76,332,136,322,167,306,195,292,210,289,205,302,192,317,165,326,135,333,80"/>
+</map>

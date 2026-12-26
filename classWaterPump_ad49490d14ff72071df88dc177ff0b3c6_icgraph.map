@@ -1,0 +1,17 @@
+<map id="WaterPump::updateState" name="WaterPump::updateState">
+<area shape="rect" id="Node000001" title="Refreshes the current state (checks the timeout)." alt="" coords="470,107,653,134"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="600,91,588,88,562,85,537,87,524,92,521,97,527,107,521,105,515,98,520,88,536,82,562,80,589,83,605,92"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a95644a76e18a9449d48d7a955de27b42" title="Disable the pump: it will not start until it is re&#45;enabled." alt="" coords="234,5,422,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,99,421,54,375,36,375,31,423,49,524,99"/>
+<area shape="rect" id="Node000003" href="$classWaterPump.html#a0557bf7edf836a584ec1bd4d0cbe467d" title="Checks the pump runtime and applies the requested start / stop / disable." alt="" coords="5,81,186,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="477,104,422,98,299,92,187,93,186,88,299,87,422,93,483,103"/>
+<area shape="rect" id="Node000004" href="$classWaterPump.html#ac5ad910ece76068fcb0c321aabc19a6f" title="Turn the pump ON." alt="" coords="242,107,414,134"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="452,121,414,123,414,118,457,120"/>
+<area shape="rect" id="Node000005" href="$classWaterPump.html#a9adfab6b4c4d79acf84158d2f1ab4972" title="Turn the pump OFF." alt="" coords="243,159,412,186"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="484,138,394,161,393,155,479,139"/>
+<area shape="rect" id="Node000006" href="$classWaterPump.html#ac58220f05e620b039b40ee656a19bd23" title="Applies a new state and runs the logic of it." alt="" coords="236,211,420,238"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="528,142,479,173,423,200,388,213,387,207,421,195,476,168,523,144"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,40,142,83,139,78,270,36"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="224,110,186,108,186,102,229,109"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="257,154,233,148,133,112,133,107,235,143,262,154"/>
+</map>

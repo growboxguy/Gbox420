@@ -1,0 +1,12 @@
+<map id="TDSSensor::TDSSensor" name="TDSSensor::TDSSensor">
+<area shape="rect" id="Node000001" title="Constructor with temperature compensation." alt="" coords="5,31,175,58"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#a459aadc4af7a889f2d2f73149d80b07e" title="Constructor: sets the pins and subscribes to the report and one minute refresh queues." alt="" coords="223,31,392,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,42,210,44,204,45,175,47"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="440,5,587,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,31,422,30,427,30,392,37"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="635,31,735,58"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="392,42,622,44,617,45,392,47"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="588,27,623,35,617,35,588,33"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="783,31,875,58"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="735,42,770,44,764,45,735,47"/>
+</map>

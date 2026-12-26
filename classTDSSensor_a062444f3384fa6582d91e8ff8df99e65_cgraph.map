@@ -1,0 +1,17 @@
+<map id="TDSSensor::report" name="TDSSensor::report">
+<area shape="rect" id="Node000001" title="Log the TDS in JSON format." alt="" coords="5,111,144,138"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#a1c6eb7d4b1b6ffb8977122fe1269816f" title="Latest TDS as text." alt="" coords="192,84,365,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,113,179,110,174,112,145,118"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="229,136,328,164"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="144,130,216,141,211,143,144,136"/>
+<area shape="rect" id="Node000003" href="$classTDSSensor.html#ad66ecae96b09ca7cdefa4b6c5bc42883" title="Latest TDS in ppm, limited to &#45;9999.99 .. 9999.99." alt="" coords="413,5,559,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="315,81,412,43,429,40,434,38,414,48,317,86"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="456,57,517,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="365,84,443,76,437,78,366,89"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a2390731a2d4a092d24abf8954f5fa35b" title="Converts total dissolved solids to text." alt="" coords="439,109,533,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="365,106,426,115,421,116,366,111"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="607,109,684,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="534,121,594,123,589,123,534,126"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="440,161,532,189"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="328,153,427,168,422,168,328,159"/>
+</map>

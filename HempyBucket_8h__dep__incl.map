@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Hempy/src/Components/HempyBucket.h" name="Gbox420_Nano_Hempy/src/Components/HempyBucket.h">
+<area shape="rect" id="Node000001" title="Hempy bucket watering logic." alt="" coords="145,5,382,50"/>
+<area shape="rect" id="Node000002" href="$HempyBucket_8cpp.html" title="Implementation of the HempyBucket class, documented in HempyBucket.h." alt="" coords="5,98,258,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,58,164,100,162,95,217,60"/>
+<area shape="rect" id="Node000003" href="$HempyModule_8cpp.html" title="Implementation of the HempyModule class, documented in HempyModule.h." alt="" coords="282,98,512,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,56,368,98,362,97,307,62"/>
+</map>

@@ -1,0 +1,36 @@
+<map id="toText_onOff" name="toText_onOff">
+<area shape="rect" id="Node000001" title="Converts a boolean to an on/off label." alt="" coords="981,185,1084,213"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a07452e76b77af8052fd61f1df4d209d6" title="Returns the day mode as text." alt="" coords="721,19,932,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1014,171,980,122,957,96,931,73,908,60,884,50,885,44,911,55,934,69,961,92,984,119,1019,173"/>
+<area shape="rect" id="Node000004" href="$classSwitch.html#a116cc3b37f403fca393fb564c7b69155" title="Text representation of the current state." alt="" coords="749,83,904,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="988,177,931,150,858,113,859,108,934,145,994,178"/>
+<area shape="rect" id="Node000006" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="748,159,905,186"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="963,191,906,185,906,180,968,190"/>
+<area shape="rect" id="Node000011" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title="Turns the pump on or off, plays a sound and logs the change." alt="" coords="757,211,896,238"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="963,208,897,219,896,213,968,207"/>
+<area shape="rect" id="Node000015" href="$classAeroponics.html#ac07e1826d91c193844e2273244116ac5" title="Returns the spray enabled state as text." alt="" coords="720,263,933,290"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="997,220,934,252,895,265,893,259,932,247,992,221"/>
+<area shape="rect" id="Node000016" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" title="Converts an enabled state and switch state to a label." alt="" coords="746,315,907,342"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="1015,224,980,267,958,287,934,304,906,317,905,311,931,300,955,283,976,263,1010,227"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="530,5,670,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="703,26,671,26,670,21,708,25"/>
+<area shape="rect" id="Node000005" href="$classSwitch.html#ac4af306a3e45682a2a6d9db8ebd242bb" title="Log the state of the switch in JSON format." alt="" coords="544,57,656,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="731,87,657,80,656,75,736,86"/>
+<area shape="rect" id="Node000007" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="528,109,672,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="742,155,667,140,667,135,748,155"/>
+<area shape="rect" id="Node000010" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,135,211,162"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="731,172,211,155,211,149,733,167"/>
+<area shape="rect" id="Node000008" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="297,57,442,85"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="518,106,434,88,434,83,523,105"/>
+<area shape="rect" id="Node000009" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="288,109,451,137"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="510,124,452,126,451,121,515,122"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="270,134,212,141,210,136,275,131"/>
+<area shape="rect" id="Node000012" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="259,261,480,289"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="739,230,528,252,453,263,453,258,528,247,745,229"/>
+<area shape="rect" id="Node000013" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title="Turns the pump off." alt="" coords="535,261,665,289"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="749,242,666,263,665,258,744,243"/>
+<area shape="rect" id="Node000014" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title="Turns the pump on." alt="" coords="536,313,665,341"/>
+<area shape="poly" id="edge15_Node000011_Node000014" title=" " alt="" coords="745,240,722,253,707,265,698,277,689,290,674,303,649,315,648,310,671,298,685,286,694,274,703,261,719,249,740,241"/>
+<area shape="poly" id="edge14_Node000013_Node000012" title=" " alt="" coords="517,275,481,278,480,273,522,275"/>
+<area shape="poly" id="edge16_Node000014_Node000012" title=" " alt="" coords="518,309,434,292,435,287,523,309"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="PressureSensor" name="PressureSensor">
+<area shape="rect" id="Node000001" title="Analog pressure sensor (0.5 &#45; 4.5V output)." alt="" coords="5,662,146,1024"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="6,5,146,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,626,78,662,73,662,76,631"/>
+</map>

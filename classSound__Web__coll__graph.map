@@ -1,0 +1,19 @@
+<map id="Sound_Web" name="Sound_Web">
+<area shape="rect" id="Node000001" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="285,1713,424,1830"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="376,1212,515,1329"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="435,1342,367,1714,362,1712,430,1344"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="196,151,336,759"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,767,366,876,437,1212,431,1212,361,877,340,772"/>
+<area shape="rect" id="Node000005" href="$classSound.html" title="Sound feedback using a piezo buzzer." alt="" coords="181,877,352,1664"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="240,771,242,877,237,877,240,776"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="258,771,260,877,255,877,257,776"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="276,771,278,877,273,877,275,776"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="293,771,296,877,291,877,292,776"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="171,5,362,78"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,75,269,134,264,133,266,80"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="340,1676,347,1715,342,1712,337,1680"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,419,61,491"/>
+<area shape="poly" id="edge9_Node000005_Node000006" title=" " alt="" coords="36,488,51,610,74,758,94,839,119,919,177,1071,172,1072,114,921,89,840,69,760,45,611,36,494"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="84,419,123,491"/>
+<area shape="poly" id="edge10_Node000005_Node000007" title=" " alt="" coords="107,488,126,648,140,750,158,852,180,951,174,952,153,853,135,750,121,648,107,494"/>
+</map>

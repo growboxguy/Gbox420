@@ -1,0 +1,5 @@
+<map id="printIndent" name="printIndent">
+<area shape="rect" id="Node000001" title="Prints the leading spaces of a log line." alt="" coords="153,5,245,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8h.html#ac0b88f47f7dc445b5ba426443c0158df" title="Logs any other printable value (int, float, bool, String...)." alt="" coords="5,5,105,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,19,105,22,105,17,140,19"/>
+</map>

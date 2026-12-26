@@ -1,0 +1,15 @@
+<map id="DemoModule_Web::runAll" name="DemoModule_Web::runAll">
+<area shape="rect" id="Node000001" title="Refreshes all components and sends their status to the Serial output." alt="" coords="5,57,195,85"/>
+<area shape="rect" id="Node000002" href="$classModule.html#a4919fab3f319c503da8423c144d30b43" title="Calls refresh_Minute() on every subscribed component." alt="" coords="243,5,374,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,54,237,36,233,39,159,59"/>
+<area shape="rect" id="Node000004" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="244,57,372,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,69,231,71,226,72,195,74"/>
+<area shape="rect" id="Node000006" href="$classModule.html#a6d4e40d35b2dcffcff7c767b5f37b15a" title="Calls refresh_FiveSec() on every subscribed component." alt="" coords="244,109,372,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="159,83,237,104,232,106,158,88"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a780db297fec9aca2c60ee5d61b56d9e1" title="Called every minute." alt="" coords="424,5,611,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="374,17,412,19,407,20,375,22"/>
+<area shape="rect" id="Node000005" href="$classCommon.html#aa7add0429096fbb9059a341e677d7a32" title="Called every second." alt="" coords="436,57,600,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="373,69,422,71,417,71,373,74"/>
+<area shape="rect" id="Node000007" href="$classCommon.html#adeb42683b28c16201527f5e2f4083922" title="Called every five seconds." alt="" coords="422,109,613,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="373,121,409,123,404,123,373,126"/>
+</map>

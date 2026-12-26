@@ -1,0 +1,4 @@
+<map id="roundToTenth" name="roundToTenth">
+<area shape="rect" id="Node000001" title="Rounds to the nearest multiple of 10, a tie (5) rounds towards zero." alt="" coords="5,29,113,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="75,14,70,10,59,8,49,10,43,14,42,20,44,29,39,28,36,20,39,11,46,5,59,3,72,5,80,14"/>
+</map>

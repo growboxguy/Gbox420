@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/TDSSensor.h" name="Gbox420_Nano_Reservoir/src/Components/TDSSensor.h">
+<area shape="rect" id="Node000001" title="TDS (total dissolved solids) sensor with an analog output." alt="" coords="144,5,359,50"/>
+<area shape="rect" id="Node000002" href="$TDSSensor_8cpp.html" title="Implementation of the TDSSensor class, documented in TDSSensor.h." alt="" coords="5,98,236,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,58,153,100,150,95,205,60"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="260,98,504,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="295,56,353,98,348,97,294,61"/>
+</map>

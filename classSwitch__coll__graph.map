@@ -1,0 +1,14 @@
+<map id="Switch" name="Switch">
+<area shape="rect" id="Node000001" title="Represents an electronic switch like a Relay or MOSFET." alt="" coords="162,854,282,1306"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,759"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,771,172,855,167,854,153,776"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="172,771,190,855,184,854,171,776"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,75,103,134,98,134,101,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="194,419,250,491"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="223,489,225,838,219,837,221,493"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="273,419,312,491"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="291,488,283,639,265,831,264,838,259,837,259,830,278,638,290,493"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="402,419,466,491"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="435,488,435,556,428,642,412,737,386,831,367,875,344,918,294,994,289,991,340,915,362,873,381,829,407,736,423,641,430,556,434,493"/>
+</map>

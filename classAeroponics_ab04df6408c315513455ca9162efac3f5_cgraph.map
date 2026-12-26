@@ -1,0 +1,60 @@
+<map id="Aeroponics::report" name="Aeroponics::report">
+<area shape="rect" id="Node000001" title="Log the state and the settings in JSON format." alt="" coords="5,265,146,293"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="263,5,363,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,264,88,221,109,161,143,98,166,69,192,44,218,29,249,21,245,25,220,34,195,48,170,72,148,101,114,163,93,222,82,266"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#aaf6a6579ae0bf63d9f1fcca3a12f421f" title="Returns the day interval as text." alt="" coords="200,213,426,241"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,262,233,243,229,247,144,267"/>
+<area shape="rect" id="Node000007" href="$classAeroponics.html#a07452e76b77af8052fd61f1df4d209d6" title="Returns the day mode as text." alt="" coords="207,109,418,137"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="83,264,125,207,156,174,192,148,209,141,205,145,195,152,160,178,129,210,88,266"/>
+<area shape="rect" id="Node000010" href="$classAeroponics.html#adb74eeda181b55682f70b87bd16030fc" title="Returns the spray time as text." alt="" coords="210,489,416,517"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="81,291,96,330,119,380,152,432,172,456,195,476,202,482,197,482,192,480,168,459,147,435,114,383,91,332,81,296"/>
+<area shape="rect" id="Node000012" href="$classAeroponics.html#a2cd2abd4227cb17289b3b76223829e4a" title="Returns the last spray pressure as text." alt="" coords="220,421,406,466"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="86,291,130,348,160,379,195,406,208,415,203,416,192,411,157,383,126,351,86,296"/>
+<area shape="rect" id="Node000014" href="$classAeroponics.html#aa9806f51af2f235ec2714e584afef6ca" title="Returns the maximum pressure as text." alt="" coords="196,317,430,345"/>
+<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="142,291,233,312,229,315,143,296"/>
+<area shape="rect" id="Node000015" href="$classAeroponics.html#a011c8575848301b2fe4e01947303eca0" title="Returns the minimum pressure as text." alt="" coords="198,369,428,397"/>
+<area shape="poly" id="edge21_Node000001_Node000015" title=" " alt="" coords="94,291,139,323,195,354,218,364,213,365,193,359,136,328,94,296"/>
+<area shape="rect" id="Node000016" href="$classAeroponics.html#aaa50b1f8cf8a94ff2e9e0ee792634ae8" title="Returns the night interval as text." alt="" coords="196,265,430,293"/>
+<area shape="poly" id="edge24_Node000001_Node000016" title=" " alt="" coords="145,277,182,278,178,281,147,282"/>
+<area shape="rect" id="Node000017" href="$classAeroponics.html#ac6cb88df8b84e3e8b6d214edc34942e4" title="Returns the spray enabled state as text." alt="" coords="194,161,432,189"/>
+<area shape="poly" id="edge27_Node000001_Node000017" title=" " alt="" coords="92,263,136,231,193,199,217,192,213,196,195,204,139,235,96,267"/>
+<area shape="rect" id="Node000019" href="$classAeroponics.html#a087e0edda436bddc6540243579de0e93" title="Returns the controller state as text." alt="" coords="221,57,404,85"/>
+<area shape="poly" id="edge31_Node000001_Node000019" title=" " alt="" coords="79,264,93,229,117,183,150,136,170,114,192,96,209,88,205,92,195,100,173,118,154,139,121,186,98,231,84,266"/>
+<area shape="rect" id="Node000021" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="263,541,362,569"/>
+<area shape="poly" id="edge35_Node000001_Node000021" title=" " alt="" coords="79,290,92,338,112,402,127,436,146,469,168,500,195,526,220,541,250,552,245,551,218,546,192,531,164,504,141,472,122,439,107,404,86,340,79,296"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="538,292,599,320"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="391,239,433,251,457,264,481,277,526,294,520,294,479,282,455,269,431,256,392,244"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#acbca9f69587e993aa467ac834551f109" title="Converts minutes to text." alt="" coords="512,240,626,268"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="425,236,499,245,494,247,426,242"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="705,369,782,397"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="626,263,659,278,680,295,699,315,729,357,724,355,695,319,677,299,656,283,626,268"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="413,135,434,148,448,164,455,180,459,214,463,246,469,262,482,277,501,290,526,300,520,301,499,295,478,281,465,265,458,248,454,214,450,182,443,167,430,152,414,140"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="Converts a boolean to an on/off label." alt="" coords="517,109,620,137"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="418,121,504,122,499,124,420,126"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="709,109,778,137"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="620,121,696,122,691,124,621,126"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="414,486,430,476,443,462,450,449,456,420,460,389,467,373,478,356,499,337,522,325,527,323,502,341,482,360,471,375,466,390,461,421,455,450,447,465,434,480,416,491"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" title="Converts seconds to text." alt="" coords="512,455,626,482"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="416,487,499,478,494,479,416,492"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="598,452,697,405,702,403,600,457"/>
+<area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="405,419,431,406,445,395,455,383,464,370,478,356,523,329,528,326,482,360,468,373,459,386,449,398,433,411,407,424"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a46a0939d1fea85c3947bca06176a182a" title="Converts a pressure to text with a unit." alt="" coords="506,369,631,397"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="406,419,494,400,489,402,407,424"/>
+<area shape="poly" id="edge17_Node000013_Node000006" title=" " alt="" coords="631,381,692,383,687,384,632,386"/>
+<area shape="poly" id="edge19_Node000014_Node000004" title=" " alt="" coords="429,317,525,309,520,311,431,322"/>
+<area shape="poly" id="edge20_Node000014_Node000013" title=" " alt="" coords="385,343,494,367,489,368,385,348"/>
+<area shape="poly" id="edge22_Node000015_Node000004" title=" " alt="" coords="384,366,431,354,526,323,521,325,433,359,386,371"/>
+<area shape="poly" id="edge23_Node000015_Node000013" title=" " alt="" coords="428,381,493,383,488,384,429,386"/>
+<area shape="poly" id="edge25_Node000016_Node000004" title=" " alt="" coords="430,289,525,300,520,302,431,294"/>
+<area shape="poly" id="edge26_Node000016_Node000005" title=" " alt="" coords="430,265,498,260,494,262,431,270"/>
+<area shape="poly" id="edge28_Node000017_Node000004" title=" " alt="" coords="409,187,434,200,451,219,459,239,466,259,482,277,502,289,525,298,520,299,499,293,478,281,461,261,454,241,447,222,430,204,409,192"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="Converts a boolean to an enabled/disabled label." alt="" coords="480,161,657,189"/>
+<area shape="poly" id="edge29_Node000017_Node000018" title=" " alt="" coords="432,173,467,174,462,176,433,178"/>
+<area shape="poly" id="edge30_Node000018_Node000009" title=" " alt="" coords="617,158,697,136,692,139,619,163"/>
+<area shape="poly" id="edge32_Node000019_Node000004" title=" " alt="" coords="405,78,434,96,451,119,459,142,461,165,459,188,459,233,466,255,482,277,501,291,525,301,520,301,499,295,478,281,461,258,454,234,454,188,456,165,454,143,447,121,430,100,405,83"/>
+<area shape="rect" id="Node000020" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="488,57,649,85"/>
+<area shape="poly" id="edge33_Node000019_Node000020" title=" " alt="" coords="404,69,475,70,470,72,406,74"/>
+<area shape="poly" id="edge34_Node000020_Node000009" title=" " alt="" coords="618,83,697,108,692,109,618,88"/>
+<area shape="rect" id="Node000022" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="522,541,615,569"/>
+<area shape="poly" id="edge36_Node000021_Node000022" title=" " alt="" coords="363,553,510,555,505,555,363,558"/>
+</map>

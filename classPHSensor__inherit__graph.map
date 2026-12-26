@@ -1,0 +1,5 @@
+<map id="PHSensor" name="PHSensor">
+<area shape="rect" id="Node000001" title="Analog pH sensor." alt="" coords="5,662,145,980"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="5,5,145,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,626,78,662,73,661,75,632"/>
+</map>

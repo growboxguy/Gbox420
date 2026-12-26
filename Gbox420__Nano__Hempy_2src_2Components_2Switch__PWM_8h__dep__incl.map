@@ -1,0 +1,16 @@
+<map id="Gbox420_Nano_Hempy/src/Components/Switch_PWM.h" name="Gbox420_Nano_Hempy/src/Components/Switch_PWM.h">
+<area shape="rect" id="Node000001" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="170,5,400,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch__PWM_8cpp.html" title="Implementation of the Switch_PWM class, documented in Switch_PWM.h." alt="" coords="84,98,262,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,62,209,99,205,96,251,58"/>
+<area shape="rect" id="Node000003" href="$WaterPump_8h.html" title="Diaphragm water pump controller." alt="" coords="286,106,508,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="321,58,375,106,370,106,320,63"/>
+<area shape="rect" id="Node000004" href="$HempyBucket_8h.html" title="Hempy bucket watering logic." alt="" coords="122,208,360,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="352,159,276,209,274,205,347,161"/>
+<area shape="rect" id="Node000006" href="$HempyModule_8cpp.html" title="Implementation of the HempyModule class, documented in HempyModule.h." alt="" coords="282,300,512,345"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="399,165,399,301,394,299,395,168"/>
+<area shape="rect" id="Node000007" href="$WaterPump_8cpp.html" title="Implementation of the WaterPump class, documented in WaterPump.h." alt="" coords="435,208,671,252"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="444,157,521,207,516,207,443,162"/>
+<area shape="rect" id="Node000005" href="$HempyBucket_8cpp.html" title="Implementation of the HempyBucket class, documented in HempyBucket.h." alt="" coords="5,300,258,345"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="206,261,159,302,156,298,201,263"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="292,258,362,300,357,300,290,263"/>
+</map>

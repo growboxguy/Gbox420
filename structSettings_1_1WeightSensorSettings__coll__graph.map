@@ -1,0 +1,9 @@
+<map id="Settings::WeightSensorSettings" name="Settings::WeightSensorSettings">
+<area shape="rect" id="Node000001" title="WeightSensor default settings." alt="" coords="7,173,221,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,44,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="28,75,38,112,53,148,61,160,56,161,48,150,33,114,28,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="94,5,134,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,75,117,157,111,155,112,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="172,5,227,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="196,75,188,114,172,150,165,162,161,158,168,148,183,112,193,80"/>
+</map>

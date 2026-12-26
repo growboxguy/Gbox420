@@ -1,0 +1,10 @@
+<map id="Gbox420_Nano_Reservoir/src/WirelessCommands_Reservoir.h" name="Gbox420_Nano_Reservoir/src/WirelessCommands_Reservoir.h">
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="95,5,284,67"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_8ino.html" title="Reservoir module for Nano." alt="" coords="5,208,222,252"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,78,141,116,126,164,118,208,114,206,121,163,136,114,156,82"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule_8h.html" title="Module for monitoring a nutrient reservoir." alt="" coords="151,115,380,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,77,252,115,246,114,221,82"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="219,167,151,210,148,205,214,169"/>
+<area shape="rect" id="Node000004" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="246,208,490,252"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="302,167,346,208,341,207,300,172"/>
+</map>

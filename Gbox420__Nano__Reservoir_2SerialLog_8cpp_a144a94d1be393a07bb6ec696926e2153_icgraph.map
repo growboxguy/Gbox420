@@ -1,0 +1,7 @@
+<map id="logToSerials" name="logToSerials">
+<area shape="rect" id="Node000001" title="Logs a text stored in Flash memory." alt="" coords="153,32,252,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8h.html#a8acdb419efeefc69fd4b9d3c7a4f1cab" title="Logs a null&#45;terminated text stored in RAM (non&#45;const version)." alt="" coords="5,5,105,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,35,105,31,105,26,140,33"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8h.html#a16bc0a2823328c3a5a3da6e0bfa987f5" title="Logs the value a non&#45;char pointer points to." alt="" coords="5,57,105,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,58,106,65,105,60,140,56"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Sound::refresh_Sec" name="Sound::refresh_Sec">
+<area shape="rect" id="Node000001" title="Plays the queued sounds." alt="" coords="234,5,379,33"/>
+<area shape="rect" id="Node000002" href="$classSound__Web.html#a7c54dca6cbaadfe2158690598c917a79" title="Plays the queued sounds." alt="" coords="5,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,19,186,22,186,17,221,19"/>
+</map>

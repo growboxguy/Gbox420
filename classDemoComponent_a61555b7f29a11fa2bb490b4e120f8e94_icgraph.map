@@ -1,0 +1,13 @@
+<map id="DemoComponent::playSound" name="DemoComponent::playSound">
+<area shape="rect" id="Node000001" title="Plays a sound using the module&#39;s sound feedback." alt="" coords="512,57,723,85"/>
+<area shape="rect" id="Node000002" href="$classDemoComponent.html#ac1c72cca02cf4de55cc490581dd00ce1" title="Sets the boolean value." alt="" coords="234,5,462,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="524,54,424,36,424,31,530,54"/>
+<area shape="rect" id="Node000004" href="$classDemoComponent.html#a105e9b3e1a7865b85d8accae655dc01f" title="Sets the float value." alt="" coords="232,57,464,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="494,71,464,74,464,69,499,71"/>
+<area shape="rect" id="Node000005" href="$classDemoComponent.html#a19ebec66a7e32b1a3ad78a2c14b82798" title="Sets the integer value." alt="" coords="240,109,456,137"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="529,88,424,111,423,106,524,89"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="5,49,184,94"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,38,185,55,183,50,264,36"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="213,72,184,74,184,69,218,71"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="259,106,184,92,184,87,264,105"/>
+</map>

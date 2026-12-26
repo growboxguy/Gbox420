@@ -1,0 +1,9 @@
+<map id="WaterTempSensor::getTempText" name="WaterTempSensor::getTempText">
+<area shape="rect" id="Node000001" title="Temperature as text." alt="" coords="5,32,235,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="303,5,364,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,29,291,24,286,25,235,34"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a96fefc295e562f7f3bc6ebab918b0dba" title="Converts a temperature to text with a unit." alt="" coords="283,57,385,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,57,270,63,265,63,235,62"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="433,57,509,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,69,420,71,415,71,385,74"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Lights::getOffTimeText" name="Lights::getOffTimeText">
+<area shape="rect" id="Node000001" title="Gets the timer OFF time as text." alt="" coords="5,5,174,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5b2e2509465e2b81433747a87588965d" title="Time to text in hh:mm format." alt="" coords="222,5,320,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,17,209,19,203,19,174,22"/>
+</map>

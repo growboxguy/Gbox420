@@ -1,0 +1,7 @@
+<map id="DemoComponent::getCpuTemperature" name="DemoComponent::getCpuTemperature">
+<area shape="rect" id="Node000001" title="Gets a simulated CPU temperature." alt="" coords="462,14,733,42"/>
+<area shape="rect" id="Node000002" href="$classDemoComponent.html#a6e61240c8e9d2a3402855f1460bce3e6" title="Log the current state in JSON format." alt="" coords="232,14,414,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="444,28,415,30,414,25,449,28"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="5,5,184,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,28,184,30,184,25,219,27"/>
+</map>

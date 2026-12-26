@@ -1,0 +1,11 @@
+<map id="toInt" name="toInt">
+<area shape="rect" id="Node000001" title="Text to int." alt="" coords="298,100,349,128"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,5,250,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="299,88,277,67,248,47,224,36,223,31,251,42,280,63,304,88"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="38,57,217,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="280,107,217,98,217,92,285,106"/>
+<area shape="rect" id="Node000004" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="15,126,240,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="280,122,241,131,240,126,285,120"/>
+<area shape="rect" id="Node000005" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="25,195,230,222"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="304,138,280,165,251,186,224,197,223,191,248,181,277,161,299,141"/>
+</map>

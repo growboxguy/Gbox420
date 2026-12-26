@@ -1,0 +1,26 @@
+<map id="Gbox420_Nano_Hempy/src/Components/Sound.h" name="Gbox420_Nano_Hempy/src/Components/Sound.h">
+<area shape="rect" id="Node000001" title="Sound feedback using a piezo buzzer." alt="" coords="426,5,613,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_2src_2Components_2420Module_8cpp.html" title="Implementation of the Module class, documented in 420Module.h." alt="" coords="24,98,258,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="412,56,232,100,231,95,416,52"/>
+<area shape="rect" id="Node000003" href="$HempyBucket_8h.html" title="Hempy bucket watering logic." alt="" coords="13,191,250,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="418,56,371,76,322,100,297,122,272,145,228,171,184,192,181,188,225,166,269,141,293,118,319,96,369,71,423,54"/>
+<area shape="rect" id="Node000005" href="$HempyModule_8cpp.html" title="Implementation of the HempyModule class, documented in HempyModule.h." alt="" coords="384,283,613,328"/>
+<area shape="poly" id="edge14_Node000001_Node000005" title=" " alt="" coords="548,60,569,97,582,135,590,167,589,199,577,237,558,264,534,285,532,280,554,260,572,234,584,198,584,168,577,137,564,99,546,65"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Hempy_2src_2Components_2Sound_8cpp.html" title="Implementation of the Sound class, documented in Sound.h." alt="" coords="891,98,1092,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="628,47,893,99,888,100,628,52"/>
+<area shape="rect" id="Node000007" href="$WaterPump_8h.html" title="Diaphragm water pump controller." alt="" coords="333,98,554,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="494,60,463,100,460,96,490,63"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Nano__Hempy_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="633,98,867,143"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="589,53,698,97,692,98,589,59"/>
+<area shape="rect" id="Node000004" href="$HempyBucket_8cpp.html" title="Implementation of the HempyBucket class, documented in HempyBucket.h." alt="" coords="5,283,258,328"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="133,249,134,284,129,282,130,253"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="234,237,413,282,408,284,234,242"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="352,149,207,193,205,188,357,146"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="359,149,334,170,315,192,307,213,315,234,329,250,345,263,386,285,380,285,342,268,325,254,311,237,302,213,311,189,330,166,355,152"/>
+<area shape="rect" id="Node000008" href="$WaterPump_8cpp.html" title="Implementation of the WaterPump class, documented in WaterPump.h." alt="" coords="325,191,562,235"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="445,156,446,192,441,189,442,160"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="617,144,251,197,250,192,618,138"/>
+<area shape="poly" id="edge13_Node000009_Node000005" title=" " alt="" coords="719,152,673,196,620,238,541,285,539,280,617,233,669,192,714,155"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Nano__Hempy_2src_2Components_2WeightSensor_8cpp.html" title="Implementation of the WeightSensor class, documented in WeightSensor.h." alt="" coords="688,191,938,235"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="775,153,801,191,796,190,773,158"/>
+</map>

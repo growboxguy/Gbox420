@@ -1,0 +1,13 @@
+<map id="Sound::OnSound" name="Sound::OnSound">
+<area shape="rect" id="Node000001" title="Plays the rising two tone beep." alt="" coords="626,32,754,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a93a63a862c3aa1dd50acb0d8eaa61d6c" title="Plays the queued sounds and clears the request flags." alt="" coords="427,32,578,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="608,46,579,48,579,43,614,46"/>
+<area shape="rect" id="Node000003" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="252,5,361,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,34,361,29,361,24,414,33"/>
+<area shape="rect" id="Node000005" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Plays the queued sounds." alt="" coords="234,57,379,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="414,57,379,64,379,59,409,58"/>
+<area shape="rect" id="Node000004" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="6,5,185,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,20,186,22,185,17,239,19"/>
+<area shape="rect" id="Node000006" href="$classSound__Web.html#a7c54dca6cbaadfe2158690598c917a79" title="Plays the queued sounds." alt="" coords="5,57,186,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="215,71,186,74,186,69,221,71"/>
+</map>

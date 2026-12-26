@@ -1,0 +1,9 @@
+<map id="HempyBucket::getDrainWaitTimeText" name="HempyBucket::getDrainWaitTimeText">
+<area shape="rect" id="Node000001" title="Returns the drain wait time as text." alt="" coords="5,24,211,68"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="285,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,30,273,24,267,26,212,35"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" title="Converts seconds to text." alt="" coords="259,57,373,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,56,246,62,240,62,211,61"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="421,57,497,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="374,69,408,71,403,71,374,74"/>
+</map>

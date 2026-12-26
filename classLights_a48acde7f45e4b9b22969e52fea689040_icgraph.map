@@ -1,0 +1,5 @@
+<map id="Lights::Lights" name="Lights::Lights">
+<area shape="rect" id="Node000001" title="Constructor: sets the relay and dimming pins, applies the brightness and subscribes to the report and..." alt="" coords="231,5,338,33"/>
+<area shape="rect" id="Node000002" href="$classLights__Web.html#acaf75aed6b86ca10828c967049c59383" title="Constructor: creates the Lights and subscribes to the command queue of the module." alt="" coords="5,5,183,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,19,183,22,183,17,218,19"/>
+</map>

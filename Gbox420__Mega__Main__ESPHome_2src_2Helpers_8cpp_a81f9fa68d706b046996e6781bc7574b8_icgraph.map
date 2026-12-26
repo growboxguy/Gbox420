@@ -1,0 +1,7 @@
+<map id="getFreeMemory" name="getFreeMemory">
+<area shape="rect" id="Node000001" title="Gets the amount of free RAM." alt="" coords="202,32,326,60"/>
+<area shape="rect" id="Node000002" href="$classMainModule.html#a528ccd8fd2c1be65424d1ae529c7430d" title="Reports the current state in JSON format to the serial output." alt="" coords="5,5,154,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,35,154,33,154,27,189,34"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Hempy_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Runs once at startup: sets up the wireless link and creates the Hempy module." alt="" coords="51,57,108,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,57,109,70,108,65,189,56"/>
+</map>

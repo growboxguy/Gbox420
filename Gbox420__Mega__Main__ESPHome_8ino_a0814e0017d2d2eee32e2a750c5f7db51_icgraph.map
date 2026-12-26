@@ -1,0 +1,12 @@
+<map id="readEspSerial" name="readEspSerial">
+<area shape="rect" id="Node000001" title="Reads the serial input from ESPHome and processes it." alt="" coords="366,32,477,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Arduino main loop: runs continuously after setup()." alt="" coords="252,5,301,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="348,33,301,26,301,21,354,33"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_8ino.html#afafa28db752851de6bcf96e448fc4e32" title="Request the current time from ESPHome." alt="" coords="234,57,318,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="354,58,319,66,318,61,348,58"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute." alt="" coords="111,32,186,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="216,60,186,56,186,51,221,60"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="5,57,63,85"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="218,74,63,74,63,69,219,69"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="93,58,64,67,62,62,98,57"/>
+</map>

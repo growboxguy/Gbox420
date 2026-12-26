@@ -1,0 +1,15 @@
+<map id="ReservoirCommonTemplate" name="ReservoirCommonTemplate">
+<area shape="rect" id="Node000001" title="Common header shared between Command and Response packages." alt="" coords="311,5,529,100"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommand.html" title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1)." alt="" coords="5,226,171,343"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="295,86,234,113,174,150,138,187,110,228,105,225,134,183,171,146,231,108,299,82"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="295,94,246,119,198,150,161,187,131,228,127,225,157,183,195,146,244,114,300,90"/>
+<area shape="rect" id="Node000003" href="$structReservoirModuleCommand.html" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1)." alt="" coords="196,159,410,410"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="384,111,359,161,355,158,380,115"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="400,112,377,161,373,158,396,116"/>
+<area shape="rect" id="Node000004" href="$structReservoirModuleResponse.html" title="Module&#45;level response (sequence ID: ReservoirModuleResponse1)." alt="" coords="434,237,644,332"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="444,111,511,238,505,237,442,116"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="460,111,525,238,520,237,458,115"/>
+<area shape="rect" id="Node000005" href="$structReservoirResponse.html" title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1..." alt="" coords="668,148,840,421"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="543,90,597,114,646,146,670,170,665,169,643,150,594,119,543,95"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="543,81,609,108,671,148,665,148,607,113,543,87"/>
+</map>

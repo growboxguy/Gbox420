@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/PHSensor.h" name="Gbox420_Nano_Reservoir/src/Components/PHSensor.h">
+<area shape="rect" id="Node000001" title="pH sensor with an analog output" alt="" coords="141,5,348,50"/>
+<area shape="rect" id="Node000002" href="$PHSensor_8cpp.html" title="Implementation of the PHSensor class, documented in PHSensor.h." alt="" coords="5,98,228,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,58,148,100,146,95,199,60"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="252,98,496,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,56,346,98,340,97,286,61"/>
+</map>

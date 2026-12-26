@@ -1,0 +1,7 @@
+<map id="HempyBucket::getState" name="HempyBucket::getState">
+<area shape="rect" id="Node000001" title="Returns the current state." alt="" coords="561,14,736,42"/>
+<area shape="rect" id="Node000002" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="295,5,513,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,28,513,30,513,25,548,28"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,14,247,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,28,247,30,247,25,282,28"/>
+</map>

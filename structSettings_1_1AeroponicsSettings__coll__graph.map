@@ -1,0 +1,11 @@
+<map id="Settings::AeroponicsSettings" name="Settings::AeroponicsSettings">
+<area shape="rect" id="Node000001" title="Aeroponics default settings." alt="" coords="175,218,372,290"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,45,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="17,80,16,106,17,136,23,166,37,192,56,205,84,217,160,235,156,239,83,222,53,210,34,195,18,168,11,137,11,105,17,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="127,5,190,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,75,147,134,151,165,163,192,173,207,168,206,158,195,146,166,142,135,148,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="360,5,416,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="390,75,384,135,375,166,361,195,350,208,347,204,356,192,370,164,379,134,387,79"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="531,5,570,78"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="555,75,556,106,552,137,541,169,523,196,501,210,469,222,389,240,388,235,468,217,499,205,519,192,536,166,546,136,551,106,552,80"/>
+</map>

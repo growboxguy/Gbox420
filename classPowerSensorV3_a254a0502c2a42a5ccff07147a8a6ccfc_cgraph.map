@@ -1,0 +1,20 @@
+<map id="PowerSensorV3::PowerSensorV3" name="PowerSensorV3::PowerSensorV3">
+<area shape="rect" id="Node000001" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="5,26,237,54"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="745,26,893,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,23,284,12,401,4,491,3,582,8,698,18,733,25,728,25,697,24,581,13,491,9,401,10,285,17,199,28"/>
+<area shape="rect" id="Node000005" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribes a component to refresh_FiveSec() calls." alt="" coords="285,77,492,122"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="186,51,274,73,268,74,186,57"/>
+<area shape="rect" id="Node000007" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribes a component to report() calls." alt="" coords="288,26,488,54"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="237,37,275,39,270,40,238,42"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="941,51,1040,79"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="893,48,928,56,923,55,893,53"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1088,51,1180,79"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1041,62,1075,65,1070,65,1041,68"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="493,119,541,125,593,127,645,123,697,113,747,90,788,64,793,63,750,95,698,118,646,129,593,132,541,130,492,124"/>
+<area shape="rect" id="Node000006" href="$classModule.html#ac1086d85173f0b3e211d46863ffab50f" title="Adds a component to a queue." alt="" coords="540,77,697,104"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="492,93,527,94,522,94,492,98"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="676,73,744,58,749,58,677,79"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="698,82,922,70,927,69,698,88"/>
+<area shape="poly" id="edge10_Node000007_Node000002" title=" " alt="" coords="489,37,733,39,727,40,489,42"/>
+<area shape="poly" id="edge11_Node000007_Node000006" title=" " alt="" coords="455,51,540,73,535,73,454,57"/>
+</map>

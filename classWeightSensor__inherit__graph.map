@@ -1,0 +1,7 @@
+<map id="WeightSensor" name="WeightSensor">
+<area shape="rect" id="Node000001" title="Weight sensor load cell with an HX711 amplifier." alt="" coords="5,662,160,1672"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="13,5,153,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,626,68,662,62,662,65,631"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="83,626,85,662,80,662,83,631"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="100,626,103,662,98,662,100,631"/>
+</map>

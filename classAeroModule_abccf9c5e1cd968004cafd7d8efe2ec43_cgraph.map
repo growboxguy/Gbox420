@@ -1,0 +1,28 @@
+<map id="AeroModule::processCommand" name="AeroModule::processCommand">
+<area shape="rect" id="Node000001" title="Processes a command received from the Main module." alt="" coords="5,168,230,196"/>
+<area shape="rect" id="Node000002" href="$classAeroModule.html#a09e4922361ce0c89d42a8a4c75a699af" title="Logs the first Aeroponics command to the serial output." alt="" coords="298,38,500,65"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,166,195,121,235,97,277,76,302,69,298,72,279,81,237,101,198,125,138,170"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="568,38,667,65"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="125,166,148,134,182,94,225,54,250,37,277,24,313,12,352,5,429,5,501,15,564,32,558,33,500,20,428,10,352,11,315,17,279,29,253,42,229,58,186,97,152,138,130,169"/>
+<area shape="rect" id="Node000006" href="$classAeroModule.html#abe793ed63d78cc956ebb9626b1635fa2" title="Logs the second Aeroponics command to the serial output." alt="" coords="298,90,500,117"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="158,165,277,128,315,120,310,123,278,133,160,170"/>
+<area shape="rect" id="Node000007" href="$classAeroModule.html#ad5238cb3caba8dc08a3600f0724ddcfb" title="Logs a module command to the serial output." alt="" coords="278,142,520,169"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="229,169,265,167,260,170,231,174"/>
+<area shape="rect" id="Node000008" href="$classModule.html#a968e188d99c28e44f18adee34fd3b70a" title="Changes the Debug setting, plays an on/off sound when it changed." alt="" coords="329,194,468,221"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="230,190,316,199,311,201,231,195"/>
+<area shape="rect" id="Node000009" href="$classModule.html#a966279a6ac1ac3f0dcd17859a94e18c9" title="Changes the Metric setting, plays an on/off sound when it changed." alt="" coords="330,246,468,273"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="161,194,278,230,317,242,312,242,277,235,161,199"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_2src_2WirelessCommands__Aero_8h.html#a8b25a3b015e02ca338524e347965ee00" title="Converts an Aero sequence ID to a short text for logging." alt="" coords="312,298,486,325"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="137,194,198,238,237,262,279,282,302,293,297,293,277,287,235,267,195,242,136,199"/>
+<area shape="rect" id="Node000011" href="$classAeroModule.html#a0957d1ad1b0602cfbdf4587e584d7c32" title="Loads the response that is sent back to the next command into the ACK buffer of the radio." alt="" coords="295,350,502,377"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="130,194,188,263,231,302,279,334,296,344,290,344,276,339,228,306,185,266,128,199"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="500,49,555,51,550,52,501,54"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="587,90,648,117"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="467,63,521,76,574,91,569,92,519,81,468,69"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="715,38,808,65"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="667,49,702,51,697,52,669,54"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="466,86,519,74,555,68,550,70,521,79,468,91"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="500,101,574,103,569,104,501,106"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="491,139,519,126,534,115,543,103,552,90,566,76,572,75,576,72,570,80,556,94,547,106,537,119,521,131,493,143"/>
+<area shape="poly" id="edge10_Node000007_Node000005" title=" " alt="" coords="467,138,519,126,574,115,569,117,521,131,468,143"/>
+</map>

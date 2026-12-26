@@ -1,0 +1,12 @@
+<map id="DHTSensor" name="DHTSensor">
+<area shape="rect" id="Node000001" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="83,854,228,1262"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,759"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,771,131,855,126,854,120,776"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="139,771,148,855,143,854,138,776"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,75,103,134,98,134,101,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="195,419,233,491"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="212,488,179,838,174,837,209,493"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="272,419,311,491"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="292,488,284,640,272,736,253,831,236,885,231,883,247,830,267,735,279,640,290,493"/>
+</map>

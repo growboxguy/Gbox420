@@ -1,0 +1,13 @@
+<map id="DemoComponent::report" name="DemoComponent::report">
+<area shape="rect" id="Node000001" title="Log the current state in JSON format." alt="" coords="5,84,188,112"/>
+<area shape="rect" id="Node000002" href="$classDemoComponent.html#ad876f4e365950b8e8242067823387135" title="Gets a simulated CPU temperature." alt="" coords="236,5,507,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,81,235,43,274,36,269,38,236,48,132,86"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent.html#aa2bcbea220b0734dd3a97d09bb10bf0e" title="Gets the uptime in seconds." alt="" coords="265,57,478,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,86,252,82,247,84,189,92"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="322,109,421,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,104,309,116,304,118,188,109"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="341,161,402,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="133,110,236,146,328,168,323,168,235,151,132,115"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="555,109,647,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="421,121,542,123,537,123,422,126"/>
+</map>

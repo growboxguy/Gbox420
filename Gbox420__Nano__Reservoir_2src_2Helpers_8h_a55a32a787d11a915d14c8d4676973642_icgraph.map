@@ -1,0 +1,11 @@
+<map id="toFloat" name="toFloat">
+<area shape="rect" id="Node000001" title="Text to float." alt="" coords="298,100,365,128"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#ad1e4d011b420f2a8abd676630832628a" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,5,250,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,89,280,67,248,47,222,36,221,31,251,42,283,63,310,89"/>
+<area shape="rect" id="Node000003" href="$classDemoComponent__Web.html#a814797e8dd300f5131a1d398df29f83f" title="Handles the commands of the demo component." alt="" coords="38,57,217,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="280,106,217,97,217,92,285,105"/>
+<area shape="rect" id="Node000004" href="$classHempyModule__Web.html#a938c8f288436a131411acf15dd77f338" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="15,126,240,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="280,123,241,132,239,127,285,121"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#abd308761c65912a15eb4cff96be95b0a" title="Text to float, limited to Min..Max." alt="" coords="94,195,161,222"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="310,138,283,165,251,186,205,201,162,209,161,203,204,196,248,181,280,160,305,140"/>
+</map>

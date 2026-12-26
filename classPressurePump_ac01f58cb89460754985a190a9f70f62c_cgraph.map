@@ -1,0 +1,8 @@
+<map id="PressurePump::startPump" name="PressurePump::startPump">
+<area shape="rect" id="Node000001" title="Turn the pump ON: starts with PRIMING, then RUNNING." alt="" coords="5,44,195,72"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="248,5,438,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,41,239,35,234,37,192,46"/>
+<area shape="rect" id="Node000003" href="$classPressurePump.html#ab130a8634bac5f6a1e5010a8be0da009" title="Refreshes the current state and checks its timer." alt="" coords="243,81,444,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,70,236,78,231,79,195,75"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="302,80,295,72,300,63,317,57,343,55,372,57,389,66,384,66,371,62,343,60,318,62,304,67,300,72,307,82"/>
+</map>

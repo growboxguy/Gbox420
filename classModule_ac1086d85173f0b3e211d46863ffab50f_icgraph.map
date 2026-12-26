@@ -1,0 +1,37 @@
+<map id="Module::addToQueue" name="Module::addToQueue">
+<area shape="rect" id="Node000001" title="Adds a component to a queue." alt="" coords="839,252,997,280"/>
+<area shape="rect" id="Node000002" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribes a component to refresh_FiveSec() calls." alt="" coords="569,213,776,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="821,254,777,251,777,245,826,254"/>
+<area shape="rect" id="Node000010" href="$classModule.html#a20d1125116f9a8c71339fde4626c5adb" title="Subscribes a component to refresh_Minute() calls." alt="" coords="569,333,776,378"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="875,286,792,323,757,335,756,330,790,318,870,287"/>
+<area shape="rect" id="Node000011" href="$classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" title="Subscribes a component to refresh_Sec() calls." alt="" coords="554,117,791,145"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="875,244,699,148,700,143,880,244"/>
+<area shape="rect" id="Node000014" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribes a component to report() calls." alt="" coords="572,281,773,309"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="821,277,773,286,773,281,827,277"/>
+<area shape="rect" id="Node000003" href="$classAeroModule.html#a156dea07441e5e093615e225a02e678e" title="Constructor: creates the components and subscribes to the one and five second refresh queues." alt="" coords="277,5,462,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="609,204,579,185,552,158,541,143,535,127,530,99,524,73,517,60,504,48,484,36,463,27,462,22,487,31,508,44,521,57,529,71,535,98,540,126,546,140,556,155,583,181,614,205"/>
+<area shape="rect" id="Node000004" href="$classDemoModule__Web.html#a722b5a89f42f13d69240ff3629b87a7d" title="Constructor: creates the components and subscribes to queues." alt="" coords="233,333,506,361"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="566,264,556,272,541,284,532,297,523,310,507,323,478,335,477,330,505,318,519,307,528,294,537,281,552,268,561,265"/>
+<area shape="rect" id="Node000005" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="283,385,456,413"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="561,265,556,272,545,284,538,296,533,322,527,349,520,362,508,375,484,389,457,397,456,392,481,384,504,370,516,359,522,347,528,321,533,294,540,281,552,268,556,267"/>
+<area shape="rect" id="Node000006" href="$classHempyModule.html#afff54b8d2a7445ed665341cac521e759" title="Constructor: creates the components, loads the stored settings and subscribes to the one and five sec..." alt="" coords="260,57,479,85"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="616,204,584,184,552,158,538,141,529,126,520,112,505,99,480,87,479,82,507,94,524,108,534,123,542,138,556,155,587,180,621,205"/>
+<area shape="rect" id="Node000007" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="275,229,464,257"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="551,239,465,243,464,238,556,238"/>
+<area shape="rect" id="Node000008" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="254,281,485,309"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="551,260,507,271,445,283,444,278,505,266,556,258"/>
+<area shape="rect" id="Node000009" href="$classReservoirModule.html#ab8bca3ce3768c3d800d21806d76d3aeb" title="Constructor: creates the components and subscribes this module to the one and five second refresh que..." alt="" coords="269,109,470,154"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="606,206,505,168,467,157,467,151,507,163,611,206"/>
+<area shape="poly" id="edge11_Node000011_Node000003" title=" " alt="" coords="633,109,575,79,505,48,463,36,462,31,507,43,577,74,639,109"/>
+<area shape="poly" id="edge12_Node000011_Node000006" title=" " alt="" coords="586,114,505,99,450,88,449,83,507,94,592,113"/>
+<area shape="poly" id="edge13_Node000011_Node000009" title=" " alt="" coords="536,132,471,134,470,129,541,130"/>
+<area shape="rect" id="Node000012" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="315,177,424,205"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="587,150,507,168,425,184,423,179,505,163,592,148"/>
+<area shape="rect" id="Node000013" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,177,185,205"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="297,193,186,194,185,189,301,190"/>
+<area shape="poly" id="edge17_Node000014_Node000004" title=" " alt="" coords="570,313,455,335,454,330,575,312"/>
+<area shape="poly" id="edge18_Node000014_Node000005" title=" " alt="" coords="567,314,555,323,541,335,532,348,523,362,507,375,483,386,457,393,456,388,481,381,505,370,519,358,528,345,537,331,553,318,562,316"/>
+<area shape="poly" id="edge19_Node000014_Node000007" title=" " alt="" coords="570,279,454,260,454,255,575,278"/>
+<area shape="poly" id="edge20_Node000014_Node000008" title=" " alt="" coords="554,296,486,298,485,293,560,295"/>
+<area shape="poly" id="edge21_Node000014_Node000012" title=" " alt="" coords="562,275,553,272,537,259,528,245,519,232,505,220,465,204,424,197,424,191,466,199,507,216,523,228,532,242,541,256,555,268,567,275"/>
+</map>

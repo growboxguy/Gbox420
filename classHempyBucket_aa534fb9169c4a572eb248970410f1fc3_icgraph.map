@@ -1,0 +1,22 @@
+<map id="HempyBucket::updateState" name="HempyBucket::updateState">
+<area shape="rect" id="Node000001" title="Runs the state machine." alt="" coords="817,109,1017,137"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#a39ff41c1e17d1b491f6cc3889733e4b0" title="Disable watering logic &#45; Takes time to apply." alt="" coords="582,5,749,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="877,101,827,75,768,48,731,36,732,31,770,43,829,70,882,101"/>
+<area shape="rect" id="Node000005" href="$classHempyBucket.html#ae0ad43a8e09ca3048c76b9a07467b1cb" title="Runs the watering logic while watering and applies the requested disable / start / stop." alt="" coords="306,109,502,137"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="829,141,770,151,665,157,561,151,479,140,479,135,561,146,665,152,769,146,834,140"/>
+<area shape="rect" id="Node000006" href="$classHempyBucket.html#ae4f1f14b9b9030dbccfe4a672fb83a2f" title="Runs the watering logic." alt="" coords="582,212,748,256"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="876,144,770,195,726,213,725,208,768,190,870,145"/>
+<area shape="rect" id="Node000007" href="$classHempyBucket.html#af17814ae16f2f65f0f9bb580baa55fdd" title="Turn on the water pump, run until the target weight is reached." alt="" coords="561,57,769,85"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="829,106,736,88,736,83,834,105"/>
+<area shape="rect" id="Node000008" href="$classHempyBucket.html#a973120ba0e6bd9a43762bedd8218d6a0" title="Turn off the water pump." alt="" coords="562,109,768,137"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="799,123,769,126,769,121,804,123"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="295,41,513,86"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="564,37,514,47,513,42,569,35"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="576,38,562,48,548,60,539,73,530,87,514,100,490,111,488,106,512,96,526,84,535,70,544,57,560,44,571,40"/>
+<area shape="rect" id="Node000004" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,49,247,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="277,64,248,66,246,61,282,62"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="543,68,514,69,513,64,548,67"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="574,89,478,111,477,106,579,88"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="584,106,504,89,504,83,590,105"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="544,124,503,126,502,121,549,123"/>
+</map>

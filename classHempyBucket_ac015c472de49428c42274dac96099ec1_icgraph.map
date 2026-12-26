@@ -1,0 +1,5 @@
+<map id="HempyBucket::getDryWeightText" name="HempyBucket::getDryWeightText">
+<area shape="rect" id="Node000001" title="Returns the dry weight as text." alt="" coords="213,5,449,33"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ae93f986ff25e200c0a0aa56819ded8e3" title="Log the state, weights and settings in JSON format." alt="" coords="5,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,19,165,22,165,17,200,19"/>
+</map>

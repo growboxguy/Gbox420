@@ -1,0 +1,5 @@
+<map id="Settings::WaterTempSensorSettings" name="Settings::WaterTempSensorSettings">
+<area shape="rect" id="Node000001" title="WaterTempSensor default settings." alt="" coords="5,151,194,240"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="72,5,128,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,75,102,134,97,133,98,80"/>
+</map>

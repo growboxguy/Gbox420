@@ -1,0 +1,7 @@
+<map id="PHSensor::getPHText" name="PHSensor::getPHText">
+<area shape="rect" id="Node000001" title="Latest pH as text." alt="" coords="5,32,163,60"/>
+<area shape="rect" id="Node000002" href="$classPHSensor.html#ad277a03459aff975ad61039dfe22635d" title="Latest pH." alt="" coords="211,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,32,198,30,193,31,163,38"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="245,57,306,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,54,232,65,227,65,163,59"/>
+</map>

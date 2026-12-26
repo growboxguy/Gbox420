@@ -1,0 +1,15 @@
+<map id="AeroModule_Web::sendCommand" name="AeroModule_Web::sendCommand">
+<area shape="rect" id="Node000001" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="5,109,246,137"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="printf style append to LongMessage" alt="" coords="316,5,446,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,107,217,76,293,43,317,37,312,40,295,48,219,81,156,111"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="333,57,429,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,106,320,82,315,85,198,111"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="331,109,430,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="246,121,318,122,313,124,247,126"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="350,161,412,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="197,135,337,165,333,167,197,140"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2WirelessCommands__Aero_8h.html#a8b25a3b015e02ca338524e347965ee00" title="Converts an Aero sequence ID to a short text for logging." alt="" coords="294,213,468,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="155,135,219,166,295,198,317,208,312,208,293,203,217,170,154,140"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="516,109,608,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="431,121,503,123,498,124,431,126"/>
+</map>

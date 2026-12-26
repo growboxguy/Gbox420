@@ -1,0 +1,11 @@
+<map id="TDSSensor::getTDSText" name="TDSSensor::getTDSText">
+<area shape="rect" id="Node000001" title="Latest TDS as text." alt="" coords="5,57,179,85"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#ad66ecae96b09ca7cdefa4b6c5bc42883" title="Latest TDS in ppm, limited to &#45;9999.99 .. 9999.99." alt="" coords="227,5,373,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,54,229,36,224,39,151,59"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="269,57,330,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,69,256,70,251,72,179,74"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a2390731a2d4a092d24abf8954f5fa35b" title="Converts total dissolved solids to text." alt="" coords="253,109,347,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="151,83,240,107,235,109,150,88"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="421,109,497,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="347,121,408,123,403,123,347,126"/>
+</map>

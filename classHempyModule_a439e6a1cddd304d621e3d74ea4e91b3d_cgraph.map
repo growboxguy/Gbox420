@@ -1,0 +1,13 @@
+<map id="HempyModule::refresh_FiveSec" name="HempyModule::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Reports every component and updates the response sent to the Main module." alt="" coords="5,24,176,68"/>
+<area shape="rect" id="Node000002" href="$classModule.html#ab66ea27e8ca0041539f6a563b455ab70" title="Calls report() on every subscribed component." alt="" coords="269,5,410,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,34,256,28,251,29,176,39"/>
+<area shape="rect" id="Node000006" href="$classHempyModule.html#ab3ad970864a457c1d4cc11ef7a28a310" title="Updates the status values in the responses sent to the Main module." alt="" coords="224,57,456,85"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="176,52,211,58,206,58,176,57"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2" title="Reports the current state." alt="" coords="504,5,631,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,17,491,19,486,19,411,22"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="679,5,779,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="632,17,667,19,661,19,632,22"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="827,5,919,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="779,17,814,19,808,19,779,22"/>
+</map>

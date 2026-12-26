@@ -1,0 +1,14 @@
+<map id="Sound_Web::refresh_Sec" name="Sound_Web::refresh_Sec">
+<area shape="rect" id="Node000001" title="Plays the queued sounds." alt="" coords="5,32,186,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#a3d1801fbd39c8b7dca1d87e6ae396f64" title="Plays the queued sounds." alt="" coords="234,32,379,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,43,221,45,215,46,187,48"/>
+<area shape="rect" id="Node000003" href="$classSound.html#a93a63a862c3aa1dd50acb0d8eaa61d6c" title="Plays the queued sounds and clears the request flags." alt="" coords="427,32,578,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,43,414,46,409,46,379,48"/>
+<area shape="rect" id="Node000004" href="$classSound.html#ab1fb7a2e72d848ca335b4721cd8540b7" title="Plays the falling two tone beep." alt="" coords="626,5,755,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="578,32,608,31,614,30,579,38"/>
+<area shape="rect" id="Node000006" href="$classSound.html#ac26eda99f623e5a839d1c408d8a591d9" title="Plays the rising two tone beep." alt="" coords="627,57,754,85"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="579,53,614,61,609,60,579,59"/>
+<area shape="rect" id="Node000005" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Plays a tone with the piezo buzzer." alt="" coords="803,32,902,60"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="755,27,790,35,784,35,755,32"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="754,59,785,56,790,56,755,64"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$structReservoirCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,84,208,112"/>
+<area shape="rect" id="Node000001" href="$structReservoirCommand.html" title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1)." alt="" coords="280,5,430,33"/>
+<area shape="poly" id="edge56_Node000000_Node000001" title=" " alt="" coords="160,76,255,43,300,32,296,35,256,48,162,81"/>
+<area shape="rect" id="Node000002" href="$structReservoirModuleCommand.html" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: ReservoirModuleCommand1)." alt="" coords="256,57,454,85"/>
+<area shape="poly" id="edge57_Node000000_Node000002" title=" " alt="" coords="223,83,258,81,253,83,224,88"/>
+<area shape="rect" id="Node000003" href="$structReservoirModuleResponse.html" title="Module&#45;level response (sequence ID: ReservoirModuleResponse1)." alt="" coords="258,109,452,137"/>
+<area shape="poly" id="edge58_Node000000_Node000003" title=" " alt="" coords="223,107,260,113,254,114,223,112"/>
+<area shape="rect" id="Node000004" href="$structReservoirResponse.html" title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1..." alt="" coords="282,161,428,189"/>
+<area shape="poly" id="edge59_Node000000_Node000004" title=" " alt="" coords="162,115,256,146,301,161,295,161,255,151,162,120"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Aeroponics::setDayMode" name="Aeroponics::setDayMode">
+<area shape="rect" id="Node000001" title="Switches between the day and night spray interval." alt="" coords="5,5,189,33"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a10de29c9e52761d8286562acc64b9735" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="237,5,406,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,17,223,19,218,19,189,22"/>
+</map>

@@ -1,0 +1,26 @@
+var Gbox420__Nano__Reservoir_8ino =
+[
+    [ "Wireless", "Gbox420__Nano__Reservoir_8ino.html#a1db8d74ea9b2f516fe15fb41da6a22cc", null ],
+    [ "setup", "Gbox420__Nano__Reservoir_8ino.html#a4fc01d736fe50cf5b977f755b675f11d", null ],
+    [ "InitializeWireless", "Gbox420__Nano__Reservoir_8ino.html#a95db03d1e7e16b28a065a97809c55551", null ],
+    [ "loop", "Gbox420__Nano__Reservoir_8ino.html#afe461d27b9c48d5921c00d521181f12f", null ],
+    [ "run1sec", "Gbox420__Nano__Reservoir_8ino.html#ad9eace513773bac642ba8ed639be71fe", null ],
+    [ "run5sec", "Gbox420__Nano__Reservoir_8ino.html#a128f3b85166f7f4a7591b5f0294af58b", null ],
+    [ "run1min", "Gbox420__Nano__Reservoir_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b", null ],
+    [ "getWirelessData", "Gbox420__Nano__Reservoir_8ino.html#a16c49958e5626b4e9844870a44edf469", null ],
+    [ "getWirelessStatus", "Gbox420__Nano__Reservoir_8ino.html#aefb388f6afb97c766f549d7c809c35f9", null ],
+    [ "updateTime", "Gbox420__Nano__Reservoir_8ino.html#a82a77128f231eac657525d7eb3014b01", null ],
+    [ "LongMessage", "Gbox420__Nano__Reservoir_8ino.html#ad60b6e9d831fa83acd3a31e6171d760f", null ],
+    [ "ShortMessage", "Gbox420__Nano__Reservoir_8ino.html#ac6cc713e349ef5024adc92bc2cd6fb5e", null ],
+    [ "ReceivedMessage", "Gbox420__Nano__Reservoir_8ino.html#a7cbfac79579ce89b420221323f1c6034", null ],
+    [ "ReceivedMessageTimestamp", "Gbox420__Nano__Reservoir_8ino.html#a3e5a5cf2070efebd3d4cbab076748f1a", null ],
+    [ "MinValidTime", "Gbox420__Nano__Reservoir_8ino.html#aad43b0363f1d191c880447840ddb13e8", null ],
+    [ "ArduinoSerial", "Gbox420__Nano__Reservoir_8ino.html#aaa89c80a04f1a6b0b5f2e425a9d045db", null ],
+    [ "ModuleSettings", "Gbox420__Nano__Reservoir_8ino.html#aa5d20d2c57bfa8a66c233eb21b7cdf6e", null ],
+    [ "Debug", "Gbox420__Nano__Reservoir_8ino.html#abd3c39b29d5b6b4bf8fcf5ab816dfc23", null ],
+    [ "Metric", "Gbox420__Nano__Reservoir_8ino.html#ad4bc476e1eec919c51a9701a18e72918", null ],
+    [ "ReservoirMod1", "Gbox420__Nano__Reservoir_8ino.html#a238068d6909c9b95a9ebe70c7a33131b", null ],
+    [ "OneSecThread", "Gbox420__Nano__Reservoir_8ino.html#a184af70ac302d450f1d7e93f0a3a20a3", null ],
+    [ "FiveSecThread", "Gbox420__Nano__Reservoir_8ino.html#a53a9d8bb350581bc4ffb215418731b79", null ],
+    [ "MinuteThread", "Gbox420__Nano__Reservoir_8ino.html#a2ddf18e39c01b0be11987f5625da3a48", null ]
+];

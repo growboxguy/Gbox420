@@ -1,0 +1,8 @@
+<map id="PressurePump::stopPump" name="PressurePump::stopPump">
+<area shape="rect" id="Node000001" title="Turn the pump OFF: blows off the pressure and closes the bypass." alt="" coords="5,44,193,72"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="246,5,436,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,41,238,35,233,37,191,46"/>
+<area shape="rect" id="Node000003" href="$classPressurePump.html#ab130a8634bac5f6a1e5010a8be0da009" title="Refreshes the current state and checks its timer." alt="" coords="241,81,442,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,70,235,78,230,79,193,75"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="300,80,293,72,299,63,315,57,341,55,370,57,387,66,381,66,368,62,341,60,316,62,302,67,299,72,305,82"/>
+</map>

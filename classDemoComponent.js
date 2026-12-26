@@ -1,0 +1,25 @@
+var classDemoComponent =
+[
+    [ "DemoComponent", "classDemoComponent.html#a51dea2b8c5b83712b2eef40b9343f922", null ],
+    [ "report", "classDemoComponent.html#a6e61240c8e9d2a3402855f1460bce3e6", null ],
+    [ "refresh_Sec", "classDemoComponent.html#af42f56e32a7dc46c0e67f2fa133b23e4", null ],
+    [ "refresh_FiveSec", "classDemoComponent.html#af7f4f559987935db066ad92265dc86e5", null ],
+    [ "setBoolValue", "classDemoComponent.html#ac1c72cca02cf4de55cc490581dd00ce1", null ],
+    [ "setIntValue", "classDemoComponent.html#a19ebec66a7e32b1a3ad78a2c14b82798", null ],
+    [ "setFloatValue", "classDemoComponent.html#a105e9b3e1a7865b85d8accae655dc01f", null ],
+    [ "playTestSound", "classDemoComponent.html#abc03326c83ed998b8341d5a6c75053e6", null ],
+    [ "getBoolValue", "classDemoComponent.html#a717f5d18214ead2c4114842f36ed8e07", null ],
+    [ "getIntValue", "classDemoComponent.html#ae3faa2a6fcdddd9000542e280e192d7c", null ],
+    [ "getFloatValue", "classDemoComponent.html#af33b3c205d6c98b6c63fa638ed533ae9", null ],
+    [ "getBoolValueText", "classDemoComponent.html#ac8e3827292fb1a9c1840834571f39755", null ],
+    [ "getIntValueText", "classDemoComponent.html#a1625dbd5b69b8386f10aaf23a0507317", null ],
+    [ "getFloatValueText", "classDemoComponent.html#a7394211c2b90014da7aa2e196aa0a9be", null ],
+    [ "getCpuTemperature", "classDemoComponent.html#ad876f4e365950b8e8242067823387135", null ],
+    [ "getUptime", "classDemoComponent.html#aa2bcbea220b0734dd3a97d09bb10bf0e", null ],
+    [ "playSound", "classDemoComponent.html#a61555b7f29a11fa2bb490b4e120f8e94", null ],
+    [ "Parent", "classDemoComponent.html#a810ac0eb829b6d779d602df4aa175569", null ],
+    [ "BoolValue", "classDemoComponent.html#afaf5a83e538f9eb98f5d38dbd1f2f02c", null ],
+    [ "IntValue", "classDemoComponent.html#a1559ee957bbbe8750ee85d40d3b05b0b", null ],
+    [ "FloatValue", "classDemoComponent.html#a7fa2b2947ecbc730005f097cc9357f2b", null ],
+    [ "StartTime", "classDemoComponent.html#a941899b12756b378bf817258e4030d28", null ]
+];

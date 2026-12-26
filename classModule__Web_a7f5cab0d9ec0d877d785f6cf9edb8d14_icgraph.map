@@ -1,0 +1,5 @@
+<map id="Module_Web::commandEventTrigger" name="Module_Web::commandEventTrigger">
+<area shape="rect" id="Node000001" title="Dispatches an incoming command to the subscribed components." alt="" coords="307,5,521,50"/>
+<area shape="rect" id="Node000002" href="$classDemoModule__Web.html#a74b10f324af5dac7e1589b6ef4743e3d" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,14,259,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="288,28,259,30,259,25,294,28"/>
+</map>

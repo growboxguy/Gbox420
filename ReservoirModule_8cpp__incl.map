@@ -1,0 +1,67 @@
+<map id="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.cpp" name="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.cpp">
+<area shape="rect" id="Node000001" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="519,5,763,50"/>
+<area shape="rect" id="Node000002" href="$ReservoirModule_8h.html" title="Module for monitoring a nutrient reservoir." alt="" coords="5,174,149,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="563,53,140,171,137,167,564,48"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Nano__Reservoir_2src_2Components_2DHTSensor_8h.html" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="837,174,1040,201"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="682,48,903,165,898,167,681,53"/>
+<area shape="rect" id="Node000015" href="$Gbox420__Nano__Reservoir_2src_2Components_2Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="389,174,560,201"/>
+<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="587,52,554,73,522,100,500,129,486,161,481,158,496,127,518,96,551,69,591,49"/>
+<area shape="rect" id="Node000016" href="$PHSensor_8h.html" title="pH sensor with an analog output" alt="" coords="173,174,365,201"/>
+<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="588,53,315,170,312,165,592,48"/>
+<area shape="rect" id="Node000017" href="$TDSSensor_8h.html" title="TDS (total dissolved solids) sensor with an analog output." alt="" coords="925,98,1125,126"/>
+<area shape="poly" id="edge30_Node000001_Node000017" title=" " alt="" coords="743,48,951,93,946,95,743,53"/>
+<area shape="rect" id="Node000018" href="$WaterTempSensor_8h.html" title="Waterproof temperature sensor (DS18B20)." alt="" coords="1114,174,1264,201"/>
+<area shape="poly" id="edge38_Node000001_Node000018" title=" " alt="" coords="763,31,867,39,976,51,1072,70,1110,82,1138,96,1154,109,1166,125,1183,160,1178,159,1162,128,1150,113,1136,100,1108,87,1071,75,975,56,867,44,764,37"/>
+<area shape="rect" id="Node000021" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="531,98,751,126"/>
+<area shape="poly" id="edge39_Node000001_Node000021" title=" " alt="" coords="642,48,643,83,639,81,640,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="165,249,232,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="98,199,166,240,162,242,99,204"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="402,334,616,361"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="84,199,113,238,132,258,154,275,210,301,270,320,330,332,389,341,384,343,329,337,268,325,208,306,152,279,129,262,109,241,84,204"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="407,249,611,277"/>
+<area shape="poly" id="edge16_Node000002_Node000011" title=" " alt="" coords="149,198,418,244,415,248,150,204"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Nano__Reservoir_2src_2WirelessCommands__Reservoir_8h.html" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="38,325,201,370"/>
+<area shape="poly" id="edge18_Node000002_Node000012" title=" " alt="" coords="81,199,113,310,107,310,80,204"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="530,569,613,597"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="539,359,577,380,620,409,661,446,679,468,693,492,697,505,695,518,681,538,657,555,629,568,627,563,655,550,678,535,690,516,691,506,688,494,674,471,657,450,617,413,574,384,538,364"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="161,493,246,521"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="486,364,243,488,241,484,481,360"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Nano__Reservoir_2Settings_8h.html" title="Default settings for each component within the Reservoir module, loaded when the Arduino starts." alt="" coords="270,493,380,521"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="496,361,353,485,350,481,491,362"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Reservoir_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="561,493,678,521"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="519,359,604,481,599,480,517,364"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Nano__Reservoir_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="448,418,543,445"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="509,360,502,404,498,401,505,364"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="370,519,518,565,513,565,369,524"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="613,520,590,558,587,554,609,523"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="504,443,561,556,555,554,501,448"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="445,446,262,494,261,489,450,444"/>
+<area shape="poly" id="edge15_Node000009_Node000007" title=" " alt="" coords="468,445,370,489,368,484,463,447"/>
+<area shape="poly" id="edge14_Node000009_Node000008" title=" " alt="" coords="518,443,587,485,582,485,517,448"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="404,493,486,521"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="489,444,464,482,461,478,484,447"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="510,275,511,319,507,317,508,280"/>
+<area shape="poly" id="edge19_Node000012_Node000006" title=" " alt="" coords="132,368,192,479,187,480,130,372"/>
+<area shape="poly" id="edge22_Node000013_Node000004" title=" " alt="" coords="900,203,560,330,558,325,905,201"/>
+<area shape="poly" id="edge23_Node000013_Node000011" title=" " alt="" coords="859,203,602,249,601,244,863,201"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="908,249,968,277"/>
+<area shape="poly" id="edge21_Node000013_Node000014" title=" " alt="" coords="940,200,941,235,936,232,937,204"/>
+<area shape="poly" id="edge25_Node000015_Node000004" title=" " alt="" coords="445,204,426,218,406,236,395,256,394,265,398,276,409,291,423,304,457,327,452,327,420,308,405,295,393,278,389,266,390,254,402,232,423,214,449,200"/>
+<area shape="poly" id="edge26_Node000015_Node000011" title=" " alt="" coords="481,199,499,236,494,235,480,204"/>
+<area shape="poly" id="edge28_Node000016_Node000004" title=" " alt="" coords="285,199,331,235,388,275,473,325,467,326,385,279,328,239,285,204"/>
+<area shape="poly" id="edge29_Node000016_Node000011" title=" " alt="" coords="312,199,454,243,449,246,312,205"/>
+<area shape="poly" id="edge31_Node000017_Node000004" title=" " alt="" coords="1035,123,1054,159,1058,181,1054,202,1042,230,1027,249,1008,264,982,279,919,301,829,318,632,340,631,335,828,312,918,295,980,275,1005,260,1023,245,1037,227,1049,201,1052,181,1049,161,1033,128"/>
+<area shape="poly" id="edge32_Node000017_Node000011" title=" " alt="" coords="968,127,901,149,826,176,801,190,775,204,691,230,609,249,607,243,689,225,773,199,799,185,824,171,900,144,973,125"/>
+<area shape="poly" id="edge33_Node000017_Node000018" title=" " alt="" coords="1054,124,1149,167,1143,167,1054,129"/>
+<area shape="poly" id="edge36_Node000018_Node000004" title=" " alt="" coords="1264,193,1324,204,1377,220,1396,231,1408,245,1410,261,1399,279,1384,289,1360,298,1289,313,1194,325,1082,334,842,344,632,348,632,343,842,339,1082,328,1193,320,1288,308,1358,293,1381,284,1395,275,1405,260,1403,247,1393,235,1375,225,1323,209,1264,199"/>
+<area shape="poly" id="edge37_Node000018_Node000011" title=" " alt="" coords="1112,198,626,252,625,247,1116,195"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="1115,249,1204,277"/>
+<area shape="poly" id="edge34_Node000018_Node000019" title=" " alt="" coords="1186,200,1172,237,1169,233,1182,204"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="1228,249,1384,277"/>
+<area shape="poly" id="edge35_Node000018_Node000020" title=" " alt="" coords="1210,199,1276,241,1270,241,1210,205"/>
+<area shape="poly" id="edge41_Node000021_Node000004" title=" " alt="" coords="644,124,649,155,648,195,642,238,625,278,597,308,563,329,560,324,593,304,620,276,637,237,643,194,643,156,642,129"/>
+<area shape="poly" id="edge42_Node000021_Node000011" title=" " alt="" coords="634,124,574,203,536,241,533,237,570,200,630,128"/>
+<area shape="poly" id="edge43_Node000021_Node000015" title=" " alt="" coords="609,128,519,169,517,165,613,125"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="686,174,762,201"/>
+<area shape="poly" id="edge40_Node000021_Node000022" title=" " alt="" coords="656,124,700,163,695,163,655,129"/>
+</map>

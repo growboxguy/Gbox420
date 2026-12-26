@@ -1,0 +1,9 @@
+<map id="ReservoirModule::logCommand" name="ReservoirModule::logCommand">
+<area shape="rect" id="Node000001" title="Logs the content of a reservoir command to the serial output." alt="" coords="5,32,232,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="280,5,379,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,29,267,27,261,28,232,34"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="299,57,360,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="232,57,286,66,281,66,232,62"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="427,5,519,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,17,414,19,409,19,380,22"/>
+</map>

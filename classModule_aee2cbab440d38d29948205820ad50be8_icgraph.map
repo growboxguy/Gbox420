@@ -1,0 +1,15 @@
+<map id="Module::addToReportQueue" name="Module::addToReportQueue">
+<area shape="rect" id="Node000001" title="Subscribes a component to report() calls." alt="" coords="554,109,754,137"/>
+<area shape="rect" id="Node000002" href="$classDemoModule__Web.html#a722b5a89f42f13d69240ff3629b87a7d" title="Constructor: creates the components and subscribes to queues." alt="" coords="233,5,506,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="615,101,565,74,505,48,463,36,463,31,507,43,567,70,620,101"/>
+<area shape="rect" id="Node000003" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="283,57,456,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="557,106,449,88,449,83,562,106"/>
+<area shape="rect" id="Node000004" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="275,109,464,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="536,124,465,126,464,121,541,123"/>
+<area shape="rect" id="Node000005" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="254,161,485,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="562,140,450,163,449,158,557,141"/>
+<area shape="rect" id="Node000006" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="315,213,424,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="620,145,567,177,507,203,465,215,425,223,424,218,464,210,505,198,565,172,615,146"/>
+<area shape="rect" id="Node000007" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,213,185,241"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="296,227,185,230,185,225,302,227"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Settings::PressureSensorSettings" name="Settings::PressureSensorSettings">
+<area shape="rect" id="Node000001" title="PressureSensor default settings." alt="" coords="5,173,177,262"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="27,5,67,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,75,46,112,52,148,55,157,49,157,47,150,40,113,43,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,5,164,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,76,109,157,104,155,126,79"/>
+</map>

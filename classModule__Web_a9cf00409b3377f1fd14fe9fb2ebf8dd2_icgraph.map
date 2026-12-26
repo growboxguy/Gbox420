@@ -1,0 +1,7 @@
+<map id="Module_Web::Module_Web" name="Module_Web::Module_Web">
+<area shape="rect" id="Node000001" title="Constructor." alt="" coords="327,32,522,60"/>
+<area shape="rect" id="Node000002" href="$classDemoModule__Web.html#a722b5a89f42f13d69240ff3629b87a7d" title="Constructor: creates the components and subscribes to queues." alt="" coords="5,5,279,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="309,35,279,35,279,29,314,35"/>
+<area shape="rect" id="Node000003" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="47,57,237,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,56,237,65,237,60,314,56"/>
+</map>

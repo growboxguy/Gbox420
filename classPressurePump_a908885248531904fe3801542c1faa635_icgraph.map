@@ -1,0 +1,5 @@
+<map id="PressurePump::getTimeOutText" name="PressurePump::getTimeOutText">
+<area shape="rect" id="Node000001" title="Returns the pump timeout as text." alt="" coords="215,5,441,33"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a19ae1d068e5b16c4fc0a5f73cfb1baa9" title="Log the state, the timeout and the priming time in JSON format." alt="" coords="5,5,167,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,19,167,22,167,17,202,19"/>
+</map>

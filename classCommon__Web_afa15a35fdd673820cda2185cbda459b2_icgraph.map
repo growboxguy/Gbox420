@@ -1,0 +1,7 @@
+<map id="Common_Web::commandEvent" name="Common_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Called when an external command arrives from ESPHome." alt="" coords="569,14,794,42"/>
+<area shape="rect" id="Node000002" href="$classModule__Web.html#a7f5cab0d9ec0d877d785f6cf9edb8d14" title="Dispatches an incoming command to the subscribed components." alt="" coords="307,5,521,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="551,28,522,30,522,25,556,28"/>
+<area shape="rect" id="Node000003" href="$classDemoModule__Web.html#a74b10f324af5dac7e1589b6ef4743e3d" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,14,259,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,28,259,30,259,25,294,28"/>
+</map>

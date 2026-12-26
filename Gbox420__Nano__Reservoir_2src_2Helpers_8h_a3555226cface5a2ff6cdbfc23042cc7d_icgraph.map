@@ -1,0 +1,22 @@
+<map id="toText_second" name="toText_second">
+<area shape="rect" id="Node000001" title="Converts seconds to text." alt="" coords="489,134,603,162"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ae8cb8f09874695e3853e3d341537ec46" title="Returns the drain wait time as text." alt="" coords="225,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,123,483,94,440,65,415,53,415,48,442,60,486,90,524,124"/>
+<area shape="rect" id="Node000004" href="$classAeroponics.html#adb74eeda181b55682f70b87bd16030fc" title="Returns the spray time as text." alt="" coords="225,74,430,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="488,129,440,116,398,105,398,99,442,110,493,128"/>
+<area shape="rect" id="Node000006" href="$classPressurePump.html#ad40df00cf3061dd56479286e685c750e" title="Returns the priming time as text." alt="" coords="231,125,424,170"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="471,148,425,150,425,145,476,147"/>
+<area shape="rect" id="Node000008" href="$classPressurePump.html#a908885248531904fe3801542c1faa635" title="Returns the pump timeout as text." alt="" coords="215,194,441,222"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="493,166,442,185,399,196,397,191,440,180,488,168"/>
+<area shape="rect" id="Node000009" href="$classWaterPump.html#a464f06dd02bc60c9842955de48b7d844" title="Returns the pump timeout as text." alt="" coords="224,246,432,274"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="524,172,487,206,442,235,410,248,409,243,440,231,484,202,519,174"/>
+<area shape="rect" id="Node000003" href="$classHempyBucket.html#ae93f986ff25e200c0a0aa56819ded8e3" title="Log the state, weights and settings in JSON format." alt="" coords="6,14,166,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,29,167,30,165,25,212,26"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="16,74,156,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="207,89,157,90,156,85,212,86"/>
+<area shape="rect" id="Node000007" href="$classPressurePump.html#a19ae1d068e5b16c4fc0a5f73cfb1baa9" title="Log the state, the timeout and the priming time in JSON format." alt="" coords="5,163,167,191"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="213,162,168,170,166,165,218,160"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="197,192,167,190,167,185,202,191"/>
+<area shape="rect" id="Node000010" href="$classWaterPump.html#a31f53b79d9cda67f647fca80d3b467f2" title="Logs the state and the timeout in JSON format." alt="" coords="14,246,158,274"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="206,260,158,262,158,257,211,259"/>
+</map>

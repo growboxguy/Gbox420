@@ -1,0 +1,5 @@
+<map id="Gbox420_Nano_Reservoir/src/WirelessCommands_Reservoir.h" name="Gbox420_Nano_Reservoir/src/WirelessCommands_Reservoir.h">
+<area shape="rect" id="Node000001" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="5,5,195,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="57,115,143,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,65,102,100,98,98,98,69"/>
+</map>

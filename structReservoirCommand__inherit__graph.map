@@ -1,0 +1,6 @@
+<map id="ReservoirCommand" name="ReservoirCommand">
+<area shape="rect" id="Node000001" title="Command package of the reservoir: scale tare requests (sequence ID: ReservoirCommand1)." alt="" coords="31,148,197,265"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,5,223,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,113,108,149,103,148,104,117"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="124,113,126,149,121,148,122,117"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Switch::getStateText" name="Switch::getStateText">
+<area shape="rect" id="Node000001" title="Text representation of the current state." alt="" coords="165,5,319,33"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#ac4af306a3e45682a2a6d9db8ebd242bb" title="Log the state of the switch in JSON format." alt="" coords="5,5,117,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,19,117,22,117,17,152,19"/>
+</map>

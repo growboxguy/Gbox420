@@ -1,0 +1,27 @@
+<map id="WaterPump::refresh_Sec" name="WaterPump::refresh_Sec">
+<area shape="rect" id="Node000001" title="Checks the pump runtime and applies the requested start / stop / disable." alt="" coords="5,133,186,161"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a95644a76e18a9449d48d7a955de27b42" title="Disable the pump: it will not start until it is re&#45;enabled." alt="" coords="234,5,422,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,131,162,88,196,64,232,43,252,37,248,40,235,48,199,69,165,92,114,135"/>
+<area shape="rect" id="Node000004" href="$classWaterPump.html#ad49490d14ff72071df88dc177ff0b3c6" title="Refreshes the current state (checks the timeout)." alt="" coords="470,108,653,136"/>
+<area shape="poly" id="edge16_Node000001_Node000004" title=" " alt="" coords="186,140,456,125,453,130,187,145"/>
+<area shape="rect" id="Node000005" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="488,172,636,200"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="126,159,177,179,234,195,295,202,358,204,475,199,469,200,358,209,295,208,233,200,175,184,126,164"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="512,248,611,276"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="121,159,173,185,234,210,303,228,374,241,499,258,494,258,373,246,302,233,233,215,171,190,121,164"/>
+<area shape="rect" id="Node000008" href="$classWaterPump.html#ac5ad910ece76068fcb0c321aabc19a6f" title="Turn the pump ON." alt="" coords="242,159,414,186"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="186,154,229,161,224,162,187,160"/>
+<area shape="rect" id="Node000009" href="$classWaterPump.html#a9adfab6b4c4d79acf84158d2f1ab4972" title="Turn the pump OFF." alt="" coords="243,57,412,85"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="139,130,271,88,267,92,142,135"/>
+<area shape="rect" id="Node000003" href="$classWaterPump.html#a589968a7c782b251b48c33cd1a494fb9" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="476,32,648,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,27,462,34,457,35,423,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="387,31,423,43,525,100,520,101,421,48,387,36"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="529,107,524,99,528,90,541,83,562,81,584,84,597,93,592,92,582,89,562,87,543,89,532,93,530,99,534,108"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="701,248,794,276"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="612,259,689,262,683,262,612,264"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="344,156,397,114,432,91,469,70,489,64,484,66,471,75,435,95,400,118,347,161"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="394,156,482,139,477,140,395,161"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="414,175,475,180,469,181,414,180"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="367,184,512,242,506,242,366,189"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="412,59,463,56,458,58,413,65"/>
+<area shape="poly" id="edge15_Node000009_Node000004" title=" " alt="" coords="395,83,483,104,477,105,395,88"/>
+</map>

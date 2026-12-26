@@ -1,0 +1,12 @@
+<map id="ReservoirModule_Web::updateCommands" name="ReservoirModule_Web::updateCommands">
+<area shape="rect" id="Node000001" title="Updates the content of the module command sent to the module: time and logging settings." alt="" coords="442,65,608,110"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#aa70ca0267fa285d53e77f802a0af30b2" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="220,5,394,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,61,391,53,391,48,430,61"/>
+<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#a0ad6193d2a5b56d8dd9de47e48bdf11e" title="Starts a message exchange if one was requested." alt="" coords="5,65,172,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="426,90,172,90,172,85,428,85"/>
+<area shape="rect" id="Node000004" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="224,125,390,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="430,114,391,127,390,122,424,115"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="206,121,172,113,172,108,211,120"/>
+<area shape="rect" id="Node000005" href="$classReservoirModule__Web.html#aa432bffa00b00d841042dccf264fa3d9" title="Starts a message exchange with the module." alt="" coords="5,135,172,179"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="206,152,172,156,172,151,211,152"/>
+</map>

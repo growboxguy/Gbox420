@@ -1,0 +1,11 @@
+<map id="PowerSensorV3" name="PowerSensorV3">
+<area shape="rect" id="Node000001" title="PZEM004T V3.0 AC power meter on a hardware serial port." alt="" coords="191,944,355,1329"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,759"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,744,227,944,222,944,173,749"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,75,103,134,98,134,101,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="195,419,350,491"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,489,275,927,270,926,271,493"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="381,419,420,491"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="403,488,408,568,406,676,396,798,387,860,374,920,363,958,358,955,369,919,382,859,391,797,401,676,402,568,402,493"/>
+</map>
