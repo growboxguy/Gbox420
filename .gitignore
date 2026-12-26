@@ -4,3 +4,4 @@ c_cpp_properties.json
 build/
 .vscode/
 ESPHome/components/hempy/__pycache__/
+Gbox420_Mega_Main_ESPHome/ESPHome_MainESP_BrokenSerialRX.yaml

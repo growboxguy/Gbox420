@@ -60,7 +60,7 @@
 # - This device acts as a bridge between Arduino Mega and Home Assistant
 # - It forwards plain-text messages and JSON reports via HA events
 # - Time synchronization is handled automatically
-# - Static IP is set to 192.168.9.40 (adjust as needed)
+# - DHCP is used by default; a static IP example is commented out below
 # =============================================================================
 
 esphome:
@@ -140,10 +140,11 @@ wifi:
   fast_connect: true
   reboot_timeout: 30min
   min_auth_mode: WPA2
-  manual_ip:
-    static_ip: 192.168.9.40
-    gateway: 192.168.9.1
-    subnet: 255.255.255.0
+  # DHCP is used by default. To use a static IP, uncomment and adjust:
+  # manual_ip:
+  #   static_ip: 192.168.9.40
+  #   gateway: 192.168.9.1
+  #   subnet: 255.255.255.0
 
 globals:
   # All plain-text messages received from Arduino.
