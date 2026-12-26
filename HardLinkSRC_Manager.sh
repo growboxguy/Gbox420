@@ -60,6 +60,7 @@ links_Gbox420_Mega_Main_ESPHome() {
   link_hcpp Modules_Web/AeroModule_Web
   link_hcpp Modules_Web/HempyModule_Web
   link_hcpp Modules_Web/ReservoirModule_Web
+  link_hcpp Modules_Web/DemoModule_Web
 
   link_same Components_Web/420Common_Web.h
   link_hcpp Components_Web/AirPump_Web
@@ -67,11 +68,13 @@ links_Gbox420_Mega_Main_ESPHome() {
   #link_hcpp Components_Web/Fan_PWM_Web
   link_hcpp Components_Web/Lights_Web
   link_hcpp Components_Web/Sound_Web
+  link_hcpp Components_Web/DemoComponent_Web
 
   link_hcpp Components/420Common
   link_hcpp Components/420Module
   link_hcpp Components/AirPump
   link_hcpp Components/DHTSensor
+  link_hcpp Components/DemoComponent
   link_hcpp Components/Fan
   link_hcpp Components/Lights
   link_hcpp Components/LightSensor

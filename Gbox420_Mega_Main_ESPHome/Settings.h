@@ -19,7 +19,7 @@
  * \brief Version of the settings layout stored in the EEPROM
  * \details Increment this after changing the SAVED TO EEPROM section (the Settings struct) to force overwriting the stored settings in the Arduino's EEPROM.
  */
-static const uint8_t Version = 2;
+static const uint8_t Version = 1;
 
 // NOT SAVED TO EEPROM
 

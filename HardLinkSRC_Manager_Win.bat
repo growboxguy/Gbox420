@@ -115,17 +115,20 @@ call :link_hcpp Modules_Web\MainModule_Web
 call :link_hcpp Modules_Web\AeroModule_Web
 call :link_hcpp Modules_Web\HempyModule_Web
 call :link_hcpp Modules_Web\ReservoirModule_Web
+call :link_hcpp Modules_Web\DemoModule_Web
 
 call :link_same Components_Web\420Common_Web.h
 call :link_hcpp Components_Web\AirPump_Web
 call :link_hcpp Components_Web\Fan_Web
 call :link_hcpp Components_Web\Lights_Web
 call :link_hcpp Components_Web\Sound_Web
+call :link_hcpp Components_Web\DemoComponent_Web
 
 call :link_hcpp Components\420Common
 call :link_hcpp Components\420Module
 call :link_hcpp Components\AirPump
 call :link_hcpp Components\DHTSensor
+call :link_hcpp Components\DemoComponent
 call :link_hcpp Components\Fan
 call :link_hcpp Components\Lights
 call :link_hcpp Components\LightSensor
