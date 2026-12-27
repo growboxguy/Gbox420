@@ -7,7 +7,6 @@
 #
 # Modules covered:
 #   - Main module (Mega)
-#   - Demo module (Mega) - for testing and development
 #   - Aeroponics module (Nano)
 #   - Hempy module (Nano)
 #   - Reservoir module (Nano)
@@ -86,20 +85,6 @@ CMD:Lt1_DD:10               # Set dimming duration to 10 minutes
 CMD:Sound1_E                # Toggle sound on/off (no value = toggle)
 CMD:Sound1_E:1              # Sound ON
 CMD:Sound1_E:0              # Sound OFF
-
-# --- DEMO MODULE COMMANDS (prefix: Demo1_) ---
-CMD:Demo1_D                 # Toggle Debug mode on/off
-CMD:Demo1_U                 # Toggle Metric/Imperial units
-CMD:Demo1_R                 # Report everything now
-
-# --- DEMO COMPONENT COMMANDS (prefix: DemoComp1_) ---
-CMD:DemoComp1_B             # Toggle boolean value (no value = toggle)
-CMD:DemoComp1_B:1           # Set boolean to true
-CMD:DemoComp1_B:0           # Set boolean to false
-CMD:DemoComp1_I:42          # Set integer value to 42
-CMD:DemoComp1_F:3.14        # Set float value to 3.14
-CMD:DemoComp1_S             # Play test sound
-CMD:DemoComp1_R             # Report state now
 
 # --- AEROPONICS MODULE COMMANDS (prefix: Aero1_) ---
 # Spray control
@@ -218,23 +203,6 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   R = Free RAM in bytes
 
 {"Main1":{"M":"1","D":"1","T":"2026/12/24-16:20:00","R":"2048"}}
-
-# --- DEMO MODULE ---
-# {"Demo1":{"M":"1","D":"0"}}
-#   M = Metric (1=metric, 0=imperial)
-#   D = Debug (1=on, 0=off)
-
-{"Demo1":{"M":"1","D":"0"}}
-
-# --- DEMO COMPONENT ---
-# {"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}
-#   B = Boolean value (0=false, 1=true)
-#   I = Integer value
-#   F = Float value
-#   T = Simulated CPU temperature (Celsius)
-#   U = Uptime in seconds
-
-{"DemoComp1":{"B":"0","I":"42","F":"3.14","T":"25.50","U":"123"}}
 
 # --- FANS ---
 # {"FanI":{"S":"2"}}
