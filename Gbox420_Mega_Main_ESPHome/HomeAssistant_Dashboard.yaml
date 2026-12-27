@@ -130,7 +130,6 @@ decluttering_templates:
       type: vertical-stack
       cards:
         - type: entities
-          title: '[[title]]'
           show_header_toggle: false
           state_color: true
           entities:
@@ -141,12 +140,12 @@ decluttering_templates:
               icon: mdi:bucket
               show_state: false
               entities:
+                - entity: sensor.gbox420_bucket[[bucket]]_lastwatered
+                  name: Last Watered
                 - entity: sensor.gbox420_bucket[[bucket]]_state
                   name: State
                 - entity: sensor.gbox420_bucket[[bucket]]_pumpstate
                   name: Pump
-                - entity: sensor.gbox420_bucket[[bucket]]_weight
-                  name: Weight
                 - icon: mdi:scale
                   name: Tare
                   tap_action:
@@ -168,17 +167,21 @@ decluttering_templates:
               card_mod:
                 style:
                   hui-generic-entity-row $: |
+                    state-badge { display: none; }
                     .info { display: none; }
                   .: |
                     div.entities-row {
                       justify-content: flex-start !important;
                       width: 100%;
                     }
+                    div.entities-row div.entity {
+                      margin-right: 15px;
+                    }
                     div.entities-row div.entity:nth-child(4) {
                       margin-left: auto;
                     }
-                    div.entities-row div.entity {
-                      margin-right: 15px;
+                    div.entities-row div.entity:last-child {
+                      margin-right: 4px;
                     }
               entities:
                 - type: button
@@ -208,8 +211,8 @@ decluttering_templates:
                     data:
                       command: Hemp1_B[[bucket]]Dis
                       data: ''
-                - entity: sensor.gbox420_bucket[[bucket]]_lastwatered
-                  name: Last Watered
+                - entity: sensor.gbox420_bucket[[bucket]]_weight
+                  name: Weight
                 - entity: sensor.gbox420_bucket[[bucket]]_dryweight
                   name: Dry
                 - entity: sensor.gbox420_bucket[[bucket]]_wetweight
@@ -321,9 +324,9 @@ decluttering_templates:
                 padding-bottom: 8px;
               }
 views:
-  - path: HomeAssistant
-    title: Home Assistant
-    icon: mdi:home-assistant
+  - path: Gbox420
+    title: Gbox420
+    icon: mdi:cannabis
     badges: []
     cards:
       - type: custom:stack-in-card
@@ -850,15 +853,21 @@ views:
                 card_mod:
                   style:
                     hui-generic-entity-row $: |
+                      state-badge { display: none; }
                       .info { display: none; }
                     .: |
-                      div.entities-row { 
+                      div.entities-row {
                         justify-content: flex-start !important;
                         width: 100%;
-                      } div.entities-row div.entity:nth-child(4) {
-                        margin-left: auto;
-                      } div.entities-row div.entity {
+                      }
+                      div.entities-row div.entity {
                         margin-right: 15px;
+                      }
+                      div.entities-row div.entity:nth-child(4) {
+                        margin-left: auto;
+                      }
+                      div.entities-row div.entity:last-child {
+                        margin-right: 4px;
                       }
                 entities:
                   - type: button
