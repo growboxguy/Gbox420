@@ -64,14 +64,18 @@ All pins are defined in `Settings.h`. Relays are **active LOW**.
 ## Installation
 
 1. **ESP8266:** copy `ESPHome_MainESP.yaml` into ESPHome. Create these secrets: `mainesp_encryption_key`, `mainesp_wifi_ssid`, `mainesp_wifi_password`. Adjust the static IP block (or remove it) and flash.
-2. **Mega:** open `Gbox420_Mega_Main_ESPHome.ino`, board *Arduino Mega or Mega 2560* (`arduino:avr:mega:cpu=atmega2560`). Libraries (pinned in `sketch.yaml`):
-   * RF24 1.4.10
-   * ArduinoThread 2.1.1
-   * Time 1.6.1
-   * DHT sensor library 1.4.6
-   * Adafruit Unified Sensor 1.1.15
-   * Bonezegei_PZEM004T 1.0.0
+2. **Mega:** open `Gbox420_Mega_Main_ESPHome.ino`, board *Arduino Mega or Mega 2560* (`arduino:avr:mega:cpu=atmega2560`). Libraries (the optional pinned profile is in `sketch.yaml`; the build scripts use the latest):
+   * RF24
+   * ArduinoThread
+   * Time
+   * DHT sensor library
+   * Adafruit Unified Sensor
+   * Bonezegei_PZEM004T
 3. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml` and add `template: !include configuration_gbox420_main.yaml`. Import `HomeAssistant_Dashboard.yaml` as a dashboard. It needs these HACS cards: multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod.
+
+### Build scripts
+
+From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Mega_Main_ESPHome` or `./build.sh Gbox420_Mega_Main_ESPHome`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](../README.md) for CLI, library, and `arduino:avr` core setup.
 
 ## Startup sequence
 

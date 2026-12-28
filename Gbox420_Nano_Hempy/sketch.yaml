@@ -12,9 +12,10 @@ profiles:
     platforms:
       - platform: "arduino:avr"
     libraries:
-      - "RF24 (1.4.10)"
+      - "RF24 (1.6.2)"
       - "ArduinoThread (2.1.1)"
       - "Time (1.6.1)"
-      - "HX711 Arduino Library (0.7.5)"
+      - "HX711 (0.7.0)"
     protocol: "serial"
-default_profile: Gbox420_Hempy
+default_fqbn: "arduino:avr:nano:cpu=atmega328"
+default_protocol: "serial"

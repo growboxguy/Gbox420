@@ -42,15 +42,19 @@ The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSO
 
 ## Installation
 
-Board: *Arduino Nano*, processor ATmega328P (`arduino:avr:nano:cpu=atmega328`). Boards with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (pinned in `sketch.yaml`):
+Board: *Arduino Nano*, processor ATmega328P (`arduino:avr:nano:cpu=atmega328`). Boards with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (the optional pinned profile is in `sketch.yaml`; the build scripts use the latest):
 
-* RF24 1.4.10
-* ArduinoThread 2.1.1
-* Time 1.6.1
-* HX711 Arduino Library 0.7.5
-* movingAvg 2.3.1
+* RF24
+* ArduinoThread
+* Time
+* HX711
+* movingAvg
 
 Open `Gbox420_Nano_Aero.ino` and upload. The serial monitor (115200 baud) shows the module log.
+
+### Build scripts
+
+From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Nano_Aero` or `./build.sh Gbox420_Nano_Aero`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](../README.md) for CLI, library, and `arduino:avr` core setup.
 
 ## How the spraying works
 

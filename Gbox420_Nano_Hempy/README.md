@@ -36,14 +36,18 @@ The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSO
 
 ## Installation
 
-Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Clone Nanos with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (pinned in `sketch.yaml`):
+Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Clone Nanos with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (the optional pinned profile is in `sketch.yaml`; the build scripts use the latest):
 
-* RF24 1.4.10
-* ArduinoThread 2.1.1
-* Time 1.6.1
-* HX711 Arduino Library 0.7.5
+* RF24
+* ArduinoThread
+* Time
+* HX711
 
 Open `Gbox420_Nano_Hempy.ino` and upload. The serial monitor (115200 baud) shows the module log. Calibrate each scale and put the `Offset` and `Scale` values into `Settings.h` (the link is in the comment next to each sensor).
+
+### Build scripts
+
+From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Nano_Hempy` or `./build.sh Gbox420_Nano_Hempy`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](../README.md) for CLI, library, and `arduino:avr` core setup.
 
 ## Watering logic
 

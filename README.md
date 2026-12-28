@@ -239,18 +239,32 @@ src/Modules_Web/               Web modules with remote commands
 Test_Sketches/                 Calibration sketches (weight sensors..)
 ```
 
-Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (board and pinned libraries) and a `src` folder with the classes above.
+Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (board and optional pinned libraries) and a `src` folder with the classes above.
 
 ### Libraries
 
 | Module | Libraries |
 |---|---|
 | Main | RF24, ArduinoThread, Time, DHT sensor library, Adafruit Unified Sensor, Bonezegei_PZEM004T |
-| Aeroponics | RF24, ArduinoThread, Time, HX711 Arduino Library, movingAvg |
-| Hempy | RF24, ArduinoThread, Time, HX711 Arduino Library |
-| Reservoir | RF24, ArduinoThread, Time, HX711 Arduino Library, DHT sensor library, Adafruit Unified Sensor, OneWire, DallasTemperature |
+| Aeroponics | RF24, ArduinoThread, Time, HX711, movingAvg |
+| Hempy | RF24, ArduinoThread, Time, HX711 |
+| Reservoir | RF24, ArduinoThread, Time, HX711, DHT sensor library, Adafruit Unified Sensor, OneWire, DallasTemperature |
 
-The exact versions are pinned in each `sketch.yaml`.
+The default build scripts install the latest library versions and compile with each sketch's board FQBN. On Windows they use the bundled `libraries/arduino-cli.exe`, so a separate Arduino CLI installation is not required; otherwise they fall back to `arduino-cli` on `PATH`. The scripts automatically install the `arduino:avr` core if it is missing; `-SkipLibraryUpdate` only skips library updates, not core installation.
+
+```powershell
+.\build.ps1
+```
+
+Or on Linux/macOS:
+
+```bash
+./build.sh
+```
+
+Normal builds save firmware under `build/<project>/`. `-VerifyOnly` (or `--verify-only` for `build.sh`) compiles without saving firmware output and cannot be combined with `-Upload`.
+
+Pass a sketch name to build only that module, for example `.\build.ps1 -Sketch Gbox420_Nano_Aero`. Use `-SkipLibraryUpdate` (or `SKIP_LIBRARY_UPDATE=1` for `build.sh`) to reuse the currently installed libraries. Use `-Upload` to build all selected sketches first, then select a port interactively for each upload. The upload menu also includes `C) Cancel all uploads`, which stops the remaining uploads. The `sketch.yaml` profiles remain available for reproducible builds with their pinned versions.
 
 ## Code documentation
 

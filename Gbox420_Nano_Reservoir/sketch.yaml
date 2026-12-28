@@ -10,13 +10,14 @@ profiles:
     platforms:
       - platform: arduino:avr
     libraries:
-      - RF24 (1.4.10)
+      - RF24 (1.6.2)
       - ArduinoThread (2.1.1)
       - Time (1.6.1)
-      - HX711 Arduino Library (0.7.5)
-      - DHT sensor library (1.4.6)
-      - Adafruit Unified Sensor (1.1.15) # Required by the DHT sensor library
+      - HX711 (0.7.0)
+      - DHT sensor library (1.4.7)
+      - Adafruit Unified Sensor (1.2.0) # Required by the DHT sensor library
       - OneWire (2.3.8)
-      - DallasTemperature (3.9.0)
+      - DallasTemperature (4.1.0)
     protocol: serial
-default_profile: Gbox420_Reservoir
+default_fqbn: arduino:avr:nano:cpu=atmega328
+default_protocol: serial
