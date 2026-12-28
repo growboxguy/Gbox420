@@ -57,7 +57,7 @@ Open `Gbox420_Nano_Reservoir.ino` and upload. The serial monitor (115200 baud) s
 
 ### Build scripts
 
-From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Nano_Reservoir` or `./build.sh Gbox420_Nano_Reservoir`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](../README.md) for CLI, library, and `arduino:avr` core setup.
+From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Nano_Reservoir` or `./build.sh Gbox420_Nano_Reservoir`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](https://github.com/growboxguy/Gbox420/blob/master/README.md#build-and-upload) for CLI, library, and `arduino:avr` core setup.
 
 ## Measurements
 

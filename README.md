@@ -250,7 +250,11 @@ Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (boar
 | Hempy | RF24, ArduinoThread, Time, HX711 |
 | Reservoir | RF24, ArduinoThread, Time, HX711, DHT sensor library, Adafruit Unified Sensor, OneWire, DallasTemperature |
 
+### Build and upload
+
 The default build scripts install the latest library versions and compile with each sketch's board FQBN. On Windows they use the bundled `libraries/arduino-cli.exe`, so a separate Arduino CLI installation is not required; otherwise they fall back to `arduino-cli` on `PATH`. The scripts automatically install the `arduino:avr` core if it is missing; `-SkipLibraryUpdate` only skips library updates, not core installation.
+
+Build all sketches:
 
 ```powershell
 .\build.ps1
@@ -262,9 +266,30 @@ Or on Linux/macOS:
 ./build.sh
 ```
 
-Normal builds save firmware under `build/<project>/`. `-VerifyOnly` (or `--verify-only` for `build.sh`) compiles without saving firmware output and cannot be combined with `-Upload`.
+Normal builds save firmware under `build/<project>/`.
 
-Pass a sketch name to build only that module, for example `.\build.ps1 -Sketch Gbox420_Nano_Aero`. Use `-SkipLibraryUpdate` (or `SKIP_LIBRARY_UPDATE=1` for `build.sh`) to reuse the currently installed libraries. Use `-Upload` to build all selected sketches first, then select a port interactively for each upload. The upload menu also includes `C) Cancel all uploads`, which stops the remaining uploads. The `sketch.yaml` profiles remain available for reproducible builds with their pinned versions.
+#### Parameters
+
+| Parameter | PowerShell (`build.ps1`) | Bash (`build.sh`) | Description |
+|---|---|---|---|
+| Sketch selection | `-Sketch <name>` | `<name> ...` | Build only the selected sketch(es); the default is all four. |
+| Skip library updates | `-SkipLibraryUpdate` | `SKIP_LIBRARY_UPDATE=1` | Reuse installed libraries. The `arduino:avr` core is still installed if missing. |
+| Verify only | `-VerifyOnly` | `-VerifyOnly` or `--verify-only` | Compile without saving firmware output. Cannot be combined with `-Upload`. |
+| Upload | `-Upload` | `-Upload` | Build all selected sketches first, then select a port interactively for each upload. |
+
+For example:
+
+```powershell
+.\build.ps1 -Sketch Gbox420_Nano_Aero
+.\build.ps1 -Sketch Gbox420_Nano_Aero -Upload
+```
+
+```bash
+./build.sh Gbox420_Nano_Aero
+./build.sh Gbox420_Nano_Aero -Upload
+```
+
+During upload, the menu includes `C) Cancel all uploads`, which stops the remaining uploads. The `sketch.yaml` profiles remain available for reproducible builds with their pinned versions.
 
 ## Code documentation
 

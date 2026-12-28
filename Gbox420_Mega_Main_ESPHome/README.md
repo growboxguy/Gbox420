@@ -75,7 +75,7 @@ All pins are defined in `Settings.h`. Relays are **active LOW**.
 
 ### Build scripts
 
-From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Mega_Main_ESPHome` or `./build.sh Gbox420_Mega_Main_ESPHome`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](../README.md) for CLI, library, and `arduino:avr` core setup.
+From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Mega_Main_ESPHome` or `./build.sh Gbox420_Mega_Main_ESPHome`. Add `-Upload` to build all selected sketches first, then select each upload port interactively; `C) Cancel all uploads` stops the remaining uploads. See the [root README](https://github.com/growboxguy/Gbox420/blob/master/README.md#build-and-upload) for CLI, library, and `arduino:avr` core setup.
 
 ## Startup sequence
 
