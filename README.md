@@ -85,7 +85,7 @@ The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modul
 | Module | Based on | What it does | Placement |
 |---|---|---|---|
 | [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, two single-speed internal fans, a dual-speed exhaust fan and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and relays everything to Home Assistant | Outside the grow box |
-| Main module extension | Sensors on a UTP cable | Temperature, humidity and light sensors | Inside the grow box |
+| Main module extensions | Two UTP-cable extensions | One DHT + LightSensor per tent; DHT3 inside the Main module for external temperature/humidity | Inside the grow box and Main module |
 | [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, waste reservoir weight, and the air temperature and humidity around the reservoir | At the reservoir |
 | [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
 | [Aeroponics module](Gbox420_Nano_Aero/README.md) | Arduino Nano RF | Measures the tank pressure and controls the high pressure pump, bypass solenoid and spray solenoid | At the aeroponics tote |
@@ -97,19 +97,24 @@ Assembly guides: [Main](https://growboxguy.github.io/Gbox420/arduino/main-module
 ![Main module](https://lh3.googleusercontent.com/pw/ACtC-3f9mNWcEYjtU5f1tdHX-KMrAYjO2jOn3d1OxBzmNKc2Ks3GEG6k4sIKgxc0RuagOZo2bk1hZBxS4kohtNuJ7_UDDagushsACgsxv-13qPD7kYhtlzTT3KzXf8dS6np45RzBocGLAsESsg74DEi4yTlV=w1200-h801-no?authuser=0)
 ![Main module circuit](https://docs.google.com/drawings/d/e/2PACX-1vRC9YnKQyRT-BbdW2CJempLox1jY8OYQcGt8fqEfR0KcsUc03bmKwdV0i7CHmldAey-ZC_nQ66AJLzg/pub?w=1221&h=896)
 
-### Main module extension
+### Main module extensions
 
-Temperature, humidity and light sensors connected to the Main module via UTP cable. Placed inside the grow box. The current defaults provide flowering-tent sensors (`DHT1`, `Ls1`), vegetative-tent sensors (`DHT2`, `Ls2`), and an external temperature/humidity sensor (`DHT3`).
+Two UTP-cable-connected extensions are used, one for each tent. Each extension contains one DHT temperature/humidity sensor and one LightSensor:
 
-![Main module extension](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
+- **Flowering tent extension:** `DHT1` + `Ls1`
+- **Vegetative tent extension:** `DHT2` + `Ls2`
+
+A separate `DHT3` sensor is located inside the Main module to measure external temperature and humidity. It is not part of either UTP extension.
+
+![Main module sensor extensions](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
 
 | Sensor | Location | Pin(s) |
 |---|---|---|
-| `DHT1` | Flowering tent | DAT 3 |
-| `DHT2` | Vegetative tent | DAT 4 |
-| `DHT3` | External | DAT 5 |
-| `Ls1` (LightSensor1) | Flowering tent | D0 6, analog A0 |
-| `Ls2` (LightSensor2) | Vegetative tent | D0 7, analog A1 |
+| `DHT1` | Flowering tent UTP extension | DAT 3 |
+| `DHT2` | Vegetative tent UTP extension | DAT 4 |
+| `DHT3` | Inside the Main module (external) | DAT 5 |
+| `Ls1` (LightSensor1) | Flowering tent UTP extension | D0 6, analog A0 |
+| `Ls2` (LightSensor2) | Vegetative tent UTP extension | D0 7, analog A1 |
 
 > **LightSensor1 D0 was moved from port 4 to 6 (Arduino digital pin 6).** Port 4 is now assigned to DHT2.
 
