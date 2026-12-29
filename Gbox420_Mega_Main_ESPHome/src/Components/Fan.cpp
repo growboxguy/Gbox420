@@ -16,7 +16,8 @@ Fan::Fan(const __FlashStringHelper *Name, Module *Parent, Settings::FanSettings 
 {
   checkFanStatus(); // Set the levels before enabling the outputs, avoids a relay glitch
   pinMode(OnOffPin, OUTPUT);
-  pinMode(SpeedPin, OUTPUT);
+  if (SpeedPin != 0)
+    pinMode(SpeedPin, OUTPUT);
   Parent->addToReportQueue(this);
   Parent->addToRefreshQueue_Minute(this);
 }
@@ -35,7 +36,8 @@ void Fan::refresh_Minute()
 void Fan::checkFanStatus()
 {
   digitalWrite(OnOffPin, State ? LOW : HIGH); // LOW activates the relay
-  digitalWrite(SpeedPin, HighSpeed ? LOW : HIGH);
+  if (SpeedPin != 0)
+    digitalWrite(SpeedPin, HighSpeed ? LOW : HIGH);
 }
 
 void Fan::setSpeed(bool NewState, bool NewHighSpeed)
@@ -60,13 +62,16 @@ void Fan::SetLowSpeed()
 
 void Fan::SetHighSpeed()
 {
-  setSpeed(true, true);
+  // A single-speed fan has no speed relay; both L and H turn it on.
+  setSpeed(true, SpeedPin != 0);
 }
 
 uint8_t Fan::fanSpeed()
 {
   if (!State)
     return 0;
+  if (SpeedPin == 0)
+    return 1;
   return HighSpeed ? 2 : 1;
 }
 

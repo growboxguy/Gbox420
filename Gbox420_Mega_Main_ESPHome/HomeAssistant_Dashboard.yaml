@@ -736,7 +736,7 @@ views:
                     name: Internal
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_internal_fan
-                name: Internal Fan
+                name: Flowering Fan (Fan1)
                 state_header: State
                 entities:
                   - icon: mdi:fan-off
@@ -745,24 +745,37 @@ views:
                       action: perform-action
                       perform_action: esphome.mainesp_send_command
                       data:
-                        command: FanI_O
+                        command: Fan1_O
                         data: 'OFF'
-                  - icon: mdi:fan-speed-1
+                  - icon: mdi:fan
                     state_color: true
                     tap_action:
                       action: perform-action
                       perform_action: esphome.mainesp_send_command
                       data:
-                        command: FanI_L
-                        data: LOW
-                  - icon: mdi:fan-speed-2
+                        command: Fan1_L
+                        data: ON
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_internal_fan_2
+                name: Vegetative Fan (Fan2)
+                state_header: State
+                entities:
+                  - icon: mdi:fan-off
                     state_color: true
                     tap_action:
                       action: perform-action
                       perform_action: esphome.mainesp_send_command
                       data:
-                        command: FanI_H
-                        data: HIGH
+                        command: Fan2_O
+                        data: 'OFF'
+                  - icon: mdi:fan
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Fan2_L
+                        data: ON
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_exhaust_fan
                 name: Exhaust Fan

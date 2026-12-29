@@ -107,25 +107,46 @@ template:
               {% endif %}
             {% endif %}
 
-      # INTERNAL FAN
-      - name: "Gbox420 Internal Fan"
+      # FLOWERING TENT INTERNAL FAN (Fan1, single-speed)
+      # Keep the existing entity ID and unique ID for Fan1 to avoid breaking current dashboards.
+      - name: "Gbox420 Internal Fan 1"
         default_entity_id: sensor.gbox420_internal_fan
         unique_id: gbox420_internal_fan
         icon: mdi:fan
         state: >
           {% set j = trigger.event.data.raw_json %}
-          {% if 'FanI' in j %}
-            {% set speed = j['FanI'].get('S', 0) | int(0) %}
-            {{ {0: 'OFF', 1: 'LOW', 2: 'HIGH'}.get(speed, 'UNKNOWN') }}
+          {% if 'Fan1' in j %}
+            {% set speed = j['Fan1'].get('S', 0) | int(0) %}
+            {{ {0: 'OFF', 1: 'ON'}.get(speed, 'UNKNOWN') }}
           {% else %}
             {{ this.state }}
           {% endif %}
         attributes:
           value: >
             {% set j = trigger.event.data.raw_json %}
-            {{ j['FanI'].get('S', 0) | int(0) if 'FanI' in j else this.attributes.get('value') }}
+            {{ j['Fan1'].get('S', 0) | int(0) if 'Fan1' in j else this.attributes.get('value') }}
           timestamp: >
-            {{ now().isoformat() if 'FanI' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+            {{ now().isoformat() if 'Fan1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
+
+      # VEGETATIVE TENT INTERNAL FAN (Fan2, single-speed)
+      - name: "Gbox420 Internal Fan 2"
+        default_entity_id: sensor.gbox420_internal_fan_2
+        unique_id: gbox420_internal_fan_2
+        icon: mdi:fan
+        state: >
+          {% set j = trigger.event.data.raw_json %}
+          {% if 'Fan2' in j %}
+            {% set speed = j['Fan2'].get('S', 0) | int(0) %}
+            {{ {0: 'OFF', 1: 'ON'}.get(speed, 'UNKNOWN') }}
+          {% else %}
+            {{ this.state }}
+          {% endif %}
+        attributes:
+          value: >
+            {% set j = trigger.event.data.raw_json %}
+            {{ j['Fan2'].get('S', 0) | int(0) if 'Fan2' in j else this.attributes.get('value') }}
+          timestamp: >
+            {{ now().isoformat() if 'Fan2' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
 
       # EXTERNAL FAN
       - name: "Gbox420 Exhaust Fan"

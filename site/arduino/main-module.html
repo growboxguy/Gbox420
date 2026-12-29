@@ -245,16 +245,17 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         </h2>
         <p>
           Commands use <code>Name_Command</code> or <code>Name_Command:value</code>. Common examples include
-          <code>Lt1_B:75</code>, <code>FanI_H</code>, <code>Ap1_On</code>, <code>Hemp1_B1On</code>,
+          <code>Lt1_B:75</code>, <code>Fan1_L</code>, <code>FanE_H</code>, <code>Ap1_On</code>, <code>Hemp1_B1On</code>,
           <code>Aero1_SprayNow</code>, and <code>Res1_T</code>. The <a
             href="https://github.com/growboxguy/Gbox420/blob/master/Gbox420_Mega_Main_ESPHome/README.md#commands">Main
             module README</a> contains the complete command reference.
         </p>
         <p>
           Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>,
-          <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>,
-          <code>Aero1</code>, and <code>Res1</code>. The Home Assistant package in
-          <code>configuration_gbox420_main.yaml</code> turns these reports into sensors, numbers, switches, and buttons.
+          <code>Fan1</code>, <code>Fan2</code>, <code>FanE</code>, <code>DHT1</code>, <code>DHT2</code>, <code>DHT3</code>, <code>Ls1</code>,
+          <code>Ls2</code>, <code>Pow1</code>, <code>Hemp1_B1</code>, <code>Aero1</code>, and <code>Res1</code>.
+          The Home Assistant package in <code>configuration_gbox420_main.yaml</code> turns these reports into sensors,
+          numbers, switches, and buttons.
         </p>
         <p>See the <a href="data-exchange.html">data exchange reference</a> for the complete command, time, JSON, and
           wireless packet formats.</p>
@@ -762,20 +763,38 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         <h1>
           <a href="#light-sensor">
           </a>
-          Light sensor
+          Light sensors
         </h1>
         <p>
-          The LM393 light sensor used in this project has one digital and one analog output. The digital output signals
-          when the screw-adjustable light intensity is reached, sending HIGH if light is not detected and LOW if light
-          is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower value
-          means stronger light. To make more sense of the readings, the test sketch inverts them, making 0 the darkest
-          analog reading and 1023 the brightest.
+          The LM393 light sensors used in this project each have one digital and one analog output. The digital output
+          signals when the screw-adjustable light intensity is reached, sending HIGH if light is not detected and LOW if
+          light is detected. The analog output shows how intense the detected light is between 0 and 1023, where a lower
+          value means stronger light. To make more sense of the readings, the test sketch inverts them, making 0 the
+          darkest analog reading and 1023 the brightest.
         </p>
-        <p>
-          A0 pin: Arduino A0 (analog input)
-        </p>
-        <p>
-          D0 pin: Arduino 4 (digital input)
+        <table>
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th>Analog input</th>
+              <th>Digital input (D0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LightSensor1 (<code>Ls1</code>, flowering tent)</td>
+              <td>Arduino A0</td>
+              <td>Arduino 6</td>
+            </tr>
+            <tr>
+              <td>LightSensor2 (<code>Ls2</code>, vegetative tent)</td>
+              <td>Arduino A1</td>
+              <td>Arduino 7</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          LightSensor1 D0 was moved from port 4 to 6 (Arduino digital pin 6). Port 4 is now assigned to DHT2.
         </p>
         <p>
           VCC pin: Arduino 5V
@@ -1018,8 +1037,8 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           Avoid getting shocked, never work on the Arduino while the AC power cable is connected!
         </small>
         <p>
-          An 8-channel relay module is used to control AC power to LED drivers 1 and 2, a two-speed internal fan, a
-          two-speed exhaust fan, the reservoir air pump, and one other device of your choice. Multi-channel relays tend
+          An 8-channel relay module is used to control AC power to LED drivers 1 and 2, two single-speed internal fans,
+          a two-speed exhaust fan, the reservoir air pump, and one other device of your choice. Multi-channel relays tend
           to use negative logic, where HIGH = relay OFF and LOW = relay ON. You can find more details of how relays work
           at
           <a href="https://lastminuteengineers.com/two-channel-relay-module-arduino-tutorial/">
@@ -1071,10 +1090,10 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           In3 pin: Arduino 24 (digital output) - LED driver 2 On/Off (Optional)
         </p>
         <p>
-          In4 pin: Arduino 25 (digital output) - Internal fan On/Off
+          In4 pin: Arduino 25 (digital output) - Fan1 (flowering tent) On/Off, single-speed
         </p>
         <p>
-          In5 pin: Arduino 26 (digital output) - Internal fan Low(Default)/High speed
+          In5 pin: Arduino 26 (digital output) - Fan2 (vegetative tent) On/Off, single-speed
         </p>
         <p>
           In6 pin: Arduino 27 (digital output) - Exhaust fan On/Off
@@ -1154,12 +1173,39 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         <h1>
           <a href="#temp-and-humidity-sensor">
           </a>
-          Temp &amp; Humidity sensor
+          Temp &amp; Humidity sensors
         </h1>
         <p>
-          Temperature and humidity are monitored using a DHT22 sensor that communicates with the Arduino over a single
-          digital data line.
+          Temperature and humidity are monitored using DHT22 sensors that each communicate with the Arduino over a
+          single digital data line. The default assignments in <code>Settings.h</code> are:
         </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th>Location</th>
+              <th>DAT pin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>DHT1</code></td>
+              <td>Flowering tent</td>
+              <td>Arduino 3</td>
+            </tr>
+            <tr>
+              <td><code>DHT2</code></td>
+              <td>Vegetative tent</td>
+              <td>Arduino 4</td>
+            </tr>
+            <tr>
+              <td><code>DHT3</code></td>
+              <td>External</td>
+              <td>Arduino 5</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>All three sensors default to DHT22 (type 22); the type can be changed in <code>Settings.h</code>.</p>
         <p>
           Specs
         </p>
@@ -1191,7 +1237,7 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           </li>
         </ul>
         <p>
-          DAT pin: Arduino 3 (digital input)
+          Each sensor uses its DAT pin from the table above, plus Arduino 5V and GND.
         </p>
         <p>
           VCC pin: Arduino 5V
@@ -1255,9 +1301,9 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           containers are cheap, pretty easy to work with and come in various sizes, you just need a large enough box to
           fit the sensors and a UTP cable connector inside. The UTP cable will be used to feed power to the sensors and
           relay sensor readings back to the Arduino. A single UTP cable has 8 wires inside, two of which can be used as
-          common power lines (VCC, GND) and 6 can act as data lines. In the first box I'm going to place the DHT and a
-          light sensor; later on, there will be a second box that will house the water level, water temperature and
-          pressure sensors.
+          common power lines (VCC, GND) and 6 can act as data lines. The current Main module supports separate
+          flowering-tent, vegetative-tent, and external sensors (<code>DHT1</code>/<code>Ls1</code>,
+          <code>DHT2</code>/<code>Ls2</code>, and <code>DHT3</code>); connect each sensor to the pins listed above.
         </p>
       </section>
       <section>

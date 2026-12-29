@@ -38,15 +38,19 @@ public:
 
   RF24 *Wireless = nullptr;    ///< Pointer to NRF24L01 wireless transmitter
   Sound_Web *Sound1 = nullptr; ///< Pointer to a Piezo speaker - sound feedback
-  Fan_Web *FanI = nullptr;     ///< Internal fan
-  Fan_Web *FanE = nullptr;     ///< Exhaust fan
+  Fan_Web *Fan1 = nullptr;     ///< Flowering tent - single-speed internal fan
+  Fan_Web *Fan2 = nullptr;     ///< Vegetative tent - single-speed internal fan
+  Fan_Web *FanE = nullptr;     ///< Exhaust fan (shared by both tents, two-speed)
   AirPump_Web *Ap1 = nullptr;  ///< Air pump
-  Lights_Web *Lt1 = nullptr;   ///< Pointer to a Light assembly No1
-  Lights_Web *Lt2 = nullptr;   ///< Pointer to a Light assembly No2
-  LightSensor *Ls1 = nullptr;  ///< Pointer to a Light Sensor object measuring light intensity in the grow box
+  Lights_Web *Lt1 = nullptr;   ///< Pointer to the flowering tent light assembly (Light 1)
+  Lights_Web *Lt2 = nullptr;   ///< Pointer to the vegetative tent light assembly (Light 2)
+  LightSensor *Ls1 = nullptr;  ///< Pointer to the flowering tent light sensor (Ls1)
+  LightSensor *Ls2 = nullptr;  ///< Pointer to the vegetative tent light sensor (Ls2)
   // PowerSensor_Web *Pow1 = nullptr;              // For PZEM004T V1.0 or PZEM004T V2.0
   PowerSensorV3 *Pow1 = nullptr;                   ///< Only for PZEM004T V3.0
-  DHTSensor *DHT1 = nullptr;                       ///< Pointer to a Digital Humidity Sensor object measuring the internal temperature of the grow box
+  DHTSensor *DHT1 = nullptr;                       ///< Pointer to the flowering tent temperature/humidity sensor (DHT1)
+  DHTSensor *DHT2 = nullptr;                       ///< Pointer to the vegetative tent temperature/humidity sensor (DHT2)
+  DHTSensor *DHT3 = nullptr;                       ///< Pointer to the external temperature/humidity sensor (DHT3)
   AeroModule_Web *AeroModule1 = nullptr;           ///< ESPHome/Home Assistant command interface for an AeroModule
   ReservoirModule_Web *ReservoirModule1 = nullptr; ///< ESPHome/Home Assistant command interface for a ReservoirModule
   HempyModule_Web *HempyModule1 = nullptr;         ///< ESPHome/Home Assistant command interface for a HempyModule

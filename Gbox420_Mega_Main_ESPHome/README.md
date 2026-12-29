@@ -20,11 +20,11 @@ The complete source-verified reference is in the [data exchange guide](https://g
 
 | Component | Class | Notes |
 |---|---|---|
-| 2x LED lights (`Lt1`, `Lt2`) | `Lights` | Relay + PWM dimming, ON/OFF timer (works over midnight), temporary dimming |
-| Internal and exhaust fan (`FanI`, `FanE`) | `Fan` | Two relays each: power and speed. Off / low / high |
+| 2x LED lights (`Lt1` flowering, `Lt2` vegetative) | `Lights` | Relay + PWM dimming, ON/OFF timer (works over midnight), temporary dimming |
+| Internal fans (`Fan1` flowering, `Fan2` vegetative) and exhaust fan (`FanE`) | `Fan` | `Fan1`/`Fan2`: one relay, on/off. `FanE`: power + speed relays, off / low / high |
 | Air pump (`Ap1`) | `AirPump` | Relay |
-| Temperature and humidity (`DHT1`) | `DHTSensor` | DHT22 by default (DHT11/12/21 selectable in `Settings.h`) |
-| Light sensor (`Ls1`) | `LightSensor` | LM393, analog level and a digital dark/light output |
+| Temperature and humidity (`DHT1`, `DHT2`, `DHT3`) | `DHTSensor` | DHT22 by default (DHT11/12/21 selectable in `Settings.h`); DHT1 flowering, DHT2 vegetative, DHT3 external |
+| Light sensors (`Ls1`, `Ls2`) | `LightSensor` | LM393, analog level and a digital dark/light output; Ls1 flowering, Ls2 vegetative |
 | Power meter (`Pow1`) | `PowerSensorV3` | PZEM004T **V3.0** on Serial2 |
 | Buzzer (`Sound1`) | `Sound` | Feedback beeps |
 | Hempy, Aeroponics, Reservoir | `HempyModule_Web`, `AeroModule_Web`, `ReservoirModule_Web` | Wireless proxies, see the module READMEs |
@@ -44,18 +44,24 @@ Temperature, humidity and light sensors connected to the Main module via UTP cab
 
 All pins are defined in `Settings.h`. Relays are **active LOW**.
 
+> **LightSensor1 D0 was moved from port 4 to 6 (Arduino digital pin 6).** Port 4 is now assigned to DHT2.
+
 | Device | Pin(s) |
 |---|---|
 | nRF24L01+ | CSN 49, CE 53, plus the Mega SPI pins (SCK 52, MOSI 51, MISO 50) |
 | ESP8266 (ESPHome) | Serial0: Mega RX0 (0) / TX0 (1) |
 | PZEM004T V3.0 | Serial2: RX2 (17) / TX2 (16), 9600 baud |
-| DHT1 | 3 |
-| Light sensor | D0 on 4, A0 on A0 |
+| DHT1 (flowering tent) | 3 |
+| DHT2 (vegetative tent) | 4 |
+| DHT3 (external) | 5 |
+| Light sensor 1 (`Ls1`, flowering tent) | D0 on 6, A0 on A0 |
+| Light sensor 2 (`Ls2`, vegetative tent) | D0 on 7, A0 on A1 |
 | Buzzer (+) | 2 |
-| Light 1 | relay 29, dimming PWM 11 |
-| Light 2 (optional) | relay 24, dimming PWM 12 |
-| Internal fan | power 25, speed 26 |
-| Exhaust fan | power 27, speed 28 |
+| Light 1 (flowering tent) | relay 29, dimming PWM 11 |
+| Light 2 (vegetative tent) | relay 24, dimming PWM 12 |
+| Internal fan 1 (`Fan1`, flowering tent) | power 25 (single-speed) |
+| Internal fan 2 (`Fan2`, vegetative tent) | power 26 (single-speed) |
+| Exhaust fan (`FanE`) | power 27, speed 28 |
 | Air pump | 23 |
 
 > **Serial0 is shared with the USB port.** Disconnect the ESP8266 from RX0/TX0 while uploading the sketch.
@@ -142,7 +148,7 @@ Commands are named `Name_Command`. Boolean values accept `1`, `on`, `true` or `y
 |---|---|
 | `Main1` | `D` toggle debug, `U` toggle metric/imperial, `R` report everything now, `RD` restore the default settings and restart |
 | `Lt1`, `Lt2` | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
-| `FanI`, `FanE` | `O` off, `L` low, `H` high |
+| `Fan1`, `Fan2`, `FanE` | `O` off, `L` on/low, `H` high (two-speed only; single-speed fans turn on for either `L` or `H`) |
 | `Ap1` | `On`, `Of`, `S` (0/1) |
 | `Sound1` | `E` (0/1, no value toggles) |
 | `Hemp1`, `Aero1`, `Res1` | See the module READMEs |
@@ -154,8 +160,14 @@ Every component reports every 5 seconds, for example:
 ```json
 {"Main1":{"M":"1","D":"0","T":"2026/12/20-14:30:05","R":"3180"}}
 {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
-{"FanI":{"S":"2"}}
+{"Fan1":{"S":"1"}}
+{"Fan2":{"S":"1"}}
+{"FanE":{"S":"1"}}
 {"DHT1":{"T":"24.50","H":"55.00"}}
+{"DHT2":{"T":"24.10","H":"56.00"}}
+{"DHT3":{"T":"22.80","H":"48.00"}}
+{"Ls1":{"R":"512","D":"0"}}
+{"Ls2":{"R":"256","D":"1"}}
 {"Pow1":{"P":"180.00","E":"12.30","V":"230.00","C":"0.80","F":"50.00","PF":"0.99"}}
 ```
 
@@ -163,10 +175,10 @@ Every component reports every 5 seconds, for example:
 |---|---|
 | `Main1` | `M` metric (1) / imperial (0), `D` debug, `T` clock, `R` free RAM in bytes |
 | `Lt1`/`Lt2` | `S` on/off, `CB` current brightness, `B` target brightness, `T` timer, `On`/`Of` timer times, `DD` dim duration |
-| `FanI`/`FanE` | `S` speed: 0 off, 1 low, 2 high |
+| `Fan1`/`Fan2`/`FanE` | `S` speed: 0 off, 1 on/low, 2 high (two-speed only) |
 | `Ap1`, `Sound1` | `S` state |
-| `DHT1` | `T` temperature, `H` humidity |
-| `Ls1` | `R` analog reading (0-1023), `D` dark (1) / bright (0) |
+| `DHT1`/`DHT2`/`DHT3` | `T` temperature, `H` humidity |
+| `Ls1`/`Ls2` | `R` analog reading (0-1023), `D` dark (1) / bright (0) |
 | `Pow1` | `P` W, `E` kWh, `V` V, `C` A, `F` Hz, `PF` power factor |
 | `Hemp1_B1`, `Hemp1_B2` | Wireless-proxy bucket reports; bucket-specific keys include `H1`/`H2`, `P1`/`P2`, `PS1`/`PS2`, `PT1`/`PT2`, `D1`/`D2`, `WB1`/`WB2`, `DW1`/`DW2`, `WW1`/`WW2`, `WI1`/`WI2`, `SW1`/`SW2`, `MW1`/`MW2`, `ET1`/`ET2`, `OT1`/`OT2` |
 | `Aero1` | Wireless-proxy report: `S`, `P`, `W`, `Ma`, `Mi`, `AS`, `LS`, `PSt`, `PS`, `PT`, `PP`, `SE`, `D`, `DI`, `NI` |
@@ -176,7 +188,7 @@ These proxy reports differ from the individual JSON reports printed by a Nano's 
 
 ## Settings and EEPROM
 
-* Defaults are in `Settings.h` and are stored in the EEPROM.
+* Defaults are in `Settings.h` and are stored in the EEPROM. The Main module settings layout version is currently **5**.
 * Changing a default in the file does **not** change the stored value. Increase `Version` after changing the `Settings` struct, or send `Main1_RD`.
 * A command marks the settings as changed and they are saved within a minute (only the changed bytes are written).
 * `Metric` and `Debug` are stored too.

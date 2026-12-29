@@ -18,7 +18,7 @@
 
 ## What is Gbox420?
 
-Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, dual speed ventilation with a carbon filter and power monitoring. It is controlled and monitored from Home Assistant.
+Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, two single-speed internal fans, a two-speed exhaust fan with a carbon filter, and power monitoring. It is controlled and monitored from Home Assistant.
 
 For the growing medium there are two options: coco soil based **Hempy buckets** or a soilless **Aeroponics tote** (with a pressure tank). A **Reservoir module** keeps an eye on the nutrient solution.
 
@@ -27,7 +27,7 @@ The information presented here was gathered from forums, articles and videos, co
 ## Highlights
 
 * **Lights**: relay switching, PWM dimming, an on/off timer (also works over midnight) and a temporary dimming mode for working on the plants
-* **Ventilation**: internal and exhaust fans, each with off / low / high speed
+* **Ventilation**: two single-speed internal fans (flowering and vegetative tents) and a two-speed exhaust fan
 * **Wireless modules**: Hempy, Aeroponics and Reservoir modules run on their own and report to the Main module over an nRF24L01+ radio link
 * **Sensors**: temperature and humidity (DHT11 / DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), reservoir pH, TDS, weight and temperatures
 * **Home Assistant**: an ESP8266 running ESPHome relays the Main module to Home Assistant, which provides sensors, controls, graphs and a ready made dashboard
@@ -53,13 +53,13 @@ The information presented here was gathered from forums, articles and videos, co
 
 ## The modules
 
-The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modules, two LED drivers and AC outlets for the dual speed Internal and Exhaust fans.
+The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a dual-speed exhaust fan.
 
 ![Physical overview](https://lh3.googleusercontent.com/pw/ACtC-3eaGQD-ZrbG_jQPcvH0MqhBifQFIfGyrfq49SbDHr_pT9wdi1mHTIPFNX3RU0QFcKM0DrfoZFnSleH4EOVYjvL7UsD7UDHblcxxBvI66pMtYg7XcAaEw7cnCFCLLJ_hl-cDsuFJ-PE8V-_AuW5IAfA-=w1200-h855-no?authuser=0)
 
 | Module | Based on | What it does | Placement |
 |---|---|---|---|
-| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, the dual speed fans and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and relays everything to Home Assistant | Outside the grow box |
+| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, two single-speed internal fans, a dual-speed exhaust fan and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and relays everything to Home Assistant | Outside the grow box |
 | Main module extension | Sensors on a UTP cable | Temperature, humidity and light sensors | Inside the grow box |
 | [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, waste reservoir weight, and the air temperature and humidity around the reservoir | At the reservoir |
 | [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
@@ -74,9 +74,19 @@ Assembly guides: [Main](https://growboxguy.github.io/Gbox420/arduino/main-module
 
 ### Main module extension
 
-Temperature, humidity and light sensors connected to the Main module via UTP cable. Placed inside the grow box.
+Temperature, humidity and light sensors connected to the Main module via UTP cable. Placed inside the grow box. The current defaults provide flowering-tent sensors (`DHT1`, `Ls1`), vegetative-tent sensors (`DHT2`, `Ls2`), and an external temperature/humidity sensor (`DHT3`).
 
 ![Main module extension](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
+
+| Sensor | Location | Pin(s) |
+|---|---|---|
+| `DHT1` | Flowering tent | DAT 3 |
+| `DHT2` | Vegetative tent | DAT 4 |
+| `DHT3` | External | DAT 5 |
+| `Ls1` (LightSensor1) | Flowering tent | D0 6, analog A0 |
+| `Ls2` (LightSensor2) | Vegetative tent | D0 7, analog A1 |
+
+> **LightSensor1 D0 was moved from port 4 to 6 (Arduino digital pin 6).** Port 4 is now assigned to DHT2.
 
 ### Reservoir module
 
@@ -161,7 +171,7 @@ Every module keeps its settings in the EEPROM. The defaults are in the `Settings
 
 | Module | `Version` |
 |---|---|
-| Main | 1 |
+| Main | 5 |
 | Aeroponics | 10 |
 | Hempy | 20 |
 | Reservoir | 14 |
@@ -181,7 +191,7 @@ Components that can be controlled remotely handle commands named `Name_Command`,
 |---|---|
 | Main module (`Main1`) | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now, `RD` restore the default settings and restart |
 | `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
-| `Fan` (`FanI`, `FanE`) | `O` off, `L` low speed, `H` high speed |
+| `Fan` (`Fan1`, `Fan2`, `FanE`) | `O` off, `L` on/low, `H` high (two-speed only; single-speed fans turn on for either `L` or `H`) |
 | `AirPump` (`Ap1`) | `On`, `Of`, `S` (0/1) |
 | `Sound` (`Sound1`) | `E` (0/1, no value toggles) |
 | Reservoir module (`Res1`) | `T` tare the reservoir scale, `TW` tare the waste reservoir scale |
@@ -197,10 +207,10 @@ Every part of the grow box is a C++ class.
 | Where | Component | Hardware |
 |---|---|---|
 | Main | `Lights` | AC relay (active LOW) and a PWM output driving a dimming optocoupler. Brightness 0-100%, ON/OFF timer, temporary dimming for 1-255 minutes |
-| Main | `Fan` | Two relays: power and speed. Speed 0 (off), 1 (low) or 2 (high) |
+| Main | `Fan` | `Fan1`/`Fan2` use one on/off relay; `FanE` uses power and speed relays. Speed 0 (off), 1 (on/low), 2 (high, two-speed only) |
 | Main | `AirPump` | Relay (active LOW) |
-| Main | `DHTSensor` | DHT11 / DHT22, read every 5 seconds |
-| Main | `LightSensor` | LM393 module: analog light level (0-1023) and a digital dark / light output |
+| Main | `DHTSensor` | DHT11 / DHT22, read every 5 seconds; instances `DHT1`, `DHT2`, and `DHT3` |
+| Main | `LightSensor` | LM393 module: analog light level (0-1023) and a digital dark / light output; instances `Ls1` and `Ls2` |
 | Main | `PowerSensorV3` | PZEM004T V3.0 on a hardware serial port: power, energy, voltage, current, frequency, power factor |
 | Main | `Sound` | Piezo buzzer: queued on / off beeps as feedback, plus an easter egg melody |
 | Hempy | `HempyBucket` | Watering state machine of one bucket (weight based) |

@@ -1,5 +1,5 @@
 /*! \file
- *  \brief     Two speed fan controller with remote commands from ESPHome
+ *  \brief     Fan controller with remote commands from ESPHome
  *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
@@ -10,8 +10,8 @@
 #include "../Components/Fan.h"
 
 /**
-  \brief Fan controller (2 speed) - remote commands from ESPHome
-  \details Commands: O (off), L (low speed), H (high speed)
+  \brief Fan controller with remote commands from ESPHome
+  \details Commands: O (off), L (on/low), H (high speed). Single-speed fans turn on for either L or H.
 */
 class Fan_Web : public Common_Web, public Fan
 {

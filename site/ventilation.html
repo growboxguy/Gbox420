@@ -24,7 +24,7 @@
                 of dust and smell filtering.</p>
             <p>When we talk about ventilation, we need to mention:</p>
             <ul>
-                <li>Internal fan: Moving air within the tent to help plants evaporate water and grow stronger stalks
+                <li>Internal fans (one per tent): Moving air within the tent to help plants evaporate water and grow stronger stalks
                 </li>
                 <li>Extractor fan: Removing hot, humid air and filtering smell</li>
                 <li>Air Intakes: Allowing fresh, cool, and dust-free air to flow into the tent</li>
@@ -33,7 +33,7 @@
             <div class="gallery">
                 <figure>
                     <img src="images/ventilation/01-ventilation-c85644e9.jpg" alt="Internal fan">
-                    <figcaption><strong>Internal fan</strong>14" Twin speed internal fan, Arduino controlled
+                    <figcaption><strong>Internal fans</strong>14" single-speed internal fan (one per tent), Arduino controlled
                     </figcaption>
                 </figure>
                 <figure>
@@ -53,7 +53,7 @@
                 water and nutrient uptake. Constant swaying motion also makes the stalks grow stronger. Do not use a too
                 powerful fan (above 30W) as strong winds can cause <a
                     href="https://www.growweedeasy.com/cannabis-plant-problems/wind-burn">windburn</a>.</p>
-            <p>My choice: Instead of using a monkey fan I went with a 30cm desk fan that I disassembled and kept only
+            <p>My choice for each tent: Instead of using a monkey fan I went with a 30cm desk fan that I disassembled and kept only
                 the head unit. I mounted it from the top of the grow tent using a shoestring and 51mm binder clip,
                 directing the airflow on the <a href="lights/led-strips.html">LED light</a> below the fan. Running the
                 fan at its lowest setting is enough to cool the lights while also provide sufficient air movement to the
@@ -104,8 +104,8 @@
                 switch (Off/Low/High) directing the power between the 2 input wires of the motor. We are going to remove
                 the switch and the power cable and replace it with a 4 wire power cable. This way we can power the two
                 motor ACL inputs straight from the relay module controlled by the Arduino. We'll need to take special
-                care not to accidentally power both ACL lines at the same time. The same method shown below was used to
-                automate the internal fan too.</p>
+                care not to accidentally power both ACL lines at the same time. The exhaust fan uses this two-speed
+                method; the internal fans use a single on/off relay.</p>
             <div class="gallery">
                 <img src="images/ventilation/09-arduino-speed-control-e6990733.png" alt="Arduino fan speed control">
                 <img src="images/ventilation/10-arduino-speed-control-cfaf90dc.png" alt="Arduino fan speed control">

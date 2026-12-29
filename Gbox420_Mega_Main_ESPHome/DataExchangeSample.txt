@@ -43,10 +43,13 @@ CMD:Main1_U                 # Toggle Metric/Imperial units
 CMD:Main1_R                 # Report everything now (forces a full JSON report)
 CMD:Main1_RD                # Restore default settings and restart (RESET button)
 
-# --- FAN COMMANDS (prefix: FanI_ or FanE_) ---
-CMD:FanI_O                  # Fan OFF
-CMD:FanI_L                  # Fan LOW speed
-CMD:FanI_H                  # Fan HIGH speed
+# --- FAN COMMANDS (prefix: Fan1_, Fan2_ or FanE_) ---
+CMD:Fan1_O                  # Flowering tent fan OFF
+CMD:Fan1_L                  # Flowering tent fan ON (single-speed)
+CMD:Fan1_H                  # Flowering tent fan ON (single-speed; no high-speed relay)
+CMD:Fan2_O                  # Vegetative tent fan OFF
+CMD:Fan2_L                  # Vegetative tent fan ON (single-speed)
+CMD:Fan2_H                  # Vegetative tent fan ON (single-speed; no high-speed relay)
 CMD:FanE_O                  # Exhaust fan OFF
 CMD:FanE_L                  # Exhaust fan LOW speed
 CMD:FanE_H                  # Exhaust fan HIGH speed
@@ -192,7 +195,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   4. You will see events like:
 #      event_type: esphome.gbox_main_json
 #      data:
-#        raw_json: '{"FanI":{"S":"2"}}'
+#        raw_json: '{"Fan1":{"S":"1"}}'
 #
 # =============================================================================
 
@@ -206,9 +209,12 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 {"Main1":{"M":"1","D":"1","T":"2026/12/24-16:20:00","R":"2048"}}
 
 # --- FANS ---
-# {"FanI":{"S":"2"}}
-#   S = Speed: 0=OFF, 1=LOW, 2=HIGH
-{"FanI":{"S":"2"}}
+# {"Fan1":{"S":"1"}}
+# {"Fan2":{"S":"1"}}
+# {"FanE":{"S":"1"}}
+#   S = Speed: 0=OFF, 1=ON/LOW, 2=HIGH (two-speed fans only)
+{"Fan1":{"S":"1"}}
+{"Fan2":{"S":"1"}}
 {"FanE":{"S":"1"}}
 
 # --- AIR PUMP ---

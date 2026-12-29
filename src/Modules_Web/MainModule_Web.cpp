@@ -24,13 +24,17 @@ MainModule::MainModule(const __FlashStringHelper *Name, Settings::MainModuleSett
 
   this->Wireless = Wireless;
   Sound1 = new Sound_Web(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
-  FanI = new Fan_Web(F("FanI"), this, &ModuleSettings->FanI);         // Internal fan. passing parameters: 1. Component name; 2. MainModule object the component belongs to; 3. Persistent settings stored in EEPROM)
-  FanE = new Fan_Web(F("FanE"), this, &ModuleSettings->FanE);         // Exhaust fan.
+  Fan1 = new Fan_Web(F("Fan1"), this, &ModuleSettings->Fan1);         // Flowering tent - single-speed internal fan
+  Fan2 = new Fan_Web(F("Fan2"), this, &ModuleSettings->Fan2);         // Vegetative tent - single-speed internal fan
+  FanE = new Fan_Web(F("FanE"), this, &ModuleSettings->FanE);         // Exhaust fan - two-speed
   Ap1 = new AirPump_Web(F("Ap1"), this, &ModuleSettings->Ap1);        // Air pump
-  Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);         // Light1
-  Lt2 = new Lights_Web(F("Lt2"), this, &ModuleSettings->Lt2);         // Light2 (optional)
-  Ls1 = new LightSensor(F("Ls1"), this, &ModuleSettings->Ls1);        // Passing an extra Light object as parameter: Calibrates the light sensor against the passed Light object
-  DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
+  Lt1 = new Lights_Web(F("Lt1"), this, &ModuleSettings->Lt1);         // Flowering tent - Light1
+  Ls1 = new LightSensor(F("Ls1"), this, &ModuleSettings->Ls1);        // Flowering tent - Light Sensor1
+  DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);       // Flowering tent - Temp+Humidity Sensor1
+  Lt2 = new Lights_Web(F("Lt2"), this, &ModuleSettings->Lt2);         // Vegetative tent - Light2
+  Ls2 = new LightSensor(F("Ls2"), this, &ModuleSettings->Ls2);        // Vegetative tent - Light Sensor2
+  DHT2 = new DHTSensor(F("DHT2"), this, &ModuleSettings->DHT2);       // Vegetative tent - Temp+Humidity Sensor2
+  DHT3 = new DHTSensor(F("DHT3"), this, &ModuleSettings->DHT3);       // External Temp+Humidity Sensor3
   // Pow1 = new PowerSensor(F("Pow1"), this, &Serial2); // For PZEM004T V1.0 or PZEM004T V2.0
   Pow1 = new PowerSensorV3(F("Pow1"), this, &Serial2);                                         // Only for PZEM004T V3.0)
   HempyModule1 = new HempyModule_Web(F("Hemp1"), this, &ModuleSettings->HempyModule1);         // Relays ESPHome/Home Assistant commands to the Hempy module and receives sensor readings
@@ -90,7 +94,7 @@ bool MainModule::commandEvent(char *Command, char *Data)
 
 bool MainModule::getDayMode()
 {
-  return Lt1->getStatus() || Lt2->getStatus() || !Ls1->getDark(); // True if any of the lights are on OR the light sensor is detecting light
+  return Lt1->getStatus() || Lt2->getStatus() || !Ls1->getDark() || !Ls2->getDark(); // True if any light is on OR either light sensor detects light
 }
 
 char *MainModule::getDayModeText()

@@ -110,8 +110,8 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><code>FanI</code>, <code>FanE</code></td>
-                            <td><code>O</code> off, <code>L</code> low, <code>H</code> high</td>
+                            <td><code>Fan1</code>, <code>Fan2</code>, <code>FanE</code></td>
+                            <td><code>O</code> off, <code>L</code> on/low, <code>H</code> high (two-speed only; single-speed fans turn on for either)</td>
                         </tr>
                         <tr>
                             <td><code>Ap1</code></td>
@@ -162,8 +162,14 @@
                 </p>
                 <pre><code>{"Main1":{"M":"1","D":"0","T":"2026/12/24-16:20:00","R":"3180"}}
 {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
-{"FanI":{"S":"2"}}
+{"Fan1":{"S":"1"}}
+{"Fan2":{"S":"1"}}
+{"FanE":{"S":"1"}}
 {"DHT1":{"T":"24.50","H":"55.00"}}
+{"DHT2":{"T":"24.10","H":"56.00"}}
+{"DHT3":{"T":"22.80","H":"48.00"}}
+{"Ls1":{"R":"512","D":"0"}}
+{"Ls2":{"R":"256","D":"1"}}
 {"Pow1":{"P":"180.00","E":"12.30","V":"230.00","C":"0.80","F":"50.00","PF":"0.99"}}</code></pre>
                 <table>
                     <thead>
@@ -187,19 +193,19 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><code>FanI</code>, <code>FanE</code></td>
-                            <td><code>S</code> speed: 0 off, 1 low, 2 high</td>
+                            <td><code>Fan1</code>, <code>Fan2</code>, <code>FanE</code></td>
+                            <td><code>S</code> speed: 0 off, 1 on/low, 2 high (two-speed only)</td>
                         </tr>
                         <tr>
                             <td><code>Ap1</code>, <code>Sound1</code></td>
                             <td><code>S</code> state</td>
                         </tr>
                         <tr>
-                            <td><code>DHT1</code></td>
+                            <td><code>DHT1</code>, <code>DHT2</code>, <code>DHT3</code></td>
                             <td><code>T</code> temperature, <code>H</code> humidity</td>
                         </tr>
                         <tr>
-                            <td><code>Ls1</code></td>
+                            <td><code>Ls1</code>, <code>Ls2</code></td>
                             <td><code>R</code> analog reading, <code>D</code> dark (1) / bright (0)</td>
                         </tr>
                         <tr>
