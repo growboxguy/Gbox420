@@ -102,7 +102,15 @@ Sprays the roots on a timer and keeps the pressure tank between a minimum and ma
 1. **ESP8266:** flash `ESPHome_MainESP.yaml` with ESPHome. Create the secrets `mainesp_encryption_key`, `mainesp_wifi_ssid` and `mainesp_wifi_password`.
 2. **Main module:** upload `Gbox420_Mega_Main_ESPHome.ino` to the Mega 2560. Disconnect the ESP8266 from the Mega's RX0/TX0 pins during the upload (Serial0 is shared with USB).
 3. **Wireless modules:** upload the Aero, Hempy and Reservoir sketches to the Nanos. The wireless address of each module must match the name used by the Main module (`Aero1`, `Hemp1`, `Res1`).
-4. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml`, add `template: !include configuration_gbox420_main.yaml` and import `HomeAssistant_Dashboard.yaml` as a dashboard. The dashboard uses the HACS cards multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod. Its optional extra tabs show Node-RED, Grafana and Google Sheets pages.
+4. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml` and add this package entry to `configuration.yaml`:
+
+   ```yaml
+   homeassistant:
+     packages:
+       gbox420: !include configuration_gbox420_main.yaml
+   ```
+
+   Import `HomeAssistant_Dashboard.yaml` as a dashboard. The dashboard uses the HACS cards multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod. Its optional extra tabs show Node-RED, Grafana and Google Sheets pages.
 5. Check the pins and defaults in each sketch's `Settings.h`, calibrate the scales and the pH sensor, and open the dashboard.
 
 > **Safety:** the lights, fans and air pump switch mains voltage, and the aeroponics pump holds pressure. Build and wire the AC side only if you are qualified to, and test the pump timeouts before leaving the system unattended. Plants in an aeroponics tote dry out within hours if spraying stops.

@@ -71,7 +71,34 @@ All pins are defined in `Settings.h`. Relays are **active LOW**.
    * DHT sensor library
    * Adafruit Unified Sensor
    * Bonezegei_PZEM004T
-3. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml` and add `template: !include configuration_gbox420_main.yaml`. Import `HomeAssistant_Dashboard.yaml` as a dashboard. It needs these HACS cards: multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod.
+3. **Home Assistant:** copy `configuration_gbox420_main.yaml` next to `configuration.yaml` and add this package entry to `configuration.yaml`:
+
+   ```yaml
+   homeassistant:
+     packages:
+       gbox420: !include configuration_gbox420_main.yaml
+   ```
+
+   Import `HomeAssistant_Dashboard.yaml` as a dashboard. It needs these HACS cards: multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod.
+4. **Sensor alerts:** the same package file contains all alert helpers and automations. In the dashboard's **Alert controls** card, enter your Companion app device names as a comma-separated list in the **Mobile devices** field (for example `samsungs25,iphone,tablet`). The automation sends notifications to `notify.mobile_app_<device>` for each name. Make sure the corresponding `notify.mobile_app_<device>` services exist. Reload helpers, templates, and automations after installing the files.
+
+## Sensor alerts
+
+The imported dashboard has an **Alerts** tab. Sensor checks run continuously and the alert summary sensor (`sensor.gbox420_alert_summary`) always tracks out-of-range readings, regardless of any switch.
+
+The **HA notifications** switch (`input_boolean.gbox420_ha_notifications_enabled`) controls only the **persistent notification**:
+- **On**: Creates/updates a persistent notification when alerts are active
+- **Off**: Dismisses the persistent notification
+
+The **Mobile notifications** switch (`input_boolean.gbox420_mobile_notifications_enabled`) controls only **mobile companion app notifications**:
+- **On**: Sends mobile notifications to devices listed in the **Mobile devices** text field when alerts are active
+- **Off**: Clears any active mobile notifications
+
+Each row has optional numeric **Min** and **Max** text fields. Leave a field blank or enter `-` for no limit on that side; the dashboard displays `-` for an unset field. The alert summary card lists every reading outside its range, showing **Above max** or **Below min** with the limit value. The summary sensor state is the number of out-of-range readings.
+
+In **Alert controls**, enter your Companion app device names as a comma-separated list in the **Mobile devices** field (for example `samsungs25,iphone,tablet`). The automation sends notifications to `notify.mobile_app_<device>` for each name. To find your device names, go to **Developer Tools → Actions**, search for `notify.mobile_app_`, and copy the part after it.
+
+When alerts are active and **HA notifications** is on, the automation creates or updates a persistent notification. When alerts are active and **Mobile notifications** is on, it sends a tagged notification to each device listed in the **Mobile devices** field. It only sends a new mobile notification when the set of active alert codes changes (a new alert appears or an alert clears), not on every reading update. When all readings are back in range or the relevant switch is turned off, it dismisses the persistent notification (if HA notifications is off) and sends `clear_notification` to recipients that were notified (if Mobile notifications is off). Use the **Acknowledge** button to mark alerts as seen, and **Reset defaults** to restore default limits. Companion app clearing depends on the app version and platform; keep the app recently used if clearing does not take effect immediately.
 
 ### Build scripts
 

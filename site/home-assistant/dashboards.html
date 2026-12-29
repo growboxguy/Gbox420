@@ -39,15 +39,43 @@
             <p>After installing the cards, reload Home Assistant and import the dashboard. If a card is missing, Home
                 Assistant will show an unknown custom card instead of the dashboard.</p>
 
-            <h2 id="templates">Template entities</h2>
+            <h2 id="templates">Home Assistant package</h2>
             <p>Copy <code>configuration_gbox420_main.yaml</code> next to your Home Assistant
-                <code>configuration.yaml</code>. Add the include to the existing <code>template:</code> section; do not
-                create a second top-level <code>template:</code> key:
+                <code>configuration.yaml</code> and add this package entry to <code>configuration.yaml</code>:
             </p>
-            <pre><code>template: !include configuration_gbox420_main.yaml</code></pre>
-            <p>Check the configuration and restart Home Assistant. The file creates the Gbox420 entities from the JSON
-                reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the <a
-                    href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
+            <pre><code>homeassistant:
+  packages:
+    gbox420: !include configuration_gbox420_main.yaml</code></pre>
+            <p>Check the configuration and restart Home Assistant. The package creates the Gbox420 entities from the
+                JSON reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the
+                <a href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
+
+            <h2 id="alerts">Sensor alerts</h2>
+            <p>The dashboard includes an <strong>Alerts</strong> tab for configurable sensor ranges. The same
+                <code>configuration_gbox420_main.yaml</code> package contains all alert helpers and automations.
+                Sensor checks run continuously and the alert summary sensor always tracks out-of-range readings.</p>
+            <ul>
+                <li>The <strong>HA notifications</strong> switch controls only the <strong>persistent notification</strong>: when on, it creates/updates a persistent notification; when off, it dismisses it.</li>
+                <li>The <strong>Mobile notifications</strong> switch controls only <strong>mobile companion app notifications</strong>: when on, it sends notifications to devices listed in the <strong>Mobile devices</strong> field; when off, it clears active mobile notifications.</li>
+                <li>Enter numeric <strong>Min</strong> and <strong>Max</strong> values. A blank field or <code>-</code>
+                    means no limit on that side; unset fields display <code>-</code>.</li>
+                <li>The alert summary card lists all readings outside their ranges, showing <strong>Above max</strong>
+                    or <strong>Below min</strong> with the limit value.</li>
+                <li>In <strong>Alert controls</strong>, enter your Companion app device names as a comma-separated
+                    list in the <strong>Mobile devices</strong> field (for example
+                    <code>samsungs25,iphone,tablet</code>). To find your device names, go to
+                    <strong>Developer Tools → Actions</strong>, search for <code>notify.mobile_app_</code>, and copy
+                    the part after it.</li>
+            </ul>
+            <p>When alerts are active and <strong>HA notifications</strong> is on, the automation creates or updates a
+                persistent notification. When alerts are active and <strong>Mobile notifications</strong> is on, it sends
+                a tagged notification to each device listed in the <strong>Mobile devices</strong> field. The automation
+                only sends a new mobile notification when the set of active alert codes changes (a new alert appears or
+                an alert clears), not on every reading update. When all readings are back in range or the relevant switch
+                is turned off, it dismisses the persistent notification (if HA notifications is off) and sends
+                <code>clear_notification</code> to notified mobile recipients (if Mobile notifications is off). Use the
+                <strong>Acknowledge</strong> button to mark alerts as seen, and <strong>Reset defaults</strong> to restore
+                default limits. Mobile clearing depends on the Companion app version and platform.</p>
 
             <h2 id="logging">Logging</h2>
             <p>ESPHome fires <code>esphome.gbox_main_json</code> for JSON reports and

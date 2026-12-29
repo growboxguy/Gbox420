@@ -47,7 +47,7 @@ decluttering_templates:
           toggle: true
           entities:
             - icon: mdi:brightness-4
-              name: Dimm
+              name: Dim
               hide_if: 'False'
               tap_action:
                 action: perform-action
@@ -325,8 +325,9 @@ decluttering_templates:
               }
 views:
   - path: Gbox420
-    title: Gbox420
+    title: Dashboard
     icon: mdi:cannabis
+    show_icon_and_title: true
     badges: []
     cards:
       - type: custom:stack-in-card
@@ -396,14 +397,6 @@ views:
                 icon: none
                 show_state: false
                 entities:
-                  - icon: mdi:check-all
-                    name: Acknowledge
-                    hide_if: 'False'
-                    tap_action:
-                      action: perform-action
-                      perform_action: button.press
-                      data:
-                        entity_id: button.gbox_acknowledge
                   - icon: mdi:bug
                     name: Debug
                     tap_action:
@@ -1050,3 +1043,534 @@ views:
         variables:
           - bucket: '2'
           - title: Hempy 2
+  - path: Alerts
+    title: Alerts
+    icon: mdi:bell-alert
+    show_icon_and_title: true
+    badges: []
+    cards:
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+          - type: entities
+            title: Alert controls
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.gbox420_ha_notifications_enabled
+                name: Home Assistant notifications
+                icon: mdi:bell-ring
+              - entity: input_boolean.gbox420_mobile_notifications_enabled
+                name: Mobile notifications
+                icon: mdi:cellphone-message
+              - entity: input_text.gbox420_alert_mobile_selected
+                name: Send alerts to (devices)
+                icon: mdi:cellphone-message
+            card_mod:
+              style: |
+                ha-card {
+                  border: none !important;
+                  box-shadow: none !important;
+                  border-radius: 0 !important;
+                }
+                #states {
+                  padding-bottom: 0 !important;
+                }
+          - type: markdown
+            content: >
+              ℹ️ **Add your device name above to get alert notifications on your
+              phone or tablet running the Home Assistant app.** Leave it empty
+              for no mobile notifications.
+
+               **Finding your mobile device name:**
+
+              1. Go to **Settings → Tools → States**
+
+              2. Search for `notify.`
+
+              3. Copy the part after it (`notify.samsungs25` → `samsungs25`)
+
+              4. Separate multiple devices with commas:
+              `samsungs25,iphone,tablet`
+            card_mod:
+              style: |
+                ha-card {
+                  border: none !important;
+                  box-shadow: none !important;
+                  border-radius: 0 !important;
+                }
+                ha-markdown {
+                  padding-top: 0 !important;
+                  font-size: 12px !important;
+                }
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+          - type: markdown
+            card_size: 4
+            entity_id: sensor.gbox420_alert_summary
+            content: >-
+              {% set raw = state_attr('sensor.gbox420_alert_summary', 'alerts')
+              %}
+
+              {% set alerts = (raw | from_json([]) if raw is string else (raw or
+              [])) or [] %}
+
+              {% if alerts is not sequence or alerts is string or alerts is
+              mapping %}
+                {% set alerts = [] %}
+              {% endif %}
+
+              {% set ack_raw = states('input_text.gbox420_alert_acknowledged') |
+              string | trim %}
+
+              {% set ack_codes = ack_raw.split(',') if ack_raw else [] %}
+
+              {% set count = alerts | count %}
+
+              {% set ns = namespace(new_count=0) %}
+
+              {% for a in alerts %}
+                {% if a.get('code', '') not in ack_codes %}
+                  {% set ns.new_count = ns.new_count + 1 %}
+                {% endif %}
+              {% endfor %}
+
+              {% set new_count = ns.new_count %}
+
+              ### <ha-icon icon="{{ 'mdi:check-circle' if count == 0 else
+              'mdi:close-circle' }}"></ha-icon> {{ 'No alerts' if count == 0
+              else count ~ (' alert' if count == 1 else ' alerts') }}{% if
+              new_count > 0 %} — **{{ new_count }} NEW**{% endif %}
+
+              {% if count > 0 %}
+
+              {% for a in alerts %}
+
+              {% set range_parts = a.range.split(' to ') %} {% set min_val =
+              range_parts[0] | float %} {% set max_val = range_parts[1] | float
+              %} {% set val = a.value | float %}
+
+              {% if val > max_val %}
+                {% set status = 'Above max' %}
+                {% set limit = max_val %}
+              {% elif val < min_val %}
+                {% set status = 'Below min' %}
+                {% set limit = min_val %}
+              {% else %}
+                {% set status = a.value ~ (' ' ~ a.unit if a.unit else '') %}
+                {% set limit = a.range | replace(' to ', ' / ') %}
+              {% endif %}
+
+              - {{ 'NEW⚠️ ' if a.get('code', '') not in ack_codes else '' }}**{{
+              a.label }}**: {{ status }} [ {{ limit }} ]
+
+              {% endfor %}
+
+              {% endif %}
+            card_mod:
+              style:
+                ha-markdown $: |
+                  ha-markdown-element {
+                    display: block;
+                    padding-top: 0 !important;
+                    margin-top: 0 !important;
+                  }
+                  h3 {
+                    {% set count = states("sensor.gbox420_alert_summary") | int(0) %}
+                    font-size: 24px;
+                    font-weight: 400;
+                    line-height: 1.2;
+                    margin: 0 !important;
+                    padding: 20px 0 0 !important;
+                    color: {% if count == 0 %}#2ecc71{% else %}#ff4d4d{% endif %};
+                  }
+                  h3 ha-icon {
+                    --mdc-icon-size: 28px;
+                    vertical-align: text-bottom;
+                    margin-right: 8px;
+                  }
+                  h3 ha-icon[icon="mdi:check-circle"] { color: #2ecc71; }
+                  h3 ha-icon[icon="mdi:alert-circle"] { color: #ffa726; }
+                  h3 ha-icon[icon="mdi:close-circle"] { color: #ff4d4d; }
+                  h3 ha-icon[icon="mdi:help-circle"] { color: #9e9e9e; }
+                  h3 small {
+                    font-size: 12px;
+                    font-weight: normal;
+                  }
+                  p {
+                    margin: 0;
+                    padding: 0;
+                    font-size: 13px;
+                    line-height: 1.3;
+                  }
+                .: |
+                  ha-card {
+                    background: var(--card-background-color);
+                    border-top: none;
+                    padding: 0 !important;
+                  }
+                  ha-markdown {
+                    padding-top: 0 !important;
+                  }
+                  .card-content {
+                    padding: 0 !important;
+                  }
+          - type: custom:multiple-entity-row
+            entity: script.gbox420_alert_acknowledge
+            name: false
+            icon: none
+            show_state: false
+            card_mod:
+              style:
+                hui-generic-entity-row $: |
+                  state-badge,
+                  .info {
+                    display: none !important;
+                  }
+                .: |
+                  ha-card {
+                    padding: 0 !important;
+                  }
+                  div.card-content {
+                    padding: 0 !important;
+                  }
+                  div.entities-row {
+                    flex: 1 !important;
+                    justify-content: space-between !important;
+                    width: 100% !important;
+                    padding: 0 20px 10px 20px !important;
+                    box-sizing: border-box !important;
+                    margin: 0 !important;
+                  }
+                  div.entities-row div.entity {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    text-align: center !important;
+                    align-items: center !important;
+                  }
+            entities:
+              - icon: mdi:restore
+                name: Reset defaults
+                tap_action:
+                  action: perform-action
+                  perform_action: script.gbox420_alert_reset_defaults
+                  confirmation:
+                    text: >-
+                      Are you sure you want to reset all alert settings to
+                      defaults?
+              - icon: mdi:check-all
+                name: Acknowledge
+                tap_action:
+                  action: perform-action
+                  perform_action: script.gbox420_alert_acknowledge
+      - type: entities
+        title: Main
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_internal_temp_enabled
+            name: Internal temperature
+            icon: mdi:thermometer
+            secondary_info:
+              entity: sensor.gbox420_internal_temp
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_internal_temp_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_internal_temp_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_internal_humidity_enabled
+            name: Internal humidity
+            icon: mdi:water-percent
+            secondary_info:
+              entity: sensor.gbox420_internal_humidity
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_internal_humidity_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_internal_humidity_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_external_temp_enabled
+            name: External temperature
+            icon: mdi:thermometer
+            secondary_info:
+              entity: sensor.gbox420_external_temp
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_external_temp_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_external_temp_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_external_humidity_enabled
+            name: External humidity
+            icon: mdi:water-percent
+            secondary_info:
+              entity: sensor.gbox420_external_humidity
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_external_humidity_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_external_humidity_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+      - type: entities
+        title: Lights
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_light1_state_enabled
+            name: Light 1
+            icon: mdi:lightbulb
+            toggle: true
+            entities:
+              - entity: switch.gbox420_light1_timer
+                name: Timer
+                toggle: false
+              - entity: sensor.gbox420_light1_expected_state
+                name: Expected
+                template: >-
+                  {{ 'Manual' if states(entity) == 'unknown' else
+                  (states(entity) | capitalize) }}
+              - entity: switch.gbox420_light1_state
+                name: Actual
+                toggle: false
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_light2_state_enabled
+            name: Light 2
+            icon: mdi:lightbulb
+            toggle: true
+            entities:
+              - entity: switch.gbox420_light2_timer
+                name: Timer
+                toggle: false
+              - entity: sensor.gbox420_light2_expected_state
+                name: Expected
+                template: >-
+                  {{ 'Manual' if states(entity) == 'unknown' else
+                  (states(entity) | capitalize) }}
+              - entity: switch.gbox420_light2_state
+                name: Actual
+                toggle: false
+      - type: entities
+        title: Power
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_power1_current_enabled
+            name: AC current
+            icon: mdi:current-ac
+            secondary_info:
+              entity: sensor.gbox420_power1_current
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_power1_current_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_power1_current_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_power1_power_enabled
+            name: AC power
+            icon: mdi:lightning-bolt
+            secondary_info:
+              entity: sensor.gbox420_power1_power
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_power1_power_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_power1_power_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_power1_voltage_enabled
+            name: AC voltage
+            icon: mdi:sine-wave
+            secondary_info:
+              entity: sensor.gbox420_power1_voltage
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_power1_voltage_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_power1_voltage_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+      - type: entities
+        title: Hempy
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_bucket1_weight_enabled
+            name: Bucket 1
+            icon: mdi:weight-kilogram
+            secondary_info:
+              entity: sensor.gbox420_bucket1_weight
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_bucket1_weight_min
+                name: Min
+                template: >-
+                  {{ states(entity) | trim or
+                  states('number.gbox420_bucket1_startweight') | string | trim
+                  or '-' }}
+              - entity: input_text.gbox420_alert_bucket1_weight_max
+                name: Max
+                template: >-
+                  {{ states(entity) | trim or
+                  states('number.gbox420_bucket1_maxweight') | string | trim or
+                  '-' }}
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_bucket2_weight_enabled
+            name: Bucket 2
+            icon: mdi:weight-kilogram
+            secondary_info:
+              entity: sensor.gbox420_bucket2_weight
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_bucket2_weight_min
+                name: Min
+                template: >-
+                  {{ states(entity) | trim or
+                  states('number.gbox420_bucket2_startweight') | string | trim
+                  or '-' }}
+              - entity: input_text.gbox420_alert_bucket2_weight_max
+                name: Max
+                template: >-
+                  {{ states(entity) | trim or
+                  states('number.gbox420_bucket2_maxweight') | string | trim or
+                  '-' }}
+      - type: entities
+        title: Reservoir
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_reservoir_weight_enabled
+            name: Weight
+            icon: mdi:scale
+            secondary_info:
+              entity: sensor.gbox420_reservoir_weight
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_reservoir_weight_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_reservoir_weight_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_reservoir_watertemp_enabled
+            name: Water temperature
+            icon: mdi:coolant-temperature
+            secondary_info:
+              entity: sensor.gbox420_reservoir_watertemp
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_reservoir_watertemp_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_reservoir_watertemp_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_reservoir_tds_enabled
+            name: TDS
+            icon: mdi:bottle-tonic-plus
+            secondary_info:
+              entity: sensor.gbox420_reservoir_tds
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_reservoir_tds_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_reservoir_tds_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_reservoir_ph_enabled
+            name: pH
+            icon: mdi:cup-water
+            secondary_info:
+              entity: sensor.gbox420_reservoir_ph
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_reservoir_ph_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_reservoir_ph_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_waste_weight_enabled
+            name: Waste weight
+            icon: mdi:scale
+            secondary_info:
+              entity: sensor.gbox420_waste_weight
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_waste_weight_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_waste_weight_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+      - type: entities
+        title: Aero
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_aero1_weight_enabled
+            name: Weight
+            icon: mdi:scale
+            secondary_info:
+              entity: sensor.gbox420_aero1_weight
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_aero1_weight_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_aero1_weight_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+          - type: custom:multiple-entity-row
+            entity: input_boolean.gbox420_alert_aero1_pressure_enabled
+            name: Pressure
+            icon: mdi:gauge
+            secondary_info:
+              entity: sensor.gbox420_aero1_pressure
+              name: false
+            toggle: true
+            entities:
+              - entity: input_text.gbox420_alert_aero1_pressure_min
+                name: Min
+                template: '{{ states(entity) | trim or ''-'' }}'
+              - entity: input_text.gbox420_alert_aero1_pressure_max
+                name: Max
+                template: '{{ states(entity) | trim or ''-'' }}'
+    type: masonry

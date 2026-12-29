@@ -116,8 +116,8 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         <ul>
           <li><code>Gbox420_Mega_Main_ESPHome/Gbox420_Mega_Main_ESPHome.ino</code> — Main module sketch</li>
           <li><code>Gbox420_Mega_Main_ESPHome/ESPHome_MainESP.yaml</code> — ESP8266 ESPHome configuration</li>
-          <li><code>Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml</code> — Home Assistant template entities
-          </li>
+          <li><code>Gbox420_Mega_Main_ESPHome/configuration_gbox420_main.yaml</code> — Home Assistant package
+            (templates, alert helpers, and automations)</li>
           <li><code>Gbox420_Mega_Main_ESPHome/HomeAssistant_Dashboard.yaml</code> — Home Assistant dashboard</li>
           <li><code>Gbox420_Nano_Hempy</code>, <code>Gbox420_Nano_Aero</code>, and <code>Gbox420_Nano_Reservoir</code> —
             wireless Nano modules</li>
@@ -171,6 +171,10 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
           <li>Configure Home Assistant as described in the <a
               href="../home-assistant/dashboards.html#gbox420-dashboard">dashboard guide</a>.</li>
         </ol>
+        <p>In <code>configuration.yaml</code>, add the Gbox420 package entry:</p>
+        <pre><code>homeassistant:
+  packages:
+    gbox420: !include configuration_gbox420_main.yaml</code></pre>
         <p class="note">
           From the repository root, build the Mega sketch with
           <code>.\build.ps1 -Sketch Gbox420_Mega_Main_ESPHome</code> or
@@ -249,8 +253,8 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         <p>
           Components report JSON every five seconds. Examples include <code>Main1</code>, <code>Lt1</code>,
           <code>FanI</code>, <code>DHT1</code>, <code>Ls1</code>, <code>Pow1</code>, <code>Hemp1_B1</code>,
-          <code>Aero1</code>, and <code>Res1</code>. Home Assistant template entities in
-          <code>configuration_gbox420_main.yaml</code> turn these reports into sensors, numbers, switches, and buttons.
+          <code>Aero1</code>, and <code>Res1</code>. The Home Assistant package in
+          <code>configuration_gbox420_main.yaml</code> turns these reports into sensors, numbers, switches, and buttons.
         </p>
         <p>See the <a href="data-exchange.html">data exchange reference</a> for the complete command, time, JSON, and
           wireless packet formats.</p>
