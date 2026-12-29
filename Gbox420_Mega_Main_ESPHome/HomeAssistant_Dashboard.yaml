@@ -62,6 +62,8 @@ decluttering_templates:
           name: Timer schedule
           toggle: true
           entities:
+            - entity: sensor.gbox420_light[[light]]_schedule
+              name: Schedule
             - entity: sensor.gbox420_light[[light]]_ontime
               name: 'On'
             - entity: sensor.gbox420_light[[light]]_offtime
@@ -864,6 +866,60 @@ views:
                 name: Voltage
       - type: vertical-stack
         cards:
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '1'
+              - title: Hempy 1
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '2'
+              - title: Hempy 2
+      - type: vertical-stack
+        cards:
+          - type: custom:decluttering-card
+            template: light_control
+            variables:
+              - light: '1'
+          - type: custom:decluttering-card
+            template: light_control
+            variables:
+              - light: '2'
+      - type: entities
+        state_color: true
+        show_header_toggle: false
+        entities:
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_main_lightsensor1_reading
+            name: Light Sensor
+            icon: mdi:theme-light-dark
+            state_header: Analog
+            entities:
+              - entity: sensor.gbox420_main_lightsensor1_darkbright
+                name: Digital
+        footer:
+          type: graph
+          entity: sensor.gbox420_main_lightsensor1_reading
+          detail: 2
+          hours_to_show: 48
+        card_mod:
+          style: |
+            ha-card {
+              white-space: nowrap;
+            }
+            ha-card::after {
+              content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+              display: block;
+              padding: 4px 16px 8px;
+              font-size: 10px;
+              line-height: 12px;
+              color: var(--secondary-text-color);
+              text-align: justify;
+              text-align-last: justify;
+            }
+      - type: vertical-stack
+        cards:
           - type: entities
             show_header_toggle: false
             state_color: true
@@ -971,46 +1027,6 @@ views:
                   margin-top: 4px;
                   padding-bottom: 8px;
                 }
-      - type: entities
-        state_color: true
-        show_header_toggle: false
-        entities:
-          - type: custom:multiple-entity-row
-            entity: sensor.gbox420_main_lightsensor1_reading
-            name: Light Sensor
-            icon: mdi:theme-light-dark
-            state_header: Analog
-            entities:
-              - entity: sensor.gbox420_main_lightsensor1_darkbright
-                name: Digital
-        footer:
-          type: graph
-          entity: sensor.gbox420_main_lightsensor1_reading
-          detail: 2
-          hours_to_show: 48
-        card_mod:
-          style: |
-            ha-card {
-              white-space: nowrap;
-            }
-            ha-card::after {
-              content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
-              display: block;
-              padding: 4px 16px 8px;
-              font-size: 10px;
-              line-height: 12px;
-              color: var(--secondary-text-color);
-              text-align: justify;
-              text-align-last: justify;
-            }
-      - type: custom:decluttering-card
-        template: light_control
-        variables:
-          - light: '1'
-      - type: custom:decluttering-card
-        template: light_control
-        variables:
-          - light: '2'
       - type: vertical-stack
         cards:
           - type: entities
@@ -1251,16 +1267,6 @@ views:
                   margin-top: 4px;
                   padding-bottom: 8px;
                 } 
-      - type: custom:decluttering-card
-        template: hempy_bucket
-        variables:
-          - bucket: '1'
-          - title: Hempy 1
-      - type: custom:decluttering-card
-        template: hempy_bucket
-        variables:
-          - bucket: '2'
-          - title: Hempy 2
   - path: Alerts
     title: Alerts
     icon: mdi:bell-alert

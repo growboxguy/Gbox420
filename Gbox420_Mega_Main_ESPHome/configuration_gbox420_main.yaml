@@ -1732,6 +1732,40 @@ template:
       - trigger: time_pattern
         minutes: "/1"
     sensor:
+        - name: "Gbox420 Light1 Schedule"
+          unique_id: gbox420_light1_schedule
+          availability: >
+            {{ has_value('number.gbox420_light1_ontimehour')
+               and has_value('number.gbox420_light1_ontimeminute')
+               and has_value('number.gbox420_light1_offtimehour')
+               and has_value('number.gbox420_light1_offtimeminute') }}
+          state: >
+            {% set on = states('number.gbox420_light1_ontimehour') | int * 60
+                      + states('number.gbox420_light1_ontimeminute') | int %}
+            {% set off = states('number.gbox420_light1_offtimehour') | int * 60
+                       + states('number.gbox420_light1_offtimeminute') | int %}
+            {% set m = (off - on) % 1440 %}
+            {% macro hm(x) -%}
+              {{ x // 60 }}{% if x % 60 %}:{{ '%02d' | format(x % 60) }}{% endif %}
+            {%- endmacro %}
+            {{ hm(m) }}/{{ hm(1440 - m) }}
+        - name: "Gbox420 Light2 Schedule"
+          unique_id: gbox420_light2_schedule
+          availability: >
+            {{ has_value('number.gbox420_light2_ontimehour')
+               and has_value('number.gbox420_light2_ontimeminute')
+               and has_value('number.gbox420_light2_offtimehour')
+               and has_value('number.gbox420_light2_offtimeminute') }}
+          state: >
+            {% set on = states('number.gbox420_light2_ontimehour') | int * 60
+                      + states('number.gbox420_light2_ontimeminute') | int %}
+            {% set off = states('number.gbox420_light2_offtimehour') | int * 60
+                       + states('number.gbox420_light2_offtimeminute') | int %}
+            {% set m = (off - on) % 1440 %}
+            {% macro hm(x) -%}
+              {{ x // 60 }}{% if x % 60 %}:{{ '%02d' | format(x % 60) }}{% endif %}
+            {%- endmacro %}
+            {{ hm(m) }}/{{ hm(1440 - m) }}
         - name: "Gbox420 Light1 Expected State"
           unique_id: gbox420_light1_expected_state
           default_entity_id: sensor.gbox420_light1_expected_state
