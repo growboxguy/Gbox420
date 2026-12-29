@@ -1998,6 +1998,13 @@ input_text:
     max: 255
     mode: text
     icon: mdi:bell-check
+  gbox420_alert_ha_notified_message:
+    name: "Gbox420 Alert HA Notified Message"
+    initial: ""
+    min: 0
+    max: 255
+    mode: text
+    icon: mdi:bell-check
   gbox420_alert_internal_temp_min:
     name: "Alert Internal temperature Min"
     initial: "16"
@@ -2552,17 +2559,18 @@ automation:
         {{ devices | reject('equalto', '') | list }}
       all_mobile_devices: "{{ mobile_devices }}"
       current_alert_codes: >-
-        {% set raw = state_attr('sensor.gbox420_alert_summary', 'alerts') %}
-        {% set alerts = (raw | from_json([]) if raw is string else (raw or [])) or [] %}
-        {% if alerts is not sequence or alerts is string or alerts is mapping %}
-          {% set alerts = [] %}
-        {% endif %}
-        {% set codes = [] %}
-        {% for a in alerts %}
-          {% set codes = codes + [a.get('code', '')] %}
-        {% endfor %}
-        {{ codes | sort | join(',') }}
+        {%- set raw = state_attr('sensor.gbox420_alert_summary', 'alerts') -%}
+        {%- set alerts = (raw | from_json([]) if raw is string else (raw or [])) or [] -%}
+        {%- if alerts is not sequence or alerts is string or alerts is mapping -%}
+          {%- set alerts = [] -%}
+        {%- endif -%}
+        {%- set codes = [] -%}
+        {%- for a in alerts -%}
+          {%- set codes = codes + [a.get('code', '')] -%}
+        {%- endfor -%}
+        {{- codes | sort | join(',') | trim -}}
       notified_codes: "{{ states('input_text.gbox420_alert_mobile_notified_codes') | string | trim }}"
+      ha_notified_message: "{{ states('input_text.gbox420_alert_ha_notified_message') | string | trim }}"
       unacked_count: >-
         {% set raw = state_attr('sensor.gbox420_alert_summary', 'alerts') %}
         {% set alerts = (raw | from_json([]) if raw is string else (raw or [])) or [] %}
@@ -2608,12 +2616,14 @@ automation:
         {{- ns.lines | join('\n') -}}
     actions:
       # Persistent notification: show while System alerts is on and at least one alert is unacknowledged.
+      # Only creates/updates when the message content changes to avoid refreshing every minute.
       - choose:
           - conditions:
               - condition: template
                 value_template: >-
                   {{ is_state('input_boolean.gbox420_ha_notifications_enabled', 'on') and
-                     unacked_count | int > 0 }}
+                     unacked_count | int > 0 and
+                     alert_message != ha_notified_message }}
             sequence:
               - action: persistent_notification.create
                 data:
@@ -2621,6 +2631,25 @@ automation:
                   notification_id: gbox420_sensor_alerts
                   message: >-
                     {{ alert_message }}{{ '\n\n' }}[Gbox420 dashboard](/lovelace-gbox420/Gbox420)
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.gbox420_alert_ha_notified_message
+                data:
+                  value: "{{ alert_message }}"
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ is_state('input_boolean.gbox420_ha_notifications_enabled', 'on') and
+                     unacked_count | int == 0 }}
+            sequence:
+              - action: persistent_notification.dismiss
+                data:
+                  notification_id: gbox420_sensor_alerts
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.gbox420_alert_ha_notified_message
+                data:
+                  value: ""
           - conditions:
               - condition: template
                 value_template: "true"
