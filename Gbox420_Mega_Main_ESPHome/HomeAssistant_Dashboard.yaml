@@ -671,7 +671,8 @@ views:
                   }
                   ha-markdown {
                     padding-top: 4px !important;
-                    padding-bottom: {{ '46px' if states('sensor.gbox420_alert_summary') | int(0) > 0 else '14px' }} !important;
+                    padding-bottom: 14px !important;
+                    padding-right: {{ '90px' if states('sensor.gbox420_alert_summary') | int(0) > 0 else '0px' }} !important;
                   }
                   .card-content {
                     padding: 0 !important;
@@ -692,17 +693,16 @@ views:
                   }
                   div.entities-row {
                     position: absolute !important;
-                    right: 10px;
-                    bottom: 10px;
+                    right: 8px;
+                    bottom: 4px;
                     padding: 0 !important;
                     --mdc-icon-button-size: 32px;
                   }
                   div.entities-row div.entity {
                     margin: 0 !important;
                     padding: 0 !important;
-                    flex-direction: row !important;
+                    flex-direction: column !important;
                     align-items: center !important;
-                    gap: 4px;
                     cursor: pointer;
                   }
             entities:
