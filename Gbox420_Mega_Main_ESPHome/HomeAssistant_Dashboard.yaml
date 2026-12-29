@@ -318,9 +318,23 @@ decluttering_templates:
               .header {
                 display: none;
               }
+              .graph__container {
+                flex-wrap: wrap;
+              }
+              .graph__container::after {
+                content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                flex-basis: 100%;
+                box-sizing: border-box;
+                padding: 4px 16px 0;
+                font-size: 10px;
+                line-height: 12px;
+                color: var(--secondary-text-color);
+                text-align: justify;
+                text-align-last: justify;
+              }
               .graph__legend {
                 font-size: 10px;
-                margin-top: -10px;
+                margin-top: 4px;
                 padding-bottom: 8px;
               }
 views:
@@ -810,13 +824,28 @@ views:
                   border-top-right-radius: 0px;
                   margin-top: -16px;
                 }
+                .header {
+                  display: none;
+                }
+                .graph__container {
+                  flex-wrap: wrap;
+                }
+                .graph__container::after {
+                  content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                  flex-basis: 100%;
+                  box-sizing: border-box;
+                  padding: 4px 16px 0;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: var(--secondary-text-color);
+                  text-align: justify;
+                  text-align-last: justify;
+                }
                 .graph__legend {
                   font-size: 10px;
                   line-height: 10px;
-                  margin-top: -10px;
-                }
-                .header {
-                  display: none;
+                  margin-top: 4px;
+                  padding-bottom: 8px;
                 }
       - type: entities
         entities:
@@ -923,9 +952,23 @@ views:
                 .header {
                   display: none;
                 }
+                .graph__container {
+                  flex-wrap: wrap;
+                }
+                .graph__container::after {
+                  content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                  flex-basis: 100%;
+                  box-sizing: border-box;
+                  padding: 4px 16px 0;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: var(--secondary-text-color);
+                  text-align: justify;
+                  text-align-last: justify;
+                }
                 .graph__legend {
                   font-size: 10px;
-                  margin-top: -10px;
+                  margin-top: 4px;
                   padding-bottom: 8px;
                 }
       - type: entities
@@ -949,6 +992,16 @@ views:
           style: |
             ha-card {
               white-space: nowrap;
+            }
+            ha-card::after {
+              content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+              display: block;
+              padding: 4px 16px 8px;
+              font-size: 10px;
+              line-height: 12px;
+              color: var(--secondary-text-color);
+              text-align: justify;
+              text-align-last: justify;
             }
       - type: custom:decluttering-card
         template: light_control
@@ -1179,11 +1232,25 @@ views:
                 .header {
                   display: none;
                 }
+                .graph__container {
+                  flex-wrap: wrap;
+                }
+                .graph__container::after {
+                  content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                  flex-basis: 100%;
+                  box-sizing: border-box;
+                  padding: 4px 16px 0;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: var(--secondary-text-color);
+                  text-align: justify;
+                  text-align-last: justify;
+                }
                 .graph__legend {
                   font-size: 10px;
-                  margin-top: -10px;
+                  margin-top: 4px;
                   padding-bottom: 8px;
-                }  
+                } 
       - type: custom:decluttering-card
         template: hempy_bucket
         variables:
