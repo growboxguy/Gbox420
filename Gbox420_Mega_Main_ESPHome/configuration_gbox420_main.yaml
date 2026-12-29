@@ -1979,346 +1979,288 @@ template:
 input_text:
   gbox420_alert_acknowledged:
     name: "Gbox420 Alert Acknowledged"
-    initial: ""
     min: 0
     max: 255
     mode: text
     icon: mdi:check-all
   gbox420_alert_mobile_selected:
     name: "Gbox420 Alert Mobile Devices Selected"
-    initial: ""
     min: 0
     max: 255
     mode: text
     icon: mdi:cellphone-check
   gbox420_alert_mobile_notified_codes:
     name: "Gbox420 Alert Mobile Notified Codes"
-    initial: ""
     min: 0
     max: 255
     mode: text
     icon: mdi:bell-check
   gbox420_alert_ha_notified_message:
     name: "Gbox420 Alert HA Notified Message"
-    initial: ""
     min: 0
     max: 255
     mode: text
     icon: mdi:bell-check
   gbox420_alert_internal_temp_min:
     name: "Alert Internal temperature Min"
-    initial: "16"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_internal_temp_max:
     name: "Alert Internal temperature Max"
-    initial: "25"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_internal_humidity_min:
     name: "Alert Internal humidity Min"
-    initial: "40"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_internal_humidity_max:
     name: "Alert Internal humidity Max"
-    initial: "60"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_external_temp_min:
     name: "Alert External temperature Min"
-    initial: "16"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_external_temp_max:
     name: "Alert External temperature Max"
-    initial: "25"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_external_humidity_min:
     name: "Alert External humidity Min"
-    initial: "40"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_external_humidity_max:
     name: "Alert External humidity Max"
-    initial: "60"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_bucket1_weight_min:
     name: "Alert Hempy 1 weight Min"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_bucket1_weight_max:
     name: "Alert Hempy 1 weight Max"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_bucket2_weight_min:
     name: "Alert Hempy 2 weight Min"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_bucket2_weight_max:
     name: "Alert Hempy 2 weight Max"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_aero1_weight_min:
     name: "Alert Aero weight Min"
-    initial: "5"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_aero1_weight_max:
     name: "Alert Aero weight Max"
-    initial: "15"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_aero1_pressure_min:
     name: "Alert Aero pressure Min"
-    initial: "5"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_aero1_pressure_max:
     name: "Alert Aero pressure Max"
-    initial: "7"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_reservoir_weight_min:
     name: "Alert Reservoir weight Min"
-    initial: "1"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_reservoir_weight_max:
     name: "Alert Reservoir weight Max"
-    initial: "80"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_reservoir_watertemp_min:
     name: "Alert Reservoir water temperature Min"
-    initial: "16"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_reservoir_watertemp_max:
     name: "Alert Reservoir water temperature Max"
-    initial: "25"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_reservoir_tds_min:
     name: "Alert Reservoir TDS Min"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_reservoir_tds_max:
     name: "Alert Reservoir TDS Max"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_reservoir_ph_min:
     name: "Alert Reservoir pH Min"
-    initial: "6.7"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_reservoir_ph_max:
     name: "Alert Reservoir pH Max"
-    initial: "7.3"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_waste_weight_min:
     name: "Alert Waste weight Min"
-    initial: ""
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_waste_weight_max:
     name: "Alert Waste weight Max"
-    initial: "20"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_power1_current_min:
     name: "Alert AC current Min"
-    initial: "0.05"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_power1_current_max:
     name: "Alert AC current Max"
-    initial: "4"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_power1_power_min:
     name: "Alert AC power Min"
-    initial: "5"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_power1_power_max:
     name: "Alert AC power Max"
-    initial: "500"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
   gbox420_alert_power1_voltage_min:
     name: "Alert AC voltage Min"
-    initial: "220"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-down
   gbox420_alert_power1_voltage_max:
     name: "Alert AC voltage Max"
-    initial: "240"
     min: 0
-    max: 30
+    max: 255
     mode: text
     icon: mdi:arrow-up
 
 input_boolean:
   gbox420_ha_notifications_enabled:
     name: "Gbox420 HA notifications Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_mobile_notifications_enabled:
     name: "Gbox420 Mobile notifications Enabled"
-    initial: false
     icon: mdi:cellphone-message
   gbox420_alert_internal_temp_enabled:
     name: "Gbox420 Alert Internal temperature Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_internal_humidity_enabled:
     name: "Gbox420 Alert Internal humidity Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_external_temp_enabled:
     name: "Gbox420 Alert External temperature Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_external_humidity_enabled:
     name: "Gbox420 Alert External humidity Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_light1_state_enabled:
     name: "Gbox420 Alert Light 1 status Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_light2_state_enabled:
     name: "Gbox420 Alert Light 2 status Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_bucket1_weight_enabled:
     name: "Gbox420 Alert Hempy 1 weight Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_bucket2_weight_enabled:
     name: "Gbox420 Alert Hempy 2 weight Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_aero1_weight_enabled:
     name: "Gbox420 Alert Aero weight Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_aero1_pressure_enabled:
     name: "Gbox420 Alert Aero pressure Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_reservoir_weight_enabled:
     name: "Gbox420 Alert Reservoir weight Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_reservoir_watertemp_enabled:
     name: "Gbox420 Alert Reservoir water temperature Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_reservoir_tds_enabled:
     name: "Gbox420 Alert Reservoir TDS Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_reservoir_ph_enabled:
     name: "Gbox420 Alert Reservoir pH Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_waste_weight_enabled:
     name: "Gbox420 Alert Waste weight Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_power1_current_enabled:
     name: "Gbox420 Alert AC current Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_power1_power_enabled:
     name: "Gbox420 Alert AC power Enabled"
-    initial: false
     icon: mdi:bell-alert
   gbox420_alert_power1_voltage_enabled:
     name: "Gbox420 Alert AC voltage Enabled"
-    initial: false
     icon: mdi:bell-alert
   # Mobile notification tracking (generic, not device-specific).
   gbox420_alert_mobile_notified:
     name: "Gbox420 Alert Mobile Notified"
-    initial: false
     icon: mdi:cellphone-check
   gbox420_alert_defaults_initialized:
     name: "Gbox420 Alert Defaults Initialized"
-    initial: false
     icon: mdi:check-circle-outline
 
 script:
@@ -2615,9 +2557,35 @@ automation:
         {%- endfor -%}
         {{- ns.lines | join('\n') -}}
     actions:
-      # Persistent notification: show while System alerts is on and at least one alert is unacknowledged.
+      # Persistent notification: show while HA notifications is on and at least one alert is unacknowledged.
       # Only creates/updates when the message content changes to avoid refreshing every minute.
       - choose:
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ not is_state('input_boolean.gbox420_ha_notifications_enabled', 'on') }}
+            sequence:
+              - action: persistent_notification.dismiss
+                data:
+                  notification_id: gbox420_sensor_alerts
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.gbox420_alert_ha_notified_message
+                data:
+                  value: ""
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ unacked_count | int == 0 }}
+            sequence:
+              - action: persistent_notification.dismiss
+                data:
+                  notification_id: gbox420_sensor_alerts
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.gbox420_alert_ha_notified_message
+                data:
+                  value: ""
           - conditions:
               - condition: template
                 value_template: >-
@@ -2636,27 +2604,6 @@ automation:
                   entity_id: input_text.gbox420_alert_ha_notified_message
                 data:
                   value: "{{ alert_message }}"
-          - conditions:
-              - condition: template
-                value_template: >-
-                  {{ is_state('input_boolean.gbox420_ha_notifications_enabled', 'on') and
-                     unacked_count | int == 0 }}
-            sequence:
-              - action: persistent_notification.dismiss
-                data:
-                  notification_id: gbox420_sensor_alerts
-              - action: input_text.set_value
-                target:
-                  entity_id: input_text.gbox420_alert_ha_notified_message
-                data:
-                  value: ""
-          - conditions:
-              - condition: template
-                value_template: "true"
-            sequence:
-              - action: persistent_notification.dismiss
-                data:
-                  notification_id: gbox420_sensor_alerts
 
       # Mobile notification with Acknowledge action. Sends to all selected devices.
       # Only sends when the set of alert codes changes (new alert or alert cleared).
