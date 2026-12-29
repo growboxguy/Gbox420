@@ -1299,16 +1299,32 @@ views:
               phone or tablet running the Home Assistant app.** Leave it empty
               for no mobile notifications.
 
-               **Finding your mobile device name:**
 
-              1. Go to **Settings → Tools → States**
+              <details>
 
-              2. Search for `notify.`
+              <summary><b>Available devices</b> (tap to show)</summary>
 
-              3. Copy the part after it (`notify.samsungs25` → `samsungs25`)
 
-              4. Separate multiple devices with commas:
-              `samsungs25,iphone,tablet`
+              {% set devices = integration_entities('mobile_app') |
+              map('device_id') | reject('none') | unique | list %}
+
+              {% for d in devices %}
+
+              - `{{ device_attr(d, 'name') | slugify }}` ({{ device_attr(d,
+              'name_by_user') or device_attr(d, 'name') }})
+
+              {%- else %}
+
+              No devices found. Sign in with the Home Assistant app on your
+              phone first.
+
+              {%- endfor %}
+
+
+              Separate multiple devices with commas: `samsungs25,iphone,tablet`
+
+
+              </details>
             card_mod:
               style: |
                 ha-card {
