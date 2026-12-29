@@ -554,41 +554,6 @@ views:
                   .card-content {
                     padding: 0 !important;
                   }
-          - type: custom:multiple-entity-row
-            entity: script.gbox420_alert_acknowledge
-            name: false
-            icon: none
-            show_state: false
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    display: block;
-                    height: 0;
-                    position: relative;
-                    z-index: 2;
-                  }
-                  div.entities-row {
-                    justify-content: flex-end !important;
-                    width: 100%;
-                    padding: 2px 10px 0 0 !important;
-                    box-sizing: border-box !important;
-                    --mdc-icon-button-size: 32px;
-                  }
-                  div.entities-row div.entity {
-                    margin: 0 !important;
-                    padding: 0 !important;
-                    flex-direction: row !important;
-                    align-items: center !important;
-                    gap: 4px;
-                    cursor: pointer;
-                  }
-            entities:
-              - icon: mdi:check-all
-                name: Acknowledge
-                tap_action:
-                  action: perform-action
-                  perform_action: script.gbox420_alert_acknowledge
           - type: markdown
             card_size: 2
             entity_id: sensor.gbox420_alert_summary
@@ -690,11 +655,46 @@ views:
                   }
                   ha-markdown {
                     padding-top: 4px !important;
-                    padding-bottom: 4px !important;
+                    padding-bottom: {{ '46px' if states('sensor.gbox420_alert_summary') | int(0) > 0 else '14px' }} !important;
                   }
                   .card-content {
                     padding: 0 !important;
                   }
+          - type: custom:multiple-entity-row
+            entity: script.gbox420_alert_acknowledge
+            name: false
+            icon: none
+            show_state: false
+            card_mod:
+              style:
+                .: |
+                  :host {
+                    display: block;
+                    height: 0;
+                    position: relative;
+                    z-index: 2;
+                  }
+                  div.entities-row {
+                    position: absolute !important;
+                    right: 10px;
+                    bottom: 10px;
+                    padding: 0 !important;
+                    --mdc-icon-button-size: 32px;
+                  }
+                  div.entities-row div.entity {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    flex-direction: row !important;
+                    align-items: center !important;
+                    gap: 4px;
+                    cursor: pointer;
+                  }
+            entities:
+              - icon: mdi:check-all
+                name: Acknowledge
+                tap_action:
+                  action: perform-action
+                  perform_action: script.gbox420_alert_acknowledge
       - type: vertical-stack
         cards:
           - type: entities
