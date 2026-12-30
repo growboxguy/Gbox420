@@ -49,6 +49,14 @@
             <p>Check the configuration and restart Home Assistant. The package creates the Gbox420 entities from the
                 JSON reports and serial messages sent by ESPHome. The ESPHome device must be configured first; see the
                 <a href="../arduino/main-module.html#configuration">Main module ESPHome guide</a>.</p>
+            <p>The Main module reports both tents separately: <code>Fan1</code> (flowering) and <code>Fan2</code>
+                (vegetative) internal fans, <code>DHT1</code> (flowering), <code>DHT2</code> (vegetative) and
+                <code>DHT3</code> (external) temperature/humidity sensors, and <code>Ls1</code> (flowering) and
+                <code>Ls2</code> (vegetative) light sensors. The package turns these into template sensors
+                (<code>sensor.gbox420_internal_temp</code> — Flowering, DHT1), <code>sensor.gbox420_vegetative_temp</code>,
+                <code>sensor.gbox420_main_external_temp</code>, <code>sensor.gbox420_main_lightsensor2_reading</code>,
+                and so on) and the dashboard shows them in the Temp &amp; Humidity row, the mini-graph, and the
+                Light Sensor 2 card. The vegetative and DHT3 readings also have alert min/max rows in the Alerts tab.</p>
 
             <h2 id="alerts">Sensor alerts</h2>
             <p>The dashboard includes an <strong>Alerts</strong> tab for configurable sensor ranges. The same
