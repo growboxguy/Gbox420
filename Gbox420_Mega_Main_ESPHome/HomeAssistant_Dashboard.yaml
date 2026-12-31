@@ -84,6 +84,11 @@ decluttering_templates:
               name: Dim duration
               delay: 5000
               speed: 250
+            - type: custom:numberbox-card
+              entity: number.gbox420_light[[light]]_dimlevel
+              name: Dim level
+              delay: 5000
+              speed: 250
             - type: custom:stack-in-card
               mode: horizontal
               card_mod:

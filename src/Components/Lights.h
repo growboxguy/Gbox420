@@ -40,6 +40,7 @@ public:
 
   void dimLightsOnOff();                ///< Temporarily dim the lights while working on the plants
   void setDimDuration(int NewDuration); ///< Length of the temporary dimming in minutes, limited to 1-255
+  void setDimLevel(int NewLevel);       ///< Brightness the temporary dimming dims to, limited to 0-100%
 
   void setTimerOnOff(bool TimerState);  ///< Enables or disables the timer
   void setOnTime(const char *OnTime);   ///< Format: hhmm (24h), example: 0420. Invalid input is ignored
@@ -106,6 +107,7 @@ protected:
   uint8_t &DimmingPin;      ///< PWM pin, drives the dimming optocoupler
   uint8_t &DimmingLimit;    ///< Lowest dimming level of the LED driver (%)
   uint8_t &DimmingDuration; ///< Timeout of temporary dimming (minutes)
+  uint8_t &DimmingLevel;    ///< Brightness the temporary dimming dims to (%)
   bool &Status;             ///< Lights ON or OFF
   bool &TimerEnabled;       ///< true - the timer switches the light on and off
 

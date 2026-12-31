@@ -19,7 +19,7 @@
  * \brief Version of the settings layout stored in the EEPROM
  * \details Increment this after changing the SAVED TO EEPROM section (the Settings struct) to force overwriting the stored settings in the Arduino's EEPROM.
  */
-static const uint8_t Version = 3;
+static const uint8_t Version = 5;
 
 // NOT SAVED TO EEPROM
 
@@ -105,24 +105,34 @@ typedef struct __attribute__((packed))
   };
   struct AirPumpSettings Ap1 = {.Pin = 23, .State = true}; ///< Air pump defaults
 
-  /** \brief DHTSensor default settings */
+  /** \brief DHTSensor default settings
+   * \details DHT1 is the flowering tent sensor (DAT pin 3), DHT2 is the vegetative tent sensor (DAT pin 4), and DHT3 is the external sensor (DAT pin 5).
+   */
   struct DHTSensorSettings
   {
     uint8_t Pin;  ///< Data (DAT) pin mapped to the DHT sensor
     uint8_t Type; ///< Sensor model: 11 for DHT11, 12 for DHT12, 21 for DHT21/AM2301, 22 for DHT22
   };
-  struct DHTSensorSettings DHT1 = {.Pin = 3, .Type = 22}; ///< Temperature and humidity sensor defaults
+  struct DHTSensorSettings DHT1 = {.Pin = 3, .Type = 22}; ///< Flowering tent temperature/humidity sensor defaults
+  struct DHTSensorSettings DHT2 = {.Pin = 4, .Type = 22}; ///< Vegetative tent temperature/humidity sensor defaults
+  struct DHTSensorSettings DHT3 = {.Pin = 5, .Type = 22}; ///< External temperature/humidity sensor defaults
+
 
   /** \brief Fan default settings */
   struct FanSettings
   {
     uint8_t OnOffPin; ///< Relay pin switching the fan on and off
-    uint8_t SpeedPin; ///< Relay pin switching the fan speed
+    uint8_t SpeedPin; ///< Relay pin switching the fan speed; 0 = single-speed fan (no speed relay)
     bool State;       ///< true: ON, false: OFF
-    bool HighSpeed;   ///< true: High speed, false: Low speed
+    bool HighSpeed;   ///< true: High speed, false: Low speed; ignored when SpeedPin is 0
+
+    /** \brief Creates fan settings */
+    FanSettings(uint8_t onOffPin, bool state, bool highSpeed, uint8_t speedPin = 0)
+        : OnOffPin(onOffPin), SpeedPin(speedPin), State(state), HighSpeed(highSpeed) {}
   };
-  struct FanSettings FanI = {.OnOffPin = 25, .SpeedPin = 26, .State = true, .HighSpeed = true}; ///< Internal fan defaults
-  struct FanSettings FanE = {.OnOffPin = 27, .SpeedPin = 28, .State = true, .HighSpeed = true}; ///< Exhaust fan defaults
+  struct FanSettings Fan1 = FanSettings(25, true, true);     ///< Flowering tent; SpeedPin defaults to 0
+  struct FanSettings Fan2 = FanSettings(26, true, true);     ///< Vegetative tent; SpeedPin defaults to 0
+  struct FanSettings FanE = FanSettings(27, true, true, 28); ///< Exhaust fan defaults
 
   /** \brief MainModule default settings */
   struct MainModuleSettings
@@ -154,21 +164,26 @@ typedef struct __attribute__((packed))
   };
   struct HempyModuleSettings HempyModule1 = {.StartWeight_B1 = 18, .WateringIncrement_B1 = 0.1, .EvaporationTarget_B1 = 0.4, .DrainTargetWeight_B1 = 0.1, .MaxWeight_B1 = 20, .StartWeight_B2 = 16, .WateringIncrement_B2 = 0.3, .EvaporationTarget_B2 = 0.4, .DrainTargetWeight_B2 = 0.1, .MaxWeight_B2 = 20.0, .PumpTimeOut_B1 = 30, .DrainWaitTime_B1 = 300, .PumpTimeOut_B2 = 30, .DrainWaitTime_B2 = 300, .PumpSpeed_B1 = 40, .PumpSpeed_B2 = 40}; ///< Hempy module defaults
 
-  /** \brief LightSensor default settings */
+  /** \brief LightSensor default settings
+   * \details Ls1 is the flowering tent sensor (D0 pin 6, analog A0), and Ls2 is the vegetative tent sensor (D0 pin 7, analog A1).
+   * LightSensor1 D0 was moved from port 4 to 6 (Arduino digital pin 6).
+   */
   struct LightSensorSettings
   {
     uint8_t DigitalPin; ///< Pin reading the digital output (D0) of the light sensor
     uint8_t AnalogPin;  ///< Pin reading the analog output (A0) of the light sensor
   };
-  struct LightSensorSettings Ls1 = {.DigitalPin = 4, .AnalogPin = A0}; ///< Light sensor defaults
+  struct LightSensorSettings Ls1 = {.DigitalPin = 6, .AnalogPin = A0}; ///< Flowering tent light sensor defaults
+  struct LightSensorSettings Ls2 = {.DigitalPin = 7, .AnalogPin = A1}; ///< Vegetative tent light sensor defaults
 
   /** \brief Lights default settings */
   struct LightsSettings
   {
     uint8_t RelayPin;        ///< Relay pin switching the LED driver power
     uint8_t DimmingPin;      ///< PWM pin driving the dimming optocoupler
-    uint8_t DimmingLimit;    ///< Minimum dimming level (%), prevents drop-out or flickering
+    uint8_t DimmingLimit;    ///< Minimum dimming level (%), prevents drop-out or flickering. Look in LED driver specs
     uint8_t DimmingDuration; ///< Timeout of the temporary dimming in minutes
+    uint8_t DimmingLevel;    ///< Brightness the temporary dimming dims to, 0 - 100%
     uint8_t Brightness;      ///< Brightness, 0 - 100%
     uint8_t OnHour;          ///< Timer: Turn on hour
     uint8_t OnMinute;        ///< Timer: Turn on minute
@@ -177,8 +192,8 @@ typedef struct __attribute__((packed))
     bool Status;             ///< true: ON, false: OFF
     bool TimerEnabled;       ///< Follow the On/Off schedule
   };
-  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 16, .DimmingDuration = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = true}; ///< Light 1 defaults
-  struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 6, .DimmingDuration = 10, .Brightness = 55, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false}; ///< Light 2 defaults (optional)
+  struct LightsSettings Lt1 = {.RelayPin = 29, .DimmingPin = 11, .DimmingLimit = 10, .DimmingDuration = 10, .DimmingLevel = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 16, .OffMinute = 20, .Status = false, .TimerEnabled = false}; ///< Flowering tent light assembly defaults
+  struct LightsSettings Lt2 = {.RelayPin = 24, .DimmingPin = 12, .DimmingLimit = 10, .DimmingDuration = 10, .DimmingLevel = 10, .Brightness = 75, .OnHour = 4, .OnMinute = 20, .OffHour = 22, .OffMinute = 20, .Status = false, .TimerEnabled = false}; ///< Vegetative tent light assembly defaults
 
   /** \brief ReservoirModule default settings (nothing is stored yet) */
   struct ReservoirModuleSettings

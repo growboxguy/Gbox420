@@ -18,6 +18,7 @@ Lights::Lights(const __FlashStringHelper *Name, Module *Parent, Settings::Lights
       DimmingPin(DefaultSettings->DimmingPin),
       DimmingLimit(DefaultSettings->DimmingLimit),
       DimmingDuration(DefaultSettings->DimmingDuration),
+      DimmingLevel(DefaultSettings->DimmingLevel),
       Status(DefaultSettings->Status),
       TimerEnabled(DefaultSettings->TimerEnabled)
 {
@@ -41,9 +42,9 @@ void Lights::refresh_Sec()
 void Lights::report()
 {
   snprintf_P(LongMessage, LongMessageLength,
-             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02d:%02d\",\"Of\":\"%02d:%02d\",\"DD\":\"%d\"}}"),
+             PSTR("{\"%S\":{\"S\":\"%d\",\"CB\":\"%d\",\"B\":\"%d\",\"T\":\"%d\",\"On\":\"%02d:%02d\",\"Of\":\"%02d:%02d\",\"DD\":\"%d\",\"DL\":\"%d\"}}"),
              (PGM_P)Name, Status, Status ? Brightness : 0, Brightness, TimerEnabled,
-             OnHour, OnMinute, OffHour, OffMinute, DimmingDuration);
+             OnHour, OnMinute, OffHour, OffMinute, DimmingDuration, DimmingLevel);
   logToSerials(LongMessage, true, 0);
 }
 
@@ -86,7 +87,7 @@ void Lights::dimLightsOnOff()
   Dimmed = !Dimmed;
   if (Dimmed)
     DimmingTimer = millis();
-  setBrightness(Dimmed ? 1 : Brightness, false, false);
+  setBrightness(Dimmed ? DimmingLevel : Brightness, false, false);
   updateRelay();
   logToSerials(getName(Dimmed ? F("dimming ON") : F("dimming OFF")), true, 1);
   playSound(Dimmed);
@@ -95,6 +96,14 @@ void Lights::dimLightsOnOff()
 void Lights::setDimDuration(int NewDuration)
 {
   DimmingDuration = constrain(NewDuration, 1, 255); // 0 would end the dimming immediately, the setting is a uint8_t
+  logToSerials(getName(F("dimming updated")), true, 1);
+}
+
+void Lights::setDimLevel(int NewLevel)
+{
+  DimmingLevel = constrain(NewLevel, 0, 100);
+  if (Dimmed) // Apply the new level right away while dimming
+    setBrightness(DimmingLevel, false, false);
   logToSerials(getName(F("dimming updated")), true, 1);
 }
 

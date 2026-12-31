@@ -1373,6 +1373,25 @@ template:
               command: Lt1_DD
               data: "{{ value }}"
 
+      # LIGHT 1 DIM LEVEL
+      - name: "Gbox420 Light1 DimLevel"
+        unique_id: gbox420_light1_dimlevel
+        default_entity_id: number.gbox420_light1_dimlevel
+        icon: mdi:brightness-1
+        min: 0
+        max: 100
+        step: 1
+        unit_of_measurement: "%"
+        optimistic: false
+        state: >
+          {% set j = trigger.event.data.raw_json.get('Lt1', {}) %}
+          {{ j.get('DL', this.state) | float(none) }}
+        set_value:
+          - action: esphome.mainesp_send_command
+            data:
+              command: Lt1_DL
+              data: "{{ value }}"
+
       # LIGHT 2 BRIGHTNESS
       - name: "Gbox420 Light2 Brightness"
         unique_id: gbox420_light2_brightness
@@ -1497,6 +1516,25 @@ template:
           - action: esphome.mainesp_send_command
             data:
               command: Lt2_DD
+              data: "{{ value }}"
+
+      # LIGHT 2 DIM LEVEL
+      - name: "Gbox420 Light2 DimLevel"
+        unique_id: gbox420_light2_dimlevel
+        default_entity_id: number.gbox420_light2_dimlevel
+        icon: mdi:brightness-1
+        min: 0
+        max: 100
+        step: 1
+        unit_of_measurement: "%"
+        optimistic: false
+        state: >
+          {% set j = trigger.event.data.raw_json.get('Lt2', {}) %}
+          {{ j.get('DL', this.state) | float(none) }}
+        set_value:
+          - action: esphome.mainesp_send_command
+            data:
+              command: Lt2_DL
               data: "{{ value }}"
 
       # AEROPONICS MIN PRESSURE

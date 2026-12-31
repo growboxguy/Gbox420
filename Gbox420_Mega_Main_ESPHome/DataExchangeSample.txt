@@ -80,6 +80,7 @@ CMD:Lt1_OfT:16:20           # Set OFF time to 16:20 (HH:MM)
 CMD:Lt1_D                   # Toggle temporary dimming
 CMD:Lt1_B:75                # Set brightness to 75%
 CMD:Lt1_DD:10               # Set dimming duration to 10 minutes
+CMD:Lt1_DL:1                # Set dimming level to 1%
 
 # --- SOUND COMMANDS (prefix: Sound1_) ---
 CMD:Sound1_E                # Toggle sound on/off (no value = toggle)
