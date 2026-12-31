@@ -93,6 +93,19 @@ template:
               OK
             {% endif %}
           {% endif %}
+        attributes:
+          drift_seconds: >
+            {% set t = trigger.event.data.raw_json.get('Main1', {}).get('T') %}
+            {% if t is none %}
+              {{ this.attributes.get('drift_seconds') }}
+            {% else %}
+              {% set d = strptime(t, '%Y/%m/%d-%H:%M:%S', none) %}
+              {% if d is none or d.year < 2020 %}
+                {{ none }}
+              {% else %}
+                {{ ((d - now().replace(tzinfo=none)).total_seconds() | abs) | round(0) | int }}
+              {% endif %}
+            {% endif %}
 
       # INTERNAL FAN
       - name: "Gbox420 Internal Fan"
@@ -367,7 +380,7 @@ template:
               {{ this.attributes.get('timestamp') }}
             {% endif %}
 
-      # BUCKET 1 LAST WATERED
+      # BUCKET 1 LAST WATERED (counted from entering DRAINING, the end of the watering cycle)
       - name: "Gbox420 Bucket1 LastWatered"
         unique_id: gbox420_bucket1_lastwatered
         default_entity_id: sensor.gbox420_bucket1_lastwatered
@@ -375,16 +388,51 @@ template:
         state: >
           {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
           {% set h = j.get('H1') %}
-          {% set previous = this.attributes.get('last_h1') %}
-          {% if h is not none and h | int(-1) in [2, 3]
-                and previous | int(-1) not in [2, 3] %}
-            {{ now().strftime('%Y %b %d %H:%M') }}
+          {% set previous_h = this.attributes.get('last_h1') %}
+          {% set previous_ts = this.attributes.get('last_watered_timestamp') %}
+          {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+          {% if h is not none and h | int(-1) == 3
+                and previous_h | int(-1) != 3 %}
+            {{ 'Just now' }}
+          {% elif previous_ts and as_datetime(previous_ts) is not none %}
+            {{ relative_time(as_datetime(previous_ts)) }} ago
+          {% elif legacy is not none %}
+            {{ relative_time(legacy) }} ago
           {% elif this.state not in ['unknown', 'unavailable', ''] %}
             {{ this.state }}
           {% else %}
             {{ none }}
           {% endif %}
         attributes:
+          last_watered_timestamp: >
+            {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+            {% set h = j.get('H1') %}
+            {% set previous_h = this.attributes.get('last_h1') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if h is not none and h | int(-1) == 3
+                  and previous_h | int(-1) != 3 %}
+              {{ now().isoformat() }}
+            {% elif legacy is not none %}
+              {{ legacy.isoformat() }}
+            {% else %}
+              {{ this.attributes.get('last_watered_timestamp') }}
+            {% endif %}
+          last_watered: >
+            {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
+            {% set h = j.get('H1') %}
+            {% set previous_h = this.attributes.get('last_h1') %}
+            {% set previous_ts = this.attributes.get('last_watered_timestamp') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if h is not none and h | int(-1) == 3
+                  and previous_h | int(-1) != 3 %}
+              {{ now().strftime('%Y %b %d %H:%M') }}
+            {% elif previous_ts and as_datetime(previous_ts) is not none %}
+              {{ as_datetime(previous_ts).strftime('%Y %b %d %H:%M') }}
+            {% elif legacy is not none %}
+              {{ legacy.strftime('%Y %b %d %H:%M') }}
+            {% else %}
+              {{ this.attributes.get('last_watered') }}
+            {% endif %}
           last_h1: >
             {% set j = trigger.event.data.raw_json.get('Hemp1_B1', {}) %}
             {{ j['H1'] | int(-1) if 'H1' in j else this.attributes.get('last_h1') }}
@@ -500,7 +548,7 @@ template:
             {% set b = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
             {{ now().isoformat() if 'P2' in b else this.attributes.get('timestamp') }}
 
-      # BUCKET 2 LAST WATERED
+      # BUCKET 2 LAST WATERED (counted from entering DRAINING, the end of the watering cycle)
       - name: "Gbox420 Bucket2 LastWatered"
         unique_id: gbox420_bucket2_lastwatered
         default_entity_id: sensor.gbox420_bucket2_lastwatered
@@ -508,16 +556,51 @@ template:
         state: >
           {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
           {% set h = j.get('H2') %}
-          {% set previous = this.attributes.get('last_h2') %}
-          {% if h is not none and h | int(-1) in [2, 3]
-                and previous | int(-1) not in [2, 3] %}
-            {{ now().strftime('%Y %b %d %H:%M') }}
+          {% set previous_h = this.attributes.get('last_h2') %}
+          {% set previous_ts = this.attributes.get('last_watered_timestamp') %}
+          {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+          {% if h is not none and h | int(-1) == 3
+                and previous_h | int(-1) != 3 %}
+            {{ 'Just now' }}
+          {% elif previous_ts and as_datetime(previous_ts) is not none %}
+            {{ relative_time(as_datetime(previous_ts)) }} ago
+          {% elif legacy is not none %}
+            {{ relative_time(legacy) }} ago
           {% elif this.state not in ['unknown', 'unavailable', ''] %}
             {{ this.state }}
           {% else %}
             {{ none }}
           {% endif %}
         attributes:
+          last_watered_timestamp: >
+            {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+            {% set h = j.get('H2') %}
+            {% set previous_h = this.attributes.get('last_h2') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if h is not none and h | int(-1) == 3
+                  and previous_h | int(-1) != 3 %}
+              {{ now().isoformat() }}
+            {% elif legacy is not none %}
+              {{ legacy.isoformat() }}
+            {% else %}
+              {{ this.attributes.get('last_watered_timestamp') }}
+            {% endif %}
+          last_watered: >
+            {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
+            {% set h = j.get('H2') %}
+            {% set previous_h = this.attributes.get('last_h2') %}
+            {% set previous_ts = this.attributes.get('last_watered_timestamp') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if h is not none and h | int(-1) == 3
+                  and previous_h | int(-1) != 3 %}
+              {{ now().strftime('%Y %b %d %H:%M') }}
+            {% elif previous_ts and as_datetime(previous_ts) is not none %}
+              {{ as_datetime(previous_ts).strftime('%Y %b %d %H:%M') }}
+            {% elif legacy is not none %}
+              {{ legacy.strftime('%Y %b %d %H:%M') }}
+            {% else %}
+              {{ this.attributes.get('last_watered') }}
+            {% endif %}
           last_h2: >
             {% set j = trigger.event.data.raw_json.get('Hemp1_B2', {}) %}
             {{ j['H2'] | int(-1) if 'H2' in j else this.attributes.get('last_h2') }}
@@ -734,11 +817,7 @@ template:
           {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
           {% set s = j.get('AS') %}
           {% if s is not none %}
-            {% if j.get('TP', '1') | int(1) == 1 %}
-              {% set names = {0: 'DISABLED', 1: 'IDLE', 2: 'SPRAY', 3: 'STOPSPRAY', 4: 'RELEASE', 5: 'REFILL', 6: 'DRAIN', 7: 'MIX'} %}
-            {% else %}
-              {% set names = {0: 'DISABLED', 1: 'IDLE', 2: 'PRIMING', 3: 'SPRAY', 4: 'RELEASE', 5: 'MIX'} %}
-            {% endif %}
+            {% set names = {0: 'DISABLED', 1: 'IDLE', 2: 'SPRAY', 3: 'STOPSPRAY', 4: 'RELEASE', 5: 'REFILL', 6: 'DRAIN', 7: 'MIX'} %}
             {{ names.get(s | int(-1), 'UNKNOWN') }}
           {% else %}
             {{ this.state }}
@@ -791,7 +870,7 @@ template:
               {{ this.attributes.get('timestamp') }}
             {% endif %}
 
-      # AEROPONICS LAST SPRAY TIME
+      # AEROPONICS LAST SPRAY TIME (counted from entering STOPSPRAY, the end of the spray cycle)
       - name: "Gbox420 Aero1 LastSprayTime"
         unique_id: gbox420_aero1_lastsraytime
         default_entity_id: sensor.gbox420_aero1_lastsraytime
@@ -799,23 +878,54 @@ template:
         state: >
           {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
           {% set s = j.get('AS') %}
-          {% set previous = this.attributes.get('last_spray_timestamp') %}
-          {% if s is not none and s | int(-1) in [2, 3, 4] %}
+          {% set previous_as = this.attributes.get('last_as') %}
+          {% set previous_ts = this.attributes.get('last_spray_timestamp') %}
+          {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+          {% if s is not none and s | int(-1) == 3
+                and previous_as | int(-1) != 3 %}
             {{ 'Just now' }}
-          {% elif previous %}
-            {{ relative_time(as_datetime(previous)) }} ago
+          {% elif previous_ts and as_datetime(previous_ts) is not none %}
+            {{ relative_time(as_datetime(previous_ts)) }} ago
+          {% elif legacy is not none %}
+            {{ relative_time(legacy) }} ago
+          {% elif this.state not in ['unknown', 'unavailable', ''] %}
+            {{ this.state }}
           {% else %}
-            {{ this.state if this.state not in ['unknown', 'unavailable'] else 'N/A' }}
+            {{ none }}
           {% endif %}
         attributes:
           last_spray_timestamp: >
             {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
             {% set s = j.get('AS') %}
-            {% if s is not none and s | int(-1) in [2, 3, 4] %}
+            {% set previous_as = this.attributes.get('last_as') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if s is not none and s | int(-1) == 3
+                  and previous_as | int(-1) != 3 %}
               {{ now().isoformat() }}
+            {% elif legacy is not none %}
+              {{ legacy.isoformat() }}
             {% else %}
               {{ this.attributes.get('last_spray_timestamp') }}
             {% endif %}
+          last_spray: >
+            {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+            {% set s = j.get('AS') %}
+            {% set previous_as = this.attributes.get('last_as') %}
+            {% set previous_ts = this.attributes.get('last_spray_timestamp') %}
+            {% set legacy = strptime(this.state, '%Y %b %d %H:%M', none) %}
+            {% if s is not none and s | int(-1) == 3
+                  and previous_as | int(-1) != 3 %}
+              {{ now().strftime('%Y %b %d %H:%M') }}
+            {% elif previous_ts and as_datetime(previous_ts) is not none %}
+              {{ as_datetime(previous_ts).strftime('%Y %b %d %H:%M') }}
+            {% elif legacy is not none %}
+              {{ legacy.strftime('%Y %b %d %H:%M') }}
+            {% else %}
+              {{ this.attributes.get('last_spray') }}
+            {% endif %}
+          last_as: >
+            {% set j = trigger.event.data.raw_json.get('Aero1', {}) %}
+            {{ j['AS'] | int(-1) if 'AS' in j else this.attributes.get('last_as') }}
 
       # MAIN MODULE FREE RAM
       - name: "Gbox420 Main RAM"
@@ -2715,3 +2825,30 @@ automation:
           action: ACKNOWLEDGE
     actions:
       - action: script.gbox420_alert_acknowledge
+
+  # Mega clock drift check: the Mega reports its clock (Main1.T) in every
+  # JSON report. When it differs from HA time by more than 1 minute, send
+  # the current time via esphome.mainesp_send_time (same TIME: line the
+  # daily resync uses). Only fresh reports are compared, so a stale stored
+  # value cannot look like drift. The Mega accepts unsolicited TIME: lines
+  # and calls setTime() on them.
+  - id: gbox420_main_clock_drift
+    alias: "Gbox420 Main clock drift resync"
+    description: "Send TIME to the Mega when its reported clock differs from HA time by more than 1 minute."
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: esphome.gbox_main_json
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set t = trigger.event.data.raw_json.get('Main1', {}).get('T') %}
+          {% if t is none %}
+            {{ false }}
+          {% else %}
+            {% set d = strptime(t, '%Y/%m/%d-%H:%M:%S', none) %}
+            {{ d is not none and d.year >= 2020
+               and ((d - now().replace(tzinfo=none)).total_seconds() | abs) > 60 }}
+          {% endif %}
+    actions:
+      - action: esphome.mainesp_send_time

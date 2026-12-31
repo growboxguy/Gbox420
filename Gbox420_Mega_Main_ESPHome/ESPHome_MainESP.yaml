@@ -45,6 +45,12 @@
 # The command is prefixed with "CMD:" and sent to the Arduino Mega.
 # The Arduino responds with log messages and JSON reports (see events above).
 #
+# TIME SYNC:
+# Use the ESPHome action: esphome.mainesp_send_time
+# Sends the current HA time to the Mega as a TIME: line (same as the daily
+# resync and the "Syncing time" request). Home Assistant calls it when the
+# Mega's reported clock differs from HA time by more than 1 minute.
+#
 # REQUIRED SECRETS (in secrets.yaml):
 # - mainesp_encryption_key: API encryption key (generate with ESPHome)
 # - mainesp_wifi_ssid: Your WiFi network name
@@ -78,6 +84,11 @@ api:
   encryption:
     key: !secret mainesp_encryption_key
   actions:
+    # HA calls this when the Mega's reported clock differs from HA time by
+    # more than 1 minute (see the gbox420_main_clock_drift automation).
+    - action: send_time
+      then:
+        - script.execute: send_time_to_mega
     - action: send_command
       variables:
         command: string
