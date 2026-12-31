@@ -330,27 +330,6 @@ char *toText_aeroTankState(AeroTankStates State)
   }
 }
 
-char *toText_aeroNoTankState(AeroNoTankStates State)
-{
-  switch (State)
-  {
-  case AeroNoTankStates::DISABLED:
-    return toLabel(F("DISABLED"));
-  case AeroNoTankStates::PRIMING:
-    return toLabel(F("PRIMING"));
-  case AeroNoTankStates::IDLE:
-    return toLabel(F("IDLE"));
-  case AeroNoTankStates::SPRAY:
-    return toLabel(F("SPRAY"));
-  case AeroNoTankStates::RELEASE:
-    return toLabel(F("RELEASE"));
-  case AeroNoTankStates::MIX:
-    return toLabel(F("MIX"));
-  default:
-    return toLabel(F("?"));
-  }
-}
-
 char *toText_hempyState(HempyStates State)
 {
   switch (State)

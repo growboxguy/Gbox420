@@ -73,17 +73,6 @@ enum class AeroTankStates : uint8_t
   MIX        ///< The reservoir is being mixed
 };
 
-/** \brief States of an aeroponics system without a pressure tank */
-enum class AeroNoTankStates : uint8_t
-{
-  DISABLED, ///< Spraying is disabled
-  IDLE,     ///< Waiting for the next spray
-  PRIMING,  ///< The pump is priming before the spray
-  SPRAY,    ///< The pump is running and the spray solenoid is open
-  RELEASE,  ///< The pressure is being released
-  MIX       ///< The reservoir is being mixed
-};
-
 /** \brief States of the light controller with PWM dimming */
 enum class LightStates : uint8_t
 {
@@ -347,12 +336,6 @@ char *toText_onlineStatus(bool Status);
  *  \return Pointer to the shared label buffer containing the state name or "?"
  */
 char *toText_aeroTankState(AeroTankStates State);
-
-/** \brief Converts an Aeroponics no-tank state to text
- *  \param State State to convert
- *  \return Pointer to the shared label buffer containing the state name or "?"
- */
-char *toText_aeroNoTankState(AeroNoTankStates State);
 
 /** \brief Converts a waste reservoir state to text
  *  \param State State to convert

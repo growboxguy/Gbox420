@@ -280,9 +280,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   W  = Weight of reservoir (kg/lbs)
 #   Ma = Max pressure setting (bar/psi)
 #   Mi = Min pressure setting (bar/psi)
-#   AS = Aero state: 0=DISABLED, 1=IDLE, 2=SPRAY, 3=STOPSPRAY, 4=RELEASE,
-#        5=REFILL, 6=DRAIN, 7=MIX (tank) | 0=DISABLED, 1=IDLE, 2=PRIMING,
-#        3=SPRAY, 4=RELEASE, 5=MIX (no tank)
+#   AS = Aero state (AeroTankStates): 0=DISABLED, 1=IDLE, 2=SPRAY,
+#        3=STOPSPRAY, 4=RELEASE, 5=REFILL, 6=DRAIN, 7=MIX
 #   LS = Last spray pressure (bar/psi)
 #   PSt= Pressure pump state: 0=DISABLED, 1=IDLE, 2=PRIMING, 3=RUNNING,
 #        4=BLOWOFF, 5=MIX, 6=BYPASSCLOSE, 7=BYPASSOPEN
@@ -383,7 +382,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 2:  ConfirmSprayDisabled (bool)
 #   Byte 3:  ConfirmSprayNow (bool)
 #   Byte 4:  ConfirmSprayOff (bool)
-#   Byte 5:  AeroState (uint8_t: AeroTankStates or AeroNoTankStates)
+#   Byte 5:  AeroState (uint8_t: AeroTankStates)
 #   Byte 6:  SprayEnabled (bool: current setting)
 #   Bytes 7-10:  Pressure (float, current tank pressure)
 #   Byte 11: PumpState (uint8_t: PressurePumpStates)

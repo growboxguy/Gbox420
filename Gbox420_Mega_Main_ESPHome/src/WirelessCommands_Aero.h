@@ -119,7 +119,7 @@ struct __attribute__((packed)) AeroResponse_P1 : AeroCommonTemplate
    bool ConfirmSprayDisabled = false;                           ///< Confirmation that the SprayDisabled request was processed
    bool ConfirmSprayNow = false;                                ///< Confirmation that the SprayNow request was processed
    bool ConfirmSprayOff = false;                                ///< Confirmation that the SprayOff request was processed
-   uint8_t AeroState = 0;                                       ///< Current state of the controller (AeroTankStates or AeroNoTankStates)
+   uint8_t AeroState = 0;                                       ///< Current state of the controller (AeroTankStates)
    bool SprayEnabled = false;                                   ///< Current spray enabled setting of the Aero module
    float Pressure = 0.0;                                        ///< (bar/psi) Current tank pressure
    PressurePumpStates PumpState = PressurePumpStates::DISABLED; ///< Current state of the pressure pump
