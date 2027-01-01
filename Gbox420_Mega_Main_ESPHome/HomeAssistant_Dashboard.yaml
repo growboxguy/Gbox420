@@ -902,15 +902,6 @@ views:
               --card-row-gap: 2px;
               border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
             }
-            ha-card::before {
-              content: 'Flowering Tent';
-              display: block;
-              padding: 8px 16px 0;
-              font-size: 16px;
-              font-weight: 500;
-              line-height: 20px;
-              color: var(--primary-text-color);
-            }
         cards:
           - type: entities
             state_color: true
@@ -918,7 +909,7 @@ views:
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_internal_temp
-                name: Temp & Humidity
+                name: Flowering Tent
                 secondary_info: last-updated
                 state_header: Temp
                 entities:
@@ -926,7 +917,7 @@ views:
                     name: Humidity
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_internal_fan
-                name: Fan
+                name: Fan 1
                 state_header: State
                 entities:
                   - icon: mdi:fan-off
@@ -1051,16 +1042,7 @@ views:
               --entities-card-row-gap: 2px;
               --card-row-gap: 2px;
               border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
-            }
-            ha-card::before {
-              content: 'Vegetative Tent';
-              display: block;
-              padding: 8px 16px 0;
-              font-size: 16px;
-              font-weight: 500;
-              line-height: 20px;
-              color: var(--primary-text-color);
-            }
+            }    
         cards:
           - type: entities
             state_color: true
@@ -1068,7 +1050,7 @@ views:
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_vegetative_temp
-                name: Temp & Humidity
+                name: Vegetative Tent
                 secondary_info: last-updated
                 state_header: Temp
                 entities:
