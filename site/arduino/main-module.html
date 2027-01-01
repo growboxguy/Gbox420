@@ -78,6 +78,52 @@
             href="#esp8266">ESP8266 and ESPHome section</a> for wiring and configuration.
         </p>
       </section>
+      <section id="tent-specification">
+        <h2>Tent specification</h2>
+        <h3>What a Tent contains</h3>
+        <p>A <strong>Tent</strong> is a logical Home Assistant grouping for one growing space. Each tent has four Main module components:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tent component</th>
+              <th>Flowering tent</th>
+              <th>Vegetative tent</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DHT sensor</td>
+              <td><code>DHT1</code></td>
+              <td><code>DHT2</code></td>
+              <td>Measures air temperature and humidity</td>
+            </tr>
+            <tr>
+              <td>Light sensor (<code>LightSensor</code>)</td>
+              <td><code>Ls1</code></td>
+              <td><code>Ls2</code></td>
+              <td>Measures analog light level and detects dark/light</td>
+            </tr>
+            <tr>
+              <td>Internal fan</td>
+              <td><code>Fan1</code></td>
+              <td><code>Fan2</code></td>
+              <td>Provides single-speed air circulation</td>
+            </tr>
+            <tr>
+              <td>PWM-dimmable light</td>
+              <td><code>Lt1</code></td>
+              <td><code>Lt2</code></td>
+              <td>Controls the LED relay, PWM brightness, timer and temporary dimming</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><code>DHT3</code> is an additional external temperature/humidity sensor, and <code>FanE</code> is the shared two-speed exhaust fan; neither belongs to an individual tent. The firmware continues to report each component separately, so Home Assistant can group them into a tent without changing the JSON format.</p>
+        <img src="../images/arduino/main-module/01-main-module-37816e4d.png" alt="Main module hardware for the Flowering and Vegetative tent layout">
+        <p><em>Main module hardware for the Flowering and Vegetative tent layout.</em></p>
+        <img src="../images/arduino/main-module/21-relay-module-af489173.png" alt="8-channel relay module for the Flowering and Vegetative tent layout">
+        <p><em>Relay hardware for two single-speed internal fans: <code>Fan1</code> (Flowering) and <code>Fan2</code> (Vegetative).</em></p>
+      </section>
       <section>
         <span></span>
         <div class="toc"></div>

@@ -16,6 +16,29 @@
 [Code documentation](https://growboxguy.github.io/Gbox420/docs/) |
 [Patreon](https://www.patreon.com/growboxguy)
 
+## Tent specification
+
+### What a Tent contains
+
+A **Tent** is a logical Home Assistant grouping for one growing space. Each tent has four Main module components:
+
+| Tent component | Flowering tent | Vegetative tent | What it does |
+|---|---|---|---|
+| DHT sensor | `DHT1` | `DHT2` | Measures air temperature and humidity |
+| Light sensor (`LightSensor`) | `Ls1` | `Ls2` | Measures analog light level and detects dark/light |
+| Internal fan | `Fan1` | `Fan2` | Provides single-speed air circulation |
+| PWM-dimmable light | `Lt1` | `Lt2` | Controls the LED relay, PWM brightness, timer and temporary dimming |
+
+`DHT3` is an additional external temperature/humidity sensor, and `FanE` is the shared two-speed exhaust fan; neither belongs to an individual tent. The firmware continues to report each component separately, so Home Assistant can group them into a tent without changing the JSON format.
+
+![Main module hardware for the Flowering and Vegetative tent layout](site/images/arduino/main-module/01-main-module-37816e4d.png)
+
+*Main module hardware for the Flowering and Vegetative tent layout.*
+
+![8-channel relay module for the Flowering and Vegetative tent layout](site/images/arduino/main-module/21-relay-module-af489173.png)
+
+*Relay hardware for two single-speed internal fans: `Fan1` (Flowering) and `Fan2` (Vegetative).*
+
 ## What is Gbox420?
 
 Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, two single-speed internal fans, a two-speed exhaust fan with a carbon filter, and power monitoring. It is controlled and monitored from Home Assistant.
