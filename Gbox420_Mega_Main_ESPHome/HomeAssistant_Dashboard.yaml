@@ -1843,36 +1843,6 @@ views:
                 name: Max
                 template: '{{ states(entity) | trim or ''-'' }}'
           - type: custom:multiple-entity-row
-            entity: input_boolean.gbox420_alert_external_temp_enabled
-            name: External temperature
-            icon: mdi:thermometer
-            secondary_info:
-              entity: sensor.gbox420_external_temp
-              name: false
-            toggle: true
-            entities:
-              - entity: input_text.gbox420_alert_external_temp_min
-                name: Min
-                template: '{{ states(entity) | trim or ''-'' }}'
-              - entity: input_text.gbox420_alert_external_temp_max
-                name: Max
-                template: '{{ states(entity) | trim or ''-'' }}'
-          - type: custom:multiple-entity-row
-            entity: input_boolean.gbox420_alert_external_humidity_enabled
-            name: External humidity
-            icon: mdi:water-percent
-            secondary_info:
-              entity: sensor.gbox420_external_humidity
-              name: false
-            toggle: true
-            entities:
-              - entity: input_text.gbox420_alert_external_humidity_min
-                name: Min
-                template: '{{ states(entity) | trim or ''-'' }}'
-              - entity: input_text.gbox420_alert_external_humidity_max
-                name: Max
-                template: '{{ states(entity) | trim or ''-'' }}'
-          - type: custom:multiple-entity-row
             entity: input_boolean.gbox420_alert_vegetative_temp_enabled
             name: Vegetative temperature
             icon: mdi:thermometer

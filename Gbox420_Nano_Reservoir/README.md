@@ -2,7 +2,7 @@
 
 **Arduino Nano RF: keeps an eye on the nutrient solution.**
 
-Measures the pH, TDS (nutrient concentration) and temperature of the reservoir, the weight of the reservoir and of the waste reservoir, and the air temperature and humidity around it. It is read-only apart from the scale tare. It exchanges data with the [Main module](../Gbox420_Mega_Main_ESPHome/README.md) over an nRF24L01+ radio.
+Measures the pH, TDS (nutrient concentration) and water temperature of the reservoir, and the weight of the reservoir and of the waste reservoir. It is read-only apart from the scale tare. It exchanges data with the [Main module](../Gbox420_Mega_Main_ESPHome/README.md) over an nRF24L01+ radio.
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/arduino/reservoir-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
 
@@ -18,7 +18,6 @@ The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSO
 * Analog pH sensor
 * Analog TDS sensor
 * DS18B20 waterproof temperature sensor
-* DHT22 (air temperature and humidity)
 * 2x HX711 + load cell (reservoir and waste reservoir)
 * Piezo buzzer
 
@@ -36,7 +35,6 @@ The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSO
 | TDS sensor (A) | A1 |
 | TDS sensor power (+) | A2 (powered only while reading) |
 | DS18B20 data | 4 |
-| DHT22 data | 3 |
 | Reservoir scale (HX711) | DT 5, SCK 6 |
 | Waste reservoir scale (HX711) | DT A3, SCK A4 |
 | Buzzer (+) | 2 |
@@ -49,7 +47,6 @@ Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Clone Nano
 * ArduinoThread
 * Time
 * HX711
-* DHT sensor library and Adafruit Unified Sensor
 * OneWire
 * DallasTemperature
 
@@ -66,7 +63,6 @@ From the repository root, build this module with `.\build.ps1 -Sketch Gbox420_Na
 | pH | every 5 s | Average of 10 analog readings. `pH = Slope * reading + Intercept`, limited to -9.99..9.99 |
 | TDS | every 1 min | The sensor is powered only for the reading (it disturbs the pH sensor otherwise). Compensated for the water temperature. Limited to +/-9999.99 ppm |
 | Water temperature | every 5 s | DS18B20, non-blocking. A disconnected sensor is reported as NaN |
-| Air temperature, humidity | every 5 s | DHT22 |
 | Weights | every 5 s | Keeps the last value when an HX711 does not answer |
 
 The temperature unit follows the Metric setting. Text formatting reports an invalid reading as `-1.00`; the wireless response contains the raw `NaN` value.
@@ -78,7 +74,7 @@ The temperature unit follows the Metric setting. Text formatting reports an inva
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `1`) so the stored values are replaced with the new defaults. Changes to referenced settings update the in-memory values but are not automatically saved to the EEPROM; call `saveSettings(ModuleSettings)` explicitly when persistence is required.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `2`) so the stored values are replaced with the new defaults. Changes to referenced settings update the in-memory values but are not automatically saved to the EEPROM; call `saveSettings(ModuleSettings)` explicitly when persistence is required.
 
 ## Wireless protocol
 
@@ -90,9 +86,9 @@ The Main module sends three messages per exchange and the module answers each on
 | Module command | `RMC1` | `RMR1` | Time, Debug, Metric, serial log flags |
 | Command | `RC1` | `RR1` | Tare requests for the two scales |
 
-Sequence IDs are `RMC1`=0, `RMR1`=1, `RC1`=2, `RR1`=3, and `RR`=4. Packed sizes are 12/2 bytes for `RMC1`/`RMR1`, 3 bytes for `RC1`, 31 bytes for `RR1`, and 1 byte for `RR`.
+Sequence IDs are `RMC1`=0, `RMR1`=1, `RC1`=2, `RR1`=3, and `RR`=4. Packed sizes are 12/2 bytes for `RMC1`/`RMR1`, 3 bytes for `RC1`, 23 bytes for `RR1`, and 1 byte for `RR`.
 
-The response carries all readings (pH, TDS, both weights, water and air temperature, humidity) in one 31 byte message. Request flags stay set until the module confirms them. A clock received before 2026-04-20 is ignored. If no exchange completes within 60 s, the radio is re-initialized.
+The response carries all readings (pH, TDS, both weights, and water temperature) in one 23 byte message. Request flags stay set until the module confirms them. A clock received before 2026-04-20 is ignored. If no exchange completes within 60 s, the radio is re-initialized.
 
 ## Commands
 
@@ -112,7 +108,6 @@ The Nano prints one JSON object per component to its local serial monitor. These
 | Report | Fields |
 |---|---|
 | `Sound1` | `S` sound enabled |
-| `DHT1` | `T` air temperature, `H` humidity |
 | `WTemp1` | `T` water temperature |
 | `PHSen1` | `P` pH |
 | `TDS1` | `T` TDS in ppm |
@@ -131,8 +126,6 @@ The Main module prints the combined `Res1` report:
 | `W` | Reservoir weight |
 | `WR` | Waste reservoir weight |
 | `WT` | Water temperature |
-| `AT` | Air temperature around the reservoir |
-| `H` | Air humidity around the reservoir |
 
 The response uses the temperature unit selected by `Metric`.
 

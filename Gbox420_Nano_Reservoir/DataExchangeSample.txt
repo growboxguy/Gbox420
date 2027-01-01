@@ -32,13 +32,6 @@
 #   S = Enabled: 0=off, 1=on
 {"Sound1":{"S":"1"}}
 
-# --- DHT SENSOR (Air Temperature/Humidity) ---
-# {"DHT1":{"T":"24.10","H":"68.50"}}
-#   T = Air temperature (Celsius in metric mode, Fahrenheit in imperial)
-#   H = Relative humidity (%)
-#   Note: -1.00 means sensor read error
-{"DHT1":{"T":"24.10","H":"68.50"}}
-
 # --- WATER TEMPERATURE SENSOR ---
 # {"WTemp1":{"T":"22.40"}}
 #   T = Water temperature (Celsius in metric mode, Fahrenheit in imperial)
@@ -125,17 +118,15 @@
 #   Byte 0: SequenceID = 1 (ReservoirModuleResponse1)
 #   Byte 1: Status (bool: module online/ready)
 
-# --- ReservoirResponse (RR1) - SENT, 31 bytes ---
+# --- ReservoirResponse (RR1) - SENT, 23 bytes ---
 #   Byte 0:  SequenceID = 3 (ReservoirResponse1)
 #   Bytes 1-4:   PH (float, pH of nutrient solution)
 #   Bytes 5-8:   TDS (float, total dissolved solids)
 #   Bytes 9-12:  Weight (float, reservoir weight)
 #   Bytes 13-16: WeightWR (float, waste reservoir weight)
 #   Bytes 17-20: WaterTemperature (float)
-#   Bytes 21-24: AirTemperature (float)
-#   Bytes 25-28: Humidity (float)
-#   Byte 29: ConfirmTareWeight (bool)
-#   Byte 30: ConfirmTareWeightWR (bool)
+#   Byte 21: ConfirmTareWeight (bool)
+#   Byte 22: ConfirmTareWeightWR (bool)
 #   -> Sensor readings and command confirmations
 
 

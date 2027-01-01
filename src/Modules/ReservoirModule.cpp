@@ -5,7 +5,6 @@
  */
 
 #include "ReservoirModule.h"
-#include "../Components/DHTSensor.h"
 #include "../Components/Sound.h"
 #include "../Components/PHSensor.h"
 #include "../Components/TDSSensor.h"
@@ -27,7 +26,6 @@ ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::Rese
   SerialReportWireless = &DefaultSettings->SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // Line break
   Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes update the in-memory settings and are saved only when saveSettings() is called. The Sound constructor also sets SoundFeedback, used by the child objects
-  DHT1 = new DHTSensor(F("DHT1"), this, &ModuleSettings->DHT1);
   WTemp1 = new WaterTempSensor(F("WTemp1"), this, &ModuleSettings->WTemp1);
   PHSen1 = new PHSensor(F("PHSen1"), this, &ModuleSettings->PHSen1);
   TDS1 = new TDSSensor(F("TDS1"), this, &ModuleSettings->TDS1, WTemp1); // Passing the water temperature sensor: the TDS reading is compensated for the water temperature
@@ -69,8 +67,6 @@ void ReservoirModule::updateResponse()
   ReservoirResponse1ToSend.Weight = Weight1->getWeight();
   ReservoirResponse1ToSend.WeightWR = WeightWR->getWeight();
   ReservoirResponse1ToSend.WaterTemperature = WTemp1->getTemp();
-  ReservoirResponse1ToSend.AirTemperature = DHT1->getTemp();
-  ReservoirResponse1ToSend.Humidity = DHT1->getHumidity();
 }
 
 bool ReservoirModule::processCommand(void *ReceivedCommand)

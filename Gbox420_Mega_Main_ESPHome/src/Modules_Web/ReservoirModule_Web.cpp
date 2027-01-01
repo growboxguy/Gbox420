@@ -31,8 +31,6 @@ void ReservoirModule_Web::report()
   appendField(F("W"), toText(R.Weight));
   appendField(F("WR"), toText(R.WeightWR));
   appendField(F("WT"), toText(R.WaterTemperature));
-  appendField(F("AT"), toText(R.AirTemperature));
-  appendField(F("H"), toText(R.Humidity));
   strlcat_P(LongMessage, PSTR("}}"), LongMessageLength);
   logToSerials(LongMessage, true, 0);
 }
@@ -138,8 +136,6 @@ ReservoirMessages ReservoirModule_Web::sendCommand(void *CommandToSend, size_t C
           appendText(toText(ReservoirResponse1Received.Weight));
           appendText(toText(ReservoirResponse1Received.ConfirmTareWeightWR));
           appendText(toText(ReservoirResponse1Received.WaterTemperature));
-          appendText(toText(ReservoirResponse1Received.AirTemperature));
-          appendText(toText(ReservoirResponse1Received.Humidity));
         }
         if (ReservoirCommand1ToSend.TareWeight || ReservoirCommand1ToSend.TareWeightWR)
         {

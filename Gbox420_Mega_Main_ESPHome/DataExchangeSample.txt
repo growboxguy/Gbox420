@@ -303,16 +303,14 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 
 # --- RESERVOIR MODULE ---
 # {"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30",
-#          "WT":"22.40","AT":"24.10","H":"68.50"}}
+#          "WT":"22.40"}}
 #   S  = Online status: 0=offline, 1=online
 #   P  = pH of nutrient solution
 #   T  = TDS (Total dissolved solids, ppm)
 #   W  = Weight of reservoir (kg/lbs)
 #   WR = Weight of waste reservoir (kg/lbs)
 #   WT = Water temperature (Celsius/Fahrenheit)
-#   AT = Air temperature (Celsius/Fahrenheit)
-#   H  = Relative humidity (%)
-{"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30","WT":"22.40","AT":"24.10","H":"68.50"}}
+{"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30","WT":"22.40"}}
 
 
 # =============================================================================
@@ -530,18 +528,16 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 1: TareWeight (bool: request tare reservoir scale)
 #   Byte 2: TareWeightWR (bool: request tare waste reservoir scale)
 #
-# --- ReservoirResponse (RR1) - INCOMING to Main, 31 bytes ---
+# --- ReservoirResponse (RR1) - INCOMING to Main, 23 bytes ---
 #   Byte 0:  SequenceID = 3 (ReservoirResponse1)
 #   Bytes 1-4:   PH (float, pH of nutrient solution)
 #   Bytes 5-8:   TDS (float, total dissolved solids)
 #   Bytes 9-12:  Weight (float, reservoir weight)
 #   Bytes 13-16: WeightWR (float, waste reservoir weight)
 #   Bytes 17-20: WaterTemperature (float)
-#   Bytes 21-24: AirTemperature (float)
-#   Bytes 25-28: Humidity (float)
-#   Byte 29: ConfirmTareWeight (bool)
-#   Byte 30: ConfirmTareWeightWR (bool)
-#   (Byte 31: padding to 32 bytes max)
+#   Byte 21: ConfirmTareWeight (bool)
+#   Byte 22: ConfirmTareWeightWR (bool)
+#   (Bytes 23-31: padding to 32 bytes max)
 #
 # --- ReservoirReset (RR) - OUTGOING from Main, 1 byte ---
 #   Byte 0: SequenceID = 4 (ReservoirReset)

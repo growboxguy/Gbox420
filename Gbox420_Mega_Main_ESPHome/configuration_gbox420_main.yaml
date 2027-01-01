@@ -320,36 +320,6 @@ template:
           timestamp: >
             {{ now().isoformat() if 'DHT3' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
 
-      # EXTERNAL TEMPERATURE (Res1)
-      - name: "Gbox420 External Temp"
-        default_entity_id: sensor.gbox420_external_temp
-        unique_id: gbox420_external_temp
-        icon: mdi:thermometer
-        device_class: temperature
-        state_class: measurement
-        unit_of_measurement: "°C"
-        state: >
-          {% set j = trigger.event.data.raw_json %}
-          {{ j['Res1'].get('AT', 0) | float(0) if 'Res1' in j else this.state }}
-        attributes:
-          timestamp: >
-            {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
-
-      # EXTERNAL HUMIDITY (Res1)
-      - name: "Gbox420 External Humidity"
-        default_entity_id: sensor.gbox420_external_humidity
-        unique_id: gbox420_external_humidity
-        icon: mdi:water-percent
-        device_class: humidity
-        state_class: measurement
-        unit_of_measurement: "%"
-        state: >
-          {% set j = trigger.event.data.raw_json %}
-          {{ j['Res1'].get('H', 0) | float(0) if 'Res1' in j else this.state }}
-        attributes:
-          timestamp: >
-            {{ now().isoformat() if 'Res1' in trigger.event.data.raw_json else this.attributes.get('timestamp') }}
-
       # BUCKET 1 WEIGHT
       - name: "Gbox420 Bucket1 Weight"
         default_entity_id: sensor.gbox420_bucket1_weight
@@ -1916,8 +1886,6 @@ template:
           - sensor.gbox420_vegetative_humidity
           - sensor.gbox420_main_external_temp
           - sensor.gbox420_main_external_humidity
-          - sensor.gbox420_external_temp
-          - sensor.gbox420_external_humidity
           - switch.gbox420_light1_state
           - switch.gbox420_light1_timer
           - sensor.gbox420_light1_ontime
@@ -1954,10 +1922,6 @@ template:
           - input_text.gbox420_alert_main_external_temp_max
           - input_text.gbox420_alert_main_external_humidity_min
           - input_text.gbox420_alert_main_external_humidity_max
-          - input_text.gbox420_alert_external_temp_min
-          - input_text.gbox420_alert_external_temp_max
-          - input_text.gbox420_alert_external_humidity_min
-          - input_text.gbox420_alert_external_humidity_max
           - input_text.gbox420_alert_bucket1_weight_min
           - input_text.gbox420_alert_bucket1_weight_max
           - input_text.gbox420_alert_bucket2_weight_min
@@ -1989,8 +1953,6 @@ template:
           - input_boolean.gbox420_alert_vegetative_humidity_enabled
           - input_boolean.gbox420_alert_main_external_temp_enabled
           - input_boolean.gbox420_alert_main_external_humidity_enabled
-          - input_boolean.gbox420_alert_external_temp_enabled
-          - input_boolean.gbox420_alert_external_humidity_enabled
           - input_boolean.gbox420_alert_light1_state_enabled
           - input_boolean.gbox420_alert_light2_state_enabled
           - input_boolean.gbox420_alert_bucket1_weight_enabled
@@ -2109,8 +2071,6 @@ template:
               {'key':'vegetative_humidity', 'label':'Vegetative humidity', 'sensor':'sensor.gbox420_vegetative_humidity', 'unit':'%', 'group':'main'},
               {'key':'main_external_temp', 'label':'External temperature (DHT3)', 'sensor':'sensor.gbox420_main_external_temp', 'unit':'°C', 'group':'main'},
               {'key':'main_external_humidity', 'label':'External humidity (DHT3)', 'sensor':'sensor.gbox420_main_external_humidity', 'unit':'%', 'group':'main'},
-              {'key':'external_temp', 'label':'External temperature', 'sensor':'sensor.gbox420_external_temp', 'unit':'°C', 'group':'main'},
-              {'key':'external_humidity', 'label':'External humidity', 'sensor':'sensor.gbox420_external_humidity', 'unit':'%', 'group':'main'},
               {'key':'light1_state', 'label':'Light 1 status', 'sensor':'switch.gbox420_light1_state', 'expected':'sensor.gbox420_light1_expected_state', 'unit':'', 'group':'light1', 'type':'state'},
               {'key':'light2_state', 'label':'Light 2 status', 'sensor':'switch.gbox420_light2_state', 'expected':'sensor.gbox420_light2_expected_state', 'unit':'', 'group':'light2', 'type':'state'},
               {'key':'bucket1_weight', 'label':'Hempy 1 weight', 'sensor':'sensor.gbox420_bucket1_weight', 'unit':'kg', 'group':'hempy1', 'start_sensor':'number.gbox420_bucket1_startweight', 'max_sensor':'number.gbox420_bucket1_maxweight'},
@@ -2187,8 +2147,6 @@ template:
                 {'key':'vegetative_humidity', 'code':'vh', 'label':'Vegetative humidity', 'sensor':'sensor.gbox420_vegetative_humidity', 'unit':'%', 'group':'main'},
                 {'key':'main_external_temp', 'code':'mt', 'label':'External temperature (DHT3)', 'sensor':'sensor.gbox420_main_external_temp', 'unit':'°C', 'group':'main'},
                 {'key':'main_external_humidity', 'code':'mh', 'label':'External humidity (DHT3)', 'sensor':'sensor.gbox420_main_external_humidity', 'unit':'%', 'group':'main'},
-                {'key':'external_temp', 'code':'et', 'label':'External temperature', 'sensor':'sensor.gbox420_external_temp', 'unit':'°C', 'group':'main'},
-                {'key':'external_humidity', 'code':'eh', 'label':'External humidity', 'sensor':'sensor.gbox420_external_humidity', 'unit':'%', 'group':'main'},
                 {'key':'light1_state', 'code':'l1', 'label':'Light 1 status', 'sensor':'switch.gbox420_light1_state', 'expected':'sensor.gbox420_light1_expected_state', 'unit':'', 'group':'light1', 'type':'state'},
                 {'key':'light2_state', 'code':'l2', 'label':'Light 2 status', 'sensor':'switch.gbox420_light2_state', 'expected':'sensor.gbox420_light2_expected_state', 'unit':'', 'group':'light2', 'type':'state'},
                 {'key':'bucket1_weight', 'code':'b1', 'label':'Hempy 1 weight', 'sensor':'sensor.gbox420_bucket1_weight', 'unit':'kg', 'group':'hempy1', 'start_sensor':'number.gbox420_bucket1_startweight', 'max_sensor':'number.gbox420_bucket1_maxweight'},
@@ -2353,30 +2311,6 @@ input_text:
     icon: mdi:arrow-down
   gbox420_alert_main_external_humidity_max:
     name: "Alert External humidity (DHT3) Max"
-    min: 0
-    max: 255
-    mode: text
-    icon: mdi:arrow-up
-  gbox420_alert_external_temp_min:
-    name: "Alert External temperature Min"
-    min: 0
-    max: 255
-    mode: text
-    icon: mdi:arrow-down
-  gbox420_alert_external_temp_max:
-    name: "Alert External temperature Max"
-    min: 0
-    max: 255
-    mode: text
-    icon: mdi:arrow-up
-  gbox420_alert_external_humidity_min:
-    name: "Alert External humidity Min"
-    min: 0
-    max: 255
-    mode: text
-    icon: mdi:arrow-down
-  gbox420_alert_external_humidity_max:
-    name: "Alert External humidity Max"
     min: 0
     max: 255
     mode: text
@@ -2551,12 +2485,6 @@ input_boolean:
   gbox420_alert_main_external_humidity_enabled:
     name: "Gbox420 Alert External humidity (DHT3) Enabled"
     icon: mdi:bell-alert
-  gbox420_alert_external_temp_enabled:
-    name: "Gbox420 Alert External temperature Enabled"
-    icon: mdi:bell-alert
-  gbox420_alert_external_humidity_enabled:
-    name: "Gbox420 Alert External humidity Enabled"
-    icon: mdi:bell-alert
   gbox420_alert_light1_state_enabled:
     name: "Gbox420 Alert Light 1 status Enabled"
     icon: mdi:bell-alert
@@ -2622,14 +2550,6 @@ script:
             - entity_id: input_text.gbox420_alert_internal_humidity_min
               value: "40"
             - entity_id: input_text.gbox420_alert_internal_humidity_max
-              value: "60"
-            - entity_id: input_text.gbox420_alert_external_temp_min
-              value: "16"
-            - entity_id: input_text.gbox420_alert_external_temp_max
-              value: "25"
-            - entity_id: input_text.gbox420_alert_external_humidity_min
-              value: "40"
-            - entity_id: input_text.gbox420_alert_external_humidity_max
               value: "60"
             - entity_id: input_text.gbox420_alert_vegetative_temp_min
               value: "16"
@@ -2711,8 +2631,6 @@ script:
             - input_boolean.gbox420_alert_vegetative_humidity_enabled
             - input_boolean.gbox420_alert_main_external_temp_enabled
             - input_boolean.gbox420_alert_main_external_humidity_enabled
-            - input_boolean.gbox420_alert_external_temp_enabled
-            - input_boolean.gbox420_alert_external_humidity_enabled
             - input_boolean.gbox420_alert_light1_state_enabled
             - input_boolean.gbox420_alert_light2_state_enabled
             - input_boolean.gbox420_alert_bucket1_weight_enabled
@@ -2783,14 +2701,6 @@ automation:
             - entity_id: input_text.gbox420_alert_internal_humidity_min
               value: "40"
             - entity_id: input_text.gbox420_alert_internal_humidity_max
-              value: "60"
-            - entity_id: input_text.gbox420_alert_external_temp_min
-              value: "16"
-            - entity_id: input_text.gbox420_alert_external_temp_max
-              value: "25"
-            - entity_id: input_text.gbox420_alert_external_humidity_min
-              value: "40"
-            - entity_id: input_text.gbox420_alert_external_humidity_max
               value: "60"
             - entity_id: input_text.gbox420_alert_vegetative_temp_min
               value: "16"

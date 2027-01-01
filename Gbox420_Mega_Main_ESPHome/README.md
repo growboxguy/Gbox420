@@ -184,7 +184,7 @@ Every component reports every 5 seconds, for example:
 | `Pow1` | `P` W, `E` kWh, `V` V, `C` A, `F` Hz, `PF` power factor |
 | `Hemp1_B1`, `Hemp1_B2` | Wireless-proxy bucket reports; bucket-specific keys include `H1`/`H2`, `P1`/`P2`, `PS1`/`PS2`, `PT1`/`PT2`, `D1`/`D2`, `WB1`/`WB2`, `DW1`/`DW2`, `WW1`/`WW2`, `WI1`/`WI2`, `SW1`/`SW2`, `MW1`/`MW2`, `ET1`/`ET2`, `OT1`/`OT2` |
 | `Aero1` | Wireless-proxy report: `S`, `P`, `W`, `Ma`, `Mi`, `AS`, `LS`, `PSt`, `PS`, `PT`, `PP`, `SE`, `D`, `DI`, `NI` |
-| `Res1` | Wireless-proxy report: `S`, `P`, `T`, `W`, `WR`, `WT`, `AT`, `H` |
+| `Res1` | Wireless-proxy report: `S`, `P`, `T`, `W`, `WR`, `WT` |
 
 These proxy reports differ from the individual JSON reports printed by a Nano's local serial monitor. An invalid sensor reading is reported as `-1.00`.
 

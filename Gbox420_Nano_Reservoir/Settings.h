@@ -12,7 +12,7 @@
 
 #include <Arduino.h> // Defines the analog pin names (A0, A1..) and the integer types used below, so this header works no matter what is included before it
 
-constexpr uint8_t Version = 1; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
+constexpr uint8_t Version = 2; ///< Increment this after changing the structure of the SAVED TO EEPROM section to force overwriting the stored settings in the Arduino's EEPROM.
 
 // NOT SAVED TO EEPROM
 
@@ -22,7 +22,7 @@ constexpr uint8_t Version = 1; ///< Increment this after changing the structure 
 constexpr uint8_t WordLength = 32;          ///< Default char* buffer length for storing a single word + null terminator. Memory intense!
 constexpr uint8_t ShortMessageLength = 64;  ///< Default char* buffer length for storing multiple words. Memory intense!
 constexpr uint16_t LongMessageLength = 256; ///< Default char* buffer length for storing long text strings. Memory intense!
-constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Reservoir module reports 7 components (Sound, DHT, water temp, pH, TDS, 2 weight sensors). Memory intense!
+constexpr uint8_t QueueDepth = 8;           ///< Maximum number of components in each report / refresh queue. The Reservoir module reports 6 components (Sound, water temp, pH, TDS, 2 weight sensors). Memory intense!
 /** \} */
 
 /** \name Global variables
@@ -65,14 +65,6 @@ typedef struct __attribute__((packed))
     bool SerialReportWireless;     ///< Enable/disable outputting RF transceiver package exchange statistics to the Serial monitor
   };
   struct ReservoirModuleSettings Res1 = {.SerialReportDate = true, .SerialReportMemory = true, .SerialReportJSONFriendly = true, .SerialReportJSON = true, .SerialReportWireless = true}; ///< Reservoir module defaults
-
-  /** \brief DHTSensor default settings */
-  struct DHTSensorSettings
-  {
-    uint8_t Pin;  ///< DAT pin of the DHT sensor
-    uint8_t Type; ///< Type defines the sensor type: 11 - DHT11, 12 - DHT12, 21 - DHT21 or AM2301 , 22 - DHT22
-  };
-  struct DHTSensorSettings DHT1 = {.Pin = 3, .Type = 22}; ///< Air temperature and humidity sensor around the reservoir
 
   /** \brief PHSensor default settings. The pH is calculated as Slope * analog reading + Intercept */
   struct PHSensorSettings

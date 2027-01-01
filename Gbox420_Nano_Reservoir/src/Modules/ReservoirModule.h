@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Module for monitoring a nutrient reservoir
- *  \details   Measures pH, TDS, water/air temperature, humidity and the weight of the reservoir and the waste reservoir.
- *             Responsible for setting up the components attached to the Reservoir module (Temperature/Weight/pH sensors..),
+ *  \details   Measures pH, TDS, water temperature and the weight of the reservoir and the waste reservoir.
+ *             Responsible for setting up the components attached to the Reservoir module (Water temperature/Weight/pH sensors..),
  *             and reporting the sensor readings to the Main module wirelessly.
  *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  *  \version   4.20
@@ -16,7 +16,6 @@
 
 // forward declaration
 class Sound;
-class DHTSensor;
 class PHSensor;
 class TDSSensor;
 class WaterTempSensor;
@@ -38,7 +37,6 @@ public:
   ReservoirModule(const __FlashStringHelper *Name, Settings::ReservoirModuleSettings *DefaultSettings);
 
   Sound *Sound1 = nullptr;           ///< Pointer to a Piezo speaker - sound feedback
-  DHTSensor *DHT1 = nullptr;         ///< Pointer to a Digital Humidity Sensor object measuring the air temperature and humidity around the reservoir
   PHSensor *PHSen1 = nullptr;        ///< pH sensor
   TDSSensor *TDS1 = nullptr;         ///< TDS sensor
   WaterTempSensor *WTemp1 = nullptr; ///< Water temperature sensor

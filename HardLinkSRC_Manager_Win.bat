@@ -188,7 +188,6 @@ call :link_same WirelessCommands_Reservoir.h
 call :link_hcpp Components\420Common
 call :link_hcpp Components\420Module
 call :link_hcpp Components\Sound
-call :link_hcpp Components\DHTSensor
 call :link_hcpp Components\PHSensor
 call :link_hcpp Components\TDSSensor
 call :link_hcpp Components\WaterTempSensor

@@ -134,7 +134,6 @@ links_Gbox420_Nano_Reservoir() {
   link_hcpp Components/420Common
   link_hcpp Components/420Module
   link_hcpp Components/Sound
-  link_hcpp Components/DHTSensor
   link_hcpp Components/PHSensor
   link_hcpp Components/TDSSensor
   link_hcpp Components/WaterTempSensor

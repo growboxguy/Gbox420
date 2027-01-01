@@ -90,7 +90,7 @@ struct __attribute__((packed)) ReservoirCommand : ReservoirCommonTemplate
 };
 
 /** \brief Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1)
- *  \attention The struct is 31 bytes, the maximum is 32!
+ *  \attention The struct is 23 bytes, the maximum is 32!
  */
 struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate
 {
@@ -102,8 +102,6 @@ struct __attribute__((packed)) ReservoirResponse : ReservoirCommonTemplate
    float Weight = 0.0;               ///< Weight of the reservoir
    float WeightWR = 0.0;             ///< Weight of the waste reservoir
    float WaterTemperature = 0.0;     ///< Temperature of the nutrient solution
-   float AirTemperature = 0.0;       ///< Air temperature around the reservoir
-   float Humidity = 0.0;             ///< Relative humidity of the air around the reservoir
    bool ConfirmTareWeight = false;   ///< The TareWeight request was accepted and queued
    bool ConfirmTareWeightWR = false; ///< The TareWeightWR request was accepted and queued
 };

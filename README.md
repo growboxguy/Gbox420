@@ -1,24 +1,32 @@
-> **Warning: breaking change, ESP-link replaced by Home Assistant (ESPHome).**
-> The Main module no longer uses an ESP8266 running ESP-link firmware as a serial to Wi-Fi bridge. The ESP8266 now runs [ESPHome](https://esphome.io/) and connects the Main module to [Home Assistant](https://www.home-assistant.io/), which provides the sensors, controls, graphs and the dashboard.
->
-> What changed if you built the old version:
-> * **ESP8266:** flash `ESPHome_MainESP.yaml` with ESPHome instead of ESP-link.
-> * **Main module sketch:** upload `Gbox420_Mega_Main_ESPHome.ino`. The old `Gbox420_Mega_Main` sketch is no longer maintained, it is only available in the git history.
-> * **Serial link:** the Main module now prints one JSON line per component and accepts `CMD:` and `TIME:` lines (see [Serial link](#serial-link-main-module---espho-me)).
-> * **Home Assistant is now required** for remote monitoring and control, follow the [Getting started](#getting-started) steps.
-> * The wireless modules (Aero, Hempy, Reservoir) keep working on their own.
-
 # Gbox420
 
-**An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a Home Assistant dashboard.**
+**An Arduino-based grow box controller for LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensors, and a Home Assistant dashboard.**
 
-[Assembly guide](https://growboxguy.github.io/Gbox420/) |
-[Code documentation](https://growboxguy.github.io/Gbox420/docs/) |
-[Patreon](https://www.patreon.com/growboxguy)
+- [Assembly guide](https://growboxguy.github.io/Gbox420/)
+- [Code documentation](https://growboxguy.github.io/Gbox420/docs/)
+- [Patreon](https://www.patreon.com/growboxguy)
+
+> **Important: ESPHome replaces ESP-link.**
+>
+> The Main module now uses an ESP8266 running [ESPHome](https://esphome.io/) to connect to [Home Assistant](https://www.home-assistant.io/). Home Assistant provides the dashboard, sensors, controls, graphs, and remote monitoring.
+>
+> If you built an older version:
+>
+> - **ESP8266:** flash `ESPHome_MainESP.yaml` with ESPHome instead of ESP-link.
+> - **Main module:** upload `Gbox420_Mega_Main_ESPHome.ino`. The old `Gbox420_Mega_Main` sketch is no longer maintained and is only available in Git history.
+> - **Serial link:** the Main module prints one JSON line per component and accepts `CMD:` and `TIME:` messages. See [Serial link](#serial-link-main-module-to-esphome).
+> - **Home Assistant:** required for remote monitoring and control. The Main module and Nano modules still run autonomously.
+> - **Wireless modules:** the Aero, Hempy, and Reservoir modules keep working if the radio link is lost.
+
+## What is Gbox420?
+
+Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM-dimmable LED lights, two single-speed internal fans, a two-speed exhaust fan with a carbon filter, and power monitoring. Home Assistant provides the dashboard and remote controls.
+
+You can grow in coco soil using **Hempy buckets**, or use a soilless **Aeroponics tote** with a pressure tank. A **Reservoir module** monitors the nutrient solution.
+
+The guide is based on forums, articles, videos, personal experience, and feedback from the growing community. Contributions and build photos are welcome.
 
 ## Tent specification
-
-### What a Tent contains
 
 A **Tent** is a logical Home Assistant grouping for one growing space. Each tent has four Main module components:
 
@@ -27,9 +35,9 @@ A **Tent** is a logical Home Assistant grouping for one growing space. Each tent
 | DHT sensor | `DHT1` | `DHT2` | Measures air temperature and humidity |
 | Light sensor (`LightSensor`) | `Ls1` | `Ls2` | Measures analog light level and detects dark/light |
 | Internal fan | `Fan1` | `Fan2` | Provides single-speed air circulation |
-| PWM-dimmable light | `Lt1` | `Lt2` | Controls the LED relay, PWM brightness, timer and temporary dimming |
+| PWM-dimmable light | `Lt1` | `Lt2` | Controls the LED relay, PWM brightness, timer, and temporary dimming |
 
-`DHT3` is an additional external temperature/humidity sensor, and `FanE` is the shared two-speed exhaust fan; neither belongs to an individual tent. The firmware continues to report each component separately, so Home Assistant can group them into a tent without changing the JSON format.
+`DHT3` is an additional external temperature/humidity sensor, and `FanE` is the shared two-speed exhaust fan; neither belongs to an individual tent. The firmware reports each component separately, so Home Assistant can group them into a tent without changing the JSON format.
 
 ![Main module hardware for the Flowering and Vegetative tent layout](site/images/arduino/main-module/01-main-module-37816e4d.png)
 
@@ -39,24 +47,16 @@ A **Tent** is a logical Home Assistant grouping for one growing space. Each tent
 
 *Relay hardware for two single-speed internal fans: `Fan1` (Flowering) and `Fan2` (Vegetative).*
 
-## What is Gbox420?
-
-Gbox420 is a build guide and firmware for indoor gardeners who want an automated grow box. It combines PWM dimmed LED lights, two single-speed internal fans, a two-speed exhaust fan with a carbon filter, and power monitoring. It is controlled and monitored from Home Assistant.
-
-For the growing medium there are two options: coco soil based **Hempy buckets** or a soilless **Aeroponics tote** (with a pressure tank). A **Reservoir module** keeps an eye on the nutrient solution.
-
-The information presented here was gathered from forums, articles and videos, combined with personal experience and feedback from the growing community. Hope to hear from you too!
-
 ## Highlights
 
-* **Lights**: relay switching, PWM dimming, an on/off timer (also works over midnight) and a temporary dimming mode for working on the plants
-* **Ventilation**: two single-speed internal fans (flowering and vegetative tents) and a two-speed exhaust fan
-* **Wireless modules**: Hempy, Aeroponics and Reservoir modules run on their own and report to the Main module over an nRF24L01+ radio link
-* **Sensors**: temperature and humidity (DHT11 / DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), reservoir pH, TDS, weight and temperatures
-* **Home Assistant**: an ESP8266 running ESPHome relays the Main module to Home Assistant, which provides sensors, controls, graphs and a ready made dashboard
-* **Safe by design**: watchdog on every module, pump timeouts, request flags that are only cleared when a module confirms them, and commands that are dropped for offline modules
-* **Metric and imperial units**: switchable at runtime
-* **Documented code**: the complete source is documented with Doxygen and published automatically
+- **Lights:** relay switching, PWM dimming, an on/off timer that works across midnight, and temporary dimming for working around the plants.
+- **Ventilation:** two single-speed internal fans, one per tent, plus a shared two-speed exhaust fan.
+- **Wireless modules:** Hempy, Aeroponics, and Reservoir modules run autonomously and report to the Main module over an nRF24L01+ radio link.
+- **Sensors:** temperature and humidity (DHT11, DHT12, DHT21/AM2301, or DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), and reservoir pH, TDS, weight, and temperatures.
+- **Home Assistant:** an ESP8266 running ESPHome bridges the Main module to Home Assistant, which provides sensors, controls, graphs, and a ready-made dashboard.
+- **Safety features:** watchdogs on every module, pump timeouts, confirmation flags for wireless requests, and commands dropped for offline modules.
+- **Units:** switch between metric and imperial at runtime.
+- **Documentation:** the source is documented with Doxygen and published automatically.
 
 ## Architecture
 
@@ -70,21 +70,21 @@ The information presented here was gathered from forums, articles and videos, co
                                                                      (Nano RF)     (Nano RF)       (Nano RF)
 ```
 
-* The **Main module** switches the lights and fans, reads the grow box sensors, polls the three wireless modules and prints one JSON line per component to its serial port.
+* The **Main module** switches the lights, fans, and air pump; reads the grow box sensors; polls the three wireless modules; and prints one JSON line per component to its serial port.
 * The **ESP8266** forwards those lines to Home Assistant as events and sends Home Assistant commands back to the Main module.
-* The **Nano modules** control their own hardware (pumps, solenoids, scales) and keep working if the radio link is lost.
+* The **Nano modules** control their own hardware (pumps, solenoids, and scales) and keep working if the radio link is lost.
 
 ## The modules
 
-The complete kit includes the Main, Aeroponics, Hempy bucket and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a dual-speed exhaust fan.
+The complete kit includes the Main, Aeroponics, Hempy bucket, and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a dual-speed exhaust fan.
 
 ![Physical overview](https://lh3.googleusercontent.com/pw/ACtC-3eaGQD-ZrbG_jQPcvH0MqhBifQFIfGyrfq49SbDHr_pT9wdi1mHTIPFNX3RU0QFcKM0DrfoZFnSleH4EOVYjvL7UsD7UDHblcxxBvI66pMtYg7XcAaEw7cnCFCLLJ_hl-cDsuFJ-PE8V-_AuW5IAfA-=w1200-h855-no?authuser=0)
 
 | Module | Based on | What it does | Placement |
 |---|---|---|---|
-| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega2560 + ESP8266 | Switches AC power to the two PWM dimmed LED drivers, two single-speed internal fans, a dual-speed exhaust fan and the 12V DC power brick powering all modules. Collects the readings of the other modules wirelessly and relays everything to Home Assistant | Outside the grow box |
+| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega 2560 + ESP8266 | Switches AC power to the two PWM-dimmable LED drivers, two single-speed internal fans, a dual-speed exhaust fan, and the air pump. Collects readings from the other modules wirelessly and relays them to Home Assistant. The firmware does not control the 12 V DC supply | Outside the grow box |
 | Main module extensions | Two UTP-cable extensions | One DHT + LightSensor per tent; DHT3 inside the Main module for external temperature/humidity | Inside the grow box and Main module |
-| [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, waste reservoir weight, and the air temperature and humidity around the reservoir | At the reservoir |
+| [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, and waste reservoir weight | At the reservoir |
 | [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
 | [Aeroponics module](Gbox420_Nano_Aero/README.md) | Arduino Nano RF | Measures the tank pressure and controls the high pressure pump, bypass solenoid and spray solenoid | At the aeroponics tote |
 
@@ -97,12 +97,12 @@ Assembly guides: [Main](https://growboxguy.github.io/Gbox420/arduino/main-module
 
 ### Main module extensions
 
-Two UTP-cable-connected extensions are used, one for each tent. Each extension contains one DHT temperature/humidity sensor and one LightSensor:
+Two UTP-cable extensions are used, one for each tent. Each extension contains one DHT temperature/humidity sensor and one LightSensor:
 
 - **Flowering tent extension:** `DHT1` + `Ls1`
 - **Vegetative tent extension:** `DHT2` + `Ls2`
 
-A separate `DHT3` sensor is located inside the Main module to measure external temperature and humidity. It is not part of either UTP extension.
+A separate `DHT3` sensor inside the Main module measures external temperature and humidity. It is not part of either UTP extension.
 
 ![Main module sensor extensions](https://lh3.googleusercontent.com/pw/ACtC-3d0RY9H_sS4tyf9QsXPbRu4Dmo3j0MkfTi_iXFxKPSlXgyHFsKGfHFe1g0NQ0Vhz4qsiYNV4oVIYgt9rUr-bMQV9dXvcj3nk_4XGrgWVfTf-nATa9yZM1hk4IYu6m5Ze6bTE3ZDnEiA_IBzIqji3BDl=w1200-h801-no?authuser=0)
 
@@ -148,7 +148,7 @@ Sprays the roots on a timer and keeps the pressure tank between a minimum and ma
        gbox420: !include configuration_gbox420_main.yaml
    ```
 
-   Import `HomeAssistant_Dashboard.yaml` as a dashboard. The dashboard uses the HACS cards multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod. Its optional extra tabs show Node-RED, Grafana and Google Sheets pages.
+   Import `HomeAssistant_Dashboard.yaml` as a dashboard. It contains a **Gbox420** view and an **Alerts** view, and uses the HACS cards multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card, and card-mod.
 5. Check the pins and defaults in each sketch's `Settings.h`, calibrate the scales and the pH sensor, and open the dashboard.
 
 > **Safety:** the lights, fans and air pump switch mains voltage, and the aeroponics pump holds pressure. Build and wire the AC side only if you are qualified to, and test the pump timeouts before leaving the system unattended. Plants in an aeroponics tote dry out within hours if spraying stops.
@@ -168,7 +168,7 @@ Components subscribe to queues in their constructor and the module calls them on
 
 Reports are compact JSON, one line per component, for example `{"Lt1":{"S":"1","B":"80", ...}}`. The Aeroponics module also runs a 100 ms thread for the precise timing of the spray.
 
-### Serial link (Main module <-> ESPHome)
+### Serial link: Main module to ESPHome
 
 One message per line at 115200 baud:
 
@@ -179,7 +179,16 @@ One message per line at 115200 baud:
 | ESPHome -> Main | `CMD:<command>:<value>` | Runs a command, for example `CMD:Lt1_B:75` |
 | ESPHome -> Main | `TIME:yyyy:mm:dd:hh:mm:ss` | Sets the clock |
 
-From Home Assistant call the action `esphome.mainesp_send_command` with the fields `command` and `data`.
+From Home Assistant call the action `esphome.mainesp_send_command` with the fields `command` and `data`. ESPHome adds the `CMD:` prefix itself, so do not include it in `command`:
+
+```yaml
+action: esphome.mainesp_send_command
+target:
+  entity_id: sensor.mainesp
+data:
+  command: "Lt1_B"
+  data: "75"
+```
 
 ### Wireless link
 
@@ -195,22 +204,22 @@ The Main module talks to the Hempy, Aeroponics and Reservoir modules with nRF24L
 
 ### Settings
 
-Every module keeps its settings in the EEPROM. The defaults are in the `Settings.h` of each sketch. Changing a default in the file does **not** change the stored value: increase `Version` after changing the settings struct, or send the `Main1_RD` command to restore the Main module defaults.
+Each module loads its settings from EEPROM at startup. The defaults are in the `Settings.h` of each sketch. Changing a default in the file does **not** change the stored value: increase `Version` after changing the settings struct, or send the `Main1_RD` command to restore the Main module defaults.
 
 | Module | `Version` |
 |---|---|
 | Main | 5 |
 | Aeroponics | 1 |
 | Hempy | 3 |
-| Reservoir | 1 |
+| Reservoir | 2 |
 
-The Main module also stores the setpoints of the wireless modules and pushes them at every exchange, so the Main values win once a module is online.
+The Main module saves changed settings to EEPROM during its one-minute refresh. The Nano modules load settings from EEPROM at startup, but wireless changes are kept in memory only; their `saveSettings()` calls are commented out. The Main module sends Aero and Hempy setpoints during the wireless exchange, but it does not send Reservoir setpoints.
 
 **Units:** the `Main1_U` command switches between metric and imperial. Readings change units right away, but **stored setpoints are not converted** (a 7 bar maximum pressure becomes 7 psi). Re-enter the setpoints after switching.
 
 ### Remote commands
 
-Components that can be controlled remotely handle commands named `Name_Command`, with an optional value. For example `Lt1_B` with the value `50` sets the brightness of the first light to 50%. Boolean values accept `1`, `on`, `true` or `yes`. An unknown command is always logged as `Unknown command`.
+Components that can be controlled remotely handle commands named `Name_Command`, with an optional value. For example `Lt1_B` with the value `50` sets the brightness of the first light to 50%. Boolean values accept `1`, `on`, `true`, or `yes`. Light timer values use exactly four digits in `HHMM` format, for example `0420` for 04:20; `HH:MM` is not accepted. An unknown command is always logged as `Unknown command`.
 
 <details>
 <summary>Command reference</summary>
@@ -218,7 +227,7 @@ Components that can be controlled remotely handle commands named `Name_Command`,
 | Target | Commands |
 |---|---|
 | Main module (`Main1`) | `D` toggle debug, `U` toggle metric / imperial units, `R` report everything now, `RD` restore the default settings and restart |
-| `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
+| `Lights` (`Lt1`, `Lt2`) | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes), `DL` (temporary dimming level, 0-100) |
 | `Fan` (`Fan1`, `Fan2`, `FanE`) | `O` off, `L` on/low, `H` high (two-speed only; single-speed fans turn on for either `L` or `H`) |
 | `AirPump` (`Ap1`) | `On`, `Of`, `S` (0/1) |
 | `Sound` (`Sound1`) | `E` (0/1, no value toggles) |
@@ -237,10 +246,10 @@ Every part of the grow box is a C++ class.
 | Main | `Lights` | AC relay (active LOW) and a PWM output driving a dimming optocoupler. Brightness 0-100%, ON/OFF timer, temporary dimming for 1-255 minutes |
 | Main | `Fan` | `Fan1`/`Fan2` use one on/off relay; `FanE` uses power and speed relays. Speed 0 (off), 1 (on/low), 2 (high, two-speed only) |
 | Main | `AirPump` | Relay (active LOW) |
-| Main | `DHTSensor` | DHT11 / DHT22, read every 5 seconds; instances `DHT1`, `DHT2`, and `DHT3` |
-| Main | `LightSensor` | LM393 module: analog light level (0-1023) and a digital dark / light output; instances `Ls1` and `Ls2` |
+| Main | `DHTSensor` | DHT11, DHT12, DHT21/AM2301, or DHT22, read every 5 seconds; instances `DHT1`, `DHT2`, and `DHT3` |
+| Main | `LightSensor` | LM393 module: analog light level (0-1023; the reported value is inverted relative to the raw ADC reading) and a digital dark/light output; instances `Ls1` and `Ls2` |
 | Main | `PowerSensorV3` | PZEM004T V3.0 on a hardware serial port: power, energy, voltage, current, frequency, power factor |
-| Main | `Sound` | Piezo buzzer: queued on / off beeps as feedback, plus an easter egg melody |
+| Main | `Sound` | Piezo buzzer: queued on/off beeps as feedback |
 | Hempy | `HempyBucket` | Watering state machine of one bucket (weight based) |
 | Hempy, Aero, Reservoir | `WeightSensor` | HX711 load cell amplifier, with remote tare |
 | Hempy | `WaterPump` | PWM pump with a safety timeout |
@@ -249,27 +258,23 @@ Every part of the grow box is a C++ class.
 | Aeroponics | `PressureSensor` | Analog pressure sensor with a moving average |
 | Reservoir | `PHSensor`, `TDSSensor` | Analog pH and TDS sensors (TDS is temperature compensated) |
 | Reservoir | `WaterTempSensor` | DS18B20 waterproof temperature sensor |
-| All wireless modules | `DHTSensor` (Reservoir only), `Sound` | Air temperature and humidity, buzzer |
+| All wireless modules | `Sound` | Buzzer |
 
 ## Source code
 
-Everything derives from one small base class:
+The code uses a small set of base classes:
 
-```
-Common                       name, report(), refresh_Sec/FiveSec/Minute()
- |- Module                   queues of components, runs their report and refresh functions
- |   |- Module_Web           adds the command queue for remote commands
- |   |   '- MainModule       owns every component and the wireless transmitter
- |   '- HempyModule, AeroModule, ReservoirModule    the wireless modules (run on the Nanos)
- |- Common_Web               interface: commandEvent() handles a remote command
- |   |- AeroModule_Web, HempyModule_Web, ReservoirModule_Web    wireless module proxies (Main side)
- |   '- Lights_Web, Fan_Web, AirPump_Web, Sound_Web             Main components with remote commands
- '- Lights, Fan, AirPump, DHTSensor, LightSensor, PowerSensorV3, Sound,
-    WeightSensor, WaterPump, HempyBucket, PressureSensor, PressurePump, Aeroponics,
-    PHSensor, TDSSensor, WaterTempSensor          the components
-```
+* `Common` provides the component name and the report/refresh interface.
+* `Module` adds component queues and runs their report and refresh functions.
+* `Common_Web` adds the `commandEvent()` interface for remote commands.
+* `Module_Web` combines `Common_Web` and `Module` and adds the command queue.
+* `MainModule` owns the Main module components and the wireless transmitter.
+* `HempyModule`, `AeroModule`, and `ReservoirModule` run on the Nano modules.
+* The `*_Web` classes are the Main-side proxies and components that accept remote commands.
 
-Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`. The wireless message layouts are in `WirelessCommands_Aero.h`, `WirelessCommands_Hempy.h` and `WirelessCommands_Reservoir.h`, included by both sides of the link.
+The inheritance uses virtual base classes: `Module_Web` inherits virtually from `Common_Web` and `Module`, and `MainModule` inherits virtually from `Common_Web` and `Module_Web`. This avoids duplicate `Common` subobjects when a class uses both the module and remote-command interfaces. The `_Web` suffix refers to remote-command support, not a web server.
+
+Shared helpers (number to text conversions, unit conversions, parsing) are in `Helpers.h` / `Helpers.cpp`. The wireless message layouts are in `WirelessCommands_Aero.h`, `WirelessCommands_Hempy.h`, and `WirelessCommands_Reservoir.h`, included by both sides of the link.
 
 ### Repository layout
 
@@ -278,14 +283,23 @@ Gbox420_Mega_Main_ESPHome/     Main module sketch, ESPHome and Home Assistant fi
 Gbox420_Nano_Aero/             Aeroponics module sketch
 Gbox420_Nano_Hempy/            Hempy module sketch
 Gbox420_Nano_Reservoir/        Reservoir module sketch
-src/Components/                Component classes
-src/Components_Web/            Web components with remote commands
-src/Modules/                   Module classes
-src/Modules_Web/               Web modules with remote commands
-Test_Sketches/                 Calibration sketches (weight sensors..)
+src/                           Shared source files
+  Components/                  Component classes
+  Components_Web/              Components with remote commands
+  Modules/                     Module classes
+  Modules_Web/                 Modules with remote commands
+  Helpers.*                    Shared helpers
+  Settings.*                   EEPROM settings
+  SerialLog.*                  Serial logging
+  WirelessCommands_*.h         Wireless message layouts
+ESPHome/                       Stand-alone ESPHome projects (not part of Gbox420)
+libraries/                     Third-party Arduino libraries and dependency list
+site/                          Static project website
+Test_Sketches/                 Calibration and test sketches
+build/                         Build output
 ```
 
-Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (board and optional pinned libraries) and a `src` folder with the classes above.
+Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (board and optional pinned libraries), and a `src` folder. The `src` folders are hard links to the shared files in the root `src` directory, managed by `HardLinkSRC_Manager_Win.bat` on Windows or `HardLinkSRC_Manager.sh` on Linux/macOS. Run the manager to create, remove, or resynchronize the links; hard links must be on the same NTFS drive on Windows.
 
 ### Libraries
 
@@ -294,11 +308,13 @@ Each sketch folder has a `Settings.h` (pins and defaults), a `sketch.yaml` (boar
 | Main | RF24, ArduinoThread, Time, DHT sensor library, Adafruit Unified Sensor, Bonezegei_PZEM004T |
 | Aeroponics | RF24, ArduinoThread, Time, HX711, movingAvg |
 | Hempy | RF24, ArduinoThread, Time, HX711 |
-| Reservoir | RF24, ArduinoThread, Time, HX711, DHT sensor library, Adafruit Unified Sensor, OneWire, DallasTemperature |
+| Reservoir | RF24, ArduinoThread, Time, HX711, OneWire, DallasTemperature |
+
+The build scripts install the latest version of the union of these libraries for every sketch, rather than using the per-sketch pinned profiles in `sketch.yaml`. The `sketch.yaml` profiles remain available for reproducible builds with pinned library versions.
 
 ### Build and upload
 
-The default build scripts install the latest library versions and compile with each sketch's board FQBN. On Windows they use the bundled `libraries/arduino-cli.exe`, so a separate Arduino CLI installation is not required; otherwise they fall back to `arduino-cli` on `PATH`. The scripts automatically install the `arduino:avr` core if it is missing; `-SkipLibraryUpdate` only skips library updates, not core installation.
+The build scripts compile with each sketch's board FQBN. If `libraries/arduino-cli.exe` is present, the scripts use it; otherwise they fall back to `arduino-cli` on `PATH`. If neither is available, the scripts report an error. The scripts automatically install the `arduino:avr` core if it is missing; `-SkipLibraryUpdate` only skips library updates, not core installation.
 
 Build all sketches:
 
@@ -339,10 +355,11 @@ During upload, the menu includes `C) Cancel all uploads`, which stops the remain
 
 ## Code documentation
 
-The code documentation is generated with [Doxygen](https://www.doxygen.nl/) by a GitHub Action (`.github/workflows/Doxygen.yml`) on every push to the `master` branch:
+The code documentation is generated with [Doxygen](https://www.doxygen.nl/) by a GitHub Action (`.github/workflows/Doxygen.yml`). The workflow runs on pushes to `master` only when the changed paths include a sketch folder, `Doxyfile`, `README.md`, `Gbox420.png`, or the workflow itself; it can also be started manually:
 
-* The Pages workflow publishes the generated documentation to [`/docs/`](https://growboxguy.github.io/Gbox420/docs/).
-* The Doxygen warnings log is attached to every run as the `doxygen-warnings` artifact
+* The Doxygen workflow publishes the generated documentation to the `Doxygen` branch.
+* The Pages workflow publishes the site and combines it with the Doxygen output at [`/docs/`](https://growboxguy.github.io/Gbox420/docs/).
+* The Doxygen warnings log is uploaded as the `doxygen-warnings` artifact when available.
 
 To build it locally install Doxygen and Graphviz, then run this in the repository root:
 

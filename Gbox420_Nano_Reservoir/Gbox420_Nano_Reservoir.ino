@@ -37,7 +37,7 @@ HardwareSerial &ArduinoSerial = Serial;       ///< Reference to the Arduino Seri
 Settings *ModuleSettings = loadSettings();                     ///< Settings loaded from the EEPROM. Persistent between reboots, defaults are in Settings.h
 bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
 bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-ReservoirModule *ReservoirMod1;               ///< Represents a Reservoir tote with temp, PH, TDS and weight sensors
+ReservoirModule *ReservoirMod1;               ///< Represents a Reservoir tote with water temperature, pH, TDS and weight sensors
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< The NRF24L01 wireless chip (CE, CSN pins are hard wired on the Arduino Nano RF)
 /** \} */
 
