@@ -39,6 +39,16 @@ decluttering_templates:
       type: entities
       show_header_toggle: false
       state_color: true
+      card_mod:
+        style: |
+          ha-card {
+            --entities-divider-color: transparent;
+            border-top: 1px solid var(--divider-color) !important;
+          }
+          #states {
+            padding-top: 8px;
+            padding-bottom: 2px;
+          }
       entities:
         - type: custom:multiple-entity-row
           entity: switch.gbox420_light[[light]]_state
@@ -59,7 +69,7 @@ decluttering_templates:
               name: Current brightness
         - type: custom:multiple-entity-row
           entity: switch.gbox420_light[[light]]_timer
-          name: Timer schedule
+          name: Timer
           toggle: true
           entities:
             - entity: sensor.gbox420_light[[light]]_schedule
@@ -70,9 +80,16 @@ decluttering_templates:
               name: 'Off'
         - type: custom:fold-entity-row
           open: false
+          clickthrough: true
           head:
-            type: section
-            label: Settings
+            type: custom:multiple-entity-row
+            entity: switch.gbox420_light[[light]]_timer
+            name: Settings
+            icon: mdi:cog
+            show_state: false
+            state_color: false
+            tap_action:
+              action: none
           entities:
             - type: custom:numberbox-card
               entity: number.gbox420_light[[light]]_brightness
@@ -134,11 +151,30 @@ decluttering_templates:
       - bucket: '1'
       - title: Hempy 1
     card:
-      type: vertical-stack
+      type: custom:stack-in-card
+      mode: vertical
+      card_mod:
+        style: |
+          ha-card {
+            --ha-card-border-width: 0px;
+            --entities-card-row-gap: 2px;
+            --card-row-gap: 2px;
+            border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+          }
       cards:
         - type: entities
           show_header_toggle: false
           state_color: true
+          card_mod:
+            style: |
+              ha-card {
+                white-space: nowrap;
+                --entities-divider-color: transparent;
+              }
+              #states {
+                padding-top: 8px;
+                padding-bottom: 2px;
+              }
           entities:
             - type: custom:multiple-entity-row
               entity: sensor.gbox420_bucket[[bucket]]_weight
@@ -243,9 +279,23 @@ decluttering_templates:
                       data: ''
             - type: custom:fold-entity-row
               open: false
+              clickthrough: true
               head:
-                type: section
-                label: Settings
+                type: custom:multiple-entity-row
+                entity: sensor.gbox420_bucket[[bucket]]_weight
+                name: Settings
+                icon: mdi:cog
+                show_state: false
+                state_color: false
+                tap_action:
+                  action: none
+                card_mod:
+                  style:
+                    hui-generic-entity-row $: |
+                      state-badge {
+                        position: relative;
+                        left: -8px;
+                      }
               entities:
                 - type: custom:numberbox-card
                   entity: number.gbox420_bucket[[bucket]]_startweight
@@ -287,13 +337,6 @@ decluttering_templates:
                   name: Pump timeout
                   delay: 5000
                   speed: 250
-          card_mod:
-            style: |
-              ha-card {
-                white-space: nowrap;
-                border-bottom-left-radius: 0px;
-                border-bottom-right-radius: 0px;
-              }
         - type: custom:mini-graph-card
           entities:
             - entity: sensor.gbox420_bucket[[bucket]]_weight
@@ -305,6 +348,7 @@ decluttering_templates:
             - entity: sensor.gbox420_bucket[[bucket]]_wetweight
               name: Wet Limit
               color: '#072deb'
+          height: 80
           line_width: 2
           hours_to_show: 48
           smoothing: false
@@ -318,31 +362,30 @@ decluttering_templates:
           card_mod:
             style: |
               ha-card {
-                border-top-left-radius: 0px;
-                border-top-right-radius: 0px;
-                margin-top: -16px;
+                padding: 4px 0 !important;
               }
               .header {
-                display: none;
+                display: none !important;
               }
               .graph__container {
-                flex-wrap: wrap;
+                flex-wrap: wrap !important;
               }
               .graph__container::after {
                 content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
-                flex-basis: 100%;
+                flex-basis: 100% !important;
                 box-sizing: border-box;
-                padding: 4px 16px 0;
-                font-size: 10px;
-                line-height: 12px;
+                padding: 2px 16px 0 !important;
+                font-size: 10px !important;
+                line-height: 12px !important;
                 color: var(--secondary-text-color);
-                text-align: justify;
-                text-align-last: justify;
+                text-align: justify !important;
+                text-align-last: justify !important;
               }
               .graph__legend {
-                font-size: 10px;
-                margin-top: 4px;
-                padding-bottom: 8px;
+                font-size: 10px !important;
+                line-height: 10px !important;
+                margin-top: 0 !important;
+                padding-bottom: 2px !important;
               }
 views:
   - path: Gbox420
@@ -353,8 +396,27 @@ views:
     cards:
       - type: custom:stack-in-card
         mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 0px;
+              --card-row-gap: 0px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
         cards:
           - type: entities
+            show_header_toggle: false
+            card_mod:
+              style: |
+                #states {
+                  padding-top: 4px !important;
+                  padding-bottom: 0 !important;
+                }
+                #states > div {
+                  margin-top: 0 !important;
+                  margin-bottom: 0 !important;
+                }
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_main_ram
@@ -413,87 +475,75 @@ views:
                     }
 
                     {% endfor %}
-            card_mod:
-              style: |
-                #states {
-                  padding-top: 4px !important;
-                  padding-bottom: 0 !important;
-                }
-          - type: custom:multiple-entity-row
-            entity: sensor.gbox420_main_message
-            name: " "
-            icon: none
-            show_state: false
-            entities:
-              - icon: mdi:bug
-                name: Debug
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  data:
-                    command: Main1_D
-                    data: ''
-              - icon: mdi:refresh
-                name: Refresh
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  data:
-                    command: Main1_R
-                    data: ''
-              - icon: mdi:ruler
-                name: Units
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  data:
-                    command: Main1_U
-                    data: ''
-              - icon: mdi:volume-high
-                name: Sound
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  data:
-                    command: Sound1_E
-                    data: ''
-              - icon: mdi:cannabis
-                name: Gbox
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  data:
-                    command: Sound1_EE
-                    data: ''
-              - icon: mdi:delete-sweep
-                name: Clear
-                tap_action:
-                  action: perform-action
-                  perform_action: button.press
-                  data:
-                    entity_id: button.gbox_clear_log
-              - icon: mdi:lock-reset
-                name: RESET
-                tap_action:
-                  action: perform-action
-                  perform_action: esphome.mainesp_send_command
-                  confirmation:
-                    text: >-
-                      EEPROM: Reset all settings to the defaults from Settings.h
-                      ?
-                  data:
-                    command: Main1_RD
-                    data: ''
-                styles:
-                  padding-right: 15px
-            card_mod:
-              style: |
-                ha-card {
-                  border-top: none;
-                }
-                .card-content {
-                  padding: 0px;
-                }
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_main_message
+                name: " "
+                icon: none
+                show_state: false
+                entities:
+                  - icon: mdi:bug
+                    name: Debug
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_D
+                        data: ''
+                  - icon: mdi:refresh
+                    name: Refresh
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_R
+                        data: ''
+                  - icon: mdi:ruler
+                    name: Units
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Main1_U
+                        data: ''
+                  - icon: mdi:volume-high
+                    name: Sound
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Sound1_E
+                        data: ''
+                  - icon: mdi:delete-sweep
+                    name: Clear
+                    tap_action:
+                      action: perform-action
+                      perform_action: button.press
+                      data:
+                        entity_id: button.gbox_clear_log
+                  - icon: mdi:lock-reset
+                    name: RESET
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      confirmation:
+                        text: >-
+                          EEPROM: Reset all settings to the defaults from
+                          Settings.h ?
+                      data:
+                        command: Main1_RD
+                        data: ''
+                card_mod:
+                  style:
+                    hui-generic-entity-row $: |
+                      state-badge { display: none; }
+                      .info { display: none; }
+                    .: |
+                      div.entities-row {
+                        justify-content: space-between !important;
+                        width: 100%;
+                        --mdc-icon-button-size: 30px;
+                        --ha-icon-button-size: 30px;
+                      }
           - type: markdown
             card_size: 4
             content: >
@@ -537,14 +587,14 @@ views:
                     margin-top: 0 !important;
                   }
                   h3 {
-                    font-size: 20px;
+                    font-size: 16px;
                     font-weight: bold;
                     line-height: 1.2;
-                    margin: 0 0 4px 0 !important;
+                    margin: 0 0 2px 0 !important;
                     padding: 0 !important;
                   }
                   h3 ha-icon {
-                    --mdc-icon-size: 15px;
+                    --mdc-icon-size: 14px;
                     vertical-align: text-bottom;
                   }
                   h3 ha-icon[icon="mdi:check-circle"] { color: #2ecc71; }
@@ -552,14 +602,14 @@ views:
                   h3 ha-icon[icon="mdi:close-circle"] { color: #ff4d4d; }
                   h3 ha-icon[icon="mdi:help-circle"] { color: #9e9e9e; }
                   h3 small {
-                    font-size: 12px;
+                    font-size: 11px;
                     font-weight: normal;
                   }
                   p {
                     margin: 0;
                     padding: 0;
-                    font-size: 12px;
-                    line-height: 1.3;
+                    font-size: 11px;
+                    line-height: 1.25;
                   }
                 .: |
                   ha-card {
@@ -569,7 +619,7 @@ views:
                     padding: 0 !important;
                   }
                   ha-markdown {
-                    padding-top: 4px !important;
+                    padding-top: 2px !important;
                     padding-bottom: 4px !important;
                   }
                   .card-content {
@@ -647,7 +697,7 @@ views:
                   }
                   h3 {
                     {% set count = states("sensor.gbox420_alert_summary") | int(0) %}
-                    font-size: 20px;
+                    font-size: 16px;
                     font-weight: 400;
                     line-height: 1.2;
                     margin: 0 !important;
@@ -655,17 +705,20 @@ views:
                     color: {% if count == 0 %}#2ecc71{% else %}#ff4d4d{% endif %};
                   }
                   h3 ha-icon {
-                    --mdc-icon-size: 24px;
+                    --mdc-icon-size: 18px;
                     vertical-align: text-bottom;
-                    margin-right: 8px;
+                    margin-right: 6px;
                   }
                   h3 ha-icon[icon="mdi:check-circle"] { color: #2ecc71; }
                   h3 ha-icon[icon="mdi:close-circle"] { color: #ff4d4d; }
-                  p {
+                  ul {
+                    margin: 2px 0 0 !important;
+                  }
+                  p, li {
                     margin: 0;
                     padding: 0;
-                    font-size: 13px;
-                    line-height: 1.3;
+                    font-size: 12px;
+                    line-height: 1.25;
                   }
                 .: |
                   ha-card {
@@ -676,7 +729,7 @@ views:
                   }
                   ha-markdown {
                     padding-top: 4px !important;
-                    padding-bottom: 14px !important;
+                    padding-bottom: 4px !important;
                     padding-right: {{ '90px' if states('sensor.gbox420_alert_summary') | int(0) > 0 else '0px' }} !important;
                   }
                   .card-content {
@@ -716,74 +769,53 @@ views:
                 tap_action:
                   action: perform-action
                   perform_action: script.gbox420_alert_acknowledge
-      - type: vertical-stack
+      - type: entities
+        entities:
+          - type: custom:multiple-entity-row
+            entity: sensor.gbox420_power1_current
+            secondary_info: last-updated
+            name: AC Power
+            state_header: Current
+            icon: mdi:lightning-bolt
+            entities:
+              - entity: sensor.gbox420_power1_power
+                name: Power
+              - entity: sensor.gbox420_power1_energy
+                name: Energy
+              - entity: sensor.gbox420_power1_voltage
+                name: Voltage
+      - type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 2px;
+              --card-row-gap: 2px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
         cards:
           - type: entities
             state_color: true
             show_header_toggle: false
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 0;
+                }
             entities:
               - type: custom:multiple-entity-row
-                entity: sensor.gbox420_external_humidity
-                name: Temp & Humidity
+                entity: sensor.gbox420_main_external_temp
+                name: External Temp & Humidity
                 secondary_info: last-updated
-                state_header: External
+                state_header: Temp
                 entities:
-                  - entity: sensor.gbox420_internal_temp
-                    name: Flowering
-                  - entity: sensor.gbox420_vegetative_temp
-                    name: Vegetative
-                  - entity: sensor.gbox420_main_external_temp
-                    name: External temp
-                  - entity: sensor.gbox420_external_temp
-                    name: External
-                  - entity: sensor.gbox420_internal_humidity
-                    name: Flowering
-                  - entity: sensor.gbox420_vegetative_humidity
-                    name: Vegetative
                   - entity: sensor.gbox420_main_external_humidity
-                    name: External humidity
-              - type: custom:multiple-entity-row
-                entity: sensor.gbox420_internal_fan
-                name: Flowering Fan (Fan1)
-                state_header: State
-                entities:
-                  - icon: mdi:fan-off
-                    state_color: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: esphome.mainesp_send_command
-                      data:
-                        command: Fan1_O
-                        data: 'OFF'
-                  - icon: mdi:fan
-                    state_color: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: esphome.mainesp_send_command
-                      data:
-                        command: Fan1_L
-                        data: ON
-              - type: custom:multiple-entity-row
-                entity: sensor.gbox420_internal_fan_2
-                name: Vegetative Fan (Fan2)
-                state_header: State
-                entities:
-                  - icon: mdi:fan-off
-                    state_color: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: esphome.mainesp_send_command
-                      data:
-                        command: Fan2_O
-                        data: 'OFF'
-                  - icon: mdi:fan
-                    state_color: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: esphome.mainesp_send_command
-                      data:
-                        command: Fan2_L
-                        data: ON
+                    name: Humidity
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_exhaust_fan
                 name: Exhaust Fan
@@ -813,43 +845,16 @@ views:
                       data:
                         command: FanE_H
                         data: HIGH
-            card_mod:
-              style: |
-                ha-card {
-                  white-space: nowrap;
-                  border-bottom-left-radius: 0px;
-                  border-bottom-right-radius: 0px;
-                }
           - type: custom:mini-graph-card
             entities:
-              - entity: sensor.gbox420_internal_temp
-                name: Flowering Temp
-                color: '#ff9800'
-              - entity: sensor.gbox420_vegetative_temp
-                name: Vegetative Temp
-                color: '#ff5722'
               - entity: sensor.gbox420_main_external_temp
-                name: External Temp (DHT3)
+                name: Temp
                 color: '#9e9d24'
-              - entity: sensor.gbox420_external_temp
-                name: External Temp
-                color: '#d4d433'
-              - entity: sensor.gbox420_internal_humidity
-                name: Flowering Humidity
-                color: '#072deb'
-                y_axis: secondary
-              - entity: sensor.gbox420_vegetative_humidity
-                name: Vegetative Humidity
-                color: '#1565c0'
-                y_axis: secondary
               - entity: sensor.gbox420_main_external_humidity
-                name: External Humidity (DHT3)
+                name: Humidity
                 color: '#00838f'
                 y_axis: secondary
-              - entity: sensor.gbox420_external_humidity
-                name: External Humidity
-                color: '#03a9f4'
-                y_axis: secondary
+            height: 80
             line_width: 3
             hours_to_show: 48
             smoothing: false
@@ -862,9 +867,116 @@ views:
             card_mod:
               style: |
                 ha-card {
-                  border-top-left-radius: 0px;
-                  border-top-right-radius: 0px;
-                  margin-top: -16px;
+                  padding: 4px 0 !important;
+                }
+                .header {
+                  display: none !important;
+                }
+                .graph__container {
+                  flex-wrap: wrap !important;
+                }
+                .graph__container::after {
+                  content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                  flex-basis: 100% !important;
+                  box-sizing: border-box;
+                  padding: 2px 16px 0 !important;
+                  font-size: 10px !important;
+                  line-height: 12px !important;
+                  color: var(--secondary-text-color);
+                  text-align: justify !important;
+                  text-align-last: justify !important;
+                }
+                .graph__legend {
+                  font-size: 10px !important;
+                  line-height: 10px !important;
+                  margin-top: 0 !important;
+                  padding-bottom: 2px !important;
+                }
+      - type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 2px;
+              --card-row-gap: 2px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
+            ha-card::before {
+              content: 'Flowering Tent';
+              display: block;
+              padding: 8px 16px 0;
+              font-size: 16px;
+              font-weight: 500;
+              line-height: 20px;
+              color: var(--primary-text-color);
+            }
+        cards:
+          - type: entities
+            state_color: true
+            show_header_toggle: false
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_internal_temp
+                name: Temp & Humidity
+                secondary_info: last-updated
+                state_header: Temp
+                entities:
+                  - entity: sensor.gbox420_internal_humidity
+                    name: Humidity
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_internal_fan
+                name: Fan
+                state_header: State
+                entities:
+                  - icon: mdi:fan-off
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Fan1_O
+                        data: 'OFF'
+                  - icon: mdi:fan
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Fan1_L
+                        data: true
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 0;
+                }
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.gbox420_internal_temp
+                name: Flowering Temp
+                color: '#ff9800'
+              - entity: sensor.gbox420_internal_humidity
+                name: Flowering Humidity
+                color: '#072deb'
+                y_axis: secondary
+            height: 80
+            line_width: 3
+            hours_to_show: 48
+            smoothing: false
+            show:
+              name: false
+              icon: false
+              state: false
+              legend: true
+              fill: false
+            card_mod:
+              style: |
+                ha-card {
+                  padding: 4px 0 !important;
                 }
                 .header {
                   display: none;
@@ -876,7 +988,7 @@ views:
                   content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
                   flex-basis: 100%;
                   box-sizing: border-box;
-                  padding: 4px 16px 0;
+                  padding: 2px 16px 0;
                   font-size: 10px;
                   line-height: 12px;
                   color: var(--secondary-text-color);
@@ -886,48 +998,13 @@ views:
                 .graph__legend {
                   font-size: 10px;
                   line-height: 10px;
-                  margin-top: 4px;
-                  padding-bottom: 8px;
+                  margin-top: 0;
+                  padding-bottom: 2px;
                 }
-      - type: entities
-        entities:
-          - type: custom:multiple-entity-row
-            entity: sensor.gbox420_power1_current
-            secondary_info: last-updated
-            name: AC Power
-            state_header: Current
-            icon: mdi:lightning-bolt
-            entities:
-              - entity: sensor.gbox420_power1_power
-                name: Power
-              - entity: sensor.gbox420_power1_energy
-                name: Energy
-              - entity: sensor.gbox420_power1_voltage
-                name: Voltage
-      - type: vertical-stack
-        cards:
-          - type: custom:decluttering-card
-            template: hempy_bucket
-            variables:
-              - bucket: '1'
-              - title: Hempy 1
-          - type: custom:decluttering-card
-            template: hempy_bucket
-            variables:
-              - bucket: '2'
-              - title: Hempy 2
-      - type: vertical-stack
-        cards:
           - type: custom:decluttering-card
             template: light_control
             variables:
               - light: '1'
-          - type: custom:decluttering-card
-            template: light_control
-            variables:
-              - light: '2'
-      - type: vertical-stack
-        cards:
           - type: entities
             state_color: true
             show_header_toggle: false
@@ -949,24 +1026,142 @@ views:
               style: |
                 ha-card {
                   white-space: nowrap;
+                  border-top: 1px solid var(--divider-color) !important;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 8px;
                 }
                 ha-card::after {
                   content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
                   display: block;
-                  padding: 4px 16px 8px;
+                  padding: 2px 16px 6px;
                   font-size: 10px;
                   line-height: 12px;
                   color: var(--secondary-text-color);
                   text-align: justify;
                   text-align-last: justify;
                 }
+      - type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 2px;
+              --card-row-gap: 2px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
+            ha-card::before {
+              content: 'Vegetative Tent';
+              display: block;
+              padding: 8px 16px 0;
+              font-size: 16px;
+              font-weight: 500;
+              line-height: 20px;
+              color: var(--primary-text-color);
+            }
+        cards:
+          - type: entities
+            state_color: true
+            show_header_toggle: false
+            entities:
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_vegetative_temp
+                name: Temp & Humidity
+                secondary_info: last-updated
+                state_header: Temp
+                entities:
+                  - entity: sensor.gbox420_vegetative_humidity
+                    name: Humidity
+              - type: custom:multiple-entity-row
+                entity: sensor.gbox420_internal_fan_2
+                name: Fan 2
+                state_header: State
+                entities:
+                  - icon: mdi:fan-off
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Fan2_O
+                        data: 'OFF'
+                  - icon: mdi:fan
+                    state_color: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: esphome.mainesp_send_command
+                      data:
+                        command: Fan2_L
+                        data: true
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 0;
+                }
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.gbox420_vegetative_temp
+                name: Temp
+                color: '#ff5722'
+              - entity: sensor.gbox420_vegetative_humidity
+                name: Humidity
+                color: '#1565c0'
+                y_axis: secondary
+            height: 80
+            line_width: 3
+            hours_to_show: 48
+            smoothing: false
+            show:
+              name: false
+              icon: false
+              state: false
+              legend: true
+              fill: false
+            card_mod:
+              style: |
+                ha-card {
+                  padding: 4px 0 !important;
+                }
+                .header {
+                  display: none;
+                }
+                .graph__container {
+                  flex-wrap: wrap;
+                }
+                .graph__container::after {
+                  content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
+                  flex-basis: 100%;
+                  box-sizing: border-box;
+                  padding: 2px 16px 0;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: var(--secondary-text-color);
+                  text-align: justify;
+                  text-align-last: justify;
+                }
+                .graph__legend {
+                  font-size: 10px;
+                  line-height: 10px;
+                  margin-top: 0;
+                  padding-bottom: 2px;
+                }
+          - type: custom:decluttering-card
+            template: light_control
+            variables:
+              - light: '2'
           - type: entities
             state_color: true
             show_header_toggle: false
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_main_lightsensor2_reading
-                name: Light Sensor 2 (Vegetative)
+                name: Light Sensor 2
                 icon: mdi:theme-light-dark
                 state_header: Analog
                 entities:
@@ -981,22 +1176,45 @@ views:
               style: |
                 ha-card {
                   white-space: nowrap;
+                  border-top: 1px solid var(--divider-color) !important;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 8px;
                 }
                 ha-card::after {
                   content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
                   display: block;
-                  padding: 4px 16px 8px;
+                  padding: 2px 16px 6px;
                   font-size: 10px;
                   line-height: 12px;
                   color: var(--secondary-text-color);
                   text-align: justify;
                   text-align-last: justify;
                 }
-      - type: vertical-stack
+      - type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 2px;
+              --card-row-gap: 2px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
         cards:
           - type: entities
             show_header_toggle: false
             state_color: true
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 0;
+                }
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_waste_weight
@@ -1047,13 +1265,6 @@ views:
                     name: pH
                   - entity: switch.gbox420_airpump
                     name: AirPump
-            card_mod:
-              style: |
-                ha-card {
-                  white-space: nowrap;
-                  border-bottom-left-radius: 0px;
-                  border-bottom-right-radius: 0px;
-                }
           - type: custom:mini-graph-card
             entities:
               - entity: sensor.gbox420_reservoir_weight
@@ -1062,6 +1273,7 @@ views:
               - entity: sensor.gbox420_waste_weight
                 name: Waste Weight
                 color: '#ff9800'
+            height: 80
             line_width: 2
             hours_to_show: 48
             points_per_hour: 12
@@ -1075,37 +1287,55 @@ views:
             card_mod:
               style: |
                 ha-card {
-                  border-top-left-radius: 0px;
-                  border-top-right-radius: 0px;
-                  margin-top: -16px;
+                  padding: 4px 0 !important;
                 }
                 .header {
-                  display: none;
+                  display: none !important;
                 }
                 .graph__container {
-                  flex-wrap: wrap;
+                  flex-wrap: wrap !important;
                 }
                 .graph__container::after {
                   content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
-                  flex-basis: 100%;
+                  flex-basis: 100% !important;
                   box-sizing: border-box;
-                  padding: 4px 16px 0;
-                  font-size: 10px;
-                  line-height: 12px;
+                  padding: 2px 16px 0 !important;
+                  font-size: 10px !important;
+                  line-height: 12px !important;
                   color: var(--secondary-text-color);
-                  text-align: justify;
-                  text-align-last: justify;
+                  text-align: justify !important;
+                  text-align-last: justify !important;
                 }
                 .graph__legend {
-                  font-size: 10px;
-                  margin-top: 4px;
-                  padding-bottom: 8px;
+                  font-size: 10px !important;
+                  line-height: 10px !important;
+                  margin-top: 0 !important;
+                  padding-bottom: 2px !important;
                 }
-      - type: vertical-stack
+      - type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              --ha-card-border-width: 0px;
+              --entities-card-row-gap: 2px;
+              --card-row-gap: 2px;
+              border: 1px solid var(--ha-card-border-color, var(--divider-color)) !important;
+            }
         cards:
           - type: entities
             show_header_toggle: false
             state_color: true
+            card_mod:
+              style: |
+                ha-card {
+                  white-space: nowrap;
+                  --entities-divider-color: transparent;
+                }
+                #states {
+                  padding-top: 8px;
+                  padding-bottom: 2px;
+                }
             entities:
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_aero1_weight
@@ -1192,9 +1422,23 @@ views:
                     name: Spray time
               - type: custom:fold-entity-row
                 open: false
+                clickthrough: true
                 head:
-                  type: section
-                  label: Settings
+                  type: custom:multiple-entity-row
+                  entity: sensor.gbox420_aero1_weight
+                  name: Settings
+                  icon: mdi:cog
+                  show_state: false
+                  state_color: false
+                  tap_action:
+                    action: none
+                  card_mod:
+                    style:
+                      hui-generic-entity-row $: |
+                        state-badge {
+                          position: relative;
+                          left: -8px;
+                        }
                 entities:
                   - type: custom:numberbox-card
                     entity: number.gbox420_aero1_minpressure
@@ -1280,13 +1524,6 @@ views:
                   - type: custom:numberbox-card
                     entity: number.gbox420_aero1_pumptimeout
                     name: Timeout
-            card_mod:
-              style: |
-                ha-card {
-                  white-space: nowrap;
-                  border-bottom-left-radius: 0px;
-                  border-bottom-right-radius: 0px;
-                }
           - type: custom:mini-graph-card
             entities:
               - entity: sensor.gbox420_aero1_pressure
@@ -1302,6 +1539,7 @@ views:
                 name: Weight
                 color: '#4caf50'
                 y_axis: secondary
+            height: 80
             line_width: 2
             hours_to_show: 48
             points_per_hour: 20
@@ -1315,32 +1553,43 @@ views:
             card_mod:
               style: |
                 ha-card {
-                  border-top-left-radius: 0px;
-                  border-top-right-radius: 0px;
-                  margin-top: -16px;
+                  padding: 4px 0 !important;
                 }
                 .header {
-                  display: none;
+                  display: none !important;
                 }
                 .graph__container {
-                  flex-wrap: wrap;
+                  flex-wrap: wrap !important;
                 }
                 .graph__container::after {
                   content: '{{ (now() - timedelta(hours=48)).strftime("%m/%d-%H:%M") }} {{ (now() - timedelta(hours=24)).strftime("%m/%d-%H:%M") }} {{ now().strftime("%m/%d-%H:%M") }}';
-                  flex-basis: 100%;
+                  flex-basis: 100% !important;
                   box-sizing: border-box;
-                  padding: 4px 16px 0;
-                  font-size: 10px;
-                  line-height: 12px;
+                  padding: 2px 16px 0 !important;
+                  font-size: 10px !important;
+                  line-height: 12px !important;
                   color: var(--secondary-text-color);
-                  text-align: justify;
-                  text-align-last: justify;
+                  text-align: justify !important;
+                  text-align-last: justify !important;
                 }
                 .graph__legend {
-                  font-size: 10px;
-                  margin-top: 4px;
-                  padding-bottom: 8px;
-                } 
+                  font-size: 10px !important;
+                  line-height: 10px !important;
+                  margin-top: 0 !important;
+                  padding-bottom: 2px !important;
+                }
+      - type: vertical-stack
+        cards:
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '1'
+              - title: Hempy 1
+          - type: custom:decluttering-card
+            template: hempy_bucket
+            variables:
+              - bucket: '2'
+              - title: Hempy 2
   - path: Alerts
     title: Alerts
     icon: mdi:bell-alert
