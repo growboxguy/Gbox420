@@ -908,12 +908,12 @@ views:
             show_header_toggle: false
             entities:
               - type: custom:multiple-entity-row
-                entity: sensor.gbox420_internal_temp
+                entity: sensor.gbox420_flowering_temp
                 name: Flowering Tent
                 secondary_info: last-updated
                 state_header: Temp
                 entities:
-                  - entity: sensor.gbox420_internal_humidity
+                  - entity: sensor.gbox420_flowering_humidity
                     name: Humidity
               - type: custom:multiple-entity-row
                 entity: sensor.gbox420_internal_fan
@@ -947,10 +947,10 @@ views:
                 }
           - type: custom:mini-graph-card
             entities:
-              - entity: sensor.gbox420_internal_temp
+              - entity: sensor.gbox420_flowering_temp
                 name: Flowering Temp
                 color: '#ff9800'
-              - entity: sensor.gbox420_internal_humidity
+              - entity: sensor.gbox420_flowering_humidity
                 name: Flowering Humidity
                 color: '#072deb'
                 y_axis: secondary
@@ -1813,33 +1813,33 @@ views:
         show_header_toggle: false
         entities:
           - type: custom:multiple-entity-row
-            entity: input_boolean.gbox420_alert_internal_temp_enabled
+            entity: input_boolean.gbox420_alert_flowering_temp_enabled
             name: Flowering temperature
             icon: mdi:thermometer
             secondary_info:
-              entity: sensor.gbox420_internal_temp
+              entity: sensor.gbox420_flowering_temp
               name: false
             toggle: true
             entities:
-              - entity: input_text.gbox420_alert_internal_temp_min
+              - entity: input_text.gbox420_alert_flowering_temp_min
                 name: Min
                 template: '{{ states(entity) | trim or ''-'' }}'
-              - entity: input_text.gbox420_alert_internal_temp_max
+              - entity: input_text.gbox420_alert_flowering_temp_max
                 name: Max
                 template: '{{ states(entity) | trim or ''-'' }}'
           - type: custom:multiple-entity-row
-            entity: input_boolean.gbox420_alert_internal_humidity_enabled
+            entity: input_boolean.gbox420_alert_flowering_humidity_enabled
             name: Flowering humidity
             icon: mdi:water-percent
             secondary_info:
-              entity: sensor.gbox420_internal_humidity
+              entity: sensor.gbox420_flowering_humidity
               name: false
             toggle: true
             entities:
-              - entity: input_text.gbox420_alert_internal_humidity_min
+              - entity: input_text.gbox420_alert_flowering_humidity_min
                 name: Min
                 template: '{{ states(entity) | trim or ''-'' }}'
-              - entity: input_text.gbox420_alert_internal_humidity_max
+              - entity: input_text.gbox420_alert_flowering_humidity_max
                 name: Max
                 template: '{{ states(entity) | trim or ''-'' }}'
           - type: custom:multiple-entity-row
@@ -1874,7 +1874,7 @@ views:
                 template: '{{ states(entity) | trim or ''-'' }}'
           - type: custom:multiple-entity-row
             entity: input_boolean.gbox420_alert_main_external_temp_enabled
-            name: External temperature (DHT3)
+            name: External temperature
             icon: mdi:thermometer
             secondary_info:
               entity: sensor.gbox420_main_external_temp
@@ -1889,7 +1889,7 @@ views:
                 template: '{{ states(entity) | trim or ''-'' }}'
           - type: custom:multiple-entity-row
             entity: input_boolean.gbox420_alert_main_external_humidity_enabled
-            name: External humidity (DHT3)
+            name: External humidity
             icon: mdi:water-percent
             secondary_info:
               entity: sensor.gbox420_main_external_humidity
