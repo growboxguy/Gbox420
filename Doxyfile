@@ -1,5 +1,5 @@
 DOXYFILE_ENCODING        = UTF-8
-PROJECT_NAME             = "Gbox"
+PROJECT_NAME             = "Gbox420"
 PROJECT_NUMBER           = 4.20
 PROJECT_BRIEF            = "Grow box automation and monitoring - <a href='https://growboxguy.github.io/Gbox420/'>https://growboxguy.github.io/Gbox420/</a>"
 PROJECT_LOGO             = Gbox420.png

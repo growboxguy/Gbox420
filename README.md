@@ -10,31 +10,6 @@
 
 # Gbox420
 
-## DEV branch: dual-tent hardware layout
-
-> **Work in progress:** This branch adds separate **Flowering** and **Vegetative** tent support, including **two new DHT sensors** (`DHT2`, `DHT3`) and **one new light sensor** (`Ls2`). It will be merged into `master` once the dual-tent concept is fully ready.
-
-### What a Tent contains
-
-A **Tent** is a logical Home Assistant grouping for one growing space. Each tent has four Main module components:
-
-| Tent component | Flowering tent | Vegetative tent | What it does |
-|---|---|---|---|
-| DHT sensor | `DHT1` | `DHT2` | Measures air temperature and humidity |
-| Light sensor (`LightSensor`) | `Ls1` | `Ls2` | Measures analog light level and detects dark/light |
-| Internal fan | `Fan1` | `Fan2` | Provides single-speed air circulation |
-| PWM-dimmable light | `Lt1` | `Lt2` | Controls the LED relay, PWM brightness, timer and temporary dimming |
-
-`DHT3` is an additional external temperature/humidity sensor, and `FanE` is the shared two-speed exhaust fan; neither belongs to an individual tent. The firmware continues to report each component separately, so Home Assistant can group them into a tent without changing the JSON format.
-
-![Main module hardware for the dual-tent layout](site/images/arduino/main-module/01-main-module-37816e4d.png)
-
-*Main module hardware updated for the Flowering and Vegetative tent layout.*
-
-![8-channel relay module for the dual-tent layout](site/images/arduino/main-module/21-relay-module-af489173.png)
-
-*Relay hardware updated for two single-speed internal fans: `Fan1` (Flowering) and `Fan2` (Vegetative).*
-
 **An Arduino based grow box controller: LED lighting, ventilation, hydroponic and aeroponic watering, wireless sensor modules and a Home Assistant dashboard.**
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/) |
@@ -202,9 +177,9 @@ Every module keeps its settings in the EEPROM. The defaults are in the `Settings
 | Module | `Version` |
 |---|---|
 | Main | 5 |
-| Aeroponics | 10 |
-| Hempy | 20 |
-| Reservoir | 14 |
+| Aeroponics | 1 |
+| Hempy | 3 |
+| Reservoir | 1 |
 
 The Main module also stores the setpoints of the wireless modules and pushes them at every exchange, so the Main values win once a module is online.
 
