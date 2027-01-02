@@ -67,7 +67,7 @@ Safety: a pump stops after its timeout, and the total pump time of one watering 
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` so the stored values are replaced with the new defaults. The Main module pushes configurable bucket and pump settings at every exchange. Scale calibration and `WateringTimeLimit` remain local; wireless changes are not automatically saved to EEPROM.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` so the stored values are replaced with the new defaults. The Main module pushes configurable bucket and pump settings at every exchange. Scale calibration and `WateringTimeLimit` remain local; wireless changes are saved to the EEPROM at the next one-minute refresh.
 
 ## Wireless protocol
 

@@ -1,7 +1,7 @@
 /*! \file
  *  \brief     Default Settings for each component within the Hempy module. Loaded when the Arduino starts.
- *  \details   Settings are stored in EEPROM and kept between reboots. The Main module can update them through wireless commands.
- *  \warning   EEPROM has a write limit of 100,000 cycles. Call saveSettings() only when settings actually change.
+ *  \details   Settings are stored in EEPROM and kept between reboots. The Main module can update them through wireless commands; the changes are saved to the EEPROM at the next one-minute refresh.
+ *  \warning   EEPROM has a write limit of 100,000 cycles. saveSettings() only writes the bytes that changed, so an unchanged setting is never written.
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
  *  \version   4.20

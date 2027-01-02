@@ -93,7 +93,7 @@ The Main module pushes its configurable spray duration, pressure limits, day/nig
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. Changing a default in `Settings.h` does not change values already stored. After changing the `Settings` struct, increase `Version` (currently `1`) so the stored layout is replaced with the sketch defaults. Calibrate the pressure sensor (`Offset`, `Ratio`) and the weight sensor (`Offset`, `Scale`) in `Settings.h`.
+Settings are stored in the EEPROM and survive reboots. Changing a default in `Settings.h` does not change values already stored. After changing the `Settings` struct, increase `Version` (currently `1`) so the stored layout is replaced with the sketch defaults. Calibrate the pressure sensor (`Offset`, `Ratio`) and the weight sensor (`Offset`, `Scale`) in `Settings.h`. Wireless changes are written to the in-memory settings and saved to the EEPROM at the next one-minute refresh; `saveSettings()` only writes the bytes that changed.
 
 ## Wireless protocol
 

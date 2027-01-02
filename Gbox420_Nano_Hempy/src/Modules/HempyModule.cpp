@@ -28,7 +28,7 @@ HempyModule::HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleS
   SerialReportJSON = &DefaultSettings.SerialReportJSON;
   SerialReportWireless = &DefaultSettings.SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes update the in-memory settings and are not automatically saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes update ModuleSettings and are saved to the EEPROM at the next one-minute refresh. The Sound constructor also sets SoundFeedback, used by the child objects
   WeightB1 = new WeightSensor(F("WeightB1"), this, &ModuleSettings->WeightB1);
   WeightB2 = new WeightSensor(F("WeightB2"), this, &ModuleSettings->WeightB2);
   Pump1 = new WaterPump(F("Pump1"), this, &ModuleSettings->HempyPump1);
@@ -144,7 +144,6 @@ bool HempyModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  // saveSettings(ModuleSettings); // Disabled: wireless changes remain in memory
   return LastMessageReached;
 }
 

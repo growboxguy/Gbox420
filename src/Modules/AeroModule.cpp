@@ -27,7 +27,7 @@ AeroModule::AeroModule(const __FlashStringHelper *Name, Settings::AeroponicsModu
   SerialReportJSON = &DefaultSettings->SerialReportJSON;
   SerialReportWireless = &DefaultSettings->SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // Line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes are written back to ModuleSettings but are not automatically saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes are written back to ModuleSettings and saved to the EEPROM at the next one-minute refresh. The Sound constructor also sets SoundFeedback, used by the child objects
   Pres1 = new PressureSensor(F("Pres1"), this, &ModuleSettings->Pres1);
   Pump1 = new PressurePump(F("Pump1"), this, &ModuleSettings->AeroPump1);
   Weight1 = new WeightSensor(F("Weight1"), this, &ModuleSettings->Weight1);
@@ -185,7 +185,6 @@ bool AeroModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  // saveSettings(ModuleSettings); // Disabled: wireless changes remain in memory
   return LastMessageReached;
 }
 

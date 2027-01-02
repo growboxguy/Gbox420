@@ -135,11 +135,12 @@ void run5sec()
   ReservoirMod1->run5sec();
 }
 
-/** \brief Runs every minute: refreshes the module (TDS reading) */
+/** \brief Runs every minute: refreshes the module (TDS reading) and saves changed settings to the EEPROM */
 void run1min()
 {
   wdt_reset();
   ReservoirMod1->run1min();
+  saveSettings(ModuleSettings); // Only writes the bytes that changed, so an unchanged setting is never written
   // getWirelessStatus();   // USES TOO MUCH MEMORY!
 }
 

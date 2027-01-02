@@ -1,8 +1,8 @@
 /*! \file
  *  \brief     Default settings for each component within the Reservoir module, loaded when the Arduino starts.
  *  \details   Settings are stored in EEPROM and kept between reboots. Changes to referenced settings update the
- *             in-memory values but are not automatically saved to the EEPROM.
- *  \warning   EEPROM has a write limit of 100,000 cycles. Constantly updating variables inside a loop will wear out the EEPROM memory!
+ *             in-memory values and are saved to the EEPROM at the next one-minute refresh.
+ *  \warning   EEPROM has a write limit of 100,000 cycles. saveSettings() only writes the bytes that changed, so an unchanged setting is never written.
  *  \attention Update the Version number when you change the structure of the settings. This will overwrite the EEPROM stored settings with the sketch defaults from this file.
  *  \author    GrowBoxGuy
  *  \version   4.20

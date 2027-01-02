@@ -24,9 +24,8 @@
   - DRAIN: the tank is drained through the spray and bypass solenoids
   - MIX: the reservoir is mixed by the pump
 
-  The settings are references to the stored settings: changes update the in-memory settings but are not automatically saved to the EEPROM.
+  The settings are references to the stored settings: changes update the in-memory settings and are saved to the EEPROM at the next one-minute refresh.
   The enabled state (SprayEnabled) is only a local copy: it is not saved, spraying resumes after a reset.
-  TODO: Find a better way to Auto-save to EEPROM
   */
 class Aeroponics : public Common
 {

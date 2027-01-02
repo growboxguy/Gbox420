@@ -74,7 +74,7 @@ The temperature unit follows the Metric setting. Text formatting reports an inva
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `2`) so the stored values are replaced with the new defaults. Changes to referenced settings update the in-memory values but are not automatically saved to the EEPROM. The current Nano sketch does not expose a remote save command; wireless changes are kept in memory only.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` (currently `2`) so the stored values are replaced with the new defaults. Changes to referenced settings update the in-memory values and are saved to the EEPROM at the next one-minute refresh; `saveSettings()` only writes the bytes that changed.
 
 ## Wireless protocol
 
@@ -137,4 +137,4 @@ The response uses the temperature unit selected by `Metric`.
 | TDS reads 0 | Power pin A2 and signal pin A1 wiring |
 | Water temperature NaN or -1.00 | DS18B20 wiring and the 4.7 kOhm pull-up on the data line |
 | Module stays OFFLINE | Pipe address `Res1` must match the Main module, radio range |
-| Scale reads wrong | Re-calibrate `Offset` and `Scale`, then `T` / `TW`; wireless changes are not automatically saved to EEPROM |
+| Scale reads wrong | Re-calibrate `Offset` and `Scale`, then `T` / `TW`; the new values are saved to the EEPROM at the next one-minute refresh |

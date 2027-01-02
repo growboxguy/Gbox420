@@ -14,8 +14,8 @@
   \brief Weight sensor load cell with an HX711 amplifier
   \details Read every five seconds. Taring and calibration take a second, so they are requested with a flag
   (tareRequest(), triggerCalibration()) and run at the next five second refresh.
-  The scale and offset are references to the stored settings. Changes update the in-memory settings but are not
-  automatically saved to the EEPROM.
+  The scale and offset are references to the stored settings. Changes update the in-memory settings and are saved
+  to the EEPROM at the next one-minute refresh.
 */
 class WeightSensor : virtual public Common
 {

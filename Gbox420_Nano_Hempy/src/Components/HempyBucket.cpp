@@ -339,7 +339,7 @@ void HempyBucket::setStartWeight(float Weight)
   if (StartWeight != Weight)
   {
     DryWeight = Weight;   // Reset dry weight - next watering will re-calculate it (WetWeight-EvaporationTarget)
-    StartWeight = Weight; // In-memory setting; not automatically saved to EEPROM
+    StartWeight = Weight; // In-memory setting; saved to the EEPROM at the next one-minute refresh
     playSound(true);
   }
 }

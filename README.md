@@ -213,7 +213,7 @@ Each module loads its settings from EEPROM at startup. The defaults are in the `
 | Hempy | 3 |
 | Reservoir | 2 |
 
-The Main module saves changed settings to EEPROM during its one-minute refresh. The Nano modules load settings from EEPROM at startup, but wireless changes are kept in memory only; their `saveSettings()` calls are commented out. The Main module sends configurable Aero and Hempy setpoints during the wireless exchange, but it does not send Reservoir setpoints.
+All modules save changed settings to EEPROM during their one-minute refresh. `saveSettings()` uses `eeprom_update_block()`, which only writes the bytes that actually changed, so an unchanged setting is never written. The Main module sends configurable Aero and Hempy setpoints during the wireless exchange, but it does not send Reservoir setpoints.
 
 **Units:** the `Main1_U` command switches between metric and imperial. Temperature and pressure readings follow the selected units. Weight values remain in the scale's calibrated units and are not numerically converted; only the unit label changes where a unit is included. **Stored setpoints are not converted either** (a 7 bar maximum pressure becomes 7 psi). Re-enter the setpoints after switching.
 
