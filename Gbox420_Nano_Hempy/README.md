@@ -36,7 +36,7 @@ The Nano does not accept serial `CMD:` or `TIME:` commands. Its local serial JSO
 
 ## Installation
 
-Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Clone Nanos with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (the optional pinned profile is in `sketch.yaml`; the build scripts use the latest):
+Board: *Arduino Nano*, ATmega328P (`arduino:avr:nano:cpu=atmega328`). Nanos with the old bootloader need *ATmega328P (Old Bootloader)*. Libraries (the optional pinned profile is in `sketch.yaml`; the build scripts use the latest):
 
 * RF24
 * ArduinoThread
@@ -67,7 +67,7 @@ Safety: a pump stops after its timeout, and the total pump time of one watering 
 
 ## Settings and EEPROM
 
-Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` so the stored values are replaced with the new defaults. The Main module pushes its own copy of the settings at every exchange.
+Settings are stored in the EEPROM and survive reboots. After changing the `Settings` struct increase `Version` so the stored values are replaced with the new defaults. The Main module pushes configurable bucket and pump settings at every exchange. Scale calibration and `WateringTimeLimit` remain local; wireless changes are not automatically saved to EEPROM.
 
 ## Wireless protocol
 
@@ -84,11 +84,11 @@ The Main module sends six messages per exchange, the module answers each one in 
 
 Sequence IDs are `HMC1`=0, `HMR1`=1, `H1C1`=2, `H1R1`=3, `H1C2`=4, `H1R2`=5, `H2C1`=6, `H2R1`=7, `H2C2`=8, `H2R2`=9, and `HR`=10. Packed sizes are 12/2 bytes for `HMC1`/`HMR1`, 11/20 bytes for `H1C1`/`H1R1` and `H2C1`/`H2R1`, 21/1 bytes for `H1C2`/`H1R2` and `H2C2`/`H2R2`, and 1 byte for `HR`.
 
-Request flags stay set until the module confirms them. A clock received before 2020 is ignored. If no exchange completes within 65 s, the radio is re-initialized.
+Request flags stay set until the module confirms them. A clock received before 2026-04-20 is ignored. If no exchange completes within 60 s, the radio is re-initialized.
 
 ## Commands
 
-Send them to `Hemp1_<command>`. Use the prefix `B1` or `B2` for the bucket, for example `Hemp1_B1On`:
+Send them to `Hemp1_<command>`. Use the prefix `B1` or `B2` for the bucket, for example `Hemp1_B1On`. These commands are handled by the Main module and forwarded to the Nano. The weight limits below are the Main module's limits, selected by its Metric setting. The Nano's local `Settings.h` constants are different (`100/220` for full weights and `10/22` for small weights); they are not applied to the forwarded values. Weight numbers are not automatically converted between kg and lbs.
 
 | Command | Does |
 |---|---|
@@ -96,11 +96,11 @@ Send them to `Hemp1_<command>`. Use the prefix `B1` or `B2` for the bucket, for 
 | `Dis` | Disable the bucket |
 | `TareB` | Tare the weight scale (empty the platform first) |
 | `TareDW` | Reset the dry and wet weight (dry = start weight, wet = max weight, measured again at the next watering) |
-| `WI` | Watering increment, max 1 kg / 2.2 lbs |
-| `SW` | Start weight, max 60 kg / 130 lbs |
-| `MW` | Max weight, max 60 kg / 130 lbs |
-| `DT` | Drain target, max 1 kg / 2.2 lbs |
-| `ET` | Evaporation target, max 1 kg / 2.2 lbs |
+| `WI` | Watering increment, Main limit 1 in metric mode / 2.2 in imperial mode (scale units) |
+| `SW` | Start weight, Main limit 60 in metric mode / 130 in imperial mode (scale units) |
+| `MW` | Max weight, Main limit 60 in metric mode / 130 in imperial mode (scale units) |
+| `DT` | Drain target, Main limit 1 in metric mode / 2.2 in imperial mode (scale units) |
+| `ET` | Evaporation target, Main limit 1 in metric mode / 2.2 in imperial mode (scale units) |
 | `PS` | Pump speed, 0-100 % |
 | `T` | Pump timeout, 0-600 s |
 | `D` | Drain wait time, 0-600 s |

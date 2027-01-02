@@ -52,7 +52,7 @@ A **Tent** is a logical Home Assistant grouping for one growing space. Each tent
 - **Lights:** relay switching, PWM dimming, an on/off timer that works across midnight, and temporary dimming for working around the plants.
 - **Ventilation:** two single-speed internal fans, one per tent, plus a shared two-speed exhaust fan.
 - **Wireless modules:** Hempy, Aeroponics, and Reservoir modules run autonomously and report to the Main module over an nRF24L01+ radio link.
-- **Sensors:** temperature and humidity (DHT11, DHT12, DHT21/AM2301, or DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), and reservoir pH, TDS, weight, and temperatures.
+- **Sensors:** temperature and humidity (DHT11, DHT12, DHT21/AM2301, or DHT22), light (LM393), AC power, energy, voltage and current (PZEM004T V3.0), and reservoir pH, TDS, weight, and water temperature.
 - **Home Assistant:** an ESP8266 running ESPHome bridges the Main module to Home Assistant, which provides sensors, controls, graphs, and a ready-made dashboard.
 - **Safety features:** watchdogs on every module, pump timeouts, confirmation flags for wireless requests, and commands dropped for offline modules.
 - **Units:** switch between metric and imperial at runtime.
@@ -76,13 +76,13 @@ A **Tent** is a logical Home Assistant grouping for one growing space. Each tent
 
 ## The modules
 
-The complete kit includes the Main, Aeroponics, Hempy bucket, and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a dual-speed exhaust fan.
+The complete kit includes the Main, Aeroponics, Hempy bucket, and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a two-speed exhaust fan.
 
 ![Physical overview](https://lh3.googleusercontent.com/pw/ACtC-3eaGQD-ZrbG_jQPcvH0MqhBifQFIfGyrfq49SbDHr_pT9wdi1mHTIPFNX3RU0QFcKM0DrfoZFnSleH4EOVYjvL7UsD7UDHblcxxBvI66pMtYg7XcAaEw7cnCFCLLJ_hl-cDsuFJ-PE8V-_AuW5IAfA-=w1200-h855-no?authuser=0)
 
 | Module | Based on | What it does | Placement |
 |---|---|---|---|
-| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega 2560 + ESP8266 | Switches AC power to the two PWM-dimmable LED drivers, two single-speed internal fans, a dual-speed exhaust fan, and the air pump. Collects readings from the other modules wirelessly and relays them to Home Assistant. The firmware does not control the 12 V DC supply | Outside the grow box |
+| [Main module](Gbox420_Mega_Main_ESPHome/README.md) | Arduino Mega 2560 + ESP8266 | Switches AC power to the two PWM-dimmable LED drivers, two single-speed internal fans, a two-speed exhaust fan, and the air pump. Collects readings from the other modules wirelessly and relays them to Home Assistant. The firmware does not control the 12 V DC supply. | Outside the grow box |
 | Main module extensions | Two UTP-cable extensions | One DHT + LightSensor per tent; DHT3 inside the Main module for external temperature/humidity | Inside the grow box and Main module |
 | [Reservoir module](Gbox420_Nano_Reservoir/README.md) | Arduino Nano RF | Reservoir weight, water temperature, pH, TDS, and waste reservoir weight | At the reservoir |
 | [Hempy module](Gbox420_Nano_Hempy/README.md) | Arduino Nano RF | Weighs two Hempy buckets and controls their watering | At the buckets |
@@ -213,9 +213,9 @@ Each module loads its settings from EEPROM at startup. The defaults are in the `
 | Hempy | 3 |
 | Reservoir | 2 |
 
-The Main module saves changed settings to EEPROM during its one-minute refresh. The Nano modules load settings from EEPROM at startup, but wireless changes are kept in memory only; their `saveSettings()` calls are commented out. The Main module sends Aero and Hempy setpoints during the wireless exchange, but it does not send Reservoir setpoints.
+The Main module saves changed settings to EEPROM during its one-minute refresh. The Nano modules load settings from EEPROM at startup, but wireless changes are kept in memory only; their `saveSettings()` calls are commented out. The Main module sends configurable Aero and Hempy setpoints during the wireless exchange, but it does not send Reservoir setpoints.
 
-**Units:** the `Main1_U` command switches between metric and imperial. Readings change units right away, but **stored setpoints are not converted** (a 7 bar maximum pressure becomes 7 psi). Re-enter the setpoints after switching.
+**Units:** the `Main1_U` command switches between metric and imperial. Temperature and pressure readings follow the selected units. Weight values remain in the scale's calibrated units and are not numerically converted; only the unit label changes where a unit is included. **Stored setpoints are not converted either** (a 7 bar maximum pressure becomes 7 psi). Re-enter the setpoints after switching.
 
 ### Remote commands
 

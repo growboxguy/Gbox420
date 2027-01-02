@@ -2,7 +2,7 @@
  *  \brief     Structs for wireless communication between the Main and the Hempy module using an nRF24L01+ transceiver
  *  \details   Both modules need to include this. Max 32 bytes can be sent in one message.
  *             The Main module is always the Transmitter, the Hempy module replies with a pre-cached Acknowledgement (ACK) package.
- *             HempyReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message.
+ *             HempyReset starts a multi-message exchange: it makes the Receiver pre-load the first ACK response.
  *  \note      Requires the HempyStates and WaterPumpStates enums from Helpers.h to be included before this file.
  *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
@@ -26,7 +26,7 @@ enum HempyMessages : uint8_t
    HempyBucket2Response1, ///< Reply to HempyBucket2Command1 (see HempyBucketResponse1)
    HempyBucket2Command2,  ///< Second command package of Bucket 2 (see HempyBucketCommand2)
    HempyBucket2Response2, ///< Reply to HempyBucket2Command2 (see HempyBucketResponse2)
-   HempyReset             ///< Special command sent at the start and end of a multi-message exchange. Should always be the last
+   HempyReset             ///< Special command sent at the start of an exchange to reset the ACK buffer
 };
 
 /** \brief Converts a Hempy sequence ID to a short text for logging

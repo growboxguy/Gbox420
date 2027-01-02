@@ -14,7 +14,7 @@ ESPHome serial bridge between a Paradox alarm panel and Home Assistant, using th
 ## Getting started
 
 1. Copy this folder into your ESPHome config directory.
-2. Customize `serialRelay.yaml` and `secrets_serialRelay.yaml` for your setup: WiFi credentials, passwords, UART pins/baud rate.
+2. Customize `serialRelay.yaml` and `secrets_serialRelay.yaml` for your setup: WiFi credentials (SSID and password), UART pins, and baud rate.
 3. Install ESPHome as a [Home Assistant add-on](https://esphome.io/guides/getting_started_hassio.html), or use the CLI:
    - `esphome compile serialRelay.yaml`
    - `esphome upload serialRelay.yaml`

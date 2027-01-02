@@ -88,25 +88,24 @@ All pins are defined in `Settings.h`. Relays are **active LOW**.
    ```
 
    Import `HomeAssistant_Dashboard.yaml` as a dashboard. It needs these HACS cards: multiple-entity-row, fold-entity-row, numberbox-card, stack-in-card, decluttering-card, mini-graph-card and card-mod.
-4. **Sensor alerts:** the same package file contains all alert helpers and automations. In the dashboard's **Alert controls** card, enter your Companion app device names as a comma-separated list in the **Mobile devices** field (for example `samsungs25,iphone,tablet`). The dashboard includes a **Available devices** dropdown that lists all mobile devices with the Home Assistant app installed. The automation sends notifications to `notify.mobile_app_<device>` for each name. Make sure the corresponding `notify.mobile_app_<device>` services exist. Reload helpers, templates, and automations after installing the files.
+
+4. **Sensor alerts:** the same package file contains all alert helpers and automations. In the dashboard's **Alert controls** card, enter your Companion app device names as a comma-separated list in the **Send alerts to (devices)** field (for example `samsungs25,iphone,tablet`). The **Available devices** section (tap to expand) lists mobile devices with the Home Assistant app installed. The automation sends notifications to `notify.mobile_app_<device>` for each name. Make sure the corresponding `notify.mobile_app_<device>` services exist. Reload helpers, templates, and automations after installing the files.
 
 ## Sensor alerts
 
-The imported dashboard has an **Alerts** tab. Sensor checks run continuously and the alert summary sensor (`sensor.gbox420_alert_summary`) always tracks out-of-range readings, regardless of any switch.
+The imported dashboard has an **Alerts** tab. Sensor checks run continuously, and the alert summary sensor (`sensor.gbox420_alert_summary`) tracks out-of-range readings for each check whose **Enabled** switch is on. The HA and mobile notification switches do not change which readings are included.
 
 The **HA notifications** switch (`input_boolean.gbox420_ha_notifications_enabled`) controls only the **persistent notification**:
-- **On**: Creates/updates a persistent notification when alerts are active
-- **Off**: Dismisses the persistent notification
+- **On**: Creates or updates the persistent notification when there are unacknowledged alerts.
+- **Off**: Dismisses the persistent notification.
 
 The **Mobile notifications** switch (`input_boolean.gbox420_mobile_notifications_enabled`) controls only **mobile companion app notifications**:
-- **On**: Sends mobile notifications to devices listed in the **Mobile devices** text field when alerts are active
-- **Off**: Clears any active mobile notifications
+- **On**: Sends mobile notifications to devices listed in the **Send alerts to (devices)** field when there are unacknowledged alerts.
+- **Off**: Clears active mobile notifications.
 
-Each row has optional numeric **Min** and **Max** text fields. Leave a field blank or enter `-` for no limit on that side; the dashboard displays `-` for an unset field. The alert summary card lists every reading outside its range, showing **Above max** or **Below min** with the limit value. The summary sensor state is the number of out-of-range readings.
+Each row has optional numeric **Min** and **Max** text fields. Leave a field blank or enter `-` for no limit on that side; the dashboard displays `-` for an unset field. The alert summary card lists every enabled reading outside its range, showing **Above max** or **Below min** with the limit value. The summary sensor state is the number of out-of-range readings.
 
-In **Alert controls**, enter your Companion app device names as a comma-separated list in the **Mobile devices** field (for example `samsungs25,iphone,tablet`). The dashboard includes a **Available devices** dropdown that lists all mobile devices with the Home Assistant app installed. The automation sends notifications to `notify.mobile_app_<device>` for each name.
-
-When alerts are active and **HA notifications** is on, the automation creates or updates a persistent notification. When alerts are active and **Mobile notifications** is on, it sends a tagged notification to each device listed in the **Mobile devices** field. It only sends a new mobile notification when the set of active alert codes changes (a new alert appears or an alert clears), not on every reading update. When all readings are back in range or the relevant switch is turned off, it dismisses the persistent notification (if HA notifications is off) and sends `clear_notification` to recipients that were notified (if Mobile notifications is off). Use the **Acknowledge** button to mark alerts as seen, and **Reset defaults** to restore default limits. Companion app clearing depends on the app version and platform; keep the app recently used if clearing does not take effect immediately.
+When there are unacknowledged alerts and **HA notifications** is on, the automation creates or updates a persistent notification. When there are unacknowledged alerts and **Mobile notifications** is on, it sends a tagged notification to each device listed in the **Send alerts to (devices)** field. It only sends a new mobile notification when the set of active alert codes changes (a new alert appears or an alert clears), not on every reading update. When there are no unacknowledged alerts, the automation dismisses the persistent notification and clears mobile notifications for the selected devices. Turning off **HA notifications** dismisses the persistent notification; turning off **Mobile notifications** clears active mobile notifications. Use **Acknowledge** to mark alerts as seen and **Reset defaults** to restore default limits. Companion app clearing depends on the app version and platform; keep the app recently used if clearing does not take effect immediately.
 
 ### Build scripts
 
@@ -149,7 +148,7 @@ Commands are named `Name_Command`. Boolean values accept `1`, `on`, `true` or `y
 | Target | Commands |
 |---|---|
 | `Main1` | `D` toggle debug, `U` toggle metric/imperial, `R` report everything now, `RD` restore the default settings and restart |
-| `Lt1`, `Lt2` | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes) |
+| `Lt1`, `Lt2` | `On`, `Of`, `S` (0/1), `TOn`, `TOf`, `T` (0/1), `OnH`, `OnM`, `OnT` (hhmm), `OfH`, `OfM`, `OfT` (hhmm), `D` toggle temporary dimming, `B` (0-100), `DD` (1-255 minutes), `DL` (temporary dimming level, 0-100) |
 | `Fan1`, `Fan2`, `FanE` | `O` off, `L` on/low, `H` high (two-speed only; single-speed fans turn on for either `L` or `H`) |
 | `Ap1` | `On`, `Of`, `S` (0/1) |
 | `Sound1` | `E` (0/1, no value toggles) |
@@ -161,7 +160,7 @@ Every component reports every 5 seconds, for example:
 
 ```json
 {"Main1":{"M":"1","D":"0","T":"2026/12/20-14:30:05","R":"3180"}}
-{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
+{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10","DL":"50"}}
 {"Fan1":{"S":"1"}}
 {"Fan2":{"S":"1"}}
 {"FanE":{"S":"1"}}
@@ -176,7 +175,7 @@ Every component reports every 5 seconds, for example:
 | Report | Fields |
 |---|---|
 | `Main1` | `M` metric (1) / imperial (0), `D` debug, `T` clock, `R` free RAM in bytes |
-| `Lt1`/`Lt2` | `S` on/off, `CB` current brightness, `B` target brightness, `T` timer, `On`/`Of` timer times, `DD` dim duration |
+| `Lt1`/`Lt2` | `S` on/off, `CB` current brightness, `B` target brightness, `T` timer, `On`/`Of` timer times, `DD` dim duration, `DL` temporary dimming level |
 | `Fan1`/`Fan2`/`FanE` | `S` speed: 0 off, 1 on/low, 2 high (two-speed only) |
 | `Ap1`, `Sound1` | `S` state |
 | `DHT1`/`DHT2`/`DHT3` | `T` temperature, `H` humidity |
@@ -192,12 +191,12 @@ These proxy reports differ from the individual JSON reports printed by a Nano's 
 
 * Defaults are in `Settings.h` and are stored in the EEPROM. The Main module settings layout version is currently **5**.
 * Changing a default in the file does **not** change the stored value. Increase `Version` after changing the `Settings` struct, or send `Main1_RD`.
-* A command marks the settings as changed and they are saved within a minute (only the changed bytes are written).
+* A recognized command that is handled by a component marks the settings as changed and they are saved within a minute (only the changed bytes are written). Unknown commands do not mark settings as changed.
 * `Metric` and `Debug` are stored too.
 
 ### Units
 
-`Main1_U` flips the Metric flag, and the flag is also sent to the modules. Readings then come in °F / psi / lbs, but **stored setpoints are not converted**. A 7 bar max pressure becomes 7 psi. Re-enter the setpoints after switching.
+`Main1_U` flips the Metric flag, and the flag is also sent to the modules. Temperature and pressure readings follow the selected units. Weight values remain in the scale's calibrated units and are not numerically converted; only the unit label changes where a unit is included. **Stored setpoints are not converted either**: a 7 bar max pressure becomes 7 psi. Re-enter the setpoints after switching.
 
 ## Wireless
 

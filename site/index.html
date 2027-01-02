@@ -99,41 +99,41 @@
                     <li><a href="arduino/reservoir-module.html">Reservoir module</a>: Measures the reservoir weight, pH,
                         and water temperature.</li>
                     <li><a href="aeroponics/aero-module.html">Aeroponics module</a>: Measures the pressure and controls
-                        the high-pressure pump, bypass solenoid, and spray solenoids.</li>
+                        the high-pressure pump, bypass solenoid, and spray solenoid.</li>
                     <li><a href="hempy-bucket/hempy-module.html">Hempy module</a>: Measures the weight of the Hempy
                         buckets and waste reservoirs. Controls watering based on the measured weight.</li>
                 </ul>
                 <h3>Home Assistant Dashboard</h3>
-                <img src="images/home/02-arduino-automation-ba50f27f.jpg" alt="Home Assistant Dashboard">
-                <img src="images/home/03-arduino-automation-cf31e904.png" alt="Home Assistant Dashboard">
+                <img src="images/home/02-arduino-automation-ba50f27f.png" alt="Home Assistant Dashboard">
                 <img src="images/home/04-arduino-automation-412a131d.png" alt="Home Assistant Dashboard">
             </section>
 
             <section id="hardware-overview">
                 <h2>Hardware overview</h2>
                 <h3>Main module</h3>
-                <p>Arduino Mega2560, AC input, Dual LED drivers with PWM dimming, two single-speed internal fan AC
-                    outputs and a dual-speed exhaust fan AC output, 12V DC power brick to power all modules. Placed
-                    outside the grow box, communicates wirelessly with other modules</p>
+                <p>Arduino Mega 2560, AC input, dual LED drivers with PWM dimming, two single-speed internal fan AC
+                    outputs, and a two-speed exhaust fan AC output. A 12 V DC power brick powers all modules. The Main
+                    module is placed outside the grow box and communicates wirelessly with other modules.</p>
                 <img src="images/home/05-main-module-ca5b4977.jpg" alt="Main module">
 
                 <h3>Main module extension</h3>
-                <p>Temperature, humidity, and light sensors are connected to the main module via a UTP cable. Placed
+                <p>Temperature, humidity, and light sensors are connected to the main module via a UTP cable and placed
                     inside the grow box.</p>
                 <img src="images/home/06-main-module-extension-c246e851.jpg" alt="Main module extension">
 
                 <h3>Reservoir module</h3>
-                <p>Arduino Nano RF, 12V DC power input. Sensors: Water temperature, pH, and Reservoir weight</p>
+                <p>The Reservoir module uses an Arduino Nano RF with 12 V DC power input and measures water temperature,
+                    pH, and reservoir weight.</p>
                 <img src="images/home/07-reservoir-module-79415196.jpg" alt="Reservoir module">
 
                 <h3>Hempy module</h3>
-                <p>Arduino Nano RF, 12V DC power input. Weight sensor + pump controller for two Hempy buckets</p>
+                <p>The Hempy module uses an Arduino Nano RF with 12 V DC power input. It includes a weight sensor and
+                    pump controller for two Hempy buckets.</p>
                 <img src="images/home/08-hempy-module-a4f70716.jpg" alt="Hempy module">
 
                 <h3>Aeroponics module</h3>
-                <p>Arduino Nano RF, 12V DC power input, pressure sensor, and relays to control the high-pressure pump,
-                    bypass solenoid, and spray solenoid</p>
-                <img src="images/home/09-aeroponics-module-34425225.png" alt="Aeroponics module">
+                <p>The Aeroponics module uses an Arduino Nano RF with 12 V DC power input, a pressure sensor, and relays
+                    to control the high-pressure pump, bypass solenoid, and spray solenoid.</p>
             </section>
 
             <section id="tent-specification">
@@ -194,11 +194,8 @@
                 <p>See the <a href="arduino/main-module.html#esp8266">Main module ESPHome guide</a> and the <a
                         href="home-assistant/dashboards.html">Home Assistant dashboard guide</a> for the current setup.
                 </p>
-                <img src="images/home/10-gbox420-c0879fb5.png" alt="Gbox420">
                 <h3>Serial output relayed to ESPHome</h3>
                 <p>ESPHome receives the serial output and forwards it to Home Assistant.</p>
-                <img src="images/home/11-serial-output-relayed-to-the-web-interface-c61b0aaa.png"
-                    alt="Serial output relayed to ESPHome">
             </section>
 
             <section id="hempy-buckets">
@@ -206,20 +203,20 @@
                 <img src="images/home/14-hempy-buckets-9279b797.jpg" alt="Hempy buckets">
                 <ul>
                     <li><a href="hempy-bucket/bucket.html">Hempy bucket</a>: A non-transparent bucket with a hole in its
-                        side. It functions as a passive hydroponic setup by retaining water at the bottom 5 cm / 2 inch
+                        side. It functions as a passive hydroponic setup by retaining water at the bottom 5 cm / 2-inch
                         section. We are essentially tricking our plant into thinking it found a natural water pocket at
                         the bottom of the bucket.</li>
                     <li><a href="hempy-bucket/grow-medium.html">Grow medium</a>: The bottom layer is pure perlite filled
                         until it covers the drain hole completely. The rest is filled with coconut coir soil and perlite
-                        mix (4 to 1 ratio)</li>
+                        mix (4:1 ratio).</li>
                     <li><a href="hempy-bucket/hempy-module.html">Hempy module</a>: Arduino Nano-based, monitors the
                         weight of the buckets to determine when and how long to water the plants. Controls the dedicated
                         irrigation pumps.</li>
                     <li><a href="hempy-bucket/irrigation.html">Irrigation</a>: Consists of a large barrel storing the
-                        nutrient solution, and for each bucket: a waste reservoir, 4-way water slitter, 4 drip spikes,
-                        and dedicated self-priming diaphragm pump.</li>
-                    <li><a href="hempy-bucket/weight-scale.html">Weight table</a>: Pine frame + four 50 kg/110 lbs
-                        weight platforms. With waterproof lacquer finish.</li>
+                        nutrient solution, and for each bucket: a waste reservoir, 4-way water splitter, 4 drip spikes,
+                        and a dedicated self-priming diaphragm pump.</li>
+                    <li><a href="hempy-bucket/weight-scale.html">Weight table</a>: Pine frame with four 50 kg / 110 lb
+                        weight platforms and a waterproof lacquer finish.</li>
                 </ul>
                 <img src="images/home/15-hempy-buckets-1c235e10.jpg" alt="Hempy buckets setup">
                 <h3>Table frame + Waste platforms</h3>
@@ -236,19 +233,18 @@
                     high-pressure pump.</p>
                 <p>The aeroponics module controls the pump and the two valves for the spray circuit and monitors the pH,
                     spray pressure, water level, and temperature. It reports readings to the Main module wirelessly.</p>
-                <p>The bottom of the tote doubles as a reservoir. Any debris, plant material that could block the
-                    misting heads or damage the pressure pump are removed from the high-pressure circuit using metal
-                    mesh filters.</p>
+                <p>The bottom of the tote doubles as a reservoir. Metal mesh filters remove any debris or plant material
+                    that could block the misting heads or damage the pressure pump from the high-pressure circuit.</p>
                 <p>For maintenance, a ball tap valve allows the draining of the reservoir.</p>
                 <img src="images/home/18-aeroponics-17f9a5d2.jpg" alt="Aeroponics setup">
                 <h3>Filters and bypass solenoid</h3>
-                <p>Metal mesh filters are protecting the misting heads and the high-pressure pump, the bypass valve
-                    helps with air removal and pressure release</p>
+                <p>Metal mesh filters protect the misting heads and the high-pressure pump. The bypass valve helps with
+                    air removal and pressure release.</p>
                 <img src="images/home/19-intake-output-filters-and-bypass-solenoid-a3095704.jpg"
                     alt="Intake/output filters and bypass solenoid">
                 <h3>Misting loop in action</h3>
-                <p>Loop made from compression fittings and HDPE tubes, the high-pressure pump creates 6.5 bar / 95 psi
-                    pressure with 12 misting heads</p>
+                <p>The loop is made from compression fittings and HDPE tubes. The high-pressure pump creates 6.5 bar /
+                    95 psi of pressure with 12 misting heads.</p>
                 <img src="images/home/20-misting-loop-in-action-1b887454.jpg" alt="Misting loop in action">
                 <img src="images/home/21-misting-loop-in-action-78bbd650.jpg" alt="Misting loop in action">
             </section>
@@ -259,8 +255,8 @@
                     power-efficient constant current LED driver.</p>
                 <p>The lightweight aluminum frame is made from L profile aluminum and functions as a cooling surface
                     along with providing physical support to the LED strips.</p>
-                <p>The LED strips can handle currents from 700 mA to 1400mA. Depending on the number of strips and LED
-                    driver selection the total wattage can vary from 180W to 480W based on your preference.</p>
+                <p>The LED strips can handle currents from 700 mA to 1400 mA. Depending on the number of strips and LED
+                    driver selection the total wattage can vary from 180 W to 480 W based on your preference.</p>
                 <p>The color temperature of the light is geared towards the red spectrum (3500K) for flowering, with two
                     extra blue spectrum (5000K) strips added for vegetative growth.</p>
                 <img src="images/home/22-led-lights-13657eba.jpg" alt="LED lights">
@@ -280,18 +276,18 @@
                 <p>14" single-speed internal fan (one per tent), Arduino controlled</p>
                 <img src="images/home/26-internal-fan-8f3c5487.jpg" alt="Internal fan">
                 <h3>Exhaust fan</h3>
-                <p>5" Twin speed inline fan with carbon filter, Arduino controlled</p>
+                <p>5" twin-speed inline fan with carbon filter, Arduino controlled</p>
             </section>
 
             <section id="setup-summary">
                 <h2>Setup summary</h2>
                 <ul>
-                    <li>Light 1: 14 LED strips, 1568 LEDs total - 480W, 1400mA (Flowering - 3500K color temp)</li>
-                    <li>Light 2: 8 x LED strips, 896 LEDs total - 180W, 700mA (Seedling / Vegetative - 5000K color temp)
+                    <li>Light 1: 14 LED strips, 1568 LEDs total - 480 W, 1400 mA (Flowering - 3500K color temp)</li>
+                    <li>Light 2: 8 x LED strips, 896 LEDs total - 180 W, 700 mA (Seedling / Vegetative - 5000K color temp)
                     </li>
-                    <li>5" / 125mm x 300mm carbon filter, 500 m3/h</li>
-                    <li>5" twin speed inline fan, 220/360 m3/h</li>
-                    <li>High pressure aeroponics tote (Up to 2 plants)</li>
+                    <li>5" / 125 mm x 300 mm carbon filter, 500 m³/h</li>
+                    <li>5" twin-speed inline fan, 220/360 m³/h</li>
+                    <li>High-pressure aeroponics tote (up to 2 plants)</li>
                     <li>Two Hempy buckets</li>
                 </ul>
                 <img src="images/home/27-setup-summary-d6adeea0.jpg" alt="Setup summary">
@@ -302,11 +298,11 @@
                 <p>This is my way of celebrating that as of October 17, 2018, Canada legalized recreational use and home
                     cultivation of cannabis. Canadian residents are allowed to grow four plants up to a height of 100 cm
                     in their homes. I believe many people would like to give home growing a try and I would like to
-                    provide them a starting point with this guide. I know that the chances are low, but my goal is to
-                    collect enough money to move to Canada to become a farmer. Learning more about indoor and outdoor
-                    cultivation, publishing grow journals, improving the current setup, and building new ones sounds
-                    like a dream job to me. Thank you for checking out my project, if you like it please consider
-                    becoming my Patron 😊</p>
+                    provide them with a starting point using this guide. I know that the chances are low, but my goal is
+                    to collect enough money to move to Canada to become a farmer. Learning more about indoor and outdoor
+                    cultivation, publishing grow journals, improving the current setup, and building new ones sound like
+                    a dream job to me. Thank you for checking out my project. If you like it, please consider becoming
+                    my Patron 😊</p>
             </section>
         </main>
     </div>

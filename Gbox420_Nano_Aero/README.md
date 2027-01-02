@@ -71,7 +71,7 @@ The tank controller is a state machine:
 | 6 | `DRAIN` | Drains the tank through the spray and bypass solenoids |
 | 7 | `MIX` | Pump and bypass circulate the reservoir until the pump timeout |
 
-`SPRAY` and `STOPSPRAY` run from a 100 ms thread for precise timing. A `SprayNow` request while the module is disabled starts the spray sequence and re-enables to spray cycle `; use `SprayDis` to disable the cycle.
+`SPRAY` and `STOPSPRAY` run from a 100 ms thread for precise timing. A `SprayNow` request while the module is disabled starts the spray sequence and re-enables the spray cycle; use `SprayDis` to disable the cycle.
 
 The pump has its own state machine (`DISABLED`, `IDLE`, `PRIMING`, `RUNNING`, `BLOWOFF`, `MIX`, `BYPASSCLOSE`, `BYPASSOPEN`: 0-7). Safety limits: the pump stops after `PumpTimeOut`, and the bypass closes itself after `BypassSolenoidMaxOpenTime`.
 
@@ -89,7 +89,7 @@ The pump has its own state machine (`DISABLED`, `IDLE`, `PRIMING`, `RUNNING`, `B
 | Maximum bypass open time | 180 s |
 | Spray / bypass closing delay | 600 ms / 600 ms |
 
-The Main module pushes its own copy of the settings at every exchange, so the **Main values win** once the link is up. The values above only apply until the first contact. Wireless changes to `SprayEnabled` are not saved to EEPROM; the value is reloaded from the stored settings after a reset.
+The Main module pushes its configurable spray duration, pressure limits, day/night intervals, and pump speed/timeout/priming settings at every exchange, so those **Main values win** once the link is up. Local calibration and other local pump settings are not sent by this proxy. Wireless changes to `SprayEnabled` are not saved to EEPROM; the value is reloaded from the stored settings after a reset.
 
 ## Settings and EEPROM
 

@@ -16,7 +16,7 @@ Stand-alone [ESPHome](https://esphome.io) project: a weight-based watering syste
 ## Getting started
 
 1. Copy this folder into your ESPHome config directory.
-2. Customize `hempy.yaml` and `secrets_hempy.yaml` for your setup: WiFi credentials, passwords.
+2. Customize `hempy.yaml` and `secrets_hempy.yaml` for your setup: WiFi credentials (SSID and password).
 3. Install ESPHome as a [Home Assistant add-on](https://esphome.io/guides/getting_started_hassio.html), or use the CLI:
    - `esphome compile hempy.yaml`
    - `esphome upload hempy.yaml` – first upload to a Pico W: copy the generated `firmware.uf2` to the Pico W while holding the BOOTSEL button; later updates can be uploaded over the air (OTA)

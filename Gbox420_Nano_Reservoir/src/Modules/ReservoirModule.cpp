@@ -15,7 +15,7 @@
 static uint8_t NextSequenceID = ReservoirMessages::ReservoirModuleResponse1;                                          ///< SequenceID of the response loaded into the ACK buffer (sent in reply to the next command)
 static struct ReservoirModuleResponse ReservoirModuleResponse1ToSend = {ReservoirMessages::ReservoirModuleResponse1}; ///< Module response
 static struct ReservoirResponse ReservoirResponse1ToSend = {ReservoirMessages::ReservoirResponse1};                   ///< Sensor readings and confirmations
-static struct ReservoirCommonTemplate ReservoirResetToSend = {ReservoirMessages::ReservoirReset};                     ///< Special response signaling the end of a message exchange to the Transmitter
+static struct ReservoirCommonTemplate ReservoirResetToSend = {ReservoirMessages::ReservoirReset};                     ///< Special response to the exchange-start Reset command
 
 ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::ReservoirModuleSettings *DefaultSettings) : Common(Name), Module(Name)
 {
@@ -25,7 +25,7 @@ ReservoirModule::ReservoirModule(const __FlashStringHelper *Name, Settings::Rese
   SerialReportJSON = &DefaultSettings->SerialReportJSON;
   SerialReportWireless = &DefaultSettings->SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // Line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes update the in-memory settings and are saved only when saveSettings() is called. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes update the in-memory settings and are not automatically saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
   WTemp1 = new WaterTempSensor(F("WTemp1"), this, &ModuleSettings->WTemp1);
   PHSen1 = new PHSensor(F("PHSen1"), this, &ModuleSettings->PHSen1);
   TDS1 = new TDSSensor(F("TDS1"), this, &ModuleSettings->TDS1, WTemp1); // Passing the water temperature sensor: the TDS reading is compensated for the water temperature
@@ -147,7 +147,7 @@ bool ReservoirModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  // saveSettings(ModuleSettings); // Store changes in EEPROM when explicitly requested
+  // saveSettings(ModuleSettings); // Disabled: wireless changes remain in memory
   return LastMessageReached;
 }
 
@@ -181,7 +181,7 @@ void ReservoirModule::updateAckData(ReservoirMessages NewSequenceID)
   case ReservoirMessages::ReservoirResponse1:
     Wireless.writeAckPayload(1, &ReservoirResponse1ToSend, sizeof(ReservoirResponse1ToSend));
     break;
-  case ReservoirMessages::ReservoirReset: // ReservoirReset should always be the last element in the enum: Signals to stop the message exchange
+  case ReservoirMessages::ReservoirReset: // Reset message type; used to start a new exchange
     Wireless.writeAckPayload(1, &ReservoirResetToSend, sizeof(ReservoirResetToSend));
     break;
   default:

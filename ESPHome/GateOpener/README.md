@@ -16,7 +16,7 @@ Stand-alone [ESPHome](https://esphome.io) project to open/close a gate or garage
 ## Getting started
 
 1. Copy this folder into your ESPHome config directory.
-2. Customize `gate.yaml` (or `gateESP.yaml`) and `secrets_gate.yaml` for your setup: WiFi credentials, passwords, relay pins.
+2. Customize `gate.yaml` (or `gateESP.yaml`) and `secrets_gate.yaml` for your setup: WiFi credentials (SSID and password) and relay pins.
 3. Install ESPHome as a [Home Assistant add-on](https://esphome.io/guides/getting_started_hassio.html), or use the CLI:
    - `esphome compile gate.yaml`
    - `esphome upload gate.yaml` – first upload to a Pico W: copy the generated `firmware.uf2` to the Pico W while holding the BOOTSEL button; later updates can be uploaded over the air (OTA)

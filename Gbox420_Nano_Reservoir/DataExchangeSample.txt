@@ -39,7 +39,7 @@
 
 # --- pH SENSOR ---
 # {"PHSen1":{"P":"5.80"}}
-#   P = pH of nutrient solution (0.00-14.00)
+#   P = pH of nutrient solution (-9.99..9.99)
 {"PHSen1":{"P":"5.80"}}
 
 # --- TDS SENSOR ---
@@ -49,12 +49,12 @@
 
 # --- WEIGHT SENSOR (WASTE RESERVOIR) ---
 # {"WeightWR":{"W":"2.30"}}
-#   W = Weight of waste reservoir (kg in metric mode, lbs in imperial mode)
+#   W = Weight of waste reservoir in the scale's calibrated units; no automatic kg/lbs conversion
 {"WeightWR":{"W":"2.30"}}
 
 # --- WEIGHT SENSOR (RESERVOIR) ---
 # {"Weight1":{"W":"12.50"}}
-#   W = Weight of reservoir (kg in metric mode, lbs in imperial mode)
+#   W = Weight of reservoir in the scale's calibrated units; no automatic kg/lbs conversion
 {"Weight1":{"W":"12.50"}}
 
 
@@ -98,7 +98,7 @@
 
 # --- ReservoirReset (RR) - RECEIVED, 1 byte ---
 #   Byte 0: SequenceID = 4 (ReservoirReset)
-#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+#   -> Sent at the start of each exchange cycle to reset the ACK buffer
 
 
 # =============================================================================
@@ -137,7 +137,7 @@
 #   1. Main sends ReservoirReset (RR) -> Nano pre-loads RMR1 into ACK buffer
 #   2. Main sends ReservoirModuleCommand1 (RMC1) -> Nano ACKs with RMR1
 #   3. Main sends ReservoirCommand1 (RC1) -> Nano ACKs with RR1
-#   4. Main sends ReservoirReset (RR) again to end the exchange
+#   4. The next exchange starts with another Reset; no final Reset is sent
 #
 # If no follow-up command arrives within WirelessMessageTimeout (500ms),
 # the Nano resets the ACK buffer to RMR1.

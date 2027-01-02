@@ -32,7 +32,7 @@ MainModule *Main1;                         ///< Represents a Grow Box with all c
 Settings *ModuleSettings = loadSettings(); ///< Loads the settings from the EEPROM before setup() runs. If the EEPROM is empty it is initialized with the defaults from Settings.h
 bool &Debug = ModuleSettings->Debug;       ///< Set the global Debug variable to the value loaded from the EEPROM, turns on/off debug messages on the Serial output
 bool &Metric = ModuleSettings->Metric;     ///< Set the global Metric variable to the value loaded from the EEPROM, switches between Metric/Imperial units across the sketch
-static bool SettingsChanged = false;       ///< Set after a command, saved to EEPROM within a minute
+static bool SettingsChanged = false;       ///< Set after a recognized command, saved to EEPROM within a minute
 
 RF24 Wireless(WirelessCEPin, WirelessCSNPin); ///< Wireless communication with Modules over nRF24L01+
 
@@ -272,7 +272,8 @@ void checkWireless()
  *  - Only printable ASCII characters are accepted. A line that is too long (longer than ShortMessageLength) or contains any other control character is dropped completely
  *  - Carriage returns, trailing spaces and empty lines are ignored
  *  - TIME: messages are validated (year 2020 or later, valid month, day, hour, minute, second) before the clock is set
- *  - Every CMD: message is passed to the Main module and marks the settings as changed, so they are saved to the EEPROM within a minute
+ *  - A recognized CMD: command handled by a component marks the settings as changed, so they are saved to the EEPROM within a minute
+ *  - Unknown commands do not mark the settings as changed
  *  - Any other message is dropped
  *
  * \see Module_Web::commandEventTrigger()

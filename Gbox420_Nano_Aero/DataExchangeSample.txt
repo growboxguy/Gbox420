@@ -47,7 +47,7 @@
 
 # --- WEIGHT SENSOR ---
 # {"Weight1":{"W":"3.20"}}
-#   W = Weight (kg in metric mode, lbs in imperial mode)
+#   W = Weight in the scale's calibrated units; no automatic kg/lbs conversion
 {"Weight1":{"W":"3.20"}}
 
 # --- AEROPONICS CONTROLLER ---
@@ -99,7 +99,7 @@
 #   Byte 11: SerialReportWireless (bool)
 #   -> Syncs the Nano's clock and logging settings
 
-# --- AeroCommand_P1 (AC1) - RECEIVED, 25 bytes ---
+# --- AeroCommand_P1 (AC1) - RECEIVED, 22 bytes ---
 #   Byte 0:  SequenceID = 2 (AeroCommand1)
 #   Byte 1:  DayMode (bool: 1=day interval, 0=night interval)
 #   Byte 2:  SprayEnabled (bool: request enable)
@@ -113,7 +113,7 @@
 #   Bytes 18-21: MaxPressure (float, bar/psi)
 #   -> Updates spray schedule and pressure limits
 
-# --- AeroCommand_P2 (AC2) - RECEIVED, 14 bytes ---
+# --- AeroCommand_P2 (AC2) - RECEIVED, 13 bytes ---
 #   Byte 0:  SequenceID = 4 (AeroCommand2)
 #   Byte 1:  PumpOn (bool: request pump on)
 #   Byte 2:  PumpOff (bool: request pump off)
@@ -129,7 +129,7 @@
 
 # --- AeroReset (AR) - RECEIVED, 1 byte ---
 #   Byte 0: SequenceID = 6 (AeroReset)
-#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+#   -> Sent at the start of each exchange cycle to reset the ACK buffer
 
 
 # =============================================================================
@@ -150,7 +150,7 @@
 #   Byte 0: SequenceID = 1 (AeroModuleResponse1)
 #   Byte 1: Status (bool: module online/ready)
 
-# --- AeroResponse_P1 (AR1) - SENT, 26 bytes ---
+# --- AeroResponse_P1 (AR1) - SENT, 20 bytes ---
 #   Byte 0:  SequenceID = 3 (AeroResponse1)
 #   Byte 1:  ConfirmSprayEnabled (bool)
 #   Byte 2:  ConfirmSprayDisabled (bool)
@@ -184,7 +184,7 @@
 #   2. Main sends AeroModuleCommand1 (AMC1) -> Nano ACKs with AMR1
 #   3. Main sends AeroCommand1 (AC1) -> Nano ACKs with AR1
 #   4. Main sends AeroCommand2 (AC2) -> Nano ACKs with AR2
-#   5. Main sends AeroReset (AR) again to end the exchange
+#   5. The next exchange starts with another Reset; no final Reset is sent
 #
 # If no follow-up command arrives within WirelessMessageTimeout (500ms),
 # the Nano resets the ACK buffer to AMR1.

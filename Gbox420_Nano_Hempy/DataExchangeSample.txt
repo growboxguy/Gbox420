@@ -34,12 +34,12 @@
 
 # --- WEIGHT SENSOR BUCKET 1 ---
 # {"WeightB1":{"W":"2.45"}}
-#   W = Weight (kg in metric mode, lbs in imperial mode)
+#   W = Weight in the scale's calibrated units; no automatic kg/lbs conversion
 {"WeightB1":{"W":"2.45"}}
 
 # --- WEIGHT SENSOR BUCKET 2 ---
 # {"WeightB2":{"W":"0.00"}}
-#   W = Weight (kg in metric mode, lbs in imperial mode)
+#   W = Weight in the scale's calibrated units; no automatic kg/lbs conversion
 {"WeightB2":{"W":"0.00"}}
 
 # --- WATER PUMP 1 ---
@@ -58,12 +58,12 @@
 # {"Bucket1":{"S":"1","D":"1.20","W":"2.80","M":"20.00","WI":"0.10",
 #             "ET":"0.40","DT":"0.10","DW":"300"}}
 #   S  = State: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
-#   D  = Dry weight (kg/lbs)
-#   W  = Wet weight (kg/lbs)
-#   M  = Max weight (kg/lbs)
-#   WI = Watering increment (kg/lbs)
-#   ET = Evaporation target (kg/lbs)
-#   DT = Drain target weight (kg/lbs)
+#   D  = Dry weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   W  = Wet weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   M  = Max weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   WI = Watering increment (scale's calibrated units; no automatic kg/lbs conversion)
+#   ET = Evaporation target (scale's calibrated units; no automatic kg/lbs conversion)
+#   DT = Drain target weight (scale's calibrated units; no automatic kg/lbs conversion)
 #   DW = Drain wait time (seconds)
 {"Bucket1":{"S":"1","D":"1.20","W":"2.80","M":"20.00","WI":"0.10","ET":"0.40","DT":"0.10","DW":"300"}}
 
@@ -71,12 +71,12 @@
 # {"Bucket2":{"S":"0","D":"1.10","W":"0.00","M":"20.00","WI":"0.30",
 #             "ET":"0.40","DT":"0.10","DW":"300"}}
 #   S  = State: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
-#   D  = Dry weight (kg/lbs)
-#   W  = Wet weight (kg/lbs)
-#   M  = Max weight (kg/lbs)
-#   WI = Watering increment (kg/lbs)
-#   ET = Evaporation target (kg/lbs)
-#   DT = Drain target weight (kg/lbs)
+#   D  = Dry weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   W  = Wet weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   M  = Max weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   WI = Watering increment (scale's calibrated units; no automatic kg/lbs conversion)
+#   ET = Evaporation target (scale's calibrated units; no automatic kg/lbs conversion)
+#   DT = Drain target weight (scale's calibrated units; no automatic kg/lbs conversion)
 #   DW = Drain wait time (seconds)
 {"Bucket2":{"S":"0","D":"1.10","W":"0.00","M":"20.00","WI":"0.30","ET":"0.40","DT":"0.10","DW":"300"}}
 
@@ -116,7 +116,7 @@
 #   Byte 11: SerialReportWireless (bool)
 #   -> Syncs the Nano's clock and logging settings
 
-# --- HempyBucketCommand1 (H1C1/H2C1) - RECEIVED, 12 bytes ---
+# --- HempyBucketCommand1 (H1C1/H2C1) - RECEIVED, 11 bytes ---
 #   Byte 0:  SequenceID = 2 (HempyBucket1Command1) or 6 (HempyBucket2Command1)
 #   Byte 1:  PumpSpeed (uint8_t, %)
 #   Bytes 2-3:   PumpTimeOut (uint16_t, seconds)
@@ -139,7 +139,7 @@
 
 # --- HempyReset (HR) - RECEIVED, 1 byte ---
 #   Byte 0: SequenceID = 10 (HempyReset)
-#   -> Sent at start and end of each exchange cycle to reset the ACK buffer
+#   -> Sent at the start of each exchange cycle to reset the ACK buffer
 
 
 # =============================================================================
@@ -162,7 +162,7 @@
 #   Byte 0: SequenceID = 1 (HempyModuleResponse1)
 #   Byte 1: Status (bool: module online/ready)
 
-# --- HempyBucketResponse1 (H1R1/H2R1) - SENT, 22 bytes ---
+# --- HempyBucketResponse1 (H1R1/H2R1) - SENT, 20 bytes ---
 #   Byte 0:  SequenceID = 3 (HempyBucket1Response1) or 7 (HempyBucket2Response1)
 #   Byte 1:  HempyState (uint8_t: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY)
 #   Byte 2:  PumpState (uint8_t: 0=DISABLED, 1=IDLE, 2=RUNNING)
@@ -191,7 +191,7 @@
 #   4. Main sends HempyBucket1Command2 (H1C2) -> Nano ACKs with H1R2
 #   5. Main sends HempyBucket2Command1 (H2C1) -> Nano ACKs with H2R1
 #   6. Main sends HempyBucket2Command2 (H2C2) -> Nano ACKs with H2R2
-#   7. Main sends HempyReset (HR) again to end the exchange
+#   7. The next exchange starts with another Reset; no final Reset is sent
 #
 # If no follow-up command arrives within WirelessMessageTimeout (500ms),
 # the Nano resets the ACK buffer to HMR1.

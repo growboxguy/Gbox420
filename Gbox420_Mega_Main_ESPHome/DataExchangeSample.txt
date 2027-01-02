@@ -26,8 +26,8 @@
 # Format:  CMD:<command>[:<value>]
 #   - The value part is optional. If omitted, the command is a simple toggle/action.
 #   - Commands are case-sensitive.
-#   - Every CMD: message marks settings as changed -> saved to EEPROM within 1 minute.
-#   - Unknown commands are logged as "Unknown command".
+#   - A recognized CMD: command that is handled by a component marks settings as changed -> saved to EEPROM within 1 minute.
+#   - Unknown commands are logged as "Unknown command" and do not mark settings as changed.
 #
 # HOW TO SEND FROM HOME ASSISTANT:
 #   service: esphome.mainesp_send_command
@@ -74,11 +74,11 @@ CMD:Lt1_T:0                 # Disable timer (explicit)
 # On time (hour/minute)
 CMD:Lt1_OnH:4               # Set ON hour to 4
 CMD:Lt1_OnM:20              # Set ON minute to 20
-CMD:Lt1_OnT:04:20           # Set ON time to 04:20 (HH:MM)
+CMD:Lt1_OnT:0420            # Set ON time to 04:20 (HHMM)
 # Off time (hour/minute)
 CMD:Lt1_OfH:16              # Set OFF hour to 16
 CMD:Lt1_OfM:20              # Set OFF minute to 20
-CMD:Lt1_OfT:16:20           # Set OFF time to 16:20 (HH:MM)
+CMD:Lt1_OfT:1620            # Set OFF time to 16:20 (HHMM)
 # Dimming
 CMD:Lt1_D                   # Toggle temporary dimming
 CMD:Lt1_B:75                # Set brightness to 75%
@@ -114,19 +114,19 @@ CMD:Aero1_PS:100            # Set pump speed to 100%
 CMD:Aero1_PT:420            # Set pump timeout to 420 seconds
 CMD:Aero1_PP:10             # Set priming time to 10 seconds
 
-# --- HEMPY MODULE COMMANDS (prefix: Hemp1_B1_ or Hemp1_B2_) ---
+# --- HEMPY MODULE COMMANDS (prefix: Hemp1_; bucket: B1 or B2) ---
 # Bucket 1 actions
 CMD:Hemp1_B1On             # Start watering bucket 1
 CMD:Hemp1_B1Off            # Stop watering bucket 1
 CMD:Hemp1_B1Dis            # Disable bucket 1
 CMD:Hemp1_B1TareB          # Tare bucket 1 weight scale
 CMD:Hemp1_B1TareDW         # Tare bucket 1 dry/wet weight
-# Bucket 1 settings
-CMD:Hemp1_B1WI:0.1         # Set watering increment to 0.1 kg
-CMD:Hemp1_B1SW:18          # Set start weight to 18 kg
-CMD:Hemp1_B1MW:20          # Set max weight to 20 kg
-CMD:Hemp1_B1DT:0.1         # Set drain target weight to 0.1 kg
-CMD:Hemp1_B1ET:0.4         # Set evaporation target to 0.4 kg
+# Bucket 1 settings (weight values use the scale's calibrated units; no automatic kg/lbs conversion)
+CMD:Hemp1_B1WI:0.1         # Set watering increment to 0.1 scale units
+CMD:Hemp1_B1SW:18          # Set start weight to 18 scale units
+CMD:Hemp1_B1MW:20          # Set max weight to 20 scale units
+CMD:Hemp1_B1DT:0.1         # Set drain target weight to 0.1 scale units
+CMD:Hemp1_B1ET:0.4         # Set evaporation target to 0.4 scale units
 CMD:Hemp1_B1PS:40          # Set pump speed to 40%
 CMD:Hemp1_B1T:30           # Set pump timeout to 30 seconds
 CMD:Hemp1_B1D:300          # Set drain wait time to 300 seconds
@@ -223,7 +223,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 {"Ap1":{"S":"1"}}
 
 # --- LIGHTS ---
-# {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
+# {"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10","DL":"50"}}
 #   S  = Status: 0=OFF, 1=ON
 #   CB = Current brightness (0 when off, else = B)
 #   B  = Brightness setting (0-100%)
@@ -231,8 +231,9 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   On = Timer ON time (HH:MM)
 #   Of = Timer OFF time (HH:MM)
 #   DD = Dimming duration (minutes)
-{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10"}}
-{"Lt2":{"S":"0","CB":"0","B":"55","T":"0","On":"04:20","Of":"16:20","DD":"10"}}
+#   DL = Temporary dimming level (0-100%)
+{"Lt1":{"S":"1","CB":"75","B":"75","T":"1","On":"04:20","Of":"16:20","DD":"10","DL":"50"}}
+{"Lt2":{"S":"0","CB":"0","B":"55","T":"0","On":"04:20","Of":"16:20","DD":"10","DL":"50"}}
 
 # --- LIGHT SENSOR ---
 # {"Ls1":{"R":"662","D":"0"}}
@@ -258,25 +259,26 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 {"Pow1":{"P":"145.50","E":"0.85","V":"230.10","C":"0.63","F":"50.00","PF":"0.98"}}
 
 # --- HEMPY BUCKETS ---
-# {"Hemp1_B1":{"S":"1","H":"1","P":"1","PS":"40","PT":"30","D":"300",
-#              "WB":"2.45","DW":"1.20","WW":"2.80","WI":"0.10","SW":"18.00",
-#              "MW":"20.00","ET":"0.40","OT":"0.10"}}
+# {"Hemp1_B1":{"S":"1","H1":"1","P1":"1","PS1":"40","PT1":"30","D1":"300",
+#              "WB1":"2.45","DW1":"1.20","WW1":"2.80","WI1":"0.10","SW1":"18.00",
+#              "MW1":"20.00","ET1":"0.40","OT1":"0.10"}}
 #   S  = Online status: 0=offline, 1=online
-#   H  = Hempy state: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
-#   P  = Pump state: 0=DISABLED, 1=IDLE, 2=RUNNING
+#   All keys except S have a bucket suffix: 1 for Hemp1_B1, 2 for Hemp1_B2.
+#   H = Hempy state: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY
+#   P = Pump state: 0=DISABLED, 1=IDLE, 2=RUNNING
 #   PS = Pump speed (%)
 #   PT = Pump timeout (seconds)
-#   D  = Drain wait time (seconds)
-#   WB = Bucket weight (kg/lbs)
-#   DW = Dry weight (kg/lbs)
-#   WW = Wet weight (kg/lbs)
-#   WI = Watering increment (kg/lbs)
-#   SW = Start weight (kg/lbs)
-#   MW = Max weight (kg/lbs)
-#   ET = Evaporation target (kg/lbs)
-#   OT = Drain target weight (kg/lbs)
-{"Hemp1_B1":{"S":"1","H":"1","P":"1","PS":"40","PT":"30","D":"300","WB":"2.45","DW":"1.20","WW":"2.80","WI":"0.10","SW":"18.00","MW":"20.00","ET":"0.40","OT":"0.10"}}
-{"Hemp1_B2":{"S":"1","H":"0","P":"0","PS":"40","PT":"30","D":"300","WB":"0.00","DW":"1.10","WW":"0.00","WI":"0.30","SW":"16.00","MW":"20.00","ET":"0.40","OT":"0.10"}}
+#   D = Drain wait time (seconds)
+#   WB = Bucket weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   DW = Dry weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   WW = Wet weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   WI = Watering increment (scale's calibrated units; no automatic kg/lbs conversion)
+#   SW = Start weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   MW = Max weight (scale's calibrated units; no automatic kg/lbs conversion)
+#   ET = Evaporation target (scale's calibrated units; no automatic kg/lbs conversion)
+#   OT = Drain target weight (scale's calibrated units; no automatic kg/lbs conversion)
+{"Hemp1_B1":{"S":"1","H1":"1","P1":"1","PS1":"40","PT1":"30","D1":"300","WB1":"2.45","DW1":"1.20","WW1":"2.80","WI1":"0.10","SW1":"18.00","MW1":"20.00","ET1":"0.40","OT1":"0.10"}}
+{"Hemp1_B2":{"S":"1","H2":"0","P2":"0","PS2":"40","PT2":"30","D2":"300","WB2":"0.00","DW2":"1.10","WW2":"0.00","WI2":"0.30","SW2":"16.00","MW2":"20.00","ET2":"0.40","OT2":"0.10"}}
 
 # --- AEROPONICS MODULE ---
 # {"Aero1":{"S":"1","P":"2.50","W":"3.20","Ma":"7.00","Mi":"5.00","AS":"1",
@@ -284,7 +286,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #          "D":"3.0","DI":"6","NI":"10"}}
 #   S  = Online status: 0=offline, 1=online
 #   P  = Current tank pressure (bar/psi)
-#   W  = Weight of reservoir (kg/lbs)
+#   W  = Weight of reservoir (scale's calibrated units; no automatic kg/lbs conversion)
 #   Ma = Max pressure setting (bar/psi)
 #   Mi = Min pressure setting (bar/psi)
 #   AS = Aero state (AeroTankStates): 0=DISABLED, 1=IDLE, 2=SPRAY,
@@ -307,8 +309,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   S  = Online status: 0=offline, 1=online
 #   P  = pH of nutrient solution
 #   T  = TDS (Total dissolved solids, ppm)
-#   W  = Weight of reservoir (kg/lbs)
-#   WR = Weight of waste reservoir (kg/lbs)
+#   W  = Weight of reservoir (scale's calibrated units; no automatic kg/lbs conversion)
+#   WR = Weight of waste reservoir (scale's calibrated units; no automatic kg/lbs conversion)
 #   WT = Water temperature (Celsius/Fahrenheit)
 {"Res1":{"S":"1","P":"5.80","T":"850","W":"12.50","WR":"2.30","WT":"22.40"}}
 
@@ -333,9 +335,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 # Exchange pattern:
 #   1. Main sends a "Reset" command -> Receiver pre-loads the first Response ACK
 #   2. Main sends ModuleCommand1 -> Receiver ACKs with ModuleResponse1
-#   3. Main sends Command1 -> Receiver ACKs with Response1
-#   4. Main sends Command2 -> Receiver ACKs with Response2 (if applicable)
-#   5. Main sends "Reset" again to end the exchange
+#   3. Main sends the module-specific command packets -> each Receiver ACKs with its Response
+#   4. The next exchange starts with another Reset; no final Reset is sent
 #
 # =============================================================================
 
@@ -367,7 +368,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 0: SequenceID = 1 (AeroModuleResponse1)
 #   Byte 1: Status (bool: module online/ready)
 #
-# --- AeroCommand_P1 (AC1) - OUTGOING from Main, 25 bytes ---
+# --- AeroCommand_P1 (AC1) - OUTGOING from Main, 22 bytes ---
 #   Byte 0:  SequenceID = 2 (AeroCommand1)
 #   Byte 1:  DayMode (bool: 1=day interval, 0=night interval)
 #   Byte 2:  SprayEnabled (bool: request enable)
@@ -379,9 +380,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Bytes 12-13: NightInterval (int, minutes)
 #   Bytes 14-17: MinPressure (float, bar/psi)
 #   Bytes 18-21: MaxPressure (float, bar/psi)
-#   (Bytes 22-24: padding to 25 bytes total)
 #
-# --- AeroResponse_P1 (AR1) - INCOMING to Main, 26 bytes ---
+# --- AeroResponse_P1 (AR1) - INCOMING to Main, 20 bytes ---
 #   Byte 0:  SequenceID = 3 (AeroResponse1)
 #   Byte 1:  ConfirmSprayEnabled (bool)
 #   Byte 2:  ConfirmSprayDisabled (bool)
@@ -393,9 +393,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 11: PumpState (uint8_t: PressurePumpStates)
 #   Bytes 12-15: LastSprayPressure (float)
 #   Bytes 16-19: Weight (float, reservoir weight)
-#   (Bytes 20-25: padding)
 #
-# --- AeroCommand_P2 (AC2) - OUTGOING from Main, 14 bytes ---
+# --- AeroCommand_P2 (AC2) - OUTGOING from Main, 13 bytes ---
 #   Byte 0:  SequenceID = 4 (AeroCommand2)
 #   Byte 1:  PumpOn (bool: request pump on)
 #   Byte 2:  PumpOff (bool: request pump off)
@@ -407,7 +406,6 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 8:  PumpSpeed (uint8_t, %)
 #   Bytes 9-10:  PumpPrimingTime (int, seconds)
 #   Bytes 11-12: PumpTimeOut (uint16_t, seconds)
-#   (Byte 13: padding)
 #
 # --- AeroResponse_P2 (AR2) - INCOMING to Main, 8 bytes ---
 #   Byte 0: SequenceID = 5 (AeroResponse2)
@@ -421,7 +419,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #
 # --- AeroReset (AR) - OUTGOING from Main, 1 byte ---
 #   Byte 0: SequenceID = 6 (AeroReset)
-#   (Sent at start and end of each exchange cycle)
+#   (Sent at the start of each exchange cycle to reset the ACK buffer)
 
 
 # -----------------------------------------------------------------------------
@@ -455,7 +453,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 0: SequenceID = 1 (HempyModuleResponse1)
 #   Byte 1: Status (bool)
 #
-# --- HempyBucketCommand1 (H1C1/H2C1) - OUTGOING from Main, 12 bytes ---
+# --- HempyBucketCommand1 (H1C1/H2C1) - OUTGOING from Main, 11 bytes ---
 #   Byte 0:  SequenceID = 2 (HempyBucket1Command1) or 6 (HempyBucket2Command1)
 #   Byte 1:  PumpSpeed (uint8_t, %)
 #   Bytes 2-3:   PumpTimeOut (uint16_t, seconds)
@@ -465,9 +463,8 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Byte 8:  StopWatering (bool: request stop watering)
 #   Byte 9:  TareWeightB (bool: request tare bucket scale)
 #   Byte 10: TareWeightDW (bool: request tare dry/wet weight)
-#   (Byte 11: padding)
 #
-# --- HempyBucketResponse1 (H1R1/H2R1) - INCOMING to Main, 22 bytes ---
+# --- HempyBucketResponse1 (H1R1/H2R1) - INCOMING to Main, 20 bytes ---
 #   Byte 0:  SequenceID = 3 (HempyBucket1Response1) or 7 (HempyBucket2Response1)
 #   Byte 1:  HempyState (uint8_t: 0=DISABLED, 1=IDLE, 2=WATERING, 3=DRAINING, 4=DRY)
 #   Byte 2:  PumpState (uint8_t: 0=DISABLED, 1=IDLE, 2=RUNNING)
@@ -479,7 +476,6 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Bytes 8-11:  WeightB (float, bucket weight)
 #   Bytes 12-15: DryWeight (float)
 #   Bytes 16-19: WetWeight (float)
-#   (Bytes 20-21: padding)
 #
 # --- HempyBucketCommand2 (H1C2/H2C2) - OUTGOING from Main, 21 bytes ---
 #   Byte 0:  SequenceID = 4 (HempyBucket1Command2) or 8 (HempyBucket2Command2)
@@ -495,7 +491,7 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #
 # --- HempyReset (HR) - OUTGOING from Main, 1 byte ---
 #   Byte 0: SequenceID = 10 (HempyReset)
-#   (Sent at start and end of each exchange cycle)
+#   (Sent at the start of each exchange cycle to reset the ACK buffer)
 
 
 # -----------------------------------------------------------------------------
@@ -537,11 +533,10 @@ TIME:2026:06:15:12:30:45    # 2026-06-15 12:30:45
 #   Bytes 17-20: WaterTemperature (float)
 #   Byte 21: ConfirmTareWeight (bool)
 #   Byte 22: ConfirmTareWeightWR (bool)
-#   (Bytes 23-31: padding to 32 bytes max)
 #
 # --- ReservoirReset (RR) - OUTGOING from Main, 1 byte ---
 #   Byte 0: SequenceID = 4 (ReservoirReset)
-#   (Sent at start and end of each exchange cycle)
+#   (Sent at the start of each exchange cycle to reset the ACK buffer)
 
 
 # =============================================================================

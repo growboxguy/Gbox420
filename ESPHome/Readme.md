@@ -33,18 +33,18 @@ Each project has its own subfolder with a `README.md`:
 
 ---
 
-## Getting Started 
+## Getting Started
 
-**Guide:** [ESPHome Setup](https://growboxguy.github.io/Gbox420/esphome/esphome_hempy.html#h.h3ovvputqo8q)
+**Guide:** [ESPHome Setup](https://growboxguy.github.io/Gbox420/esphome.html)
 
-0. Verify you have Python, Python Package Manager and ESPHome installed<br/>
-    **python --versio**<br/>
+1. Verify that you have Python, Python Package Manager, and ESPHome installed<br/>
+    **python --version**<br/>
     **pip --version**<br/>
     **esphome --version**<br/>
-1. Copy this folder into your ESPHome config directory
-2. Customize the YAML files for your setup
-3. Append **secrets_XXXX.yaml** file content to your own **secrets.yaml**
-4. Build and flash using the following Command Prompt commands (run them from the project subfolder, e.g. `GateOpener`)<br/>
+2. Copy the project subfolder (for example, `GateOpener/`) into your ESPHome config directory.
+3. Customize the YAML files for your setup.
+4. Append the **secrets_XXXX.yaml** file content to your own **secrets.yaml**.
+5. Build and flash using the following Command Prompt commands (run them from the project subfolder, e.g. `GateOpener`)<br/>
    **esphome run gate.yaml**<br/><br/>
    The above command runs all the below commands:<br/>
     **esphome compile gate.yaml**<br/>

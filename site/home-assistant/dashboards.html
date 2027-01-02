@@ -63,26 +63,28 @@
             <h2 id="alerts">Sensor alerts</h2>
             <p>The dashboard includes an <strong>Alerts</strong> tab for configurable sensor ranges. The same
                 <code>configuration_gbox420_main.yaml</code> package contains all alert helpers and automations.
-                Sensor checks run continuously and the alert summary sensor always tracks out-of-range readings.</p>
+                Sensor checks run continuously, and the alert summary sensor tracks out-of-range readings for each
+                check whose <strong>Enabled</strong> switch is on.</p>
             <ul>
-                <li>The <strong>HA notifications</strong> switch controls only the <strong>persistent notification</strong>: when on, it creates/updates a persistent notification; when off, it dismisses it.</li>
-                <li>The <strong>Mobile notifications</strong> switch controls only <strong>mobile companion app notifications</strong>: when on, it sends notifications to devices listed in the <strong>Mobile devices</strong> field; when off, it clears active mobile notifications.</li>
+                <li>The <strong>HA notifications</strong> switch controls only the <strong>persistent notification</strong>: when on and there are unacknowledged alerts, it creates/updates a persistent notification; when off, it dismisses it.</li>
+                <li>The <strong>Mobile notifications</strong> switch controls only <strong>mobile companion app notifications</strong>: when on and there are unacknowledged alerts, it sends notifications to devices listed in the <strong>Send alerts to (devices)</strong> field; when off, it clears active mobile notifications.</li>
                 <li>Enter numeric <strong>Min</strong> and <strong>Max</strong> values. A blank field or <code>-</code>
                     means no limit on that side; unset fields display <code>-</code>.</li>
-                <li>The alert summary card lists all readings outside their ranges, showing <strong>Above max</strong>
+                <li>The alert summary card lists all enabled readings outside their ranges, showing <strong>Above max</strong>
                     or <strong>Below min</strong> with the limit value.</li>
                 <li>In <strong>Alert controls</strong>, enter your Companion app device names as a comma-separated
-                    list in the <strong>Mobile devices</strong> field (for example
-                    <code>samsungs25,iphone,tablet</code>). The dashboard includes an <strong>Available devices</strong>
-                    dropdown that lists all mobile devices with the Home Assistant app installed.</li>
+                    list in the <strong>Send alerts to (devices)</strong> field (for example
+                    <code>samsungs25,iphone,tablet</code>). The <strong>Available devices</strong> section (tap to expand)
+                    lists mobile devices with the Home Assistant app installed.</li>
             </ul>
-            <p>When alerts are active and <strong>HA notifications</strong> is on, the automation creates or updates a
-                persistent notification. When alerts are active and <strong>Mobile notifications</strong> is on, it sends
-                a tagged notification to each device listed in the <strong>Mobile devices</strong> field. The automation
+            <p>When there are unacknowledged alerts and <strong>HA notifications</strong> is on, the automation creates or updates a
+                persistent notification. When there are unacknowledged alerts and <strong>Mobile notifications</strong> is on, it sends
+                a tagged notification to each device listed in the <strong>Send alerts to (devices)</strong> field. The automation
                 only sends a new mobile notification when the set of active alert codes changes (a new alert appears or
-                an alert clears), not on every reading update. When all readings are back in range or the relevant switch
-                is turned off, it dismisses the persistent notification (if HA notifications is off) and sends
-                <code>clear_notification</code> to notified mobile recipients (if Mobile notifications is off). Use the
+                an alert clears), not on every reading update. When there are no unacknowledged alerts, it dismisses the
+                persistent notification and clears mobile notifications for the selected devices. Turning off
+                <strong>HA notifications</strong> dismisses the persistent notification; turning off
+                <strong>Mobile notifications</strong> clears active mobile notifications. Use the
                 <strong>Acknowledge</strong> button to mark alerts as seen, and <strong>Reset defaults</strong> to restore
                 default limits. Mobile clearing depends on the Companion app version and platform.</p>
 

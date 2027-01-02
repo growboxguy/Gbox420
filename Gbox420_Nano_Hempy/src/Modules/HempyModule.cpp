@@ -18,7 +18,7 @@ static struct HempyBucketResponse1 HempyBucket1Response1ToSend = {HempyMessages:
 static struct HempyBucketResponse2 HempyBucket1Response2ToSend = {HempyMessages::HempyBucket1Response2}; ///< Bucket 1 second response, nothing extra to report
 static struct HempyBucketResponse1 HempyBucket2Response1ToSend = {HempyMessages::HempyBucket2Response1}; ///< Bucket 2 response: state, confirmations and weights
 static struct HempyBucketResponse2 HempyBucket2Response2ToSend = {HempyMessages::HempyBucket2Response2}; ///< Bucket 2 second response, nothing extra to report
-static struct HempyCommonTemplate HempyResetToSend = {HempyMessages::HempyReset};                        ///< Special response signaling the end of a message exchange to the Transmitter
+static struct HempyCommonTemplate HempyResetToSend = {HempyMessages::HempyReset};                        ///< Special response to the exchange-start Reset command
 
 HempyModule::HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleSettings &DefaultSettings) : Common(Name), Module(Name)
 {
@@ -28,7 +28,7 @@ HempyModule::HempyModule(const __FlashStringHelper *Name, Settings::HempyModuleS
   SerialReportJSON = &DefaultSettings.SerialReportJSON;
   SerialReportWireless = &DefaultSettings.SerialReportWireless;
   logToSerials(F(""), true, 0);                                   // line break
-  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: Changes get written back to ModuleSettings and saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
+  Sound1 = new Sound(F("Sound1"), this, &ModuleSettings->Sound1); // Passing ModuleSettings members as references: changes update the in-memory settings and are not automatically saved to EEPROM. The Sound constructor also sets SoundFeedback, used by the child objects
   WeightB1 = new WeightSensor(F("WeightB1"), this, &ModuleSettings->WeightB1);
   WeightB2 = new WeightSensor(F("WeightB2"), this, &ModuleSettings->WeightB2);
   Pump1 = new WaterPump(F("Pump1"), this, &ModuleSettings->HempyPump1);
@@ -144,7 +144,7 @@ bool HempyModule::processCommand(void *ReceivedCommand)
     Wireless.flush_rx(); // Dump all previously received but unprocessed messages from the RX FIFO buffer (Max 3 are saved)
     break;
   }
-  // saveSettings(ModuleSettings); // Store changes in EEPROM
+  // saveSettings(ModuleSettings); // Disabled: wireless changes remain in memory
   return LastMessageReached;
 }
 
@@ -261,7 +261,7 @@ void HempyModule::updateAckData(HempyMessages NewSequenceID)
   case HempyMessages::HempyBucket2Response2:
     Wireless.writeAckPayload(1, &HempyBucket2Response2ToSend, sizeof(HempyBucket2Response2ToSend));
     break;
-  case HempyMessages::HempyReset: // HempyReset should always be the last element in the enum: Signals to stop the message exchange
+  case HempyMessages::HempyReset: // Reset message type; used to start a new exchange
     Wireless.flush_tx();          // Dump all previously cached but unsent ACK messages from the TX FIFO buffer (Max 3 are saved)
     Wireless.writeAckPayload(1, &HempyResetToSend, sizeof(HempyResetToSend));
     break;

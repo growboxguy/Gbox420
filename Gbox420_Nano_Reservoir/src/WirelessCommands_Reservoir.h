@@ -2,7 +2,7 @@
  *  \brief     Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ transceiver
  *  \details   Both modules need to include this. Max 32 bytes can be sent in one message.
  *             The Main module is always the Transmitter, the Reservoir module replies with a pre-cached Acknowledgement (ACK) package.
- *             ReservoirReset starts and ends a multi-message exchange: it makes the Receiver pre-load the ACK for the next message.
+ *             ReservoirReset starts a multi-message exchange: it makes the Receiver pre-load the first ACK response.
  *  \author    GrowBoxGuy  - https://growboxguy.github.io/Gbox420/
  */
 
@@ -19,7 +19,7 @@ enum ReservoirMessages : uint8_t
    ReservoirModuleResponse1, ///< Reply to ReservoirModuleCommand1
    ReservoirCommand1,        ///< Command package of the reservoir (see ReservoirCommand)
    ReservoirResponse1,       ///< Reply to ReservoirCommand1 (see ReservoirResponse)
-   ReservoirReset            ///< Special command sent at the start and end of a multi-message exchange. Should always be the last
+   ReservoirReset            ///< Special command sent at the start of an exchange to reset the ACK buffer
 };
 
 /** \brief Converts a Reservoir sequence ID to a short text for logging

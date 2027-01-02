@@ -52,7 +52,7 @@
                     Physical layout
                 </h3>
                 <span></span>
-                <img src="images/arduino/02-physical-layout-9e94df8b.png" />
+                <img src="images/arduino/02-physical-layout-9e94df8b.jpg" />
                 <span></span>
                 <p>
                     Main module: Central unit consisting of an
@@ -81,33 +81,33 @@
                     UTP cable provides power to the sensors and connects them to the Arduino Mega at the same time.
                 </p>
                 <p>
-                    Reservoir module: Based on an Arduino Nano, monitors the water reservoir. Measures pH, water
-                    temperature and the weight of the reservoir to determine the remaining nutrient solution quantity.
+                    Reservoir module: Based on an Arduino Nano, it monitors the water reservoir. It measures pH, water
+                    temperature, and the weight of the reservoir to determine the remaining nutrient solution quantity.
                 </p>
                 <p>
-                    Hempy module: Based on an Arduino Nano, monitors and waters two Hempy buckets. Measures the weight
-                    of the Hempy buckets to determine when and how much to water, controls the two water pumps for the
-                    drip lines.
+                    Hempy module: Based on an Arduino Nano, it monitors and waters two Hempy buckets. It measures the
+                    weight of the Hempy buckets to determine when and how much to water and controls the two water pumps
+                    for the drip lines.
                 </p>
                 <p>
-                    Aero module: Based on an Arduino Nano,  controls the misting cycle in the high-pressure aeroponics
-                    tote. Operates the high-pressure pump and bypass/spray solenoids. The module supports two operating
-                    modes:
+                    Aero module: Based on an Arduino Nano, it controls the misting cycle in the high-pressure aeroponics
+                    tote. It operates the high-pressure pump, bypass solenoid, and spray solenoid. The module supports two
+                    operating modes:
                 </p>
                 <ul>
                     <li>
                         <p>
                             Without pressure tank: With this setup, the high-pressure pump is directly connected to the
-                            misting loop, the pump's throughput and the number of misting heads determine the spray
+                            misting loop; the pump's throughput and the number of misting heads determine the spray
                             pressure. The pressure sensor is used to measure the pressure during misting.
                         </p>
                     </li>
                     <li>
                         <p>
                             With pressure tank: The high-pressure pump charges a pressure tank that provides constant
-                            spray pressure. The pressure sensor is used to measure the pressure inside the tank, when
-                            the pressure drops below a pre-set limit the pump is turned on to refill the tank till the
-                            pre-set pressure limit.
+                            spray pressure. The pressure sensor is used to measure the pressure inside the tank. When
+                            the pressure drops below a pre-set limit, the pump is turned on to refill the tank until the
+                            pre-set pressure limit is reached.
                         </p>
                     </li>
                 </ul>
@@ -117,14 +117,14 @@
                 <ul>
                     <li>
                         <p>
-                            They run a stripped-down version of the Gbox420 sketch called Gbox420_Nano that is optimized
-                            for the limited (2 kilobytes) available SRAM on the Arduino Nano.
+                            They run a stripped-down version of the Gbox420 sketch called Gbox420_Nano, which is optimized
+                            for the limited 2 kilobytes of available SRAM on the Arduino Nano.
                         </p>
                     </li>
                     <li>
                         <p>
                             They can function autonomously to keep plants alive even when the Main module is offline. In
-                            stand-alone mode sensor readings are only logged to the Serial output.
+                            stand-alone mode, sensor readings are only logged to the Serial output.
                         </p>
                     </li>
                     <li>
@@ -140,7 +140,7 @@
                 <ul>
                     <li>
                         <p>
-                            12V DC power input: Each module is powered from the same 12V DC power brick. The exact
+                            12 V DC power input: Each module is powered from the same 12 V DC power brick. The exact
                             voltage required by the different components (pumps, solenoids, sensors, Arduino boards) is
                             generated using DC-to-DC step-down buck converters.
                         </p>
@@ -148,24 +148,24 @@
                     <li>
                         <p>
                             Buzzer audio feedback: Each module is equipped with a buzzer that provides beep feedback
-                            then a user command is received.
+                            for commands and state changes.
                         </p>
                     </li>
                     <li>
                         <p>
-                            The built-in LED should be turning on/off every ~1 second on each Arduino board. This
+                            The built-in LED should turn on/off every ~1 second on each Arduino board. This
                             heartbeat shows that the Gbox420 code is running.
                         </p>
                     </li>
                     <li>
                         <p>
                             Wireless transmitter: Each module is equipped with an nRF24L01+ wireless transmitter, used
-                            to relay data between the modules. The Main module always acts as the transmitter, all other
+                            to relay data between the modules. The Main module always acts as the transmitter; all other
                             modules are listening for a Control package with their address in it. When a module receives
-                            a package it immediately responds with a pre-cached Report package containing its current
-                            status, then applies the commands received in the Control package. The Main module does
-                            loops querying all modules every 5 seconds one-by-one. The theoretical module limit is 125,
-                            but this was never tested. (Please let me know if you managed to hit this limit! )
+                            a package, it immediately responds with a pre-cached Report package containing its current
+                            status, then applies the commands received in the Control package. The Main module loops through
+                            all modules every 5 seconds, querying them one by one. The theoretical module limit is 125,
+                            but this was never tested. (Please let me know if you managed to hit this limit!)
                         </p>
                     </li>
                     <li>

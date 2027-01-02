@@ -24,7 +24,7 @@ extern RF24 Wireless; ///< The nRF24L01+ wireless transceiver, defined in the sk
   \brief Autonomous module supporting two Hempy buckets, controlled wirelessly by the Main module
   \details The Main module is always the Transmitter. Every command is answered with a response that was pre-loaded
   into the Acknowledgement (ACK) payload before the command arrived, so the response to a command is always the one
-  prepared after the previous command. The exchange starts and ends with a HempyReset message.
+  prepared after the previous command. The exchange starts with a HempyReset message.
 */
 class HempyModule : public Module
 {
