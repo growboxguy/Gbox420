@@ -87,7 +87,7 @@ typedef struct __attribute__((packed))
     uint16_t NightInterval;             ///< Spray every X minutes - When the lights are OFF
     uint8_t SpraySolenoidPin;           ///< Relay controlling DC power to the solenoid
     bool SpraySolenoidNegativeLogic;    ///< true - Relay turns on to LOW signal, false - Relay turns on to HIGH signal
-    bool SprayEnabled;                  ///< Enable/disable spraying cycle. The module does not save a change of this to the EEPROM: spraying resumes after a reset
+    bool SprayEnabled;                  ///< Enable/disable spraying cycle. Saved to the EEPROM at the next one-minute refresh: a disabled spray cycle stays disabled after a reset
   };
   struct AeroponicsSettings Aero1 = {.Duration = 1.0, .MinPressure = 5.0, .MaxPressure = 7.0, .SpraySolenoidClosingDelay = 600, .TankDrainingTimeout = 180, .DayInterval = 6, .NightInterval = 10, .SpraySolenoidPin = 5, .SpraySolenoidNegativeLogic = true, .SprayEnabled = true}; ///< Aeroponics defaults
 

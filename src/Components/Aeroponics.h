@@ -25,7 +25,6 @@
   - MIX: the reservoir is mixed by the pump
 
   The settings are references to the stored settings: changes update the in-memory settings and are saved to the EEPROM at the next one-minute refresh.
-  The enabled state (SprayEnabled) is only a local copy: it is not saved, spraying resumes after a reset.
   */
 class Aeroponics : public Common
 {
@@ -177,7 +176,7 @@ private:
   AeroTankStates State = AeroTankStates::IDLE; ///< Stores the current state of the Aeroponics tote
   uint16_t &SpraySolenoidClosingDelay;         ///< (ms) Time required for the solenoid to close
   uint32_t SprayTimer = millis();              ///< Times functions regarding to spraying
-  bool SprayEnabled;                           ///< Enable/disable misting. A local copy of the setting: not saved to the EEPROM
+  bool &SprayEnabled;                          ///< Enable/disable misting. Reference to the stored setting: saved to the EEPROM at the next one-minute refresh
   float &Duration;                             ///< Spray time in seconds
   uint16_t &DayInterval;                       ///< Spray every X minutes - With lights ON
   uint16_t &NightInterval;                     ///< Spray every X minutes - With lights OFF

@@ -89,7 +89,7 @@ The pump has its own state machine (`DISABLED`, `IDLE`, `PRIMING`, `RUNNING`, `B
 | Maximum bypass open time | 180 s |
 | Spray / bypass closing delay | 600 ms / 600 ms |
 
-The Main module pushes its configurable spray duration, pressure limits, day/night intervals, and pump speed/timeout/priming settings at every exchange, so those **Main values win** once the link is up. Local calibration and other local pump settings are not sent by this proxy. Wireless changes to `SprayEnabled` are not saved to EEPROM; the value is reloaded from the stored settings after a reset.
+The Main module pushes its configurable spray duration, pressure limits, day/night intervals, and pump speed/timeout/priming settings at every exchange, so those **Main values win** once the link is up. Local calibration and other local pump settings are not sent by this proxy. Wireless changes to `SprayEnabled` are saved to the EEPROM at the next one-minute refresh, so a disabled spray cycle stays disabled after a reset.
 
 ## Settings and EEPROM
 
