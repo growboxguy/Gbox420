@@ -1,0 +1,5 @@
+<map id="HempyModule::logBucketCommand1" name="HempyModule::logBucketCommand1">
+<area shape="rect" id="Node000001" title="Logs the content of the first bucket command to the serial output." alt="" coords="295,5,558,33"/>
+<area shape="rect" id="Node000002" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,5,247,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="276,19,247,22,247,17,282,19"/>
+</map>

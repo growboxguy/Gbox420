@@ -1,0 +1,10 @@
+<map id="toText_minute" name="toText_minute">
+<area shape="rect" id="Node000001" title="Converts minutes to text." alt="" coords="476,32,590,60"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#aaf6a6579ae0bf63d9f1fcca3a12f421f" title="Returns the day interval as text." alt="" coords="198,5,424,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="458,37,424,35,424,30,463,37"/>
+<area shape="rect" id="Node000004" href="$classAeroponics.html#aaa50b1f8cf8a94ff2e9e0ee792634ae8" title="Returns the night interval as text." alt="" coords="194,57,428,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="463,54,429,60,428,55,458,54"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="5,32,146,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,34,146,41,145,35,185,33"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="175,57,146,56,146,51,181,57"/>
+</map>

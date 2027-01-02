@@ -1,0 +1,28 @@
+<map id="PressurePump::report" name="PressurePump::report">
+<area shape="rect" id="Node000001" title="Log the state, the timeout and the priming time in JSON format." alt="" coords="5,109,167,137"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="278,5,378,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,107,153,75,214,43,264,29,260,32,216,48,156,79,108,111"/>
+<area shape="rect" id="Node000003" href="$classPressurePump.html#ad40df00cf3061dd56479286e685c750e" title="Returns the priming time as text." alt="" coords="231,161,424,206"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,135,223,155,218,158,145,140"/>
+<area shape="rect" id="Node000007" href="$classPressurePump.html#a0f3526af1d0b800cb1a1a43e9edf064c" title="Returns the pump state as text." alt="" coords="226,57,430,85"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="153,106,247,87,243,91,155,111"/>
+<area shape="rect" id="Node000010" href="$classPressurePump.html#a908885248531904fe3801542c1faa635" title="Returns the pump timeout as text." alt="" coords="215,109,441,137"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="166,121,202,122,197,124,168,126"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="278,229,378,257"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="103,135,151,176,183,197,216,215,266,234,260,234,214,220,180,202,148,180,101,140"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="556,109,617,137"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="424,158,538,134,544,133,426,163"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" title="Converts seconds to text." alt="" coords="530,165,644,193"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="425,179,517,180,511,181,425,184"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="732,165,809,193"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="644,177,719,179,714,179,644,182"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="401,83,544,114,538,115,400,88"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#acff9d4fa3ae46bc88ab3ceb5752320cc" title="Converts a pressure pump state to text." alt="" coords="489,57,684,85"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="430,69,476,71,471,72,431,74"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="736,57,805,85"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="685,69,723,71,718,72,685,74"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="441,121,543,123,538,124,442,126"/>
+<area shape="poly" id="edge12_Node000010_Node000005" title=" " alt="" coords="396,135,517,163,511,164,395,140"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="540,229,633,257"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="378,241,528,243,522,243,378,246"/>
+</map>

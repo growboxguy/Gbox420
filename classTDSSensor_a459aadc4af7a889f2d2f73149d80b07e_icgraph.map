@@ -1,0 +1,5 @@
+<map id="TDSSensor::TDSSensor" name="TDSSensor::TDSSensor">
+<area shape="rect" id="Node000001" title="Constructor: sets the pins and subscribes to the report and one minute refresh queues." alt="" coords="223,5,392,33"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#ae08a1aa28e384df50dfd46fac81018b2" title="Constructor with temperature compensation." alt="" coords="5,5,175,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,19,175,22,175,17,210,19"/>
+</map>

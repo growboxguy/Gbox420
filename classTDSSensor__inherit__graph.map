@@ -1,0 +1,5 @@
+<map id="TDSSensor" name="TDSSensor">
+<area shape="rect" id="Node000001" title="Analog TDS sensor measuring the nutrient concentration of the reservoir." alt="" coords="5,662,157,957"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="11,5,151,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,626,84,662,79,662,81,631"/>
+</map>

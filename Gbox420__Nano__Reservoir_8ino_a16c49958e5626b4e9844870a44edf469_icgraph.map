@@ -1,0 +1,5 @@
+<map id="getWirelessData" name="getWirelessData">
+<area shape="rect" id="Node000001" title="Checks for a message from the Main module and processes it." alt="" coords="103,5,232,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Runs repeatedly: triggers the timed threads and checks for wireless messages." alt="" coords="5,5,55,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,20,55,22,55,17,90,18"/>
+</map>

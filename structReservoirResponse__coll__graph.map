@@ -1,0 +1,12 @@
+<map id="ReservoirResponse" name="ReservoirResponse">
+<area shape="rect" id="Node000001" title="Response package of the reservoir: sensor readings and confirmations (sequence ID: ReservoirResponse1..." alt="" coords="109,408,271,502"/>
+<area shape="rect" id="Node000002" href="$structReservoirCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,223,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,258,172,408,167,408,123,261"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="142,257,186,408,181,408,138,261"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,5,183,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,75,117,134,112,134,114,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="248,162,288,234"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="257,232,246,270,210,392,205,390,241,269,254,236"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="392,162,431,234"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="417,232,419,269,416,309,405,349,384,385,364,405,340,421,288,442,286,437,338,416,361,401,380,382,400,347,411,308,414,269,414,236"/>
+</map>

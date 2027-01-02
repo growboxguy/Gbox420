@@ -1,0 +1,9 @@
+<map id="updateTime" name="updateTime">
+<area shape="rect" id="Node000001" title="Syncs the clock with the time sent by the Main module." alt="" coords="280,32,379,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Aero_8ino.html#a16c49958e5626b4e9844870a44edf469" title="Checks for a message from the Main module and processes it." alt="" coords="103,5,232,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="262,35,232,32,232,27,267,35"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Aero_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Runs once at startup: sets up serial output, the wireless link, threads and the Aeroponics module." alt="" coords="139,57,196,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="267,56,197,69,196,64,262,56"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Aero_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Runs repeatedly: triggers the timed threads and checks for wireless messages." alt="" coords="5,5,55,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,21,56,22,54,17,89,18"/>
+</map>

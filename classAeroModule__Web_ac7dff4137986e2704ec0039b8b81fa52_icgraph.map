@@ -1,0 +1,12 @@
+<map id="AeroModule_Web::updateCommands" name="AeroModule_Web::updateCommands">
+<area shape="rect" id="Node000001" title="Updates the content of the commands sent to the module: time, logging settings, day mode,..." alt="" coords="575,56,836,84"/>
+<area shape="rect" id="Node000002" href="$classAeroModule__Web.html#a10636383bca21cc1bfa35047e7c68bc0" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="272,5,527,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="600,53,487,36,487,31,606,53"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html#a361a228ca413a4b6da1c95269e1e317c" title="Starts a message exchange if one was requested." alt="" coords="5,56,224,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="559,72,224,72,224,67,560,67"/>
+<area shape="rect" id="Node000004" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="280,107,518,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="606,86,488,109,487,103,600,87"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="300,104,196,87,197,82,305,103"/>
+<area shape="rect" id="Node000005" href="$classAeroModule__Web.html#ad08ea6c2ab6b0ca0377f2202ca9f362e" title="Starts a message exchange with the module." alt="" coords="20,108,209,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="262,125,209,129,209,124,267,125"/>
+</map>

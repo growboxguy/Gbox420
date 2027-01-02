@@ -1,0 +1,9 @@
+<map id="PressureSensor::setOffset" name="PressureSensor::setOffset">
+<area shape="rect" id="Node000001" title="Sets the calibration Offset and clears the moving average." alt="" coords="5,32,194,60"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="242,5,390,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,32,229,30,224,31,194,37"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="266,57,366,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,54,253,63,248,64,194,60"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="438,57,530,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,69,425,71,420,71,366,74"/>
+</map>

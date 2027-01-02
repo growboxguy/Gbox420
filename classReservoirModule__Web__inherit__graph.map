@@ -1,0 +1,7 @@
+<map id="ReservoirModule_Web" name="ReservoirModule_Web">
+<area shape="rect" id="Node000001" title="ESPHome/Home Assistant command interface for a ReservoirModule." alt="" coords="5,827,187,1212"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="27,662,166,779"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,791,99,828,94,827,96,796"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="26,5,166,614"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,626,99,662,94,662,96,631"/>
+</map>

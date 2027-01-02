@@ -1,0 +1,7 @@
+<map id="AeroModule_Web" name="AeroModule_Web">
+<area shape="rect" id="Node000001" title="ESPHome/Home Assistant command interface for an AeroModule." alt="" coords="5,827,182,1212"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="24,662,163,779"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,791,96,828,91,827,94,796"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="24,5,164,614"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,626,96,662,91,662,94,631"/>
+</map>

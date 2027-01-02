@@ -1,0 +1,5 @@
+<map id="AeroModule::logModuleCommand" name="AeroModule::logModuleCommand">
+<area shape="rect" id="Node000001" title="Logs a module command to the serial output." alt="" coords="278,5,520,33"/>
+<area shape="rect" id="Node000002" href="$classAeroModule.html#abccf9c5e1cd968004cafd7d8efe2ec43" title="Processes a command received from the Main module." alt="" coords="5,5,230,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,19,230,22,230,17,265,19"/>
+</map>

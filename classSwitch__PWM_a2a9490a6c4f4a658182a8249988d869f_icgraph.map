@@ -1,0 +1,5 @@
+<map id="Switch_PWM::turnOn" name="Switch_PWM::turnOn">
+<area shape="rect" id="Node000001" title="Turns the switch on using the stored duty cycle." alt="" coords="253,5,409,33"/>
+<area shape="rect" id="Node000002" href="$classSwitch__PWM.html#a92879e8b498401dab2b03d21da488e4a" title="Sets the duty cycle." alt="" coords="5,5,205,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,19,205,22,205,17,240,19"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="run1sec" name="run1sec">
+<area shape="rect" id="Node000001" title="Thread function, runs every second." alt="" coords="111,5,183,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="5,5,63,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,20,63,22,63,17,97,19"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="Lights::setOnTime" name="Lights::setOnTime">
+<area shape="rect" id="Node000001" title="Format: hhmm (24h), example: 0420. Invalid input is ignored." alt="" coords="5,57,145,85"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a594d628b44cc4f989433514fa906ac15" title="Parses a time given as &quot;hhmm&quot; (example: 0420)." alt="" coords="223,5,314,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,54,210,34,206,37,131,59"/>
+<area shape="rect" id="Node000003" href="$classLights.html#ac3cc19bc54acf29461be9d31a79b70f4" title="Limited to 0&#45;23." alt="" coords="200,57,337,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,69,187,70,182,72,146,74"/>
+<area shape="rect" id="Node000004" href="$classLights.html#af9ddb26d7739994089fda23b3288f278" title="Limited to 0&#45;59." alt="" coords="193,109,344,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="129,83,202,104,197,106,129,88"/>
+<area shape="rect" id="Node000005" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="392,57,540,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,106,393,90,398,89,325,111"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="416,109,516,137"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="344,121,404,123,398,123,345,126"/>
+<area shape="rect" id="Node000008" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="398,161,534,189"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="324,135,398,157,393,157,324,140"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="588,109,681,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="516,121,576,123,570,123,516,126"/>
+</map>

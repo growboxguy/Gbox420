@@ -1,0 +1,12 @@
+<map id="AeroModuleCommand" name="AeroModuleCommand">
+<area shape="rect" id="Node000001" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1)." alt="" coords="77,452,259,547"/>
+<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,191,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,258,153,452,148,453,103,261"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="122,258,166,452,161,453,118,261"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,5,151,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,75,101,134,96,134,98,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="216,162,269,234"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="236,233,186,437,181,435,231,235"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="299,162,338,234"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="322,232,324,276,319,327,307,381,283,430,272,444,269,439,279,427,302,379,314,326,319,276,320,236"/>
+</map>

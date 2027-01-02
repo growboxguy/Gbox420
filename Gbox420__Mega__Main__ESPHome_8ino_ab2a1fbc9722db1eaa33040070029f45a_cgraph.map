@@ -1,0 +1,11 @@
+<map id="checkWireless" name="checkWireless">
+<area shape="rect" id="Node000001" title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings." alt="" coords="5,57,121,85"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="176,5,275,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,54,167,37,163,40,110,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7f5792f00d3a5b3922326ad5a0f7236f" title="Checks if the wireless transceiver is present and still configured." alt="" coords="173,57,278,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="121,69,159,70,154,72,122,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a74d795de4b4be6869f82cf711f4c7d08" title="Initialize the RF24 wireless transceiver." alt="" coords="169,109,282,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="109,83,168,103,163,105,108,88"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="330,5,422,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="275,17,317,19,312,20,276,22"/>
+</map>

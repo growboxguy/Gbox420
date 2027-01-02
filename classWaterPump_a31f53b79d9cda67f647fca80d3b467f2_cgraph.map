@@ -1,0 +1,24 @@
+<map id="WaterPump::report" name="WaterPump::report">
+<area shape="rect" id="Node000001" title="Logs the state and the timeout in JSON format." alt="" coords="5,84,149,112"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="251,5,351,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,81,196,43,238,33,234,35,198,48,109,86"/>
+<area shape="rect" id="Node000003" href="$classWaterPump.html#a1b21ae284e50f44976a56b11103f13fb" title="Returns the current pump state as text." alt="" coords="208,57,394,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,87,195,83,190,85,150,92"/>
+<area shape="rect" id="Node000007" href="$classWaterPump.html#a464f06dd02bc60c9842955de48b7d844" title="Returns the pump timeout as text." alt="" coords="197,109,405,137"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="149,103,184,109,179,110,149,109"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="251,161,350,189"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="109,110,198,146,239,160,234,160,196,151,108,115"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="510,57,572,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="394,69,498,71,493,72,395,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" title="Converts a water pump state to text." alt="" coords="453,5,629,33"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="368,54,462,36,456,38,369,59"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="681,5,750,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="630,17,668,19,663,20,630,22"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="368,106,498,80,493,82,369,111"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" title="Converts seconds to text." alt="" coords="484,109,598,137"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="405,121,471,123,465,123,406,126"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="677,109,754,137"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="599,121,664,123,659,123,599,126"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="495,161,587,189"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="351,173,482,175,477,175,351,178"/>
+</map>

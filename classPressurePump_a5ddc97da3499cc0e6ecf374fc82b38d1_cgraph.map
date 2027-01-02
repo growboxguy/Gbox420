@@ -1,0 +1,8 @@
+<map id="PressurePump::startMixing" name="PressurePump::startMixing">
+<area shape="rect" id="Node000001" title="Mixes the nutrient reservoir with the pump and bypass solenoid." alt="" coords="5,44,202,72"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="255,5,446,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,41,245,35,240,37,197,46"/>
+<area shape="rect" id="Node000003" href="$classPressurePump.html#ab130a8634bac5f6a1e5010a8be0da009" title="Refreshes the current state and checks its timer." alt="" coords="250,81,451,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,70,242,78,237,79,200,75"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="308,80,301,72,307,63,323,57,350,55,379,57,396,66,391,66,378,62,350,60,325,62,310,67,307,72,313,82"/>
+</map>

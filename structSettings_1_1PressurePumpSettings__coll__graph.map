@@ -1,0 +1,9 @@
+<map id="Settings::PressurePumpSettings" name="Settings::PressurePumpSettings">
+<area shape="rect" id="Node000001" title="PressurePump default settings." alt="" coords="143,285,361,357"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,69,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="30,80,29,119,31,167,41,216,51,239,64,259,93,284,129,302,124,304,90,288,61,262,46,241,36,218,25,168,24,119,31,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="224,5,280,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,76,254,268,249,267,250,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="406,5,444,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="432,75,436,118,433,167,422,217,412,241,398,262,376,283,373,279,394,259,407,238,417,215,428,166,430,118,429,80"/>
+</map>

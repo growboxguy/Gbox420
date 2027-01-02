@@ -1,0 +1,14 @@
+<map id="WaterPump::startPump" name="WaterPump::startPump">
+<area shape="rect" id="Node000001" title="Turn the pump ON." alt="" coords="5,84,177,112"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="242,5,390,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,81,224,43,251,37,246,39,226,48,128,86"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="267,57,366,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,85,254,77,249,80,178,90"/>
+<area shape="rect" id="Node000005" href="$classWaterPump.html#a589968a7c782b251b48c33cd1a494fb9" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="230,109,402,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,105,217,111,212,112,177,110"/>
+<area shape="rect" id="Node000006" href="$classWaterPump.html#ad49490d14ff72071df88dc177ff0b3c6" title="Refreshes the current state (checks the timeout)." alt="" coords="225,185,408,213"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="124,110,272,177,267,180,123,115"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="456,57,548,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,69,443,71,438,72,367,74"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="284,184,279,176,283,167,296,161,316,159,338,161,352,170,346,170,337,166,316,164,297,166,287,171,284,176,289,186"/>
+</map>

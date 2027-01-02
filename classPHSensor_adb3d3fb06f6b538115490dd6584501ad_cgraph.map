@@ -1,0 +1,13 @@
+<map id="PHSensor::report" name="PHSensor::report">
+<area shape="rect" id="Node000001" title="Log the pH in JSON format." alt="" coords="5,84,136,112"/>
+<area shape="rect" id="Node000002" href="$classPHSensor.html#afa1a5158732cd57ffb41ae089bf8850f" title="Latest pH as text." alt="" coords="184,57,341,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,86,171,83,166,85,136,91"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="213,109,312,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="136,104,200,114,195,115,136,109"/>
+<area shape="rect" id="Node000003" href="$classPHSensor.html#ad277a03459aff975ad61039dfe22635d" title="Latest pH." alt="" coords="389,5,519,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,54,383,38,388,37,317,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="424,57,485,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="341,69,411,71,405,71,341,74"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="408,109,500,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="312,121,395,123,390,123,312,126"/>
+</map>

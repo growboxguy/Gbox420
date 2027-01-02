@@ -1,0 +1,11 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Components/Lights.h" name="Gbox420_Mega_Main_ESPHome/src/Components/Lights.h">
+<area shape="rect" id="Node000001" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming." alt="" coords="139,5,370,50"/>
+<area shape="rect" id="Node000002" href="$Lights_8cpp.html" title="Implementation of the Lights class, documented in Lights.h." alt="" coords="5,98,237,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,61,154,100,151,96,212,57"/>
+<area shape="rect" id="Node000003" href="$Lights__Web_8h.html" title="Light controller with PWM dimming and remote commands from ESPHome." alt="" coords="261,98,517,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="300,56,360,97,354,98,299,62"/>
+<area shape="rect" id="Node000004" href="$Lights__Web_8cpp.html" title="Implementation of the Lights_Web class, documented in Lights_Web.h." alt="" coords="145,191,377,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="352,151,301,193,299,188,347,153"/>
+<area shape="rect" id="Node000005" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="401,191,633,252"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="430,150,481,191,475,190,428,155"/>
+</map>

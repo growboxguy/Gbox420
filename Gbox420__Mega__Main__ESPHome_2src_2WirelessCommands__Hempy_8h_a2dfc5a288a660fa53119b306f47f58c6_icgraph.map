@@ -1,0 +1,13 @@
+<map id="toText_hempySequenceID" name="toText_hempySequenceID">
+<area shape="rect" id="Node000001" title="Converts a Hempy sequence ID to a short text for logging." alt="" coords="897,32,1088,60"/>
+<area shape="rect" id="Node000002" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="600,5,841,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="879,35,842,34,842,28,885,35"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="592,57,849,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="885,56,850,62,849,56,879,56"/>
+<area shape="rect" id="Node000004" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess..." alt="" coords="289,57,544,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="574,71,544,74,544,69,579,71"/>
+<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Starts a message exchange with the module." alt="" coords="20,18,226,63"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="271,57,226,54,226,49,276,56"/>
+<area shape="rect" id="Node000006" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Starts a message exchange if one was requested." alt="" coords="5,87,241,114"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="270,86,241,91,241,86,276,85"/>
+</map>

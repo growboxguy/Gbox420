@@ -1,0 +1,73 @@
+<map id="Gbox420_Nano_Aero/SerialLog.h" name="Gbox420_Nano_Aero/SerialLog.h">
+<area shape="rect" id="Node000001" title="Logging to the Arduino Serial output." alt="" coords="570,5,769,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Aero_8ino.html" title="Aeroponics module with Pressure Tank for Nano." alt="" coords="5,469,225,513"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="553,32,453,46,401,58,352,76,309,99,275,129,252,166,246,188,244,212,244,307,242,333,234,358,209,403,176,441,145,470,141,467,172,438,204,400,229,356,236,332,239,307,239,212,241,187,247,164,271,125,306,95,350,71,399,53,452,41,557,29"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Aero_2SerialLog_8cpp.html" title="Implementation of the Serial logging functions." alt="" coords="326,98,525,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="595,57,485,100,483,95,599,54"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Aero_2Settings_8cpp.html" title="Saving and loading the settings to/from the EEPROM." alt="" coords="549,106,790,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="671,63,672,107,667,105,669,68"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Nano__Aero_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="850,191,1057,235"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="731,54,805,96,831,118,855,141,923,190,918,190,852,145,827,122,801,100,732,60"/>
+<area shape="rect" id="Node000025" href="$Gbox420__Nano__Aero_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="866,98,1046,143"/>
+<area shape="poly" id="edge43_Node000001_Node000025" title=" " alt="" coords="752,52,890,97,885,98,753,58"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Aero_2src_2Components_2420Common_8cpp.html" title="Implementation of the Common base class, documented in 420Common.h." alt="" coords="1123,283,1344,328"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1035,238,1169,283,1164,283,1035,243"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Nano__Aero_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="853,283,1049,328"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="954,249,954,285,949,282,951,253"/>
+<area shape="rect" id="Node000009" href="$PressurePump_8h.html" title="High pressure pump with a bypass solenoid." alt="" coords="1438,469,1654,513"/>
+<area shape="poly" id="edge32_Node000005_Node000009" title=" " alt="" coords="1072,233,1155,240,1221,242,1284,251,1319,263,1358,281,1388,300,1417,323,1468,375,1508,426,1535,469,1530,467,1504,429,1464,378,1414,327,1385,305,1355,286,1317,267,1283,256,1221,247,1155,246,1073,239"/>
+<area shape="rect" id="Node000010" href="$Aeroponics_8h.html" title="Aeroponics tote with a pressure tank." alt="" coords="1303,561,1498,606"/>
+<area shape="poly" id="edge31_Node000005_Node000010" title=" " alt="" coords="1072,233,1191,238,1337,237,1501,235,1669,236,1832,246,1907,256,1976,269,2038,287,2091,310,2134,339,2165,375,2183,413,2185,445,2172,473,2146,495,2111,512,2066,525,1957,542,1833,550,1708,554,1596,557,1510,564,1499,566,1498,560,1509,559,1596,552,1708,548,1833,545,1956,537,2065,520,2109,507,2144,490,2168,469,2180,444,2178,414,2161,377,2131,343,2089,315,2036,292,1975,275,1906,261,1831,252,1669,242,1501,240,1337,242,1190,243,1073,238"/>
+<area shape="rect" id="Node000014" href="$PressureSensor_8h.html" title="Analog pressure sensor." alt="" coords="513,376,736,421"/>
+<area shape="poly" id="edge33_Node000005_Node000014" title=" " alt="" coords="856,242,809,262,760,286,696,332,646,378,643,373,693,328,758,281,807,257,860,239"/>
+<area shape="rect" id="Node000016" href="$Gbox420__Nano__Aero_2src_2Components_2Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="1018,376,1198,421"/>
+<area shape="poly" id="edge34_Node000005_Node000016" title=" " alt="" coords="1012,241,1039,259,1062,282,1078,305,1091,330,1106,377,1101,375,1086,332,1074,307,1058,285,1036,264,1012,246"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Nano__Aero_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="661,469,873,513"/>
+<area shape="poly" id="edge41_Node000005_Node000018" title=" " alt="" coords="893,242,866,263,844,285,814,332,794,383,780,431,772,470,768,466,775,430,788,381,810,329,840,282,863,259,888,245"/>
+<area shape="rect" id="Node000020" href="$AeroModule_8h.html" title="Aeroponics module: an autonomous module with an Arduino Nano that controls an Aeroponics tote with a ..." alt="" coords="300,376,480,421"/>
+<area shape="poly" id="edge42_Node000005_Node000020" title=" " alt="" coords="848,241,696,286,559,334,444,378,441,373,557,329,694,281,852,238"/>
+<area shape="rect" id="Node000021" href="$Gbox420__Nano__Aero_2src_2Components_2Switch_8h.html" title="Electronic switch like a Relay or MOSFET." alt="" coords="1770,283,1950,328"/>
+<area shape="poly" id="edge35_Node000005_Node000021" title=" " alt="" coords="1072,233,1271,256,1465,274,1772,299,1767,300,1464,280,1271,262,1073,238"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Aero_2src_2Components_2420Module_8cpp.html" title="Implementation of the Module class, documented in 420Module.h." alt="" coords="896,469,1107,513"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="962,341,998,470,993,467,959,345"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="1053,330,1212,373,1361,422,1489,468,1484,468,1359,427,1210,379,1053,335"/>
+<area shape="poly" id="edge14_Node000007_Node000014" title=" " alt="" coords="856,333,703,378,702,373,861,332"/>
+<area shape="poly" id="edge18_Node000007_Node000016" title=" " alt="" coords="1002,333,1074,376,1068,375,1001,339"/>
+<area shape="poly" id="edge27_Node000007_Node000018" title=" " alt="" coords="921,338,790,471,787,466,916,340"/>
+<area shape="poly" id="edge28_Node000007_Node000020" title=" " alt="" coords="836,325,502,379,481,382,479,377,501,373,840,322"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1500,521,1436,563,1434,558,1495,523"/>
+<area shape="rect" id="Node000012" href="$AeroModule_8cpp.html" title="Implementation of the AeroModule class, documented in AeroModule.h." alt="" coords="980,654,1170,699"/>
+<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="1434,517,1362,540,1292,564,1193,610,1111,656,1109,651,1190,605,1290,559,1360,535,1429,518"/>
+<area shape="rect" id="Node000013" href="$PressurePump_8cpp.html" title="Implementation of the PressurePump class, documented in PressurePump.h." alt="" coords="1522,561,1753,606"/>
+<area shape="poly" id="edge12_Node000009_Node000013" title=" " alt="" coords="1579,522,1619,562,1613,560,1577,527"/>
+<area shape="rect" id="Node000011" href="$Aeroponics_8cpp.html" title="Implementation of the Aeroponics class, documented in Aeroponics.h." alt="" coords="1295,654,1506,699"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1402,620,1402,656,1398,652,1398,623"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1311,610,1153,656,1152,651,1306,611"/>
+<area shape="poly" id="edge15_Node000014_Node000010" title=" " alt="" coords="624,434,631,476,639,495,651,511,684,526,745,538,922,557,1126,570,1305,580,1299,580,1126,575,921,563,744,543,683,531,648,515,634,498,625,478,621,438"/>
+<area shape="poly" id="edge17_Node000014_Node000012" title=" " alt="" coords="496,424,396,449,358,460,340,471,333,481,331,491,340,512,357,530,381,547,445,576,527,601,620,622,814,651,983,669,977,669,813,656,619,627,526,607,443,581,378,551,354,534,335,515,326,491,328,479,336,467,356,455,394,443,500,421"/>
+<area shape="rect" id="Node000015" href="$PressureSensor_8cpp.html" title="Implementation of the PressureSensor class, documented in PressureSensor.h." alt="" coords="350,469,587,513"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="577,427,507,471,504,466,572,430"/>
+<area shape="poly" id="edge19_Node000016_Node000008" title=" " alt="" coords="1074,430,1028,471,1026,466,1069,432"/>
+<area shape="poly" id="edge21_Node000016_Node000009" title=" " alt="" coords="1214,419,1443,468,1438,468,1214,424"/>
+<area shape="poly" id="edge20_Node000016_Node000010" title=" " alt="" coords="1214,413,1311,435,1350,450,1377,467,1392,489,1400,514,1404,562,1400,559,1395,515,1387,491,1373,471,1348,454,1309,440,1214,418"/>
+<area shape="poly" id="edge26_Node000016_Node000012" title=" " alt="" coords="1117,434,1122,469,1122,514,1105,592,1085,655,1081,651,1100,590,1116,513,1116,469,1113,438"/>
+<area shape="rect" id="Node000017" href="$Gbox420__Nano__Aero_2src_2Components_2Sound_8cpp.html" title="Implementation of the Sound class, documented in Sound.h." alt="" coords="1182,469,1362,513"/>
+<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="1161,426,1236,469,1231,468,1160,431"/>
+<area shape="poly" id="edge23_Node000016_Node000018" title=" " alt="" coords="1010,426,849,471,848,466,1015,424"/>
+<area shape="poly" id="edge25_Node000018_Node000012" title=" " alt="" coords="821,518,894,559,1044,654,1039,653,891,564,820,524"/>
+<area shape="rect" id="Node000019" href="$Gbox420__Nano__Aero_2src_2Components_2WeightSensor_8cpp.html" title="Implementation of the WeightSensor class, documented in WeightSensor.h." alt="" coords="654,561,880,606"/>
+<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="769,527,769,563,765,560,765,531"/>
+<area shape="poly" id="edge29_Node000020_Node000002" title=" " alt="" coords="308,428,182,471,180,466,312,424"/>
+<area shape="poly" id="edge30_Node000020_Node000012" title=" " alt="" coords="351,430,336,450,325,470,320,491,326,512,339,545,355,568,375,586,405,604,451,621,514,635,669,655,836,666,983,674,977,674,836,671,669,660,513,640,450,626,403,608,372,590,351,571,335,547,320,514,315,491,321,468,332,447,347,433"/>
+<area shape="poly" id="edge36_Node000021_Node000010" title=" " alt="" coords="1886,338,1910,379,1928,425,1932,449,1932,473,1926,495,1913,515,1899,527,1881,537,1836,550,1781,557,1721,560,1601,560,1510,564,1499,566,1498,560,1509,559,1601,555,1721,555,1781,552,1835,545,1879,532,1896,523,1909,512,1921,493,1927,472,1927,450,1922,426,1905,381,1884,343"/>
+<area shape="rect" id="Node000022" href="$Gbox420__Nano__Aero_2src_2Components_2Switch_8cpp.html" title="Implementation of the Switch class, documented in Switch.h." alt="" coords="1970,376,2151,421"/>
+<area shape="poly" id="edge37_Node000021_Node000022" title=" " alt="" coords="1922,332,2015,376,2010,375,1922,337"/>
+<area shape="rect" id="Node000023" href="$Gbox420__Nano__Aero_2src_2Components_2Switch__PWM_8h.html" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="1685,376,1892,421"/>
+<area shape="poly" id="edge38_Node000021_Node000023" title=" " alt="" coords="1836,339,1807,378,1804,374,1831,342"/>
+<area shape="poly" id="edge39_Node000023_Node000009" title=" " alt="" coords="1718,426,1604,471,1603,466,1713,427"/>
+<area shape="rect" id="Node000024" href="$Gbox420__Nano__Aero_2src_2Components_2Switch__PWM_8cpp.html" title="Implementation of the Switch_PWM class, documented in Switch_PWM.h." alt="" coords="1678,469,1899,513"/>
+<area shape="poly" id="edge40_Node000023_Node000024" title=" " alt="" coords="1790,434,1790,470,1786,467,1787,438"/>
+<area shape="poly" id="edge44_Node000025_Node000005" title=" " alt="" coords="957,156,957,192,952,189,954,160"/>
+<area shape="rect" id="Node000026" href="$Gbox420__Nano__Aero_2src_2Helpers_8cpp.html" title="Implementation of the common helper functions declared in Helpers.h." alt="" coords="1081,191,1261,235"/>
+<area shape="poly" id="edge45_Node000025_Node000026" title=" " alt="" coords="1022,146,1122,190,1117,190,1022,152"/>
+</map>

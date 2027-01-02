@@ -1,0 +1,5 @@
+<map id="PressurePump::setTimeOut" name="PressurePump::setTimeOut">
+<area shape="rect" id="Node000001" title="Sets the maximum time the pump is allowed to run." alt="" coords="5,5,204,33"/>
+<area shape="rect" id="Node000002" href="$classPressurePump.html#a7a08aa1c51f50386c19e7a85f004a20c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="252,5,442,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,17,239,19,234,19,204,22"/>
+</map>

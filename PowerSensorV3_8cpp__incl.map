@@ -1,0 +1,30 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Components/PowerSensorV3.cpp" name="Gbox420_Mega_Main_ESPHome/src/Components/PowerSensorV3.cpp">
+<area shape="rect" id="Node000001" title="Implementation of the PowerSensorV3 class, documented in PowerSensorV3.h." alt="" coords="128,5,390,50"/>
+<area shape="rect" id="Node000002" href="$PowerSensorV3_8h.html" title="PZEM004T V3.0 AC power meter on a hardware serial port." alt="" coords="192,98,326,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,48,261,83,256,82,258,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,174,182,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="228,128,138,169,135,165,231,124"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="246,249,362,277"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="280,123,307,144,327,173,331,189,330,206,321,237,316,234,325,205,325,189,322,175,303,148,280,129"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="206,174,312,201"/>
+<area shape="poly" id="edge16_Node000002_Node000011" title=" " alt="" coords="260,124,261,159,256,157,258,129"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="136,476,219,504"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="247,279,201,297,148,322,99,357,78,378,61,402,57,413,57,423,70,441,93,457,124,472,119,473,91,462,66,445,52,424,52,412,56,399,74,374,96,353,146,317,199,292,251,276"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="503,401,588,428"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="326,275,514,392,509,393,324,280"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2Settings_8h.html" title="Default settings for each component within the module." alt="" coords="369,401,479,428"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="319,275,366,323,411,388,406,387,362,327,318,280"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="71,401,188,428"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="292,276,158,392,155,388,287,278"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="256,325,352,353"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="306,275,307,310,302,308,303,280"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="383,429,235,475,233,470,377,429"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="139,427,163,464,158,463,137,431"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="295,352,253,402,199,467,196,463,249,399,290,354"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="348,351,490,395,485,396,347,356"/>
+<area shape="poly" id="edge15_Node000009_Node000007" title=" " alt="" coords="326,351,393,392,387,393,325,356"/>
+<area shape="poly" id="edge14_Node000009_Node000008" title=" " alt="" coords="271,355,175,397,173,392,275,352"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="263,401,345,428"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="306,351,306,386,302,384,303,355"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="267,199,291,236,285,236,266,205"/>
+</map>

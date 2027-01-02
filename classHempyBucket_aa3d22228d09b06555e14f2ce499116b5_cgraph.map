@@ -1,0 +1,5 @@
+<map id="HempyBucket::setEvaporationTarget" name="HempyBucket::setEvaporationTarget">
+<area shape="rect" id="Node000001" title="Sets the weight decrease between waterings and recalculates the dry weight." alt="" coords="5,5,224,50"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="272,14,460,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,25,259,28,253,28,224,30"/>
+</map>

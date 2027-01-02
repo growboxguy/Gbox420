@@ -1,0 +1,7 @@
+<map id="checkWireless" name="checkWireless">
+<area shape="rect" id="Node000001" title="Re&#45;initializes the wireless transceiver if it stopped responding or lost its settings." alt="" coords="234,5,349,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a7ae83b8212e2418e69cd6ae535bc1f5b" title="Thread function, runs every minute." alt="" coords="111,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,19,187,22,186,17,221,19"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino setup function: runs once after power&#45;up or reset." alt="" coords="5,5,63,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,20,63,22,63,17,98,19"/>
+</map>

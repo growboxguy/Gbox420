@@ -1,0 +1,7 @@
+<map id="toText_TDS" name="toText_TDS">
+<area shape="rect" id="Node000001" title="Converts total dissolved solids to text." alt="" coords="413,5,507,33"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#a1c6eb7d4b1b6ffb8977122fe1269816f" title="Latest TDS as text." alt="" coords="192,5,365,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="395,19,366,22,366,17,400,19"/>
+<area shape="rect" id="Node000003" href="$classTDSSensor.html#a062444f3384fa6582d91e8ff8df99e65" title="Log the TDS in JSON format." alt="" coords="5,5,144,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="173,19,144,22,144,17,178,19"/>
+</map>

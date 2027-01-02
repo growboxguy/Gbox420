@@ -1,0 +1,5 @@
+<map id="WaterPump::disablePump" name="WaterPump::disablePump">
+<area shape="rect" id="Node000001" title="Disable the pump: it will not start until it is re&#45;enabled." alt="" coords="234,5,422,33"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a0557bf7edf836a584ec1bd4d0cbe467d" title="Checks the pump runtime and applies the requested start / stop / disable." alt="" coords="5,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,19,186,22,186,17,221,19"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="Aeroponics::refresh_Sec" name="Aeroponics::refresh_Sec">
+<area shape="rect" id="Node000001" title="Runs the state machine." alt="" coords="5,57,183,85"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="231,57,411,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,69,218,71,213,72,184,74"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="282,56,276,48,281,39,296,33,321,31,347,33,363,42,358,42,346,38,321,36,297,38,284,43,281,48,287,58"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="502,5,601,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,54,484,34,489,33,386,59"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#af7fb901012790c02e1d9fcf1a5813434" title="Returns to IDLE when the spray cycle is enabled, otherwise to DISABLED." alt="" coords="459,57,643,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="411,77,446,80,441,80,412,83"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="470,109,632,137"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="386,83,474,105,469,105,385,88"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="691,5,784,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="601,17,678,19,673,19,601,22"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="456,63,427,65,426,60,461,62"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="703,109,772,137"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="632,121,690,123,684,123,632,126"/>
+</map>

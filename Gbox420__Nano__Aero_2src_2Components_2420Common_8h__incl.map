@@ -1,0 +1,21 @@
+<map id="Gbox420_Nano_Aero/src/Components/420Common.h" name="Gbox420_Nano_Aero/src/Components/420Common.h">
+<area shape="rect" id="Node000001" title="Abstract base class of every component and module." alt="" coords="152,5,359,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="87,249,171,277"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,52,136,72,89,98,46,133,28,153,13,175,9,186,9,196,22,214,45,230,75,244,70,247,42,235,18,218,4,197,3,185,8,172,23,149,42,129,86,94,134,67,183,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="454,174,540,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="289,48,467,164,462,166,288,53"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Aero_2Settings_8h.html" title="Default settings for each component within the Aeroponics module." alt="" coords="320,174,431,201"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="276,48,318,96,362,161,357,160,313,100,274,53"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Nano__Aero_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="22,174,140,201"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="233,53,108,165,105,161,231,48"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Aero_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="208,98,303,126"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="257,48,258,83,253,81,254,53"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="334,202,186,248,185,243,329,202"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="91,200,115,236,109,236,88,204"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="246,125,204,175,151,240,147,236,200,172,242,128"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="299,124,442,168,437,169,298,129"/>
+<area shape="poly" id="edge12_Node000006_Node000004" title=" " alt="" coords="277,124,344,165,339,166,277,129"/>
+<area shape="poly" id="edge11_Node000006_Node000005" title=" " alt="" coords="223,128,127,170,124,165,226,124"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="214,174,297,201"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="257,124,258,159,253,157,254,128"/>
+</map>

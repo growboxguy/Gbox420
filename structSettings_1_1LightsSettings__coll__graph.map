@@ -1,0 +1,7 @@
+<map id="Settings::LightsSettings" name="Settings::LightsSettings">
+<area shape="rect" id="Node000001" title="Lights default settings." alt="" coords="34,374,198,446"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,61,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="23,80,15,133,9,203,14,278,23,314,37,349,44,361,39,362,32,351,17,316,9,279,4,203,10,132,24,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="179,5,218,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="203,75,207,132,205,201,195,277,185,315,172,351,166,362,162,358,167,349,180,314,189,276,200,201,202,132,201,80"/>
+</map>

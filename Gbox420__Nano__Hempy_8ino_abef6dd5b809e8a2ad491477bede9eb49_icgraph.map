@@ -1,0 +1,5 @@
+<map id="heartBeat" name="heartBeat">
+<area shape="rect" id="Node000001" title="Toggles the built&#45;in LED, shows that the sketch is running." alt="" coords="126,5,211,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_8ino.html#ad9eace513773bac642ba8ed639be71fe" title="Runs every second: resets the watchdog, blinks the built&#45;in LED and refreshes the module." alt="" coords="5,5,78,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,20,78,22,78,17,113,19"/>
+</map>

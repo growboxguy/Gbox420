@@ -1,0 +1,5 @@
+<map id="PHSensor::updatePH" name="PHSensor::updatePH">
+<area shape="rect" id="Node000001" title="Takes a reading and calculates the pH." alt="" coords="248,5,402,33"/>
+<area shape="rect" id="Node000002" href="$classPHSensor.html#ab6803705bf40d65c9aaca57db5618067" title="Takes a new reading." alt="" coords="5,5,200,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,19,200,22,200,17,235,19"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="AeroCommand_P1" name="AeroCommand_P1">
+<area shape="rect" id="Node000001" title="First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: ..." alt="" coords="20,148,177,444"/>
+<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,5,191,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,112,92,148,87,148,90,118"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="107,112,110,148,104,148,106,118"/>
+</map>

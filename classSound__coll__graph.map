@@ -1,0 +1,14 @@
+<map id="Sound" name="Sound">
+<area shape="rect" id="Node000001" title="Sound feedback using a piezo buzzer." alt="" coords="15,877,186,1664"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="31,151,171,759"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,771,76,877,71,877,74,776"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="92,771,94,877,89,877,92,776"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="110,771,112,877,107,877,109,776"/>
+<area shape="poly" id="edge5_Node000001_Node000002" title=" " alt="" coords="127,771,130,877,125,877,127,776"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,196,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,75,103,134,98,134,101,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="194,419,250,491"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="218,488,186,759,171,861,166,860,181,759,218,493"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="273,419,312,491"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="292,488,286,610,277,685,265,760,233,891,194,1019,189,1017,227,889,259,758,272,684,281,610,291,493"/>
+</map>

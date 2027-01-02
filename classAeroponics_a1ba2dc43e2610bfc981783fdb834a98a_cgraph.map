@@ -1,0 +1,5 @@
+<map id="Aeroponics::setMinPressure" name="Aeroponics::setMinPressure">
+<area shape="rect" id="Node000001" title="Sets the pressure below which the pump refills the tank." alt="" coords="5,5,207,33"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a10de29c9e52761d8286562acc64b9735" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="255,5,424,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,17,242,19,236,19,207,22"/>
+</map>

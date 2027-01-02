@@ -1,0 +1,8 @@
+<map id="HempyBucketResponse2" name="HempyBucketResponse2">
+<area shape="rect" id="Node000001" title="Second response package of a bucket." alt="" coords="7,295,206,389"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,151,208,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,258,101,296,96,294,97,263"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="117,258,118,296,113,294,114,263"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,5,168,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,75,109,134,104,134,106,80"/>
+</map>

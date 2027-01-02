@@ -1,0 +1,19 @@
+<map id="Switch_PWM" name="Switch_PWM">
+<area shape="rect" id="Node000001" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="215,1356,367,1718"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html" title="Represents an electronic switch like a Relay or MOSFET." alt="" coords="231,854,350,1306"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,1319,284,1357,279,1355,281,1324"/>
+<area shape="poly" id="edge8_Node000001_Node000002" title=" " alt="" coords="301,1319,302,1357,297,1355,299,1324"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="145,151,285,759"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,771,257,855,252,854,244,777"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="263,771,275,855,269,854,262,777"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="119,5,310,78"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="215,75,217,134,212,133,215,80"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="39,419,95,491"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="58,493,34,627,20,724,11,833,9,950,16,1071,36,1191,52,1249,72,1305,97,1353,129,1397,166,1436,204,1471,199,1472,162,1440,125,1400,93,1356,67,1307,47,1251,31,1192,11,1071,3,950,6,832,15,723,29,626,58,488"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="69,488,77,544,89,612,108,686,136,758,154,786,174,805,195,824,216,853,227,874,221,875,211,856,191,828,170,809,150,790,131,760,103,688,84,613,72,545,69,493"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="445,419,483,491"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="470,488,489,619,504,783,504,861,498,940,485,1018,468,1095,424,1240,376,1365,371,1363,419,1238,463,1093,480,1017,493,939,499,861,499,783,484,619,469,494"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="457,488,425,640,376,831,358,891,353,889,371,830,420,639,456,494"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="308,419,372,491"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="336,488,323,610,300,759,295,783,291,838,285,837,290,783,295,759,318,609,335,493"/>
+</map>

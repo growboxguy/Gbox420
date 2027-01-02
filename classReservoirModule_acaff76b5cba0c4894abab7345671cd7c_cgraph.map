@@ -1,0 +1,13 @@
+<map id="ReservoirModule::refresh_FiveSec" name="ReservoirModule::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Reports every component and updates the response sent to the Main module." alt="" coords="5,24,191,68"/>
+<area shape="rect" id="Node000002" href="$classModule.html#ab66ea27e8ca0041539f6a563b455ab70" title="Calls report() on every subscribed component." alt="" coords="292,5,433,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,34,279,27,273,28,192,39"/>
+<area shape="rect" id="Node000006" href="$classReservoirModule.html#a8f46e8f4d6a9b017752bdd11c16d0253" title="Updates the sensor readings in the response sent to the Main module." alt="" coords="239,57,486,85"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="191,52,226,58,220,58,191,57"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a16e7f227a6e2fc015c45e12252a08aa2" title="Reports the current state." alt="" coords="534,5,661,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,17,521,19,516,19,434,22"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="709,5,809,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="662,17,697,19,691,19,662,22"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="857,5,949,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="809,17,844,19,838,19,809,22"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="WaterTempSensor::readSensor" name="WaterTempSensor::readSensor">
+<area shape="rect" id="Node000001" title="Reads the result of the previous conversion into Temp and starts the next conversion." alt="" coords="5,5,225,33"/>
+<area shape="rect" id="Node000002" href="$classWaterTempSensor.html#a8ad670f8c9694734c596dbb8093e8c45" title="Reads the latest finished conversion into Temp." alt="" coords="273,5,499,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,17,260,19,254,19,225,22"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="getWirelessStatus" name="getWirelessStatus">
+<area shape="rect" id="Node000001" title="Prints the state of the nRF24L01+ to the serial output (debug only, uses a lot of memory)." alt="" coords="5,5,145,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="193,5,292,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,17,180,19,175,19,145,22"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="340,5,432,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,17,327,19,322,19,293,22"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="reportBucket" name="reportBucket">
+<area shape="rect" id="Node000001" title=" " alt="" coords="252,5,356,33"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" title="Reports the current state of both buckets in JSON format to the serial output." alt="" coords="5,5,204,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,19,204,22,204,17,239,19"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="toText_enabledDisabled" name="toText_enabledDisabled">
+<area shape="rect" id="Node000001" title="Converts a boolean to an enabled/disabled label." alt="" coords="551,109,728,137"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#ac6cb88df8b84e3e8b6d214edc34942e4" title="Returns the spray enabled state as text." alt="" coords="265,5,503,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="602,100,557,74,502,48,464,36,464,31,504,43,559,70,608,101"/>
+<area shape="rect" id="Node000004" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="297,57,471,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="550,106,456,88,456,83,556,105"/>
+<area shape="rect" id="Node000006" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="297,109,470,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="533,124,471,126,471,121,538,123"/>
+<area shape="rect" id="Node000007" href="$classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" title="Enables or disables the sounds, queues the matching sound flag and logs the change." alt="" coords="301,161,467,189"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="556,140,456,163,455,158,550,141"/>
+<area shape="rect" id="Node000009" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="302,213,466,241"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="608,145,559,177,504,203,465,215,464,210,502,198,557,172,602,147"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="41,5,181,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,21,183,22,181,17,251,18"/>
+<area shape="rect" id="Node000005" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,83,217,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="279,82,218,89,216,84,284,80"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="279,114,217,109,217,104,284,112"/>
+<area shape="rect" id="Node000008" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="8,161,214,189"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="283,176,215,178,214,173,288,175"/>
+<area shape="rect" id="Node000010" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="8,213,214,241"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="284,227,214,230,214,225,289,227"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Settings::PHSensorSettings" name="Settings::PHSensorSettings">
+<area shape="rect" id="Node000001" title="PHSensor default settings." alt="" coords="5,173,192,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,5,65,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="40,75,42,112,50,148,54,159,49,159,44,150,37,113,40,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="126,5,181,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,76,127,150,123,159,119,156,121,148,143,79"/>
+</map>

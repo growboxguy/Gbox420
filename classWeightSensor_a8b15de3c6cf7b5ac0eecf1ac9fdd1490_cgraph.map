@@ -1,0 +1,11 @@
+<map id="WeightSensor::getWeightText" name="WeightSensor::getWeightText">
+<area shape="rect" id="Node000001" title="Latest weight as text." alt="" coords="5,57,217,85"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a00d85fab4422a569a3f475d0586af926" title="Returns the latest reading without reading the sensor." alt="" coords="265,5,449,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,54,275,36,270,38,181,59"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="326,57,388,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,69,313,70,308,72,217,74"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" title="Converts a weight to text with a unit." alt="" coords="301,109,413,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="180,83,288,107,283,109,180,88"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="497,109,573,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="413,121,484,123,479,123,413,126"/>
+</map>

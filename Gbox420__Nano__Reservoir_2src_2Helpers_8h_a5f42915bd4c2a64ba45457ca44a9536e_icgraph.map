@@ -1,0 +1,31 @@
+<map id="toText_aeroTankState" name="toText_aeroTankState">
+<area shape="rect" id="Node000001" title="Converts an Aeroponics tank state to text." alt="" coords="736,244,898,272"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a087e0edda436bddc6540243579de0e93" title="Returns the controller state as text." alt="" coords="505,105,688,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="778,236,620,136,621,131,783,235"/>
+<area shape="rect" id="Node000004" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="506,281,687,309"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="718,275,683,283,682,278,723,273"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="272,5,412,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="557,97,511,73,456,48,413,35,412,30,458,43,513,68,562,97"/>
+<area shape="poly" id="edge15_Node000004_Node000004" title=" " alt="" coords="633,266,621,262,597,260,574,262,561,267,558,272,564,282,559,280,553,272,558,263,573,257,597,255,623,257,638,266"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#a163f072c6443ee81a263d58a9a4fa68d" title="Release pressure from the tank." alt="" coords="260,57,424,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="577,268,518,174,484,128,455,99,425,84,424,79,459,94,488,124,523,171,583,269"/>
+<area shape="rect" id="Node000006" href="$classAeroponics.html#afc9e2f6a890bc183ec9dcd9839cd537e" title="Process things that cannot wait or need precise timing: called every 0.1 sec, runs the state machine ..." alt="" coords="227,109,457,154"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="571,269,522,219,490,192,456,168,433,157,432,151,458,164,493,187,526,215,577,269"/>
+<area shape="rect" id="Node000007" href="$classAeroponics.html#a5bb1fa3b080aada0377e4b29c99bf435" title="Recharge the pressure tank." alt="" coords="262,177,422,205"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="559,273,512,247,456,220,418,208,418,203,458,215,514,242,564,273"/>
+<area shape="rect" id="Node000008" href="$classAeroponics.html#ab91120b6f3652dd0078a33c022f03ef2" title="Runs the state machine." alt="" coords="253,229,430,257"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="508,278,414,260,413,255,513,277"/>
+<area shape="rect" id="Node000009" href="$classAeroponics.html#af7fb901012790c02e1d9fcf1a5813434" title="Returns to IDLE when the spray cycle is enabled, otherwise to DISABLED." alt="" coords="250,281,434,309"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="489,305,435,306,434,301,494,303"/>
+<area shape="rect" id="Node000010" href="$classAeroponics.html#a5ec8b5b5060bda97ee5f4b98e91afd6b" title="Enables or disables the spray cycle." alt="" coords="244,333,440,361"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="508,314,414,335,413,330,513,312"/>
+<area shape="rect" id="Node000011" href="$classAeroponics.html#a50995247da955d3c45d63897b875d978" title="Start spraying right away." alt="" coords="259,385,425,413"/>
+<area shape="poly" id="edge11_Node000004_Node000011" title=" " alt="" coords="564,317,514,348,458,375,419,387,417,382,456,370,512,344,559,319"/>
+<area shape="rect" id="Node000013" href="$classAeroponics.html#a3a919f0aebc05476ebdc67e9eacfbe70" title="Stop spraying." alt="" coords="264,437,420,465"/>
+<area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="577,320,527,376,494,404,458,427,421,441,420,436,456,422,491,399,523,372,573,322"/>
+<area shape="rect" id="Node000014" href="$classAeroponics.html#abd56c319bed8c528faad57c2396c29c1" title="Mix the reservoir with the pump." alt="" coords="254,489,430,517"/>
+<area shape="poly" id="edge14_Node000004_Node000014" title=" " alt="" coords="584,322,564,360,536,402,501,444,458,479,430,492,429,487,456,474,497,440,532,399,560,358,580,325"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="449,284,509,286,504,287,450,289"/>
+<area shape="rect" id="Node000012" href="$classAeroponics.html#a48fdf99e443acb35f28acc87fe6ca40f" title="Constructor: creates the spray solenoid switch, subscribes to the report and one second refresh queue..." alt="" coords="5,385,179,413"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="241,400,180,402,179,397,245,398"/>
+</map>

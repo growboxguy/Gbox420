@@ -1,0 +1,73 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="5,575,86,602"/>
+<area shape="rect" id="Node000001" href="$classAeroponics.html" title="Aeroponics tote with a pressure tank." alt="" coords="156,107,250,134"/>
+<area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="46,559,55,466,71,344,96,225,113,178,132,145,157,129,154,133,136,149,118,181,102,227,77,345,60,467,52,560"/>
+<area shape="rect" id="Node000002" href="$classAirPump.html" title="On/Off air pump controlled by a relay." alt="" coords="165,159,241,186"/>
+<area shape="poly" id="edge8_Node000000_Node000002" title=" " alt="" coords="47,559,57,476,75,369,99,266,115,226,132,197,146,185,166,178,162,182,149,190,136,201,119,228,105,268,80,370,63,477,52,559"/>
+<area shape="rect" id="Node000004" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="145,263,260,290"/>
+<area shape="poly" id="edge10_Node000000_Node000004" title=" " alt="" coords="45,559,50,505,64,437,89,365,108,332,132,301,151,289,148,293,136,305,113,334,94,367,69,438,55,506,50,560"/>
+<area shape="rect" id="Node000020" href="$classDHTSensor.html" title="Temperature and humidity sensor (DHT11 / DHT22)." alt="" coords="156,471,250,498"/>
+<area shape="poly" id="edge21_Node000000_Node000020" title=" " alt="" coords="68,562,97,535,132,509,160,497,156,501,135,513,101,539,72,565"/>
+<area shape="rect" id="Node000007" href="$classFan.html" title="Fan controller with an optional speed relay." alt="" coords="181,211,224,238"/>
+<area shape="poly" id="edge22_Node000000_Node000007" title=" " alt="" coords="43,559,46,496,57,414,68,370,84,327,105,286,132,249,155,233,183,225,179,230,157,238,136,253,109,289,89,329,73,372,62,415,51,497,49,559"/>
+<area shape="rect" id="Node000021" href="$classHempyBucket.html" title="Waters a Hempy bucket based on its weight." alt="" coords="147,523,259,550"/>
+<area shape="poly" id="edge24_Node000000_Node000021" title=" " alt="" coords="99,569,161,549,157,553,102,572"/>
+<area shape="rect" id="Node000022" href="$classLightSensor.html" title="LM393 light sensor with analog and digital output." alt="" coords="154,575,252,602"/>
+<area shape="poly" id="edge25_Node000000_Node000022" title=" " alt="" coords="100,586,156,587,152,590,103,591"/>
+<area shape="rect" id="Node000010" href="$classLights.html" title="Light controlled by a relay, with PWM dimming, timer and temporary dimming." alt="" coords="173,315,233,342"/>
+<area shape="poly" id="edge26_Node000000_Node000010" title=" " alt="" coords="47,559,55,514,71,460,95,403,112,377,132,353,150,340,174,332,170,336,153,345,135,357,116,380,100,406,76,462,61,516,53,560"/>
+<area shape="rect" id="Node000013" href="$classModule.html" title="Forward declaration, avoids a circular include." alt="" coords="168,419,238,446"/>
+<area shape="poly" id="edge28_Node000000_Node000013" title=" " alt="" coords="57,560,87,508,107,481,132,457,169,439,166,443,135,461,111,484,91,511,62,562"/>
+<area shape="rect" id="Node000023" href="$classPHSensor.html" title="Analog pH sensor." alt="" coords="161,627,244,654"/>
+<area shape="poly" id="edge33_Node000000_Node000023" title=" " alt="" coords="100,604,163,625,158,628,102,609"/>
+<area shape="rect" id="Node000024" href="$classPowerSensorV3.html" title="PZEM004T V3.0 AC power meter on a hardware serial port." alt="" coords="142,679,264,706"/>
+<area shape="poly" id="edge34_Node000000_Node000024" title=" " alt="" coords="69,611,101,638,135,664,160,677,156,679,132,668,97,642,71,616"/>
+<area shape="rect" id="Node000025" href="$classPressurePump.html" title="High pressure diaphragm pump with PWM speed control and a bypass solenoid." alt="" coords="146,731,260,758"/>
+<area shape="poly" id="edge35_Node000000_Node000025" title=" " alt="" coords="59,613,91,666,111,693,135,716,156,729,151,731,132,720,107,696,87,669,59,619"/>
+<area shape="rect" id="Node000026" href="$classPressureSensor.html" title="Analog pressure sensor (0.5 &#45; 4.5V output)." alt="" coords="142,783,264,810"/>
+<area shape="poly" id="edge36_Node000000_Node000026" title=" " alt="" coords="53,615,67,651,83,691,106,732,135,768,154,781,149,783,132,772,101,735,78,694,62,653,54,620"/>
+<area shape="rect" id="Node000019" href="$classSound.html" title="Sound feedback using a piezo buzzer." alt="" coords="172,367,234,394"/>
+<area shape="poly" id="edge37_Node000000_Node000019" title=" " alt="" coords="51,559,62,524,78,483,101,442,132,405,151,393,173,385,170,389,153,397,135,409,106,445,83,486,67,526,56,560"/>
+<area shape="rect" id="Node000027" href="$classSwitch.html" title="Represents an electronic switch like a Relay or MOSFET." alt="" coords="171,835,235,862"/>
+<area shape="poly" id="edge39_Node000000_Node000027" title=" " alt="" coords="50,615,61,661,76,715,100,771,116,797,135,820,152,832,173,841,168,843,150,837,132,824,112,800,95,774,71,717,55,663,50,620"/>
+<area shape="rect" id="Node000029" href="$classTDSSensor.html" title="Analog TDS sensor measuring the nutrient concentration of the reservoir." alt="" coords="157,887,248,914"/>
+<area shape="poly" id="edge41_Node000000_Node000029" title=" " alt="" coords="48,615,55,671,69,739,94,810,113,843,135,872,159,889,154,890,132,876,108,845,89,812,64,740,50,672,48,620"/>
+<area shape="rect" id="Node000030" href="$classWaterPump.html" title="Diaphragm pump controller with PWM speed control and a safety timeout." alt="" coords="155,939,251,966"/>
+<area shape="poly" id="edge42_Node000000_Node000030" title=" " alt="" coords="46,615,51,680,62,762,73,805,89,848,109,888,136,924,157,940,151,941,132,928,105,891,84,850,68,807,57,763,46,681,46,621"/>
+<area shape="rect" id="Node000031" href="$classWaterTempSensor.html" title="Waterproof temperature sensor (DS18B20) measuring the temperature of the nutrient solution." alt="" coords="134,991,272,1018"/>
+<area shape="poly" id="edge43_Node000000_Node000031" title=" " alt="" coords="50,615,63,700,80,807,105,909,119,949,136,976,152,990,146,990,132,980,115,951,99,911,75,808,57,701,50,621"/>
+<area shape="rect" id="Node000032" href="$classWeightSensor.html" title="Weight sensor load cell with an HX711 amplifier." alt="" coords="148,1043,258,1070"/>
+<area shape="poly" id="edge44_Node000000_Node000032" title=" " alt="" coords="49,615,60,710,77,832,102,950,118,996,136,1028,152,1043,146,1042,132,1032,113,999,96,952,71,833,55,711,49,620"/>
+<area shape="rect" id="Node000003" href="$classAirPump__Web.html" title="AirPump controller &#45; remote commands from ESPHome." alt="" coords="348,5,459,33"/>
+<area shape="poly" id="edge9_Node000002_Node000003" title=" " alt="" coords="253,156,270,144,287,120,293,95,299,69,307,57,318,44,349,28,345,32,322,48,311,60,304,71,298,96,292,122,274,148,257,159"/>
+<area shape="poly" id="edge12_Node000004_Node000003" title=" " alt="" coords="266,252,270,248,287,223,294,197,295,172,293,147,291,122,292,96,300,70,318,44,331,33,349,26,345,30,334,38,322,48,305,73,297,97,296,122,298,147,300,172,299,198,291,225,274,251,271,255"/>
+<area shape="rect" id="Node000005" href="$classAeroModule__Web.html" title="ESPHome/Home Assistant command interface for an AeroModule." alt="" coords="336,161,470,189"/>
+<area shape="poly" id="edge11_Node000004_Node000005" title=" " alt="" coords="260,254,270,248,285,236,294,224,303,212,319,200,347,188,344,192,321,204,307,216,298,227,288,239,274,252,264,257"/>
+<area shape="rect" id="Node000006" href="$classFan__Web.html" title="Fan controller with remote commands from ESPHome." alt="" coords="364,57,442,85"/>
+<area shape="poly" id="edge13_Node000004_Node000006" title=" " alt="" coords="266,252,270,248,284,229,290,211,293,173,296,135,303,115,318,96,339,81,365,74,362,78,342,86,322,100,308,118,301,136,298,173,295,212,288,232,274,252,271,255"/>
+<area shape="rect" id="Node000008" href="$classHempyModule__Web.html" title="ESPHome/Home Assistant command interface for a HempyModule." alt="" coords="328,213,479,241"/>
+<area shape="poly" id="edge14_Node000004_Node000008" title=" " alt="" coords="274,257,346,240,342,244,277,261"/>
+<area shape="rect" id="Node000009" href="$classLights__Web.html" title="Light controller with PWM dimming &#45; remote commands from ESPHome." alt="" coords="356,315,451,342"/>
+<area shape="poly" id="edge15_Node000004_Node000009" title=" " alt="" coords="273,292,357,315,353,318,275,297"/>
+<area shape="rect" id="Node000011" href="$classMainModule.html" title="Complete MainModule with all of its components." alt="" coords="534,341,636,369"/>
+<area shape="poly" id="edge16_Node000004_Node000011" title=" " alt="" coords="275,273,377,279,433,288,487,301,529,318,565,340,560,341,527,323,486,306,432,293,377,285,278,278"/>
+<area shape="rect" id="Node000012" href="$classModule__Web.html" title="Extends the Module class with command handling for ESPHome and Home Assistant." alt="" coords="351,419,455,446"/>
+<area shape="poly" id="edge17_Node000004_Node000012" title=" " alt="" coords="266,296,274,301,285,315,292,328,298,354,304,380,311,392,322,404,353,422,348,424,318,408,306,395,299,382,293,356,287,330,281,318,270,305,267,301"/>
+<area shape="rect" id="Node000017" href="$classReservoirModule__Web.html" title="ESPHome/Home Assistant command interface for a ReservoirModule." alt="" coords="320,109,486,137"/>
+<area shape="poly" id="edge19_Node000004_Node000017" title=" " alt="" coords="265,253,270,248,287,224,293,199,299,173,307,161,318,148,341,136,337,140,322,152,311,164,304,175,298,200,292,226,274,252,269,256"/>
+<area shape="rect" id="Node000018" href="$classSound__Web.html" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="355,367,451,394"/>
+<area shape="poly" id="edge20_Node000004_Node000018" title=" " alt="" coords="262,295,274,301,289,314,298,327,307,340,321,352,357,368,352,371,319,356,303,343,294,330,285,318,270,305,264,300"/>
+<area shape="poly" id="edge18_Node000012_Node000011" title=" " alt="" coords="466,411,485,403,561,368,557,371,487,408,469,415"/>
+<area shape="poly" id="edge23_Node000007_Node000006" title=" " alt="" coords="237,215,255,206,270,196,287,172,293,147,299,121,307,109,318,96,340,82,365,75,362,79,342,87,322,100,311,112,304,123,298,148,292,174,274,200,258,211,241,218"/>
+<area shape="poly" id="edge27_Node000010_Node000009" title=" " alt="" coords="247,326,357,327,353,330,250,331"/>
+<area shape="poly" id="edge31_Node000013_Node000012" title=" " alt="" coords="252,430,353,431,348,434,254,435"/>
+<area shape="rect" id="Node000014" href="$classAeroModule.html" title="Autonomous module controlling an Aeroponics tote with a pressure tank, controlled wirelessly by the M..." alt="" coords="354,575,453,602"/>
+<area shape="poly" id="edge29_Node000013_Node000014" title=" " alt="" coords="251,443,274,457,285,471,292,484,298,510,304,536,311,548,322,560,337,570,355,579,350,580,334,575,318,564,306,551,299,538,293,512,287,486,281,474,270,461,253,449"/>
+<area shape="rect" id="Node000015" href="$classHempyModule.html" title="Autonomous module supporting two Hempy buckets, controlled wirelessly by the Main module." alt="" coords="345,471,461,498"/>
+<area shape="poly" id="edge30_Node000013_Node000015" title=" " alt="" coords="252,443,349,469,345,471,254,448"/>
+<area shape="rect" id="Node000016" href="$classReservoirModule.html" title="Autonomous module monitoring a nutrient reservoir, controlled wirelessly by the Main module." alt="" coords="338,523,469,550"/>
+<area shape="poly" id="edge32_Node000013_Node000016" title=" " alt="" coords="251,446,274,457,289,470,298,483,307,496,321,508,348,521,343,523,319,512,303,499,294,486,285,474,270,461,253,451"/>
+<area shape="poly" id="edge38_Node000019_Node000018" title=" " alt="" coords="247,378,356,379,352,382,250,383"/>
+<area shape="rect" id="Node000028" href="$classSwitch__PWM.html" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="351,835,455,862"/>
+<area shape="poly" id="edge40_Node000027_Node000028" title=" " alt="" coords="250,846,353,847,348,850,251,851"/>
+</map>

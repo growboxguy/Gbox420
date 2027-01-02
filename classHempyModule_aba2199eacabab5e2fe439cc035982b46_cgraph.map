@@ -1,0 +1,19 @@
+<map id="HempyModule::processBucketCommand2" name="HempyModule::processBucketCommand2">
+<area shape="rect" id="Node000001" title="Processes the second command package of a bucket: watering targets." alt="" coords="5,135,224,179"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#a90b68e1e894382483fb49d01a080abd5" title="Sets the amount of water that should drain out of the bucket after a watering." alt="" coords="273,5,488,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,132,203,96,271,60,289,54,285,57,273,65,206,101,150,136"/>
+<area shape="rect" id="Node000004" href="$classHempyBucket.html#aa3d22228d09b06555e14f2ce499116b5" title="Sets the weight decrease between waterings and recalculates the dry weight." alt="" coords="272,75,490,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,132,266,122,261,125,218,137"/>
+<area shape="rect" id="Node000005" href="$classHempyBucket.html#ae7a3e5d49d80efffc771c153c3495c16" title="Sets the maximum bucket weight: the watering stops above it." alt="" coords="274,143,488,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="224,154,261,156,256,158,225,160"/>
+<area shape="rect" id="Node000006" href="$classHempyBucket.html#af4c3814f1f9b37509c8ab6ea783df11f" title="Sets the lowest allowed dry weight and resets the current dry weight to it." alt="" coords="273,195,489,223"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="224,176,294,191,289,192,224,181"/>
+<area shape="rect" id="Node000007" href="$classHempyBucket.html#affc45e03e77e67374b70acfd283a2542" title="Sets the amount of water to add in one watering cycle." alt="" coords="282,247,480,291"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="158,177,273,232,292,241,287,241,271,237,157,182"/>
+<area shape="rect" id="Node000003" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="538,143,726,171"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,48,491,60,552,95,604,134,599,133,549,100,489,65,462,53"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="477,117,559,139,554,139,477,123"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="488,154,525,157,520,157,488,160"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="451,192,549,174,544,175,452,197"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="459,244,489,232,545,205,593,180,598,178,547,209,491,237,460,249"/>
+</map>

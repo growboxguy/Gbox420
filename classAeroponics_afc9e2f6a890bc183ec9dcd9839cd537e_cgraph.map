@@ -1,0 +1,17 @@
+<map id="Aeroponics::processTimeCriticalStuff" name="Aeroponics::processTimeCriticalStuff">
+<area shape="rect" id="Node000001" title="Process things that cannot wait or need precise timing: called every 0.1 sec, runs the state machine ..." alt="" coords="5,49,236,94"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="284,57,464,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,69,271,71,265,72,236,74"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="334,56,328,48,333,39,349,33,374,31,401,33,417,42,412,42,400,38,374,36,350,38,337,43,333,48,339,58"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="554,5,654,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,54,537,34,542,33,439,59"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#af7fb901012790c02e1d9fcf1a5813434" title="Returns to IDLE when the spray cycle is enabled, otherwise to DISABLED." alt="" coords="512,57,696,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="464,77,499,80,494,80,465,83"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="524,109,685,137"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="439,83,527,105,522,105,438,88"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="744,5,837,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="654,17,731,19,726,19,654,22"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="509,63,480,65,479,60,514,62"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="756,109,825,137"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="685,121,743,123,737,123,685,126"/>
+</map>

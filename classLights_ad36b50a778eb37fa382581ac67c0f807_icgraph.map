@@ -1,0 +1,8 @@
+<map id="Lights::setOffMinute" name="Lights::setOffMinute">
+<area shape="rect" id="Node000001" title="Limited to 0&#45;59." alt="" coords="447,5,599,33"/>
+<area shape="rect" id="Node000002" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="5,5,211,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,21,211,22,211,17,433,17"/>
+<area shape="rect" id="Node000003" href="$classLights.html#a33282803e5696f0cf860a0bde17dfa76" title="Format: hhmm (24h), example: 1620. Invalid input is ignored." alt="" coords="259,31,399,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="434,31,400,38,399,33,429,31"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="241,35,211,34,211,28,246,35"/>
+</map>

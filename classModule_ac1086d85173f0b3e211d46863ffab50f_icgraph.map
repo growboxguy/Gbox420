@@ -1,0 +1,34 @@
+<map id="Module::addToQueue" name="Module::addToQueue">
+<area shape="rect" id="Node000001" title="Adds a component to a queue." alt="" coords="797,204,955,232"/>
+<area shape="rect" id="Node000002" href="$classModule.html#a2dffaa526893d852b722cf890a6821c6" title="Subscribes a component to refresh_FiveSec() calls." alt="" coords="527,165,734,210"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="779,206,735,203,735,197,784,206"/>
+<area shape="rect" id="Node000009" href="$classModule.html#a20d1125116f9a8c71339fde4626c5adb" title="Subscribes a component to refresh_Minute() calls." alt="" coords="527,285,734,330"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="833,238,750,275,715,287,714,282,748,270,828,239"/>
+<area shape="rect" id="Node000010" href="$classModule.html#a08595d2a2bd347eec39c47a3b9e770fb" title="Subscribes a component to refresh_Sec() calls." alt="" coords="512,113,749,141"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="836,195,795,175,748,155,713,144,713,139,750,150,798,171,841,196"/>
+<area shape="rect" id="Node000013" href="$classModule.html#aee2cbab440d38d29948205820ad50be8" title="Subscribes a component to report() calls." alt="" coords="530,233,731,261"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="779,229,731,238,731,233,785,229"/>
+<area shape="rect" id="Node000003" href="$classAeroModule.html#a156dea07441e5e093615e225a02e678e" title="Constructor: creates the components and subscribes to the one and five second refresh queues." alt="" coords="256,5,441,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="514,156,510,154,498,141,491,127,486,99,480,73,474,60,462,48,441,35,441,30,466,44,478,57,485,71,491,98,496,125,503,138,514,151,519,157"/>
+<area shape="rect" id="Node000004" href="$classDHTSensor.html#a75c40cadfc569af7abf80b2cb557b296" title="Constructor: starts the sensor and subscribes to the report and five second refresh queues." alt="" coords="262,229,435,257"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="509,211,422,231,421,226,514,210"/>
+<area shape="rect" id="Node000005" href="$classHempyModule.html#afff54b8d2a7445ed665341cac521e759" title="Constructor: creates the components, loads the stored settings and subscribes to the one and five sec..." alt="" coords="239,57,458,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="518,158,510,155,495,140,486,126,477,112,463,99,440,88,440,83,465,94,482,108,491,123,499,137,514,150,523,158"/>
+<area shape="rect" id="Node000006" href="$classMainModule.html#a3a918c8c080f2a810b64e297cf1ce994" title="Constructor: creates the components, loads the stored settings and subscribes to the report,..." alt="" coords="254,281,443,309"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="525,215,513,224,499,235,490,247,481,259,465,271,435,283,434,278,463,266,477,255,486,244,495,232,511,220,520,217"/>
+<area shape="rect" id="Node000007" href="$classPowerSensorV3.html#a254a0502c2a42a5ccff07147a8a6ccfc" title="Constructor: opens the serial port and subscribes to the report and five second refresh queues." alt="" coords="233,333,464,361"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="519,217,514,224,503,235,497,247,491,272,485,298,478,310,466,323,444,335,443,330,462,318,473,307,480,296,486,271,492,245,499,232,510,220,514,219"/>
+<area shape="rect" id="Node000008" href="$classReservoirModule.html#ab8bca3ce3768c3d800d21806d76d3aeb" title="Constructor: creates the components and subscribes this module to the one and five second refresh que..." alt="" coords="248,109,449,154"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="509,164,450,154,449,149,514,163"/>
+<area shape="poly" id="edge10_Node000010_Node000003" title=" " alt="" coords="589,106,532,77,463,48,423,36,423,31,465,43,534,73,595,106"/>
+<area shape="poly" id="edge11_Node000010_Node000005" title=" " alt="" coords="539,110,422,88,422,83,544,109"/>
+<area shape="poly" id="edge12_Node000010_Node000008" title=" " alt="" coords="494,130,450,132,449,127,499,128"/>
+<area shape="rect" id="Node000011" href="$classSound.html#a9432356bb1ba946460c33f286d2b325b" title="Constructor: registers itself as the sound feedback of the module and subscribes to the report and on..." alt="" coords="294,177,403,205"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="542,146,513,155,465,168,404,182,403,177,463,163,511,150,547,144"/>
+<area shape="rect" id="Node000012" href="$classSound__Web.html#a986e9542148fc1fe9b803ea4edc17235" title="Constructor: creates the Sound and subscribes to the command queue of the module." alt="" coords="5,177,185,205"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="276,193,186,194,184,189,281,190"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="512,246,436,247,435,242,518,245"/>
+<area shape="poly" id="edge17_Node000013_Node000006" title=" " alt="" coords="528,265,434,283,433,278,533,264"/>
+<area shape="poly" id="edge18_Node000013_Node000007" title=" " alt="" coords="526,266,513,275,499,286,490,298,481,311,465,323,436,335,435,330,463,318,477,307,486,295,495,282,511,270,521,268"/>
+<area shape="poly" id="edge19_Node000013_Node000011" title=" " alt="" coords="539,230,404,205,404,199,545,229"/>
+</map>

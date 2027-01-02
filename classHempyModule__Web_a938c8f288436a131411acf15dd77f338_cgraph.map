@@ -1,0 +1,16 @@
+<map id="HempyModule_Web::commandEvent" name="HempyModule_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,100,230,144"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="278,5,442,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,97,277,43,299,37,295,40,279,48,164,101"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="281,57,439,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,96,278,88,273,90,228,101"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="490,83,589,110"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="230,112,476,98,473,102,231,118"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a55a32a787d11a915d14c8d4676973642" title="Text to float." alt="" coords="326,159,394,186"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="228,142,313,162,308,163,227,147"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a6b36ea39544e15698846409fdea215c0" title="Text to int." alt="" coords="334,211,386,238"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="163,142,279,195,322,213,317,213,277,200,162,147"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="439,80,477,87,472,88,440,85"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="637,83,730,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="590,94,624,96,619,97,590,99"/>
+</map>

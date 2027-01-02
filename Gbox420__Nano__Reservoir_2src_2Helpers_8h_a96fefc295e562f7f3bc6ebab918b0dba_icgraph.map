@@ -1,0 +1,7 @@
+<map id="toText_temp" name="toText_temp">
+<area shape="rect" id="Node000001" title="Converts a temperature to text with a unit." alt="" coords="516,5,618,33"/>
+<area shape="rect" id="Node000002" href="$classWaterTempSensor.html#a6a677b61b2c00852ac9439f57caeb866" title="Temperature as text." alt="" coords="239,5,468,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="498,19,469,22,468,17,503,19"/>
+<area shape="rect" id="Node000003" href="$classWaterTempSensor.html#aeedb2706086f96fb31edd2f5a776835f" title="Log the temperature in JSON format." alt="" coords="5,5,191,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,19,191,22,191,17,226,19"/>
+</map>

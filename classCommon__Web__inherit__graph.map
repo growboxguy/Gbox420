@@ -1,0 +1,24 @@
+<map id="Common_Web" name="Common_Web">
+<area shape="rect" id="Node000001" title="Interface for components that respond to commands from ESPHome." alt="" coords="748,662,887,779"/>
+<area shape="rect" id="Node000003" href="$classAeroModule__Web.html" title="ESPHome/Home Assistant command interface for an AeroModule." alt="" coords="5,838,182,1223"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="731,728,598,740,440,760,363,773,294,789,237,807,197,829,184,839,179,837,194,824,235,802,293,784,362,768,439,754,598,735,736,725"/>
+<area shape="rect" id="Node000004" href="$classAirPump__Web.html" title="AirPump controller &#45; remote commands from ESPHome." alt="" coords="207,983,346,1078"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="731,733,634,749,523,769,425,796,386,812,360,829,330,863,308,904,294,946,285,984,280,983,289,944,303,901,325,860,356,825,384,807,423,791,522,764,633,743,736,730"/>
+<area shape="rect" id="Node000005" href="$classFan__Web.html" title="Fan controller with remote commands from ESPHome." alt="" coords="370,983,509,1078"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="732,734,682,747,625,766,570,792,522,829,494,864,473,905,458,946,449,984,444,982,453,945,468,903,490,861,519,825,568,788,623,761,680,742,736,731"/>
+<area shape="rect" id="Node000006" href="$classHempyModule__Web.html" title="ESPHome/Home Assistant command interface for a HempyModule." alt="" coords="532,827,724,1234"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="763,789,739,828,726,848,722,845,734,825,760,793"/>
+<area shape="rect" id="Node000007" href="$classLights__Web.html" title="Light controller with PWM dimming &#45; remote commands from ESPHome." alt="" coords="748,983,887,1078"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="819,791,820,984,815,982,817,796"/>
+<area shape="rect" id="Node000008" href="$classMainModule.html" title="Complete MainModule with all of its components." alt="" coords="908,1282,1068,1846"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="880,788,902,826,958,1283,953,1281,897,827,879,794"/>
+<area shape="rect" id="Node000009" href="$classModule__Web.html" title="Extends the Module class with command handling for ESPHome and Home Assistant." alt="" coords="962,905,1146,1156"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="899,779,945,825,973,863,998,905,993,905,969,866,941,828,899,784"/>
+<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html" title="ESPHome/Home Assistant command interface for a ReservoirModule." alt="" coords="1170,838,1352,1223"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="901,727,964,738,1032,756,1099,785,1131,803,1160,825,1173,838,1167,838,1156,829,1128,808,1097,789,1030,761,963,743,903,732"/>
+<area shape="rect" id="Node000011" href="$classSound__Web.html" title="Sound feedback buzzer &#45; remote commands from ESPHome." alt="" coords="1375,972,1514,1089"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="901,725,1022,738,1158,758,1282,786,1330,804,1365,825,1394,857,1415,895,1430,934,1439,973,1434,971,1425,936,1410,897,1390,860,1361,829,1328,809,1280,791,1157,763,1021,743,903,730"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="748,5,888,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="819,626,820,663,815,661,817,631"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="1038,1169,1025,1284,1021,1281,1035,1173"/>
+</map>

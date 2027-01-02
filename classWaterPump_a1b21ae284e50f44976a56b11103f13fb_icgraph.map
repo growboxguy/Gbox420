@@ -1,0 +1,5 @@
+<map id="WaterPump::getStateText" name="WaterPump::getStateText">
+<area shape="rect" id="Node000001" title="Returns the current pump state as text." alt="" coords="197,5,383,33"/>
+<area shape="rect" id="Node000002" href="$classWaterPump.html#a31f53b79d9cda67f647fca80d3b467f2" title="Logs the state and the timeout in JSON format." alt="" coords="5,5,149,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,19,149,22,149,17,184,19"/>
+</map>

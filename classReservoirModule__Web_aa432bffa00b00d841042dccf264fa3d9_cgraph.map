@@ -1,0 +1,21 @@
+<map id="ReservoirModule_Web::refresh_FiveSec" name="ReservoirModule_Web::refresh_FiveSec">
+<area shape="rect" id="Node000001" title="Starts a message exchange with the module." alt="" coords="5,136,172,180"/>
+<area shape="rect" id="Node000002" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="220,136,386,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,155,207,157,202,159,173,160"/>
+<area shape="rect" id="Node000003" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="434,101,600,146"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,142,421,139,416,140,387,147"/>
+<area shape="rect" id="Node000010" href="$classReservoirModule__Web.html#aaacd2f917ae585e9c73e6372aa206a80" title="Updates the content of the module command sent to the module: time and logging settings." alt="" coords="434,170,600,215"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="387,169,421,177,416,177,387,174"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5409a50738e2ca0197d1a04e52b604ad" title="printf style append to LongMessage" alt="" coords="685,5,815,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="550,98,595,70,647,43,668,39,673,37,649,48,597,75,552,103"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a286a97aafbb368ed3cf593e455c494a3" title="Appends a space and a text to LongMessage." alt="" coords="702,57,798,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="600,102,689,85,684,86,602,107"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="700,109,800,137"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="601,121,687,123,682,123,601,126"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="719,161,781,189"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="601,139,707,165,701,165,601,144"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2src_2WirelessCommands__Reservoir_8h.html#aa0010be5d17927bfc754972a8385093d" title="Converts a Reservoir sequence ID to a short text for logging." alt="" coords="648,213,852,241"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="580,144,602,156,626,178,635,188,650,198,666,208,661,207,647,203,632,192,622,182,599,160,579,149"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="900,109,992,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="800,121,886,123,881,123,800,126"/>
+</map>

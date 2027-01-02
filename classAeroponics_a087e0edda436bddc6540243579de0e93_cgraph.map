@@ -1,0 +1,9 @@
+<map id="Aeroponics::getStateText" name="Aeroponics::getStateText">
+<area shape="rect" id="Node000001" title="Returns the controller state as text." alt="" coords="5,32,189,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="287,5,348,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,32,274,24,269,25,189,37"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="237,57,398,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="189,54,224,60,219,60,189,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="446,57,515,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="398,69,433,71,428,71,399,74"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="WaterTempSensor" name="WaterTempSensor">
+<area shape="rect" id="Node000001" title="Waterproof temperature sensor (DS18B20) measuring the temperature of the nutrient solution." alt="" coords="5,662,159,935"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="12,5,152,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,626,85,662,80,661,82,631"/>
+</map>

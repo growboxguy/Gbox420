@@ -1,0 +1,5 @@
+<map id="Aeroponics::getSprayEnabledText" name="Aeroponics::getSprayEnabledText">
+<area shape="rect" id="Node000001" title="Returns the spray enabled state as text." alt="" coords="194,5,432,33"/>
+<area shape="rect" id="Node000002" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="5,5,146,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,19,146,22,146,17,181,19"/>
+</map>

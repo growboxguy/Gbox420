@@ -1,0 +1,15 @@
+<map id="Switch_PWM::Switch_PWM" name="Switch_PWM::Switch_PWM">
+<area shape="rect" id="Node000001" title="Constructor: sets the pin to the OFF level first, then enables the output." alt="" coords="5,57,201,85"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#ac745d091a2f78b4905d0bd7e2992497c" title="Constructor: sets the pin to the OFF level first, then enables the output (avoids a relay glitch at s..." alt="" coords="270,31,385,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,57,257,53,252,54,201,62"/>
+<area shape="rect" id="Node000007" href="$classSwitch__PWM.html#afa5be9c9b89407ccf01df653e0f27684" title="Turns the switch off and stops the PWM signal." alt="" coords="249,83,406,110"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="201,80,235,86,230,86,201,85"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="454,5,601,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,35,441,30,436,31,386,40"/>
+<area shape="rect" id="Node000006" href="$classSwitch.html#a3f10d75adaf6a110de455d1f7bb49fc0" title="Turns the switch off without waiting for it to flip physically." alt="" coords="469,57,586,85"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="385,49,456,61,451,61,385,55"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="649,5,749,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="602,17,636,19,631,19,602,22"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="797,5,889,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="749,17,784,19,779,19,749,22"/>
+</map>

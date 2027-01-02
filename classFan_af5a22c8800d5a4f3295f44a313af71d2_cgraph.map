@@ -1,0 +1,13 @@
+<map id="Fan::TurnOff" name="Fan::TurnOff">
+<area shape="rect" id="Node000001" title="Turns the fan off." alt="" coords="5,57,103,85"/>
+<area shape="rect" id="Node000002" href="$classFan.html#a3fc78d0c935fc7eae8b2e5d463b33eba" title="Stores the new state, applies it to the relays, logs it and plays a sound." alt="" coords="151,57,262,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,69,138,70,133,72,104,74"/>
+<area shape="rect" id="Node000003" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="310,5,462,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,54,324,37,319,39,258,59"/>
+<area shape="rect" id="Node000004" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="312,57,460,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="262,69,299,71,294,72,263,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="336,109,436,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="257,83,325,105,319,105,257,88"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="510,109,603,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="436,121,498,123,492,123,436,126"/>
+</map>

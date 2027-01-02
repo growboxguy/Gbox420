@@ -1,0 +1,236 @@
+<map id="toText" name="toText">
+<area shape="rect" id="Node000001" title="Copies a flash stored text into ShortMessage." alt="" coords="1215,1910,1276,1938"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a7718da9f72a6f354ea19550567d42fbf" title="Calibrates the scale using KnownWeight." alt="" coords="950,14,1126,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1241,1893,1237,1518,1225,914,1215,607,1202,340,1185,145,1175,85,1164,56,1147,41,1127,32,1125,28,1150,37,1169,53,1180,84,1190,144,1207,340,1221,607,1231,914,1242,1518,1246,1894"/>
+<area shape="rect" id="Node000004" href="$classFan.html#a0ead5d61c00020099b1899ecdfb92f42" title="Gets the current fan speed as text." alt="" coords="968,66,1108,94"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1241,1894,1237,1529,1224,942,1214,643,1201,384,1185,195,1175,136,1165,108,1139,89,1109,81,1107,76,1141,85,1169,105,1180,135,1190,194,1207,383,1220,643,1230,941,1242,1529,1246,1895"/>
+<area shape="rect" id="Node000005" href="$classLights.html#a9b3e722f1a168d74686e7ee94bf1634b" title="Gets the target brightness as text." alt="" coords="945,118,1131,146"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1241,1894,1236,1538,1224,968,1214,679,1200,427,1184,244,1175,187,1164,160,1149,147,1132,138,1130,133,1152,142,1169,157,1180,186,1189,243,1206,427,1219,678,1229,968,1242,1538,1246,1895"/>
+<area shape="rect" id="Node000006" href="$classLights.html#ac3b19d7f4e7b2faf2c3cb802fda8028c" title="Gets the current brightness as text." alt="" coords="921,170,1155,198"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1241,1894,1236,1548,1223,995,1213,715,1200,471,1184,293,1174,239,1164,212,1153,201,1152,195,1169,209,1179,237,1189,293,1205,471,1218,715,1228,995,1241,1548,1246,1895"/>
+<area shape="rect" id="Node000007" href="$classPowerSensorV3.html#ae0a0d439948189410c906cfd1e51772a" title="Gets the current reading as text." alt="" coords="925,222,1151,250"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1241,1894,1236,1557,1222,1021,1212,750,1199,514,1183,342,1174,290,1164,264,1152,252,1151,247,1169,261,1179,288,1188,342,1204,514,1217,750,1227,1021,1241,1557,1246,1895"/>
+<area shape="rect" id="Node000009" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title="Digital output as text." alt="" coords="946,534,1130,562"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1241,1894,1233,1615,1217,1182,1194,776,1180,638,1172,596,1164,576,1149,563,1131,554,1129,549,1151,558,1169,573,1177,595,1185,638,1199,775,1223,1182,1238,1615,1246,1895"/>
+<area shape="rect" id="Node000010" href="$classAeroponics.html#aaf6a6579ae0bf63d9f1fcca3a12f421f" title="Returns the day interval as text." alt="" coords="925,586,1151,614"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1242,1894,1242,1633,1236,1229,1227,1023,1212,841,1192,702,1179,656,1165,628,1152,616,1150,610,1169,625,1184,654,1197,701,1218,840,1232,1022,1241,1228,1248,1633,1247,1895"/>
+<area shape="rect" id="Node000012" href="$classAeroponics.html#a07452e76b77af8052fd61f1df4d209d6" title="Returns the day mode as text." alt="" coords="932,638,1144,666"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1242,1894,1242,1642,1234,1255,1225,1058,1211,883,1191,751,1179,707,1165,680,1145,664,1143,659,1169,677,1184,705,1196,750,1216,883,1230,1057,1239,1255,1247,1642,1247,1895"/>
+<area shape="rect" id="Node000013" href="$classMainModule.html#ad88dd3a588fb3eff60349967a111b82d" title="Gets the day mode as text." alt="" coords="928,1070,1148,1098"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1241,1893,1234,1721,1221,1473,1211,1348,1198,1239,1183,1156,1174,1128,1165,1112,1148,1098,1147,1093,1169,1109,1179,1126,1188,1155,1203,1238,1216,1348,1226,1472,1240,1721,1246,1895"/>
+<area shape="rect" id="Node000014" href="$classModule__Web.html#abdedd0a2941ac12ef34a7035fc9006ea" title="Gets the Debug setting as text." alt="" coords="937,1122,1139,1150"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="1240,1894,1234,1732,1219,1499,1209,1383,1197,1281,1182,1204,1173,1178,1165,1163,1140,1145,1139,1140,1169,1159,1178,1176,1187,1202,1202,1280,1214,1382,1225,1499,1239,1732,1246,1895"/>
+<area shape="rect" id="Node000015" href="$classHempyBucket.html#a9c552f297934d56455fc51a1dd956f1a" title="Returns the drain target as text." alt="" coords="930,1173,1146,1218"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="1240,1894,1232,1745,1216,1535,1194,1338,1180,1269,1165,1232,1147,1216,1146,1211,1169,1229,1185,1268,1199,1338,1221,1534,1237,1745,1245,1895"/>
+<area shape="rect" id="Node000017" href="$classHempyBucket.html#ae8cb8f09874695e3853e3d341537ec46" title="Returns the drain wait time as text." alt="" coords="935,1243,1141,1287"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1242,1894,1241,1767,1233,1590,1223,1499,1209,1416,1190,1348,1178,1321,1165,1301,1142,1283,1141,1278,1169,1298,1183,1319,1195,1346,1215,1415,1229,1498,1238,1589,1247,1767,1247,1895"/>
+<area shape="rect" id="Node000018" href="$classHempyBucket.html#ac015c472de49428c42274dac96099ec1" title="Returns the dry weight as text." alt="" coords="920,1311,1156,1339"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="1242,1893,1240,1775,1231,1612,1222,1530,1208,1455,1189,1393,1178,1370,1165,1352,1154,1342,1153,1337,1169,1349,1182,1367,1194,1391,1213,1453,1227,1529,1236,1612,1246,1775,1247,1895"/>
+<area shape="rect" id="Node000019" href="$classAeroponics.html#adb74eeda181b55682f70b87bd16030fc" title="Returns the spray time as text." alt="" coords="935,690,1141,718"/>
+<area shape="poly" id="edge21_Node000001_Node000019" title=" " alt="" coords="1242,1894,1241,1651,1233,1280,1224,1092,1210,925,1190,798,1178,756,1165,731,1142,713,1140,708,1169,727,1183,754,1195,797,1215,924,1229,1091,1238,1280,1246,1651,1247,1895"/>
+<area shape="rect" id="Node000020" href="$classSwitch__PWM.html#a18bd1ec7d12bb825f62231a3dfbdae3c" title="Text representation of the duty cycle." alt="" coords="924,1858,1152,1886"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="1197,1909,1166,1901,1116,1889,1114,1884,1167,1896,1202,1907"/>
+<area shape="rect" id="Node000022" href="$classSound.html#abbb729ee477b111bf20b3e9f752afaac" title="Gets the sound enabled state as text." alt="" coords="936,1910,1140,1938"/>
+<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="1197,1925,1142,1926,1139,1921,1202,1922"/>
+<area shape="rect" id="Node000023" href="$classPowerSensorV3.html#a1403859babcd38ca0fb6adb9bad09cbf" title="Gets the total energy consumption as text." alt="" coords="926,274,1150,302"/>
+<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="1241,1894,1235,1567,1221,1048,1211,786,1198,558,1183,392,1174,341,1164,316,1151,303,1149,298,1169,313,1179,339,1188,391,1203,558,1216,786,1227,1048,1240,1567,1246,1895"/>
+<area shape="rect" id="Node000024" href="$classHempyBucket.html#a7777c8404fdb1a943632eb618b2611be" title="Returns the evaporation target as text." alt="" coords="928,1363,1148,1407"/>
+<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="1241,1894,1237,1790,1225,1648,1216,1576,1203,1511,1186,1458,1165,1421,1149,1407,1148,1402,1169,1418,1191,1455,1208,1510,1221,1575,1231,1647,1242,1790,1246,1895"/>
+<area shape="rect" id="Node000025" href="$classPowerSensorV3.html#a6b05ebf74a0ad2d30f619bee5b77773c" title="Gets the frequency reading as text." alt="" coords="915,326,1161,354"/>
+<area shape="poly" id="edge30_Node000001_Node000025" title=" " alt="" coords="1241,1894,1235,1576,1221,1074,1210,821,1197,601,1182,441,1173,392,1164,368,1153,357,1152,351,1169,365,1179,390,1187,440,1203,601,1215,821,1226,1074,1240,1576,1246,1895"/>
+<area shape="rect" id="Node000026" href="$classDHTSensor.html#a54e069c3cc93a5d44c40a2fb7cd06fee" title="Gets the last humidity reading as text." alt="" coords="933,1962,1143,1990"/>
+<area shape="poly" id="edge32_Node000001_Node000026" title=" " alt="" coords="1198,1941,1167,1952,1117,1963,1114,1959,1166,1946,1202,1938"/>
+<area shape="rect" id="Node000027" href="$classAeroponics.html#a2cd2abd4227cb17289b3b76223829e4a" title="Returns the last spray pressure as text." alt="" coords="945,741,1131,786"/>
+<area shape="poly" id="edge33_Node000001_Node000027" title=" " alt="" coords="1241,1894,1239,1665,1229,1316,1220,1139,1206,983,1188,864,1177,824,1165,800,1149,786,1133,777,1131,772,1152,782,1169,797,1182,822,1193,863,1212,983,1225,1139,1235,1316,1244,1665,1247,1895"/>
+<area shape="rect" id="Node000028" href="$classAeroponics.html#aa9806f51af2f235ec2714e584afef6ca" title="Returns the maximum pressure as text." alt="" coords="921,810,1155,838"/>
+<area shape="poly" id="edge35_Node000001_Node000028" title=" " alt="" coords="1241,1894,1239,1674,1229,1341,1219,1173,1206,1025,1188,912,1177,875,1165,852,1153,841,1152,836,1169,849,1182,873,1193,911,1211,1024,1225,1173,1234,1341,1244,1673,1247,1895"/>
+<area shape="rect" id="Node000029" href="$classHempyBucket.html#a5280d74ed1923c977015174e6589b0e6" title="Returns the maximum weight as text." alt="" coords="917,1431,1159,1459"/>
+<area shape="poly" id="edge37_Node000001_Node000029" title=" " alt="" coords="1241,1894,1236,1799,1223,1672,1213,1608,1201,1550,1184,1503,1165,1472,1154,1462,1153,1457,1169,1469,1189,1501,1206,1549,1219,1607,1229,1671,1241,1798,1246,1895"/>
+<area shape="rect" id="Node000030" href="$classModule__Web.html#a08b2c6b525e212b6ce43f33298d6baef" title="Gets the Metric setting as text." alt="" coords="937,2014,1139,2042"/>
+<area shape="poly" id="edge39_Node000001_Node000030" title=" " alt="" coords="1223,1952,1201,1979,1168,2003,1139,2015,1136,2011,1165,1999,1197,1975,1226,1948"/>
+<area shape="rect" id="Node000031" href="$classAeroponics.html#a011c8575848301b2fe4e01947303eca0" title="Returns the minimum pressure as text." alt="" coords="923,862,1153,890"/>
+<area shape="poly" id="edge40_Node000001_Node000031" title=" " alt="" coords="1241,1894,1238,1683,1227,1367,1218,1208,1204,1068,1187,961,1176,925,1165,904,1153,893,1152,888,1169,901,1181,923,1192,960,1210,1067,1223,1208,1233,1367,1243,1683,1246,1895"/>
+<area shape="rect" id="Node000032" href="$classAeroponics.html#aaa50b1f8cf8a94ff2e9e0ee792634ae8" title="Returns the night interval as text." alt="" coords="921,914,1155,942"/>
+<area shape="poly" id="edge42_Node000001_Node000032" title=" " alt="" coords="1241,1894,1237,1693,1226,1394,1216,1243,1203,1110,1186,1010,1176,976,1165,956,1153,945,1152,940,1169,953,1180,974,1191,1009,1208,1110,1221,1243,1231,1394,1243,1693,1246,1895"/>
+<area shape="rect" id="Node000033" href="$classPHSensor.html#afa1a5158732cd57ffb41ae089bf8850f" title="Latest pH as text." alt="" coords="959,2066,1117,2094"/>
+<area shape="poly" id="edge44_Node000001_Node000033" title=" " alt="" coords="1236,1950,1212,2006,1192,2033,1168,2055,1144,2068,1119,2076,1115,2072,1142,2063,1165,2051,1188,2029,1207,2003,1233,1955"/>
+<area shape="rect" id="Node000035" href="$classPowerSensorV3.html#a0799057ba96ffc74b372b88d94874d33" title="Gets the power factor as text." alt="" coords="909,378,1167,406"/>
+<area shape="poly" id="edge46_Node000001_Node000035" title=" " alt="" coords="1241,1894,1234,1586,1220,1102,1209,857,1197,645,1181,490,1173,443,1164,420,1153,409,1152,403,1169,417,1178,442,1187,490,1202,645,1215,857,1225,1102,1240,1586,1246,1895"/>
+<area shape="rect" id="Node000036" href="$classPowerSensorV3.html#ae39eb1d040e88a70bc66baf5eebac557" title="Gets the power reading as text." alt="" coords="929,430,1147,458"/>
+<area shape="poly" id="edge48_Node000001_Node000036" title=" " alt="" coords="1241,1894,1234,1595,1219,1128,1208,893,1196,688,1181,540,1173,494,1165,472,1148,457,1147,452,1169,469,1178,493,1186,539,1201,688,1214,892,1224,1128,1239,1595,1246,1895"/>
+<area shape="rect" id="Node000037" href="$classPressureSensor.html#a6e1896fefa9311a854b20552fdd6f023" title="Latest pressure as text." alt="" coords="921,2118,1155,2146"/>
+<area shape="poly" id="edge50_Node000001_Node000037" title=" " alt="" coords="1241,1950,1235,1989,1221,2031,1199,2072,1168,2107,1149,2119,1145,2115,1165,2103,1195,2069,1216,2029,1230,1988,1239,1955"/>
+<area shape="rect" id="Node000039" href="$classPressurePump.html#ad40df00cf3061dd56479286e685c750e" title="Returns the priming time as text." alt="" coords="941,2169,1135,2214"/>
+<area shape="poly" id="edge52_Node000001_Node000039" title=" " alt="" coords="1244,1950,1240,1998,1228,2053,1205,2110,1189,2136,1168,2159,1137,2179,1133,2175,1165,2155,1184,2133,1200,2108,1223,2052,1235,1997,1242,1955"/>
+<area shape="rect" id="Node000041" href="$classLightSensor.html#a944d5fa4086a10226cdffb5e9a17d80f" title="Gets the latest analog reading as text." alt="" coords="935,2342,1141,2370"/>
+<area shape="poly" id="edge54_Node000001_Node000041" title=" " alt="" coords="1243,1950,1239,2040,1225,2153,1203,2260,1187,2302,1169,2331,1144,2348,1140,2344,1165,2327,1182,2300,1198,2259,1220,2152,1233,2039,1242,1955"/>
+<area shape="rect" id="Node000042" href="$classAeroponics.html#ac6cb88df8b84e3e8b6d214edc34942e4" title="Returns the spray enabled state as text." alt="" coords="919,966,1157,994"/>
+<area shape="poly" id="edge55_Node000001_Node000042" title=" " alt="" coords="1241,1894,1236,1702,1224,1420,1214,1278,1201,1153,1185,1058,1175,1027,1165,1008,1153,996,1151,991,1169,1005,1180,1025,1190,1057,1206,1152,1219,1277,1229,1419,1242,1702,1246,1895"/>
+<area shape="rect" id="Node000043" href="$classAeroponics.html#a087e0edda436bddc6540243579de0e93" title="Returns the controller state as text." alt="" coords="946,1018,1130,1046"/>
+<area shape="poly" id="edge57_Node000001_Node000043" title=" " alt="" coords="1241,1893,1235,1711,1222,1446,1212,1313,1199,1196,1184,1107,1174,1078,1165,1060,1148,1047,1131,1038,1129,1033,1151,1042,1169,1057,1179,1076,1189,1106,1205,1195,1218,1312,1228,1446,1241,1711,1246,1895"/>
+<area shape="rect" id="Node000044" href="$classAirPump.html#a31ebb57cfb808476157525f2f2f82605" title="Gets the pump state as text." alt="" coords="955,2394,1121,2422"/>
+<area shape="poly" id="edge59_Node000001_Node000044" title=" " alt="" coords="1244,1951,1241,2050,1229,2178,1219,2243,1206,2302,1189,2350,1169,2383,1147,2399,1123,2407,1120,2403,1145,2394,1165,2379,1184,2347,1201,2300,1214,2242,1223,2178,1236,2050,1242,1956"/>
+<area shape="rect" id="Node000046" href="$classHempyBucket.html#aeb28545519935678272ade94b87ff61c" title="Returns the current state as text." alt="" coords="937,1603,1139,1631"/>
+<area shape="poly" id="edge61_Node000001_Node000046" title=" " alt="" coords="1243,1894,1240,1841,1230,1773,1221,1738,1207,1704,1188,1673,1165,1646,1140,1629,1139,1624,1168,1642,1193,1670,1212,1702,1226,1737,1235,1772,1246,1840,1248,1895"/>
+<area shape="rect" id="Node000051" href="$classPressurePump.html#a0f3526af1d0b800cb1a1a43e9edf064c" title="Returns the pump state as text." alt="" coords="936,2238,1140,2266"/>
+<area shape="poly" id="edge67_Node000001_Node000051" title=" " alt="" coords="1241,1951,1233,2020,1218,2102,1196,2178,1183,2208,1168,2228,1142,2245,1139,2241,1165,2224,1179,2205,1191,2176,1213,2101,1228,2019,1239,1955"/>
+<area shape="rect" id="Node000052" href="$classSwitch.html#a116cc3b37f403fca393fb564c7b69155" title="Text representation of the current state." alt="" coords="961,2446,1115,2474"/>
+<area shape="poly" id="edge69_Node000001_Node000052" title=" " alt="" coords="1245,1951,1243,2060,1232,2204,1222,2277,1209,2343,1191,2397,1169,2435,1144,2452,1117,2461,1114,2456,1142,2447,1165,2431,1186,2395,1204,2342,1217,2276,1227,2203,1238,2060,1243,1956"/>
+<area shape="rect" id="Node000054" href="$classWaterPump.html#a1b21ae284e50f44976a56b11103f13fb" title="Returns the current pump state as text." alt="" coords="945,2498,1131,2526"/>
+<area shape="poly" id="edge71_Node000001_Node000054" title=" " alt="" coords="1245,1950,1245,2069,1236,2229,1226,2310,1212,2384,1193,2445,1182,2469,1169,2487,1152,2500,1133,2509,1130,2504,1149,2496,1165,2483,1177,2466,1188,2443,1207,2383,1221,2309,1230,2228,1240,2069,1243,1955"/>
+<area shape="rect" id="Node000056" href="$classLights.html#a83c1fec96df3b40433def8dd17834b83" title="Gets the light status as text." alt="" coords="959,2602,1117,2630"/>
+<area shape="poly" id="edge73_Node000001_Node000056" title=" " alt="" coords="1244,1950,1237,2097,1221,2299,1199,2487,1185,2554,1169,2591,1145,2608,1119,2617,1116,2612,1143,2603,1165,2587,1180,2552,1193,2486,1216,2298,1232,2097,1242,1955"/>
+<area shape="rect" id="Node000057" href="$classTDSSensor.html#a1c6eb7d4b1b6ffb8977122fe1269816f" title="Latest TDS as text." alt="" coords="951,2654,1125,2682"/>
+<area shape="poly" id="edge74_Node000001_Node000057" title=" " alt="" coords="1244,1951,1238,2108,1223,2326,1200,2530,1186,2603,1178,2627,1169,2643,1149,2658,1127,2667,1124,2663,1146,2653,1165,2639,1173,2625,1181,2601,1195,2529,1218,2326,1233,2108,1242,1956"/>
+<area shape="rect" id="Node000059" href="$classDHTSensor.html#a00a1a8496d0cd816a5bae0a5bf0d9b30" title="Gets the last temperature reading as text." alt="" coords="946,2706,1130,2734"/>
+<area shape="poly" id="edge76_Node000001_Node000059" title=" " alt="" coords="1244,1950,1239,2117,1225,2352,1214,2470,1202,2573,1187,2651,1178,2678,1169,2695,1151,2709,1132,2718,1129,2713,1149,2704,1165,2691,1173,2676,1182,2650,1197,2572,1209,2469,1219,2352,1234,2117,1242,1955"/>
+<area shape="rect" id="Node000060" href="$classWaterTempSensor.html#a6a677b61b2c00852ac9439f57caeb866" title="Temperature as text." alt="" coords="923,2758,1153,2786"/>
+<area shape="poly" id="edge77_Node000001_Node000060" title=" " alt="" coords="1244,1951,1240,2127,1226,2379,1216,2505,1203,2616,1188,2700,1179,2729,1169,2747,1154,2759,1150,2755,1165,2743,1174,2727,1183,2699,1198,2615,1211,2505,1221,2379,1235,2127,1242,1956"/>
+<area shape="rect" id="Node000062" href="$classPressurePump.html#a908885248531904fe3801542c1faa635" title="Returns the pump timeout as text." alt="" coords="925,2290,1151,2318"/>
+<area shape="poly" id="edge79_Node000001_Node000062" title=" " alt="" coords="1243,1951,1236,2030,1221,2127,1199,2219,1185,2254,1169,2279,1152,2291,1148,2288,1165,2275,1180,2252,1194,2217,1216,2126,1231,2029,1241,1956"/>
+<area shape="rect" id="Node000063" href="$classWaterPump.html#a464f06dd02bc60c9842955de48b7d844" title="Returns the pump timeout as text." alt="" coords="934,2550,1142,2578"/>
+<area shape="poly" id="edge81_Node000001_Node000063" title=" " alt="" coords="1245,1951,1247,2079,1239,2254,1229,2344,1215,2426,1195,2493,1183,2519,1169,2539,1145,2556,1141,2552,1165,2535,1178,2516,1190,2491,1210,2424,1224,2343,1233,2254,1242,2079,1244,1956"/>
+<area shape="rect" id="Node000064" href="$classLights.html#a01127c09f4309967e7323e301ea1bf5b" title="Gets the timer state as text." alt="" coords="942,2810,1134,2838"/>
+<area shape="poly" id="edge83_Node000001_Node000064" title=" " alt="" coords="1244,1951,1241,2137,1228,2405,1218,2540,1205,2659,1189,2749,1179,2780,1169,2799,1153,2812,1135,2821,1132,2816,1150,2807,1165,2795,1174,2777,1184,2748,1200,2658,1213,2540,1223,2405,1236,2137,1243,1956"/>
+<area shape="rect" id="Node000065" href="$classPowerSensorV3.html#a11873e02f2aa3429577d6968b269e12d" title="Gets the voltage reading as text." alt="" coords="924,482,1152,510"/>
+<area shape="poly" id="edge84_Node000001_Node000065" title=" " alt="" coords="1241,1894,1233,1604,1218,1155,1208,928,1195,732,1180,589,1173,545,1164,524,1153,512,1151,507,1169,521,1178,544,1186,588,1200,732,1213,928,1223,1155,1239,1604,1246,1895"/>
+<area shape="rect" id="Node000066" href="$classHempyBucket.html#a0b262e77cc6266065b6d672d27b05cf3" title="Returns the watering increment as text." alt="" coords="938,1483,1138,1527"/>
+<area shape="poly" id="edge86_Node000001_Node000066" title=" " alt="" coords="1239,1894,1232,1813,1218,1707,1195,1606,1181,1568,1165,1542,1139,1522,1138,1517,1169,1538,1186,1565,1201,1605,1223,1706,1237,1812,1245,1895"/>
+<area shape="rect" id="Node000067" href="$classWeightSensor.html#a8b15de3c6cf7b5ac0eecf1ac9fdd1490" title="Latest weight as text." alt="" coords="932,2862,1144,2890"/>
+<area shape="poly" id="edge88_Node000001_Node000067" title=" " alt="" coords="1245,1951,1242,2147,1230,2432,1220,2575,1207,2701,1190,2798,1180,2830,1169,2851,1145,2868,1142,2864,1165,2847,1175,2828,1185,2796,1201,2701,1214,2575,1224,2431,1236,2147,1243,1955"/>
+<area shape="rect" id="Node000069" href="$classHempyBucket.html#acfa3b88cf7cec4fc713cadab285bd94e" title="Returns the wet weight as text." alt="" coords="919,1551,1157,1579"/>
+<area shape="poly" id="edge90_Node000001_Node000069" title=" " alt="" coords="1239,1894,1230,1823,1215,1732,1193,1647,1180,1615,1165,1594,1151,1582,1149,1577,1169,1590,1184,1613,1198,1646,1220,1731,1235,1822,1244,1895"/>
+<area shape="rect" id="Node000070" href="$classHempyModule.html#acb0dafa4610d931a1dfcf883857e7829" title="Logs the content of the first bucket command to the serial output." alt="" coords="295,1704,558,1732"/>
+<area shape="poly" id="edge92_Node000001_Node000070" title=" " alt="" coords="1236,1895,1227,1865,1213,1831,1193,1798,1165,1771,1120,1750,1057,1734,981,1723,896,1716,718,1712,560,1714,557,1710,718,1706,896,1711,981,1718,1058,1729,1121,1745,1168,1767,1197,1794,1218,1828,1232,1863,1241,1895"/>
+<area shape="rect" id="Node000071" href="$classHempyModule.html#a9593a00231f40f1783ee872b5e6caad7" title="Logs the content of the second bucket command to the serial output." alt="" coords="295,1756,558,1784"/>
+<area shape="poly" id="edge94_Node000001_Node000071" title=" " alt="" coords="1231,1895,1206,1851,1188,1830,1165,1813,1118,1794,1055,1781,978,1771,894,1766,717,1763,560,1766,557,1762,717,1757,894,1760,979,1766,1056,1775,1120,1789,1168,1808,1191,1826,1210,1848,1236,1896"/>
+<area shape="rect" id="Node000072" href="$classReservoirModule.html#ad9f68ce2e1ac7e469a772375229d9bcb" title="Logs the content of a reservoir command to the serial output." alt="" coords="925,2914,1151,2942"/>
+<area shape="poly" id="edge96_Node000001_Node000072" title=" " alt="" coords="1245,1951,1243,2157,1231,2458,1221,2610,1208,2744,1191,2846,1181,2881,1169,2903,1153,2916,1150,2912,1165,2899,1176,2879,1186,2845,1203,2744,1216,2610,1226,2458,1237,2157,1243,1956"/>
+<area shape="rect" id="Node000074" href="$classAeroModule.html#a09e4922361ce0c89d42a8a4c75a699af" title="Logs the first Aeroponics command to the serial output." alt="" coords="937,3034,1139,3062"/>
+<area shape="poly" id="edge98_Node000001_Node000074" title=" " alt="" coords="1245,1951,1245,2179,1235,2519,1226,2692,1212,2844,1193,2960,1182,3000,1169,3024,1156,3036,1141,3044,1138,3039,1153,3031,1165,3021,1177,2998,1188,2959,1207,2844,1220,2692,1230,2519,1239,2179,1243,1956"/>
+<area shape="rect" id="Node000076" href="$classAeroModule.html#abe793ed63d78cc956ebb9626b1635fa2" title="Logs the second Aeroponics command to the serial output." alt="" coords="937,3086,1139,3114"/>
+<area shape="poly" id="edge100_Node000001_Node000076" title=" " alt="" coords="1245,1950,1245,2188,1237,2544,1227,2725,1213,2886,1194,3007,1182,3049,1169,3075,1141,3094,1138,3090,1165,3071,1178,3047,1189,3006,1208,2885,1222,2725,1231,2544,1240,2188,1243,1955"/>
+<area shape="rect" id="Node000077" href="$classAeroModule.html#ad5238cb3caba8dc08a3600f0724ddcfb" title="Logs a module command to the serial output." alt="" coords="917,3138,1159,3166"/>
+<area shape="poly" id="edge102_Node000001_Node000077" title=" " alt="" coords="1245,1951,1246,2197,1238,2571,1229,2761,1215,2928,1195,3056,1183,3100,1169,3127,1154,3139,1151,3135,1165,3123,1178,3098,1190,3055,1210,2928,1224,2760,1233,2571,1241,2197,1243,1956"/>
+<area shape="rect" id="Node000078" href="$classHempyModule.html#ad271bcc8b4cf64decc0dda2c8011303b" title="Logs the content of a module command to the serial output." alt="" coords="297,1808,556,1836"/>
+<area shape="poly" id="edge104_Node000001_Node000078" title=" " alt="" coords="1224,1898,1199,1871,1166,1849,1117,1834,1052,1824,890,1813,714,1813,558,1817,555,1813,714,1808,890,1808,1052,1818,1118,1829,1168,1844,1202,1867,1229,1897"/>
+<area shape="rect" id="Node000079" href="$classReservoirModule.html#a396d16b37dccb26681fadd0ed7b197ca" title="Logs the content of a module command to the serial output." alt="" coords="934,2965,1142,3010"/>
+<area shape="poly" id="edge106_Node000001_Node000079" title=" " alt="" coords="1245,1951,1243,2166,1232,2484,1222,2644,1209,2786,1191,2894,1181,2931,1169,2955,1144,2974,1141,2970,1165,2951,1176,2930,1186,2893,1203,2786,1217,2644,1226,2483,1238,2166,1243,1956"/>
+<area shape="rect" id="Node000080" href="$classPressureSensor.html#a9a97fa923ea86256eadff802549f0081" title="Logs the current voltage for Offset calibration." alt="" coords="939,3190,1137,3218"/>
+<area shape="poly" id="edge108_Node000001_Node000080" title=" " alt="" coords="1245,1950,1247,2206,1240,2596,1231,2795,1216,2971,1196,3105,1184,3150,1169,3179,1155,3191,1138,3200,1136,3195,1152,3187,1165,3175,1179,3148,1191,3104,1211,2970,1225,2795,1234,2596,1242,2206,1243,1955"/>
+<area shape="rect" id="Node000081" href="$classAeroModule__Web.html#a35e589a5ceaf97a0978c5f5fe6afcacc" title="Reports the current state in JSON format to the serial output." alt="" coords="947,3242,1129,3270"/>
+<area shape="poly" id="edge109_Node000001_Node000081" title=" " alt="" coords="1245,1951,1248,2217,1241,2623,1232,2830,1218,3014,1197,3154,1184,3201,1169,3231,1151,3246,1130,3255,1128,3250,1148,3241,1165,3227,1179,3199,1192,3153,1213,3013,1227,2830,1236,2623,1242,2217,1243,1956"/>
+<area shape="rect" id="Node000082" href="$classDHTSensor.html#a8db4eef9755a0f75614bfb482eee93a4" title="Log the last readings in JSON format." alt="" coords="968,3294,1108,3322"/>
+<area shape="poly" id="edge110_Node000001_Node000082" title=" " alt="" coords="1244,1950,1238,2234,1223,2670,1200,3079,1185,3217,1177,3260,1169,3283,1141,3302,1109,3311,1108,3306,1139,3298,1165,3279,1172,3259,1180,3216,1194,3078,1217,2669,1233,2234,1242,1955"/>
+<area shape="rect" id="Node000083" href="$classReservoirModule__Web.html#ad6a48a2a0744e826c7f6264ed0245aaf" title="Reports the current state in JSON format to the serial output." alt="" coords="955,3345,1121,3390"/>
+<area shape="poly" id="edge111_Node000001_Node000083" title=" " alt="" coords="1244,1951,1238,2245,1223,2697,1200,3122,1185,3266,1177,3311,1169,3335,1148,3353,1122,3364,1120,3359,1145,3348,1164,3331,1172,3310,1180,3266,1194,3122,1218,2696,1233,2244,1242,1956"/>
+<area shape="rect" id="Node000084" href="$HempyModule__Web_8cpp.html#adbb53babbe0988e14e18e4703622081f" title=" " alt="" coords="986,3414,1090,3442"/>
+<area shape="poly" id="edge112_Node000001_Node000084" title=" " alt="" coords="1245,1951,1239,2258,1225,2733,1214,2973,1202,3181,1187,3333,1178,3380,1169,3404,1152,3418,1133,3427,1091,3434,1090,3429,1131,3422,1149,3413,1164,3401,1173,3378,1181,3332,1196,3180,1209,2973,1219,2733,1234,2258,1242,1956"/>
+<area shape="rect" id="Node000086" href="$classAeroModule__Web.html#a08d1fb0ceb5cb90a0cad80d176248480" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="918,3466,1158,3494"/>
+<area shape="poly" id="edge114_Node000001_Node000086" title=" " alt="" coords="1245,1950,1240,2265,1225,2758,1215,3007,1202,3223,1187,3380,1178,3429,1169,3455,1154,3468,1151,3463,1164,3451,1173,3428,1182,3380,1197,3222,1210,3006,1220,2758,1235,2265,1242,1955"/>
+<area shape="rect" id="Node000090" href="$classHempyModule__Web.html#ab2c09ef281b75dc9bcf772905b9758df" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="909,3518,1167,3546"/>
+<area shape="poly" id="edge116_Node000001_Node000090" title=" " alt="" coords="1245,1950,1240,2276,1226,2785,1216,3043,1203,3266,1188,3430,1179,3480,1169,3507,1154,3520,1151,3515,1164,3503,1174,3479,1182,3429,1198,3266,1211,3042,1221,2785,1235,2276,1243,1955"/>
+<area shape="rect" id="Node000094" href="$classReservoirModule__Web.html#ae663ef6f0295a385d78c84b8ee5e4884" title="Sends a single command and processes the response received in the Acknowledgement package." alt="" coords="955,3569,1121,3614"/>
+<area shape="poly" id="edge118_Node000001_Node000094" title=" " alt="" coords="1245,1951,1240,2286,1226,2812,1216,3078,1203,3309,1187,3479,1179,3531,1169,3559,1148,3577,1122,3588,1121,3583,1145,3572,1164,3555,1174,3530,1182,3478,1198,3309,1210,3078,1221,2811,1235,2285,1243,1956"/>
+<area shape="rect" id="Node000098" href="$Gbox420__Nano__Hempy_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Runs once at startup: sets up the wireless link and creates the Hempy module." alt="" coords="1009,3638,1067,3666"/>
+<area shape="poly" id="edge120_Node000001_Node000098" title=" " alt="" coords="1245,1951,1241,2298,1228,2848,1218,3126,1205,3368,1189,3545,1179,3600,1169,3628,1146,3645,1119,3655,1092,3658,1067,3658,1067,3652,1091,3653,1118,3649,1144,3641,1165,3625,1174,3598,1184,3544,1200,3368,1213,3126,1223,2847,1236,2298,1243,1956"/>
+<area shape="rect" id="Node000099" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a39678f48b58037dfe3ce494aa6d54ae4" title="Converts a double to text with two decimals." alt="" coords="1007,3690,1069,3718"/>
+<area shape="poly" id="edge121_Node000001_Node000099" title=" " alt="" coords="1245,1950,1242,2307,1229,2873,1219,3160,1206,3410,1189,3593,1180,3649,1169,3679,1147,3696,1121,3705,1094,3709,1069,3709,1069,3704,1093,3704,1120,3700,1144,3691,1165,3675,1175,3648,1184,3592,1200,3410,1213,3160,1224,2873,1236,2307,1243,1955"/>
+<area shape="rect" id="Node000100" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#ae5ab0e6cb5b14bc380e9edd4c3b37e07" title="Joins two floats with a separator." alt="" coords="1007,3742,1069,3770"/>
+<area shape="poly" id="edge122_Node000001_Node000100" title=" " alt="" coords="1245,1951,1242,2318,1230,2901,1220,3197,1206,3454,1190,3642,1180,3701,1169,3731,1147,3748,1121,3757,1094,3761,1069,3761,1069,3756,1093,3756,1120,3752,1144,3743,1165,3727,1175,3699,1184,3641,1201,3454,1214,3196,1224,2901,1237,2318,1243,1956"/>
+<area shape="rect" id="Node000101" href="$classPHSensor.html#aefd9f4f73636b8827a22b8246cbc4dee" title="Takes a reading and calculates the pH." alt="" coords="961,3794,1115,3822"/>
+<area shape="poly" id="edge123_Node000001_Node000101" title=" " alt="" coords="1245,1951,1242,2326,1230,2927,1220,3232,1207,3498,1190,3691,1180,3752,1169,3783,1145,3801,1116,3811,1115,3805,1142,3796,1165,3779,1175,3750,1185,3691,1202,3497,1215,3232,1225,2927,1237,2326,1243,1956"/>
+<area shape="rect" id="Node000103" href="$classHempyBucket.html#aa534fb9169c4a572eb248970410f1fc3" title="Runs the state machine." alt="" coords="938,1655,1138,1683"/>
+<area shape="poly" id="edge125_Node000001_Node000103" title=" " alt="" coords="1240,1894,1234,1852,1221,1800,1199,1747,1184,1724,1165,1703,1139,1686,1138,1681,1168,1699,1188,1720,1204,1745,1227,1798,1239,1851,1245,1895"/>
+<area shape="rect" id="Node000003" href="$classWeightSensor.html#af44fe04664dd68051a0c09000ddffac2" title="Runs the requested tare / calibration, then takes a new reading." alt="" coords="652,5,816,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="933,29,818,30,814,26,937,26"/>
+<area shape="rect" id="Node000008" href="$classPowerSensorV3.html#a8d9425f7a4960f1e3cf84df560fe0f4b" title="Log the last readings in JSON format." alt="" coords="649,352,818,380"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="932,256,910,265,865,285,822,310,756,353,752,350,819,305,863,281,908,260,936,252"/>
+<area shape="rect" id="Node000011" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="664,810,804,838"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="921,622,911,629,881,648,854,672,806,724,769,773,745,810,741,808,764,770,802,720,850,668,878,644,908,624,924,617"/>
+<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="925,673,911,681,860,711,814,748,750,811,745,808,810,744,857,707,908,676,929,669"/>
+<area shape="rect" id="Node000016" href="$classHempyBucket.html#ae93f986ff25e200c0a0aa56819ded8e3" title="Log the state, weights and settings in JSON format." alt="" coords="654,1375,813,1403"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="919,1226,911,1233,859,1267,813,1307,749,1376,744,1373,809,1304,856,1263,908,1228,923,1222"/>
+<area shape="poly" id="edge18_Node000017_Node000016" title=" " alt="" coords="927,1294,910,1302,827,1340,761,1376,757,1373,824,1336,908,1297,931,1291"/>
+<area shape="poly" id="edge20_Node000018_Node000016" title=" " alt="" coords="946,1344,910,1353,800,1377,797,1372,909,1348,950,1341"/>
+<area shape="poly" id="edge22_Node000019_Node000011" title=" " alt="" coords="930,724,910,732,866,750,824,772,758,811,754,808,821,767,864,745,908,726,933,720"/>
+<area shape="rect" id="Node000021" href="$classSwitch__PWM.html#a8ad39a5e6059212b3c4596d78c6d5825" title="Logs the duty cycle in JSON format." alt="" coords="658,1858,809,1886"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="907,1873,811,1874,808,1869,911,1870"/>
+<area shape="poly" id="edge27_Node000023_Node000008" title=" " alt="" coords="946,307,910,317,781,354,778,350,909,312,949,303"/>
+<area shape="poly" id="edge29_Node000024_Node000016" title=" " alt="" coords="910,1388,815,1390,812,1386,915,1385"/>
+<area shape="poly" id="edge31_Node000025_Node000008" title=" " alt="" coords="898,354,821,361,817,357,902,350"/>
+<area shape="poly" id="edge34_Node000027_Node000011" title=" " alt="" coords="928,787,806,812,802,808,932,783"/>
+<area shape="poly" id="edge36_Node000028_Node000011" title=" " alt="" coords="904,825,806,826,803,822,908,822"/>
+<area shape="poly" id="edge38_Node000029_Node000016" title=" " alt="" coords="942,1429,814,1406,812,1401,946,1426"/>
+<area shape="poly" id="edge41_Node000031_Node000011" title=" " alt="" coords="935,860,806,838,803,833,940,857"/>
+<area shape="poly" id="edge43_Node000032_Node000011" title=" " alt="" coords="938,911,908,904,828,872,764,841,762,836,830,867,910,898,942,908"/>
+<area shape="rect" id="Node000034" href="$classPHSensor.html#adb3d3fb06f6b538115490dd6584501ad" title="Log the pH in JSON format." alt="" coords="668,2066,799,2094"/>
+<area shape="poly" id="edge45_Node000033_Node000034" title=" " alt="" coords="942,2081,800,2082,798,2077,946,2078"/>
+<area shape="poly" id="edge47_Node000035_Node000008" title=" " alt="" coords="892,381,820,376,817,371,896,378"/>
+<area shape="poly" id="edge49_Node000036_Node000008" title=" " alt="" coords="946,427,909,420,782,383,780,378,910,414,950,425"/>
+<area shape="rect" id="Node000038" href="$classPressureSensor.html#a080f8f85f3e44f13bcba478b386af6a1" title="Log the pressure in JSON format." alt="" coords="650,2118,818,2146"/>
+<area shape="poly" id="edge51_Node000037_Node000038" title=" " alt="" coords="904,2133,819,2134,817,2129,908,2130"/>
+<area shape="rect" id="Node000040" href="$classPressurePump.html#a19ae1d068e5b16c4fc0a5f73cfb1baa9" title="Log the state, the timeout and the priming time in JSON format." alt="" coords="653,2238,814,2266"/>
+<area shape="poly" id="edge53_Node000039_Node000040" title=" " alt="" coords="924,2215,809,2239,806,2235,928,2212"/>
+<area shape="poly" id="edge56_Node000042_Node000011" title=" " alt="" coords="927,962,908,955,859,928,813,896,750,840,749,835,817,892,862,924,910,951,932,960"/>
+<area shape="poly" id="edge58_Node000043_Node000011" title=" " alt="" coords="929,1016,908,1007,852,968,804,920,766,874,744,840,744,835,771,871,808,916,856,963,911,1003,934,1014"/>
+<area shape="rect" id="Node000045" href="$classAirPump.html#a499659b4a157fbd5b1a3fb745ae7ce73" title="Log the current state in JSON format." alt="" coords="672,2394,795,2422"/>
+<area shape="poly" id="edge60_Node000044_Node000045" title=" " alt="" coords="937,2409,797,2410,795,2405,941,2406"/>
+<area shape="poly" id="edge66_Node000046_Node000016" title=" " alt="" coords="921,1601,907,1592,891,1571,883,1550,882,1506,882,1463,875,1443,859,1423,838,1408,815,1398,813,1393,840,1403,863,1419,880,1440,887,1463,888,1506,888,1549,895,1569,911,1588,926,1600"/>
+<area shape="rect" id="Node000047" href="$classHempyBucket.html#a39ff41c1e17d1b491f6cc3889733e4b0" title="Disable watering logic &#45; Takes time to apply." alt="" coords="650,1432,817,1460"/>
+<area shape="poly" id="edge62_Node000046_Node000047" title=" " alt="" coords="920,1600,908,1592,894,1578,887,1562,883,1531,879,1501,872,1487,860,1474,840,1461,819,1453,817,1448,842,1457,863,1470,876,1484,884,1500,888,1531,892,1561,899,1575,911,1588,925,1599"/>
+<area shape="rect" id="Node000048" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="317,1540,536,1585"/>
+<area shape="poly" id="edge63_Node000047_Node000048" title=" " alt="" coords="633,1465,607,1474,531,1507,467,1541,463,1538,529,1502,605,1469,637,1461"/>
+<area shape="rect" id="Node000050" href="$classHempyBucket.html#ae0ad43a8e09ca3048c76b9a07467b1cb" title="Runs the watering logic while watering and applies the requested disable / start / stop." alt="" coords="328,1608,524,1636"/>
+<area shape="poly" id="edge65_Node000047_Node000050" title=" " alt="" coords="633,1457,608,1474,595,1488,588,1503,585,1535,581,1567,574,1584,560,1599,527,1617,522,1613,556,1595,569,1581,576,1566,579,1534,583,1501,590,1485,604,1470,636,1453"/>
+<area shape="rect" id="Node000049" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,1731,247,1759"/>
+<area shape="poly" id="edge64_Node000048_Node000049" title=" " alt="" coords="305,1593,296,1599,247,1631,203,1668,142,1732,137,1730,199,1664,244,1627,293,1595,309,1589"/>
+<area shape="poly" id="edge68_Node000051_Node000040" title=" " alt="" coords="918,2253,816,2254,813,2249,923,2250"/>
+<area shape="rect" id="Node000053" href="$classSwitch.html#ac4af306a3e45682a2a6d9db8ebd242bb" title="Log the state of the switch in JSON format." alt="" coords="678,2446,789,2474"/>
+<area shape="poly" id="edge70_Node000052_Node000053" title=" " alt="" coords="944,2461,791,2462,789,2457,948,2458"/>
+<area shape="rect" id="Node000055" href="$classWaterPump.html#a31f53b79d9cda67f647fca80d3b467f2" title="Logs the state and the timeout in JSON format." alt="" coords="662,2523,805,2551"/>
+<area shape="poly" id="edge72_Node000054_Node000055" title=" " alt="" coords="927,2522,807,2533,804,2529,932,2519"/>
+<area shape="rect" id="Node000058" href="$classTDSSensor.html#a062444f3384fa6582d91e8ff8df99e65" title="Log the TDS in JSON format." alt="" coords="664,2654,803,2682"/>
+<area shape="poly" id="edge75_Node000057_Node000058" title=" " alt="" coords="934,2669,804,2670,802,2665,938,2666"/>
+<area shape="rect" id="Node000061" href="$classWaterTempSensor.html#aeedb2706086f96fb31edd2f5a776835f" title="Log the temperature in JSON format." alt="" coords="641,2758,826,2786"/>
+<area shape="poly" id="edge78_Node000060_Node000061" title=" " alt="" coords="906,2773,828,2774,826,2769,910,2770"/>
+<area shape="poly" id="edge80_Node000062_Node000040" title=" " alt="" coords="935,2288,816,2268,814,2263,940,2285"/>
+<area shape="poly" id="edge82_Node000063_Node000055" title=" " alt="" coords="916,2554,807,2546,805,2541,921,2552"/>
+<area shape="poly" id="edge85_Node000065_Node000008" title=" " alt="" coords="932,479,908,471,863,451,819,427,755,383,753,378,822,422,865,446,910,467,937,476"/>
+<area shape="poly" id="edge87_Node000066_Node000016" title=" " alt="" coords="922,1479,908,1473,892,1460,883,1447,874,1435,860,1423,815,1404,813,1399,863,1419,878,1431,888,1444,896,1456,911,1468,927,1477"/>
+<area shape="rect" id="Node000068" href="$classWeightSensor.html#afe52c635c65cf16ef117a5e75e399150" title="Logs the weight in JSON format." alt="" coords="655,2862,812,2890"/>
+<area shape="poly" id="edge89_Node000067_Node000068" title=" " alt="" coords="914,2877,814,2878,812,2873,919,2874"/>
+<area shape="poly" id="edge91_Node000069_Node000016" title=" " alt="" coords="911,1543,908,1542,894,1527,887,1512,882,1481,878,1451,872,1437,860,1423,838,1409,814,1399,812,1394,840,1404,863,1419,876,1434,883,1449,888,1480,892,1510,899,1524,911,1538,916,1542"/>
+<area shape="poly" id="edge93_Node000070_Node000049" title=" " alt="" coords="277,1733,249,1736,245,1732,281,1730"/>
+<area shape="poly" id="edge95_Node000071_Node000049" title=" " alt="" coords="277,1760,249,1757,245,1753,281,1756"/>
+<area shape="rect" id="Node000073" href="$classReservoirModule.html#acb4372e3a979154538b63434bb252bfe" title="Processes a command received from the Main module." alt="" coords="639,2939,828,2983"/>
+<area shape="poly" id="edge97_Node000072_Node000073" title=" " alt="" coords="907,2943,830,2953,828,2948,912,2940"/>
+<area shape="rect" id="Node000075" href="$classAeroModule.html#abccf9c5e1cd968004cafd7d8efe2ec43" title="Processes a command received from the Main module." alt="" coords="622,3086,846,3114"/>
+<area shape="poly" id="edge99_Node000074_Node000075" title=" " alt="" coords="935,3066,820,3088,818,3083,940,3063"/>
+<area shape="poly" id="edge101_Node000076_Node000075" title=" " alt="" coords="919,3101,847,3102,846,3097,924,3099"/>
+<area shape="poly" id="edge103_Node000077_Node000075" title=" " alt="" coords="935,3135,820,3117,819,3112,940,3134"/>
+<area shape="poly" id="edge105_Node000078_Node000049" title=" " alt="" coords="331,1806,294,1798,172,1762,170,1757,295,1793,336,1803"/>
+<area shape="poly" id="edge107_Node000079_Node000073" title=" " alt="" coords="916,2978,830,2972,828,2967,921,2976"/>
+<area shape="rect" id="Node000085" href="$classHempyModule__Web.html#a0876efae034a2b9ae9a20f7180441a22" title="Reports the current state of both buckets in JSON format to the serial output." alt="" coords="634,3414,833,3442"/>
+<area shape="poly" id="edge113_Node000084_Node000085" title=" " alt="" coords="968,3428,834,3430,833,3425,973,3427"/>
+<area shape="rect" id="Node000087" href="$classAeroModule__Web.html#ad83e9eb1ac33623941328aa877a7234b" title="Exchanges all messages with the Aeroponics module. Stops early when the module does not acknowledge a..." alt="" coords="614,3466,853,3494"/>
+<area shape="poly" id="edge115_Node000086_Node000087" title=" " alt="" coords="900,3480,854,3482,853,3477,905,3479"/>
+<area shape="rect" id="Node000091" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess..." alt="" coords="606,3518,861,3546"/>
+<area shape="poly" id="edge117_Node000090_Node000091" title=" " alt="" coords="891,3532,862,3534,861,3529,896,3531"/>
+<area shape="rect" id="Node000095" href="$classReservoirModule__Web.html#a4561e7088396d38e812535532f79d200" title="Exchanges all messages with the Reservoir module. Stops early when the module does not acknowledge a ..." alt="" coords="650,3569,817,3614"/>
+<area shape="poly" id="edge119_Node000094_Node000095" title=" " alt="" coords="936,3592,818,3594,817,3589,942,3591"/>
+<area shape="rect" id="Node000102" href="$classPHSensor.html#ab6803705bf40d65c9aaca57db5618067" title="Takes a new reading." alt="" coords="636,3794,831,3822"/>
+<area shape="poly" id="edge124_Node000101_Node000102" title=" " alt="" coords="943,3808,831,3810,831,3805,948,3808"/>
+<area shape="poly" id="edge126_Node000103_Node000047" title=" " alt="" coords="922,1654,907,1644,891,1623,883,1601,883,1557,882,1514,875,1493,860,1474,840,1460,818,1452,816,1447,842,1456,863,1470,880,1491,888,1513,888,1557,888,1600,895,1620,911,1640,927,1653"/>
+<area shape="poly" id="edge128_Node000103_Node000050" title=" " alt="" coords="920,1666,606,1646,526,1637,523,1633,606,1641,925,1662"/>
+<area shape="rect" id="Node000104" href="$classHempyBucket.html#ae4f1f14b9b9030dbccfe4a672fb83a2f" title="Runs the watering logic." alt="" coords="650,1484,817,1529"/>
+<area shape="poly" id="edge127_Node000103_Node000104" title=" " alt="" coords="922,1653,908,1644,895,1632,888,1619,882,1593,877,1567,871,1555,860,1543,839,1530,818,1520,816,1515,842,1525,863,1539,875,1552,882,1565,888,1592,893,1617,900,1629,911,1640,927,1651"/>
+<area shape="rect" id="Node000105" href="$classHempyBucket.html#af17814ae16f2f65f0f9bb580baa55fdd" title="Turn on the water pump, run until the target weight is reached." alt="" coords="630,1552,838,1580"/>
+<area shape="poly" id="edge129_Node000103_Node000105" title=" " alt="" coords="922,1651,908,1645,892,1632,883,1619,874,1607,860,1595,833,1583,831,1578,863,1591,878,1603,888,1616,896,1629,911,1640,927,1649"/>
+<area shape="rect" id="Node000106" href="$classHempyBucket.html#a973120ba0e6bd9a43762bedd8218d6a0" title="Turn off the water pump." alt="" coords="630,1604,837,1632"/>
+<area shape="poly" id="edge132_Node000103_Node000106" title=" " alt="" coords="933,1653,822,1635,820,1630,938,1651"/>
+<area shape="poly" id="edge130_Node000105_Node000048" title=" " alt="" coords="612,1566,537,1566,534,1562,616,1563"/>
+<area shape="poly" id="edge131_Node000105_Node000050" title=" " alt="" coords="637,1585,508,1610,504,1606,641,1582"/>
+<area shape="poly" id="edge133_Node000106_Node000048" title=" " alt="" coords="636,1603,537,1585,535,1580,641,1600"/>
+<area shape="poly" id="edge134_Node000106_Node000050" title=" " alt="" coords="613,1622,527,1623,523,1619,617,1618"/>
+</map>

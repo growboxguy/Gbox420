@@ -1,0 +1,65 @@
+<map id="HempyModule::processBucketCommand1" name="HempyModule::processBucketCommand1">
+<area shape="rect" id="Node000001" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="5,404,224,448"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#a39ff41c1e17d1b491f6cc3889733e4b0" title="Disable watering logic &#45; Takes time to apply." alt="" coords="308,133,475,161"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,401,191,329,270,243,315,202,360,169,357,173,318,207,274,246,195,332,136,405"/>
+<area shape="rect" id="Node000014" href="$classHempyBucket.html#ac162f248a1f4ec4bdcdc87d578ffe749" title="Returns the current state." alt="" coords="304,513,479,541"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="162,446,273,493,318,508,313,509,271,498,162,451"/>
+<area shape="rect" id="Node000015" href="$classHempyBucket.html#a1eb8d7ee5c0a5c2a1a68fde9bbdc54c2" title="Sets how long to wait after watering for the water to drain." alt="" coords="273,308,510,336"/>
+<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="153,401,208,372,271,346,301,339,297,342,273,351,211,377,157,405"/>
+<area shape="rect" id="Node000016" href="$classWaterPump.html#a1b8dcaa0b0fae8325ef792322dde46dc" title="Sets the motor speed." alt="" coords="309,565,474,593"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="137,446,196,499,233,527,273,550,297,562,292,562,270,555,230,531,193,503,136,451"/>
+<area shape="rect" id="Node000017" href="$classWaterPump.html#a9f8f58380706dcd12c719ed363c09d48" title="Sets the maximum time the pump is allowed to run." alt="" coords="570,564,750,592"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="224,442,398,475,512,499,572,525,626,556,620,555,570,530,510,504,397,480,224,448"/>
+<area shape="rect" id="Node000019" href="$classHempyBucket.html#af17814ae16f2f65f0f9bb580baa55fdd" title="Turn on the water pump, run until the target weight is reached." alt="" coords="287,256,496,284"/>
+<area shape="poly" id="edge25_Node000001_Node000019" title=" " alt="" coords="135,401,192,347,230,318,270,294,291,287,287,291,273,299,233,323,196,351,139,405"/>
+<area shape="rect" id="Node000020" href="$classHempyBucket.html#a973120ba0e6bd9a43762bedd8218d6a0" title="Turn off the water pump." alt="" coords="288,360,494,388"/>
+<area shape="poly" id="edge30_Node000001_Node000020" title=" " alt="" coords="223,403,301,390,297,393,225,408"/>
+<area shape="rect" id="Node000021" href="$classHempyBucket.html#ae69e961b538f1f33875c57638717ae6c" title="Resets the dry weight to StartWeight and the wet weight to MaxWeight." alt="" coords="272,412,511,440"/>
+<area shape="poly" id="edge35_Node000001_Node000021" title=" " alt="" coords="223,423,258,425,254,427,225,428"/>
+<area shape="rect" id="Node000022" href="$classWeightSensor.html#a537ea2f1d9b8c6fe99dd8f731584c6a5" title="Requests a tare at the next five&#45;second refresh." alt="" coords="293,617,490,645"/>
+<area shape="poly" id="edge39_Node000001_Node000022" title=" " alt="" coords="129,446,154,482,186,524,226,567,273,602,287,612,282,611,270,607,223,571,182,528,150,485,128,451"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="821,260,970,288"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,130,539,124,612,123,689,131,726,139,762,151,798,170,829,195,877,248,872,247,826,199,795,175,760,156,725,145,688,136,612,128,539,129,476,135"/>
+<area shape="rect" id="Node000004" href="$classHempyBucket.html#aeb28545519935678272ade94b87ff61c" title="Returns the current state as text." alt="" coords="559,5,761,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="410,131,474,88,558,43,582,37,577,40,560,48,477,93,414,135"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="846,412,945,440"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="475,156,542,169,616,190,692,219,763,258,801,290,835,328,882,399,877,398,830,331,798,294,760,263,690,224,615,195,541,174,476,161"/>
+<area shape="rect" id="Node000010" href="$classHempyBucket.html#ad56f8aff2b4fdf5c603a64ac9cb1814c" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="566,311,754,338"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="414,159,627,301,622,303,414,164"/>
+<area shape="rect" id="Node000011" href="$classHempyBucket.html#aa534fb9169c4a572eb248970410f1fc3" title="Runs the state machine." alt="" coords="560,57,760,85"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="442,130,596,88,592,91,445,135"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="865,5,926,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="761,17,852,18,847,20,763,22"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" title="Converts a Hempy bucket state to text." alt="" coords="822,57,969,85"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="726,31,817,53,812,54,727,36"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="1041,57,1110,85"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="969,69,1028,70,1023,72,970,74"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1030,412,1122,440"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="945,423,1017,426,1011,426,946,428"/>
+<area shape="poly" id="edge11_Node000011_Node000003" title=" " alt="" coords="726,83,763,101,789,126,821,165,879,247,874,247,816,168,785,130,760,105,726,88"/>
+<area shape="poly" id="edge13_Node000011_Node000005" title=" " alt="" coords="725,54,852,28,847,30,727,59"/>
+<area shape="poly" id="edge14_Node000011_Node000006" title=" " alt="" coords="759,69,809,70,804,72,761,74"/>
+<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="686,83,726,112,764,152,783,191,791,224,797,258,812,298,843,352,876,400,871,399,839,355,807,300,792,259,786,225,778,193,759,155,723,116,686,88"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" title="Converts a weight to text with a unit." alt="" coords="839,109,952,137"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="726,83,827,107,821,108,727,88"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="1038,109,1114,137"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="951,121,1025,122,1019,124,953,126"/>
+<area shape="poly" id="edge19_Node000015_Node000010" title=" " alt="" coords="510,320,553,323,548,324,511,326"/>
+<area shape="poly" id="edge22_Node000017_Node000003" title=" " alt="" coords="671,562,871,301,877,299,674,566"/>
+<area shape="poly" id="edge23_Node000017_Node000008" title=" " alt="" coords="720,561,760,543,792,522,822,497,870,453,874,450,826,501,795,526,763,548,722,566"/>
+<area shape="rect" id="Node000018" href="$classWaterPump.html#a589968a7c782b251b48c33cd1a494fb9" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="809,564,982,592"/>
+<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="751,575,796,578,791,578,751,580"/>
+<area shape="poly" id="edge26_Node000019_Node000003" title=" " alt="" coords="495,257,559,253,660,249,762,253,808,259,803,260,761,258,660,254,559,258,497,262"/>
+<area shape="poly" id="edge27_Node000019_Node000008" title=" " alt="" coords="495,257,558,257,626,262,696,274,762,297,798,318,830,344,878,400,873,399,826,348,795,322,760,302,695,279,626,267,558,262,497,263"/>
+<area shape="poly" id="edge28_Node000019_Node000010" title=" " alt="" coords="463,282,576,306,571,308,463,287"/>
+<area shape="poly" id="edge29_Node000019_Node000011" title=" " alt="" coords="410,253,629,93,625,97,413,258"/>
+<area shape="poly" id="edge31_Node000020_Node000003" title=" " alt="" coords="494,377,623,372,693,363,760,347,816,323,861,298,866,296,818,328,762,352,694,368,624,378,496,382"/>
+<area shape="poly" id="edge32_Node000020_Node000008" title=" " alt="" coords="495,384,559,391,833,419,828,421,559,396,495,389"/>
+<area shape="poly" id="edge33_Node000020_Node000010" title=" " alt="" coords="470,357,568,341,563,343,472,362"/>
+<area shape="poly" id="edge34_Node000020_Node000011" title=" " alt="" coords="488,357,509,345,526,328,545,302,583,233,645,101,649,97,588,236,549,305,530,331,513,349,491,362"/>
+<area shape="poly" id="edge36_Node000021_Node000003" title=" " alt="" coords="511,427,571,424,634,416,699,403,760,382,793,365,823,343,870,301,874,298,826,347,796,369,762,387,700,408,635,422,571,429,512,432"/>
+<area shape="poly" id="edge37_Node000021_Node000008" title=" " alt="" coords="464,437,512,455,527,466,536,476,546,485,560,493,615,508,659,511,704,506,761,493,814,472,859,450,864,448,817,477,762,498,705,511,659,517,614,513,558,498,543,489,533,480,523,470,510,460,464,443"/>
+<area shape="poly" id="edge38_Node000021_Node000010" title=" " alt="" coords="468,409,510,397,569,371,619,348,624,345,571,376,512,402,470,414"/>
+<area shape="rect" id="Node000023" href="$classWeightSensor.html#a58ce2e56e958cc79810e8775c95aa031" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="567,617,753,645"/>
+<area shape="poly" id="edge40_Node000022_Node000023" title=" " alt="" coords="491,629,554,631,549,631,491,634"/>
+</map>

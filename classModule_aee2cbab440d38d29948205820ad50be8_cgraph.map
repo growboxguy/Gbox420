@@ -1,0 +1,9 @@
+<map id="Module::addToReportQueue" name="Module::addToReportQueue">
+<area shape="rect" id="Node000001" title="Subscribes a component to report() calls." alt="" coords="5,5,206,33"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="254,5,401,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,17,241,19,235,19,206,22"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="449,5,548,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,17,436,19,431,19,402,22"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="596,5,689,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="549,17,583,19,578,19,549,22"/>
+</map>

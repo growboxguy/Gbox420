@@ -1,0 +1,32 @@
+<map id="Lights::setTimerOnOff" name="Lights::setTimerOnOff">
+<area shape="rect" id="Node000001" title="Enables or disables the timer." alt="" coords="5,260,169,288"/>
+<area shape="rect" id="Node000002" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="217,183,361,210"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,257,238,214,235,219,127,262"/>
+<area shape="rect" id="Node000004" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="841,5,989,33"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="101,258,149,215,181,190,215,169,326,112,417,77,511,52,634,29,733,17,828,16,823,17,733,22,635,34,513,58,419,82,328,117,218,173,184,195,153,219,104,262"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="865,157,964,185"/>
+<area shape="poly" id="edge15_Node000001_Node000005" title=" " alt="" coords="134,286,254,316,333,330,420,341,513,345,608,341,702,326,747,313,791,297,824,277,853,251,895,200,900,197,857,255,827,281,793,302,748,318,703,331,608,347,513,351,420,346,332,335,253,321,134,291"/>
+<area shape="rect" id="Node000007" href="$classLights.html#a998c5e9ea43c8f5ecce83fe01cebc584" title="Plays the on or off sound, if a Sound component is present." alt="" coords="645,260,781,288"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="169,271,630,271,629,276,169,276"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="Converts a boolean to an enabled/disabled label." alt="" coords="409,361,586,389"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="109,286,158,315,217,341,307,361,396,373,391,373,306,366,216,346,156,319,109,291"/>
+<area shape="rect" id="Node000003" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="419,157,576,185"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,185,406,182,401,183,362,190"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="512,155,562,111,596,87,633,67,681,50,731,37,828,24,823,26,732,42,683,55,635,72,599,92,566,115,515,159"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="577,169,853,170,848,172,577,174"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="522,183,574,213,635,245,654,254,648,254,633,250,571,218,521,188"/>
+<area shape="rect" id="Node000008" href="$classLights.html#aae67cdeebb89dee4145a37b8a6595c2e" title="Sets the brightness of the light." alt="" coords="634,107,792,134"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="559,154,639,138,634,139,560,159"/>
+<area shape="rect" id="Node000009" href="$classLights.html#a33358409c83b4fdb12571fc9b17d8f4d" title="Sets the relay according to Status and Dimmed." alt="" coords="840,81,990,109"/>
+<area shape="poly" id="edge13_Node000003_Node000009" title=" " alt="" coords="516,154,567,121,599,105,634,93,682,83,732,79,827,83,822,84,732,84,683,89,635,98,601,110,569,126,519,159"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="Converts a boolean to an on/off label." alt="" coords="661,208,765,236"/>
+<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="559,183,649,206,643,206,559,188"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="1038,157,1130,185"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="965,169,1026,171,1020,171,965,174"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="741,104,870,41,875,39,744,109"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="771,132,853,155,848,155,771,138"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="791,108,827,106,821,107,793,113"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="880,285,950,313"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="758,234,793,246,869,279,864,279,791,251,758,239"/>
+<area shape="poly" id="edge18_Node000012_Node000011" title=" " alt="" coords="587,368,686,359,791,341,864,319,869,319,792,346,686,364,587,374"/>
+</map>

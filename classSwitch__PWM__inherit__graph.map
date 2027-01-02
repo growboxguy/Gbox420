@@ -1,0 +1,9 @@
+<map id="Switch_PWM" name="Switch_PWM">
+<area shape="rect" id="Node000001" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="5,1229,162,1681"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html" title="Represents an electronic switch like a Relay or MOSFET." alt="" coords="24,662,144,1181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,1193,78,1229,72,1229,75,1198"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="93,1193,95,1229,90,1228,93,1198"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="14,5,154,614"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,626,78,662,72,662,75,631"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="93,626,95,662,90,662,93,631"/>
+</map>

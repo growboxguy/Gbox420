@@ -1,0 +1,42 @@
+<map id="HempyBucket::playSound" name="HempyBucket::playSound">
+<area shape="rect" id="Node000001" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="848,286,1037,314"/>
+<area shape="rect" id="Node000002" href="$classHempyBucket.html#a39ff41c1e17d1b491f6cc3889733e4b0" title="Disable watering logic &#45; Takes time to apply." alt="" coords="597,315,764,343"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="831,312,765,322,764,317,836,311"/>
+<area shape="rect" id="Node000006" href="$classHempyBucket.html#a90b68e1e894382483fb49d01a080abd5" title="Sets the amount of water that should drain out of the bucket after a watering." alt="" coords="573,5,788,50"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="930,270,912,226,884,170,847,113,824,87,799,64,782,53,782,48,802,60,828,83,851,110,889,168,917,224,935,272"/>
+<area shape="rect" id="Node000008" href="$classHempyBucket.html#a1eb8d7ee5c0a5c2a1a68fde9bbdc54c2" title="Sets how long to wait after watering for the water to drain." alt="" coords="562,471,799,499"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="927,325,877,395,842,431,802,461,774,473,773,468,799,456,838,427,873,392,923,328"/>
+<area shape="rect" id="Node000009" href="$classHempyBucket.html#aa3d22228d09b06555e14f2ce499116b5" title="Sets the weight decrease between waterings and recalculates the dry weight." alt="" coords="572,75,790,119"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="923,272,873,204,839,166,799,134,778,123,779,117,802,129,842,162,878,200,928,273"/>
+<area shape="rect" id="Node000010" href="$classHempyBucket.html#ae7a3e5d49d80efffc771c153c3495c16" title="Sets the maximum bucket weight: the watering stops above it." alt="" coords="574,143,787,171"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="915,274,865,230,833,206,799,186,768,174,768,169,801,181,836,202,869,226,921,275"/>
+<area shape="rect" id="Node000011" href="$classHempyBucket.html#af4c3814f1f9b37509c8ab6ea783df11f" title="Sets the lowest allowed dry weight and resets the current dry weight to it." alt="" coords="572,195,789,223"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="899,278,853,258,799,237,762,226,761,221,801,232,855,253,904,278"/>
+<area shape="rect" id="Node000012" href="$classHempyBucket.html#affc45e03e77e67374b70acfd283a2542" title="Sets the amount of water to add in one watering cycle." alt="" coords="582,247,780,291"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="830,287,781,283,780,278,836,287"/>
+<area shape="rect" id="Node000013" href="$classHempyBucket.html#af17814ae16f2f65f0f9bb580baa55fdd" title="Turn on the water pump, run until the target weight is reached." alt="" coords="576,367,785,395"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="896,319,801,357,754,369,753,364,800,352,891,321"/>
+<area shape="rect" id="Node000014" href="$classHempyBucket.html#a973120ba0e6bd9a43762bedd8218d6a0" title="Turn off the water pump." alt="" coords="578,419,784,447"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="918,323,867,369,835,390,801,409,768,421,766,416,799,404,832,386,863,364,914,325"/>
+<area shape="rect" id="Node000015" href="$classHempyBucket.html#ae69e961b538f1f33875c57638717ae6c" title="Resets the dry weight to StartWeight and the wet weight to MaxWeight." alt="" coords="561,523,800,551"/>
+<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="933,326,914,370,886,420,849,470,826,493,802,513,778,525,776,520,799,508,823,489,844,467,881,417,909,368,928,329"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="295,411,513,455"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="585,346,562,358,548,368,539,378,529,389,514,401,489,413,488,408,512,396,526,386,535,375,545,364,560,353,580,348"/>
+<area shape="rect" id="Node000005" href="$classHempyBucket.html#ae0ad43a8e09ca3048c76b9a07467b1cb" title="Runs the watering logic while watering and applies the requested disable / start / stop." alt="" coords="306,359,502,387"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="579,345,496,361,495,356,584,344"/>
+<area shape="rect" id="Node000004" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,307,247,335"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="310,405,294,401,218,368,156,338,156,333,220,363,296,396,315,405"/>
+<area shape="rect" id="Node000007" href="$classHempyModule.html#aba2199eacabab5e2fe439cc035982b46" title="Processes the second command package of a bucket: watering targets." alt="" coords="295,161,513,206"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="572,58,562,65,524,87,488,113,430,163,427,159,484,109,521,83,560,60,577,55"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="342,216,158,309,155,304,344,211"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="585,468,513,456,514,451,591,468"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="583,126,562,134,473,163,471,158,560,129,587,123"/>
+<area shape="poly" id="edge13_Node000010_Node000007" title=" " alt="" coords="556,170,514,176,513,171,561,168"/>
+<area shape="poly" id="edge15_Node000011_Node000007" title=" " alt="" coords="555,198,514,196,513,191,560,197"/>
+<area shape="poly" id="edge17_Node000012_Node000007" title=" " alt="" coords="582,242,560,237,474,209,474,204,562,232,588,241"/>
+<area shape="poly" id="edge19_Node000013_Node000003" title=" " alt="" coords="585,399,514,415,513,410,591,398"/>
+<area shape="poly" id="edge20_Node000013_Node000005" title=" " alt="" coords="559,378,503,378,502,373,564,377"/>
+<area shape="poly" id="edge22_Node000014_Node000003" title=" " alt="" coords="559,433,514,436,513,430,564,433"/>
+<area shape="poly" id="edge23_Node000014_Node000005" title=" " alt="" coords="596,416,471,390,471,385,601,415"/>
+<area shape="poly" id="edge25_Node000015_Node000003" title=" " alt="" coords="586,519,560,513,498,486,444,458,445,453,500,482,562,508,591,519"/>
+</map>

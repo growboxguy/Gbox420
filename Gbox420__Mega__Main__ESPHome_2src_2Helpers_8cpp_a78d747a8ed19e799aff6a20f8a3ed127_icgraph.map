@@ -1,0 +1,141 @@
+<map id="toLabel" name="toLabel">
+<area shape="rect" id="Node000001" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="1387,1144,1456,1172"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5f42915bd4c2a64ba45457ca44a9536e" title="Converts an Aeroponics tank state to text." alt="" coords="1153,424,1314,452"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1418,1127,1415,1036,1405,902,1394,827,1380,748,1361,671,1337,596,1316,553,1291,513,1247,455,1248,450,1296,510,1321,551,1341,594,1366,669,1385,747,1400,826,1410,902,1421,1036,1423,1130"/>
+<area shape="rect" id="Node000016" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="Converts a boolean to an enabled/disabled label." alt="" coords="1145,607,1322,634"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="1411,1128,1380,1019,1336,879,1282,736,1241,637,1242,632,1287,734,1342,877,1385,1018,1415,1130"/>
+<area shape="rect" id="Node000025" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" title="Converts a Hempy bucket state to text." alt="" coords="1160,1092,1308,1120"/>
+<area shape="poly" id="edge28_Node000001_Node000025" title=" " alt="" coords="1369,1142,1338,1135,1293,1123,1294,1118,1340,1130,1375,1142"/>
+<area shape="rect" id="Node000036" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a982ab386700ad7c2fd6c75c8f8559988" title="Converts a light state to text." alt="" coords="1168,1144,1300,1172"/>
+<area shape="poly" id="edge45_Node000001_Node000036" title=" " alt="" coords="1369,1158,1300,1160,1300,1155,1374,1157"/>
+<area shape="rect" id="Node000038" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a20cf8d8aa7d121c2e6c5115bcabc4de4" title="Converts a boolean to an online/offline label." alt="" coords="1159,1196,1308,1224"/>
+<area shape="poly" id="edge47_Node000001_Node000038" title=" " alt="" coords="1375,1173,1340,1186,1294,1198,1293,1193,1338,1181,1370,1174"/>
+<area shape="rect" id="Node000039" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="Converts a boolean to an on/off label." alt="" coords="1182,889,1286,917"/>
+<area shape="poly" id="edge48_Node000001_Node000039" title=" " alt="" coords="1403,1129,1374,1082,1337,1026,1288,966,1248,920,1249,915,1293,962,1341,1023,1378,1079,1408,1131"/>
+<area shape="rect" id="Node000051" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a39438a6c7550ac60ea181f200f4f5a98" title="Converts an enabled state and switch state to a label." alt="" coords="881,1005,1042,1033"/>
+<area shape="poly" id="edge66_Node000001_Node000051" title=" " alt="" coords="1398,1131,1372,1106,1338,1083,1263,1054,1184,1036,1108,1025,1043,1021,1042,1016,1109,1020,1185,1030,1265,1049,1340,1078,1375,1102,1403,1133"/>
+<area shape="rect" id="Node000052" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#acff9d4fa3ae46bc88ab3ceb5752320cc" title="Converts a pressure pump state to text." alt="" coords="1136,1248,1332,1276"/>
+<area shape="poly" id="edge67_Node000001_Node000052" title=" " alt="" coords="1402,1182,1374,1213,1340,1237,1311,1250,1309,1245,1338,1233,1371,1209,1397,1185"/>
+<area shape="rect" id="Node000056" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b740dc4d27318ed952e743720a89e43" title="Converts a waste reservoir state to text." alt="" coords="1129,1300,1339,1328"/>
+<area shape="poly" id="edge71_Node000001_Node000056" title=" " alt="" coords="1412,1185,1385,1240,1365,1267,1341,1289,1318,1302,1316,1297,1337,1285,1361,1263,1381,1237,1408,1188"/>
+<area shape="rect" id="Node000057" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" title="Converts a water pump state to text." alt="" coords="1146,1352,1322,1380"/>
+<area shape="poly" id="edge72_Node000001_Node000057" title=" " alt="" coords="1417,1185,1409,1223,1394,1264,1372,1306,1341,1341,1320,1354,1319,1349,1337,1337,1367,1303,1389,1262,1404,1221,1413,1189"/>
+<area shape="rect" id="Node000061" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#abde6875850650aacd217217377d6d343" title="Converts a boolean to a yes/no label." alt="" coords="1179,1429,1288,1457"/>
+<area shape="poly" id="edge76_Node000001_Node000061" title=" " alt="" coords="1419,1185,1412,1231,1398,1286,1375,1342,1341,1393,1314,1416,1282,1431,1281,1426,1311,1411,1337,1389,1370,1339,1393,1284,1407,1230,1415,1189"/>
+<area shape="rect" id="Node000003" href="$classAeroponics.html#a087e0edda436bddc6540243579de0e93" title="Returns the controller state as text." alt="" coords="870,424,1053,452"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1135,439,1055,440,1053,435,1140,437"/>
+<area shape="rect" id="Node000005" href="$classAeroponics.html#a793dc9fdc05f123bb36fa258ffff8099" title="Applies a new state and runs the logic of it." alt="" coords="871,229,1052,257"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1198,415,983,260,983,255,1203,414"/>
+<area shape="rect" id="Node000004" href="$classAeroponics.html#ab04df6408c315513455ca9162efac3f5" title="Log the state and the settings in JSON format." alt="" coords="609,489,749,517"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="878,457,843,467,795,479,744,491,741,487,794,474,842,462,883,454"/>
+<area shape="poly" id="edge16_Node000005_Node000005" title=" " alt="" coords="1007,215,992,210,961,208,933,210,917,215,913,220,920,229,915,229,908,220,914,211,932,205,962,203,993,205,1012,213"/>
+<area shape="rect" id="Node000006" href="$classAeroponics.html#a163f072c6443ee81a263d58a9a4fa68d" title="Release pressure from the tank." alt="" coords="597,5,761,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="943,216,919,178,885,132,843,85,793,47,762,33,761,28,796,42,846,81,889,128,923,175,948,216"/>
+<area shape="rect" id="Node000007" href="$classAeroponics.html#afc9e2f6a890bc183ec9dcd9839cd537e" title="Process things that cannot wait or need precise timing: called every 0.1 sec, runs the state machine ..." alt="" coords="564,57,794,102"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="932,219,872,168,834,140,793,116,768,105,767,99,796,111,837,136,875,164,938,218"/>
+<area shape="rect" id="Node000008" href="$classAeroponics.html#a5bb1fa3b080aada0377e4b29c99bf435" title="Recharge the pressure tank." alt="" coords="599,125,759,153"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="918,222,861,196,793,168,753,156,751,151,795,163,863,191,923,221"/>
+<area shape="rect" id="Node000009" href="$classAeroponics.html#ab91120b6f3652dd0078a33c022f03ef2" title="Runs the state machine." alt="" coords="590,177,768,205"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="865,227,759,208,758,203,870,225"/>
+<area shape="rect" id="Node000010" href="$classAeroponics.html#af7fb901012790c02e1d9fcf1a5813434" title="Returns to IDLE when the spray cycle is enabled, otherwise to DISABLED." alt="" coords="587,229,771,257"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="854,253,773,254,771,249,858,251"/>
+<area shape="rect" id="Node000011" href="$classAeroponics.html#a5ec8b5b5060bda97ee5f4b98e91afd6b" title="Enables or disables the spray cycle." alt="" coords="582,281,777,309"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="865,262,760,283,757,278,870,259"/>
+<area shape="rect" id="Node000012" href="$classAeroponics.html#a50995247da955d3c45d63897b875d978" title="Start spraying right away." alt="" coords="596,333,762,361"/>
+<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="918,266,863,296,795,323,754,335,751,331,793,318,861,291,922,263"/>
+<area shape="rect" id="Node000014" href="$classAeroponics.html#a3a919f0aebc05476ebdc67e9eacfbe70" title="Stop spraying." alt="" coords="601,385,757,413"/>
+<area shape="poly" id="edge14_Node000005_Node000014" title=" " alt="" coords="934,270,876,323,837,351,795,375,760,388,756,384,793,370,834,347,873,319,938,266"/>
+<area shape="rect" id="Node000015" href="$classAeroponics.html#abd56c319bed8c528faad57c2396c29c1" title="Mix the reservoir with the pump." alt="" coords="592,437,767,465"/>
+<area shape="poly" id="edge15_Node000005_Node000015" title=" " alt="" coords="945,268,920,307,886,350,844,392,796,427,769,439,766,435,793,422,840,388,882,346,916,304,942,272"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="786,232,873,233,869,236,788,237"/>
+<area shape="rect" id="Node000013" href="$classAeroponics.html#a48fdf99e443acb35f28acc87fe6ca40f" title="Constructor: creates the spray solenoid switch, subscribes to the report and one second refresh queue..." alt="" coords="319,333,492,361"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="578,349,494,349,491,345,582,346"/>
+<area shape="rect" id="Node000017" href="$classAeroponics.html#ac6cb88df8b84e3e8b6d214edc34942e4" title="Returns the spray enabled state as text." alt="" coords="842,476,1081,504"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="1202,596,1148,557,1080,519,1046,507,1045,502,1082,514,1151,553,1207,596"/>
+<area shape="rect" id="Node000018" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="874,528,1049,556"/>
+<area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="1177,601,1080,571,1033,559,1032,554,1081,566,1182,600"/>
+<area shape="rect" id="Node000020" href="$classModule__Web.html#ab503df19afbbc100cb3ed87db327e9c4" title="Changes the Metric setting, plays a sound and logs the change." alt="" coords="875,580,1048,608"/>
+<area shape="poly" id="edge22_Node000016_Node000020" title=" " alt="" coords="1127,611,1049,605,1048,600,1132,609"/>
+<area shape="rect" id="Node000021" href="$classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" title="Enables or disables the sounds, queues the matching sound flag and logs the change." alt="" coords="878,632,1045,660"/>
+<area shape="poly" id="edge24_Node000016_Node000021" title=" " alt="" coords="1127,631,1046,641,1044,636,1132,629"/>
+<area shape="rect" id="Node000023" href="$classLights.html#aa066b06704a557d91d8549283914820b" title="Enables or disables the timer." alt="" coords="324,683,487,710"/>
+<area shape="poly" id="edge26_Node000016_Node000023" title=" " alt="" coords="1182,642,1136,660,1081,674,917,695,753,705,604,706,488,703,486,698,604,701,752,700,916,690,1080,669,1134,655,1187,639"/>
+<area shape="poly" id="edge19_Node000017_Node000004" title=" " alt="" coords="824,497,751,502,749,497,829,495"/>
+<area shape="rect" id="Node000019" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="574,567,785,594"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="857,557,786,568,784,564,861,555"/>
+<area shape="poly" id="edge23_Node000020_Node000019" title=" " alt="" coords="857,590,786,588,784,583,862,588"/>
+<area shape="rect" id="Node000022" href="$classSound__Web.html#a3c8c19d238e71f783d3400092a7a2f49" title="Handles the commands of the buzzer." alt="" coords="576,632,782,660"/>
+<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="860,647,784,648,782,643,865,645"/>
+<area shape="rect" id="Node000024" href="$classLights__Web.html#a1e6c0d5a1eb491e644b198cd158ff09b" title="Handles the commands of the lights." alt="" coords="23,735,229,762"/>
+<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="310,716,206,736,203,732,314,712"/>
+<area shape="rect" id="Node000026" href="$classHempyBucket.html#aeb28545519935678272ade94b87ff61c" title="Returns the current state as text." alt="" coords="860,1092,1063,1120"/>
+<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="1142,1106,1064,1108,1063,1103,1147,1105"/>
+<area shape="rect" id="Node000032" href="$classHempyBucket.html#aa534fb9169c4a572eb248970410f1fc3" title="Runs the state machine." alt="" coords="862,1144,1061,1172"/>
+<area shape="poly" id="edge35_Node000025_Node000032" title=" " alt="" coords="1142,1123,1038,1146,1037,1141,1147,1122"/>
+<area shape="rect" id="Node000027" href="$classHempyBucket.html#a39ff41c1e17d1b491f6cc3889733e4b0" title="Disable watering logic &#45; Takes time to apply." alt="" coords="596,1093,763,1121"/>
+<area shape="poly" id="edge30_Node000026_Node000027" title=" " alt="" coords="842,1107,764,1109,763,1104,848,1106"/>
+<area shape="rect" id="Node000031" href="$classHempyBucket.html#ae93f986ff25e200c0a0aa56819ded8e3" title="Log the state, weights and settings in JSON format." alt="" coords="600,1041,759,1069"/>
+<area shape="poly" id="edge34_Node000026_Node000031" title=" " alt="" coords="863,1089,760,1072,759,1067,868,1088"/>
+<area shape="rect" id="Node000028" href="$classHempyModule.html#a2b8e63c2d69dda963ef62a0faf562390" title="Processes the first command package of a bucket: requests, pump settings." alt="" coords="296,1196,514,1240"/>
+<area shape="poly" id="edge31_Node000027_Node000028" title=" " alt="" coords="635,1129,517,1186,485,1197,482,1192,515,1181,639,1127"/>
+<area shape="rect" id="Node000030" href="$classHempyBucket.html#ae0ad43a8e09ca3048c76b9a07467b1cb" title="Runs the watering logic while watering and applies the requested disable / start / stop." alt="" coords="307,1144,504,1172"/>
+<area shape="poly" id="edge33_Node000027_Node000030" title=" " alt="" coords="583,1126,485,1146,483,1141,588,1123"/>
+<area shape="rect" id="Node000029" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="5,1204,247,1232"/>
+<area shape="poly" id="edge32_Node000028_Node000029" title=" " alt="" coords="278,1219,248,1220,246,1215,283,1217"/>
+<area shape="poly" id="edge36_Node000032_Node000027" title=" " alt="" coords="863,1141,761,1124,760,1119,868,1140"/>
+<area shape="poly" id="edge38_Node000032_Node000030" title=" " alt="" coords="844,1159,504,1160,503,1155,848,1156"/>
+<area shape="rect" id="Node000033" href="$classHempyBucket.html#ae4f1f14b9b9030dbccfe4a672fb83a2f" title="Runs the watering logic." alt="" coords="596,1298,762,1343"/>
+<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="852,1178,844,1187,833,1198,826,1210,821,1235,815,1262,808,1275,796,1288,764,1307,762,1302,793,1284,803,1272,810,1260,815,1234,821,1208,829,1195,841,1182,847,1180"/>
+<area shape="rect" id="Node000034" href="$classHempyBucket.html#af17814ae16f2f65f0f9bb580baa55fdd" title="Turn on the water pump, run until the target weight is reached." alt="" coords="575,1195,783,1222"/>
+<area shape="poly" id="edge39_Node000032_Node000034" title=" " alt="" coords="863,1176,761,1197,760,1191,868,1174"/>
+<area shape="rect" id="Node000035" href="$classHempyBucket.html#a973120ba0e6bd9a43762bedd8218d6a0" title="Turn off the water pump." alt="" coords="576,1247,782,1274"/>
+<area shape="poly" id="edge42_Node000032_Node000035" title=" " alt="" coords="859,1177,844,1187,829,1198,820,1211,811,1224,796,1236,767,1249,765,1244,793,1232,807,1220,816,1208,825,1195,841,1182,854,1179"/>
+<area shape="poly" id="edge40_Node000034_Node000028" title=" " alt="" coords="557,1213,516,1217,514,1212,562,1212"/>
+<area shape="poly" id="edge41_Node000034_Node000030" title=" " alt="" coords="583,1192,484,1175,484,1170,588,1191"/>
+<area shape="poly" id="edge43_Node000035_Node000028" title=" " alt="" coords="569,1244,515,1237,515,1232,574,1243"/>
+<area shape="poly" id="edge44_Node000035_Node000030" title=" " alt="" coords="575,1241,563,1236,547,1223,538,1210,529,1197,515,1185,492,1175,491,1170,517,1181,533,1194,542,1207,551,1220,565,1232,580,1241"/>
+<area shape="rect" id="Node000037" href="$classLights.html#a086687f7b443a0cc4434650636f02b27" title="Gets the light state as text." alt="" coords="886,1196,1037,1224"/>
+<area shape="poly" id="edge46_Node000036_Node000037" title=" " alt="" coords="1150,1174,1038,1198,1037,1193,1155,1173"/>
+<area shape="rect" id="Node000040" href="$classAeroponics.html#a07452e76b77af8052fd61f1df4d209d6" title="Returns the day mode as text." alt="" coords="856,785,1067,813"/>
+<area shape="poly" id="edge49_Node000039_Node000040" title=" " alt="" coords="1193,881,1141,855,1080,828,1040,816,1039,811,1082,823,1144,850,1199,881"/>
+<area shape="rect" id="Node000041" href="$classSwitch.html#a116cc3b37f403fca393fb564c7b69155" title="Text representation of the current state." alt="" coords="884,889,1039,917"/>
+<area shape="poly" id="edge51_Node000039_Node000041" title=" " alt="" coords="1164,904,1039,906,1038,901,1169,902"/>
+<area shape="rect" id="Node000043" href="$classLights.html#af201eb2df43766522272c1bac6950aed" title="Turns the light on or off." alt="" coords="883,837,1040,865"/>
+<area shape="poly" id="edge53_Node000039_Node000043" title=" " alt="" coords="1164,891,1038,868,1037,863,1169,890"/>
+<area shape="rect" id="Node000046" href="$classAirPump.html#a3d9afb9e4897447be51362e3dafc5089" title="Turns the pump on or off, plays a sound and logs the change." alt="" coords="892,941,1031,969"/>
+<area shape="poly" id="edge58_Node000039_Node000046" title=" " alt="" coords="1165,917,1032,945,1030,939,1170,915"/>
+<area shape="rect" id="Node000050" href="$classAeroponics.html#ac07e1826d91c193844e2273244116ac5" title="Returns the spray enabled state as text." alt="" coords="855,733,1068,761"/>
+<area shape="poly" id="edge64_Node000039_Node000050" title=" " alt="" coords="1208,878,1153,827,1118,799,1079,776,1049,764,1049,759,1082,771,1121,795,1157,823,1213,878"/>
+<area shape="poly" id="edge65_Node000039_Node000051" title=" " alt="" coords="1196,924,1142,955,1082,983,1013,1007,1011,1002,1080,978,1140,950,1192,926"/>
+<area shape="poly" id="edge50_Node000040_Node000004" title=" " alt="" coords="844,776,840,774,820,747,812,720,810,693,813,666,816,639,816,612,809,585,792,557,767,535,738,520,737,515,770,530,796,553,814,583,821,611,821,639,818,667,816,693,817,719,825,745,844,771,849,776"/>
+<area shape="rect" id="Node000042" href="$classSwitch.html#ac4af306a3e45682a2a6d9db8ebd242bb" title="Log the state of the switch in JSON format." alt="" coords="624,836,735,864"/>
+<area shape="poly" id="edge52_Node000041_Node000042" title=" " alt="" coords="867,887,736,863,735,858,872,885"/>
+<area shape="poly" id="edge57_Node000043_Node000024" title=" " alt="" coords="865,836,794,827,654,811,544,801,435,792,294,776,219,765,216,761,295,771,435,787,545,796,654,806,795,822,870,834"/>
+<area shape="rect" id="Node000044" href="$classLights.html#a2117d6df0bdbf234e627a9bceb000071" title="Switches the light according to the timer." alt="" coords="607,735,751,762"/>
+<area shape="poly" id="edge54_Node000043_Node000044" title=" " alt="" coords="866,836,841,827,826,816,816,804,807,793,793,783,752,765,751,760,796,778,811,789,820,801,829,812,844,822,871,835"/>
+<area shape="poly" id="edge56_Node000044_Node000023" title=" " alt="" coords="589,733,483,714,481,708,594,731"/>
+<area shape="rect" id="Node000045" href="$classLights.html#ad441f76728f9b7ef940e3d98cca9ef97" title="Handles the dimming timeout, the timer and the relay." alt="" coords="333,735,478,762"/>
+<area shape="poly" id="edge55_Node000044_Node000045" title=" " alt="" coords="589,750,479,751,477,746,594,747"/>
+<area shape="rect" id="Node000047" href="$classAirPump__Web.html#aabb630c23690924c97f07d9ea4b55cb4" title="Handles the commands of the air pump." alt="" coords="295,937,516,965"/>
+<area shape="poly" id="edge59_Node000046_Node000047" title=" " alt="" coords="876,939,794,928,679,922,564,928,482,939,480,934,564,923,679,917,795,923,882,937"/>
+<area shape="rect" id="Node000048" href="$classAirPump.html#adbce295ddc8dd194850ebfbfabb343e5" title="Turns the pump off." alt="" coords="614,937,744,965"/>
+<area shape="poly" id="edge60_Node000046_Node000048" title=" " alt="" coords="874,955,745,955,744,949,879,953"/>
+<area shape="rect" id="Node000049" href="$classAirPump.html#a2545e4f11f9004488deec68ab74afea7" title="Turns the pump on." alt="" coords="614,989,744,1017"/>
+<area shape="poly" id="edge62_Node000046_Node000049" title=" " alt="" coords="875,970,745,995,744,990,880,968"/>
+<area shape="poly" id="edge61_Node000048_Node000047" title=" " alt="" coords="596,952,517,954,516,949,601,950"/>
+<area shape="poly" id="edge63_Node000049_Node000047" title=" " alt="" coords="597,989,483,968,482,963,602,987"/>
+<area shape="rect" id="Node000053" href="$classPressurePump.html#a0f3526af1d0b800cb1a1a43e9edf064c" title="Returns the pump state as text." alt="" coords="859,1300,1064,1328"/>
+<area shape="poly" id="edge68_Node000052_Node000053" title=" " alt="" coords="1145,1279,1039,1302,1038,1297,1140,1280"/>
+<area shape="rect" id="Node000055" href="$classPressurePump.html#a1ca31c003ec1c25cb98a49373725880f" title="Applies a new state and runs the logic of it." alt="" coords="861,1248,1062,1276"/>
+<area shape="poly" id="edge70_Node000052_Node000055" title=" " alt="" coords="1118,1262,1063,1264,1062,1259,1123,1262"/>
+<area shape="rect" id="Node000054" href="$classPressurePump.html#a19ae1d068e5b16c4fc0a5f73cfb1baa9" title="Log the state, the timeout and the priming time in JSON format." alt="" coords="598,1367,760,1394"/>
+<area shape="poly" id="edge69_Node000053_Node000054" title=" " alt="" coords="880,1331,843,1343,795,1358,750,1369,749,1363,794,1353,842,1338,875,1332"/>
+<area shape="rect" id="Node000058" href="$classWaterPump.html#a1b21ae284e50f44976a56b11103f13fb" title="Returns the current pump state as text." alt="" coords="868,1404,1055,1432"/>
+<area shape="poly" id="edge73_Node000057_Node000058" title=" " alt="" coords="1145,1383,1038,1406,1038,1401,1140,1384"/>
+<area shape="rect" id="Node000060" href="$classWaterPump.html#ac58220f05e620b039b40ee656a19bd23" title="Applies a new state and runs the logic of it." alt="" coords="870,1352,1053,1380"/>
+<area shape="poly" id="edge75_Node000057_Node000060" title=" " alt="" coords="1128,1366,1054,1368,1053,1363,1133,1366"/>
+<area shape="rect" id="Node000059" href="$classWaterPump.html#a31f53b79d9cda67f647fca80d3b467f2" title="Logs the state and the timeout in JSON format." alt="" coords="608,1419,751,1446"/>
+<area shape="poly" id="edge74_Node000058_Node000059" title=" " alt="" coords="850,1424,752,1431,751,1426,856,1423"/>
+<area shape="rect" id="Node000062" href="$classLightSensor.html#a70fd8f7252cbc9abb2ea501ccfaf08fe" title="Digital output as text." alt="" coords="869,1456,1054,1484"/>
+<area shape="poly" id="edge77_Node000061_Node000062" title=" " alt="" coords="1166,1450,1054,1463,1054,1458,1161,1450"/>
+</map>

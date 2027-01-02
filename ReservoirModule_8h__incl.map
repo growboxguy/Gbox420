@@ -1,0 +1,31 @@
+<map id="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.h" name="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.h">
+<area shape="rect" id="Node000001" title="Module for monitoring a nutrient reservoir." alt="" coords="174,5,404,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="116,98,182,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,53,186,92,182,88,253,49"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="148,182,363,210"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="272,48,258,74,247,99,244,134,250,168,244,167,239,134,242,97,254,71,269,53"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="257,98,460,126"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="307,48,340,86,334,86,307,53"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Reservoir_2src_2WirelessCommands__Reservoir_8h.html" title="Structs for wireless communication between the Main and the Reservoir module using an nRF24L01+ trans..." alt="" coords="415,174,579,218"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="396,48,438,68,474,96,490,126,498,159,493,157,485,128,470,100,435,72,396,53"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="87,418,171,445"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="204,212,157,231,103,258,52,295,30,318,13,343,9,354,9,364,22,383,45,399,75,412,70,415,42,403,18,386,4,366,3,353,8,341,26,314,48,291,100,253,155,226,208,209"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="454,342,540,370"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="276,208,467,332,462,334,275,213"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Reservoir_2Settings_8h.html" title="Default settings for each component within the Reservoir module, loaded when the Arduino starts." alt="" coords="320,342,431,370"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="268,208,318,265,362,329,357,329,313,268,267,213"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Nano__Reservoir_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="22,342,140,370"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="242,213,109,333,105,329,240,208"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Reservoir_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="208,266,303,294"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="257,208,258,252,253,250,254,213"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="334,370,186,416,185,411,329,370"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="91,368,115,405,109,405,88,373"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="246,293,204,344,151,408,147,404,200,340,242,296"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="299,292,442,336,437,338,298,297"/>
+<area shape="poly" id="edge14_Node000008_Node000006" title=" " alt="" coords="277,292,344,334,339,334,277,297"/>
+<area shape="poly" id="edge13_Node000008_Node000007" title=" " alt="" coords="223,297,127,338,124,333,226,293"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="214,342,297,370"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="257,292,258,328,253,325,254,297"/>
+<area shape="poly" id="edge16_Node000010_Node000003" title=" " alt="" coords="340,128,286,174,282,170,344,124"/>
+<area shape="poly" id="edge18_Node000011_Node000005" title=" " alt="" coords="499,217,499,328,495,325,495,220"/>
+</map>

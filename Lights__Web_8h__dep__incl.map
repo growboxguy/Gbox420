@@ -1,0 +1,7 @@
+<map id="Gbox420_Mega_Main_ESPHome/src/Components_Web/Lights_Web.h" name="Gbox420_Mega_Main_ESPHome/src/Components_Web/Lights_Web.h">
+<area shape="rect" id="Node000001" title="Light controller with PWM dimming and remote commands from ESPHome." alt="" coords="121,5,377,50"/>
+<area shape="rect" id="Node000002" href="$Lights__Web_8cpp.html" title="Implementation of the Lights_Web class, documented in Lights_Web.h." alt="" coords="5,98,237,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,58,161,100,158,95,207,61"/>
+<area shape="rect" id="Node000003" href="$MainModule__Web_8cpp.html" title="Implementation of the MainModule class, documented in MainModule_Web.h." alt="" coords="261,98,493,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="290,57,341,98,335,97,288,62"/>
+</map>

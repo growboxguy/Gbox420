@@ -1,0 +1,5 @@
+<map id="HempyBucket" name="HempyBucket">
+<area shape="rect" id="Node000001" title="Waters a Hempy bucket based on its weight." alt="" coords="5,662,210,1694"/>
+<area shape="rect" id="Node000002" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="38,5,178,614"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,626,110,662,105,662,108,632"/>
+</map>

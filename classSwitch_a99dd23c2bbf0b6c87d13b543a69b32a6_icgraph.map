@@ -1,0 +1,7 @@
+<map id="Switch::turnOn" name="Switch::turnOn">
+<area shape="rect" id="Node000001" title="Turns the switch on without waiting for it to flip physically." alt="" coords="206,32,322,60"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#a7783960e9e4926350b20ce0002d5c489" title="Inverts the current switch state." alt="" coords="35,5,128,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,36,128,29,128,23,193,34"/>
+<area shape="rect" id="Node000003" href="$classSwitch.html#a16bd4899a28249facdd7fc335ed4b805" title="Turns the switch on and waits for it to flip." alt="" coords="5,57,158,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,56,158,63,158,58,193,56"/>
+</map>

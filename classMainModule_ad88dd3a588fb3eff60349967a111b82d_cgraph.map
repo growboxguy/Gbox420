@@ -1,0 +1,7 @@
+<map id="MainModule::getDayModeText" name="MainModule::getDayModeText">
+<area shape="rect" id="Node000001" title="Gets the day mode as text." alt="" coords="5,32,225,60"/>
+<area shape="rect" id="Node000002" href="$classMainModule.html#ae0b9ebcc9015f37993766a3a39c4e710" title="Checks whether it is daytime." alt="" coords="273,5,465,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,32,260,30,254,31,225,37"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="338,57,400,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,54,325,66,320,67,225,59"/>
+</map>

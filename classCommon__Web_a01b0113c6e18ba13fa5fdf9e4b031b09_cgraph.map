@@ -1,0 +1,9 @@
+<map id="Common_Web::Common_Web" name="Common_Web::Common_Web">
+<area shape="rect" id="Node000001" title="Constructor, only child classes can construct it." alt="" coords="5,5,223,33"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="271,5,418,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,17,258,19,253,19,223,22"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="466,5,565,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="419,17,453,19,448,19,419,22"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="613,5,706,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="566,17,600,19,595,19,566,22"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="TDSSensor::updateTDS" name="TDSSensor::updateTDS">
+<area shape="rect" id="Node000001" title="Powers the sensor, takes a reading and calculates the TDS." alt="" coords="199,14,369,42"/>
+<area shape="rect" id="Node000002" href="$classTDSSensor.html#a9a5d12a879da0a4233d3b792008a61da" title="Takes a new reading." alt="" coords="5,5,151,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,28,151,30,151,25,186,27"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="AirPump_Web::AirPump_Web" name="AirPump_Web::AirPump_Web">
+<area shape="rect" id="Node000001" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="5,24,215,51"/>
+<area shape="rect" id="Node000002" href="$classAirPump.html#aedf30b103454afa9821cb0ec73a7fee2" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="302,76,441,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,49,289,72,284,73,183,55"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#a1f240af5ca16ce9ff2195eadebb0e2a8" title="Only child classes can construct it." alt="" coords="536,24,683,51"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="182,20,262,9,371,3,480,9,536,20,530,20,480,15,371,8,263,15,184,25"/>
+<area shape="rect" id="Node000007" href="$classCommon__Web.html#a01b0113c6e18ba13fa5fdf9e4b031b09" title="Constructor, only child classes can construct it." alt="" coords="263,24,480,51"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="215,35,250,37,244,38,215,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,72,525,55,530,55,439,78"/>
+<area shape="rect" id="Node000006" href="$classAirPump.html#a1ddf4b37cff43430563de75c2c50b9cf" title="Sets the relay according to State." alt="" coords="528,76,691,103"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="441,87,515,89,509,89,441,92"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="739,24,839,51"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="684,35,726,37,721,38,684,40"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="887,24,979,51"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="839,35,874,37,868,37,839,40"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="480,35,523,37,518,38,481,40"/>
+</map>

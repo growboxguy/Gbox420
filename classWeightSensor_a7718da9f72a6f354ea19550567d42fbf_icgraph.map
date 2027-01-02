@@ -1,0 +1,5 @@
+<map id="WeightSensor::calibrate" name="WeightSensor::calibrate">
+<area shape="rect" id="Node000001" title="Calibrates the scale using KnownWeight." alt="" coords="218,14,393,42"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#af44fe04664dd68051a0c09000ddffac2" title="Runs the requested tare / calibration, then takes a new reading." alt="" coords="5,5,170,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,28,170,30,170,25,205,27"/>
+</map>

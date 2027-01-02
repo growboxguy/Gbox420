@@ -1,0 +1,28 @@
+<map id="Sound_Web::commandEvent" name="Sound_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Handles the commands of the buzzer." alt="" coords="5,84,212,112"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="261,5,425,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,81,259,43,285,37,280,40,261,48,152,86"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="264,57,422,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,84,250,81,245,83,213,89"/>
+<area shape="rect" id="Node000006" href="$classSound.html#a6917e650a721b0e7fc6d998edf6a3cf7" title="Enables or disables the sounds, queues the matching sound flag and logs the change." alt="" coords="260,109,426,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="212,106,247,112,241,113,213,112"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#ad59e718ae584720d74cd17c7259c8ccb" title="Text to boolean." alt="" coords="311,161,374,189"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="152,109,261,146,299,160,294,161,259,151,152,115"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="513,57,612,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,69,500,71,495,72,423,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="731,57,824,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="612,69,719,71,713,72,613,74"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="404,106,500,86,495,87,405,111"/>
+<area shape="rect" id="Node000007" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="488,109,637,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="426,121,475,123,470,124,427,126"/>
+<area shape="rect" id="Node000008" href="$classSound.html#a57ec4abf6dddac078b9d2d4f58567ae8" title="Queues the on or off sound." alt="" coords="476,161,650,189"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="405,135,489,157,483,157,404,140"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a48935dcf40d74fb4c8a7d5610e68e654" title="Converts a boolean to an enabled/disabled label." alt="" coords="474,213,651,241"/>
+<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="401,135,427,148,443,161,452,174,461,186,475,198,488,207,483,206,473,203,457,190,448,177,439,164,425,152,400,140"/>
+<area shape="rect" id="Node000009" href="$classSound.html#a53aa4bec2fd464c5149ca30b29b35ac1" title="Queues the falling two tone beep." alt="" coords="699,109,856,137"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="623,158,700,142,705,141,624,163"/>
+<area shape="rect" id="Node000010" href="$classSound.html#a038f9173934d27db8004ded6db667df6" title="Queues the rising two tone beep." alt="" coords="700,161,855,189"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="650,173,687,175,682,175,650,178"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="743,213,812,241"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="651,225,730,227,725,227,652,230"/>
+</map>

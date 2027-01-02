@@ -1,0 +1,7 @@
+<map id="PHSensor::getPH" name="PHSensor::getPH">
+<area shape="rect" id="Node000001" title="Latest pH." alt="" coords="389,5,519,33"/>
+<area shape="rect" id="Node000002" href="$classPHSensor.html#afa1a5158732cd57ffb41ae089bf8850f" title="Latest pH as text." alt="" coords="184,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="371,19,341,22,341,17,376,19"/>
+<area shape="rect" id="Node000003" href="$classPHSensor.html#adb3d3fb06f6b538115490dd6584501ad" title="Log the pH in JSON format." alt="" coords="5,5,136,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,19,136,22,136,17,171,19"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/Sound.h" name="Gbox420_Nano_Reservoir/src/Components/Sound.h">
+<area shape="rect" id="Node000001" title="Sound feedback using a piezo buzzer." alt="" coords="389,5,578,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8cpp.html" title="Implementation of the Module class, documented in 420Module.h." alt="" coords="5,98,239,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,56,209,100,208,95,384,52"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Reservoir_2src_2Components_2Sound_8cpp.html" title="Implementation of the Sound class, documented in Sound.h." alt="" coords="263,98,464,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="445,58,393,100,391,95,440,61"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="488,98,722,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="525,57,578,98,573,97,523,62"/>
+<area shape="rect" id="Node000006" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="637,191,882,235"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="593,32,632,40,670,52,705,71,736,96,751,118,759,143,763,192,759,189,754,144,746,121,732,100,702,75,668,57,630,45,593,37"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8cpp.html" title="Implementation of the WeightSensor class, documented in WeightSensor.h." alt="" coords="364,191,613,235"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="568,151,517,193,515,188,563,153"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="656,148,725,191,720,190,654,153"/>
+</map>

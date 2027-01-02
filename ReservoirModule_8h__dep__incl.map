@@ -1,0 +1,7 @@
+<map id="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.h" name="Gbox420_Nano_Reservoir/src/Modules/ReservoirModule.h">
+<area shape="rect" id="Node000001" title="Module for monitoring a nutrient reservoir." alt="" coords="126,5,355,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_8ino.html" title="Reservoir module for Nano." alt="" coords="5,98,222,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,58,145,100,142,95,195,60"/>
+<area shape="rect" id="Node000003" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="246,98,490,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,57,340,98,335,97,282,62"/>
+</map>

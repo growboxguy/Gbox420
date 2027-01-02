@@ -1,0 +1,49 @@
+<map id="Gbox420_Nano_Hempy/src/Components/HempyBucket.cpp" name="Gbox420_Nano_Hempy/src/Components/HempyBucket.cpp">
+<area shape="rect" id="Node000001" title="Implementation of the HempyBucket class, documented in HempyBucket.h." alt="" coords="175,5,428,50"/>
+<area shape="rect" id="Node000002" href="$HempyBucket_8h.html" title="Hempy bucket watering logic." alt="" coords="239,98,364,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="302,48,304,83,299,82,301,53"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Hempy_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="288,401,405,428"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,122,181,140,154,155,131,175,115,199,109,222,110,247,117,276,131,319,142,334,160,351,186,368,215,382,275,401,271,403,213,387,184,373,157,355,138,338,127,321,112,278,105,247,103,221,110,197,127,172,151,151,179,135,240,118"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Nano__Hempy_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="249,325,354,353"/>
+<area shape="poly" id="edge15_Node000002_Node000010" title=" " alt="" coords="303,124,304,310,299,309,300,128"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Hempy_2src_2Components_2Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="339,249,413,277"/>
+<area shape="poly" id="edge17_Node000002_Node000011" title=" " alt="" coords="308,123,365,235,360,235,307,128"/>
+<area shape="rect" id="Node000012" href="$Gbox420__Nano__Hempy_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="142,174,263,201"/>
+<area shape="poly" id="edge20_Node000002_Node000012" title=" " alt="" coords="282,128,234,166,230,163,285,124"/>
+<area shape="rect" id="Node000014" href="$WaterPump_8h.html" title="Diaphragm water pump controller." alt="" coords="396,174,505,201"/>
+<area shape="poly" id="edge25_Node000002_Node000014" title=" " alt="" coords="328,124,413,166,408,167,328,129"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="272,628,355,655"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,426,446,451,506,487,530,508,545,531,548,556,537,581,510,600,468,615,371,635,370,630,466,610,508,595,533,578,543,555,540,533,526,511,503,491,443,456,385,432"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="304,552,389,580"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="349,427,349,537,344,535,345,430"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Nano__Hempy_2Settings_8h.html" title="Default Settings for each component within the Hempy module." alt="" coords="413,552,523,580"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="358,426,450,540,445,540,356,431"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Nano__Hempy_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="5,552,123,580"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="303,430,251,452,192,479,139,511,94,544,90,540,136,507,189,474,249,447,307,428"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Hempy_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="203,476,298,504"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="332,427,281,469,278,465,327,430"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="443,580,355,623,354,618,438,581"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="109,578,259,622,255,626,108,583"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="231,503,211,521,193,539,184,559,184,569,188,578,201,595,219,608,260,628,254,628,216,612,198,599,183,581,178,570,179,558,189,536,207,517,227,506"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="268,502,320,542,315,542,267,507"/>
+<area shape="poly" id="edge14_Node000008_Node000006" title=" " alt="" coords="290,502,418,546,412,547,289,507"/>
+<area shape="poly" id="edge13_Node000008_Node000007" title=" " alt="" coords="216,507,112,549,110,544,219,502"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="198,552,280,580"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="250,502,246,538,241,535,247,507"/>
+<area shape="poly" id="edge16_Node000010_Node000003" title=" " alt="" coords="310,351,333,387,328,387,309,356"/>
+<area shape="poly" id="edge18_Node000011_Node000003" title=" " alt="" coords="377,275,369,353,359,388,355,385,364,352,374,279"/>
+<area shape="poly" id="edge19_Node000011_Node000010" title=" " alt="" coords="361,279,327,316,324,312,365,276"/>
+<area shape="poly" id="edge22_Node000012_Node000003" title=" " alt="" coords="174,204,155,218,135,236,124,255,123,265,126,276,140,297,157,317,198,350,243,375,288,394,283,396,241,380,195,354,154,321,136,301,122,278,118,266,119,254,131,232,152,214,178,200"/>
+<area shape="poly" id="edge23_Node000012_Node000010" title=" " alt="" coords="212,199,287,311,282,312,211,204"/>
+<area shape="poly" id="edge24_Node000012_Node000011" title=" " alt="" coords="233,199,334,242,329,244,234,205"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="136,249,213,277"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="199,199,188,236,183,234,197,204"/>
+<area shape="poly" id="edge26_Node000014_Node000003" title=" " alt="" coords="454,199,459,236,453,278,438,312,417,343,374,392,371,388,413,339,433,309,448,276,454,236,452,204"/>
+<area shape="poly" id="edge27_Node000014_Node000010" title=" " alt="" coords="451,199,447,239,439,260,427,279,399,304,366,321,363,317,396,299,423,275,434,257,442,237,449,204"/>
+<area shape="poly" id="edge28_Node000014_Node000011" title=" " alt="" coords="435,204,402,240,398,236,439,200"/>
+<area shape="rect" id="Node000015" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch__PWM_8h.html" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="539,249,656,277"/>
+<area shape="poly" id="edge29_Node000014_Node000015" title=" " alt="" coords="477,199,561,242,555,243,477,205"/>
+<area shape="rect" id="Node000016" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch_8h.html" title="Electronic switch like a Relay or MOSFET." alt="" coords="548,325,625,353"/>
+<area shape="poly" id="edge30_Node000015_Node000016" title=" " alt="" coords="597,275,593,311,588,308,594,280"/>
+<area shape="poly" id="edge31_Node000016_Node000003" title=" " alt="" coords="546,353,405,398,403,393,550,351"/>
+</map>

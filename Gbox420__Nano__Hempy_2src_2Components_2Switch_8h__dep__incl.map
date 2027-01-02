@@ -1,0 +1,20 @@
+<map id="Gbox420_Nano_Hempy/src/Components/Switch.h" name="Gbox420_Nano_Hempy/src/Components/Switch.h">
+<area shape="rect" id="Node000001" title="Electronic switch like a Relay or MOSFET." alt="" coords="133,5,322,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch_8cpp.html" title="Implementation of the Switch class, documented in Switch.h." alt="" coords="5,98,210,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,62,138,99,134,96,188,57"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch__PWM_8h.html" title="PWM&#45;controlled electronic switch like a MOSFET transistor." alt="" coords="234,98,464,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="268,56,322,97,317,98,268,62"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Hempy_2src_2Components_2Switch__PWM_8cpp.html" title="Implementation of the Switch_PWM class, documented in Switch_PWM.h." alt="" coords="148,191,326,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="311,155,273,192,269,188,315,151"/>
+<area shape="rect" id="Node000005" href="$WaterPump_8h.html" title="Diaphragm water pump controller." alt="" coords="350,199,572,244"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="385,150,439,199,434,199,384,156"/>
+<area shape="rect" id="Node000006" href="$HempyBucket_8h.html" title="Hempy bucket watering logic." alt="" coords="186,300,424,345"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="416,251,340,302,338,297,411,254"/>
+<area shape="rect" id="Node000008" href="$HempyModule_8cpp.html" title="Implementation of the HempyModule class, documented in HempyModule.h." alt="" coords="346,393,576,438"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="463,258,463,394,458,392,459,261"/>
+<area shape="rect" id="Node000009" href="$WaterPump_8cpp.html" title="Implementation of the WaterPump class, documented in WaterPump.h." alt="" coords="499,300,735,345"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="508,250,585,300,580,300,507,255"/>
+<area shape="rect" id="Node000007" href="$HempyBucket_8cpp.html" title="Implementation of the HempyBucket class, documented in HempyBucket.h." alt="" coords="69,393,322,438"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="270,354,223,395,220,390,265,356"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="356,350,426,393,421,392,354,355"/>
+</map>

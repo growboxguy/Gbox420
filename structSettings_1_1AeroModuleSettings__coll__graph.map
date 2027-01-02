@@ -1,0 +1,9 @@
+<map id="Settings::AeroModuleSettings" name="Settings::AeroModuleSettings">
+<area shape="rect" id="Node000001" title="Default settings of the Aeroponics module (sent to the module wirelessly)." alt="" coords="57,218,260,290"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,45,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="23,75,30,134,38,165,52,192,65,207,59,208,48,195,33,167,24,135,22,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="127,5,190,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,76,161,201,156,200,156,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="273,5,329,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="304,75,299,136,290,167,274,195,261,209,258,205,270,192,285,165,294,135,301,79"/>
+</map>

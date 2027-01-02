@@ -1,0 +1,7 @@
+<map id="toText_percentage" name="toText_percentage">
+<area shape="rect" id="Node000001" title="Converts a float to a percentage." alt="" coords="480,5,621,33"/>
+<area shape="rect" id="Node000002" href="$classSwitch__PWM.html#a18bd1ec7d12bb825f62231a3dfbdae3c" title="Text representation of the duty cycle." alt="" coords="205,5,432,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="462,19,433,22,433,17,467,19"/>
+<area shape="rect" id="Node000003" href="$classSwitch__PWM.html#a8ad39a5e6059212b3c4596d78c6d5825" title="Logs the duty cycle in JSON format." alt="" coords="5,5,157,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,19,157,22,157,17,191,19"/>
+</map>

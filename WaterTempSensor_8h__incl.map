@@ -1,0 +1,30 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/WaterTempSensor.h" name="Gbox420_Nano_Reservoir/src/Components/WaterTempSensor.h">
+<area shape="rect" id="Node000001" title="Waterproof temperature sensor (DS18B20)." alt="" coords="123,5,385,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,95,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,53,99,94,95,90,201,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="118,98,275,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,53,217,86,212,84,240,48"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Common_8h.html" title="Abstract base class of every component and module." alt="" coords="300,174,416,201"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,48,344,160,338,161,267,53"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="351,98,456,126"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="293,48,369,90,364,91,294,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="190,401,273,428"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="300,203,255,221,202,246,153,281,132,302,115,326,111,337,111,347,124,366,147,381,178,397,172,397,145,386,120,369,106,349,106,336,110,324,128,299,150,277,199,242,253,216,305,201"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="557,325,642,353"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="380,199,568,316,563,318,378,204"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Nano__Reservoir_2Settings_8h.html" title="Default settings for each component within the Reservoir module, loaded when the Arduino starts." alt="" coords="423,325,533,353"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="373,199,420,248,465,312,459,311,416,251,371,204"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Reservoir_2SerialLog_8h.html" title="Logging to the Arduino Serial output." alt="" coords="125,325,242,353"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="346,201,212,317,208,313,341,202"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Nano__Reservoir_2src_2Helpers_8h.html" title="Set of common functions any class can use." alt="" coords="310,249,406,277"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="359,200,360,235,356,232,357,204"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="437,353,288,399,287,394,431,353"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="193,351,217,388,212,387,191,356"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="349,276,307,327,253,391,250,387,303,323,344,279"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="401,275,544,320,539,320,401,280"/>
+<area shape="poly" id="edge15_Node000009_Node000007" title=" " alt="" coords="380,275,447,317,441,317,379,280"/>
+<area shape="poly" id="edge14_Node000009_Node000008" title=" " alt="" coords="324,279,229,321,227,316,329,276"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="317,325,399,353"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="360,275,360,311,356,308,356,280"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="397,124,376,162,372,159,393,128"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="Module::setDebug" name="Module::setDebug">
+<area shape="rect" id="Node000001" title="Changes the Debug setting, plays an on/off sound when it changed." alt="" coords="554,88,693,116"/>
+<area shape="rect" id="Node000002" href="$classAeroModule.html#abccf9c5e1cd968004cafd7d8efe2ec43" title="Processes a command received from the Main module." alt="" coords="273,5,498,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="581,80,505,48,463,36,463,31,507,43,586,80"/>
+<area shape="rect" id="Node000003" href="$classHempyModule.html#ae76db12a22770b12cb7ff1aa579e0a27" title="Processes a command received from the Main module." alt="" coords="265,57,506,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="536,91,498,88,498,83,541,91"/>
+<area shape="rect" id="Node000004" href="$classReservoirModule.html#acb4372e3a979154538b63434bb252bfe" title="Processes a command received from the Main module." alt="" coords="291,109,480,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="536,113,481,122,480,117,541,112"/>
+<area shape="rect" id="Node000005" href="$classModule__Web.html#a7b86a1b5924a5c7c3e051a0290456943" title="Changes the Debug setting, plays a sound and logs the change." alt="" coords="298,177,472,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="591,123,551,149,507,168,471,179,470,174,505,163,548,144,586,125"/>
+<area shape="rect" id="Node000006" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,177,217,205"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="280,191,217,194,217,189,285,191"/>
+</map>

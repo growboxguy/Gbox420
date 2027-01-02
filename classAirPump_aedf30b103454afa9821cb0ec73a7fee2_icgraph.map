@@ -1,0 +1,5 @@
+<map id="AirPump::AirPump" name="AirPump::AirPump">
+<area shape="rect" id="Node000001" title="Constructor: sets the relay pin and subscribes to the report and one minute refresh queues." alt="" coords="263,5,402,33"/>
+<area shape="rect" id="Node000002" href="$classAirPump__Web.html#a1f13fdecaac22c336c7eed98ef8d1488" title="Constructor: creates the AirPump and subscribes to the command queue of the module." alt="" coords="5,5,215,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,19,215,22,215,17,250,19"/>
+</map>

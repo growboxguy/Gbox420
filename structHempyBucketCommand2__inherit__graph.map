@@ -1,0 +1,6 @@
+<map id="HempyBucketCommand2" name="HempyBucketCommand2">
+<area shape="rect" id="Node000001" title="Second command package of a bucket: watering targets." alt="" coords="5,148,208,332"/>
+<area shape="rect" id="Node000002" href="$structHempyCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,5,208,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,112,100,149,95,148,98,117"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="116,112,118,149,113,148,115,117"/>
+</map>

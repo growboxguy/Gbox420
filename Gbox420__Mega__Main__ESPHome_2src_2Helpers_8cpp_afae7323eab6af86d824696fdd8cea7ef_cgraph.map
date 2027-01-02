@@ -1,0 +1,5 @@
+<map id="toText_hempyState" name="toText_hempyState">
+<area shape="rect" id="Node000001" title="Converts a Hempy bucket state to text." alt="" coords="5,5,153,33"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="201,5,270,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,17,188,19,182,19,153,22"/>
+</map>

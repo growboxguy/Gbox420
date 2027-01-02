@@ -1,0 +1,12 @@
+<map id="HempyModule_Web::updateCommands" name="HempyModule_Web::updateCommands">
+<area shape="rect" id="Node000001" title="Updates the content of the commands sent to the module: time, logging settings, stored settings of bo..." alt="" coords="626,56,904,84"/>
+<area shape="rect" id="Node000002" href="$classHempyModule__Web.html#afd07d50ec4c74901b51bf1be986aee31" title="Constructor: loads the stored settings, sets the wireless address and subscribes to the report,..." alt="" coords="289,5,578,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="652,53,529,36,529,31,658,53"/>
+<area shape="rect" id="Node000003" href="$classHempyModule__Web.html#abb955f5ed579471137f20e7f758434d0" title="Starts a message exchange if one was requested." alt="" coords="5,56,241,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="610,72,241,72,241,67,611,67"/>
+<area shape="rect" id="Node000004" href="$classHempyModule__Web.html#ae2ae3ac97bfef80530c5d4e99d6ee73e" title="Exchanges all messages with the Hempy module. Stops early when the module does not acknowledge a mess..." alt="" coords="306,107,561,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="658,86,529,109,528,103,652,87"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="327,104,212,87,212,82,332,103"/>
+<area shape="rect" id="Node000005" href="$classHempyModule__Web.html#a2051a850e87fd15d3c2cedb04c72af16" title="Starts a message exchange with the module." alt="" coords="20,108,226,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="288,125,226,129,226,124,293,125"/>
+</map>

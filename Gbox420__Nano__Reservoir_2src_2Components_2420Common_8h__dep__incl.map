@@ -1,0 +1,49 @@
+<map id="Gbox420_Nano_Reservoir/src/Components/420Common.h" name="Gbox420_Nano_Reservoir/src/Components/420Common.h">
+<area shape="rect" id="Node000001" title="Abstract base class of every component and module." alt="" coords="763,5,993,50"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Common_8cpp.html" title="Implementation of the Common base class, documented in 420Common.h." alt="" coords="189,98,434,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="746,51,435,102,433,97,750,48"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8h.html" title="Common parent class of all modules." alt="" coords="842,98,1060,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="906,60,937,98,931,97,904,65"/>
+<area shape="rect" id="Node000005" href="$PHSensor_8h.html" title="pH sensor with an analog output" alt="" coords="824,191,1031,235"/>
+<area shape="poly" id="edge25_Node000001_Node000005" title=" " alt="" coords="850,61,839,82,830,102,827,122,832,141,854,168,882,191,877,190,850,172,828,144,822,122,825,100,834,80,846,64"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Nano__Reservoir_2src_2Components_2Sound_8h.html" title="Sound feedback using a piezo buzzer." alt="" coords="559,191,749,235"/>
+<area shape="poly" id="edge26_Node000001_Node000008" title=" " alt="" coords="843,58,682,192,679,188,838,61"/>
+<area shape="rect" id="Node000010" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8h.html" title="Weight sensor: load cell with an HX711 amplifier." alt="" coords="13,283,247,328"/>
+<area shape="poly" id="edge29_Node000001_Node000010" title=" " alt="" coords="806,58,189,285,187,280,804,53"/>
+<area shape="rect" id="Node000012" href="$TDSSensor_8h.html" title="TDS (total dissolved solids) sensor with an analog output." alt="" coords="1745,283,1960,328"/>
+<area shape="poly" id="edge27_Node000001_Node000012" title=" " alt="" coords="1008,40,1147,59,1312,89,1490,131,1578,158,1663,188,1709,209,1754,234,1826,284,1821,282,1751,238,1707,214,1661,193,1576,163,1488,137,1311,94,1146,64,1008,45"/>
+<area shape="rect" id="Node000014" href="$WaterTempSensor_8h.html" title="Waterproof temperature sensor (DS18B20)." alt="" coords="1308,191,1570,235"/>
+<area shape="poly" id="edge28_Node000001_Node000014" title=" " alt="" coords="971,52,1116,95,1384,190,1378,190,1115,101,971,57"/>
+<area shape="rect" id="Node000016" href="$ReservoirModule_8h.html" title="Module for monitoring a nutrient reservoir." alt="" coords="1055,191,1285,235"/>
+<area shape="poly" id="edge30_Node000001_Node000016" title=" " alt="" coords="984,53,1031,71,1074,96,1101,117,1124,142,1159,191,1154,189,1120,146,1097,121,1071,100,1028,76,984,58"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Nano__Reservoir_2src_2Components_2420Module_8cpp.html" title="Implementation of the Module class, documented in 420Module.h." alt="" coords="548,283,781,328"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="888,149,813,193,787,214,762,237,698,285,695,280,759,233,784,210,810,188,883,151"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="944,156,935,192,931,189,940,159"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="863,148,726,193,724,188,869,147"/>
+<area shape="poly" id="edge21_Node000003_Node000010" title=" " alt="" coords="824,128,761,137,690,150,618,168,548,193,532,203,521,215,509,227,491,238,397,260,248,287,247,282,396,255,489,233,506,222,517,211,528,199,546,188,616,163,689,144,760,132,829,127"/>
+<area shape="poly" id="edge14_Node000003_Node000012" title=" " alt="" coords="1076,122,1185,128,1313,140,1449,160,1583,188,1647,208,1710,233,1814,283,1809,282,1708,238,1646,213,1581,193,1448,165,1312,146,1185,134,1076,127"/>
+<area shape="poly" id="edge17_Node000003_Node000014" title=" " alt="" coords="1076,142,1325,190,1319,190,1076,147"/>
+<area shape="poly" id="edge22_Node000003_Node000016" title=" " alt="" coords="1018,146,1120,190,1115,190,1017,152"/>
+<area shape="rect" id="Node000006" href="$PHSensor_8cpp.html" title="Implementation of the PHSensor class, documented in PHSensor.h." alt="" coords="806,283,1028,328"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="925,249,921,285,917,281,921,252"/>
+<area shape="rect" id="Node000007" href="$ReservoirModule_8cpp.html" title="Implementation of the ReservoirModule class, documented in ReservoirModule.h." alt="" coords="1088,376,1332,421"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="979,241,1041,281,1066,304,1092,326,1170,376,1165,375,1088,330,1063,308,1038,285,978,246"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="660,248,664,285,660,282,657,253"/>
+<area shape="poly" id="edge13_Node000008_Node000007" title=" " alt="" coords="581,242,557,263,539,285,531,307,532,316,538,326,564,340,613,351,757,370,929,383,1090,393,1085,393,928,388,756,376,612,357,562,344,535,330,527,318,525,306,534,282,553,259,577,244"/>
+<area shape="rect" id="Node000009" href="$Gbox420__Nano__Reservoir_2src_2Components_2Sound_8cpp.html" title="Implementation of the Sound class, documented in Sound.h." alt="" coords="271,283,472,328"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="574,240,440,285,438,280,569,241"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="541,235,541,238,248,287,247,282,540,233,547,234"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="263,326,495,349,722,367,1090,391,1085,392,721,373,494,355,263,331"/>
+<area shape="rect" id="Node000011" href="$Gbox420__Nano__Reservoir_2src_2Components_2WeightSensor_8cpp.html" title="Implementation of the WeightSensor class, documented in WeightSensor.h." alt="" coords="5,376,255,421"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="132,342,132,377,128,375,128,346"/>
+<area shape="poly" id="edge16_Node000012_Node000007" title=" " alt="" coords="1733,328,1333,385,1332,380,1727,329"/>
+<area shape="rect" id="Node000013" href="$TDSSensor_8cpp.html" title="Implementation of the TDSSensor class, documented in TDSSensor.h." alt="" coords="1738,376,1968,421"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1855,342,1855,378,1851,374,1851,345"/>
+<area shape="poly" id="edge20_Node000014_Node000007" title=" " alt="" coords="1422,247,1392,291,1354,330,1314,357,1271,378,1269,373,1311,353,1351,326,1388,287,1417,250"/>
+<area shape="poly" id="edge18_Node000014_Node000012" title=" " alt="" coords="1553,236,1756,283,1751,283,1553,242"/>
+<area shape="rect" id="Node000015" href="$WaterTempSensor_8cpp.html" title="Implementation of the WaterTempSensor class, documented in WaterTempSensor.h." alt="" coords="1443,283,1721,328"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="1487,241,1551,283,1545,282,1486,247"/>
+<area shape="poly" id="edge24_Node000016_Node000007" title=" " alt="" coords="1282,240,1310,258,1332,282,1340,305,1332,329,1307,358,1275,378,1273,373,1304,354,1328,327,1335,305,1328,285,1307,262,1281,245"/>
+<area shape="rect" id="Node000017" href="$Gbox420__Nano__Reservoir_8ino.html" title="Reservoir module for Nano." alt="" coords="1102,283,1318,328"/>
+<area shape="poly" id="edge23_Node000016_Node000017" title=" " alt="" coords="1187,247,1203,284,1198,282,1184,252"/>
+</map>

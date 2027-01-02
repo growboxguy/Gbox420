@@ -1,0 +1,15 @@
+<map id="Common::refresh_Sec" name="Common::refresh_Sec">
+<area shape="rect" id="Node000001" title="Called every second." alt="" coords="708,88,873,116"/>
+<area shape="rect" id="Node000002" href="$classModule.html#aa5dcae35bb06a8147b532662c5b8ad76" title="Calls refresh_Sec() on every subscribed component." alt="" coords="532,88,660,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="690,102,661,104,661,99,695,102"/>
+<area shape="rect" id="Node000003" href="$classAeroModule.html#a156dea07441e5e093615e225a02e678e" title="Constructor: creates the components and subscribes to the one and five second refresh queues." alt="" coords="282,5,467,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="555,80,483,48,445,36,445,31,485,43,560,80"/>
+<area shape="rect" id="Node000004" href="$classHempyModule.html#afff54b8d2a7445ed665341cac521e759" title="Constructor: creates the components, loads the stored settings and subscribes to the one and five sec..." alt="" coords="265,57,484,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="514,91,479,88,479,83,519,91"/>
+<area shape="rect" id="Node000005" href="$classReservoirModule.html#ab8bca3ce3768c3d800d21806d76d3aeb" title="Constructor: creates the components and subscribes this module to the one and five second refresh que..." alt="" coords="274,109,475,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="514,113,476,120,475,115,519,112"/>
+<area shape="rect" id="Node000006" href="$classMainModule.html#a2854b076b632e6e26a6ea3258d3ecd8a" title="Refreshes all components and sends their status to the Serial output." alt="" coords="301,177,448,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="564,124,526,148,485,168,449,180,448,175,483,163,524,144,559,125"/>
+<area shape="rect" id="Node000007" href="$classMainModule.html#a68d6e68702023cd48811586d26f572fe" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,177,217,205"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="283,191,217,194,217,189,288,191"/>
+</map>

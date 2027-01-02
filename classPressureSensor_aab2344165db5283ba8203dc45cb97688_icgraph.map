@@ -1,0 +1,7 @@
+<map id="PressureSensor::readPressure" name="PressureSensor::readPressure">
+<area shape="rect" id="Node000001" title="Takes a reading from the sensor." alt="" coords="239,48,453,76"/>
+<area shape="rect" id="Node000002" href="$classPressureSensor.html#a4eb0a9c44b5ebf1a1d932b8975e43b4b" title="Constructor: starts the moving average, takes a first reading and subscribes to the report and five s..." alt="" coords="5,5,191,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,46,191,43,191,38,230,45"/>
+<area shape="rect" id="Node000003" href="$classPressureSensor.html#acab130dcab52e15ac9a603050f42873c" title="Takes a new reading." alt="" coords="10,75,186,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,79,187,87,186,82,230,78"/>
+</map>

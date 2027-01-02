@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$structAeroCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="5,136,176,164"/>
+<area shape="rect" id="Node000001" href="$structAeroCommand__P1.html" title="First command package of the aeroponics controller: spray schedule and pressure limits (sequence ID: ..." alt="" coords="236,5,378,33"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="116,123,163,83,222,43,254,32,250,35,225,48,166,87,119,127"/>
+<area shape="rect" id="Node000002" href="$structAeroCommand__P2.html" title="Second command package of the aeroponics controller: pump control (sequence ID: AeroCommand2)." alt="" coords="236,57,378,85"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="140,127,223,95,262,84,257,87,225,100,142,132"/>
+<area shape="rect" id="Node000003" href="$structAeroModuleCommand.html" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1)." alt="" coords="224,109,390,137"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="190,135,225,132,221,135,192,140"/>
+<area shape="rect" id="Node000004" href="$structAeroModuleResponse.html" title="Module&#45;level response (sequence ID: AeroModuleResponse1)." alt="" coords="226,161,388,189"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="191,159,228,165,223,166,192,164"/>
+<area shape="rect" id="Node000005" href="$structAeroResponse__P1.html" title="First response package of the aeroponics controller: confirmations and sensor readings (sequence ID: ..." alt="" coords="238,213,376,241"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="142,167,225,198,263,213,257,213,223,203,142,173"/>
+<area shape="rect" id="Node000006" href="$structAeroResponse__P2.html" title="Second response package of the aeroponics controller: confirmations (sequence ID: AeroResponse2)." alt="" coords="238,265,376,293"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="118,172,167,212,225,250,255,265,249,265,222,255,163,216,117,177"/>
+</map>

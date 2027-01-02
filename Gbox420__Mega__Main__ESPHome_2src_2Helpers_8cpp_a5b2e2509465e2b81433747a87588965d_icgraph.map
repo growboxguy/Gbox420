@@ -1,0 +1,7 @@
+<map id="toText_time" name="toText_time">
+<area shape="rect" id="Node000001" title="Time to text in hh:mm format." alt="" coords="222,32,320,60"/>
+<area shape="rect" id="Node000002" href="$classLights.html#afa7da12d1c3c6646a547220f34c90bd3" title="Gets the timer OFF time as text." alt="" coords="5,5,174,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,37,174,34,174,29,209,36"/>
+<area shape="rect" id="Node000003" href="$classLights.html#a5e2894e6935173e46c8d70f4bc7d36ed" title="Gets the timer ON time as text." alt="" coords="6,57,173,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,55,174,62,173,57,209,54"/>
+</map>

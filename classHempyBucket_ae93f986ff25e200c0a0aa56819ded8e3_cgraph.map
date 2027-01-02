@@ -1,0 +1,50 @@
+<map id="HempyBucket::report" name="HempyBucket::report">
+<area shape="rect" id="Node000001" title="Log the state, weights and settings in JSON format." alt="" coords="5,268,165,296"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a759e15293b261d6921ca4dd6280b6eb5" title="Appends a JSON key&#45;value pair to LongMessage." alt="" coords="283,5,384,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,267,100,223,123,162,160,98,184,69,211,44,238,29,270,21,266,25,240,34,214,48,187,72,164,101,128,164,105,224,92,268"/>
+<area shape="rect" id="Node000003" href="$classHempyBucket.html#a9c552f297934d56455fc51a1dd956f1a" title="Returns the drain target as text." alt="" coords="225,349,442,394"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,294,214,334,236,343,231,344,212,339,117,299"/>
+<area shape="rect" id="Node000007" href="$classHempyBucket.html#ae8cb8f09874695e3853e3d341537ec46" title="Returns the drain wait time as text." alt="" coords="231,418,436,463"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="97,293,145,348,178,378,214,404,226,411,221,412,211,408,174,382,141,351,97,299"/>
+<area shape="rect" id="Node000009" href="$classHempyBucket.html#ac015c472de49428c42274dac96099ec1" title="Returns the dry weight as text." alt="" coords="215,57,452,85"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="89,267,105,231,130,184,166,135,187,113,211,94,222,90,218,94,214,99,191,117,170,139,135,187,110,233,94,268"/>
+<area shape="rect" id="Node000010" href="$classHempyBucket.html#a7777c8404fdb1a943632eb618b2611be" title="Returns the evaporation target as text." alt="" coords="224,109,443,154"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="96,266,143,216,175,188,211,164,226,158,222,162,214,168,179,192,147,220,100,269"/>
+<area shape="rect" id="Node000011" href="$classHempyBucket.html#a5280d74ed1923c977015174e6589b0e6" title="Returns the maximum weight as text." alt="" coords="213,177,454,205"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="107,266,155,239,212,214,237,208,233,211,214,219,157,244,111,269"/>
+<area shape="rect" id="Node000012" href="$classHempyBucket.html#aeb28545519935678272ade94b87ff61c" title="Returns the current state as text." alt="" coords="232,487,434,514"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="91,294,109,332,134,381,169,431,190,454,214,473,222,480,217,479,211,477,187,458,165,434,129,383,104,334,91,299"/>
+<area shape="rect" id="Node000015" href="$classHempyBucket.html#a0b262e77cc6266065b6d672d27b05cf3" title="Returns the watering increment as text." alt="" coords="234,229,433,274"/>
+<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="164,270,220,264,216,267,166,274"/>
+<area shape="rect" id="Node000016" href="$classHempyBucket.html#acfa3b88cf7cec4fc713cadab285bd94e" title="Returns the wet weight as text." alt="" coords="214,297,452,325"/>
+<area shape="poly" id="edge26_Node000001_Node000016" title=" " alt="" coords="164,289,201,294,196,297,166,294"/>
+<area shape="rect" id="Node000017" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="284,539,383,566"/>
+<area shape="poly" id="edge29_Node000001_Node000017" title=" " alt="" coords="90,293,104,340,127,403,163,469,187,498,214,524,240,538,271,549,266,549,238,543,211,528,183,502,159,471,122,405,99,342,89,299"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="545,293,606,321"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="420,346,532,318,527,320,421,351"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" title="Converts a weight to text with a unit." alt="" coords="520,237,632,265"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="430,346,453,334,467,322,476,308,485,294,500,280,515,274,520,271,504,284,489,298,481,311,471,325,455,339,432,351"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="697,293,774,321"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="617,263,686,289,680,289,617,268"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="426,415,453,403,506,368,548,333,553,331,509,372,455,408,428,420"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3555226cface5a2ff6cdbfc23042cc7d" title="Converts seconds to text." alt="" coords="518,388,633,416"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="436,421,506,413,501,414,437,427"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="600,385,695,330,700,328,602,390"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="439,83,456,95,473,117,482,139,484,162,483,185,483,230,489,252,504,275,517,286,533,296,528,296,514,290,500,278,484,254,477,230,477,184,479,162,477,140,469,119,452,98,439,88"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="431,83,455,94,491,123,521,157,563,224,558,223,517,160,487,127,453,99,432,88"/>
+<area shape="poly" id="edge14_Node000010_Node000004" title=" " alt="" coords="437,151,456,164,468,178,476,192,481,220,487,247,493,261,504,275,533,295,528,295,500,278,488,264,482,249,476,221,471,194,464,181,452,168,437,157"/>
+<area shape="poly" id="edge15_Node000010_Node000005" title=" " alt="" coords="425,151,455,163,506,193,549,227,544,227,503,198,453,168,426,157"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="431,203,455,214,472,229,481,244,489,259,504,274,533,293,528,293,500,279,485,263,476,247,468,232,453,219,432,208"/>
+<area shape="poly" id="edge18_Node000011_Node000005" title=" " alt="" coords="406,203,455,214,515,232,510,233,453,219,407,208"/>
+<area shape="poly" id="edge20_Node000012_Node000004" title=" " alt="" coords="434,484,452,473,471,451,479,429,485,403,500,375,542,333,547,330,504,378,490,405,484,430,476,454,456,477,436,489"/>
+<area shape="rect" id="Node000013" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#afae7323eab6af86d824696fdd8cea7ef" title="Converts a Hempy bucket state to text." alt="" coords="502,487,649,514"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="435,498,489,500,484,501,435,503"/>
+<area shape="rect" id="Node000014" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="701,487,770,514"/>
+<area shape="poly" id="edge22_Node000013_Node000014" title=" " alt="" coords="649,498,688,500,682,501,650,503"/>
+<area shape="poly" id="edge24_Node000015_Node000004" title=" " alt="" coords="433,271,532,296,527,297,433,277"/>
+<area shape="poly" id="edge25_Node000015_Node000005" title=" " alt="" coords="433,249,507,250,502,252,434,254"/>
+<area shape="poly" id="edge27_Node000016_Node000004" title=" " alt="" coords="453,307,532,307,527,309,454,312"/>
+<area shape="poly" id="edge28_Node000016_Node000005" title=" " alt="" coords="406,294,453,283,515,269,510,271,455,288,408,299"/>
+<area shape="rect" id="Node000018" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="530,539,622,566"/>
+<area shape="poly" id="edge30_Node000017_Node000018" title=" " alt="" coords="383,550,517,552,512,553,383,555"/>
+</map>

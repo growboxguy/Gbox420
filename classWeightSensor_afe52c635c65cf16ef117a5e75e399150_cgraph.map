@@ -1,0 +1,17 @@
+<map id="WeightSensor::report" name="WeightSensor::report">
+<area shape="rect" id="Node000001" title="Logs the weight in JSON format." alt="" coords="5,111,163,138"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a8b15de3c6cf7b5ac0eecf1ac9fdd1490" title="Latest weight as text." alt="" coords="211,84,422,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,113,197,111,192,113,164,118"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="267,136,366,164"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="163,130,254,142,249,144,163,136"/>
+<area shape="rect" id="Node000003" href="$classWeightSensor.html#a00d85fab4422a569a3f475d0586af926" title="Returns the latest reading without reading the sensor." alt="" coords="470,5,654,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="357,81,469,43,498,37,493,39,471,48,359,86"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="532,57,593,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="422,84,519,76,513,77,423,89"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a664a11ed36bd0724e93c56a7072d6e93" title="Converts a weight to text with a unit." alt="" coords="506,109,618,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="423,106,493,116,488,116,423,111"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="702,109,779,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="618,121,690,123,684,123,619,126"/>
+<area shape="rect" id="Node000008" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="516,161,608,189"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="366,152,503,169,498,169,366,158"/>
+</map>

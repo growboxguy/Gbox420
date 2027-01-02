@@ -1,0 +1,15 @@
+<map id="Switch::report" name="Switch::report">
+<area shape="rect" id="Node000001" title="Log the state of the switch in JSON format." alt="" coords="5,84,117,112"/>
+<area shape="rect" id="Node000002" href="$classSwitch.html#a116cc3b37f403fca393fb564c7b69155" title="Text representation of the current state." alt="" coords="165,57,319,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,87,152,84,147,86,118,92"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="192,109,292,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="117,103,179,113,174,115,117,108"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="388,5,449,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,54,371,33,376,32,292,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a492a2ae3686677ea9d151e5a74579563" title="Converts a boolean to an on/off label." alt="" coords="367,57,470,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="319,69,354,71,349,71,320,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="518,57,588,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="471,69,505,71,500,71,471,74"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="372,109,465,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="292,121,360,123,355,123,292,126"/>
+</map>

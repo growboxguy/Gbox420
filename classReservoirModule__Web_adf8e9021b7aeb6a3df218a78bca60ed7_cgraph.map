@@ -1,0 +1,12 @@
+<map id="ReservoirModule_Web::commandEvent" name="ReservoirModule_Web::commandEvent">
+<area shape="rect" id="Node000001" title="Processes a command received from ESPHome or Home Assistant." alt="" coords="5,49,172,94"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html#abbf3471daf67c2e4287484c62732ed47" title="Checks if the command part found by isThisMine() matches a command name." alt="" coords="220,5,384,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,48,230,36,225,38,173,53"/>
+<area shape="rect" id="Node000003" href="$classCommon.html#acb2878b3487685fd31e32406ff2216d5" title="Checks if lookupName has the form Name_Command." alt="" coords="223,57,381,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,69,210,71,204,72,172,74"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="432,83,531,110"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="172,87,220,94,323,99,419,100,414,100,323,104,219,99,172,92"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="382,80,419,87,414,87,381,85"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="579,83,672,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="532,94,566,96,561,97,532,99"/>
+</map>

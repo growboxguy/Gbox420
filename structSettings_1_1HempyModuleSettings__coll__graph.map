@@ -1,0 +1,11 @@
+<map id="Settings::HempyModuleSettings" name="Settings::HempyModuleSettings">
+<area shape="rect" id="Node000001" title="Hempy module default settings (two buckets)." alt="" coords="205,508,424,580"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="36,5,76,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="43,80,24,159,15,210,9,266,9,324,17,380,35,434,64,482,82,496,112,508,190,527,185,529,110,513,80,501,60,486,30,436,12,382,4,324,4,266,10,210,19,158,44,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="197,5,261,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,75,219,170,213,289,215,403,222,449,233,483,241,496,235,495,228,485,217,451,210,404,208,289,214,169,224,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="372,5,428,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="402,75,403,169,401,287,391,403,383,450,373,485,366,497,363,493,368,483,378,449,386,402,395,287,398,169,399,80"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="531,5,570,78"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="561,75,579,158,585,210,587,266,584,324,574,382,554,436,523,486,506,503,486,517,441,535,440,530,483,512,503,499,519,482,549,434,569,380,579,323,582,266,580,210,574,159,559,80"/>
+</map>

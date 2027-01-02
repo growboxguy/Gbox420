@@ -1,0 +1,5 @@
+<map id="WeightSensor::tareRequest" name="WeightSensor::tareRequest">
+<area shape="rect" id="Node000001" title="Requests a tare at the next five&#45;second refresh." alt="" coords="5,5,203,33"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#a58ce2e56e958cc79810e8775c95aa031" title="Plays the on or off sound, if the module has a Sound component." alt="" coords="251,5,437,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,17,238,19,233,19,203,22"/>
+</map>

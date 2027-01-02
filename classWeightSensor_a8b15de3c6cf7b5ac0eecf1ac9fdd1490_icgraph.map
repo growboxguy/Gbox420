@@ -1,0 +1,5 @@
+<map id="WeightSensor::getWeightText" name="WeightSensor::getWeightText">
+<area shape="rect" id="Node000001" title="Latest weight as text." alt="" coords="211,5,422,33"/>
+<area shape="rect" id="Node000002" href="$classWeightSensor.html#afe52c635c65cf16ef117a5e75e399150" title="Logs the weight in JSON format." alt="" coords="5,5,163,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,19,163,22,163,17,198,19"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Fan::refresh_Minute" name="Fan::refresh_Minute">
+<area shape="rect" id="Node000001" title="Re&#45;applies the state to the relays." alt="" coords="5,5,155,33"/>
+<area shape="rect" id="Node000002" href="$classFan.html#a32c99a0575098a2600ea3c9f27013a98" title="Sets the relays according to State and HighSpeed." alt="" coords="203,5,355,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,17,190,19,184,19,155,22"/>
+</map>

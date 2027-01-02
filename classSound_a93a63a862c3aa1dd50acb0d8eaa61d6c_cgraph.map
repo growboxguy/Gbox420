@@ -1,0 +1,10 @@
+<map id="Sound::checkEvents" name="Sound::checkEvents">
+<area shape="rect" id="Node000001" title="Plays the queued sounds and clears the request flags." alt="" coords="5,32,157,60"/>
+<area shape="rect" id="Node000002" href="$classSound.html#ab1fb7a2e72d848ca335b4721cd8540b7" title="Plays the falling two tone beep." alt="" coords="205,5,333,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,32,192,30,187,31,158,38"/>
+<area shape="rect" id="Node000004" href="$classSound.html#ac26eda99f623e5a839d1c408d8a591d9" title="Plays the rising two tone beep." alt="" coords="205,57,332,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,53,193,60,187,61,157,59"/>
+<area shape="rect" id="Node000003" href="$classSound.html#a327488cc4f30a7c182cfd1b3fdc42283" title="Plays a tone with the piezo buzzer." alt="" coords="381,32,480,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,27,368,35,363,35,333,32"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="333,59,363,56,368,56,333,64"/>
+</map>

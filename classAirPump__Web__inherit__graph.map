@@ -1,0 +1,10 @@
+<map id="AirPump_Web" name="AirPump_Web">
+<area shape="rect" id="Node000001" title="AirPump controller &#45; remote commands from ESPHome." alt="" coords="85,1005,224,1100"/>
+<area shape="rect" id="Node000002" href="$classCommon__Web.html" title="Interface for components that respond to commands from ESPHome." alt="" coords="5,751,144,868"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,880,142,1005,137,1006,97,884"/>
+<area shape="rect" id="Node000003" href="$classCommon.html" title="Abstract base class of all components and modules (Lights, Fan, DHT sensor..)." alt="" coords="85,5,225,614"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,625,87,751,81,751,103,631"/>
+<area shape="rect" id="Node000004" href="$classAirPump.html" title="On/Off air pump controlled by a relay." alt="" coords="169,662,304,957"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="207,626,215,662,210,662,206,631"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,970,172,1007,168,1004,180,974"/>
+</map>

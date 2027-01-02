@@ -1,0 +1,15 @@
+<map id="WaterTempSensor::report" name="WaterTempSensor::report">
+<area shape="rect" id="Node000001" title="Log the temperature in JSON format." alt="" coords="5,84,191,112"/>
+<area shape="rect" id="Node000002" href="$classWaterTempSensor.html#a6a677b61b2c00852ac9439f57caeb866" title="Temperature as text." alt="" coords="239,57,468,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,85,226,84,220,85,192,91"/>
+<area shape="rect" id="Node000006" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="304,109,403,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="191,104,291,116,285,117,191,110"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="536,5,598,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,54,518,31,524,30,414,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a96fefc295e562f7f3bc6ebab918b0dba" title="Converts a temperature to text with a unit." alt="" coords="516,57,618,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="468,69,503,71,498,71,468,74"/>
+<area shape="rect" id="Node000005" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a3b58fc4e4d6dfb1648cf153c0fa329ab" title="Writes a float with two decimals and a unit into ShortMessage." alt="" coords="666,57,743,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="619,69,654,71,648,71,619,74"/>
+<area shape="rect" id="Node000007" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="521,109,613,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="404,121,508,123,503,123,404,126"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="WeightSensor::tare" name="WeightSensor::tare">
+<area shape="rect" id="Node000001" title="Tares the scale." alt="" coords="5,32,150,60"/>
+<area shape="rect" id="Node000002" href="$classCommon.html#aff984a5f8cc767c566587f4e50577f04" title="Returns &quot;Name text&quot;, or &quot;Name_text&quot; with UnderscoreSeparator." alt="" coords="198,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,33,185,31,180,32,151,39"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a144a94d1be393a07bb6ec696926e2153" title="Logs a text stored in Flash memory." alt="" coords="222,57,322,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,53,210,62,204,63,150,58"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2SerialLog_8cpp.html#a0dac09fb8661507e00cd04d74b4ad1ba" title="Prints the leading spaces of a log line." alt="" coords="394,57,486,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="322,69,381,71,376,71,322,74"/>
+</map>

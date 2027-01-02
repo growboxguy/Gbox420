@@ -1,0 +1,6 @@
+<map id="AeroModuleCommand" name="AeroModuleCommand">
+<area shape="rect" id="Node000001" title="Module&#45;level command: syncs the time and the logging settings (sequence ID: AeroModuleCommand1)." alt="" coords="5,148,196,399"/>
+<area shape="rect" id="Node000002" href="$structAeroCommonTemplate.html" title="Common header shared between Command and Response packages." alt="" coords="8,5,194,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,112,95,149,89,148,92,118"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="110,112,112,149,107,148,108,118"/>
+</map>

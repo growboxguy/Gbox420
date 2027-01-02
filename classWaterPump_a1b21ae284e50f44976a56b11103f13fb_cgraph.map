@@ -1,0 +1,9 @@
+<map id="WaterPump::getStateText" name="WaterPump::getStateText">
+<area shape="rect" id="Node000001" title="Returns the current pump state as text." alt="" coords="5,32,192,60"/>
+<area shape="rect" id="Node000002" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a5afb0ba6e0e358e9497c756de4e57d6d" title="Copies a flash stored text into ShortMessage." alt="" coords="297,5,358,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,32,285,24,279,25,192,38"/>
+<area shape="rect" id="Node000003" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a4e494d70f006864797c2fedc825c6969" title="Converts a water pump state to text." alt="" coords="240,57,416,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,53,227,60,221,60,192,59"/>
+<area shape="rect" id="Node000004" href="$Gbox420__Mega__Main__ESPHome_2src_2Helpers_8cpp.html#a78d747a8ed19e799aff6a20f8a3ed127" title="Copies a state name from Flash into its own buffer, leaving ShortMessage untouched." alt="" coords="464,57,533,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="416,69,451,71,446,71,416,74"/>
+</map>
