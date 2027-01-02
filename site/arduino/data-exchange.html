@@ -43,6 +43,31 @@
             </section>
 
             <section>
+                <h2 id="data-flow">Data flow: sensor to Home Assistant</h2>
+                <p>Every reading follows the same path:</p>
+                <ol>
+                    <li><strong>Sensor reads</strong> — A component (e.g. <code>DHTSensor</code>) reads the hardware and
+                        stores the value.</li>
+                    <li><strong>JSON report</strong> — Every 5 seconds, each component formats its data as a compact JSON
+                        line, e.g. <code>{"DHT1":{"T":"24.50","H":"55.00"}}</code>.</li>
+                    <li><strong>Serial output</strong> — The Mega prints one JSON line per component to Serial0 at 115200
+                        baud.</li>
+                    <li><strong>ESPHome receives</strong> — The ESP8266 reads the UART, detects lines starting with
+                        <code>{</code>, and queues them.</li>
+                    <li><strong>HA event fired</strong> — ESPHome fires the <code>esphome.gbox_main_json</code> event with
+                        the JSON in <code>raw_json</code>.</li>
+                    <li><strong>Template sensor</strong> — A template sensor in
+                        <code>configuration_gbox420_main.yaml</code> listens for the event, parses <code>raw_json</code>,
+                        and updates the corresponding HA sensor entity (e.g.
+                        <code>sensor.gbox420_dht1_temperature</code>).</li>
+                </ol>
+                <p>Non-JSON lines (log messages) are fired as <code>esphome.gbox_main_message</code> events instead.
+                    Commands travel the reverse path: HA calls <code>esphome.mainesp_send_command</code> → ESPHome sends
+                    <code>CMD:&lt;command&gt;[:&lt;value&gt;]</code> (the <code>&lt;value&gt;</code> is optional) → Mega executes it and reports the result as JSON.
+                    See <a href="../../Gbox420_Mega_Main_ESPHome/DataExchangeSample.txt">DataExchangeSample.txt</a> for the full command reference.</p>
+            </section>
+
+            <section>
                 <h2 id="serial">Main module &harr; ESPHome serial link</h2>
                 <p>Messages are printable ASCII, one per line, at 115200 baud. The Mega's Serial0 is shared with USB, so
                     disconnect the ESP8266 from RX0/TX0 while uploading the Mega sketch.</p>
@@ -78,10 +103,11 @@
                         <tr>
                             <td>ESP &rarr; Mega</td>
                             <td><code>CMD:&lt;command&gt;[:&lt;value&gt;]</code></td>
-                            <td>Run a Main module command</td>
+                            <td>Run a Main module command. The <code>&lt;value&gt;</code> part is optional — omit it for simple toggle/action commands like <code>CMD:Lt1_On</code></td>
                         </tr>
                     </tbody>
                 </table>
+                <p>See <a href="../../Gbox420_Mega_Main_ESPHome/DataExchangeSample.txt">DataExchangeSample.txt</a> for the complete command and data format reference.</p>
 
                 <h3 id="commands">Commands</h3>
                 <p>Commands are case-sensitive and use <code>Name_Command</code> or <code>Name_Command:value</code>. For

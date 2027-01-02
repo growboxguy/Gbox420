@@ -151,6 +151,15 @@ Hemp1 (two buckets) | Aero1 | Res1</code></pre>
         <p>
           The Mega remains the controller. The ESP8266 does not host the grow-box web UI or process MQTT messages.
         </p>
+        <p>
+          <strong>Data flow:</strong> sensor reads → component formats JSON → Mega prints to serial → ESPHome fires
+          <code>esphome.gbox_main_json</code> event → HA template sensor parses and updates the entity. Commands travel
+          the reverse path: HA calls <code>esphome.mainesp_send_command</code> → ESPHome sends
+          <code>CMD:&lt;command&gt;[:&lt;value&gt;]</code> (the <code>&lt;value&gt;</code> is optional) → Mega executes it.
+          See the <a href="data-exchange.html#data-flow">data exchange guide</a> and
+          <a href="../../Gbox420_Mega_Main_ESPHome/DataExchangeSample.txt">DataExchangeSample.txt</a> for the full
+          step-by-step and command reference.
+        </p>
       </section>
       <section>
         <span></span>

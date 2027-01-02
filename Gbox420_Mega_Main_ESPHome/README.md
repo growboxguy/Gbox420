@@ -4,6 +4,8 @@
 
 The Main module switches the lights and fans, reads the grow box sensors and polls the wireless Hempy, Aeroponics and Reservoir modules. Everything it knows is printed to the serial port as one JSON line per component. An ESP8266 running ESPHome forwards those lines to Home Assistant and relays Home Assistant commands back.
 
+**Data flow:** sensor reads → component formats JSON → Mega prints to serial → ESPHome fires `esphome.gbox_main_json` event → HA template sensor parses and updates the entity. Commands travel the reverse path with `CMD:<command>[:<value>]` (the `<value>` is optional). See the [data exchange guide](https://growboxguy.github.io/Gbox420/arduino/data-exchange.html#data-flow) and [DataExchangeSample.txt](DataExchangeSample.txt) for the full step-by-step and command reference.
+
 The Flowering and Vegetative component mapping is described in the [tent specification](../README.md#tent-specification).
 
 [Assembly guide](https://growboxguy.github.io/Gbox420/arduino/main-module.html) | [Code documentation](https://growboxguy.github.io/Gbox420/docs/) | [Back to the project page](https://github.com/growboxguy/Gbox420)
@@ -135,7 +137,9 @@ One message per line, printable ASCII only, 115200 baud.
 | Mega -> ESP | any other text | A log message, event `esphome.gbox_main_message` |
 | Mega -> ESP | `Syncing time` | Asks ESPHome to send the time |
 | ESP -> Mega | `TIME:yyyy:mm:dd:hh:mm:ss` | Sets the clock (year must be 2020 or later) |
-| ESP -> Mega | `CMD:<command>` or `CMD:<command>:<value>` | Runs a command, for example `CMD:Lt1_B:75` |
+| ESP -> Mega | `CMD:<command>[:<value>]` | Runs a command, for example `CMD:Lt1_B:75`. The `<value>` part is optional — omit it for simple toggle/action commands like `CMD:Lt1_On` |
+
+See [DataExchangeSample.txt](DataExchangeSample.txt) for the complete command and data format reference.
 
 Incoming lines longer than 127 characters, or containing control characters, are dropped. ESPHome resends the time every 24 hours.
 

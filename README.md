@@ -74,6 +74,21 @@ A **Tent** is a logical Home Assistant grouping for one growing space. Each tent
 * The **ESP8266** forwards those lines to Home Assistant as events and sends Home Assistant commands back to the Main module.
 * The **Nano modules** control their own hardware (pumps, solenoids, and scales) and keep working if the radio link is lost.
 
+### Data flow: sensor to Home Assistant
+
+Every reading follows the same path:
+
+1. **Sensor reads** — A component (e.g. `DHTSensor`) reads the hardware and stores the value.
+2. **JSON report** — Every 5 seconds, each component formats its data as a compact JSON line, e.g. `{"DHT1":{"T":"24.50","H":"55.00"}}`.
+3. **Serial output** — The Mega prints one JSON line per component to Serial0 at 115200 baud.
+4. **ESPHome receives** — The ESP8266 reads the UART, detects lines starting with `{`, and queues them.
+5. **HA event fired** — ESPHome fires the `esphome.gbox_main_json` event with the JSON in `raw_json`.
+6. **Template sensor** — A template sensor in `configuration_gbox420_main.yaml` listens for the event, parses `raw_json`, and updates the corresponding HA sensor entity (e.g. `sensor.gbox420_dht1_temperature`).
+
+Non-JSON lines (log messages) are fired as `esphome.gbox_main_message` events instead.
+
+Commands travel the reverse path: HA calls `esphome.mainesp_send_command` → ESPHome sends `CMD:<command>[:<value>]` (the `<value>` is optional) → Mega executes it and reports the result as JSON. See [DataExchangeSample.txt](Gbox420_Mega_Main_ESPHome/DataExchangeSample.txt) for the full command reference.
+
 ## The modules
 
 The complete kit includes the Main, Aeroponics, Hempy bucket, and Reservoir modules, two LED drivers, AC outlets for two single-speed internal fans, and a two-speed exhaust fan.
@@ -176,8 +191,10 @@ One message per line at 115200 baud:
 |---|---|---|
 | Main -> ESPHome | `{...}` | JSON report, fired in Home Assistant as the event `esphome.gbox_main_json` |
 | Main -> ESPHome | other text | Log message, event `esphome.gbox_main_message` |
-| ESPHome -> Main | `CMD:<command>:<value>` | Runs a command, for example `CMD:Lt1_B:75` |
+| ESPHome -> Main | `CMD:<command>[:<value>]` | Runs a command, for example `CMD:Lt1_B:75`. The `<value>` part is optional — omit it for simple toggle/action commands like `CMD:Lt1_On` |
 | ESPHome -> Main | `TIME:yyyy:mm:dd:hh:mm:ss` | Sets the clock |
+
+See [DataExchangeSample.txt](Gbox420_Mega_Main_ESPHome/DataExchangeSample.txt) for the complete command and data format reference.
 
 From Home Assistant call the action `esphome.mainesp_send_command` with the fields `command` and `data`. ESPHome adds the `CMD:` prefix itself, so do not include it in `command`:
 
