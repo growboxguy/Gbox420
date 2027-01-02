@@ -389,3 +389,9 @@ Questions, ideas and build photos are welcome:
 * [GrowBoxGuy@gmail.com](mailto:GrowBoxGuy@gmail.com)
 
 Project made by [GrowBoxGuy](https://growboxguy.github.io/Gbox420/).
+
+## License
+
+This project is licensed under the [Polyform Noncommercial License 1.0.0](LICENSE).
+You may use, modify, and distribute the code for non-commercial purposes.
+Commercial use requires separate permission. See [LICENSE](LICENSE) for the full terms.
