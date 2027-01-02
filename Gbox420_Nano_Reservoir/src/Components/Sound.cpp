@@ -76,12 +76,13 @@ void Sound::OffSound()
 
 void Sound::buzz(uint32_t Frequency, uint32_t Length)
 {
-  if (Frequency == 0)
+  if (Frequency == 0 || Length == 0)
     return;
 
   digitalWrite(LED_BUILTIN, HIGH);
   uint32_t HalfPeriod = 1000000 / Frequency / 2; // microseconds
-  uint32_t Cycles = Frequency * Length / 1000;
+  HalfPeriod = constrain(HalfPeriod, 1, 16000);  // delayMicroseconds() max is ~16383; clamp to avoid a tight loop at high frequencies
+  uint32_t Cycles = (uint32_t)(((uint64_t)Frequency * Length) / 1000); // uint64_t prevents overflow on Frequency * Length
   for (uint32_t i = 0; i < Cycles; i++)
   {
     digitalWrite(Pin, HIGH);

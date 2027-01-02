@@ -123,8 +123,16 @@ void Lights::checkTimer()
   int On = OnHour * 100 + OnMinute; // Example: 8:10 = 810
   int Off = OffHour * 100 + OffMinute;
   int Current = hour(Now) * 100 + minute(Now);
-  bool ShouldBeOn = (On <= Off) ? (On <= Current && Current < Off)  // Same day
-                                : (On <= Current || Current < Off); // Over midnight
+  bool ShouldBeOn;
+  if (On == Off)
+  {
+    ShouldBeOn = true; // On == Off means the timer window is zero-length: keep the light on (24/7)
+  }
+  else
+  {
+    ShouldBeOn = (On < Off) ? (On <= Current && Current < Off) // Same day
+                            : (On <= Current || Current < Off); // Over midnight
+  }
   if (ShouldBeOn != Status)
     setLightOnOff(ShouldBeOn, false);
 }

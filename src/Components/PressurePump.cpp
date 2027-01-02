@@ -75,7 +75,6 @@ void PressurePump::updateState(PressurePumpStates NewState)
     {
       PumpSwitch->turnOff();
       BypassSwitch->turnOff();
-      PumpEnabled = true;
     }
     break;
   case PressurePumpStates::PRIMING:
@@ -95,7 +94,6 @@ void PressurePump::updateState(PressurePumpStates NewState)
     {
       PumpSwitch->turnOn();
       BypassSwitch->turnOff();
-      PumpEnabled = true;
     }
     if (millis() - PumpTimer > ((uint32_t)PumpTimeOut * 1000)) // Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
     {
@@ -150,7 +148,6 @@ void PressurePump::updateState(PressurePumpStates NewState)
       PumpSwitch->turnOn();
       BypassSwitch->turnOn();
     }
-    PumpEnabled = true;
     if (millis() - PumpTimer > ((uint32_t)PumpTimeOut * 1000))
     {
       updateState(PressurePumpStates::BYPASSCLOSE);
@@ -232,6 +229,7 @@ void PressurePump::setSpeed(uint8_t DutyCycle) // Set PWM duty cycle
 
 void PressurePump::startMixing() // Mix the nutrient reservoir by turning on the bypass solenoid and the pump. Runs till the pump timeout
 {
+  PumpEnabled = true; // Explicitly re-enable: mixing is an explicit user action
   playSound(true);
   updateState(PressurePumpStates::MIX);
 }
@@ -273,7 +271,7 @@ bool PressurePump::getEnabledState()
   return PumpEnabled;
 }
 
-void PressurePump::setTimeOut(int NewTime)
+void PressurePump::setTimeOut(uint16_t NewTime)
 {
   if (PumpTimeOut != NewTime && NewTime > 0)
   {
@@ -295,7 +293,7 @@ char *PressurePump::getTimeOutText(bool FriendlyFormat)
     return toText(PumpTimeOut);
 }
 
-void PressurePump::setPrimingTime(int NewTime)
+void PressurePump::setPrimingTime(uint16_t NewTime)
 {
   if (PrimingTime != NewTime && NewTime > 0)
   {

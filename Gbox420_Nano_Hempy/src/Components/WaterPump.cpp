@@ -87,11 +87,9 @@ void WaterPump::updateState(WaterPumpStates NewState)
     break;
   case WaterPumpStates::IDLE:
     PumpSwitch->turnOff();
-    PumpEnabled = true;
     break;
   case WaterPumpStates::RUNNING:
     PumpSwitch->turnOn();
-    PumpEnabled = true;
     if (millis() - StateTimer > ((uint32_t)PumpTimeOut * 1000)) // Safety feature, During normal operation this should never be reached. The caller that turned on the pump should stop it before timeout is reached
     {
       logToSerials(getName(F("timeout")), true, 1);
@@ -108,7 +106,9 @@ void WaterPump::startPumpRequest() // Stores the request only, will apply the ne
 
 void WaterPump::startPump(bool ResetState)
 {
-  if (PumpEnabled || ResetState)
+  if (ResetState)
+    PumpEnabled = true; // Explicitly re-enable a disabled pump
+  if (PumpEnabled)
   {
     playSound(true);
     updateState(WaterPumpStates::RUNNING);

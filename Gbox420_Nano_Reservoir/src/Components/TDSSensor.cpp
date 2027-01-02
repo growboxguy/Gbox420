@@ -60,8 +60,10 @@ void TDSSensor::updateTDS(bool ShowRaw)
     }
   }
   // The result is rounded to 2 decimals as a long: an int is only 16 bit on the Arduino and overflowed above about 327 ppm
+  // Round half away from zero so negative values round correctly (adding 0.5 and truncating toward zero rounds negatives wrong)
   float Scaled = (133.42 * Voltage * Voltage * Voltage - 255.86 * Voltage * Voltage + 857.39 * Voltage) * 50;
-  TDS = (long)(Scaled + 0.5) / 100.0;
+  long Rounded = (Scaled >= 0) ? (long)(Scaled + 0.5) : (long)(Scaled - 0.5);
+  TDS = Rounded / 100.0;
   if (TDS > 9999.99)
     TDS = 9999.99; // Maximum limit for positive values
   else if (TDS < -9999.99)

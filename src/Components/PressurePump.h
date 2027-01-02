@@ -89,7 +89,7 @@ public:
 
   /** \brief Sets the maximum time the pump is allowed to run
    *  \param NewTime Timeout in seconds, 0 is ignored */
-  void setTimeOut(int NewTime);
+  void setTimeOut(uint16_t NewTime);
 
   /** \brief Returns the pump timeout
    *  \return Timeout in seconds */
@@ -102,7 +102,7 @@ public:
 
   /** \brief Sets how long the bypass stays open when the pump starts
    *  \param NewTime Priming time in seconds, 0 is ignored */
-  void setPrimingTime(int NewTime);
+  void setPrimingTime(uint16_t NewTime);
 
   /** \brief Returns the priming time
    *  \return Priming time in seconds */

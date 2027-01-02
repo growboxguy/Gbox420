@@ -37,10 +37,14 @@ void Switch_PWM::setDutyCycle(uint8_t NewDutyCycle)
 void Switch_PWM::turnOn()
 {
   State = true;
-  int Low = int(255 * (DutyCycleLowLimit / 100.0f));
-  int High = int(255 * (DutyCycleHighLimit / 100.0f));
-  int Duty = map(DutyCycle, 0, 100, Low, High); // Mapping motor speed to duty cycle https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/
-  analogWrite(Pin, NegativeLogic ? 255 - Duty : Duty);
+  // Clamp all settings to 0-100% to protect against invalid EEPROM values
+  uint8_t LowLimit = min(DutyCycleLowLimit, (uint8_t)100);
+  uint8_t HighLimit = min(DutyCycleHighLimit, (uint8_t)100);
+  uint8_t Duty = min(DutyCycle, (uint8_t)100);
+  int Low = int(255 * (LowLimit / 100.0f));
+  int High = int(255 * (HighLimit / 100.0f));
+  int Mapped = constrain(map(Duty, 0, 100, Low, High), 0, 255); // map() does not clamp the output
+  analogWrite(Pin, NegativeLogic ? 255 - Mapped : Mapped);
 }
 
 void Switch_PWM::turnOff()

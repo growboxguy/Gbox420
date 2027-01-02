@@ -50,6 +50,10 @@ public:
    *  \param NewState The state to switch to. Pass the current state to only refresh it */
   void updateState(AeroTankStates NewState);
 
+  /** \brief Returns to IDLE when the spray cycle is enabled, otherwise to DISABLED
+   *  \details Used when a refill, drain, mix or blow-off finishes. A disabled spray cycle must stay disabled. */
+  void resumeState();
+
   /** \brief Start spraying right away
    *  \details Only accepted in the IDLE and DISABLED states (ignored while refilling, draining or mixing).
    *           Re-enables spray cycle when pressed while DISABLED

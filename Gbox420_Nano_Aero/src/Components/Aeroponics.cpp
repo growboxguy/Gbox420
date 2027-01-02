@@ -147,7 +147,7 @@ void Aeroponics::updateState(AeroTankStates NewState) // When the current State 
     }
     if (Pump->getState() != PressurePumpStates::BLOWOFF && Pump->getState() != PressurePumpStates::BYPASSCLOSE)
     { // Wait until pump finishes blowing off and closes the bypass solenoid
-      updateState(AeroTankStates::IDLE);
+      resumeState();
       BlockOverWritingState = true;
     }
     break;
@@ -163,7 +163,7 @@ void Aeroponics::updateState(AeroTankStates NewState) // When the current State 
     }
     if (Pump->getState() == PressurePumpStates::IDLE || Pump->getState() == PressurePumpStates::DISABLED)
     { // refill failed, target pressure was not reached before the pump timeout
-      updateState(AeroTankStates::IDLE);
+      resumeState();
       BlockOverWritingState = true;
     }
     break;
@@ -196,7 +196,7 @@ void Aeroponics::updateState(AeroTankStates NewState) // When the current State 
     }
     if (Pump->getState() != PressurePumpStates::MIX)
     { // When mixing finished (Mixing runs till pump timeout)
-      updateState(AeroTankStates::IDLE);
+      resumeState();
       BlockOverWritingState = true;
     }
     break;
@@ -206,6 +206,11 @@ void Aeroponics::updateState(AeroTankStates NewState) // When the current State 
   {
     State = NewState;
   }
+}
+
+void Aeroponics::resumeState()
+{
+  updateState(SprayEnabled ? AeroTankStates::IDLE : AeroTankStates::DISABLED);
 }
 
 AeroTankStates Aeroponics::getState()

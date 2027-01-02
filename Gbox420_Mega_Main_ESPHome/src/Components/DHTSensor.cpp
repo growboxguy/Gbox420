@@ -31,8 +31,11 @@ void DHTSensor::refresh_FiveSec()
 
 void DHTSensor::readSensor()
 {
-  Temp = Sensor.readTemperature(!Metric); // true returns Fahrenheit
-  Humidity = Sensor.readHumidity();
+  float NewTemp = Sensor.readTemperature(!Metric); // true returns Fahrenheit
+  float NewHumidity = Sensor.readHumidity();
+  // The DHT library returns NAN on a failed read: report -1 like the other sensors do in toText()
+  Temp = isnan(NewTemp) ? -1.0f : NewTemp;
+  Humidity = isnan(NewHumidity) ? -1.0f : NewHumidity;
 }
 
 float DHTSensor::getTemp()
